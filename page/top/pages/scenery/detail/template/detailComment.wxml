@@ -1,0 +1,109 @@
+<template name="detailComment">
+    <view style="width: 1rpx;height: 1rpx"></view>
+    <eventTrack trackData="{{[100204]}}" wx:if="{{allCommentInfo&&allCommentInfo.totalComment&&allCommentInfo.totalComment!==''&&allCommentInfo.totalComment!==0}}">
+        <view bindtap="jumpComment" class="detail-comment" mark:trackId="100205">
+            <view class="comment-title">
+                <view class="title">景区点评</view>
+                <view class="comment-sum">
+                    <view class="text" wx:if="{{newSceneryInfo&&newSceneryInfo.commentCount!==''}}">全部{{newSceneryInfo.commentCount}}条点评</view>
+                    <image alt="" class="arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></image>
+                </view>
+            </view>
+            <view class="ai-desc-bg">
+                <view class="ai-desc" wx:if="{{allCommentInfo&&allCommentInfo.scoreList&&allCommentInfo.scoreList.length&&allCommentInfo.scoreList[0]&&allCommentInfo.scoreList[0].content||allCommentInfo.summary}}">
+                    <view class="ai-summary-box">
+                        <mpImage myClass="ai-summary" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/icon_ai@2x.png"></mpImage>
+                        <text class="tips-text" wx:if="{{allCommentInfo.totalComment}}">来自{{allCommentInfo.totalComment}}位用户真实反馈生成</text>
+                    </view>
+                    <view class="mt-16 overflow-hidden outer-summary-box {{!summaryExpanded?allCommentInfo.scoreList&&allCommentInfo.scoreList.length&&allCommentInfo.scoreList[0]&&allCommentInfo.scoreList[0].content?'max-height-199':'max-height-204':'max-height-1000'}}">
+                        <view class="summary-box">
+                            <block wx:if="{{allCommentInfo.scoreList&&allCommentInfo.scoreList.length&&allCommentInfo.scoreList[0]&&allCommentInfo.scoreList[0].content}}">
+                                <view wx:for="{{allCommentInfo.scoreList}}" wx:for-item="scoreItem" wx:key="index">
+                                    <view class="score-item-title fs-24">{{scoreItem.scoreDes}}<text class="score-count" wx:if="{{scoreItem.scoreCount}}">{{scoreItem.scoreCount}}</text>：</view>
+                                    <text class="score-content">{{scoreItem.content}}</text>
+                                </view>
+                            </block>
+                            <view class="lh-34 fs-24" wx:elif="{{allCommentInfo.summary}}">{{allCommentInfo.summary}}</view>
+                        </view>
+                        <block wx:if="{{showSummaryToggle}}">
+                            <view class="write-block" wx:if="{{!summaryExpanded&&!(allCommentInfo.scoreList&&allCommentInfo.scoreList.length&&allCommentInfo.scoreList[0]&&allCommentInfo.scoreList[0].content)}}"></view>
+                            <view catchtap="handleSummaryToggleClick" class="summary-toggle {{summaryExpanded?'opacity-0':''}} {{!(allCommentInfo.scoreList&&allCommentInfo.scoreList.length&&allCommentInfo.scoreList[0]&&allCommentInfo.scoreList[0].content)&&allCommentInfo.summary?'b-6':'b-4'}}">展开<mpImage myClass="arrow-expanded mt-06" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></mpImage>
+                            </view>
+                            <view catchtap="handleSummaryToggleClick" class="summary-hide {{!summaryExpanded?'opacity-0':''}}">收起<mpImage myClass="arrow-expanded rotate-270 mt-6" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></mpImage>
+                            </view>
+                        </block>
+                    </view>
+                    <view class="flex-col" wx:if="{{allCommentInfo.imageList&&allCommentInfo.imageList.length&&allCommentInfo.imageList.length>2}}">
+                        <view class="image-line"></view>
+                        <mpImage myClass="ai-user" src="https://file.40017.cn/img140017cnproduct/mpwl/comment/choiceness.png"></mpImage>
+                        <view class="image-box">
+                            <view catchtap="previewImage" class="imageItem overflow-hidden {{allCommentInfo.imageList.length===3?'image-item-3':'image-item-4'}}" data-item="{{imageItem}}" data-track="{{({index:index})}}" mark:trackId="100954" wx:for="{{allCommentInfo.imageList}}" wx:for-item="imageItem" wx:key="index">
+                                <eventTrack trackData="{{[100953]}}">
+                                    <mpImage mode="aspectFill" myClass="{{allCommentInfo.imageList.length===3?'image-item-3':'image-item-4'}}" src="{{imageItem}}" wx:if="{{index<4}}"></mpImage>
+                                </eventTrack>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <block wx:if="{{commentList&&commentList.length}}">
+                <view class="comment-item" wx:for="{{commentList}}" wx:for-item="cItem" wx:key="index">
+                    <view class="comment-item-top">
+                        <view class="avatar" style="background: url({{cItem.avatar}}) center no-repeat; background-size: cover"></view>
+                        <view class="comment-info">
+                            <view class="user-info">
+                                <view class="user-name">{{cItem.nickName}}</view>
+                                <image alt="" class="user-rate" mode="heightFix" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_user_rating_{{cItem.userRating||1}}.png"></image>
+                            </view>
+                            <view class="comment-desc">
+                                <view>{{cItem.commentDate}}</view>
+                                <view class="divide" wx:if="{{cItem.locationDesc}}"></view>
+                                <view>{{cItem.locationDesc}}</view>
+                            </view>
+                        </view>
+                        <view class="rate-info-content">
+                            <image alt="" class="rate-icon" mode="heightFix" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_comments_rating_{{cItem.rating}}_new.png"></image>
+                            <view class="rate-text">{{cItem.rating===2?'中评':cItem.rating===3?'差评':'好评'}}</view>
+                        </view>
+                    </view>
+                    <view class="score-label-content" wx:if="{{cItem.scoreList.length}}">
+                        <view class="score-label-item" wx:for="{{cItem.scoreList}}" wx:for-item="sitem" wx:key="key">{{sitem.scoreDes}}:{{sitem.score}}</view>
+                    </view>
+                    <view class="comment-policyName" wx:if="{{cItem.policyName}}">已购:{{cItem.policyName}}</view>
+                    <view class="comment-content-box {{collapse?'collapsed':''}}" id="conments-content-html-box-detail">
+                        <rich-text id="conments-content-html-detail" nodes="{{cItem.content}}"></rich-text>
+                        <view class="collapse-btn {{isIOS?'bottom-4':''}}" wx:if="{{showCollapse}}">
+                            <view class="text">{{collapse?'收起':'全文'}}</view>
+                            <image alt="" class="arrow {{collapse?'rotate-x':''}}" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_comment_arrow.png"></image>
+                        </view>
+                    </view>
+                    <view class="comment-img" wx:if="{{cItem.imageList&&cItem.imageList.length}}">
+                        <view class="img-item two-item-width" style="background: url({{cItem.imageList[0]}}) center no-repeat; background-size: cover; background-color: #d8d8d8;border-radius: 14rpx" wx:if="{{cItem.imageList.length===1}}"></view>
+                        <view class="flex-img" wx:elif="{{cItem.imageList.length===2}}">
+                            <view class="img-two img-item two-item-width" style="background: url({{item}}) center no-repeat; background-size: cover; background-color: #d8d8d8" wx:for="{{cItem.imageList}}" wx:key="index"></view>
+                        </view>
+                        <view class="flex-img" wx:elif="{{cItem.imageList.length===3}}">
+                            <view class="img-three img-item three-item-width" style="background: url({{item}}) center no-repeat; background-size: cover; background-color: #d8d8d8" wx:for="{{cItem.imageList}}" wx:key="index"></view>
+                        </view>
+                        <view class="flex-img-wrap" wx:elif="{{cItem.imageList.length===4}}">
+                            <view class="img-four img-item two-item-width" style="background: url({{item}}) center no-repeat; background-size: cover; background-color: #d8d8d8" wx:for="{{cItem.imageList}}" wx:key="index"></view>
+                        </view>
+                        <view class="flex-img" wx:elif="{{cItem.imageList.length===5}}">
+                            <view class="img-left three-item-width" style="background: url({{cItem.imageList[0]}}) center no-repeat; background-size: cover; background-color: #d8d8d8; flex-shrink: 0"></view>
+                            <view class="flex-img-wrap" style="flex-grow: 1">
+                                <view class="img-five img-item three-item-width" style="background: url({{item}}) center no-repeat; background-size: cover; background-color: #d8d8d8" wx:for="{{utils.sliceFn(cItem.imageList,1,cItem.imageList.length)}}" wx:key="index"></view>
+                            </view>
+                        </view>
+                        <view class="flex-img-wrap" wx:if="{{cItem.imageList.length>=6}}">
+                            <view class="img-six img-item three-item-width" style="background: url({{item}}) center no-repeat; background-size: cover; background-color: #d8d8d8" wx:for="{{utils.sliceFn(cItem.imageList,0,6)}}" wx:key="index">
+                                <view class="more-img" wx:if="{{cItem.imageList.length>6&&index===5}}">+{{cItem.imageList.length-6}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </eventTrack>
+</template>
+
+<wxs module="utils" src="../../../../page/top/pages/scenery/detail/index.wxs"/>

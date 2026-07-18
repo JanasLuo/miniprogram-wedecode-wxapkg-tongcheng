@@ -1,0 +1,212 @@
+.omission1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.skeleton {
+    background: #efeff4;
+    min-height: 100vh;
+    padding-top: 324rpx;
+    position: relative;
+    width: 100%
+}
+
+.skeleton wx-image {
+    height: auto;
+    margin: 0 20rpx;
+    width: 100%;
+    width: calc(100% - 40rpx)
+}
+
+.up-freq {
+    background: #efeff4;
+    box-sizing: border-box;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+    padding-top: 270rpx;
+    position: relative
+}
+
+.bg-color {
+    height: 582rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.up-freq.v3 .bg-color {
+    background: linear-gradient(180deg,transparent 0,transparent calc(100% - 110rpx),#efeff4),linear-gradient(270deg,#ffebb7,#fff0ce)
+}
+
+.up-freq.v4 .bg-color {
+    background: linear-gradient(180deg,transparent 0,transparent calc(100% - 110rpx),#efeff4),linear-gradient(270deg,#ded9fe,#aafef1)
+}
+
+.up-freq .bg-info {
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    margin: 0 20rpx;
+    overflow: visible;
+    padding-bottom: 30rpx;
+    padding-top: 70rpx
+}
+
+.up-freq.v3 .bg-info {
+    background-image: linear-gradient(transparent,transparent 400rpx,#fff 0,#fff),url(http://pic5.40017.cn/i/ori/1JEUh6lAble.png)
+}
+
+.up-freq.v4 .bg-info {
+    background-image: linear-gradient(transparent,transparent 400rpx,#fff 0,#fff),url(http://pic5.40017.cn/i/ori/1JXfWmN9OG4.png)
+}
+
+.up-freq.v4.select .bg-info {
+    background: url(http://pic5.40017.cn/i/ori/1JXfWJJPL6U.png) no-repeat 0 0/100% auto
+}
+
+.up-freq .head {
+    align-items: center;
+    display: flex;
+    margin: 0 25rpx;
+    padding-top: 27rpx;
+    position: relative
+}
+
+.up-freq .head .left {
+    flex-shrink: 0;
+    margin-right: 20rpx;
+    position: relative
+}
+
+.up-freq .head .left .icon {
+    border: 2rpx solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 90rpx;
+    position: relative;
+    width: 90rpx
+}
+
+.up-freq .head .left .v {
+    bottom: 0rpx;
+    height: 36rpx;
+    position: absolute;
+    right: 0;
+    width: 36rpx
+}
+
+.up-freq .head .mid {
+    color: #666;
+    font-size: 20rpx
+}
+
+.up-freq .head .mid .grade {
+    align-items: center;
+    display: flex
+}
+
+.up-freq .head .mid .grade wx-image {
+    height: 10rpx;
+    margin-right: 20rpx;
+    width: 10rpx
+}
+
+.up-freq .head .mid .line {
+    background: #d8d8d8;
+    border-radius: 10rpx;
+    height: 6rpx;
+    margin: 5rpx 0 10rpx;
+    overflow: hidden;
+    position: relative;
+    width: 108rpx
+}
+
+.up-freq .head .mid .line-th {
+    height: 6rpx
+}
+
+.up-freq .head .mid .line .in {
+    background: #00ff19;
+    border-radius: 10rpx;
+    height: 100%;
+    width: 0
+}
+
+.up-freq .head .click {
+    height: 60rpx;
+    position: absolute;
+    right: 0rpx;
+    top: 30rpx;
+    width: 240rpx
+}
+
+.up-freq .head .stars {
+    align-items: center;
+    bottom: 6rpx;
+    display: flex;
+    gap: 4rpx;
+    margin-bottom: 10rpx;
+    position: absolute;
+    right: 18rpx
+}
+
+.up-freq .head .stars .img {
+    height: 22rpx;
+    width: 20rpx
+}
+
+.up-freq .head .stars .img.star-gray {
+    opacity: .2
+}
+
+.up-freq .head .time-rem {
+    align-items: center;
+    background: #fff;
+    border-radius: 4px;
+    bottom: -6rpx;
+    color: #ff7a00;
+    display: flex;
+    font-size: 20rpx;
+    height: 36rpx;
+    padding: 10rpx;
+    position: absolute;
+    right: 18rpx
+}
+
+.up-freq .head .time-rem.hasStars {
+    bottom: -26rpx
+}
+
+.coupon-box {
+    box-sizing: border-box
+}
+
+.coupon-box,.resource-box {
+    border-radius: 30rpx;
+    margin: 10rpx auto 0;
+    overflow: hidden;
+    width: 710rpx
+}
+
+.resource-box {
+    position: relative
+}
+
+.rec-title {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 700;
+    padding: 30rpx 0 20rpx 30rpx;
+    width: 100%
+}
+
+.ph-spacing {
+    height: 30rpx
+}

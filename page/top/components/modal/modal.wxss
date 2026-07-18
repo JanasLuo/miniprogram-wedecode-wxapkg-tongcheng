@@ -1,0 +1,52 @@
+.modal-content {
+    background: #fff;
+    border-radius: 16rpx;
+    left: 50%;
+    padding-top: 28rpx;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 598rpx;
+    z-index: 10
+}
+
+.modal-title {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500;
+    padding-top: 30rpx;
+    text-align: center
+}
+
+.modal-page {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 1.5;
+    margin-bottom: 40rpx;
+    margin-top: 30rpx;
+    max-height: 600rpx;
+    overflow: auto;
+    padding: 0rpx 65rpx;
+    text-align: center
+}
+
+.modal-footer {
+    border-top: 1rpx solid #e4e4e4;
+    display: flex
+}
+
+.modal-button {
+    flex: 1;
+    font-size: 32rpx;
+    padding: 32rpx;
+    text-align: center
+}
+
+.modal-button.cancel {
+    border-right: 1rpx solid #e4e4e4;
+    color: #111
+}
+
+.modal-button.confirm {
+    color: #00b075
+}

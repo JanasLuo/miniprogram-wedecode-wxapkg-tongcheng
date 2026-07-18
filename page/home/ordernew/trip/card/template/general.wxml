@@ -1,0 +1,171 @@
+<template name="card-btns2">
+    <view class="flc" wx:if="{{btns&&btns.length>0}}">
+        <scroll-view scrollX class="btns-scrv">
+            <view class="card-btns cd-btns flc fill-grow">
+                <view catchtap="btnClickForFuncArea" class="cd-btn no-shrink" data-detail="{{item}}" wx:if="{{item.isVisible!=='0'}}" wx:for="{{btns}}" wx:key="o_btn_{{index}}">
+                    <view class="fs24 fb btn-txt general-border {{item.isHot=='1'&&'hot-point'}}">{{item.butText||item.text}}<view class="btn-lab lab-txt fs18 fcf fac" wx:if="{{!item.labelIcon&&item.title}}">{{item.title}}<image class="lab-arr" mode="widthFix" src="https://pic5.40017.cn/i/ori/1EQqkxrkKys.png"></image>
+                        </view>
+                        <view class="btn-lab fac" wx:if="{{!item.title&&item.labelIcon}}">
+                            <image class="label-icon" src="{{item.labelIcon}}"></image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</template>
+<template name="card-progress2">
+    <view class="cross-wrap" wx:if="{{crossList&&crossList.length>0}}">
+        <view catchtap="crossAreaFold" class="cr-fold-wrap flc {{pack&&'up'}} flex-between-vc" wx:if="{{crossList&&crossList.length>1}}">
+            <view class="fs28 fc0 fb">
+                <text class="fold-cty">{{city?city:'目的地'}}</text>出行服务</view>
+            <view class="fs24 fc6 fb flc">{{pack?'收起':'展开'}}<view class="fold-icon no-shrink"></view>
+            </view>
+        </view>
+        <view class="cros-ls-wrap" hidden="{{!pack&&crossList.length>1}}">
+            <block wx:for="{{crossList}}" wx:key="o_cross_{{index}}">
+                <view catchtap="crossTapHandle" class="progress-container flc {{crossList.length===1&&'pgct-2'}}" data-idx="{{index}}">
+                    <view class="progress-content fill-grow npe {{item.effectUrl&&'fic image-title'}}" wx:if="{{item.abRes=='A'}}">
+                        <view class="fill-grow no-shrink pdr15" wx:if="{{item.title}}">
+                            <rich-text class="fs24 fc0 fb" nodes="{{item.title}}"></rich-text>
+                        </view>
+                        <view class="flc pdr15 mgt8" wx:if="{{item.title&&item.tags&&item.tags.length}}">
+                            <text class="cros-tag fs18 no-shrink" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="{{index}}">{{tag}}</text>
+                        </view>
+                    </view>
+                    <view class="progress-content fill-grow npe {{item.effectUrl&&'fic image-title'}}" wx:else>
+                        <view class="progress-image-content fill-grow no-shrink" wx:if="{{item.effectUrl}}">
+                            <image class="effect-img cros-img" mode="aspectFit" src="{{item.effectUrl}}" style="width:{{item.effectUrlWidth}}rpx"></image>
+                        </view>
+                        <view class="progress-title flc" wx:else>
+                            <text class="fs24 fc0 fb text-ellipsis {{item.labelText?'cros-txt1':'cros-txt2'}}">{{item.title}}</text>
+                            <text class="cros-tag fs18 mr-lf-10 no-shrink" wx:if="{{item.labelText}}">{{item.labelText}}</text>
+                            <image class="vip-guidance" mode="widthFix" src="{{item.extData.carUseGuideIcon}}" wx:if="{{item.extData&&item.extData.carUseGuideIcon}}"></image>
+                        </view>
+                    </view>
+                    <view class="cros-btn flc fs24 fc0 fb npe general-border no-shrink">
+                        <image class="cros-icn no-shrink npe" src="{{item.newEntranceIcon}}"></image>{{item.buttonText}}<image class="cros-arr no-shrink" src="https://pic5.40017.cn/i/ori/1DJOhg7dDJS.png"></image>
+                    </view>
+                </view>
+                <view style="width: 100%; height: 20rpx" wx:if="{{crossList.length>1}}"></view>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="card-tips2">
+    <view catchtap="checkTopTips" class="card-tips-wrap cd-tips-wrap2 flc {{isFlyChange==1?'flt-wrap':''}}" wx:if="{{intelligentReminder}}">
+        <view class="card-tips cd-tip flc normal">
+            <image class="member-benefits-icon" mode="scaleToFill" src="{{reminderIconUrl}}" wx:if="{{reminderIconUrl&&(reminderType=='0'||reminderType=='1')}}"></image>
+            <view class="electicket elt-2 fs18" wx:if="{{electicketType==1}}">电子客票</view>
+            <view class="electicket elt-2 flt-tikt fs18" wx:if="{{isFlyChange==1&&title}}">{{title}}</view>
+            <view class="tips-doc tip-txt fs20 {{isFlyChange==1?'flt-tip':''}} text-ellipsis">{{intelligentReminder}}</view>
+            <image class="allow-icon no-shrink" mode="widthFix" src="{{reminderTailIconUrl}}" style="height: 0" wx:if="{{reminderTailIconUrl}}"></image>
+        </view>
+    </view>
+</template>
+<template name="card-tags2">
+    <view class="cd-tag fs18 fc0 no-shrink" wx:if="{{item&&item.tagName}}" wx:for="{{tags}}" wx:key="s_tag_{{index}}">{{item.tagName}}</view>
+</template>
+<template name="car-series2">
+    <view catchtap="goCarSeries" class="car-series car-seri-wrap">
+        <view class="left">
+            <view class="topline">
+                <image class="car-icon" src="https://pic5.40017.cn/i/ori/1EQfoXVoHPa.png"></image>
+                <text class="title car-tit">{{carSeries.jointTripText}}</text>
+                <text class="tag n-tag" wx:if="{{carSeries.jointTripLabel}}">{{carSeries.jointTripLabel}}</text>
+            </view>
+            <view class="midline">
+                <text class="station n-c0">{{carSeries.startAddress}}</text>
+                <image class="icon no-shrink"></image>
+                <text class="station n-c0">{{carSeries.endAddress}}</text>
+            </view>
+        </view>
+        <view class="right">
+            <view catchtap="closeCarSeries" class="close new-colse"></view>
+            <text class="price">{{carSeries.lowestPrice}}</text>
+            <view catchtap="goCarSeries" class="btn n-btn">{{carSeries.buttonText}}</view>
+        </view>
+    </view>
+</template>
+<template name="hotel-series2">
+    <view catchtap="goHotelSeries" class="car-series {{hotelSeries.labels?'htl-h1':'htl-h2'}} htl-wrap htl-seri-wrap">
+        <view class="left">
+            <view class="topline tl-h">
+                <view class="titel-wrap tit-wrap flc">
+                    <image class="htl-icon" src="https://pic5.40017.cn/i/ori/1EQfoBUDoHe.png"></image>
+                    <text class="title t-h n-t n-c0">{{hotelSeries.cityName||''}}</text>
+                    <text class="title t-h n-t n-c0" wx:if="{{hotelSeries.title1}}">{{hotelSeries.title1}}</text>
+                    <text class="title t-h t-red n-t" wx:if="{{hotelSeries.replaceText}}">{{hotelSeries.replaceText}}</text>
+                    <text class="title t-h n-t n-c0" wx:if="{{hotelSeries.title2}}">{{hotelSeries.title2}}</text>
+                </view>
+            </view>
+            <view class="midline m-h">
+                <text class="check-date n-c0">{{hotelSeries.checkinDate}}</text>
+                <label class="n-night fs20 fc9">{{hotelSeries.nightCount}}</label>
+                <text class="check-date n-c0">{{hotelSeries.checkoutDate}}</text>
+            </view>
+            <view class="desc d-h" wx:if="{{hotelSeries.labels}}">
+                <text class="labs n-lab" wx:for="{{hotelSeries.labels}}" wx:key="hlabel_{{index}}">{{item}}</text>
+            </view>
+        </view>
+        <view class="right">
+            <view catchtap="closeHotelSeries" class="close new-colse"></view>
+            <view style="width:1px;height:1px"></view>
+            <view catchtap="goHotelSeries" class="btn n-btn rb-h {{hotelSeries.labels?'':'rb-h2'}}">{{hotelSeries.buttonText}}</view>
+        </view>
+    </view>
+</template>
+<template name="card-rec">
+    <view class="rc-wrap" wx:if="{{rc||sch}}">
+        <view class="flc">
+            <text class="fs32 fc0 fb">{{mtit1}}</text>
+            <text class="fs32 fb rc2-tit">{{mtit2}}</text>
+        </view>
+        <view catchtap="jumpRc" class="flc rc-prod rc2-prod" data-rc="{{rc}}" wx:if="{{rc}}">
+            <image class="rc-lf no-shrink" mode="aspectFill" src="{{rc.imageUrl}}"></image>
+            <view class="flx1 rc-rt">
+                <text class="fs28 fc0 fb rc-pd-tit rc2-pd-tit text-ellipsis">{{rc.subTitle}}</text>
+                <view class="flc rc2-pd-cont">
+                    <view class="flc rc-tags" wx:if="{{rc.labelList&&rc.labelList.length}}">
+                        <view class="fs20 rc-t {{index%2==0&&'rc-t-green'}} {{index%2==1&&'rc-t-red'}}" wx:for="{{rc.labelList}}" wx:key="index">{{item.name}}</view>
+                    </view>
+                    <view class="rc-tags" wx:else></view>
+                </view>
+            </view>
+            <image class="rc2-arr no-shrink" src="https://file.40017.cn/touchweixinqq/wxapp/img/my/arrow_entry.png"></image>
+        </view>
+        <view catchtap="jumpSch" class="rc2-search" data-mtit="{{mtit}}" data-sch="{{sch}}" wx:if="{{sch}}">
+            <view class="flc">
+                <view class="flx fdc flx1">
+                    <text class="fs20 fc9">想住哪里</text>
+                    <text class="rc2-val rc2-sch fs32 fc0 fb text-ellipsis">{{sch.name}}</text>
+                </view>
+                <view class="flx fdc no-shrink">
+                    <text class="fs20 fc9">入住</text>
+                    <text class="rc2-val fs32 fc0 fb">{{sch.checkInDate}}</text>
+                </view>
+                <view class="rc2-night flx fdc no-shrink">
+                    <text class="fs20 fc00">.</text>
+                    <text class="rc2-nig fs20 fc0">{{sch.nightDesc}}</text>
+                </view>
+                <view class="flx fdc no-shrink">
+                    <text class="fs20 fc9">离店</text>
+                    <text class="rc2-val fs32 fc0 fb">{{sch.checkOutDate}}</text>
+                </view>
+            </view>
+            <view class="rc2-btn fac">
+                <text class="fs28 fcf fb">{{sch.btnText}}</text>
+                <view class="rc2-b-tag fs20 fcf no-shrink text-ellipsis" wx:if="{{sch.couponText}}">{{sch.couponText}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="import-12306">
+    <view bindtap="onIptOrder" class="ipt-wrap flex-between-vc {{isLs&&'ipt-ls'}} {{isNoRes&&isTp&&'ipt-no-1'}} {{isNoRes&&!isTp&&'ipt-no-2'}}" data-ipt="{{isLs?1:2}}">
+        <view class="flc">
+            <image class="ipt-img" src="https://pic5.40017.cn/i/ori/1DvvSN5DjnG.png"></image>
+            <text class="ipt-des fs28 fc6">导入12306订单</text>
+        </view>
+        <view class="ipt-btn fs24">去导入</view>
+    </view>
+</template>

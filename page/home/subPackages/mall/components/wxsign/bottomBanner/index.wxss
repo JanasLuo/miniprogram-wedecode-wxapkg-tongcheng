@@ -1,0 +1,24 @@
+.bottom-banner-container {
+    background: #fff;
+    border-radius: 30rpx;
+    margin: 30rpx auto;
+    position: relative;
+    width: 710rpx
+}
+
+.bb-top-img {
+    height: 120rpx;
+    width: 710rpx
+}
+
+.bottom-banner {
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+.bottom-banner wx-image {
+    height: 170rpx;
+    margin-bottom: 20rpx;
+    width: 670rpx
+}

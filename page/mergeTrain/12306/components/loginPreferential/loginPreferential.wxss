@@ -1,0 +1,58 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.box {
+    background: #fff3ec;
+    border: 4rpx solid;
+    border-image: linear-gradient(89deg,hsla(0,0%,100%,0),#fff 33%,#fff 49%,#fff 63%,hsla(0,0%,100%,0) 102%) 4;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    height: 170rpx;
+    margin: 0rpx 16rpx -32rpx;
+    padding: 28rpx 32rpx
+}
+
+.title {
+    color: #562b17;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 1
+}
+
+.title wx-text {
+    color: #ff6a39
+}
+
+.icon {
+    height: 28rpx;
+    margin-left: 12rpx;
+    margin-right: 4rpx;
+    width: 28rpx
+}
+
+.info {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.subtitle {
+    color: #562b17;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 18rpx
+}
+
+.pop-info {
+    padding: 16rpx 32rpx 60rpx
+}
+
+.no-mar-left {
+    margin-left: 0rpx
+}
+
+.line {
+    background: #c08f57;
+    height: 20rpx;
+    margin: 0 8rpx;
+    opacity: .5;
+    width: 2rpx
+}

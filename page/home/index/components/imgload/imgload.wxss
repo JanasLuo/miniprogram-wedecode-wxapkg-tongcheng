@@ -1,0 +1,25 @@
+.img_box {
+    background: url("https://file.40017.cn/touchweixinqq/wxapp/img/common/load_img.png") no-repeat 50%;
+    background-size: 80% auto;
+    height: 100%;
+    overflow: hidden
+}
+
+.img_box_g {
+    background: #e4e4e4 url("https://file.40017.cn/touchweixinqq/wxapp/img/common/load_img.png") no-repeat 50%;
+    background-size: 80% auto
+}
+
+.img_0 {
+    display: block;
+    opacity: 0
+}
+
+.img_1 {
+    transform: translate3d(0,0,0);
+    transition: opacity .3s
+}
+
+.img_2 {
+    opacity: 1
+}

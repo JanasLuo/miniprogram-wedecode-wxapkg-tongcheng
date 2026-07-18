@@ -1,0 +1,28 @@
+<popupBase closeIcon safeArea bind:close="closePop" title="区域位置" visible="{{true}}">
+    <view class="container">
+        <view class="filter">
+            <view class="left-menu">
+                <view bindtap="changeMenu" class="menu-item {{activeMenuIndex==index?'active':''}}" data-index="{{index}}" wx:for="{{list}}" wx:key="index">
+                    <text class="txt">{{item.name}}</text>
+                </view>
+                <view class="left-item-select" style="transition: transform;transform: translateY({{activeMenuIndex*90}}rpx);transition-duration: 300ms">
+                    <view class="{{item}}" wx:for="{{selectView}}" wx:key="index"></view>
+                </view>
+            </view>
+            <view class="right-list">
+                <view bind:tap="selectItem" class="list-item" data-item="{{item}}" wx:for="{{rightList}}" wx:key="value">
+                    <view class="content">
+                        <text class="name {{item.typeId==popSelectItem.typeId&&item.filterId==popSelectItem.filterId?'active':''}}">{{item.name}}</text>
+                        <view class="desc" wx:if="{{item.describe}}">
+                            <text class="green">{{item.describe}}</text>的用户选择</view>
+                    </view>
+                    <image mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png" wx:if="{{item.typeId==popSelectItem.typeId&&item.filterId==popSelectItem.filterId}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="footer">
+            <view bindtap="reset" class="reset">重置</view>
+            <view bindtap="goBack" class="view">查看</view>
+        </view>
+    </view>
+</popupBase>

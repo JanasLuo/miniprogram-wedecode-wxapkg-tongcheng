@@ -1,0 +1,100 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.tile-wrap {
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    margin-bottom: 16rpx;
+    overflow: hidden;
+    padding: 12rpx;
+    position: relative
+}
+
+.tile-wrap .bg-img {
+    height: 100rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 320rpx;
+    z-index: 0
+}
+
+.roll-wrap {
+    margin-bottom: 12rpx;
+    padding-left: 4rpx;
+    position: relative;
+    z-index: 1
+}
+
+.roll-text {
+    flex: 1;
+    max-width: 80%
+}
+
+.roll-icon {
+    height: 32rpx;
+    margin-right: 4rpx;
+    width: 32rpx
+}
+
+.roll-swipe {
+    height: 32rpx;
+    width: 100%
+}
+
+.roll-item {
+    color: #fff;
+    font-size: 26rpx;
+    line-height: 32rpx;
+    width: 100%
+}
+
+.arrow-wrap {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.arrow-icon {
+    height: 16rpx;
+    width: 10rpx
+}
+
+.content-wrap {
+    display: flex;
+    position: relative;
+    z-index: 1
+}
+
+.content-item {
+    align-items: center;
+    background: #fff;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    height: 96rpx;
+    padding: 16rpx 12rpx
+}
+
+.content-icon {
+    height: 64rpx;
+    margin-right: 12rpx;
+    width: 64rpx
+}
+
+.content-item~.content-item {
+    margin-left: 8rpx
+}
+
+.content-wrap.len-2 .content-item {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    width: calc(50% - 2px)
+}
+
+.content-wrap.len-2 .content-item .content-icon {
+    margin-right: 0
+}
+
+.content-wrap.len-3 .content-item {
+    width: calc(33.33% - 2px)
+}

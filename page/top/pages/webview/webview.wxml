@@ -1,0 +1,4 @@
+<view wx:if="{{url}}">
+    <web-view bindmessage="receiveMessage" src="{{url}}"></web-view>
+    <share-and-gain></share-and-gain>
+</view>

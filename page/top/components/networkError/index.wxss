@@ -1,0 +1,65 @@
+.base-container {
+    align-items: center;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column
+}
+
+.error-container {
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999
+}
+
+.error-container .error-header {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    padding: 0 15rpx;
+    width: 100%
+}
+
+.error-header .back-arrow {
+    height: 40rpx;
+    width: 18rpx
+}
+
+.error-img {
+    height: 360rpx;
+    width: 360rpx
+}
+
+.mt-320 {
+    margin-top: 320rpx
+}
+
+.error-text {
+    color: #666;
+    margin: 26rpx auto 43rpx;
+    padding: 0 20rpx
+}
+
+.error-btn,.error-text {
+    font-size: 30rpx;
+    text-align: center
+}
+
+.error-btn {
+    background: linear-gradient(270deg,#00c180,#1bc76e 99%),#805ae9;
+    border-radius: 120rpx;
+    color: #fff;
+    height: 76rpx;
+    line-height: 76rpx;
+    margin: 0 auto;
+    width: 480rpx
+}
+
+.error-logo {
+    bottom: 120rpx;
+    height: 93rpx;
+    position: fixed;
+    width: 317rpx
+}

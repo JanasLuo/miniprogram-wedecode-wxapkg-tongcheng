@@ -1,0 +1,11 @@
+.pea {
+    pointer-events: auto
+}
+
+.peall {
+    pointer-events: all
+}
+
+.ios17 {
+    display: block!important
+}

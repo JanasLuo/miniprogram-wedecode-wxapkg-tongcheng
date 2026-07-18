@@ -1,0 +1,131 @@
+<view class="traffic-wrapper{{( date.showAddDay(day1,s.fromDateTime)||date.showAddDay(day1,s.toDateTime) )!=false?' less-padding-top':''}} journey-parent">
+    <block wx:if="{{!ffInfoAb}}">
+        <view class="journey-tip {{date.showAddDay(day1,s.fromDateTime)||date.showAddDay(day1,s.toDateTime)?'top16':'top24'}}" wx:if="{{si==0}}">
+            <view class="journey-position">第<view class="journey-tip-number">1</view>程</view>
+        </view>
+        <view class="journey-tip {{date.showAddDay(day1,s.fromDateTime)||date.showAddDay(day1,s.toDateTime)?'top16':'top24'}}" wx:if="{{si==1}}">
+            <view class="journey-position">第<view class="journey-tip-number">2</view>程</view>
+        </view>
+    </block>
+    <view class="ff-journey-line {{si==0&&'ff-journey-line-1'}} {{si==1&&'ff-journey-line-2'}}" wx:else></view>
+    <view class="flex across-day {{ffInfoAb&&'across-day_new'}}" wx:if="{{date.showAddDay(day1,s.fromDateTime)||date.showAddDay(day1,s.toDateTime)}}">
+        <view class="across-day-left color-FF6A39">{{date.showAddDay(day1,s.fromDateTime)?date.getMD(s.fromDateTime)+' '+date.getWeek(s.fromDateTime):''}}</view>
+        <view class="across-day-middle"></view>
+        <view class="across-day-left tr color-FF6A39">{{date.showAddDay(day1,s.toDateTime)?date.getMD(s.toDateTime)+' '+date.getWeek(s.toDateTime):''}}</view>
+    </view>
+    <view class="traffic-info flex {{ffInfoAb&&'traffic-info_new'}}">
+        <view class="station-info">
+            <view class="time font-tc-currency-bold">{{s.fromTime}}</view>
+            <view catchtap="jumpAirportBrief" class="station" data-airport="{{s.da}}" wx:if="{{!ffInfoAb}}">
+                <text class="{{s.diffPlace&&si==1&&'hightOrg'}}" wx:if="{{s.fromStationShortName}}">{{s.fromStationShortName}}机场</text>
+                <text class="{{s.diffPlaceDot&&si==1&&'hightOrg'}}">{{s.fromAirportTerminal||''}}</text>
+            </view>
+        </view>
+        <view class="stopover-info" wx:if="{{!ffInfoAb}}">
+            <view catchtap="stopClick" class="stopover-station-wrapper" data-ss="{{s.stopAirports}}" wx:if="{{s.stopAirports&&s.stopAirports.length}}">
+                <view class="taketime">耗时{{date.intMToHM(s.runTimeSpan,'ch')}}</view>
+                <view class="stopover-arrow"></view>
+                <view class="stopover-station-tip{{fromSource==2?' normal-text':''}}">
+                    <view class="stop-text" wx:for="{{stopWxs.hStopDataDeal(s.stopAirports)}}" wx:for-index="stopi" wx:for-item="stop">{{stop}}</view>
+                </view>
+                <view class="train-no-wrapper" wx:if="{{wxs.handleCrossTerminal(s)}}">{{wxs.handleCrossTerminal(s)}}</view>
+            </view>
+            <view class="stopover-station-wrapper" wx:else>
+                <view class="taketime no-stopover">耗时{{date.intMToHM(s.runTimeSpan,'ch')}}</view>
+                <view class="stopover-arrow"></view>
+            </view>
+        </view>
+        <view class="stopover-info_new" wx:else>
+            <view class="stopover-point" wx:if="{{s.stopAirports}}"></view>
+            <hxIcon class="arrowhead-line" name="arrowhead-line"></hxIcon>
+        </view>
+        <view class="station-info tr">
+            <view class="time font-tc-currency-bold">{{s.toTime}}</view>
+            <view catchtap="jumpAirportBrief" class="station" data-airport="{{s.aa}}" wx:if="{{!ffInfoAb}}">
+                <text class="{{s.diffPlace&&si==0&&'hightOrg'}}" wx:if="{{s.toStationShortName}}">{{s.toStationShortName}}机场</text>
+                <text class="{{s.diffPlaceDot&&si==0&&'hightOrg'}}">{{s.toAirportTerminal||''}}</text>
+            </view>
+        </view>
+        <view catchtap="jumpAirportBrief" class="station_new" data-airport="{{s.da}}" wx:if="{{ffInfoAb}}">
+            <view class="station-item_new">
+                <text class="{{s.diffPlace&&si==1&&'hightOrg'}}" wx:if="{{s.fromStationShortName}}">{{s.fromStationShortName}}</text>
+                <text class="{{s.diffPlaceDot&&si==1&&'hightOrg'}}">{{s.fromAirportTerminal||''}}</text>
+            </view>
+            <view class="station-info_new">
+                <hxIcon class="arrowhead-line" name="arrowhead-line"></hxIcon>
+            </view>
+            <view class="station-item_new">
+                <text class="{{s.diffPlace&&si==0&&'hightOrg'}}" wx:if="{{s.toStationShortName}}">{{s.toStationShortName}}</text>
+                <text class="{{s.diffPlaceDot&&si==0&&'hightOrg'}}">{{s.toAirportTerminal||''}}</text>
+            </view>
+        </view>
+        <view catchtap="stopClick" class="stopover-station-wrapper_new" data-ss="{{s.stopAirports}}" wx:if="{{s.stopAirports&&s.stopAirports.length&&ffInfoAb}}">
+            <view class="stopover-station-tip_new">
+                <view class="stop-text" wx:for="{{stopWxs.hStopDataDeal(s.stopAirports)}}" wx:for-index="stopi" wx:for-item="stop">({{stop}})</view>
+            </view>
+            <view class="train-no-wrapper_new" wx:if="{{wxs.handleCrossTerminal(s)}}">{{wxs.handleCrossTerminal(s)}}</view>
+        </view>
+    </view>
+    <view class="{{ffInfoAb&&'airline_new'}}" wx:if="{{s.isCodeShareFlight}}">
+        <view class="air-info {{!ffInfoAb&&'m-t-24'}} {{ffInfoAb&&'air-info_new'}}">
+            <view class="air-info-box">
+                <i class="airlogo re-airlogo" style="{{logoWxs.airLogoiFlightStyle(s.airlineCode,logoV)}}" wx:if="{{isTI}}"></i>
+                <i class="airlogo re-airlogo" style="{{logoWxs.airLogoStyle(s.airlineCode,logoV)}}" wx:else></i>
+                <span class="service-text-new">{{s.airlineShorterName}}{{s.trafficNo}}</span>
+            </view>
+            <view class="align-center service-text-new" wx:if="{{s.operateFlight}}">
+                <i class="icon-share"></i>
+                <view class="real-sit">实际乘坐</view>
+                <i class="re-share-airlogo airlogo" style="{{logoWxs.airLogoiFlightStyle(s.operateFlight.airlineCode,logoV)}}" wx:if="{{isTI}}"></i>
+                <i class="re-share-airlogo airlogo" style="{{logoWxs.airLogoStyle(s.operateFlight.airlineCode,logoV)}}" wx:else></i>
+                <view class="service-desc align-center">
+                    <text>{{s.operateFlight.airlineName}}</text>
+                    <text wx:if="{{s.carriageSubAirline&&s.carriageSubAirline.carriageSubAirline}}">({{s.carriageSubAirline.carriageSubAirline}})</text>
+                    <text>{{s.operateFlight.flightNo}}</text>
+                    <text wx:for="{{s.serviceTags}}" wx:for-index="serviceI" wx:for-item="service" wx:key="serviceI">{{service.td}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="flight-sub-info {{ffInfoAb&&'air-info_new'}}">
+            <view catchtap="serviceClick" class="services" data-seg="{{s}}">
+                <block wx:for="{{serviceTags}}" wx:for-index="serviceI" wx:for-item="service" wx:key="serviceI">
+                    <view class="service" wx:if="{{service.tagCode==='ArrivalRate'}}">到达准点率{{service.tagDisplay}}%</view>
+                    <view class="service" wx:else>{{service.tagDisplay}}</view>
+                    <hxIcon name="arrow-right" wx:if="{{serviceI==serviceTags.length-1&&fromSource!=2}}"></hxIcon>
+                    <i class="split split-s" wx:elif="{{serviceI<serviceTags.length-1}}"></i>
+                </block>
+            </view>
+        </view>
+    </view>
+    <view class="{{ffInfoAb&&'airline_new'}}" wx:if="{{!s.isCodeShareFlight}}">
+        <view class="air-info {{(si==0?flightInfoStyle0:flightInfoStyle1)&&'m-t-24'}}" wx:if="{{!ffInfoAb&&(si==0?flightInfoStyle0:flightInfoStyle1)}}">
+            <view class="air-info-box">
+                <i class="airlogo re-airlogo" style="{{logoWxs.airLogoiFlightStyle(s.airlineCode,logoV)}}" wx:if="{{isTI}}"></i>
+                <i class="airlogo re-airlogo" style="{{logoWxs.airLogoStyle(s.airlineCode,logoV)}}" wx:else></i>
+                <span class="service-text-new">{{s.airlineShorterName}}<text wx:if="{{s.carriageSubAirline&&s.carriageSubAirline.carriageSubAirline}}">({{s.carriageSubAirline.carriageSubAirline}})</text>{{s.trafficNo}}</span>
+            </view>
+        </view>
+        <view class="flight-sub-info {{!(si==0?flightInfoStyle0:flightInfoStyle1)&&!ffInfoAb&&'m-t-24'}}">
+            <view class="air-info" id="flightAirInfo{{si}}" wx:if="{{ffInfoAb||(si==0?!flightInfoStyle0:!flightInfoStyle1)}}">
+                <view class="air-info-box">
+                    <i class="airlogo re-airlogo" style="{{logoWxs.airLogoiFlightStyle(s.airlineCode,logoV)}}" wx:if="{{isTI}}"></i>
+                    <i class="airlogo re-airlogo" style="{{logoWxs.airLogoStyle(s.airlineCode,logoV)}}" wx:else></i>
+                    <span class="service-text-new">{{s.airlineShorterName}}<text wx:if="{{s.carriageSubAirline&&s.carriageSubAirline.carriageSubAirline}}">({{s.carriageSubAirline.carriageSubAirline}})</text>{{s.trafficNo}}</span>
+                </view>
+            </view>
+            <view catchtap="serviceClick" class="services" data-seg="{{s}}" id="flightServiceInfo{{si}}">
+                <block wx:for="{{serviceTags}}" wx:for-index="serviceI" wx:for-item="service" wx:key="serviceI">
+                    <view class="service" wx:if="{{service.tagCode==='ArrivalRate'}}">到达准点率{{service.tagDisplay}}%</view>
+                    <view class="service" wx:else>{{service.tagDisplay}}</view>
+                    <hxIcon class="hx-i-icon" name="arrow-right" wx:if="{{serviceI==serviceTags.length-1&&fromSource!=2}}"></hxIcon>
+                    <i class="split split-s" wx:elif="{{serviceI<serviceTags.length-1}}"></i>
+                </block>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/flightInfo/index.wxs"/>
+<wxs module="logoWxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/airLogo.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>
+<wxs module="stopWxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/stop.wxs"/>

@@ -1,0 +1,39 @@
+<view class="page">
+    <view class="header" wx:if="{{customImage}}">
+        <image bindtap="goGetIt" data-from="1" mode="widthFix" src="{{customImage}}"></image>
+    </view>
+    <view class="body">
+        <view class="h1" wx:if="{{customImage}}">
+            <image src="{{img}}title.png"></image>
+            <image bindtap="openGuide" class="progress" mode="" src="{{img}}pross.png"></image>
+        </view>
+        <view class="content">
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}01.png"></image>
+                    <text>点击右上角</text>
+                    <image class="spotBtn" src="http://pic5.40017.cn/i/ori/1cnIzbl9dyE.png"></image>
+                    <text>添加到【我的小程序】</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}step1.png"></image>
+            </view>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}2.png"></image>
+                    <view>
+                        <text>微信下拉，通过【我的小程序】进入后</text>
+                        <text class="red">领取奖品</text>
+                    </view>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}step2.png"></image>
+            </view>
+        </view>
+        <view class="footer" wx:if="{{customImage}}">
+            <view bindtap="goGetIt" class="btn" data-from="2">添加到我的小程序进入领奖</view>
+        </view>
+    </view>
+    <view class="dialog" wx:if="{{showStatus}}">
+        <view bindtap="closeStatus" class="mask"></view>
+        <image bindtap="closeSuccess" class="{{status==1?'addTips':'statusDialog'}}" mode="widthFix" src="{{statusImg}}"></image>
+    </view>
+</view>

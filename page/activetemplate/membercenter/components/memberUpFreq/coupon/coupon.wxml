@@ -1,0 +1,21 @@
+<view class="coupon" wx:if="{{list&&list.length}}">
+    <view class="title">
+        <image src="http://pic5.40017.cn/i/ori/1JwvuO0zRza.png"></image>会员专属优惠券</view>
+    <view class="ul no{{list.length}}">
+        <view class="li" wx:for="{{list}}" wx:key="*this">
+            <view class="l">
+                <view class="num">¥ <span>{{item.marketPrice}}</span>
+                </view>
+                <view class="sub">
+                    <text class="omission1">{{item.subTitle||'查看规则'}}</text>
+                    <image bind:tap="clickRule" data-item="{{item}}" src="http://pic5.40017.cn/i/ori/1Jww3Fm4dos.png"></image>
+                </view>
+            </view>
+            <view class="r">
+                <view class="name omission1">{{item.currentType||item.title}}</view>
+                <view bind:tap="clickButton" class="btn" data-item="{{item}}">{{item.state==0?'去领取':'去使用'}}</view>
+            </view>
+        </view>
+    </view>
+</view>
+<popRule text="{{ruleText}}" title="券规则说明" visible="{{showRule}}"></popRule>

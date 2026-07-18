@@ -1,0 +1,10 @@
+wx-button,wx-image,wx-input,wx-map,wx-navigator,body,wx-scroll-view,wx-swiper,wx-text,wx-textarea,wx-video,wx-view {
+    background-origin: border-box;
+    box-sizing: border-box;
+    isolation: isolate;
+    position: relative
+}
+
+page {
+    height: 100%
+}

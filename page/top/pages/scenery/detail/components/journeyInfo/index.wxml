@@ -1,0 +1,15 @@
+<view class="journey-index">
+    <view class="journey-content {{hasOverflow&&!isExpanded?'content-collapsed':'content-expanded'}}" wx:if="{{journeyInfo&&journeyInfo.details&&journeyInfo.details.length>0}}">
+        <view class="journey-inner">
+            <view class="journey-title">行程路线</view>
+            <journeyInfoItem allIndex="{{journeyInfo.details.length-1}}" item="{{item}}" itemIndex="{{index}}" wx:for="{{journeyInfo.details}}" wx:key="index"></journeyInfoItem>
+            <view class="weather-tips">*以上行程可能会因天气、路况等原因做相关调整,敬请谅解</view>
+        </view>
+    </view>
+    <view class="expand-wrapper {{!isExpanded?'wrapper-absolute':'h-52'}}" wx:if="{{hasOverflow}}">
+        <view bindtap="toggleExpand" class="expand-btn">
+            <text class="expand-text span-compat">{{isExpanded?'收起':'查看更多'}}</text>
+            <image class="expand-icon {{isExpanded?'icon-up':'icon-down'}}" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></image>
+        </view>
+    </view>
+</view>

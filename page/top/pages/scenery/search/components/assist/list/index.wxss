@@ -1,0 +1,77 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+.assist-list {
+    color: #111;
+    margin-top: 40rpx
+}
+
+.assist-list .assist-list-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 28rpx
+}
+
+.assist-list .assist-list-clear {
+    flex-shrink: 0;
+    font-size: 24rpx;
+    margin-left: 30rpx
+}
+
+.assist-list .assist-list-clear-icon {
+    height: 32rpx;
+    margin-right: 6rpx;
+    width: 32rpx
+}
+
+.assist-list-content {
+    margin-top: 10rpx;
+    overflow: hidden
+}
+
+.assist-list-content.maxed {
+    max-height: 140rpx
+}
+
+.assist-list-content.invisible {
+    visibility: hidden
+}
+
+.assist-list-item {
+    background-color: #f7f7f7;
+    border-radius: 26rpx;
+    font-size: 24rpx;
+    height: 50rpx;
+    margin-top: 18rpx;
+    max-width: 320rpx;
+    padding: 0 16rpx
+}
+
+.assist-list-item .icon {
+    flex-shrink: 0;
+    height: 24rpx;
+    margin-right: 6rpx;
+    width: 24rpx
+}
+
+.assist-list-content .expand {
+    background-color: #f7f7f7;
+    border-radius: 50%;
+    height: 50rpx;
+    margin-top: 18rpx;
+    width: 50rpx
+}
+
+.assist-list-content .expand.invisible {
+    visibility: hidden
+}
+
+.assist-list-content .expand .icon {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.assist-list-content .expand .icon.down {
+    transform: rotate(180deg)
+}

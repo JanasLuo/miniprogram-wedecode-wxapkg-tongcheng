@@ -1,0 +1,17 @@
+<template name="comment">
+    <view class="comment-card" style="{{!commentContent&&scenery.comment?'overflow: hidden; border-radius: 15rpx 0 0 15rpx;background-image: linear-gradient(90deg, #f0f9f4 0%, rgba(243, 252, 247, 0) '+(scenery.comment.length||0)+3+'em)':''}}" wx:if="{{scenery.commentCount||scenery.commentScore}}">
+        <view class="tag-comment-wrapper">
+            <view class="tag-comment" style="{{commentContent?'border-bottom-right-radius: 6rpx;':''}}">
+                <text class="font-tc-currency tag-comment-score" wx:if="{{scenery.commentScore}}">
+                    <text>{{scenery.commentScore}}</text>
+                </text>
+                <text class="tag-comment-content" wx:if="{{commentContent}}">{{commentContent}}</text>
+            </view>
+        </view>
+        <view class="comment-card-text" wx:if="{{scenery.comment}}">
+            <text class="comment-card-text-quote" style="margin-right: 2rpx" wx:if="{{!notQuote}}">“</text>
+            <text class="comment-card-text-body">{{scenery.comment}}</text>
+            <text class="comment-card-text-quote" style="margin-left: 2rpx" wx:if="{{!notQuote}}">”</text>
+        </view>
+    </view>
+</template>

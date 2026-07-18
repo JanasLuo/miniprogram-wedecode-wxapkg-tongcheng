@@ -1,0 +1,95 @@
+@import "../../../../page/home/subPackages/mall/components/cashback/com.wxss";
+
+.layer {
+    background-color: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100
+}
+
+.box {
+    background: url(https://pic5.40017.cn/i/ori/1LyILLQB77W.png) no-repeat 0 0;
+    background-size: 100% 100%;
+    height: 840rpx;
+    left: 50%;
+    line-height: 1.2;
+    position: absolute;
+    text-align: center;
+    top: 45%;
+    transform: translate(-50%,-50%);
+    width: 640rpx
+}
+
+.ul {
+    padding-top: 440rpx;
+    width: 100%
+}
+
+.li {
+    background: linear-gradient(180deg,#fff 50%,#fff4ed);
+    border: 1px solid #ffe0c3;
+    border-radius: 20rpx;
+    flex: none;
+    height: 132rpx;
+    margin-left: 10rpx;
+    text-align: center;
+    width: 130rpx
+}
+
+.li_p1 {
+    color: #ff5346;
+    font-size: 26rpx;
+    height: 86rpx;
+    line-height: 1;
+    position: relative
+}
+
+.li_p1::after {
+    border-bottom: 1px dashed rgba(222,112,0,.3);
+    bottom: 0;
+    content: "";
+    height: 0;
+    left: 15rpx;
+    position: absolute;
+    right: 15rpx
+}
+
+.li_p2 {
+    color: #de7000;
+    font-size: 20rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    padding: 0 6rpx
+}
+
+.money {
+    font-size: 52rpx
+}
+
+.btn,.money {
+    font-weight: 700
+}
+
+.btn {
+    background: linear-gradient(90deg,#ff821c,#ff220a);
+    border-radius: 40rpx;
+    color: #fff;
+    font-size: 36rpx;
+    height: 80rpx;
+    margin: 40rpx auto 0;
+    width: 410rpx
+}
+
+.close {
+    background: url(https://pic5.40017.cn/i/ori/1LM0FvVMR7a.png) no-repeat 50%;
+    background-size: 56rpx 56rpx;
+    bottom: -60rpx;
+    height: 60rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 60rpx
+}

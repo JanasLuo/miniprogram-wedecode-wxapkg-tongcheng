@@ -1,0 +1,150 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+.city-card-coupon {
+    background-color: #fff;
+    box-sizing: border-box;
+    position: relative
+}
+
+.city-card-coupon--detail {
+    margin-top: 40rpx
+}
+
+.city-card-coupon--card {
+    border-radius: 20rpx;
+    height: 261rpx;
+    margin-bottom: 16rpx;
+    padding-top: 26rpx
+}
+
+.city-card-coupon__header {
+    align-items: center;
+    display: flex;
+    height: 42rpx
+}
+
+.city-card-coupon__header:not(.city-card-coupon__header--detail) {
+    padding: 0 16rpx
+}
+
+.city-card-coupon__header--detail {
+    padding: 0 30rpx
+}
+
+.city-card-coupon__logo {
+    flex-shrink: 0;
+    height: 32rpx;
+    width: 62rpx
+}
+
+.city-card-coupon__title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 42rpx;
+    margin-left: 11rpx
+}
+
+.city-card-coupon__total {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 31rpx;
+    margin-left: 11rpx
+}
+
+.city-card-coupon__total-highlight {
+    color: #f30
+}
+
+.city-card-coupon__list {
+    display: flex;
+    margin-top: 16rpx;
+    overflow-x: auto;
+    white-space: nowrap
+}
+
+.city-card-coupon__item {
+    align-items: center;
+    background: linear-gradient(154deg,#fff9f3,rgba(255,249,243,0) 83%);
+    border: 1rpx solid #f6d8c4;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 153rpx;
+    padding-top: 10rpx;
+    width: 150rpx
+}
+
+.city-card-coupon__item:not(:last-child) {
+    margin-right: 10rpx
+}
+
+.city-card-coupon__item:not(.city-card-coupon__item--detail):first-child {
+    margin-left: 20rpx
+}
+
+.city-card-coupon__item:not(.city-card-coupon__item--detail):last-child {
+    margin-right: 20rpx
+}
+
+.city-card-coupon__item--detail:first-child {
+    margin-left: 30rpx
+}
+
+.city-card-coupon__item--detail:last-child {
+    margin-right: 30rpx
+}
+
+.city-card-coupon__amount {
+    align-items: center;
+    color: #f30;
+    display: flex;
+    height: 53rpx;
+    justify-content: center
+}
+
+.city-card-coupon__price {
+    font-size: 38rpx;
+    line-height: 53rpx
+}
+
+.city-card-coupon__amount-unit {
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 30rpx;
+    margin-left: 2rpx
+}
+
+.city-card-coupon__name {
+    color: #111;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 110rpx
+}
+
+.city-card-coupon__use-btn {
+    align-items: center;
+    background: linear-gradient(90deg,#dba96c,#c8843b),linear-gradient(90deg,#ffeeda,#f7e1c9);
+    border-radius: 20rpx;
+    color: #fff;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 40rpx;
+    justify-content: center;
+    margin-top: 12rpx;
+    width: 108rpx
+}
+
+.city-card-coupon__use-btn--disabled {
+    background: linear-gradient(90deg,#ffeeda4d,#f7e1c94d);
+    color: rgba(106,80,52,.2)
+}

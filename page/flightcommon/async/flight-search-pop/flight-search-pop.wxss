@@ -1,0 +1,340 @@
+.tpp {
+    background: hsla(0,0%,100%,0);
+    height: auto;
+    overflow: hidden;
+    width: 100%
+}
+
+.container,.tpp {
+    border-radius: 0 0 24rpx 24rpx
+}
+
+.container {
+    background: #fff;
+    box-shadow: 0 8px 20px 0 rgba(161,171,182,.15);
+    position: relative
+}
+
+.content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin: 0 auto;
+    padding-top: 34rpx;
+    width: 694rpx
+}
+
+.search-box {
+    padding: 0
+}
+
+.tab {
+    -webkit-overflow-scrolling: touch;
+    background: #f6f8fb;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 70rpx;
+    justify-content: center;
+    padding: 4rpx 0rpx;
+    width: 100%
+}
+
+.tab,.tab-list {
+    align-items: center;
+    display: flex
+}
+
+.tab-list {
+    justify-content: space-around;
+    width: 686rpx;
+    z-index: 10
+}
+
+.tab-item,.tab-list {
+    height: 62rpx;
+    position: relative
+}
+
+.tab-item {
+    color: #999;
+    flex: 1;
+    font-size: 14px;
+    line-height: 62rpx;
+    text-align: center;
+    transition: color .3s;
+    z-index: 2
+}
+
+.tab-item.active {
+    background: #fff;
+    border-radius: 12rpx;
+    color: #333;
+    font-weight: 600;
+    position: relative;
+    z-index: 2
+}
+
+.tab-item>wx-text {
+    background: url("https://file.40017.cn/flightnew/natto/flightsearchpop/od-new-yh.png") no-repeat 50%;
+    background-size: contain;
+    height: 24rpx;
+    position: absolute;
+    right: 72rpx;
+    top: -11rpx;
+    width: 70rpx;
+    z-index: 1
+}
+
+.city-trip {
+    align-items: center;
+    border-bottom: 1.5rpx solid #f0f0f0;
+    box-sizing: border-box;
+    color: #333;
+    display: flex;
+    font-size: 40rpx;
+    font-weight: 600;
+    height: 104rpx;
+    justify-content: space-between;
+    margin-top: 8rpx;
+    position: relative;
+    width: 100%
+}
+
+.city-trip-dep {
+    text-align: left;
+    width: 292rpx
+}
+
+.city-trip-arr {
+    text-align: right;
+    width: 292rpx
+}
+
+.city-trip>.city-trip-i {
+    background: url(https://file.40017.cn/flightnew/natto/flightsearchpop/od-new-xz.png) no-repeat 50%;
+    background-size: 100% 100%;
+    border-radius: 50%;
+    height: 52rpx;
+    margin-bottom: 4rpx;
+    position: relative;
+    transform: translate3d(0,0,0) rotate(0);
+    transition: .5s linear;
+    width: 52rpx;
+    z-index: 1
+}
+
+.switching>.city-trip-dep {
+    animation: flight2right .5s ease-in-out
+}
+
+.switching>.city-trip-arr {
+    animation: flight2left .5s ease-in-out
+}
+
+.cal {
+    border-bottom: 1.5rpx solid #f0f0f0;
+    box-sizing: border-box;
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600;
+    height: 120rpx;
+    justify-content: space-between;
+    position: relative;
+    width: 100%
+}
+
+.cal,.cal-start {
+    align-items: center;
+    display: flex
+}
+
+.cal-start {
+    text-align: left;
+    width: 292rpx
+}
+
+.cal-start>wx-text {
+    margin-left: 8rpx
+}
+
+.cal-center,.cal-start>wx-text {
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.cal-center {
+    align-items: center;
+    border: 1rpx solid #e6e6e6;
+    border-radius: 25rpx;
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    height: 42rpx;
+    justify-content: center;
+    opacity: 0;
+    padding: 0 12rpx
+}
+
+.cal-end {
+    display: none;
+    text-align: right;
+    width: 292rpx
+}
+
+.cal-end>wx-text {
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-left: 8rpx
+}
+
+.passenger {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600;
+    height: 124rpx;
+    position: relative;
+    width: 100%
+}
+
+.passenger,.passenger-cabin {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between
+}
+
+.passenger-cabin {
+    background: #f6f8fb;
+    border-radius: 30rpx;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 60rpx;
+    letter-spacing: 0rpx;
+    padding: 4rpx;
+    width: 272rpx
+}
+
+.passenger-button.c_economy {
+    width: 104rpx
+}
+
+.passenger-button.c_business,.passenger-button.c_economy {
+    align-items: center;
+    display: flex;
+    height: 52rpx;
+    justify-content: center
+}
+
+.passenger-button.c_business {
+    width: 148rpx
+}
+
+.passenger-button.is-active {
+    background: #fff;
+    border-radius: 26rpx;
+    box-shadow: 0 2px 4px 0 rgba(0,0,0,.08);
+    box-sizing: border-box;
+    font-weight: 600
+}
+
+.passenger-cabin .c_economy.is-active {
+    color: #06c584
+}
+
+.passenger-cabin .c_business.is-active {
+    color: #c08f57
+}
+
+.passenger-user {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: flex-end
+}
+
+.passenger-user>wx-text {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 600;
+    margin-left: 8rpx;
+    margin-right: 4rpx
+}
+
+.passenger-user>.icon-arrow {
+    background: url(https://file.40017.cn/flightnew/natto/flightsearchpop/od-new-right.png) no-repeat 50%;
+    background-size: 120% 120%;
+    display: block;
+    height: 24rpx;
+    margin-left: 0;
+    margin-right: 0;
+    width: 24rpx
+}
+
+.search {
+    border-bottom: 0;
+    padding: 0rpx 28rpx 32rpx;
+    position: relative
+}
+
+wx-button.search-btn {
+    align-items: center;
+    background: #06c584;
+    border: none;
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 80rpx;
+    justify-content: center;
+    margin: auto;
+    outline: 0;
+    text-align: center;
+    width: 694rpx
+}
+
+@keyframes flight2right {
+    from {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(120%)
+    }
+}
+
+@keyframes flight2left {
+    from {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-120%)
+    }
+}
+
+.od_RT .content .cal .cal-center {
+    opacity: 1
+}
+
+.od_RT .content .cal .cal-end {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end
+}
+
+.od_business .city-trip>.city-trip-i {
+    background: url(https://file.40017.cn/flightnew/natto/flightsearchpop/od-new-vip-xz.png) no-repeat 50%;
+    background-size: 100% 100%
+}
+
+.od_business wx-button.search-btn {
+    background: bisque;
+    color: #8b500d
+}

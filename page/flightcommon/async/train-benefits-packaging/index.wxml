@@ -1,0 +1,77 @@
+<action-sheet catch:close="close" contentStyle="padding: 0;" footerStyle="background: #EAEAEA;" iconType="slot" show="{{show}}" transitionStyle="background: url('https://file.40017.cn/flightnew/mihawk/train-ticket-benefits-packaging/header2.png') 0 {{imgMaxHeight.text}} / 100% 360rpx no-repeat, #EAEAEA;">
+    <view slot="title" style="height: {{imgMaxHeight.text}}">
+        <sis-icon bind:tap="close" class="close" name="close"></sis-icon>
+        <image bind:load="imageLoad" mode="widthFix" src="{{vipInfo&&vipInfo.status===1&&vipConfig.vipTitle?vipConfig.vipTitle:'https://file.40017.cn/flightnew/mihawk/train-ticket-benefits-packaging/header1.png'}}" style="width: 100%"></image>
+    </view>
+    <view>
+        <view class="train-benefits-packaging-content">
+            <view class="train-benefits-packaging-content-item" wx:if="{{couponConfig&&couponConfig.display&&couponList.length}}">
+                <view class="train-benefits-packaging-content-item-title">
+                    <view class="train-benefits-packaging-content-item-title-text">{{couponConfig.name}}</view>
+                </view>
+                <view class="train-benefits-packaging-content-item-list voucher">
+                    <view class="['train-benefits-packaging-content-item-list-voucher', {{couponList.length===1?'one':''}}]" wx:if="{{index<=1||showMore}}" wx:for="{{couponList}}" wx:for-item="coupon" wx:key="index">
+                        <view class="train-benefits-packaging-content-item-list-voucher-price">
+                            <span>¥</span>{{coupon.price|Int}}</view>
+                        <view class="train-benefits-packaging-content-item-list-voucher-content">
+                            <view class="train-benefits-packaging-content-item-list-voucher-title">{{coupon.name}}</view>
+                            <view class="train-benefits-packaging-content-item-list-voucher-desc">满{{coupon.minTicketPrice|Int}}元可用 <span wx:if="{{couponList.length===1}}">{{coupon.endTime}}过期</span>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view bind:tap="showMoreCoupon" class="train-benefits-packaging-content-item-more" wx:if="{{couponList.length>2&&!showMore}}">更多优惠券<sis-icon name="arrow-down" style="color: #b2b2b2"></sis-icon>
+                </view>
+            </view>
+            <view class="train-benefits-packaging-content-item" wx:if="{{accCouponConfig&&accCouponConfig.display&&accCouponList.length}}">
+                <view class="train-benefits-packaging-content-item-title">
+                    <view class="train-benefits-packaging-content-item-title-text">{{accCouponConfig.name}}</view>
+                </view>
+                <view class="train-benefits-packaging-content-item-list">
+                    <view class="train-benefits-packaging-content-item-list-item">
+                        <view class="train-benefits-packaging-content-item-list-item-icon">
+                            <image alt="icon" mode="widthFix" src="{{accCouponConfig.icon}}" style="height: 0"></image>
+                        </view>
+                        <view class="train-benefits-packaging-content-item-list-item-content">
+                            <view class="train-benefits-packaging-content-item-list-item-title">{{accCouponList[0].name}}</view>
+                            <view class="train-benefits-packaging-content-item-list-item-desc">抢票下单可用x{{accCouponList.length}}次</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="train-benefits-packaging-content-item" wx:if="{{vipConfig&&vipConfig.display&&vipInfo&&vipInfo.welfareList&&vipInfo.welfareList.length>0}}">
+                <view class="train-benefits-packaging-content-item-title">
+                    <view class="train-benefits-packaging-content-item-title-text">{{vipConfig.name}}</view>
+                    <view bind:tap="goVip" class="train-benefits-packaging-content-item-title-no-vip" wx:if="{{vipInfo.status===1}}">查看权益<sis-icon name="arrow-right"></sis-icon>
+                    </view>
+                    <view bind:tap="goVip" class="train-benefits-packaging-content-item-title-vip" wx:else>免费加入<sis-icon extendStyle="color:#8B500C; font-size:22rpx" name="arrow-right"></sis-icon>
+                    </view>
+                </view>
+                <view class="train-benefits-packaging-content-item-list horizontal">
+                    <view class="train-benefits-packaging-content-item-list-vip-item" wx:for="{{vipInfo.welfareList}}" wx:key="index">
+                        <view class="train-benefits-packaging-content-item-list-vip-item-icon">
+                            <image mode="widthFix" src="{{item.icon}}"></image>
+                        </view>
+                        <view class="train-benefits-packaging-content-item-list-vip-item-content">{{item.mainTitle}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="train-benefits-packaging-content-item" wx:if="{{welfareConfig&&welfareConfig.display&&welfareConfig.items.length}}">
+                <view class="train-benefits-packaging-content-item-title">
+                    <view class="train-benefits-packaging-content-item-title-text">{{welfareConfig.name}}</view>
+                </view>
+                <view class="train-benefits-packaging-content-item-list">
+                    <view class="train-benefits-packaging-content-item-list-item" wx:for="{{welfareConfig.items}}" wx:key="title">
+                        <view class="train-benefits-packaging-content-item-list-item-icon">
+                            <image mode="widthFix" src="{{item.icon}}" style="height: 0"></image>
+                        </view>
+                        <view class="train-benefits-packaging-content-item-list-item-content">
+                            <view class="train-benefits-packaging-content-item-list-item-title">{{item.title}}</view>
+                            <view class="train-benefits-packaging-content-item-list-item-desc">{{item.desc}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</action-sheet>

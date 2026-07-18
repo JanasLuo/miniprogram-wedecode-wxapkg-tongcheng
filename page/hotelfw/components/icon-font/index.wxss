@@ -1,0 +1,23 @@
+@import "../../../hotel/styles/icon-font.wxss";
+
+.iconfont6 {
+    font-family: iconfont6
+}
+
+.iconfont3 {
+    font-family: iconfont3
+}
+
+.iconfont4 {
+    font-family: iconfont4
+}
+
+.iconfont3,.iconfont4,.iconfont6 {
+    -webkit-font-smoothing: antialiased;
+    font-size: 12rpx;
+    font-style: normal
+}
+
+.class {
+    line-height: inherit
+}

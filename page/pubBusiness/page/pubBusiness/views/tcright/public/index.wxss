@@ -1,0 +1,43 @@
+.fw6 {
+    font-weight: 600
+}
+
+.fw5 {
+    font-weight: 500
+}
+
+.fw4 {
+    font-weight: 400
+}
+
+.tac {
+    text-align: center
+}
+
+.df,.dfc {
+    display: flex
+}
+
+.dfc {
+    align-items: center
+}
+
+.pa {
+    position: absolute
+}
+
+.pr {
+    position: relative
+}
+
+.pf {
+    position: fixed
+}
+
+.cbox {
+    box-sizing: initial
+}
+
+.ohide {
+    overflow: hidden
+}

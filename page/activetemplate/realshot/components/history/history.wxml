@@ -1,0 +1,21 @@
+<view class="history">
+    <view class="history-count">共{{historyList.length}}部短剧</view>
+    <view class="history-list" wx:if="{{historyList.length>0}}">
+        <view bindtap="onTapItem" class="history-cell" data-item="{{item}}" wx:for="{{historyList}}" wx:key="dramaId">
+            <image class="history-cover" mode="aspectFill" src="{{item.coverUrl}}"></image>
+            <view class="history-info">
+                <view class="history-name">{{item.dramaName}}</view>
+                <view class="history-desc">看到第{{item.lastWatchNo||1}}集</view>
+                <view class="history-theme">{{item.theme}}</view>
+            </view>
+            <view class="history-continue">
+                <image src="https://pic5.40017.cn/i/ori/1MejpkygEDe.png"></image>继续看</view>
+        </view>
+    </view>
+    <view class="history-empty" wx:elif="{{!loading}}">
+        <image src="https://pic5.40017.cn/i/ori/1MkPna2k8kA.png"></image>
+        <view>暂无观看历史</view>
+        <text>快去看短剧赚里程吧~</text>
+    </view>
+    <view class="history-loading" wx:if="{{loading}}">加载中...</view>
+</view>

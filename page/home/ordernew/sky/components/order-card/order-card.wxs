@@ -1,0 +1,14 @@
+function btnStyle(n) {
+  var e = ["dianping", "zaiciyuding", "yudingfancheng"];
+  var t = ["zhifu", "wxpay"];
+  return (e.indexOf(n) > -1 ? "green" : t.indexOf(n) > -1 ? "red" : "")
+};
+
+function tipStyle(n) {
+  return ("warning" === n ? "#ff5346" : "planner" === n ? "#10C06B" : "#999")
+};
+var orderCardStyle = ({
+  btnStyle: btnStyle,
+  tipStyle: tipStyle,
+});
+module.exports = orderCardStyle;

@@ -1,0 +1,11 @@
+<template name="customGapLine">
+    <view class="custom-gap-line">
+        <view class="custom-gap__content">
+            <view class="custom-gap__border left"></view>
+            <view class="custom-gap__label">
+                <text>{{content}}</text>
+            </view>
+            <view class="custom-gap__border"></view>
+        </view>
+    </view>
+</template>

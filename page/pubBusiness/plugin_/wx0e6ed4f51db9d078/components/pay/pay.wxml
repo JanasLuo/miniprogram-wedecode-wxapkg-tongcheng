@@ -1,0 +1,3 @@
+<functional-page-navigator args="{{args}}" bind:fail="payFail" bind:success="paySuccess" class="pay-class" name="requestPayment" version="release">
+    <slot></slot>
+</functional-page-navigator>

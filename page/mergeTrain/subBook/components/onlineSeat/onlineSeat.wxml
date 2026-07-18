@@ -1,0 +1,34 @@
+<view class="box" wx:if="{{onlineSeat.isShow}}">
+    <view class="card-body">
+        <view class="trainbook-card-title">12306免费选座 <span class="online-seat-tip" wx:if="{{total>maxPassengers}}">超过{{maxPassengers}}位乘客，暂不支持选座服务</span>
+            <span class="online-seat-tip" wx:else>已选<em>{{seatsNum}}</em>/{{total}}</span>
+        </view>
+        <block wx:if="{{total<=maxPassengers}}">
+            <view class="freeseat-cont">
+                <view class="freeseat-list flex-box v-flex-center">
+                    <view class="freeseat-text1 new-ui-txt">窗</view>
+                    <view class="flex1 online-seat-choice" wx:for="{{onlineSeat.seatList1}}" wx:for-index="key" wx:key="key">
+                        <view class="freeseat-text2 new-ui-txt" wx:if="{{item.seat=='过道'}}">过道</view>
+                        <view bindtap="selectSeat" class="freeseat-img {{item.checked?'on':''}}" data-flag="{{total>1?'1':''}}" data-seat="{{item.seat}}" id="{{key}}" wx:else>{{item.seat}}</view>
+                    </view>
+                    <view class="freeseat-text3 new-ui-txt">窗</view>
+                </view>
+                <view class="freeseat-list flex-box v-flex-center" wx:if="{{total>1}}">
+                    <view class="freeseat-text1 new-ui-txt">窗</view>
+                    <view class="flex1 online-seat-choice" wx:for="{{onlineSeat.seatList2}}" wx:for-index="key" wx:key="key">
+                        <view class="freeseat-text2 new-ui-txt" wx:if="{{item.seat=='过道'}}">过道</view>
+                        <view bindtap="selectSeat" class="freeseat-img {{item.checked?'on':''}}" data-flag="2" data-seat="{{item.seat}}" id="{{key}}" wx:else>{{item.seat}}</view>
+                    </view>
+                    <view class="freeseat-text3 new-ui-txt">窗</view>
+                </view>
+            </view>
+            <view class="online-seat-guide" hidden="{{!seatsNum}}">{{tips||'优先分配已选座位，无票时将为您安排其他座位'}}</view>
+        </block>
+    </view>
+    <view bindtap="isNeedSilent" class="skin-slient" wx:if="{{onlineSeat.silent}}">
+        <view class="slient-radio {{onlineSeat.isNeedSilent?'checked':''}}"></view>
+        <view class="silent-guide">
+            <view class="silent-text">请优先为我分配"<span>静音车厢</span>"席位</view>
+        </view>
+    </view>
+</view>

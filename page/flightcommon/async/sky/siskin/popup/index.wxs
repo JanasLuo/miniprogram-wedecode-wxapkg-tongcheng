@@ -1,0 +1,38 @@
+function EventHandlers(t) {
+  var n = t.changedTouches[(0)] || t.touches[(0)];
+  return (({
+    x: n.clientX,
+    y: n.clientY,
+  }))
+};
+var bAnimation = "";
+var startX = 0;
+var startY = 0;
+var transition = null;
+var damping = 2;
+var MAX_DISTANCE = 20;
+var pullYdistance = 0;
+var dragClose = !1;
+var position = "";
+module.exports = ({
+  start: (function(t, n) {
+    n && (transition = n.selectComponent(".fd-ts-a"), dragClose = transition.getDataset().dragclose, position = transition.getDataset().position, dragClose && (bAnimation = "start", startX = EventHandlers(t).x, startY = EventHandlers(t).y))
+  }),
+  move: (function(t) {
+    if (dragClose && "center" != position && ("start" == bAnimation || "move" == bAnimation)) {
+      var n = EventHandlers(t).y;
+      var a = EventHandlers(t).x;
+      if (pullYdistance = (n - startY) * damping / 10, !(pullYdistance >= 0 && "top" == position || 0 >= pullYdistance && "bottom" == position || a - startX > 100)) {
+        var o = "translateY(" + pullYdistance + "px)";
+        transition.setStyle(({
+          transform: o,
+        })), bAnimation = "move"
+      }
+    }
+  }),
+  end: (function(t, n) {
+    dragClose && "move" == bAnimation && ("bottom" == position && pullYdistance > MAX_DISTANCE || "top" == position && -MAX_DISTANCE > pullYdistance ? n.callMethod("close", "dragclose") : transition.setStyle(({
+      transform: "translateY(0px)",
+    })), bAnimation = "end")
+  }),
+});

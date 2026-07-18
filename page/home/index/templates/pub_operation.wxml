@@ -1,0 +1,11 @@
+<view class="pub_operation" hidden="{{active==1&&flightActive==2&&fTabsActive==flightTabIndex||active==2&&busActive==0&&showBotmList||active==3}}" wx:if="{{pubIcon.length}}">
+    <view class="pub_title_2">同程旅行更多产品</view>
+    <swiper autoplay="{{false}}" bindchange="pubIconSwiper" class="pub_contain" indicatorActiveColor="#d3d9df" indicatorColor="#ffffff" indicatorDots="{{pubIcon.length>1}}" indicatorOffset="{{[0,16]}}" indicatorType="expand">
+        <swiper-item class="pub_contain_first flex" wx:for="{{pubIcon}}" wx:for-index="more_index" wx:for-item="list" wx:key="more_index">
+            <view bindtap="operationJump" class="pub_item" data-index="{{more_index*6+index}}" data-jumpinfo="{{item}}" data-optype="puboperate" wx:for="{{list}}" wx:key="Id">
+                <image lazyLoad="{{true}}" src="{{item.OperLogo}}" style="display: block; width: 32rpx; height: 32rpx"></image>
+                <text class="pub_item_text">{{item.OperTitle}}</text>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>

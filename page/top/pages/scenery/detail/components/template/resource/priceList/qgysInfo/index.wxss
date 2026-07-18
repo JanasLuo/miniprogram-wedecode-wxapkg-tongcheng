@@ -1,0 +1,30 @@
+.countdown-row {
+    display: flex;
+    margin-top: 16rpx
+}
+
+.countdown-row .countdown-item {
+    align-items: center;
+    background: linear-gradient(94deg,#fff,#ffe8dc 99%);
+    border-radius: 6rpx;
+    color: #ff512e;
+    display: flex;
+    flex: none;
+    font-size: 22rpx;
+    height: 32rpx;
+    padding-right: 10rpx
+}
+
+.countdown-row .countdown-item wx-view {
+    max-width: 290rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.countdown-row .countdown-item .icon-alarm-clock {
+    height: 24rpx;
+    margin-right: 6rpx;
+    width: 24rpx
+}

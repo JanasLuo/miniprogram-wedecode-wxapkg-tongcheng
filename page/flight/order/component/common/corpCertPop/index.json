@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"iconx":"../../common/iconx/index","my-checkbox":"../../common/checkbox/index","cempty":"../empty/index","fd-actionsheet":"/page/flightcommon/components/siskin/actionsheet/index"},"componentPlaceholder":{"fd-actionsheet":"cempty"}}

@@ -1,0 +1,20 @@
+<template name="peopleIntroPop">
+    <popup-base bind:close="closePeopleIntroPop" visible="{{peopleIntroVisible}}">
+        <view class="commonInfo peopleIntro">
+            <mpImage bindtap="closePeopleIntroPop" data-btn="close" myClass="close" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></mpImage>
+            <view class="title">使用人群说明</view>
+            <scroll-view class="scroll-content">
+                <view class="info-title" wx:if="{{peopleIntroTitle}}">{{peopleIntroTitle}}</view>
+                <view class="info-view">
+                    <view class="info" wx:for="{{peopleIntroData}}" wx:key="index">
+                        <view class="stitle">{{item.title}}</view>
+                        <text class="desc">{{item.des}}</text>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="bottom-bar safe-padding-bottom">
+                <view bindtap="closePeopleIntroPop" class="bottom-bar-btn" data-btn="back">返回预订</view>
+            </view>
+        </view>
+    </popup-base>
+</template>

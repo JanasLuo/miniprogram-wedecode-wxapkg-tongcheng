@@ -1,0 +1,21 @@
+<hxModal bind:cancel="handleCancel" bind:confirm="handleConfirm" cancelText="" closeOnClickOverlay="{{closeOnClickOverlay}}" confirmText="" visible="{{visible}}">
+    <view class="combine-recommend-container">
+        <hxIcon bindtap="handleClose" class="mask-close" name="close"></hxIcon>
+        <view class="combine-title">{{combinePopShelfData.popTitle}}</view>
+        <view class="combine-title">{{combinePopShelfData.recommendPoint}}</view>
+        <view class="price-desc">
+            <text class="price-unit">¥</text>
+            <text class="price">{{combinePopShelfData.salePrice}}</text>
+            <text class="ticket-price">/{{combinePopShelfData.unit}}</text>
+        </view>
+        <view class="prompt-content flex-center">
+            <text></text>
+            <text>{{combinePopShelfData.selectPointSummary}}</text>
+        </view>
+    </view>
+    <view class="custom-btn" slot="cancel">
+        <view>{{goBuyShelfData.popLButton}}</view>
+        <view>+¥{{goBuyShelfData.salePrice}}/{{goBuyShelfData.unit}}</view>
+    </view>
+    <view class="custom-btn-buy" slot="confirm">{{combinePopShelfData.popRButton}}</view>
+</hxModal>

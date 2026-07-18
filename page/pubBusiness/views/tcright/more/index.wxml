@@ -1,0 +1,9 @@
+<view class="m pr ohide">
+    <text class="m-title">更多权益</text>
+    <view class="m-list df">
+        <view bind:tap="click" class="m-item ohide pr tac" data-index="{{index}}" data-item="{{item}}" data-title="更多权益" data-type="moreinterest" wx:for="{{data}}">
+            <image class="m-pic" src="{{item.picture}}"></image>
+            <text class="m-name ohide">{{item.skuTitle}}</text>
+        </view>
+    </view>
+</view>

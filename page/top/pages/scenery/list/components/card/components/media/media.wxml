@@ -1,0 +1,18 @@
+<view class="media-container">
+    <view class="media-content">
+        <video loop muted autoplay="{{true}}" binderror="onVideoError" bindpause="onVideoPause" bindplay="onVideoPlay" class="video-player {{playing?'':'video-hidden'}}" controls="{{false}}" id="mediaVideo" objectFit="cover" src="{{videoUrl}}" wx:if="{{autoplay&&videoUrl}}"></video>
+        <mpImage mode="aspectFill" myClass="image-preview" src="{{imageUrl}}"></mpImage>
+        <block wx:if="{{!playing}}">
+            <view class="corner-tag" wx:if="{{tagText}}">{{tagText}}</view>
+            <view class="bottom-area">
+                <view class="play-button-area" wx:if="{{videoUrl&&!playing}}">
+                    <image class="play-icon" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/list/bofang@2x.png"></image>
+                </view>
+                <view class="promotion-bar {{promotionImageUrl?'has-bg-image':'no-bg-image'}}" wx:if="{{promotionImageUrl||promotionText}}">
+                    <image class="promotion-bg-image" mode="widthFix" src="{{promotionImageUrl}}" wx:if="{{promotionImageUrl}}"></image>
+                    <text class="promotion-text ellipsis" wx:if="{{promotionText}}">{{promotionText}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>

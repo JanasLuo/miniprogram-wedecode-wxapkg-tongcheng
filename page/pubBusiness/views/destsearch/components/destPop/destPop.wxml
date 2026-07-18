@@ -1,0 +1,9 @@
+<view class="dest-pop-wrap" id="dest-pop-wrap" wx:if="{{isShow}}">
+    <view bindtap="close" class="dest-pop-mask" style="opacity: {{isAnimate?'1':'0'}}"></view>
+    <view class="dest-pop-content {{isAnimate?'show':''}}" id="dest-pop-content">
+        <view bindtap="close" class="close-icon-wrap">
+            <image class="close-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1AVJX5rdXBS.png"></image>
+        </view>
+        <destHome bind:selectDest="onSelectDest" pageOptions="{{pageOptions}}"></destHome>
+    </view>
+</view>

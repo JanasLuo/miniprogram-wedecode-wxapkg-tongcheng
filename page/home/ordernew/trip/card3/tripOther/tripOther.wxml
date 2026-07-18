@@ -1,0 +1,50 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<view>
+    <view class="trip-train">
+        <view class="order-card-wrap card-shadow other-card">
+            <view class="trip-tag flc" wx:if="{{order.tags&&order.tags.length}}">
+                <text class="fs18" style="color: #FF5346">*</text>
+                <template is="card-tags2" data="{{tags:order.tags}}"></template>
+            </view>
+            <view catchtap="cardStateClick" class="card-wrap">
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1Dbh3F9ydtC.png" wx:if="{{order.projectTag=='jingqu'}}"></image>
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1DbbAfqqrSg.png" wx:elif="{{order.projectTag=='yanchu'}}"></image>
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1DbjlllDxlK.png" wx:else></image>
+                <view class="order-card-pad ticket-info flc fc6 fs30">
+                    <view class="ticket-icon">
+                        <view class="project-tag no-shrink" style="background: url({{order.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                    </view>
+                    <view class="flc fill-grow">
+                        <view class="ticket-check fs28 fc0">{{order.projectTypeName||order.projectName}}</view>
+                        <view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                    <view catchtap="cardStateClick" class="ticket-state flc no-shrink" data-type="text" wx:if="{{order.orderText}}">
+                        <view class="state-doc no-shrink text-ellipsis fs24 fc9">{{order.orderText}}</view>
+                    </view>
+                </view>
+                <view style="padding: 0 30rpx">
+                    <template is="card-tips2" data="{order.reminderInfo}"></template>
+                </view>
+                <view class="dec-title fs32 fc0 fb text-ellipsis-2" wx:if="{{order.projectTag!='yanchu'}}">{{order.projectName||''}}</view>
+                <view class="order-card-pad part-padding">
+                    <view class="noFlex dec-left">
+                        <view class="dec-title-yc fs28 fc0 fb text-ellipsis-2" wx:if="{{order.projectTag=='yanchu'}}">{{order.projectName||''}}</view>
+                        <view class="desc-tip fs24 fc0 text-ellipsis" wx:for="{{exd.commonContextList}}" wx:key="index">
+                            <text class="fs24 fc9">{{item.titleText}}</text>
+                            <text class="fs24 fc0">{{item.contextText}}</text>
+                        </view>
+                    </view>
+                    <view class="no-shrink" wx:if="{{order.imageUrl}}">
+                        <image class="dec-right {{order.projectTag=='yanchu'?'yc-img':''}}" mode="aspectFill" src="{{order.imageUrl}}"></image>
+                    </view>
+                </view>
+            </view>
+            <template is="card-btns2" data="{{btns:buttonList}}"></template>
+            <view class="state-btns-div" wx:if="{{!buttonList||!buttonList.length}}"></view>
+        </view>
+        <template is="card-progress2" data="{{pack:packProgress,crossList:crossList,city:order.destinationCity.cityName}}"></template>
+    </view>
+</view>

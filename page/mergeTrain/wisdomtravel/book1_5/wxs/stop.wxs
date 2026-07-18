@@ -1,0 +1,24 @@
+var intMToHM = (function(a) {
+  var o = a % 60;
+  return (o > 0 ? (a - o) / 60 == 0 ? o + "m" : (a - o) / 60 + "h" + (o ? o + "m" : "") : 0 == o ? a / 60 + "h" : void(0))
+});
+var nameDeal = (function(a, o, s) {
+  var n = a;
+  return (a && a.length > o && (n = a.substring(0, s) + "..."), n)
+});
+var hStopDataDeal = (function(a) {
+  var o = [];
+  return (a.forEach((function(a) {
+    o.push("经停:" + a.stopCity.cityName)
+  })), o)
+});
+var vStopDataDeal = (function(a) {
+  var o = [];
+  return (1 == a.length ? o = a[(0)].sbp != a[(0)].sop ? [a[(0)].son + " " + nameDeal(a[(0)].san, 12, 11) + " 停留 " + intMToHM(a[(0)].sd), (a[(0)].sop ? "到达：" + a[(0)].sop : "") + " " + (a[(0)].sbp ? "出发：" + a[(0)].sbp : "")] : [a[(0)].son + " " + nameDeal(a[(0)].san, a[(0)].sop ? 12 : 11, a[(0)].sop ? 11 : 10) + " " + (a[(0)].sop || "") + " 停留 " + intMToHM(a[(0)].sd)] : a.forEach((function(a) {
+    a.sbp != a.sop ? (o.push(a.son + " " + nameDeal(a.san, 12, 11) + " 停留 " + intMToHM(a.sd)), o.push((a.sop ? "到达：" + a.sop : "") + " " + (a.sbp ? "出发：" + a.sbp : ""))) : o.push(a.son + " " + nameDeal(a.san, a.sop ? 12 : 11, a.sop ? 11 : 10) + " " + (a.sop || "") + " 停留 " + intMToHM(a.sd))
+  })), o)
+});
+module.exports = ({
+  hStopDataDeal: hStopDataDeal,
+  vStopDataDeal: vStopDataDeal,
+});

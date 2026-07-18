@@ -1,0 +1,11 @@
+<view class="business-area">
+    <view class="business-area-title">当地热门住宿区域</view>
+    <eventTrack selector=".list-page >>> .{{itemClass}}" trackData="100624">
+        <view class="business-area-list">
+            <view bind:tap="handleToHotelList" class="business-area-item {{itemClass}}" data-track="{{({_key:item.hotelBusinessName,listIndex:listIndex,listType:listType,index:index,id:item.hotelBusinessId,name:item.hotelBusinessName})}}" data-url="{{item.url}}" mark:trackId="100625" style="background-image:url({{item.imageUrl}})" wx:for="{{list}}" wx:key="index">
+                <text class="item-name">{{item.hotelBusinessName}}</text>
+                <text class="item-rate ellipsis">{{item.hotelCheckInRate}}</text>
+            </view>
+        </view>
+    </eventTrack>
+</view>

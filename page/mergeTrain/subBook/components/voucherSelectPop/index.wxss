@@ -1,0 +1,3 @@
+@import "../../page/traincommon/style/common.wxss";
+
+@import "../../page/mergeTrain/subBook/components/voucher/index.wxss";

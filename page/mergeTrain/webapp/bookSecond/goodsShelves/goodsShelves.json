@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"skuDesc":"/page/mergeTrain/webapp/component/skuDesc/skuDesc","popMask":"/page/traincommon/component/popMask/popMask","seatsBox":"./seatsBox/seatsBox","scrollTips":"./scrollTips/scrollTips","selectSeat":"../../bookFirst/kp/selectSeat/selectSeat","sellGood":"../sellGood/sellGood"}}

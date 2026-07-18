@@ -1,0 +1,63 @@
+<import src="./page/pubBusiness/components/poiDialog/poiDialog.wxml"></import>
+<template is="loadding" data="{{loadingShow:loading}}"></template>
+<author id="__PrivacyAuthorization"></author>
+<view class="main {{'pstate'+pageState}}" wx:if="{{!loading}}">
+    <view class="header {{'pstate'+pageState}}">
+        <image src="{{coverImg}}"></image>
+        <view class="descblock">
+            <text class="title">{{title}}</text>
+            <text class="price">{{price}}</text>
+        </view>
+    </view>
+    <view class="body">
+        <view class="warnblock" wx:if="{{pageState!=5}}">
+            <text class="red">*</text>
+            <text class="bi">为了保障礼品卡账户资金安全，需要认证您的实名信息</text>
+        </view>
+        <view class="realname infoblock" wx:if="{{pageState==0||pageState==2}}">
+            <text class="title">实名信息：</text>
+            <text class="infocontent">未认证</text>
+            <view bindtap="gotoReal" class="opbutton">开始认证</view>
+        </view>
+        <view class="idcardinfo infoblock" wx:if="{{pageState==1||pageState==4}}">
+            <text class="title">身份证：</text>
+            <text class="infocontent done">{{realNameInfo.idcard}}</text>
+        </view>
+        <view class="unameinfo infoblock" wx:if="{{pageState==1||pageState==4}}">
+            <text class="title">姓名：</text>
+            <text class="infocontent done">{{realNameInfo.name}}</text>
+        </view>
+        <view class="ubind infoblock" wx:if="{{pageState==0||pageState==1}}">
+            <text class="title">手机号：</text>
+            <text class="infocontent">未绑定</text>
+            <label>
+                <view class="opbutton">开始绑定</view>
+                <button bindgetphonenumber="ongetphonenumber" formType="submit" openType="getPhoneNumber"></button>
+            </label>
+        </view>
+        <view class="ubindinfo infoblock" wx:if="{{pageState==2||pageState==4}}">
+            <text class="title">手机号：</text>
+            <text class="infocontent done">{{bindInfo.mobile}}</text>
+            <view bindtap="goChangeMobile" class="opbutton">修改手机号</view>
+        </view>
+        <view class="successinfo" wx:if="{{pageState==5}}">
+            <view class="success">
+                <image src="https://file.40017.cn/touchweixinqq/wxapp/img/common/hook.png"></image>
+                <text>充值成功</text>
+            </view>
+            <text class="successdesc">你的初始服务密码为实名认证的身份证后六位</text>
+            <text class="successdesc2">快去下单开始享受你的旅行吧~</text>
+        </view>
+        <view class="zhangcheng" wx:if="{{pageState!=5}}">
+            <checkbox-group bindchange="checkboxChange">
+                <label class="checkbox">
+                    <checkbox checked="{{checkClause}}" value="check_clause"></checkbox>
+                    <text>已阅读章程并接受所有条款</text>
+                    <text catchtap="showclause" class="hightlight">《礼品卡章程》</text>
+                </label>
+            </checkbox-group>
+        </view>
+        <view catchtap="gotorecivecard" class="btbutton {{(pageState!=4||!checkClause)&&'notcando'}}" wx:if="{{pageState!=5}}">立即充值</view>
+        <view catchtap="gotoUseCard" class="btbutton" wx:if="{{pageState==5}}">去使用</view>
+    </view>
+</view>

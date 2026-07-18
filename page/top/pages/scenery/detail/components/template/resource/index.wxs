@@ -1,0 +1,18 @@
+var includes = (function(e, r) {
+  return (-1 !== e.indexOf(r))
+});
+var renderSelectDate = (function(e) {
+  if (e && "" !== e) {
+    var r = e.split("-");
+    if (r.length > 1) {
+      var n = parseInt(r[(1)]);
+      var t = parseInt(r[(2)]);
+      return ("订" + n + "月" + t + "日")
+    }
+  };
+  return ("")
+});
+module.exports = ({
+  includes: includes,
+  renderSelectDate: renderSelectDate,
+});

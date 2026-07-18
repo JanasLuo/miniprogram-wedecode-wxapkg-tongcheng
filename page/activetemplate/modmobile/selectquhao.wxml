@@ -1,0 +1,71 @@
+<scroll-view class="quhaoselect" scrollIntoView="{{scrolleter}}" scrollX="{{false}}" scrollY="{{true}}">
+    <view class="content">
+        <view class="current" id="letter_current" wx:if="{{showCurrent}}">
+            <text class="title">当前选择</text>
+            <view bindtap="checkquhao" class="countryitem contentcheck" data-name="{{currentname}}" data-quhao="{{currentquhao}}">
+                <text class="countryname">{{currentname}}</text>
+                <text class="quhao">+{{currentquhao}}</text>
+            </view>
+        </view>
+        <view class="hotarea" id="letter_hot">
+            <text class="title" data-val="热门">热门国家/地区</text>
+            <view bindtap="checkquhao" class="countryitem" data-name="中国大陆" data-quhao="86">
+                <text class="countryname">中国大陆</text>
+                <text class="quhao">+86</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="中国台湾" data-quhao="886">
+                <text class="countryname">中国台湾</text>
+                <text class="quhao">+886</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="中国香港" data-quhao="852">
+                <text class="countryname">中国香港</text>
+                <text class="quhao">+852</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="中国澳门" data-quhao="853">
+                <text class="countryname">中国澳门</text>
+                <text class="quhao">+853</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="日本" data-quhao="81">
+                <text class="countryname">日本</text>
+                <text class="quhao">+81</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="韩国" data-quhao="82">
+                <text class="countryname">韩国</text>
+                <text class="quhao">+82</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="泰国" data-quhao="66">
+                <text class="countryname">泰国</text>
+                <text class="quhao">+66</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="美国" data-quhao="6">
+                <text class="countryname">美国</text>
+                <text class="quhao">+6</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="英国" data-quhao="44">
+                <text class="countryname">英国</text>
+                <text class="quhao">+44</text>
+            </view>
+            <view bindtap="checkquhao" class="countryitem" data-name="加拿大" data-quhao="1">
+                <text class="countryname">加拿大</text>
+                <text class="quhao">+1</text>
+            </view>
+        </view>
+        <view class="letterselect">
+            <view class="letter" id="letter_{{item.Letter}}" wx:for="{{letters}}">
+                <text class="title">{{item.Letter}}</text>
+                <view class="letterlist">
+                    <view bindtap="checkquhao" class="countryitem" data-name="{{quhaoitem.NameShort}}" data-quhao="{{quhaoitem.CountryCode}}" wx:for="{{item.List}}" wx:for-item="quhaoitem">
+                        <text class="countryname">{{quhaoitem.NameShort}}</text>
+                        <text class="quhao">+{{quhaoitem.CountryCode}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view catchtouchend="swipeRight" catchtouchmove="swipeRight" catchtouchstart="swipeRight" class="right_box {{isSwipe&&'select'}}">
+        <view data-letter="{{item}}" style="height: {{100/rightLetters.length}}%" wx:for="{{rightLetters}}" wx:key="item">
+            <text>{{item}}</text>
+        </view>
+    </view>
+    <view class="showletter" wx:if="{{isCurrentLetterShow}}">{{currentLetterShow}}</view>
+</scroll-view>

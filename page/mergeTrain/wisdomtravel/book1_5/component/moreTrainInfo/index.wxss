@@ -1,0 +1,149 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/common.wxss";
+
+.segment-d .buy-more-wrap {
+    background: unset;
+    flex: 0 0 94rpx;
+    position: relative
+}
+
+.buy-more-wrap.margin-left {
+    margin-left: 25rpx;
+    margin-right: 0
+}
+
+.buy-more-wrap.margin-right {
+    margin-left: 0;
+    margin-right: 25rpx
+}
+
+.line-wrap {
+    flex: 0 0 158rpx
+}
+
+.segment-d .place {
+    flex: 0 0 118rpx
+}
+
+.segment-d .place,.segment-d .place .port,.segment-d .place .time {
+    width: 118rpx
+}
+
+.center-dash-line {
+    border-bottom: 4rpx dashed #e6e6e6;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 94rpx
+}
+
+.line-wrap .new-stop {
+    padding: 0
+}
+
+.buy-more-wrap .buy-more-text {
+    top: -39rpx
+}
+
+.segment-d .place .time.more-time {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 600;
+    text-align: center
+}
+
+.segment-d .place .more-port {
+    padding-top: 11rpx
+}
+
+.more-flight-info-name {
+    color: #999;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 20rpx;
+    font-weight: 400
+}
+
+.segment-d .more-place,.segment-d .more-place .port,.segment-d .more-place .time {
+    width: 100rpx
+}
+
+.segment-d .more-place {
+    flex: 0 0 100rpx
+}
+
+.segment-d .place,.segment-d .place .port,.segment-d .place .time {
+    width: 122rpx
+}
+
+.cross-day {
+    white-space: nowrap
+}
+
+.bottom-text {
+    background: #fafafa;
+    border-radius: 12rpx;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx;
+    margin-top: 12rpx;
+    padding: 20rpx 0;
+    position: relative;
+    text-align: center
+}
+
+.bottom-text::before {
+    background: #fafafa;
+    border-radius: 4rpx;
+    content: "";
+    height: 30rpx;
+    position: absolute;
+    top: -8rpx;
+    transform: rotate(45deg);
+    width: 30rpx
+}
+
+.front::before {
+    left: 137rpx
+}
+
+.back::before {
+    right: 137rpx
+}
+
+.more-place-box {
+    margin-top: 16rpx;
+    width: 100rpx
+}
+
+.more-place-box.text-right {
+    text-align: right
+}
+
+.more-place-box .more-time {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.more-place-box .more-port {
+    color: #999;
+    font-size: 20rpx;
+    font-weight: 400;
+    line-height: 28rpx;
+    margin-top: 12rpx
+}
+
+.journey-tip_tg {
+    display: flex;
+    font-size: 24rpx;
+    margin-bottom: -14rpx;
+    margin-top: 16rpx
+}
+
+.journey-tip_tg .journey-position {
+    font-weight: 600;
+    margin-right: 20rpx;
+    padding-left: 0
+}

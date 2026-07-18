@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"header-navbar":"../../../../../components/navBar/index","header-search":"./search/index","header-tab":"./tab/index","filter":"../filter/index"}}

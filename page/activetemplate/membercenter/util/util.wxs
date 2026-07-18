@@ -1,0 +1,6 @@
+function styleComemberBg(e) {
+  return (e.cardLeftColor && e.nativeRecom ? "background: linear-gradient(to bottom, " + e.cardLeftColor + " 35%, white 70%, white 100%);" : e.cardLeftColor && !e.nativeRecom ? "background: linear-gradient(to bottom, " + e.cardLeftColor + " 35%, white 70%, white 100%);" : "")
+};
+module.exports = ({
+  styleComemberBg: styleComemberBg,
+});

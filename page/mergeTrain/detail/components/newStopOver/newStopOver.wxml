@@ -1,0 +1,43 @@
+<popMask id="newStopOverPop">
+    <view slot="head">
+        <view class="stop-over-tip">具体以列车实际运行情况为准，请及时关注车站广播</view>
+        <view class="stop-over-title flex">
+            <span>站名</span>
+            <span>到达</span>
+            <span>发车</span>
+            <span>停留</span>
+            <span>正晚点</span>
+        </view>
+    </view>
+    <view class="line-list">
+        <view class="stop-over-list {{item.curClass}} {{item.buyMore&&item.buyMore.open&&'buy-more-list'}} {{item.changeTrainCode&&'stop-over-change'}}" id="{{item.tid}}" wx:for="{{stopOverData}}" wx:key="item">
+            <view bindtap="openBuyMore" class="stop-over-item flex" data-type="{{item.buyMore}}">
+                <span class="{{item.buyMore&&'buy-more-station'}}">{{item.station}}<i class="buy-more-tag thin-border-all" wx:if="{{item.buyMore}}">{{item.buyMore.tickets.recommendedSeat.seats==21?'有票':item.buyMore.tickets.recommendedSeat.seats+'张'}}</i>
+                </span>
+                <span class="stop-arrive">{{item.arriveTime}}<i class="stop-cross-day" wx:if="{{item.acrossDay}}">+{{item.acrossDayNum}}</i>
+                </span>
+                <span>{{item.startTime}}</span>
+                <span>{{item.stopTime}}</span>
+                <span>
+                    <rich-text nodes="{{item.info}}"></rich-text>
+                </span>
+            </view>
+            <view class="stop-train-change flex v-flex-center" wx:if="{{item.changeTrainCode}}">
+                <image class="stop-tip-icon" src="https://file.40017.cn/trainwechat/product/img/icon-stopover-tip.png"></image>
+                <view class="flex1">列车自当前车站车次号变更为{{item.changeTrainCode}}</view>
+            </view>
+            <view class="flex v-flex-center buy-more" wx:if="{{item.buyMore&&item.buyMore.open}}">
+                <view class="flex1">
+                    <view class="buy-more-tip">往{{item.buyMore.tickets.recommendedSeat.flag==3?'前':'后'}}多买{{item.buyMore.tickets.recommendedSeat.diffSequence}}站，多付¥{{item.buyMore.tickets.recommendedSeat.payMoreMoney}}</view>
+                    <view class="buy-more-item">
+                        <span wx:if="{{item.buyMore.tickets.recommendedSeat.flag==3}}">{{item.buyMore.tickets.recommendedSeat.maxToStation}}-{{item.buyMore.toStation}}</span>
+                        <span wx:elif="{{item.buyMore.tickets.recommendedSeat.flag==2}}">{{item.buyMore.fromStation}}-{{item.buyMore.tickets.recommendedSeat.maxToStation}}</span>
+                        <span class="buy-more-seat">{{item.buyMore.tickets.recommendedSeat.seatName}}</span>
+                        <span>¥{{item.buyMore.tickets.recommendedSeat.price}}</span>
+                    </view>
+                </view>
+                <view catchtap="goBuyMore" class="buy-more-btn thin-border-all" data-type="{{item.buyMore}}">预订</view>
+            </view>
+        </view>
+    </view>
+</popMask>

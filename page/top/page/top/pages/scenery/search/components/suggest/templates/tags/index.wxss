@@ -1,0 +1,30 @@
+.search-suggest-tags {
+    color: #666;
+    font-size: 24rpx;
+    height: 24rpx;
+    line-height: 24rpx;
+    margin-top: 12rpx;
+    overflow: hidden
+}
+
+.suggest-tags-item {
+    flex-shrink: 0;
+    margin-bottom: 20rpx;
+    margin-right: 8rpx
+}
+
+.suggest-tags-item.more {
+    padding-left: 8rpx;
+    position: relative
+}
+
+.with-divider::before {
+    background-color: #ddd;
+    content: "";
+    height: 20rpx;
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1rpx
+}

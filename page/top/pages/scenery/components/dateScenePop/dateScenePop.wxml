@@ -1,0 +1,257 @@
+<popup-base bind:afterleave="afterleave" bind:close="clickClose" visible="{{sceneInfoPopVisible}}">
+    <view class="all-content">
+        <view class="skeleton-content" wx:if="{{visiableSkeleton}}">
+            <image alt="" class="skeleton-content-image" src="https://file.40017.cn/img140017cnproduct/2023/mini/skeleton_pop.png"></image>
+        </view>
+        <eventTrack trackData="{{[ 100162,{...sceneTicketsData,planResource:mountInfo.planResource,recommendInfos:mountInfo.recommendInfoVos} ]}}" wx:else>
+            <view style="display: flex;flex-direction: column;height: 70vh">
+                <view class="content-top" style="flex: none">
+                    <view class="title-box mount-title-box">
+                        <text>{{productName}}</text>
+                        <image bindtap="clickClose" class="close" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></image>
+                    </view>
+                    <view bindtap="openPeoplePop" class="age-tips" data-limitConditionsDes="{{mountInfo.limitCondition}}" wx:if="{{mountInfo.limitDes}}">
+                        <text class="age-tips-text">{{mountInfo.limitDes}}</text>
+                        <image class="age-tips-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_consumer_tips.png"></image>
+                    </view>
+                    <view class="mount-book-hint" style="height:{{selectRecommendType===1&&(!bookNoticeInfos||selectDateItem&&!selectDateItem.recommendInfo&&!selectedPriceInfo.selectPriceInfo||recommendInfoList.length&&!selectRecommendId)?60:0}}rpx;opacity: {{selectRecommendType===1&&(!bookNoticeInfos||selectDateItem&&!selectDateItem.recommendInfo&&!selectedPriceInfo.selectPriceInfo||recommendInfoList.length&&!selectRecommendId)?1:0}}">
+                        <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/1215/orderscene_hint_icon.png"></image>
+                        <view>{{popTips}}</view>
+                    </view>
+                    <view style="width: 100%;height: 2rpx" wx:if="{{selectRecommendType===1&&(!bookNoticeInfos||selectDateItem&&!selectDateItem.recommendInfo&&!selectedPriceInfo.selectPriceInfo||recommendInfoList.length&&!selectRecommendId)}}"></view>
+                </view>
+                <view class="content-scroll">
+                    <scroll-view scrollY scrollIntoView="{{dateSceneLocation}}" scrollWithAnimation="{{true}}" style="height:{{scrollHeight?scrollHeight+'px':'fit-content'}}">
+                        <view class="mount-people" id="consumer-location" wx:if="{{allConsumers.length>1}}">
+                            <view class="choose-title-line">
+                                <text class="choose-title">使用人群</text>
+                                <view class="choose-title-tips {{tipsAnimation==='consumer'?'animation':''}}" wx:if="{{!selectConsumerId}}">请选择使用人群</view>
+                            </view>
+                            <view class="choose-all-content">
+                                <view bindtap="chooseConsumer" class="choose-item {{item.consumerId==selectConsumerId?'active':''}}" data-consumer="{{item}}" data-consumerId="{{item.consumerId}}" data-index="{{index}}" wx:for="{{allConsumers}}" wx:key="index">{{item.consumerName}}</view>
+                            </view>
+                        </view>
+                        <view id="date-location" style="padding: 0 30rpx;padding-top:{{allConsumers.length>1?30:20}}rpx">
+                            <view class="choose-title-line">
+                                <text class="choose-title">使用日期<text wx:if="{{countryId!==1}}">(当地时间)</text>
+                                </text>
+                                <view class="choose-title-tips {{tipsAnimation==='date'?'animation':''}}" wx:if="{{!selectDate&&selectConsumerId}}">请选择使用日期</view>
+                            </view>
+                            <view style="margin: 0 -30rpx">
+                                <priceCalendar bind:handleDateListClick="selectDateFn" bind:showCalendarPop="handleCalendarVisible(true)" calendarDes="{{subscribeObj}}" countryId="{{countryId}}" holidayDesc="{{holidaySettings}}" id="PriceCalendarScroll" isLowestPrice="{{isMultiAttr&&(!selectedPriceInfo||!selectedPriceInfo.selectPriceInfo)}}" isMultiAttr="{{isMultiAttr}}" isSelectedAll="{{isSelectedAll}}" priceList="{{priceList}}" selectedDate="{{selectDate}}"></priceCalendar>
+                            </view>
+                            <block wx:if="{{subscribeObj}}">
+                                <view class="subscribe-content" wx:if="{{selectDateItem&&selectDateItem.uncertainTravelDay===1001||selectDateItem.uncertainTravelDay===1002}}">
+                                    <view class="subscribe-content-icon">{{selectDateItem.uncertainTravelDay===1001?'提示':subscribeObj.bookingBtnTxt}}</view>
+                                    <text>{{selectDateItem.uncertainTravelDay===1001?subscribeObj.uncertainRemindTxt:subscribeObj.uncertainBookTxt}}</text>
+                                </view>
+                                <view class="subscribe-content" wx:if="{{selectDateItem&&selectDateItem.precastType===1||selectPricePolicy.precastPrice===1}}">
+                                    <view class="subscribe-content-icon">{{subscribeObj.bookingBtnTxt}}</view>
+                                    <text>{{subscribeObj.bookingGrabbingTxt}}</text>
+                                </view>
+                                <view class="subscribe-content" wx:elif="{{selectDateItem&&selectDateItem.allStandByDay===1}}">
+                                    <view class="subscribe-content-icon">{{subscribeObj.standByBtnTxt}}</view>
+                                    <text>{{subscribeObj.standByDescTxt}}</text>
+                                </view>
+                            </block>
+                        </view>
+                        <view style="padding-bottom:{{recommendInfoList.length?0:20}}rpx">
+                            <view id="scene-location-{{index}}" style="padding: 0 30rpx;padding-top: 30rpx" wx:for="{{showSceneList}}" wx:key="index">
+                                <view class="choose-title-line">
+                                    <view class="choose-title">{{item.contentTypeName}}</view>
+                                    <view class="choose-title-tips" wx:if="{{selectDate&&selectConsumerId&&!item.areaSelected}}">请选择{{item.contentTypeName}}</view>
+                                    <block wx:if="{{index==selectedPriceInfo.sceneInfoVoList.length-1}}">
+                                        <block wx:if="{{outShowInfo}}">
+                                            <view class="choose-title-tips" wx:if="{{outShowInfo.content&&selectedPriceInfo.selectPriceInfo&&selectedPriceInfo.selectPriceInfo.outSceneStockShowMap&&selectedPriceInfo.selectPriceInfo.outSceneStockShowMap[outShowInfo.content]&&selectedPriceInfo.selectPriceInfo.outSceneStockShowMap[outShowInfo.content].stockDesc}}">{{selectedPriceInfo.selectPriceInfo.outSceneStockShowMap[outShowInfo.content].stockDesc}}</view>
+                                        </block>
+                                        <block wx:elif="{{stockType===1}}">
+                                            <view class="choose-title-tips" wx:if="{{index===0&&selectedPriceInfo.selectPriceInfo&&selectedPriceInfo.selectPriceInfo.stockShowDesc}}">{{selectedPriceInfo.selectPriceInfo.stockShowDesc}}</view>
+                                        </block>
+                                    </block>
+                                </view>
+                                <view class="choose-all-content">
+                                    <view bindtap="selectInnerShowings" class="choose-item {{scene.isSelected?'active':''}} {{utils.includes(scene.content,'br')?'html':''}} {{scene.isDisable||scene.needOutShowInfo===1&&scene.leftStockCount===0||scene.grayPlacement===1?'disabled':''}}" data-idx="{{index}}" data-item="{{scene}}" data-subidx="{{sindex}}" data-track="{{({title:item.contentTypeName,click:scene.content,extraType:scene.standBySession,hasImage:item.showUrl})}}" mark:trackId="100172" wx:for="{{item.sceneInfos}}" wx:for-index="sindex" wx:for-item="scene" wx:key="sindex">
+                                        <rich-text nodes="{{scene.content}}"></rich-text>
+                                        <block wx:if="{{utils.includes(scene.content,'br')}}">
+                                            <image class="choose-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_data_scene_selected.png" wx:if="{{scene.isSelected}}"></image>
+                                            <image class="choose-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_data_scene_unselected.png" wx:else></image>
+                                        </block>
+                                        <view class="choose-item-tips" wx:if="{{selectStandByType===2&&subscribeObj&&(sceneStandByType===1&&scene.standBySession||sceneStandByType===2&&hasSelectedStandBy&&index===showSceneList.length-1&&scene.isSelected)}}">{{subscribeObj.standByBtnTxt}}</view>
+                                        <view class="choose-item-tips" wx:elif="{{scene.recommendContent&&scene.recommendContent!==''}}">
+                                            <image class="tips-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_scene_recommend.png"></image>
+                                            <view class="tips-text">{{scene.recommendContent}}</view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <image bind:tap="handlePreview" class="scene-img" data-item="{{item}}" mode="widthFix" src="{{item.showUrl}}" wx:if="{{item.showUrl}}"></image>
+                            </view>
+                            <view style="margin: 0 30rpx" wx:if="{{subscribeObj}}">
+                                <view class="subscribe-content" wx:if="{{selectStandByType===2&&(hasSelectedStandBy||hasSelectedStandByScene)}}">
+                                    <view class="subscribe-content-icon">{{subscribeObj.standByBtnTxt}}</view>
+                                    <text>{{subscribeObj.standByDescTxt}}</text>
+                                </view>
+                            </view>
+                        </view>
+                        <view id="recommend-location" style="padding: 30rpx" wx:if="{{recommendInfoList.length}}">
+                            <view class="choose-title-line">
+                                <text class="choose-title">{{hasRecommendDayTrip?'推荐套餐':'以下产品均符合要求，请选择'}}</text>
+                                <block wx:if="{{!(mountInfo&&mountInfo.allSceneInfos&&mountInfo.allSceneInfos.showList&&mountInfo.allSceneInfos.showList.length)}}">
+                                    <view class="choose-title-tips {{tipsAnimation==='recommend'?'animation':''}}" wx:if="{{selectDate&&!selectRecommendId}}">请选择{{hasRecommendDayTrip?'套餐':''}}</view>
+                                </block>
+                                <block wx:else>
+                                    <view class="choose-title-tips {{tipsAnimation==='recommend'?'animation':''}}" wx:if="{{selectedPriceInfo.selectPriceInfo&&!selectRecommendId}}">请选择{{hasRecommendDayTrip?'套餐':''}}</view>
+                                </block>
+                            </view>
+                            <view style="margin: 0 -30rpx">
+                                <scroll-view enableFlex enhanced scrollWithAnimation scrollX class="recommend-scroll" scrollLeft="{{recommendScrollLeft}}" showScrollbar="{{false}}">
+                                    <block wx:if="{{hasRecommendDayTrip}}">
+                                        <view bindtap="selectRecommend" class="recommend-item {{item.status===2?'disabled':''}} {{selectRecommendId&&item.ticketId===selectRecommendId?'selected':''}} {{recommendInfoList.length===2?item.typeId===1?'full-left':'full-right':''}} {{recommendInfoList.length>2?item.typeId===1?'mp-item':'daytrip-item':''}}" data-item="{{item}}" wx:for="{{recommendInfoList}}" wx:key="ticketId">
+                                            <view class="recommend-top">
+                                                <view class="recommend-item-name">{{item.titleName}}</view>
+                                                <view class="recommend-top-tips" wx:if="{{item.status!==2&&item.subTitleName}}">
+                                                    <image class="recommend-tips-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_recommend_title_icon_green.png" wx:if="{{item.subTitleNameType===1||item.subTitleNameType===2}}"></image>
+                                                    <image class="recommend-tips-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_recommend_title_icon.png" wx:else></image>
+                                                    <view class="recommend-tips {{item.subTitleNameType===1||item.subTitleNameType===2?'green':''}}">{{item.subTitleName}}</view>
+                                                </view>
+                                            </view>
+                                            <view class="recommend-divider"></view>
+                                            <view class="recommend-item-price font-tc-currency">
+                                                <text style="font-size: 28rpx" wx:if="{{item.freeTicket}}">免费</text>
+                                                <block wx:else>¥{{item.focusPrice}}</block>
+                                            </view>
+                                            <view class="recommend-labels">
+                                                <view class="recommend-label-item" wx:for="{{item.labelList}}" wx:for-item="label" wx:key="index">{{label.labelName}}</view>
+                                            </view>
+                                            <view class="recommend-infos">
+                                                <view class="recommend-info-item" wx:for="{{item.highLightInfoVos}}" wx:for-item="info" wx:key="index">
+                                                    <image class="info-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_green_mark.png" wx:if="{{info.hasOrNo&&item.status!==2}}"></image>
+                                                    <image class="info-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_select_black.png" wx:elif="{{info.hasOrNo&&item.status===2}}"></image>
+                                                    <image class="info-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_no_mark.png" wx:elif="{{!info.hasOrNo&&item.status!==2}}"></image>
+                                                    <image class="info-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_unselect_black.png" wx:elif="{{!info.hasOrNo&&item.status==2}}"></image>
+                                                    <view class="info-item-txt">{{info.hasOrNo?info.desc:info.name}}</view>
+                                                </view>
+                                            </view>
+                                            <block wx:if="{{item.status===2}}">
+                                                <image class="disabled-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_disable_not_sale.png" wx:if="{{item.grayType===2}}"></image>
+                                                <image class="disabled-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_disable_sold_out.png" wx:else></image>
+                                            </block>
+                                        </view>
+                                    </block>
+                                    <block wx:else>
+                                        <view bindtap="selectRecommend" class="recommend-item {{item.status===2?'disabled':''}} {{selectRecommendId&&item.ticketId===selectRecommendId?'selected':''}} {{recommendInfoList.length===2?'full-half':''}} {{recommendInfoList.length>2?'mp-item mp':''}}" data-item="{{item}}" wx:for="{{recommendInfoList}}" wx:key="ticketId">
+                                            <view class="recommend-top">
+                                                <view class="recommend-item-price font-tc-currency">
+                                                    <text style="font-size: 28rpx" wx:if="{{item.freeTicket}}">免费</text>
+                                                    <block wx:else>¥{{item.focusPrice}}</block>
+                                                </view>
+                                                <view class="recommend-top-tips" wx:if="{{item.status!==2&&item.subTitleName}}">
+                                                    <image class="recommend-tips-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_recommend_title_icon_green.png" wx:if="{{item.subTitleNameType===1||item.subTitleNameType===2}}"></image>
+                                                    <image class="recommend-tips-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_recommend_title_icon.png" wx:else></image>
+                                                    <view class="recommend-tips {{item.subTitleNameType===1||item.subTitleNameType===2?'green':''}}">{{item.subTitleName}}</view>
+                                                </view>
+                                            </view>
+                                            <view class="recommend-divider-mp"></view>
+                                            <view class="recommend-infos">
+                                                <view class="recommend-info-item" wx:if="{{info.hasOrNo}}" wx:for="{{item.highLightInfoVos}}" wx:for-item="info" wx:key="index">
+                                                    <view class="info-item-point">·</view>
+                                                    <view class="info-item-txt">{{info.desc}}</view>
+                                                </view>
+                                            </view>
+                                            <block wx:if="{{item.status===2}}">
+                                                <image class="disabled-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_disable_not_sale.png" wx:if="{{item.greyType===2}}"></image>
+                                                <image class="disabled-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_disable_sold_out.png" wx:else></image>
+                                            </block>
+                                        </view>
+                                    </block>
+                                    <view style="width: 20rpx;height: 20rpx;flex-shrink: 0"></view>
+                                </scroll-view>
+                            </view>
+                        </view>
+                    </scroll-view>
+                </view>
+                <view class="content-bottom">
+                    <view bindtap="handleBookNoice" class="book-info-bg" style="height:{{selectRecommendType===2||bookNoticeInfos&&(selectDateItem&&!selectDateItem.recommendInfo&&selectedPriceInfo.selectPriceInfo||selectRecommendInfo&&selectRecommendInfo.typeId===1)&&!(recommendInfoList.length&&!selectRecommendId)?selectRecommendType===2&&selectRecommendInfo&&selectRecommendInfo.jumpInfo&&selectRecommendInfo.jumpInfo.reservationType?98:60:0}}rpx;opacity:{{selectRecommendType===2||bookNoticeInfos&&(selectDateItem&&!selectDateItem.recommendInfo&&selectedPriceInfo.selectPriceInfo||selectRecommendInfo&&selectRecommendInfo.typeId===1)&&!(recommendInfoList.length&&!selectRecommendId)?1:0}}">
+                        <view style="width: 18rpx;height: 18rpx"></view>
+                        <view class="book-info">
+                            <view wx:if="{{selectRecommendType===1}}">
+                                <view class="tags" wx:if="{{bookNoticeInfos}}">
+                                    <block wx:if="{{selectedPriceInfo.selectPriceInfo.productMode===23241}}">
+                                        <block wx:if="{{bookNoticeInfos.CouponRefundDes}}">{{bookNoticeInfos.CouponRefundDes}}<view class="line"></view>
+                                        </block>
+                                        <block wx:if="{{bookNoticeInfos.CouponPolicyBookDescription}}">{{bookNoticeInfos.CouponPolicyBookDescription.needChangeTicket==0?'无需换票':'需换票'}}</block>
+                                    </block>
+                                    <block wx:else>
+                                        <block wx:if="{{bookNoticeInfos.refundRuleInfo}}">{{bookNoticeInfos.refundRuleInfo.refundType==0?'不可退':bookNoticeInfos.refundRuleInfo.refundType==1?'随时退':'有条件退'}}</block>
+                                        <block wx:if="{{bookNoticeInfos.enterVo&&bookNoticeInfos.enterVo.enterType!=2}}">
+                                            <view class="line"></view>{{bookNoticeInfos.enterVo.enterTypeName}}</block>
+                                    </block>
+                                    <block wx:if="{{bookNoticeInfos.bookShowDes&&bookNoticeInfos.bookShowDes.length}}">
+                                        <view class="line"></view>
+                                        <view class="show-book-des" wx:if="{{item.des}}" wx:for="{{bookNoticeInfos.bookShowDes}}" wx:key="index">{{item.des}}</view>
+                                    </block>
+                                </view>
+                            </view>
+                            <view class="tags" wx:else>
+                                <block wx:if="{{selectRecommendInfo&&selectRecommendInfo.jumpInfo}}">
+                                    <block wx:if="{{selectRecommendInfo.jumpInfo.refundRule}}">{{selectRecommendInfo.jumpInfo.refundRule}}</block>
+                                    <view class="line" wx:if="{{selectRecommendInfo.jumpInfo.refundRule&&selectRecommendInfo.jumpInfo.reservationType&&selectRecommendInfo.jumpInfo.reservationTag}}"></view>
+                                    <block wx:if="{{selectRecommendInfo.jumpInfo.reservationType&&selectRecommendInfo.jumpInfo.reservationTag}}">{{selectRecommendInfo.jumpInfo.reservationTag}}</block>
+                                </block>
+                            </view>
+                            <text class="toinfo">购买须知</text>
+                        </view>
+                        <view class="daytrip-info" wx:if="{{selectRecommendType===2&&selectRecommendInfo&&selectRecommendInfo.jumpInfo&&selectRecommendInfo.jumpInfo.reservationType&&selectRecommendInfo.jumpInfo.reservationDesc}}">
+                            <image class="daytrip-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_daytrip_price_calender_notice.png"></image>
+                            <rich-text class="daytrip-txt" nodes="{{selectRecommendInfo.jumpInfo.reservationDesc}}"></rich-text>
+                        </view>
+                    </view>
+                    <view class="bottom-view mount-bottom-view safe-padding-bottom">
+                        <view class="action-box mount-action-box">
+                            <view class="l-box" wx:if="{{recommendInfoList.length}}">
+                                <view class="price-box font-tc-currency">
+                                    <text style="font-size: 34rpx;line-height: 44rpx; color: #FC2E13" wx:if="{{selectRecommendInfo&&selectRecommendInfo.focusPrice===0&&selectRecommendInfo.freeTicket===1}}">免费</text>
+                                    <block wx:else>
+                                        <text class="qian">￥</text>
+                                        <text class="amount">{{selectRecommendInfo?selectRecommendInfo.focusPrice:'--'}}</text>
+                                    </block>
+                                    <text class="o-price" wx:if="{{selectRecommendInfo&&selectRecommendInfo.freeTicket!==1&&selectRecommendInfo.focusPrice!=selectRecommendInfo.amount}}">￥{{selectRecommendInfo.amount}}</text>
+                                </view>
+                                <view class="label-box">
+                                    <view bindtap="showBenefitsFn" class="label" wx:if="{{selectRecommendInfo&&selectRecommendInfo.reduceAmount}}">
+                                        <text>已减{{selectRecommendInfo.reduceAmount}}元</text>
+                                        <image class="coupon-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_coupon_arrow.png" wx:if="{{sceneTicketsData.fromType!='orderpage'}}"></image>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="l-box" wx:else>
+                                <view class="price-box font-tc-currency">
+                                    <text style="font-size: 34rpx;line-height: 44rpx; color: #FC2E13" wx:if="{{focusAmount===0&&selectedPriceInfo.selectPriceInfo&&selectedPriceInfo.selectPriceInfo.isFree}}">免费</text>
+                                    <block wx:else>
+                                        <text class="qian">￥</text>
+                                        <text class="amount">{{focusAmount}}</text>
+                                    </block>
+                                    <text class="o-price" wx:if="{{focusAmount!=='--'&&selectedPriceInfo.selectPriceInfo&&!selectedPriceInfo.selectPriceInfo.isFree&&focusAmount!=selectedPriceInfo.selectPriceInfo.amount}}">￥{{selectedPriceInfo.selectPriceInfo.amount}}</text>
+                                </view>
+                                <view class="label-box">
+                                    <view bindtap="showBenefitsFn" class="label" wx:if="{{selectedPriceInfo.selectPriceInfo&&selectedPriceInfo.selectPriceInfo.reduceAmount>0}}">
+                                        <text>已减{{selectedPriceInfo.selectPriceInfo.reduceAmount}}元</text>
+                                        <image class="coupon-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_coupon_arrow.png" wx:if="{{sceneTicketsData.fromType!='orderpage'}}"></image>
+                                    </view>
+                                </view>
+                            </view>
+                            <eventTrack trackData="{{[ 100163,{...sceneTicketsData,trackFirstSceneTitle:mountInfo&&mountInfo.allSceneInfos&&mountInfo.allSceneInfos.typeName||'',dateList:priceList,subscribeBtnType:subscribeBtnType,recommendInfos:mountInfo.recommendInfoVos} ]}}">
+                                <view bindtap="goPage" class="btn mount-btn" style="background:#ff6b22">{{subscribeBtnType===1?'设置提醒':subscribeBtnType===2?'设置成功':sceneTicketsData.fromType=='orderpage'?'确定':'下一步'}}</view>
+                            </eventTrack>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </eventTrack>
+        <dialog bind:close="closeVerifyDialog" content="{{verifyContent}}" customFooter="{{true}}" title="温馨提示" visible="{{verifyVisible}}">
+            <view bindtap="closeVerifyDialog" class="verifyFooterBtn" slot="footer">知道了</view>
+        </dialog>
+    </view>
+    <modal id="modal"></modal>
+</popup-base>
+
+<wxs module="utils" src="../../../../page/top/utils/util.wxs"/>

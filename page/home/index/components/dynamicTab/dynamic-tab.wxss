@@ -1,0 +1,206 @@
+.flex {
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.tc {
+    text-align: center
+}
+
+.custom-tab-2,.custom-tab-3 {
+    position: relative;
+    width: 100%
+}
+
+.custom-tab-2,.custom-tab-2 .scroll-view {
+    height: 73rpx
+}
+
+.custom-tab-3,.custom-tab-3 .scroll-view {
+    height: 50rpx
+}
+
+.custom .custom-tab-2 {
+    padding: 0 30rpx
+}
+
+.custom .custom-tab-3 {
+    padding: 0 25rpx
+}
+
+.wrap {
+    position: relative;
+    z-index: 1
+}
+
+.custom-tab-2 .wrap {
+    height: 62rpx;
+    margin-top: 5rpx
+}
+
+.custom-tab-3 .wrap {
+    height: 50rpx
+}
+
+.custom .wrap {
+    width: 100%
+}
+
+.scroller .custom-tab-3 .wrap {
+    padding: 0 30rpx
+}
+
+.second-tab {
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    position: relative
+}
+
+.custom-tab-2 .second-tab {
+    color: #333;
+    font-size: 30rpx;
+    line-height: 60rpx
+}
+
+.custom-tab-3 .second-tab {
+    height: 50rpx;
+    padding: 0 5rpx
+}
+
+.custom-tab-3 .second-tab .real-tab {
+    align-items: center;
+    background: #f4f4f4;
+    border: 1rpx solid #f4f4f4;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    width: 100%
+}
+
+.custom-tab-3 .second-tab.active .real-tab {
+    background: #ecfef2;
+    border-color: #10c06b;
+    color: #10c06b
+}
+
+.second-tab .f-hidden {
+    font-weight: 700;
+    pointer-events: none;
+    visibility: hidden;
+    white-space: nowrap
+}
+
+.second-tab .f-absoult {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate3d(-50%,-50%,0);
+    white-space: nowrap
+}
+
+.custom-tab-3 .second-tab .f-hidden {
+    justify-content: center
+}
+
+.scroller .second-tab {
+    flex: 0 0 auto;
+    margin-right: 10rpx;
+    padding: 0 30rpx
+}
+
+.scroller .custom-tab-3 .second-tab {
+    padding: 0
+}
+
+.scroller .custom-tab-3 .second-tab .real-tab {
+    padding: 0 20rpx
+}
+
+.second-tab.active {
+    color: #805ae9;
+    font-weight: 700
+}
+
+.new_home_2025 .second-tab.active {
+    color: #000
+}
+
+.custom-line,.default-line {
+    background: #805ae9;
+    border-radius: 6px;
+    bottom: 0;
+    display: none;
+    height: 8rpx;
+    position: absolute;
+    transform: translate3d(-50%,0,0);
+    transition: left .4s cubic-bezier(.4,0,.2,1);
+    width: 60rpx;
+    will-change: left;
+    z-index: 0
+}
+
+.default-line {
+    display: block;
+    left: 50%
+}
+
+.new_home_2025 .custom-line,.new_home_2025 .default-line {
+    background-color: #10c06b;
+    bottom: -2rpx;
+    height: 6rpx;
+    width: 40rpx
+}
+
+.tab-mask {
+    background: linear-gradient(270deg,#fff 10rpx,hsla(0,0%,100%,0));
+    height: 100%;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60rpx
+}
+
+.custom .tab-mask {
+    display: none
+}
+
+.tab-icon {
+    height: 28rpx;
+    position: absolute;
+    right: -70rpx;
+    top: -6rpx;
+    width: 100rpx;
+    z-index: 10
+}
+
+.tab-red {
+    background: #ff3600;
+    border-radius: 50%;
+    height: 12rpx;
+    position: absolute;
+    right: -10rpx;
+    top: 0;
+    width: 12rpx
+}
+
+.new_home_2025 .tab-icon {
+    right: -56rpx
+}

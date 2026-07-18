@@ -1,0 +1,14 @@
+<cover-view animation="{{animationData}}" class="box" wx:if="{{isShow}}">
+    <cover-view class="top">
+        <cover-view class="loading_box">
+            <cover-view class="loading" style="transform: translateX({{progressUtil.mapProgress(100-progress)}}rpx)">
+                <cover-view class="text">{{progress}}%</cover-view>
+                <cover-image class="l_bg" src="https://file.40017.cn/xcxpub/xcx/web/fermon_loading.png"></cover-image>
+            </cover-view>
+        </cover-view>
+        <cover-image class="ripple" src="https://file.40017.cn/xcxpub/xcx/web/wave.gif"></cover-image>
+    </cover-view>
+    <cover-image class="bottom" src="https://file.40017.cn/xcxpub/xcx/web/loading_bg.png?v=2025"></cover-image>
+</cover-view>
+
+<wxs module="progressUtil" src="progress.wxs"/>

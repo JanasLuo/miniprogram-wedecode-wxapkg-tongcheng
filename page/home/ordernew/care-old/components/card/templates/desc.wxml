@@ -1,0 +1,3 @@
+<template name="descLine">
+    <view class="desc-line">{{Desc}}</view>
+</template>

@@ -1,0 +1,11 @@
+function getDateColor(e, t, F) {
+  return (e.date === t ? "#FFFFFF" : F && F.indexOf(e.date) > -1 ? "#FFFFFF" : e.holiday ? "#FF6B22" : e.dayTag && 0 === e.weekday || 6 === e.weekday ? "#00B075" : "#666666")
+};
+
+function isString(e) {
+  return ("string" == typeof e)
+};
+module.exports = ({
+  getDateColor: getDateColor,
+  isString: isString,
+});

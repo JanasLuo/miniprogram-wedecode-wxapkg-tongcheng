@@ -1,0 +1,57 @@
+var travelTitle = (function(r) {
+  var e = ({
+    FF: "中转",
+    TT: "中转",
+    TTT: "中转",
+    TF: "火车转飞机",
+    FT: "飞机转火车",
+    TB: "火车转汽车",
+    BT: "汽车转火车",
+    TI: "中转",
+    IT: "中转",
+  });
+  return (e[((nt_0 = (r), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+});
+var nameDeal = (function(r, e, t) {
+  var n = r;
+  return (r && r.length > e && (n = r.substring(0, t) + "..."), n)
+});
+var assignProperty = (function(r, e) {
+  return ((e || []).indexOf(r) > -1)
+});
+var handleCrossDays = (function(r) {
+  return (r && r.length > 1 ? ({
+    fAt: r[(0)].at,
+    sDt: r[(1)].dt,
+  }) : "")
+});
+var showAirportBrief = (function(r) {
+  return (r && r.indexOf("guide") > -1)
+});
+var timeHigh = (function(r, e) {
+  var t = "";
+  return (r ? (t = r[((nt_3 = (e), null == nt_3 ? undefined : 'number' === typeof nt_3 ? nt_3 : "" + nt_3))] && r[((nt_4 = (e), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))].ss && r[((nt_5 = (e), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))].ss.length && r[((nt_6 = (e), null == nt_6 ? undefined : 'number' === typeof nt_6 ? nt_6 : "" + nt_6))].ss[(0)], t ? t.is_high : !1) : !1)
+});
+var subString = (function(r, e) {
+  return (r.subString(0, e))
+});
+var replaceCityText = (function(r) {
+  return (r ? r.replace("市", "") : "")
+});
+var countPrice = (function(r) {
+  var e = 0;
+  return (r.forEach((function(r) {
+    r.seating.price && (e += Number(r.seating.price))
+  })), e)
+});
+module.exports = ({
+  travelTitle: travelTitle,
+  nameDeal: nameDeal,
+  assignProperty: assignProperty,
+  handleCrossDays: handleCrossDays,
+  showAirportBrief: showAirportBrief,
+  timeHigh: timeHigh,
+  subString: subString,
+  replaceCityText: replaceCityText,
+  countPrice: countPrice,
+});

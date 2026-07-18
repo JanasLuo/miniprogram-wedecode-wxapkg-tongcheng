@@ -1,0 +1,7 @@
+function placeholder(e, l, r) {
+  var o = "城市/机场/国家中英文或拼音";
+  return (r ? o = "点击这里输入城市/机场" : l.length && (o = 1 == e ? "搜索更多出发地" : "搜索更多目的地"), o)
+};
+module.exports = ({
+  placeholder: placeholder,
+});

@@ -1,0 +1,45 @@
+<template name="BookInfoPopOtherInfo">
+    <view class="bmBlock bmBlockWidth" id="otherLimitId" wx:if="{{!!bookingNotes.supplierBaseInfo.supplierBillRemark||bookingNotes.limitDescList.length||!!bookingNotes.otherDesc}}">
+        <view class="bmTitle">其他说明</view>
+        <view class="bmBlock pt0" wx:if="{{bookingNotes.limitDescList.length}}">
+            <view class="bn-table-box mb20">
+                <view class="bn-table">
+                    <view class="bn-thead">
+                        <view class="bn-th">
+                            <view>限购规则</view>
+                        </view>
+                        <view class="bn-th flex">
+                            <view>限购说明</view>
+                        </view>
+                    </view>
+                    <view class="bn-rows" wx:for="{{bookingNotes.limitDescList}}" wx:key="index">
+                        <view class="bn-th">
+                            <view class="bn-cols center">限购规则{{bookingNotes.limitDescList.length>1?index+1:''}}</view>
+                        </view>
+                        <view class="bn-th flex">
+                            <view class="bn-cols">{{item}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="bm-text mb20" wx:if="{{bookingNotes.limitDescList.length>1}}">*游客限购满足规则中其一即可</view>
+        </view>
+        <view class="bmLine" wx:if="{{!!bookingNotes.supplierBaseInfo.supplierBillRemark}}">
+            <view class="bmLabel">发票说明</view>
+            <view class="bmCont">
+                <view class="bm-text">{{bookingNotes.supplierBaseInfo.supplierBillRemark}}</view>
+            </view>
+        </view>
+        <view class="bmLine" wx:if="{{bookingNotes.otherDescList&&bookingNotes.otherDescList.length}}">
+            <view class="bmLabel">其他说明</view>
+            <view class="bmCont {{showOtherDescIndexCopy>=showOtherDescIndex?'maxHeight2':''}} more-fix {{showOtherDescIndex>showOtherDescIndexCopy&&'up'}}" id="otherProjectDesc">
+                <view class="bm-text" wx:if="{{showOtherDescIndex==-1||showOtherDescIndex>-1&&showOtherDescIndex>=idx}}" wx:for="{{bookingNotes.otherDescList}}" wx:for-index="idx" wx:for-item="itm" wx:key="idx">
+                    <rich-text nodes="{{itm}}"></rich-text>
+                </view>
+                <view bindtap="showOtherDescMoreBoxFn" class="other-more-btn" wx:if="{{showOtherDescIndex>-1}}">
+                    <image class="more-icon {{showOtherDescIndex>showOtherDescIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

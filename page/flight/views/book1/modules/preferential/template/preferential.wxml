@@ -1,0 +1,125 @@
+<template name="PREFERENTIAL_DIALOG">
+    <template is="PREFERENTIAL_DIALOG_TITLE" data="{{adv:adv}}"></template>
+    <template is="PREFERENTIAL_DIALOG_BODY" data="{{preferentialTag:preferentialTag,atpaftp:atpaftp,tpa:tpa,cba:cba,atp:atp,atpaftcb:atpaftcb,...preferential}}"></template>
+</template>
+<template name="PREFERENTIAL_DIALOG_TITLE">
+    <view class="yh-hd {{adv.image?'adv':''}}" slot="title">
+        <view class="yh-hd-bg" style="background-image: url({{adv.image}})" wx:if="{{adv.image}}"></view>
+        <view class="yh-hd-bg" wx:else></view>
+        <iconx catchtap="closeActionSheet" extendStyle="font-size:32rpx;position:absolute;right:28rpx;top:28rpx;color:#b2b2b2;" name="close"></iconx>
+    </view>
+</template>
+<template name="PREFERENTIAL_DIALOG_BODY">
+    <view class="yh-body">
+        <view class="yh-box" wx:if="{{pis&&pis.length}}">
+            <view class="yh-price {{cba||acba?'fx':''}} align-center">
+                <view class="align-center justify-center flex-1">
+                    <view class="inline-flex flex-end">
+                        <view class="c-ff6a39 font28 lh-1" wx:if="{{preferentialTag.tpt}}">{{preferentialTag.tpt}}</view>
+                        <image class="w100p inline-block h28 vertical-middle lh-1" mode="heightFix" src="{{preferentialTag.tpi}}" wx:if="{{preferentialTag.tpi}}"></image>
+                        <view class="c-ff6a39 font28 lh-1" wx:if="{{isAvg&&aptp}}">人均优惠后约</view>
+                        <view class="c-ff6a39 font28 lh-1" wx:else>优惠后约</view>
+                        <view class="yh-price-s lh27">¥</view>
+                        <view class="yh-price-n lh44" wx:if="{{isAvg&&aptp}}">{{aptp}}</view>
+                        <view class="yh-price-n lh44" wx:else>{{atpaftp}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="yh-detail-box">
+                <view class="yh-detail-cnt">
+                    <view class="yh-detail-item" wx:if="{{!isAvg}}">
+                        <view class="yh-detail-hd">
+                            <view class="yh-detail-l">
+                                <view class="detail-t">成人票价</view>
+                            </view>
+                            <view class="yh-d-r flex-center" wx:if="{{atp}}">
+                                <view class="detail-p">¥{{atp}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <block wx:else>
+                        <view class="yh-detail-l flex-1 avg">
+                            <view class="detail-t flex-1 lh-1">机票票价</view>
+                            <view class="text-r">
+                                <view class="font28 color-3 font-bold lh-1 mg-b8" wx:if="{{ap}}">人均约 ¥{{ap}}</view>
+                                <view class="font24 color-6 lh-1" wx:if="{{ticketDescOfTypes}}">{{ticketDescOfTypes}}</view>
+                            </view>
+                        </view>
+                        <view class="flex-column mg-t32 mg-b32 lh-1" wx:if="{{ac||cc||ic}}">
+                            <view class="align-center lh-1 font24 color-6" wx:if="{{atp&&ac}}">
+                                <view>成人</view>
+                                <view class="flex-1 text-r align-center">
+                                    <view class="flex-1">¥{{atp}}</view>
+                                    <view class="w30 mg-l20">x{{ac}}</view>
+                                </view>
+                            </view>
+                            <view class="align-center mg-t24 lh-1 font24 color-6" wx:if="{{ctp&&cc}}">
+                                <view>儿童</view>
+                                <view class="flex-1 text-r align-center">
+                                    <view class="flex-1">¥{{ctp}}</view>
+                                    <view class="w30 mg-l20">x{{cc}}</view>
+                                </view>
+                            </view>
+                            <view class="align-center mg-t24 lh-1 font24 color-6" wx:if="{{itp&&ic}}">
+                                <view>婴儿</view>
+                                <view class="flex-1 text-r align-center">
+                                    <view class="flex-1">¥{{itp}}</view>
+                                    <view class="w30 mg-l20">x{{ic}}</view>
+                                </view>
+                            </view>
+                            <view class="border-bottom line-color mg-t32"></view>
+                        </view>
+                    </block>
+                    <view class="yh-detail-item">
+                        <block wx:if="{{isAvg}}">
+                            <view class="yh-detail-hd avg" wx:if="{{apa}}">
+                                <view class="detail-t lh-1">本单优惠</view>
+                                <view class="text-r">
+                                    <view class="detail-p high lh-1 mg-b8">人均约 -¥{{apa}}</view>
+                                    <view class="font24 color-6 lh-1" wx:if="{{reduceDescOfTypes}}">{{reduceDescOfTypes}}</view>
+                                </view>
+                            </view>
+                        </block>
+                        <block wx:else>
+                            <view class="yh-detail-hd" wx:if="{{tpa}}">
+                                <view class="detail-t lh-1">本单优惠</view>
+                                <view class="detail-p high">{{iis?'膨胀后':''}}-¥{{tpa}}</view>
+                            </view>
+                        </block>
+                        <view class="yh-d-item" wx:if="{{pis&&pis.length}}" wx:for="{{pis}}" wx:key="index">
+                            <view class="yh-d-title">
+                                <view catchtap="showPerferentialYhDetail" class="yh-d-tag align-center" data-prds="{{item.prds}}" data-prtn="{{item.prtn}}" wx:if="{{item.pn}}">{{item.pn}}<iconx extendStyle="font-size:24rpx;display:flex;align-items:center;justify-content:center;color:#B2B2B2;margin-left:4rpx;line-height:1;" name="information-line" wx:if="{{item.prtn&&item.prds&&item.prds.length}}"></iconx>
+                                </view>
+                                <view class="yh-d-p">-¥{{item.pp}}</view>
+                            </view>
+                            <view class="yh-d-info" wx:if="{{item.displayTexts&&item.displayTexts.length}}">
+                                <view catchtap="expandYhLimitText" class="yh-d-desc {{dtItem.isShowExpandArrow?'overflow':''}}" data-dt-index="{{dtIndex}}" data-index="{{index}}" wx:for="{{item.displayTexts}}" wx:for-index="dtIndex" wx:for-item="dtItem">
+                                    <rich-text class="desc-text" nodes="{{dtItem.text}}"></rich-text>
+                                    <view class="arrow-box" wx:if="{{dtItem.isShowExpandArrow}}">
+                                        <iconx extendStyle="color:#B2B2B2;font-size:22rpx;" name="arrow-down"></iconx>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="tips-wrap">
+            <view class="tips-item">
+                <text>注：以上为</text>
+                <text>{{isAvg?'当前所选人数下，':'成人'}}</text>
+                <text>使用全部优惠后的预估价格，不包含机建燃油费，实际请以选择乘机人后支付价格为准</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="richTextListPop">
+    <view class="c-333 fs32 fwb mb24">{{tpt}}</view>
+    <view class="richtext-list">
+        <view class="richtext-pop-wrap" wx:for="{{richTextList}}" wx:key="index">
+            <view class="rich-text-name" wx:if="{{item.t}}">{{item.t}}</view>
+            <rich-text nodes="{{item.c}}" wx:if="{{item.c}}"></rich-text>
+        </view>
+    </view>
+</template>

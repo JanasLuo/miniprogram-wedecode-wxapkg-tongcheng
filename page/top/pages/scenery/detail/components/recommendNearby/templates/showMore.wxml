@@ -1,0 +1,6 @@
+<template name="showMore">
+    <view bindtap="goToListPage" class="showMore">
+        <text class="fs-24 mt--6">查看更多</text>
+        <mpImage myClass="showMoreArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/recommednearby/right_arrow.png"></mpImage>
+    </view>
+</template>

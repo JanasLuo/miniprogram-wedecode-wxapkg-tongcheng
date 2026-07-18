@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"cx-plan-result":"../cx-card/cx-plan-result/index","cx-traffic-list":"../cx-card/cx-traffic-list/index","cx-line-list":"../cx-card/cx-line-list/index","cx-recommend-list":"../cx-card/cx-recommend-list/index","markdown-view":"../markdown-view/index"}}

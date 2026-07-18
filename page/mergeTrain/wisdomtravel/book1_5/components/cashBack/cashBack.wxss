@@ -1,0 +1,144 @@
+.cash-back-box {
+    padding: 0 24rpx 61rpx
+}
+
+.cash-back-title {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 600;
+    line-height: 34rpx;
+    padding: 48rpx 0 32rpx 56rpx;
+    text-align: center
+}
+
+.cash-back-title-h1 {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600;
+    text-align: left
+}
+
+.cash-back-title-h2 {
+    align-items: center;
+    color: #b0553f;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 400;
+    margin-top: 17rpx
+}
+
+.cash-back-title-h2-txt {
+    background: linear-gradient(87deg,rgba(255,199,185,.5),rgba(255,242,206,0));
+    border-color: currentcolor;
+    border-image: linear-gradient(90deg,rgba(176,85,63,.1),rgba(176,85,63,0)) 1 1;
+    border-radius: 0rpx 4rpx 4rpx 0rpx;
+    border-style: solid;
+    border-width: 1rpx 0;
+    margin-left: -10rpx;
+    padding-left: 18rpx;
+    z-index: 1
+}
+
+.cash-back-title-h2-txt,.cash-back-title-tag {
+    height: 32rpx;
+    line-height: 32rpx;
+    position: relative
+}
+
+.cash-back-title-tag {
+    background: linear-gradient(317deg,#ff3939,#ff6a39);
+    border-radius: 14rpx 4rpx 14rpx 4rpx;
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 600;
+    padding: 0 12rpx;
+    z-index: 2
+}
+
+.cash-back-close {
+    color: #999;
+    font-size: 36rpx;
+    height: 44rpx;
+    position: absolute;
+    right: 22rpx;
+    text-align: center;
+    top: 26rpx;
+    width: 44rpx
+}
+
+.cash-back-list {
+    height: 100%
+}
+
+.cash-desc {
+    background: #fff;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 32rpx;
+    margin-top: 16rpx;
+    padding: 32rpx 24rpx
+}
+
+.cash-desc-t {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 32rpx;
+    margin-bottom: 24rpx
+}
+
+.cash-back-content {
+    background: #fff;
+    border-radius: 16rpx;
+    padding-bottom: 3rpx;
+    padding-top: 34rpx
+}
+
+.cash-back-line {
+    padding: 0rpx 24rpx 37rpx;
+    text-align: center
+}
+
+.cash-back-line_title {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 1;
+    text-align: left
+}
+
+.cash-back-line_title_tip {
+    background: url(https://file.40017.cn/wisdomtravel/wisdom/book/hx-cashback-pop-title-bg.@2x.png) no-repeat 50%;
+    background-size: contain;
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 32rpx;
+    margin-right: 8rpx;
+    text-align: center;
+    text-align: left;
+    width: 40rpx
+}
+
+.cash-back-line_subtitle {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 32rpx;
+    margin-top: 4rpx;
+    text-align: left
+}
+
+.cash-back-line_subtitle.red {
+    color: #ff6a39;
+    margin-top: 8rpx
+}
+
+.cash-back-line_img {
+    margin-top: 24rpx;
+    width: 610rpx
+}

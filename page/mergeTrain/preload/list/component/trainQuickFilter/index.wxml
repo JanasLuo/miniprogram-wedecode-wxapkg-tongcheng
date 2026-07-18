@@ -1,0 +1,12 @@
+<view class="train-quick-box {{isFixed?'fix':''}} {{listUIAB?'uiv1':''}}">
+    <scroll-view bindscroll="onScroll" class="scroll-list" scrollLeft="{{quickScrollLeft}}" scrollX="true">
+        <view class="train-quick-filter flex-box v-flex-center">
+            <view bindtap="trainQuickTap" class="filter-item {{item.checked?'active thin-border-all':''}}" data-index="{{index}}" wx:for="{{filterList}}" wx:key="index">
+                <view class="icon-cash" wx:if="{{item.pointType=='preCashIn'}}"></view>
+                <view class="icon-tickets" wx:elif="{{item.pointType=='tickets'}}"></view>
+                <view wx:else>{{item._showName||item.name}}</view>
+            </view>
+            <view class="take-place"></view>
+        </view>
+    </scroll-view>
+</view>

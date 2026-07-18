@@ -1,0 +1,49 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+@import "../../../page/top/styles/safeArea.wxss";
+
+.search-page {
+    background-color: #fff;
+    height: 100vh;
+    overflow: hidden
+}
+
+.search {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 2
+}
+
+.search .search-main {
+    background-color: #fff;
+    padding: 0 30rpx 0 20rpx
+}
+
+.search .search-main .search-header,.search-suggest {
+    width: 100%
+}
+
+.search-body .assist-rank {
+    box-sizing: border-box;
+    padding-top: 74rpx
+}
+
+.search-body .assist-rank.invisible {
+    pointer-events: none;
+    visibility: hidden
+}
+
+.search-body .assist-rank .assist-page {
+    padding: 0 30rpx
+}
+
+::-webkit-scrollbar {
+    -webkit-appearance: none;
+    background: 0 0;
+    display: none;
+    height: 0!important;
+    width: 0!important
+}

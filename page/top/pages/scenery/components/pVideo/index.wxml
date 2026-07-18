@@ -1,0 +1,40 @@
+<view catch:tap="{{showPausedBtn?'toggleDisplayPausedAction':''}}" class="video-area" style="{{wrapStyle}}">
+    <view wx:if="{{!initHidden?true:status!=='init'}}">
+        <video autoPauseIfNavigate="{{true}}" autoPauseIfOpenNative="{{true}}" autoplay="{{false}}" bindended="handleEnd" binderror="handleError" bindfullscreenchange="handleFullScreen" bindpause="handlePaused" bindplay="handlePlay" class="video" controls="{{showControls}}" customCache="{{false}}" enableProgressGesture="{{false}}" id="el-video" loop="{{isLoop}}" muted="{{muted}}" objectFit="cover" playBtnPosition="bottom" poster="{{poster}}" showCenterPlayBtn="{{!isHighVersion||false}}" showFullscreenBtn="{{showFullscreenBtn}}" showMuteBtn="{{showMuteBtn}}" showPlayBtn="{{showPlayBtn}}" showProgress="{{showProgress}}" src="{{src}}" vslideGestureInFullscreen="{{canChangeVoice}}"></video>
+    </view>
+    <block wx:if="{{isHighVersion}}">
+        <template is="controls" data="{{isPlaying:isPlaying,status:status,displayPausedAction:displayPausedAction}}" wx:if="{{!toastTemplate}}"></template>
+        <template is="{{toastTemplate}}" data="{{size:size}}" wx:if="{{!isPlaying&&toastTemplate}}"></template>
+        <mpImage myClass="video-poster" src="{{poster}}" style="opacity:{{status==='init'?'1':'0'}}"></mpImage>
+    </block>
+</view>
+<template name="controls">
+    <view catch:tap="toggleVideoStatus" class="video-button-wrap"></view>
+    <view catch:tap="validateNetType" class="video-button-center play-icon {{isPlaying&&'none'}}" data-isclick="{{true}}" wx:if="{{status==='init'||status==='paused'}}"></view>
+</template>
+<template name="error-toast">
+    <view class="toast">
+        <view class="toast-title">视频出错</view>
+        <view catch:tap="handlePlay" class="toast-btn">刷新重试</view>
+    </view>
+</template>
+<template name="offline-toast">
+    <view class="toast">
+        <view class="toast-title">网络未连接，请检查网络设置</view>
+        <view catch:tap="handlePlay" class="toast-btn bold">刷新重试</view>
+    </view>
+</template>
+<template name="end-toast">
+    <view class="toast bold">
+        <view class="toast-title">当前视频已播放完</view>
+        <view catch:tap="handlePlay" class="toast-btn toast-retry-icon bold">重播</view>
+    </view>
+</template>
+<template name="mobile-network-toast">
+    <view class="toast">
+        <view class="toast-title">当前网络环境为移动网络，继续播放会消耗流量</view>
+        <view catch:tap="handleAuthMobileNet" class="toast-btn toast-play-icon">
+            <text class="video-size">继续播放</text>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,26 @@
+module.exports = ({
+  temperatureHandler: (function(o) {
+    return (o ? o + "°" : "--")
+  }),
+  showNoticeArrow: (function(o) {
+    return (o.filter((function(o) {
+      return ("" != o.c || "" != o.content)
+    })).length > 0)
+  }),
+  lowPriceParams: (function(o) {
+    return (({
+      fromCity: ({
+        ocn: o.fromCity,
+        occ: o.fromCode || o.fromcitycode,
+        oac: o.fromCode || o.fromcitycode,
+        oct: 0,
+      }),
+      endCity: ({
+        dcn: o.toCity,
+        dcc: o.toCode || o.tocitycode,
+        dac: o.toCode || o.tocitycode,
+        dct: 0,
+      }),
+    }))
+  }),
+});

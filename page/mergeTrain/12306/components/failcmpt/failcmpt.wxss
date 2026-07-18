@@ -1,0 +1,268 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.fcmpt {
+    height: 100%;
+    padding: 100rpx 0 0
+}
+
+.fail-icon {
+    background-image: url("https://file.40017.cn/trainwechat/product/img/20190522/icon_failed.png");
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    height: 130rpx;
+    margin: 0 auto 48rpx;
+    width: 130rpx
+}
+
+.fail-title {
+    color: #333;
+    font-size: 42rpx;
+    font-weight: 700;
+    line-height: 56rpx;
+    text-align: center
+}
+
+.fail-tips {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin: 16rpx 100rpx 36rpx;
+    text-align: center
+}
+
+.ft-link {
+    color: #6e88d1;
+    display: inline-block
+}
+
+.free-acc-buy {
+    background: #fafafa;
+    border-radius: 20rpx;
+    margin: 20rpx 16rpx 0;
+    overflow: hidden
+}
+
+.fab-panel {
+    line-height: 1;
+    padding: 36rpx 0 40rpx 32rpx;
+    position: relative
+}
+
+.fab-info-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 50rpx
+}
+
+.fab-detail {
+    line-height: 40rpx;
+    padding-top: 6rpx
+}
+
+.fab-entry-msg {
+    color: #666;
+    font-size: 26rpx
+}
+
+.fab-info-tip {
+    color: #333;
+    font-size: 26rpx;
+    margin-left: 10rpx
+}
+
+.fab-info-tip .normal {
+    font-size: 36rpx;
+    font-weight: 700
+}
+
+.fab-info-tip .del-line {
+    color: #999;
+    font-size: 26rpx;
+    margin: 0 0 0 4rpx;
+    text-decoration: line-through
+}
+
+.fab-tag {
+    color: #bc9668;
+    font-size: 20rpx;
+    margin: 14rpx 12rpx 0 0;
+    padding: 10rpx 6rpx 10rpx 38rpx;
+    position: relative
+}
+
+.fab-tag.thin-border-all::before {
+    border: 1px solid hsla(33,39%,57%,.6);
+    border-radius: 12rpx
+}
+
+.fab-tag wx-em {
+    background-color: #d3ba9c;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 32rpx 32rpx;
+    border-radius: 6rpx 0 0 6rpx;
+    bottom: 0;
+    display: inline-block;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 32rpx;
+    z-index: 1
+}
+
+.fab-tag:nth-child(1) wx-em {
+    background-image: url(https://file.40017.cn/trainwechat/product/miniapp/12306login/freeAcc/freeAcc-tag2.png?v=2)
+}
+
+.fab-tag.free:nth-child(1) wx-em {
+    background-image: url(https://file.40017.cn/trainwechat/product/img/20190606/jisu.png)
+}
+
+.fab-tag:nth-child(2) wx-em {
+    background-image: url(https://file.40017.cn/trainwechat/product/miniapp/12306login/freeAcc/freeAcc-tag3.png?v=1)
+}
+
+.fab-btn {
+    background: #00c777;
+    border-radius: 30rpx;
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 700;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin: 0 32rpx 0 20rpx;
+    padding: 0 20rpx;
+    text-align: center
+}
+
+.fail-ui {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/12306login/findfail.png") no-repeat,#fff;
+    background-position: 556rpx 30rpx;
+    background-size: 180rpx 180rpx;
+    margin-top: -100rpx;
+    padding: 48rpx 0 36rpx 40rpx
+}
+
+.fail-ui .fail-ui-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 50rpx
+}
+
+.fail-ui .fail-ui-tips {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 44rpx;
+    padding-right: 230rpx;
+    padding-top: 16rpx
+}
+
+.fail-ui .fail-link {
+    color: #6e88d2;
+    padding-left: 12rpx
+}
+
+.no-account-solves {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    margin-top: 30rpx;
+    padding: 12rpx 0 8rpx;
+    position: relative;
+    text-align: center
+}
+
+.no-account-solves::after,.no-account-solves::before {
+    background-image: linear-gradient(251deg,hsla(0,0%,93%,0),#d8d8d8 97%);
+    border-radius: 2rpx;
+    content: "";
+    height: 2rpx;
+    opacity: .6;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25%
+}
+
+.no-account-solves::before {
+    left: 34rpx;
+    transform: scaleX(-1)
+}
+
+.no-account-solves::after {
+    right: 34rpx
+}
+
+.logoff-icon {
+    margin-left: 16rpx
+}
+
+.logoff-box {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 56rpx 40rpx 40rpx;
+    width: 600rpx
+}
+
+.logoff-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    text-align: center
+}
+
+.logoff-tip {
+    background-image: linear-gradient(265deg,rgba(255,251,250,0),#fffaf9 19%,#fff5f3);
+    border-radius: 12rpx;
+    color: #ff7864;
+    font-size: 24rpx;
+    line-height: 64rpx;
+    margin: 24rpx 0 36rpx;
+    padding-left: 64rpx;
+    position: relative
+}
+
+.logoff-tip-icon {
+    height: 28rpx;
+    left: 24rpx;
+    position: absolute;
+    top: 18rpx;
+    width: 28rpx
+}
+
+.logoff-rule {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 38rpx
+}
+
+.logoff-content {
+    margin-bottom: 40rpx
+}
+
+.logoff-btn {
+    border-radius: 88rpx;
+    font-size: 36rpx;
+    line-height: 88rpx;
+    text-align: center
+}
+
+.logoff-btn1 {
+    color: #666;
+    margin-right: 32rpx
+}
+
+.logoff-btn2 {
+    background: #00c777;
+    color: #fff
+}
+
+.logoff-btn1.thin-border-all::before,.logoff-btn2.thin-border-all::before {
+    border-radius: 176rpx
+}
+
+.logoff-btn2.thin-border-all::before {
+    border-color: #00c777
+}

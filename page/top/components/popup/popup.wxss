@@ -1,0 +1,88 @@
+.wrapAnimate {
+    animation: wrapAnimate .5s ease-in-out forwards
+}
+
+@keyframes wrapAnimate {
+    100% {
+        background: rgba(0,0,0,.35)
+    }
+}
+
+.wrapAnimateOut {
+    animation: wrapAnimateOut .4s ease-in-out forwards
+}
+
+@keyframes wrapAnimateOut {
+    0% {
+        background: rgba(0,0,0,.35)
+    }
+
+    100% {
+        background: transparent
+    }
+}
+
+.frameAnimate {
+    animation: frameAnimate .5s ease forwards
+}
+
+@keyframes frameAnimate {
+    100% {
+        opacity: 1;
+        top: 0
+    }
+}
+
+.frameAnimateOut {
+    animation: frameAnimateOut .4s ease forwards
+}
+
+@keyframes frameAnimateOut {
+    0% {
+        opacity: 1;
+        top: 0
+    }
+
+    100% {
+        opacity: 0;
+        top: 100vh
+    }
+}
+
+.frame-wrapper {
+    height: 100vh;
+    position: fixed;
+    top: 50vh
+}
+
+.frame,.frame-wrapper {
+    width: 100vw;
+    z-index: 1000
+}
+
+.frame {
+    background: #fff;
+    border-top-left-radius: 30rpx;
+    border-top-right-radius: 30rpx;
+    bottom: 0;
+    position: absolute
+}
+
+.flex {
+    align-items: center;
+    display: flex
+}
+
+.wrap {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1000
+}
+
+.title-confirm {
+    color: #4063e7;
+    font-size: 28rpx
+}

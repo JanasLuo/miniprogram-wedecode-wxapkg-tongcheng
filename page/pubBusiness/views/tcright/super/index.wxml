@@ -1,0 +1,22 @@
+<view class="sr ohide pr">
+    <view class="sr-header dfc">
+        <text class="sr-title fw6">超值权益</text>
+        <view bind:tap="click" class="sr-more dfc fw4" data-item="{{more}}" data-title="商城权益查看更多" data-type="shopinterestmore" wx:if="{{more.buttonShow==1}}">查看更多</view>
+    </view>
+    <view class="sr-list df">
+        <view bind:tap="click" class="sr-item ohide pr" data-index="{{index}}" data-item="{{item}}" data-title="商城权益" data-type="shopinterest" wx:for="{{data}}">
+            <view class="sr-pic">
+                <image mode="aspectFill" src="{{item.picture}}"></image>
+            </view>
+            <view class="sr-main">
+                <text class="sr-name ohide">{{item.skuTitle}}</text>
+                <text class="sr-desc ohide">{{item.skuDescription}}</text>
+                <view class="sr-price dfc">
+                    <view class="sr-price-now" wx:if="{{item.skuPrice}}">¥<text>{{item.skuPrice}}</text>
+                    </view>
+                    <view class="sr-price-old" wx:if="{{item.scribingPrice}}">¥{{item.scribingPrice}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

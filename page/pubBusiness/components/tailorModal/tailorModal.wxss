@@ -1,0 +1,80 @@
+@import "../../page/pubBusiness/style/common.wxss";
+
+.tailor-modal {
+    align-items: center;
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 999
+}
+
+.tailor-container {
+    background: #fff;
+    border-radius: 32rpx;
+    min-height: 360rpx;
+    padding: 28rpx;
+    width: 64%
+}
+
+.tailor-modal .image {
+    display: block;
+    height: 124rpx;
+    margin: 0 auto 12rpx;
+    width: 124rpx
+}
+
+.tailor-modal .text {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-bottom: 12rpx;
+    text-align: center
+}
+
+.tailor-modal .message {
+    color: #bc9968;
+    font-size: 24rpx;
+    margin-bottom: 12rpx;
+    text-align: center
+}
+
+.tailor-modal .info {
+    background: #f6f8fb;
+    border-radius: 12rpx;
+    color: #666;
+    font-size: 24rpx;
+    margin-bottom: 24rpx;
+    padding: 16rpx
+}
+
+.tailor-modal .check,.tailor-modal .close {
+    border-radius: 44rpx;
+    font-size: 32rpx;
+    width: calc(50% - 16rpx)
+}
+
+.tailor-modal .check::after,.tailor-modal .close::after {
+    border: none
+}
+
+.tailor-modal .close {
+    color: #333
+}
+
+.tailor-modal .check {
+    background: #06c584;
+    color: #fff
+}
+
+.w-144 {
+    width: 144rpx
+}
+
+.mb-8 {
+    margin-bottom: 8rpx
+}

@@ -1,0 +1,71 @@
+.list {
+    justify-content: space-around;
+    padding-bottom: 60rpx
+}
+
+.item,.list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap
+}
+
+.item {
+    background: #fafafa;
+    border: 1rpx solid transparent;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    color: #333;
+    font-size: 32rpx;
+    height: 96rpx;
+    line-height: 32rpx;
+    margin: 0 16rpx 20rpx 0;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    transform: rotateZ(1turn);
+    width: 335rpx;
+    z-index: 1
+}
+
+.item:nth-of-type(2n) {
+    margin: 0 0rpx 20rpx 0
+}
+
+.item .lbl {
+    width: 100%
+}
+
+.item .tip {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: -18rpx;
+    width: 100%
+}
+
+.item.disable {
+    color: #999
+}
+
+.item.checked {
+    background-color: #f0fcf8;
+    border: 1rpx solid #06c584;
+    color: #06c584
+}
+
+.item .tag {
+    background-color: #e6e6e6;
+    border-radius: 4rpx 16rpx 4rpx 4rpx;
+    color: #999;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    padding: 4rpx;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.item.checked .tag {
+    background-color: #06c584;
+    color: #fff
+}

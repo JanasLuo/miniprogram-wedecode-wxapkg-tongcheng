@@ -1,0 +1,4 @@
+.countdown {
+    color: #ff5346;
+    font-size: 18rpx
+}

@@ -1,0 +1,99 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.recommend-container {
+    border-radius: 24rpx;
+    height: 400rpx;
+    margin: 0 24rpx 24rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.swiper-container {
+    height: 400rpx
+}
+
+.recommend-image-cover {
+    border-radius: 24rpx;
+    vertical-align: middle;
+    width: 100%
+}
+
+.recommend-content {
+    background: linear-gradient(180deg,transparent,rgba(0,0,0,.6) 50%,#000);
+    border-radius: 0 0 24rpx 24rpx;
+    bottom: 0;
+    left: 0;
+    padding: 38rpx 160rpx 24rpx 24rpx;
+    position: absolute;
+    right: 0
+}
+
+.recommend-title {
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 54rpx;
+    padding-left: 16rpx;
+    position: relative
+}
+
+.recommend-title::before {
+    background: linear-gradient(180deg,#d1f849,#72f6b9);
+    border-radius: 32rpx;
+    content: "";
+    height: 28rpx;
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8rpx
+}
+
+.recommend-text {
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 36rpx
+}
+
+.recommend-indicator {
+    background: rgba(0,31,6,.7);
+    border-radius: 0 24rpx 24rpx 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
+    padding: 16rpx;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.recommend-indicator-item {
+    flex: 1;
+    position: relative;
+    width: 96rpx
+}
+
+.recommend-indicator-item:not(:last-child) {
+    margin-bottom: 8rpx
+}
+
+.indicator-image-cover {
+    border-radius: 16rpx;
+    height: 100%;
+    vertical-align: middle;
+    width: 100%
+}
+
+.indicator-item-active {
+    background: url("https://pic5.40017.cn/i/ori/1xW0GkDdrmU.png") no-repeat 100% 100%;
+    background-size: 44rpx 32rpx;
+    border: 4rpx solid #d1f848;
+    border-radius: 16rpx;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 9
+}

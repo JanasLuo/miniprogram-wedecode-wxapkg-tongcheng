@@ -1,0 +1,8 @@
+<view class="flc icons-entry" style="margin-top: {{mgt}}rpx; margin-bottom: {{mgb}}rpx; padding-top: {{pdt}}rpx; padding-bottom: {{pdb}}rpx" wx:if="{{isShow}}">
+    <view bindtap="iconJump" class="flc fdc ie-item" data-entry="{{item}}" data-index="{{index}}" wx:for="{{iList}}" wx:key="index">
+        <image class="ie-img" src="{{item.OperLogo}}"></image>
+        <text class="fc0 fs24 ie-tit text-ellipsis">{{item.OperTitle}}</text>
+        <view class="mark_red" wx:if="{{item.Subscript===1}}"></view>
+        <image class="mark_img" mode="heightFix" src="{{item.SubScriptUrl}}" wx:elif="{{item.Subscript!==0&&item.SubScriptUrl}}"></image>
+    </view>
+</view>

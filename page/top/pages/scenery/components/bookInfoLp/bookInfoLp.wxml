@@ -1,0 +1,94 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCrowdRest.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopInstruction.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopOtherInfo.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopParkInfo.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopUseInfo.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/recommendNearby/templates/showMore.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/filter/index.wxml"></import>
+<popup-base bind:close="closeBookinfo" visible="{{showBookingNotesLp&&bookingNotesLp}}">
+    <view class="bookPop">
+        <eventTrack trackData="{{[100180,commonTrackData]}}">
+            <view class="bTicket">
+                <view class="btMiddle" wx:if="{{bookingNotesLp.unionTicketName}}">
+                    <view class="title">{{bookingNotesLp.unionTicketName}}</view>
+                    <view class="txt">
+                        <Text wx:if="{{bookingNotesLp.official}}">{{bookingNotesLp.official}}</Text>
+                        <Text class="t1" wx:if="{{bookingNotesLp.official&&bookingNotesLp.orderNum}}">|</Text>
+                        <Text wx:if="{{bookingNotesLp.orderNum}}">近期已售<Text class="t2">{{bookingNotesLp.orderNum}}</Text>
+                        </Text>
+                    </view>
+                </view>
+                <view bindtap="closeBookinfo" class="btRight" data-track="{{commonTrackData}}" mark:trackId="100181"></view>
+            </view>
+        </eventTrack>
+        <scroll-view scrollY class="scroll-box">
+            <view class="includeItem" wx:if="{{bookingNotesLp.policyList&&bookingNotesLp.policyList.length}}">
+                <view class="includeTitle">套餐包含</view>
+                <view class="includeWrap" wx:for="{{bookingNotesLp.policyList}}" wx:key="index">
+                    <view wx:if="{{item.policyName}}">{{item.policyName}}</view>
+                    <view wx:if="{{item.numDesc}}">{{item.numDesc}}</view>
+                </view>
+            </view>
+            <block wx:if="{{bookingNotesLp.sceneryList&&bookingNotesLp.sceneryList.length}}">
+                <scroll-view scrollWithAnimation scrollX class="newTabBox newTabBox2" scrollLeft="{{rect.left-132}}" wx:if="{{bookingNotesLp.sceneryList.length>2}}">
+                    <view class="sliderTabBox" wx:if="{{rect}}">
+                        <view class="sliderBg2" style="transform: translateX({{rect.left}}px)">
+                            <image class="sliderImg2" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/more_select_bg@2x.png"></image>
+                        </view>
+                    </view>
+                    <view class="tabsBox tabsBox2">
+                        <view bindtap="changeNewTab" class="tabsItem tabsItem2 {{newTabCode===item.resourceId?'activeTab':''}}" data-code="{{item.resourceId}}" data-item="{{item}}" id="tabItem" wx:for="{{bookingNotesLp.sceneryList}}" wx:key="index">
+                            <view class="tabsText">票{{index+1}}:{{item.resourceName}}</view>
+                        </view>
+                    </view>
+                </scroll-view>
+                <view class="newTabBox" style="display: {{bookingNotesLp.sceneryList.length===1?'none':'block'}}" wx:else>
+                    <view class="sliderTabBox" wx:if="{{rect}}">
+                        <view class="sliderBg" style="transform: translateX({{rect.left}}px); width: {{rect.width}}px">
+                            <image class="sliderImg" src="https://file.40017.cn/img140017cnproduct/mpwl/orderdetail/tab-header-active.png"></image>
+                        </view>
+                    </view>
+                    <view class="tabsBox">
+                        <view bindtap="changeNewTab" class="tabsItem {{newTabCode===item.resourceId?'activeTab':''}}" data-code="{{item.resourceId}}" data-item="{{item}}" id="tabItem" wx:for="{{bookingNotesLp.sceneryList}}" wx:key="index">
+                            <view class="tabsText">票{{index+1}}:{{item.resourceName}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="crowdBox">
+                    <view class="crowdBoxFirst" wx:for="{{bookingNotesLp.sceneryList}}" wx:key="index">
+                        <view class="crowdBoxSecord" style="display: {{item.crowdList.length===1?'none':'flex'}}" wx:if="{{item.resourceId===newTabCode}}">
+                            <view bind:tap="handleCrowdTabClick" class="crowdBoxItem {{crowdTabValue===cIndex?'activeCrowdItem':''}}" data-index="{{cIndex}}" data-item="{{crowdItem}}" wx:for="{{item.crowdList}}" wx:for-index="cIndex" wx:for-item="crowdItem" wx:key="cIndex">
+                                <view wx:if="{{crowdItem.crowdName}}">{{crowdItem.crowdName}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <view class="margin30" wx:if="{{selectedBookItem}}">
+                <template is="BookInfoPopInstruction" data="{{bookingNotes:selectedBookItem,refundInfo:selectedBookItem.refundRuleInfo,isMountList:isMountList,bookLimitIndex:bookLimitIndex,bookLimitIndexCopy:bookLimitIndexCopy}}"></template>
+                <template is="BookInfoPopCrowdRest" data="{{bookingNotes:selectedBookItem}}"></template>
+                <template is="BookInfoPopCostInfo" data="{{bookingNotes:selectedBookItem,includeDescIndexCopy:includeDescIndexCopy,includeDescIndex:includeDescIndex,excludeListIndexCopy:excludeListIndexCopy,excludeListIndex:excludeListIndex}}"></template>
+                <template is="BookInfoPopParkInfo" data="{{bookingNotes:selectedBookItem}}"></template>
+                <template is="BookInfoPopUseInfo" data="{{bookingNotes:selectedBookItem}}"></template>
+                <template is="BookInfoPopOtherInfo" data="{{bookingNotes:selectedBookItem,showOtherDescIndexCopy:showOtherDescIndexCopy,showOtherDescIndex:showOtherDescIndex}}"></template>
+                <template is="BookInfoPopButton" data="{{bookingNotes:selectedBookItem,commonTrackData:commonTrackData}}"></template>
+                <template is="BookInfoPopSupplier" data="{{bookingNotes:selectedBookItem,isHideresourceId:isHideresourceId}}"></template>
+                <view style="height: 30rpx"></view>
+            </view>
+        </scroll-view>
+        <view class="iponex"></view>
+    </view>
+</popup-base>
+<popup-base bind:close="showSupplierTelphoneFn" visible="{{showSupplierTelphone}}">
+    <view class="supplierInfosBox">
+        <view class="supplierInfosBoxTitle">联系商家</view>
+        <view class="supplierInfosBoxContent">
+            <view bindtap="makecall" class="row" data-num="{{selectedBookItem.supplierBaseInfo.telPhone}}" wx:if="{{selectedBookItem.supplierBaseInfo.telPhone}}">
+                <view class="telephone">{{selectedBookItem.supplierBaseInfo.telPhone}}</view>
+                <view class="telephoneBtn">拨打</view>
+            </view>
+            <view class="workTime" wx:if="{{selectedBookItem.supplierBaseInfo.time}}">服务时间{{selectedBookItem.supplierBaseInfo.time}}</view>
+        </view>
+        <view bindtap="showSupplierTelphoneFn" class="cancelBtn">取消</view>
+    </view>
+</popup-base>

@@ -1,0 +1,37 @@
+.recommend-main {
+    width: 100%
+}
+
+.swiper-main {
+    padding: 0 10px
+}
+
+.swiper,.swiper-main {
+    height: 60px;
+    margin: 10px auto;
+    width: 100%
+}
+
+.swiper {
+    border-radius: 10px;
+    overflow: hidden;
+    transform: translateY(0)
+}
+
+.swiper-img {
+    height: 100%;
+    width: 100%
+}
+
+.recomment-title {
+    display: block;
+    height: 17px;
+    margin: 0 auto 20px;
+    width: 156px
+}
+
+@media screen and (min-width:767px) {
+    .swiper-main {
+        padding: 0 20rpx
+    }
+}

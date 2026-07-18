@@ -1,0 +1,50 @@
+<view class="mainroot" wx:if="{{from!='jiebang'}}">
+    <image class="mblogo" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/bmblogo1.png"></image>
+    <view class="title">
+        <text>同程旅行酒店机票火车票门票</text>
+    </view>
+    <label>
+        <view bindtap="wxLogin" class="wxmb">
+            <text>手机号快捷登录</text>
+        </view>
+        <button bindgetphonenumber="ongetusermobile" openType="getPhoneNumber" wx:if="{{agree}}"></button>
+    </label>
+    <view bindtap="loginwithmobile" class="othermb">
+        <text>其他手机号登录</text>
+    </view>
+    <view class="logmobilem" wx:if="{{validateMobile.isShow}}">
+        <view catchtap="hideLoginwithmobile" class="mask"></view>
+        <view class="logmobilemcontent">
+            <text class="lmtitle">短信验证登录</text>
+            <image catchtap="hideLoginwithmobile" class="greenclose" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/greenclose.png"></image>
+            <view class="validate">
+                <view class="mobile">
+                    <input alwaysEmbed="true" bindinput="mobileInput" maxlength="20" placeholder="您注册或者绑定的手机号" placeholderStyle="color:#a7a7a7" value="{{validateMobile.mobile}}"></input>
+                </view>
+                <view class="mobilecode">
+                    <input alwaysEmbed="true" bindinput="codeInput" class="codeinput" placeholder="短信验证码" placeholderStyle="color:#a7a7a7" type="number" value="{{validateMobile.code}}"></input>
+                    <view bindtap="getvalidateCode" class="getcode {{validateMobile.iscounting&&'iscounting'}}" wx:if="{{validateMobile.cangetCode}}">{{validateMobile.getCodeText}}</view>
+                    <view class="getcode cannotgetcode {{validateMobile.iscounting&&'iscounting'}}" wx:else>{{validateMobile.getCodeText}}</view>
+                </view>
+            </view>
+            <view bindtap="gologin" class="submitbtn" wx:if="{{validateMobile.cansubmit}}">登录</view>
+            <view class="submitbtn cannotsubmit" wx:else>登录</view>
+        </view>
+    </view>
+    <view class="slogen">
+        <icon bindtap="agreeClick" class="icon-box-img" size="22" type="{{agree?'success':'circle'}}"></icon>
+        <view catchtap="gotoprotocal">我已阅读并同意<text class="blue" data-from="1">《服务协议》</text>、<text class="blue" data-from="2">《隐私政策》</text>、<text class="blue" data-from="3">《儿童隐私政策》</text>及<text class="blue" data-from="4">《个人信息与第三方共享清单》</text>的所有条款</view>
+    </view>
+</view>
+<view class="outbindSucc" wx:else>
+    <icon size="200rpx" type="success"></icon>
+    <view class="outbind-title">账号解绑成功</view>
+    <view class="outbind-sub">您现在可以重新绑定新的手机号</view>
+    <label>
+        <view class="wxmb-out">
+            <text>绑定手机号</text>
+        </view>
+        <button bindgetphonenumber="ongetusermobile" openType="getPhoneNumber"></button>
+    </label>
+</view>
+<author id="__PrivacyAuthorization"></author>

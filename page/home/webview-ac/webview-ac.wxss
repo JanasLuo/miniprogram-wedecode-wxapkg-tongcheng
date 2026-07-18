@@ -1,0 +1,8 @@
+.btn-hide {
+    background-color: transparent;
+    opacity: 0
+}
+
+page {
+    background: #fff
+}

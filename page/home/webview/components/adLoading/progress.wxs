@@ -1,0 +1,8 @@
+function mapProgress(r) {
+  0 > r && (r = 0), r > parseInt("100") && (r = parseInt("100"));
+  var s = 5.2 * r;
+  return (Math.round(s))
+};
+module.exports = ({
+  mapProgress: mapProgress,
+});

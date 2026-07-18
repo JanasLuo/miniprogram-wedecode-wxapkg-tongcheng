@@ -1,0 +1,17 @@
+var computeAncillaryActivitiesLabels = (function(t) {
+  var e = [];
+  t = t || [];
+  for (var i = 0; i < t.length; i++) {
+    var r = t[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))];
+    var c = r.activityCode;
+    var a = r.categoryType;
+    var l = e.filter((function(t) {
+      return (t.activityCode === c)
+    })).length > 0;
+    c && !l && "9063" === a && e.push(r)
+  };
+  return (e)
+});
+module.exports = ({
+  computeAncillaryActivitiesLabels: computeAncillaryActivitiesLabels,
+});

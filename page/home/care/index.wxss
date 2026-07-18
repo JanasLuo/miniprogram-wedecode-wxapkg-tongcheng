@@ -1,0 +1,318 @@
+.page {
+    box-sizing: border-box;
+    height: 100vh
+}
+
+.header,.page {
+    background: #fff
+}
+
+.header {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1000
+}
+
+.placehodler {
+    background: #fff
+}
+
+.top-logo {
+    bottom: 30rpx;
+    height: 36rpx;
+    left: 40rpx;
+    position: absolute;
+    width: 220rpx
+}
+
+.container {
+    background: linear-gradient(0deg,#e9ebee,#fff);
+    padding: 40rpx 30rpx 108rpx
+}
+
+.container,.container2 {
+    height: auto;
+    min-height: 100vh
+}
+
+.container2 {
+    background: linear-gradient(180deg,#fff 0,#e9ebee 20%,#e9ebee)
+}
+
+.head {
+    color: #010101;
+    font-size: 48rpx;
+    margin-bottom: 40rpx;
+    width: 100%
+}
+
+.gui_search_btn {
+    background: #efeff4;
+    border-radius: 40rpx;
+    font-size: 40rpx;
+    height: 80rpx;
+    padding: 0 40rpx
+}
+
+.change wx-image {
+    height: 46rpx;
+    margin-left: 12rpx;
+    width: 43rpx
+}
+
+.order wx-image {
+    height: 36rpx;
+    margin-left: 12rpx;
+    width: 23rpx
+}
+
+.list {
+    flex-wrap: wrap;
+    position: relative
+}
+
+.item {
+    height: 214rpx;
+    margin-bottom: 12rpx;
+    width: 338rpx
+}
+
+.item wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.item2 {
+    height: 120rpx;
+    width: 219rpx
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    margin: 63rpx auto 0;
+    text-align: center
+}
+
+.contact {
+    color: #666;
+    font-size: 36rpx;
+    width: 166rpx
+}
+
+.contact+.contact {
+    margin-left: 170rpx
+}
+
+.contact wx-image {
+    height: 26rpx;
+    width: 14rpx
+}
+
+.zengxin {
+    height: 32rpx;
+    margin-left: -40rpx;
+    margin-top: 170rpx;
+    width: 750rpx
+}
+
+.private-bg {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/care/bg_zx1.png) 0 0 no-repeat;
+    background-size: 100% 100%;
+    height: 290rpx;
+    margin-left: -30rpx;
+    position: relative;
+    width: 750rpx
+}
+
+.private-title {
+    color: #0b8711;
+    font-size: 48rpx;
+    font-weight: 900;
+    left: 260rpx;
+    line-height: 1;
+    max-width: 415rpx;
+    position: absolute;
+    top: 50rpx
+}
+
+.private-box {
+    bottom: 30rpx;
+    justify-content: center;
+    position: absolute;
+    width: 100%
+}
+
+.private-btn {
+    background: #fff;
+    border-radius: 40rpx;
+    color: #0b8711;
+    font-size: 36rpx;
+    font-weight: 900;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    width: 290rpx
+}
+
+.p-left {
+    margin-right: 30rpx
+}
+
+.contact-pops {
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 100001
+}
+
+.contact-mask {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1001
+}
+
+.contact-dialog,.contact-mask {
+    -webkit-transition: all .3s cubic-bezier(0,0,.25,1);
+    -moz-transition: all .3s cubic-bezier(0,0,.25,1);
+    -o-transition: all .3s cubic-bezier(0,0,.25,1);
+    transition: all .3s cubic-bezier(0,0,.25,1)
+}
+
+.contact-close {
+    height: 17px;
+    padding: 6px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 17px
+}
+
+.contact-dialog {
+    background: #fff;
+    border-radius: 20rpx 20rpx 0 0;
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    overflow: hidden;
+    padding: 100rpx 32rpx 60rpx;
+    position: absolute;
+    -webkit-transform: translate3d(0,100%,0);
+    transform: translate3d(0,100%,0);
+    width: 100%;
+    z-index: 1005
+}
+
+.contact-dialog.show {
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0)
+}
+
+.contact-item {
+    background: #fff;
+    border: 1px solid #06c584;
+    border-radius: 45rpx;
+    color: #06c584;
+    font-size: 44rpx;
+    height: 90rpx;
+    justify-content: center;
+    margin: 0 auto 50rpx;
+    width: 560rpx
+}
+
+.contact-item wx-image {
+    height: 44rpx;
+    margin-right: 22rpx;
+    width: 44rpx
+}
+
+.travel-title wx-image {
+    height: 53rpx;
+    margin-bottom: 24rpx;
+    margin-top: 46rpx;
+    width: 227rpx
+}
+
+.travel-item {
+    margin-bottom: 30rpx
+}
+
+.tlim-top {
+    background: #e4e4e4 url("https://file.40017.cn/touchweixinqq/wxapp/img/common/load_img.png") no-repeat 50%;
+    background-size: 50% auto;
+    overflow: hidden
+}
+
+.tlim-top,.tlim-top wx-image {
+    border-radius: 20rpx 20rpx 0 0;
+    height: 345rpx
+}
+
+.tlim-top wx-image {
+    display: block;
+    width: 100%
+}
+
+.tlim-bottom {
+    background: #fff;
+    border-radius: 0 0 20rpx 20rpx;
+    padding: 32rpx 20rpx
+}
+
+.tlim-title {
+    color: #000;
+    font-size: 44rpx;
+    font-weight: 600;
+    margin-bottom: 15rpx
+}
+
+.tlim-text {
+    color: #999;
+    font-size: 36rpx;
+    margin-bottom: 32rpx
+}
+
+.tlim-price {
+    align-items: flex-end;
+    color: #ff5345;
+    font-size: 44rpx;
+    line-height: 1
+}
+
+.tlim-price .num {
+    font-size: 56rpx;
+    font-weight: 600
+}
+
+.tlim-btn {
+    background: linear-gradient(-90deg,#ff9000,#ff5345);
+    border-radius: 34rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 68rpx;
+    line-height: 68rpx;
+    text-align: center;
+    width: 160rpx
+}
+
+.mall {
+    background: url("http://pic5.40017.cn/i/ori/1t0A8N6MkRq.png") no-repeat;
+    background-size: 100% 100%;
+    bottom: 200rpx;
+    height: 150rpx;
+    position: fixed;
+    right: 20rpx;
+    width: 150rpx;
+    z-index: 100
+}

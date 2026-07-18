@@ -1,0 +1,14 @@
+<template name="newpriceExplain">
+    <view class="priceexplain detail_B" data-flag="priceexplain" data-name="价格说明" id="priceexplain">
+        <view class="content">
+            <view class="tit">价格说明</view>
+            <view class="txt" wx:if="{{showMorePriceExplain?true:index==0}}" wx:for="{{priceExplain}}" wx:key="index">{{item}}</view>
+            <view bind:tap="arrowPriceExplainChange" class="arrow_b {{showMorePriceExplain?'on':''}}">
+                <view class="arrowbox">
+                    <text class="fold">{{showMorePriceExplain?'收起':'更多内容'}}</text>
+                    <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/detail_tri_down.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

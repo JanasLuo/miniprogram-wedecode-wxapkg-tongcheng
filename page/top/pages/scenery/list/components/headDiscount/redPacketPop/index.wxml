@@ -1,0 +1,76 @@
+<import src="./resourceLoading.wxml"></import>
+<popupBase safeArea bind:close="closeInterestPop" visible="{{show}}">
+    <view catchtap="preventTap" class="redPacketPop_container">
+        <view class="headerBox">
+            <mpImage bindtap="closeInterestPop" data-type="close" myClass="close_icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/list_close_icon.png"></mpImage>
+        </view>
+        <scroll-view enhanced class="popup_content" scrollWithAnimation="true" scrollY="{{true}}" showScrollbar="{{false}}" type="list">
+            <city-card-coupon bind:useSceneryCoupon="useSceneryCoupon" cityCardData="{{newCrossInterestInfo.cityCard}}" wx:if="{{newCrossInterestInfo.cityCard&&newCrossInterestInfo.cityCard.ifActivity===1}}"></city-card-coupon>
+            <view class="redPacketModule" wx:if="{{newCrossInterestInfo.sceneryCouponList.length||newCrossInterestInfo.sceneryRightsList.length}}">
+                <view class="title_box">
+                    <text class="redPacket_title">订门票专享</text>
+                    <text class="new_person" wx:if="{{newCrossInterestInfo.ifNewMember}}">新用户专享</text>
+                </view>
+                <view class="redPacket_list" wx:if="{{newCrossInterestInfo.sceneryCouponList&&newCrossInterestInfo.sceneryCouponList.length}}">
+                    <template is="redPacketItem" data="{{couponItem:item,index:idx,type:'scenery',crossInterestInfo:newCrossInterestInfo}}" wx:for="{{newCrossInterestInfo.sceneryCouponList}}" wx:for-index="idx" wx:key="idx"></template>
+                </view>
+                <view class="rightList" wx:if="{{newCrossInterestInfo.sceneryRightsList&&newCrossInterestInfo.sceneryRightsList.length}}">
+                    <template is="rightsItem" data="{{rightsItem:item,type:'sceneryRights',crossInterestInfo:newCrossInterestInfo,trackId:100621}}" wx:for="{{newCrossInterestInfo.sceneryRightsList}}" wx:for-index="idx" wx:key="idx"></template>
+                </view>
+            </view>
+            <view class="redPacketModule" wx:if="{{newCrossInterestInfo.hotelCouponList.length||newCrossInterestInfo.rightsList.length}}">
+                <view class="title_box">
+                    <text class="redPacket_title">出游住宿专享</text>
+                    <text class="new_person" wx:if="{{newCrossInterestInfo.ifNewMember}}">门票新用户专享</text>
+                </view>
+                <view class="redPacket_list" wx:if="{{newCrossInterestInfo.hotelCouponList&&newCrossInterestInfo.hotelCouponList.length}}">
+                    <template is="redPacketItem" data="{{couponItem:item,index:idx,type:'hotel',crossInterestInfo:newCrossInterestInfo}}" wx:for="{{newCrossInterestInfo.hotelCouponList}}" wx:for-index="idx" wx:key="idx"></template>
+                </view>
+                <view class="rightList" wx:if="{{newCrossInterestInfo.rightsList&&newCrossInterestInfo.rightsList.length}}">
+                    <template is="rightsItem" data="{{rightsItem:item,type:'hotelRights',crossInterestInfo:newCrossInterestInfo,trackId:100621}}" wx:for="{{newCrossInterestInfo.rightsList}}" wx:for-index="idx" wx:key="idx"></template>
+                </view>
+            </view>
+            <view class="redPacketModule" wx:if="{{newCrossInterestInfo.trafficCouponList.length||newCrossInterestInfo.trafficRightsList.length}}">
+                <view class="title_box">
+                    <text class="redPacket_title">{{trafficTitle}}</text>
+                    <text class="new_person" wx:if="{{newCrossInterestInfo.ifNewMember}}">门票新用户专享</text>
+                </view>
+                <view class="redPacket_list" wx:if="{{newCrossInterestInfo.trafficCouponList&&newCrossInterestInfo.trafficCouponList.length}}">
+                    <template is="redPacketItem" data="{{couponItem:item,index:idx,type:item.projectId==10?'train':item.projectId==32?'flight':'',crossInterestInfo:newCrossInterestInfo}}" wx:for="{{newCrossInterestInfo.trafficCouponList}}" wx:for-index="idx" wx:key="idx"></template>
+                </view>
+                <view class="rightList" wx:if="{{newCrossInterestInfo.trafficRightsList&&newCrossInterestInfo.trafficRightsList.length}}">
+                    <template is="rightsItem" data="{{rightsItem:item,type:'trafficRights',crossInterestInfo:newCrossInterestInfo,trackId:100621}}" wx:for="{{newCrossInterestInfo.trafficRightsList}}" wx:for-index="idx" wx:key="idx"></template>
+                </view>
+            </view>
+            <view style="height: {{safeAreaBottom}}px"></view>
+        </scroll-view>
+    </view>
+</popupBase>
+<template name="redPacketItem">
+    <view class="redPacketItem">
+        <view class="couponItem">
+            <view class="leftModule">
+                <view class="amountBox">
+                    <text class="amount font-tc-currency">{{couponItem.amount}}</text>
+                    <text class="yuan">元</text>
+                </view>
+                <view class="mostDiscount" wx:if="{{couponItem.couponType==5||couponItem.couponType==6}}">最高减</view>
+            </view>
+            <view class="rightModule">
+                <view class="redPacketSubInfo">
+                    <view class="redPacketName">{{couponItem.title}}</view>
+                    <view class="isDeadLine" wx:if="{{couponItem.deadLine}}">今日过期</view>
+                    <view class="endDate" wx:else>有效期至{{couponItem.endDate}}</view>
+                    <view catchtap="handleRedPacketDesc" class="hasDesc" data-index="{{index}}" data-track="{{({operate:'点击',content:type==='hotel'?'酒店红包说明':type==='scenery'?'景区红包说明':'机火红包说明',crossInterestInfo:crossInterestInfo})}}" data-type="{{type}}" mark:trackId="100621" wx:if="{{couponItem.detail}}">
+                        <text class="descTitle">红包使用说明</text>
+                        <mpImage myClass="explainArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/list/cross_coupon_arrow.png" style="transform: {{couponItem.showDesc?'':'rotate(180deg)'}}"></mpImage>
+                    </view>
+                </view>
+                <view catchtap="jumpFn" class="toUse" data-index="{{index}}" data-track="{{({operate:'点击',content:type==='scenery'?'景区红包去使用':type==='hotel'?'酒店红包去使用':couponItem.projectId===10?'火车票红包':'机票红包',crossInterestInfo:crossInterestInfo})}}" data-type="{{type}}" data-url="{{couponItem.jumpUrl}}" mark:trackId="100621">去使用</view>
+            </view>
+        </view>
+        <view class="redPacketDescModule" wx:if="{{couponItem.showDesc}}">
+            <rich-text nodes="{{couponItem.detail}}"></rich-text>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,28 @@
+<view>
+    <view class="sourcephone">
+        <view class="titles">
+            <view class="title">人工申诉</view>
+            <view class="subtitle">为保证申诉尽快办理，请如实填写信息</view>
+        </view>
+        <view class="validatebody">
+            <view class="phone validate">
+                <input bindinput="setphonenumber" disabled="{{mobileShow}}" maxlength="11" placeholder="请输入手机号码" placeholderStyle="font-size:16px;" type="number" value="{{mobileShow}}"></input>
+            </view>
+            <view class="validatecode validate">
+                <input bindinput="setvalidatecode" maxlength="4" placeholder="请输入验证码" placeholderStyle="font-size:16px;" type="number"></input>
+                <text bindtap="sendvalidatecode" class="getcodebtn {{getCodeLock?'ontimerting':''}}">{{getCodeText}}</text>
+            </view>
+            <view class="realname validate">
+                <input bindinput="setrealname" disabled="{{realNameShow}}" maxlength="20" placeholder="真实姓名" placeholderStyle="font-size:16px;" value="{{realNameShow}}"></input>
+            </view>
+            <view class="idcard validate">
+                <input bindinput="setidcard" disabled="{{idCardShow}}" maxlength="18" placeholder="身份证号" placeholderStyle="font-size:16px;" type="idcard" value="{{idCardShow}}"></input>
+            </view>
+        </view>
+        <view bindtap="submittousu" class="submit {{cannaxt&&'cannext'}}">提交</view>
+        <view bindtap="gotorealName" class="submittip torealname" wx:if="{{showToRealName}}">实名认证后再申诉，办理更快哦~</view>
+    </view>
+    <view class="lianxikefu">
+        <text bindtap="gotokefu">联系客服</text>
+    </view>
+</view>

@@ -1,0 +1,43 @@
+.capsule {
+    padding: 64rpx 40rpx 56rpx;
+    text-align: center
+}
+
+.capsule .title {
+    color: #000;
+    font-size: 36rpx;
+    line-height: 36rpx;
+    margin-bottom: 40rpx
+}
+
+.capsule .content {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 44rpx;
+    margin-bottom: 56rpx
+}
+
+.capsule .footer {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.capsule .footer .btn {
+    border: 1rpx solid #00c777;
+    border-radius: 45rpx;
+    flex: 1;
+    font-size: 36rpx;
+    line-height: 36rpx;
+    padding: 27rpx 0
+}
+
+.capsule .footer .btn.cancel {
+    color: #00c777;
+    margin-right: 32rpx
+}
+
+.capsule .footer .btn.confirm {
+    background: #00c777;
+    color: #fafafa
+}

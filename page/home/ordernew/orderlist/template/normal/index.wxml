@@ -1,0 +1,15 @@
+<template name="normal">
+    <view class="normal" wx:for="{{Contents}}" wx:for-index="idx" wx:for-item="items" wx:key="idx">
+        <view class="titles" wx:for="{{items.Titles}}" wx:key="index">
+            <view class="title">{{item.Title}}</view>
+            <view class="right" wx:if="{{idx==0&&index==0}}">
+                <view class="price {{IsPayBtnShow==1?'price-pay':''}}" vIf="{{OrderAmount}}">
+                    <text class="price-symbol" wx:if="{{OrderAmount.Currency&&OrderAmount.CostAmount>0}}">{{OrderAmount.Currency}}</text>
+                    <text class="price-num" wx:if="{{OrderAmount.CostAmount>0}}">{{OrderAmount.CostAmount}}</text>
+                    <view class="price-member" wx:if="{{OrderAmount.Desc}}">{{OrderAmount.Desc}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="desc" wx:for="{{items.Descriptions}}" wx:key="index">{{item.Desc}}</view>
+    </view>
+</template>

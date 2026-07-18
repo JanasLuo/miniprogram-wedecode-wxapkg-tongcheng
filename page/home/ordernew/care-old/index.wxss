@@ -1,0 +1,80 @@
+@import "../page/home/ordernew/care-old/templates/loadingView/loadingView.wxss";
+
+page {
+    display: flex;
+    flex-direction: column
+}
+
+.order-wrapper {
+    flex: 1;
+    overflow: hidden
+}
+
+.order-wrapper .order-list {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    width: 100%
+}
+
+.order-wrapper .order-list .load-end {
+    margin-top: 88rpx;
+    padding-bottom: 20rpx;
+    text-align: center
+}
+
+.order-wrapper .order-list .load-end .tip {
+    color: #999;
+    font-size: 32rpx
+}
+
+.service {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 32rpx;
+    justify-content: center;
+    margin-top: 40rpx
+}
+
+.icon-jinru {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.loading-bottom {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 40rpx;
+    gap: 25rpx;
+    justify-content: center;
+    margin-top: 28rpx;
+    padding-bottom: 20rpx
+}
+
+.loading-bottom .loading-icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.order-wrapper .empty-view {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    width: 100%
+}
+
+.order-wrapper .empty-view .error-icon {
+    height: 400rpx;
+    width: 400rpx
+}
+
+.order-wrapper .empty-view .error-tip {
+    color: #999;
+    font-size: 48rpx
+}

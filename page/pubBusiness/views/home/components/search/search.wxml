@@ -1,0 +1,14 @@
+<skeleton moduleName="search" wx:if="{{loading}}"></skeleton>
+<view class="search-wrap flex-vc" wx:else>
+    <view bindtap="onGotoDep" class="location flex-vc t15 fw6 c333333">
+        <view class="ellipsis1">{{locationType==1?'定位中':locationCity.cname+'出发'}}</view>
+    </view>
+    <view class="cut-line"></view>
+    <view class="flex-vc flex1">
+        <view class="icon-glass"></view>
+        <swiper autoplay="{{swiperAuto}}" bindchange="wordChange" circular="{{keywords.length>1}}" class="keyword-wrap flex1" vertical="{{true}}">
+            <swiper-item bindtap="toDest" class="c999999 t14 h-full flex-vc ellipsis1" wx:for="{{keywords}}" wx:key="text">{{item.text}}</swiper-item>
+        </swiper>
+    </view>
+    <view bindtap="onClickBtn" class="btn flex-center r8 t14 cFFFFFF fw6">搜索</view>
+</view>

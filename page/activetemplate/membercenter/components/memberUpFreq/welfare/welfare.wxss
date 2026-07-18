@@ -1,0 +1,175 @@
+.omission1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.multiple {
+    box-sizing: border-box;
+    margin: 30rpx 20rpx 0;
+    position: relative
+}
+
+.multiple .box {
+    background: url(http://pic5.40017.cn/i/ori/1JEUFclQeKQ.png) no-repeat 0 0/100% 100%;
+    padding: 20rpx;
+    position: relative
+}
+
+.multiple .cover {
+    bottom: -30rpx;
+    height: 169rpx;
+    left: -20rpx;
+    margin-top: -20rpx;
+    position: absolute;
+    width: calc(100% + 40rpx)
+}
+
+.multiple .title {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-size: 28rpx;
+    justify-content: center
+}
+
+.multiple .title wx-text {
+    margin: 0 10rpx
+}
+
+.multiple .title .line {
+    background: #999;
+    height: 1rpx;
+    width: 20rpx
+}
+
+.multiple .ul {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20rpx;
+    overflow: hidden
+}
+
+.multiple .ul.n1,.multiple .ul.n2,.multiple .ul.n3 {
+    justify-content: space-around
+}
+
+.multiple .li {
+    align-items: center;
+    background: hsla(0,0%,100%,.5);
+    border-radius: 16rpx;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    font-size: 20rpx;
+    height: 160rpx;
+    width: 150rpx
+}
+
+.multiple .li wx-image {
+    height: 100rpx;
+    width: 100rpx
+}
+
+.multiple .btn {
+    background: linear-gradient(90deg,#d2b8ff,#e6d7ff 51%,#d8c1ff);
+    border-radius: 55rpx;
+    color: #000;
+    font-size: 28rpx;
+    height: 80rpx;
+    justify-content: center;
+    margin: -10rpx auto 0;
+    position: relative;
+    width: 540rpx
+}
+
+.multiple .btn,.multiple .tips {
+    align-items: center;
+    display: flex
+}
+
+.multiple .tips {
+    background: #ff5346;
+    border-radius: 18rpx 18rpx 18rpx 4rpx;
+    color: #fff;
+    font-size: 18rpx;
+    height: 36rpx;
+    left: 340rpx;
+    padding: 10rpx;
+    position: absolute;
+    top: -18rpx
+}
+
+.rights {
+    margin: 40rpx 30rpx 0
+}
+
+.rights .title-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.rights .title-box .title {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-size: 28rpx
+}
+
+.rights .title-box .title wx-span {
+    color: #ff7a00;
+    font-size: 28rpx
+}
+
+.rights .ul .all {
+    align-items: center;
+    border-image: linear-gradient(180deg,#fff 0,hsla(0,0%,85%,.5) 49%,#fff 99%) 1;
+    border-left: 1rpx solid transparent;
+    color: #3d3d3d;
+    display: flex;
+    font-size: 24rpx;
+    position: absolute;
+    right: 0rpx
+}
+
+.rights .ul .all wx-text {
+    margin-left: 16rpx;
+    writing-mode: vertical-rl
+}
+
+.rights .ul .all wx-image {
+    height: 14rpx;
+    width: 14rpx
+}
+
+.rights .ul {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10rpx;
+    padding-right: 80rpx;
+    position: relative
+}
+
+.rights .li {
+    align-items: center;
+    color: #666;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    flex-shrink: 0;
+    font-size: 20rpx
+}
+
+.rights .li wx-image {
+    height: 70rpx;
+    width: 70rpx
+}
+
+.rights .li .name {
+    padding: 0 2rpx
+}

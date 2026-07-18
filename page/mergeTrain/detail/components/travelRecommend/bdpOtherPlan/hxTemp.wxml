@@ -1,0 +1,42 @@
+<template name="hxTemp">
+    <view class="hx-item">
+        <view class="hx-list">
+            <view class="hx-list-box">
+                <view class="hx-list-pre">
+                    <view class="hx-date">{{item.fromTime}}</view>
+                    <view class="hx-station">{{item.fromStation}}<text wx:if="{{item.__render.firstTrafficType=='T'}}">站</text>
+                    </view>
+                </view>
+                <view class="hx-list-info">
+                    <view class="hx-info-bar"></view>
+                    <view class="hx-transfer-tag thin-border-all">{{item.__render.transferText}}</view>
+                    <view class="hx-time-all">{{item.__render.totalTimeText}}</view>
+                    <view class="hx-time-interval">{{item.__render.waitTimeText}}</view>
+                </view>
+                <view class="hx-list-next">
+                    <view class="hx-date">{{item.toTime}}<text wx:if="{{item.__render.addDay>0}}">+{{item.__render.addDay}}</text>
+                    </view>
+                    <view class="hx-station">{{item.toStation}}<text wx:if="{{item.__render.secondTrafficType=='T'}}">站</text>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="bdGrab" class="hx-booking" wx:if="{{!isBdPop}}">预订</view>
+        </view>
+        <view class="hx-route-info {{isBdPop?'hx-pop-route':''}}">
+            <view class="hx-route-item">
+                <view class="hx-route-first">
+                    <text class="hx-route-num thin-border-all">1程</text>
+                    <image class="hx-air-icon" src="{{item.transferDtos[0].acLogoUrl}}" wx:if="{{item.transferDtos[0].acLogoUrl}}"></image>
+                    <text>{{item.__render.firstText}}</text>
+                </view>
+                <view class="hx-route-second">
+                    <text class="hx-route-num thin-border-all">2程</text>
+                    <image class="hx-air-icon" src="{{item.transferDtos[1].acLogoUrl}}" wx:if="{{item.transferDtos[1].acLogoUrl}}"></image>
+                    <text>{{item.__render.secondText}}</text>
+                </view>
+            </view>
+            <view class="hx-price">¥<text>{{item.totalPrice}}</text>
+            </view>
+        </view>
+    </view>
+</template>

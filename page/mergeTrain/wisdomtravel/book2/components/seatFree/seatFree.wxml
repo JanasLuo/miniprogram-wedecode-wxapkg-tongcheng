@@ -1,0 +1,63 @@
+<view class="{{routeIndex===1||shelfETicketSeatShowLength==1?'route-container':'route-container1'}}">
+    <view class="route-title-container">
+        <view class="route-title-info">
+            <view wx:if="{{hideRoute?total>notShowSeatNum:true}}">第{{routeIndex}}程</view>
+            <view class="marL8" wx:if="{{hideRoute?total<=notShowSeatNum:true}}">{{seatType}}</view>
+            <view class="title-tag" wx:if="{{total<=notShowSeatNum}}">免费选座</view>
+        </view>
+        <view class="route-not-support" wx:if="{{total>notShowSeatNum}}">超过{{notShowSeatNum}}位乘客，暂不支持免费选座</view>
+        <view class="route-nb" wx:else>已选 <span class="active-nb">{{seatsNum}}</span>/{{total}}</view>
+    </view>
+    <block wx:if="{{total<=notShowSeatNum}}">
+        <view wx:if="{{total<=1}}">
+            <view class="seat-info-container">
+                <view class="seat-item">
+                    <view>窗</view>
+                </view>
+                <view class="seat-item" wx:for="{{onlineSeat.seatList1}}" wx:for-index="key" wx:key="key">
+                    <view wx:if="{{item.seat==='过道'}}">{{item.seat}}</view>
+                    <view bindtap="selectSeat" class="seat-item" data-flag="1" data-route="{{routeIndex}}" id="{{key}}" wx:else>
+                        <view class="hx-doubt {{item.checked?'active':''}}"></view>
+                        <view class="seat-nb {{item.checked?'seat-nb-active':''}}">{{item.seat}}</view>
+                    </view>
+                </view>
+                <view class="seat-item">
+                    <view>窗</view>
+                </view>
+            </view>
+        </view>
+        <view wx:if="{{total>1}}">
+            <view class="seat-info-container">
+                <view class="seat-item">
+                    <view>窗</view>
+                </view>
+                <view class="seat-item" wx:for="{{onlineSeat.seatList1}}" wx:for-index="key" wx:key="key">
+                    <view wx:if="{{item.seat==='过道'}}">{{item.seat}}</view>
+                    <view bindtap="selectSeat" class="seat-item" data-flag="1" data-route="{{routeIndex}}" id="{{key}}" wx:else>
+                        <view class="hx-doubt {{item.checked?'active':''}}"></view>
+                        <view class="seat-nb {{item.checked?'seat-nb-active':''}}">{{item.seat}}</view>
+                    </view>
+                </view>
+                <view class="seat-item">
+                    <view>窗</view>
+                </view>
+            </view>
+            <view class="seat-info-container">
+                <view class="seat-item">
+                    <view>窗</view>
+                </view>
+                <view class="seat-item" wx:for="{{onlineSeat.seatList2}}" wx:for-index="key" wx:key="key">
+                    <view wx:if="{{item.seat==='过道'}}">{{item.seat}}</view>
+                    <view bindtap="selectSeat" class="seat-item" data-flag="2" data-route="{{routeIndex}}" id="{{key}}" wx:else>
+                        <view class="hx-doubt {{item.checked?'active':''}}"></view>
+                        <view class="seat-nb {{item.checked?'seat-nb-active':''}}">{{item.seat}}</view>
+                    </view>
+                </view>
+                <view class="seat-item">
+                    <view>窗</view>
+                </view>
+            </view>
+        </view>
+        <mzTips hideCheck="{{hideRoute}}" isFree="{{true}}" mzTipsList="{{mzTips}}" wx:if="{{showMZ&&showMZTips}}"></mzTips>
+    </block>
+</view>

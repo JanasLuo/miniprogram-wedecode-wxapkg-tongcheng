@@ -1,0 +1,207 @@
+page {
+    background: #fff
+}
+
+.main,page {
+    height: 100%;
+    width: 100%
+}
+
+.main {
+    box-sizing: border-box
+}
+
+.main.pstate5 {
+    padding-top: 40rpx
+}
+
+.header {
+    height: 400rpx;
+    position: relative;
+    width: 100%
+}
+
+.header.pstate5 {
+    border-radius: 40rpx;
+    height: 350rpx;
+    left: 50%;
+    overflow: hidden;
+    transform: translate(-50%,0);
+    width: 650rpx
+}
+
+.header wx-image {
+    height: 400rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 750rpx
+}
+
+.header .descblock {
+    background: rgba(0,0,0,.3);
+    bottom: 0;
+    color: #fff;
+    display: inline-block;
+    font-size: 36rpx;
+    height: 80rpx;
+    left: 0;
+    line-height: 80rpx;
+    position: absolute;
+    width: 100%
+}
+
+.header .descblock .title {
+    left: 30rpx;
+    position: absolute
+}
+
+.header .descblock .price {
+    position: absolute;
+    right: 30rpx
+}
+
+.warnblock {
+    box-sizing: border-box;
+    font-size: 24rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    padding-left: 30rpx
+}
+
+.warnblock .red {
+    color: #ff5346
+}
+
+.warnblock .bi {
+    color: #999
+}
+
+.page {
+    left: 50%;
+    margin-top: 20rpx;
+    position: relative;
+    transform: translate(-50%,0);
+    width: 670rpx
+}
+
+.body .infoblock {
+    color: #333;
+    font-size: 32rpx;
+    height: 115rpx;
+    line-height: 115rpx;
+    position: relative;
+    width: 100%
+}
+
+.body .infoblock .title {
+    display: inline-block;
+    text-align: left;
+    width: 175rpx
+}
+
+.body .infoblock .infocontent {
+    color: #999
+}
+
+.body .infoblock .infocontent.done {
+    color: #333
+}
+
+.body .infoblock .opbutton {
+    border: 1rpx solid #31bf70;
+    border-radius: 4rpx;
+    color: #22ba66;
+    font-size: 24rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 50%;
+    transform: translate(0,-50%);
+    width: 160rpx
+}
+
+.fixeddesc {
+    bottom: 40rpx;
+    color: #22ba66;
+    font-size: 24rpx;
+    position: fixed
+}
+
+.btbutton,.fixeddesc {
+    left: 50%;
+    transform: translate(-50%,0)
+}
+
+.btbutton {
+    background: #22ba66;
+    border-radius: 8rpx;
+    color: #fff;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin-top: 30rpx;
+    position: relative;
+    text-align: center;
+    width: 670rpx
+}
+
+.btbutton.notcando {
+    background: #ccc
+}
+
+.successinfo {
+    margin-top: 40rpx;
+    text-align: center
+}
+
+.successinfo .success {
+    color: #22ba66;
+    font-size: 44rpx
+}
+
+.successinfo .success wx-image {
+    height: 38rpx;
+    width: 54rpx
+}
+
+.successinfo .successdesc {
+    color: #ff5346;
+    margin-bottom: 18rpx;
+    margin-top: 70rpx
+}
+
+.successinfo .successdesc,.successinfo .successdesc2 {
+    display: block;
+    font-size: 30rpx;
+    text-align: center;
+    width: 100%
+}
+
+.successinfo .successdesc2 {
+    color: #333;
+    margin-bottom: 40rpx
+}
+
+.zhangcheng {
+    margin: 20rpx 0;
+    text-align: left
+}
+
+.zhangcheng wx-text {
+    font-size: 24rpx
+}
+
+.zhangcheng wx-text.hightlight {
+    color: #0681d0
+}
+
+wx-checkbox .wx-checkbox-input {
+    height: 30rpx;
+    width: 30rpx
+}
+
+wx-checkbox .wx-checkbox-input.wx-checkbox-input-checked::before {
+    font-size: 36rpx
+}

@@ -1,0 +1,116 @@
+<view class="header" wx:if="{{moduleName==='header'}}">
+    <view style="height: {{statusBarHeight}}px"></view>
+    <view class="navbar flex-vc">
+        <view class="flex-vc nav-wrap__left thin-border-all">
+            <block wx:if="{{!isTabbarPage}}">
+                <image class="left-icon" mode="widthFix" src="https://pic5.40017.cn/i/ori/1HTdngUDugw.png"></image>
+                <view class="space-line"></view>
+            </block>
+            <image class="msg-icon" mode="widthFix" src="https://pic5.40017.cn/i/ori/1HTdraRprBm.png"></image>
+        </view>
+        <view class="flex-vc">
+            <view class="nav-item" wx:for="{{[1,2,3,4]}}" wx:key="item"></view>
+        </view>
+    </view>
+</view>
+<view class="search mb8 flex-vc-hb" wx:elif="{{moduleName==='search'}}">
+    <view class="input input-1 gray"></view>
+    <view class="line-v ml8"></view>
+    <view class="input input-2 gray ml8"></view>
+    <view class="input input-3 gray ml8"></view>
+    <view class="flex1"></view>
+    <view class="btn gray"></view>
+</view>
+<view class="outlet flex-vc-hb mb8" wx:elif="{{moduleName==='outlet'}}">
+    <view class="count gray r4"></view>
+    <view class="distance gray r4"></view>
+</view>
+<view class="private mb8" wx:elif="{{moduleName==='private'}}">
+    <view class="flex-vc-hb">
+        <view class="flex-vc">
+            <view class="avatar gray rounded-full"></view>
+            <view>
+                <view class="name gray r4"></view>
+                <view class="desc gray r4"></view>
+            </view>
+        </view>
+        <view class="btn gray"></view>
+    </view>
+    <view class="discount gray r4"></view>
+</view>
+<view class="local" wx:elif="{{moduleName==='local'}}">
+    <view class="tab-list flex-vc">
+        <view class="tab-item gray r4" wx:for="{{[1,2,3,4,5,6]}}" wx:key="item"></view>
+    </view>
+    <view class="line-list flex-vc">
+        <view class="line-item r8 flex0" wx:for="{{[1,2,3]}}" wx:key="item">
+            <view class="line-top r8 gray"></view>
+            <view class="flex1"></view>
+        </view>
+    </view>
+</view>
+<view class="waterfall" wx:elif="{{moduleName==='waterfall'}}">
+    <view class="line-list">
+        <view class="line-list-item" wx:for="{{[1,2,3,4]}}" wx:key="item">
+            <view class="img-left gray r4"></view>
+            <view class="flex-box">
+                <view class="label mb4 gray r4"></view>
+                <view class="label1 mb4 gray r4 ml4"></view>
+            </view>
+            <view class="main-title mb4 gray r4"></view>
+            <view class="sub-title mb4 gray r4"></view>
+            <view class="price gray r4"></view>
+        </view>
+    </view>
+</view>
+<view class="body-wrap" wx:else>
+    <view class="bg"></view>
+    <view class="search mb8 flex-vc-hb">
+        <view class="input input-1 gray"></view>
+        <view class="line-v ml8"></view>
+        <view class="input input-2 gray ml8"></view>
+        <view class="input input-3 gray ml8"></view>
+        <view class="flex1"></view>
+        <view class="btn gray"></view>
+    </view>
+    <view class="entrance">
+        <view class="entrance-item" wx:for="{{[1,2,3,4,5,6]}}" wx:key="item">
+            <view class="icon {{'idx-'+item}}"></view>
+            <view class="name r4 {{'idx-'+item}}"></view>
+        </view>
+    </view>
+    <view class="marketing mb8 r8">
+        <view class="roll gray r4"></view>
+        <view class="flex">
+            <view class="marketing-item gray r4" wx:for="{{[1,2,3]}}" wx:key="item"></view>
+        </view>
+    </view>
+    <view class="label flex-vc-hb mb8">
+        <view class="label-item flex-none" wx:for="{{[1,2,3,4,5,6]}}" wx:key="item"></view>
+    </view>
+    <view class="outlet flex-vc-hb mb8">
+        <view class="count gray r4"></view>
+        <view class="distance gray r4"></view>
+    </view>
+    <view class="dest flex-box mb8">
+        <view class="dest-module" wx:for="{{[1,2]}}" wx:key="item">
+            <view class="module-name"></view>
+            <view class="dest-list top">
+                <view class="dest-item" wx:for="{{[1,2,3,4]}}" wx:key="item"></view>
+            </view>
+        </view>
+    </view>
+    <view class="private mb8">
+        <view class="flex-vc-hb">
+            <view class="flex-vc">
+                <view class="avatar gray rounded-full"></view>
+                <view>
+                    <view class="name gray r4"></view>
+                    <view class="desc gray r4"></view>
+                </view>
+            </view>
+            <view class="btn gray"></view>
+        </view>
+        <view class="discount gray r4"></view>
+    </view>
+</view>

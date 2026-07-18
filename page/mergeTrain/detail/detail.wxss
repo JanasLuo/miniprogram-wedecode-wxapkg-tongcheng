@@ -1,0 +1,2153 @@
+@import "page/traincommon/style/common.wxss";
+
+@import "page/mergeTrain/detail/common/style.wxss";
+
+@import "page/mergeTrain/detail/revision/revision.wxss";
+
+@import "page/mergeTrain/detail/revision2/revision2.wxss";
+
+.revision3 .new-nt {
+    padding: 12rpx 48rpx 0
+}
+
+.revision3 .new-train-time {
+    color: #222;
+    font-size: 44rpx;
+    font-weight: 700;
+    line-height: 44rpx
+}
+
+.revision3 .new-center {
+    color: #666
+}
+
+.revision3 .new-nt-feature-box {
+    justify-content: space-between
+}
+
+.revision3 .new-nt-feature-box .follow-base {
+    background-color: #fff;
+    border: 1rpx solid #ddd;
+    border-radius: 22rpx;
+    color: #5680e9;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 44rpx;
+    justify-content: center;
+    letter-spacing: 0;
+    margin-top: 12rpx;
+    text-align: center
+}
+
+.new-nt-feature-box .follow {
+    width: 100rpx
+}
+
+.new-nt-feature-box .followed,.new-nt-feature-box .sales-reminder {
+    padding-left: 10rpx;
+    width: 128rpx
+}
+
+.new-nt-feature-box .sales-reminder .icon {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/collect/icon-reminder.png") no-repeat;
+    background-size: 100% 100%;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.new-nt-feature-box .followed .icon {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/collect/icon-arrow.png") no-repeat;
+    background-size: 100% 100%;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.new-nt-feature-box .follow .icon {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/collect/icon-collect.png") no-repeat;
+    background-size: 100% 100%;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.revision3 .new-nt-feature-box .new-nt-feature {
+    color: #888!important;
+    flex: 1;
+    justify-content: flex-start
+}
+
+.revision3 .new-nt-feature {
+    align-items: center;
+    color: #999!important;
+    font-size: 22rpx!important;
+    justify-content: center;
+    padding: 20rpx 0 8rpx;
+    word-break: keep-all
+}
+
+.revision3 .new-nt-split {
+    margin: 0 12rpx
+}
+
+.revision3 .new-flex {
+    align-items: center
+}
+
+.revision3 .new-nt-gou {
+    background: url("https://file.40017.cn/trainwechat/miniapp/tip-select-icon.png") no-repeat;
+    background-size: 100% 100%;
+    height: 22rpx;
+    margin-right: 4rpx;
+    width: 22rpx
+}
+
+.revision3 .new-rev-banner {
+    background: linear-gradient(180deg,#fff,#fff 57%,#f5f5f5) no-repeat;
+    background-size: 100% 250rpx;
+    border-radius: 32rpx 32rpx 0 0;
+    margin-top: 16rpx
+}
+
+.revision3 .new-rev-banner .new-rev-seat-box {
+    margin-top: 0
+}
+
+.revision3 .new-backimg-box {
+    padding: 0
+}
+
+.revision3 .new-rev-banner .new-backimg-box {
+    padding: 2rpx 0 0
+}
+
+.revision3 .new-rev-liner-bg {
+    background: 0 0
+}
+
+.revision3 .new-flex-box {
+    padding: 16rpx 0
+}
+
+.revision3 .new-rev-seat-box {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 16rpx 16rpx 0
+}
+
+.revision3 .new-rev-flex-content {
+    height: 110rpx
+}
+
+.revision3 .new-text-sub {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    line-height: 1;
+    padding: 12rpx 32rpx 0;
+    white-space: nowrap
+}
+
+.revision3 .new-text-line {
+    background: #666;
+    height: 16rpx;
+    margin: 0 8rpx;
+    opacity: .2;
+    position: relative;
+    transform: scaleX(.5);
+    width: 1px
+}
+
+.revision3 .new-stop-v3 {
+    background: url(https://file.40017.cn/trainwechat/icon/icon_stop_blue.png?v=1) no-repeat;
+    background-size: 100% 100%;
+    height: 36rpx;
+    margin: 8rpx 0 6rpx;
+    width: 191rpx
+}
+
+.revision3 .new-nt-xz-1th {
+    background: url(https://file.40017.cn/trainwechat/icon/icon_explain_small.png) no-repeat;
+    background-size: 100%;
+    height: 24rpx;
+    margin-left: 8rpx;
+    width: 24rpx
+}
+
+.revision3 .ticket-less-tag {
+    border-radius: 14rpx 14rpx 0 14rpx;
+    right: -1rpx
+}
+
+.revision3 .new-rev-label {
+    border-radius: 12rpx 12rpx 0rpx 12rpx;
+    right: -1rpx
+}
+
+.revision3 .new-show-border {
+    background-position: 100% 100%;
+    box-sizing: border-box
+}
+
+.revision3 .new-show-border .new-text-line {
+    background: #06c584
+}
+
+.revision3 .rev-grey .new-text-line {
+    background: #999
+}
+
+.revision3 .rev-grey .new-active {
+    color: #999
+}
+
+.revision3 .new-rev-san-icon-wrap {
+    width: 24rpx
+}
+
+.revision3 .rev-san-icon-1th {
+    background: url("https://file.40017.cn/trainwechat/icon/icon_sm_arrow_grey.png") no-repeat;
+    background-size: 100% 100%;
+    display: inline-block;
+    height: 16rpx;
+    width: 16rpx
+}
+
+.revision3 .rev-san-icon-check {
+    background: url("https://file.40017.cn/trainwechat/icon/icon_sm_arrow_check.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.revision3 .new-goods-box {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-top: 16rpx
+}
+
+.revision3 .new-goods-box.no-top {
+    margin-top: 0
+}
+
+.revision3 .sell-out-cp {
+    margin-top: -2rpx
+}
+
+.new-goods-head {
+    background: linear-gradient(270deg,rgba(255,239,234,0),#ffefea);
+    border-radius: 14rpx 2rpx 14rpx 2rpx;
+    display: inline-block;
+    height: 42rpx;
+    margin: 4rpx 0 0 4rpx;
+    padding: 0 24rpx
+}
+
+.new-goods-head wx-image {
+    height: 24rpx;
+    width: auto
+}
+
+.revision3 .new-goods-box-view {
+    display: flex;
+    line-height: 1;
+    padding: 32rpx 28rpx
+}
+
+.revision3 .new-goods-box-view.main-goods {
+    padding-top: 24rpx
+}
+
+.new-goods-box-left {
+    color: #ff6a39;
+    flex-shrink: 0;
+    width: 222rpx
+}
+
+.new-goods-box-center {
+    flex: 1
+}
+
+.new-goods-box-right {
+    flex-shrink: 0;
+    margin-left: 24rpx;
+    width: 80rpx
+}
+
+.new-goods-price {
+    font-size: 44rpx;
+    font-weight: 700;
+    word-break: break-all
+}
+
+.new-goods-price wx-text {
+    font-size: 24rpx
+}
+
+.new-goods-discount {
+    border: 1rpx solid rgba(255,106,57,.3);
+    border-radius: 8rpx;
+    display: inline-block;
+    font-size: 22rpx;
+    font-weight: 700;
+    margin-top: 14rpx;
+    padding: 8rpx;
+    position: relative
+}
+
+.new-goods-discount::before {
+    background: #fff;
+    border-bottom-right-radius: 100%;
+    border-left: 1rpx solid rgba(255,106,57,.3);
+    border-top: 1rpx solid rgba(255,106,57,.3);
+    border-top-left-radius: 4rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 16rpx;
+    left: 50rpx;
+    position: absolute;
+    top: -1rpx;
+    transform: translateY(-50%) rotate(45deg);
+    width: 16rpx
+}
+
+.new-goods-discount.arrow {
+    align-items: center;
+    display: inline-flex;
+    line-height: 22rpx
+}
+
+.new-goods-discount.arrow::after {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-arrow-tiny-hilight.png);
+    background-size: 100% 100%;
+    content: "";
+    height: 20rpx;
+    margin-left: 2rpx;
+    width: 12rpx
+}
+
+.discount-tags,.new-goods-discount wx-text {
+    position: relative
+}
+
+.discount-tags {
+    border-radius: 8rpx;
+    box-shadow: 0 0 0 1rpx rgba(255,106,57,.3);
+    display: inline-flex;
+    flex-direction: column;
+    font-size: 22rpx;
+    font-weight: 700;
+    margin-top: 14rpx
+}
+
+.discount-tags::before {
+    background: #fff;
+    border-bottom-right-radius: 100%;
+    border-left: 1rpx solid rgba(255,106,57,.3);
+    border-top: 1rpx solid rgba(255,106,57,.3);
+    border-top-left-radius: 4rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 16rpx;
+    left: 50rpx;
+    position: absolute;
+    top: -1rpx;
+    transform: translateY(-50%) rotate(45deg);
+    width: 16rpx
+}
+
+.discount-tags .discount-tag {
+    align-items: center;
+    display: inline-flex;
+    justify-content: flex-start;
+    line-height: 22rpx;
+    padding: 7rpx 8rpx
+}
+
+.discount-tags .discount-tag:not(:first-child) {
+    border-top: 1rpx dashed #ffd2c4
+}
+
+.discount-tags.action .discount-tag:last-child::after {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-arrow-tiny-hilight.png);
+    background-size: 100% 100%;
+    content: "";
+    height: 20rpx;
+    margin-left: 2rpx;
+    width: 12rpx
+}
+
+.discount-tags .discount-tag wx-text {
+    position: relative
+}
+
+.new-goods-point {
+    align-items: center;
+    display: flex;
+    font-size: 20rpx;
+    margin-top: 20rpx
+}
+
+.new-goods-change {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/goods-change.png") no-repeat;
+    background-size: 100% 100%;
+    height: 20rpx;
+    margin-left: 9rpx;
+    position: relative;
+    width: 20rpx
+}
+
+.new-goods-change::before {
+    bottom: -10rpx;
+    content: "";
+    left: -10rpx;
+    position: absolute;
+    right: -10rpx;
+    top: -10rpx
+}
+
+.new-goods-sell {
+    color: #222;
+    font-size: 22rpx
+}
+
+.new-goods-li,.new-goods-sell-center {
+    align-items: center;
+    display: flex
+}
+
+.new-goods-li {
+    margin-top: 20rpx;
+    padding-left: 36rpx;
+    position: relative;
+    word-break: break-all
+}
+
+.new-goods-li:first-child {
+    margin-top: 0
+}
+
+.new-goods-li::before {
+    background: #e9e9e9;
+    border-radius: 50%;
+    content: "";
+    height: 8rpx;
+    left: 10rpx;
+    margin-top: -4rpx;
+    position: absolute;
+    top: 50%;
+    width: 8rpx
+}
+
+.new-goods-li:last-child {
+    margin-bottom: 4rpx
+}
+
+.revision3 .new-goods-box-view.main-goods .new-goods-li:last-child {
+    margin-bottom: 8rpx
+}
+
+.new-goods-li .sell-img {
+    display: block;
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-right: 8rpx;
+    width: 28rpx
+}
+
+.new-goods-rich {
+    padding-left: 0
+}
+
+.new-goods-rich::before {
+    display: none
+}
+
+.new-goods-li-bold {
+    font-weight: 700
+}
+
+.new-goods-li-sub {
+    align-items: center;
+    display: flex;
+    white-space: nowrap
+}
+
+.new-goods-li-line {
+    background: rgba(95,127,226,.2);
+    height: 19rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.new-goods-li-num {
+    color: #3462a6;
+    font-weight: 400
+}
+
+.new-goods-li-arrow {
+    background: url("https://file.40017.cn/trainwechat/icon/icon_sm_arrow.png") no-repeat;
+    background-size: 100% 100%;
+    height: 17rpx;
+    margin-left: 3rpx;
+    width: 17rpx
+}
+
+.foot-goods-box {
+    background: #fff;
+    height: 130rpx;
+    padding: 20rpx
+}
+
+.foot-goods-btn {
+    background: #06c584;
+    border-radius: 60rpx;
+    color: #fff;
+    font-size: 36rpx!important;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.pop-new-version .foot-goods-btn {
+    background: linear-gradient(90deg,#9f5831 -17%,#4e2917 113%);
+    color: #ffeada
+}
+
+.new-goods-btn {
+    background: #06c584;
+    border-radius: 20rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    width: 80rpx
+}
+
+.new-goods-btn-disabled {
+    background: #ccc;
+    font-size: 28rpx
+}
+
+.new-goods-btn-disabled-1th {
+    background: #ccc
+}
+
+.new-goods-btn-grab {
+    background: linear-gradient(306deg,#ff7345,#ffa04a)
+}
+
+.pre-grab-btn {
+    font-size: 28rpx
+}
+
+.ex-goods-head {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/rev2/exgood-head.png") no-repeat;
+    background-size: 100% 100%;
+    height: 172rpx;
+    width: 100%
+}
+
+.ex-goods-list {
+    background: #fafafa;
+    border-radius: 16rpx;
+    line-height: 1;
+    margin: 0 24rpx 60rpx;
+    padding: 4rpx
+}
+
+.ex-goods-item {
+    align-items: center;
+    border-top: 1rpx solid #e6e6e6;
+    display: flex;
+    margin: 0 20rpx;
+    padding: 32rpx 0
+}
+
+.ex-goods-item:first-child {
+    background: linear-gradient(180deg,#fff7f4,#fff9f6);
+    border: 1rpx solid #fee5db;
+    border-radius: 16rpx;
+    margin: 0;
+    padding: 32rpx 20rpx
+}
+
+.ex-goods-item:nth-child(2) {
+    border: none
+}
+
+.ex-goods-item-head {
+    align-items: center;
+    color: #333;
+    display: flex;
+    margin-bottom: 18rpx
+}
+
+.ex-goods-item-title {
+    font-size: 28rpx;
+    font-weight: 700
+}
+
+.ex-goods-item-sale {
+    font-size: 22rpx;
+    padding-left: 8rpx
+}
+
+.ex-goods-item-explain {
+    height: 24rpx;
+    margin-left: 4rpx;
+    width: 24rpx
+}
+
+.ex-goods-item-left {
+    flex: 1;
+    overflow: hidden
+}
+
+.ex-goods-item-right {
+    flex-shrink: 0;
+    margin: 0 10rpx 0 14rpx;
+    width: 80rpx
+}
+
+.ex-goods-item:first-child .ex-goods-item-head {
+    color: #ff6a39
+}
+
+.ex-goods-ul {
+    display: flex
+}
+
+.ex-goods-li {
+    margin-left: 14rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.ex-goods-li:first-child {
+    margin-left: 0;
+    max-width: 336rpx
+}
+
+.ex-goods-li:nth-child(2) {
+    flex: 1
+}
+
+.ex-goods-li .sell-img {
+    display: block;
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-right: 8rpx;
+    width: 28rpx
+}
+
+.ex-goods-tag {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    height: 28rpx;
+    line-height: 28rpx;
+    margin-top: 10rpx;
+    padding-left: 36rpx;
+    position: relative
+}
+
+.ex-goods-tag::before {
+    background: #e9e9e9;
+    border-radius: 50%;
+    content: "";
+    height: 8rpx;
+    left: 10rpx;
+    margin-top: -4rpx;
+    position: absolute;
+    top: 50%;
+    width: 8rpx
+}
+
+.ex-goods-rich {
+    font-weight: 700;
+    padding-left: 0
+}
+
+.ex-goods-rich::before {
+    display: none
+}
+
+.ex-goods-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.revision3 .new-rev-seat-box-banner {
+    margin-top: 0
+}
+
+.new-rev-liner-bg-banner {
+    margin-top: 16rpx;
+    position: relative
+}
+
+.new-rev-liner-bg-banner::before {
+    background: linear-gradient(180deg,#fff 0,#eff1f4) no-repeat;
+    bottom: 0;
+    content: "";
+    height: 10rpx;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 1
+}
+
+.rev3-mask {
+    position: relative
+}
+
+.rev3-mask::after {
+    background: linear-gradient(270deg,#fff,hsla(0,0%,100%,.08) 92%,hsla(0,0%,100%,0));
+    content: "";
+    height: 96rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28rpx
+}
+
+.revision3 .new-flex-box .new-rev-flex-view:last-child {
+    margin-right: 20rpx
+}
+
+.more-jt-tips-box .more-tag {
+    background: url("https://file.40017.cn/huochepiao/app-fe/tc/ai-trip-icon.png") 50%/contain no-repeat;
+    display: inline-block;
+    height: 28rpx;
+    margin-right: 8rpx;
+    position: relative;
+    transform: translateY(6rpx);
+    width: 130rpx
+}
+
+.more-jt-tips-box .more-jt-left {
+    flex: 1
+}
+
+.more-jt-tips-box .more-jt-right {
+    width: auto
+}
+
+.new-goods-head {
+    align-items: center;
+    display: inline-flex
+}
+
+.new-goods-head .cash-back-explain {
+    padding: 1rpx 6rpx
+}
+
+.new-goods-head .cash-back-explain .icon-explain {
+    height: 21rpx;
+    width: 21rpx
+}
+
+.font-28 {
+    font-size: 28rpx
+}
+
+.xg-sell-box {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/rev4/xg-sell-bg.png") no-repeat;
+    background-size: 100% 385rpx;
+    display: flex;
+    line-height: 1;
+    min-height: 385rpx;
+    padding: 38rpx 0 35rpx;
+    width: 100%
+}
+
+.xg-sell-box-left {
+    display: flex;
+    flex-direction: column;
+    padding-left: 38rpx;
+    width: 298rpx
+}
+
+.xg-sell-box-right {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-left: 72rpx
+}
+
+.xg-sell-box-head,.xg-sell-box-line {
+    align-items: center;
+    display: flex
+}
+
+.xg-sell-box-head {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    margin-bottom: 14rpx
+}
+
+.xg-sell-box-head wx-image {
+    display: block;
+    height: 32rpx;
+    margin-right: 4rpx;
+    width: 32rpx
+}
+
+.xg-sell-box-line {
+    color: #666;
+    font-size: 22rpx;
+    margin-left: 4rpx;
+    margin-top: 16rpx
+}
+
+.xg-sell-box-line wx-image {
+    display: block;
+    height: 22rpx;
+    margin-right: 8rpx;
+    width: 22rpx
+}
+
+.xg-sell-box-btn {
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 74rpx;
+    line-height: 74rpx;
+    margin-left: 27rpx;
+    margin-top: 40rpx;
+    text-align: center;
+    width: 160rpx
+}
+
+.xg-sell-box-btn.thin-border-all::before {
+    border-color: rgba(51,51,51,.3);
+    border-radius: 32rpx
+}
+
+.xg-sell-box-right .xg-sell-box-btn {
+    background: #06c584;
+    border: none;
+    color: #fff;
+    margin-left: 19rpx;
+    width: 236rpx
+}
+
+.xg-light {
+    color: #009be2
+}
+
+.xg-shouqi {
+    align-items: center;
+    color: #06c584;
+    display: flex;
+    font-size: 22rpx;
+    height: 80rpx;
+    justify-content: center;
+    width: 80rpx
+}
+
+.xg-shouqi-arrow {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/rev4/xg-sell-arrow.png") no-repeat;
+    background-size: 100% 100%;
+    height: 10rpx;
+    margin-left: 7rpx;
+    width: 19rpx
+}
+
+@import "page/mergeTrain/detail/revision4/revision4.wxss";
+
+@import "page/mergeTrain/detail/loveCare.wxss";
+
+page {
+    background: linear-gradient(hsla(0,0%,100%,0),#f1f4f9 38%)!important
+}
+
+.ver-pic {
+    margin-bottom: 20rpx;
+    text-align: center
+}
+
+.ver-pic:first-child {
+    margin-bottom: 48rpx;
+    margin-top: 16rpx
+}
+
+.custom-box {
+    display: flex
+}
+
+.share-navbar {
+    padding-right: 14rpx
+}
+
+.share-btn-box {
+    display: flex;
+    flex: 1;
+    justify-content: flex-end
+}
+
+.share-btn-wrap {
+    align-items: center;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    margin-right: 12rpx;
+    position: relative
+}
+
+.share-btn-border,.share-btn-wrap {
+    height: 58rpx;
+    width: 58rpx;
+    z-index: 1
+}
+
+.share-btn-border {
+    border: 1rpx solid #ddd;
+    border-radius: 50%;
+    left: 0;
+    opacity: .68;
+    position: absolute;
+    top: 0
+}
+
+.share-btn {
+    height: 46rpx;
+    left: 0;
+    position: relative;
+    top: 0;
+    width: 46rpx
+}
+
+.share-btn2 {
+    height: 36rpx;
+    left: 12rpx;
+    position: absolute;
+    top: 12rpx;
+    width: 36rpx
+}
+
+@keyframes scale-animation1 {
+    0% {
+        transform: scale(1)
+    }
+
+    40% {
+        transform: scale(1)
+    }
+
+    45% {
+        transform: scale(0)
+    }
+
+    90% {
+        transform: scale(0)
+    }
+
+    95% {
+        transform: scale(1)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+@keyframes scale-animation2 {
+    0% {
+        transform: scale(0)
+    }
+
+    40% {
+        transform: scale(0)
+    }
+
+    45% {
+        transform: scale(0)
+    }
+
+    50% {
+        transform: scale(1)
+    }
+
+    85% {
+        transform: scale(1)
+    }
+
+    90% {
+        transform: scale(0)
+    }
+
+    100% {
+        transform: scale(0)
+    }
+}
+
+.share-animate1 {
+    animation: scale-animation1 5s steps(10) infinite
+}
+
+.share-animate2 {
+    animation: scale-animation2 5s steps(10) infinite
+}
+
+.main {
+    background: linear-gradient(hsla(0,0%,100%,0),#f1f4f9 38%);
+    line-height: 1.5;
+    padding-bottom: 240rpx;
+    position: relative
+}
+
+.main.new-ui {
+    background: #f1f4f9
+}
+
+.main-wrap {
+    background-image: linear-gradient(180deg,#06c584,#06c584);
+    background-repeat: no-repeat;
+    background-size: 100% 420rpx
+}
+
+.nt-box {
+    padding: 16rpx 20rpx 4rpx
+}
+
+.main-wrap .nt-box {
+    background: #06c584;
+    color: #fff
+}
+
+.nt-train {
+    padding: 0 26rpx
+}
+
+.nt-train-bottom {
+    padding: 0 20rpx
+}
+
+.nt-l1 {
+    color: #333;
+    font-size: 42rpx;
+    font-weight: 700;
+    line-height: 40rpx;
+    padding-bottom: 34rpx;
+    text-indent: -2rpx
+}
+
+.main-wrap .nt-l1 {
+    color: #fff
+}
+
+.nt-l2 {
+    padding: 0 0 24rpx
+}
+
+.nt-to {
+    margin-top: 32rpx
+}
+
+.nt-dot.top {
+    position: relative
+}
+
+.nt-dot.top::before {
+    background-color: #a9b0c0;
+    content: "";
+    height: 48rpx;
+    left: 6rpx;
+    opacity: .4;
+    position: absolute;
+    top: 12rpx;
+    width: 2rpx
+}
+
+.main-wrap .nt-dot.top::before {
+    background-color: #fff
+}
+
+.nt-txt {
+    margin-left: 16rpx
+}
+
+.nt-dot {
+    background: #a9b0c0;
+    border-radius: 50%;
+    height: 14rpx;
+    width: 14rpx
+}
+
+.main-wrap .nt-dot {
+    background: #fff
+}
+
+.nt-station,.nt-time {
+    color: #333;
+    font-weight: 700;
+    line-height: 26rpx
+}
+
+.nt-time {
+    font-size: 30rpx;
+    margin-left: 30rpx;
+    position: relative
+}
+
+.nt-time wx-span {
+    font-size: 22rpx;
+    font-weight: 400;
+    position: absolute;
+    top: -2rpx
+}
+
+.nt-station {
+    margin-left: 42rpx
+}
+
+.main-wrap .nt-station,.main-wrap .nt-time {
+    color: #fff;
+    font-size: 32rpx
+}
+
+.nt-so {
+    margin-top: -14rpx
+}
+
+.i_sv {
+    background: url(https://file.40017.cn/trainwechat/product/miniapp/neworderdetail/icon_jtz_1th.png?v=1) 0/100% no-repeat;
+    height: 40rpx;
+    margin: auto;
+    width: 40rpx
+}
+
+.ntsv-txt {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 22rpx;
+    margin-top: 10rpx
+}
+
+.main-wrap .ntsv-txt {
+    color: #fff
+}
+
+.nt-border.thin-border-top::before {
+    border-color: #e7e7e7;
+    border-style: dotted
+}
+
+.main-wrap .nt-border.thin-border-top::before {
+    border-color: #7fe0c0
+}
+
+.nt-feature {
+    padding: 26rpx 0
+}
+
+.nt-include-item {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 24rpx;
+    height: 24rpx;
+    line-height: 24rpx
+}
+
+.nt-include-item:first-child {
+    text-align: left;
+    width: 168rpx
+}
+
+.nt-include-item:last-child {
+    width: 124rpx
+}
+
+.nt-split {
+    height: 20rpx;
+    margin: 0 14rpx;
+    width: 0
+}
+
+.nt-f-item {
+    padding-right: 32rpx
+}
+
+.nt-fi-icon {
+    background: url(https://file.40017.cn/trainwechat/product/miniapp/neworderdetail/icon_dh.png) 0 0/100% no-repeat;
+    height: 28rpx;
+    width: 28rpx
+}
+
+.main-wrap .nt-fi-icon {
+    background: url(https://file.40017.cn/trainwechat/miniapp/bookopti/right.png) 0 0/100% no-repeat
+}
+
+.nt-fi-dot {
+    background-color: #d7dae3;
+    border-radius: 50%;
+    height: 8rpx;
+    width: 8rpx
+}
+
+.nt-fi-txt {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 28rpx;
+    padding-left: 8rpx
+}
+
+.nt-fi-txt.nt-fi-txt-2 {
+    padding-left: 0rpx
+}
+
+.main-wrap .nt-fi-txt {
+    color: #fff
+}
+
+.nt-xz {
+    color: #6e88d2;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.main-wrap .nt-xz {
+    color: #fff
+}
+
+.main-wrap .nt-xz::before {
+    background: url(https://file.40017.cn/trainwechat/miniapp/bookopti/info.png) 0 0/100% no-repeat;
+    content: "";
+    display: inline-block;
+    height: 30rpx;
+    margin-right: 12rpx;
+    margin-top: -4rpx;
+    vertical-align: top;
+    width: 28rpx
+}
+
+.nt-icon-i {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/bookopti/info.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 94%;
+    height: 24rpx;
+    margin-left: 4rpx;
+    width: 24rpx
+}
+
+.nt-ver {
+    background: #ede8ff;
+    border-radius: 20rpx;
+    box-shadow: 0 6rpx 12rpx 0 rgba(0,0,0,.08);
+    padding: 16rpx 32rpx 16rpx 22rpx
+}
+
+.ntv-icon-left {
+    background: url(https://file.40017.cn/trainwechat/product/miniapp/neworderdetail/horn.png) 0 0/100% no-repeat;
+    height: 28rpx;
+    width: 28rpx
+}
+
+.ntv-icon-right {
+    background: url(https://file.40017.cn/trainwechat/product/miniapp/neworderdetail/arrow-left.png) 0 0/100% no-repeat;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.ntv-txt {
+    color: #333;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    margin-left: 16rpx
+}
+
+.nt-padder {
+    padding-top: 16rpx
+}
+
+.main-page {
+    padding: 0 20rpx;
+    position: relative
+}
+
+.main-wrap .main-page {
+    padding: 0
+}
+
+.main-wrap .body-wrap {
+    background-image: linear-gradient(0deg,#f1f4f9 91%,#fff);
+    border-radius: 20rpx 20rpx 0 0;
+    overflow: hidden;
+    padding: 0 16rpx
+}
+
+.main-wrap .ntv-icon-right {
+    display: inline-block;
+    float: right;
+    margin-top: 28rpx;
+    vertical-align: middle
+}
+
+.st-top-tips {
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    height: 140rpx;
+    margin: 16rpx 0;
+    padding: 32rpx 24rpx
+}
+
+.sttt-icon {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-student.png);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    flex-shrink: 0;
+    height: 80rpx;
+    width: 80rpx
+}
+
+.sttt-tips {
+    flex: 1;
+    margin: 0 0 0 24rpx
+}
+
+.tips-main {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 30rpx
+}
+
+.tips-sub {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-top: 16rpx
+}
+
+.stu-window {
+    background-color: rgba(0,0,0,.7);
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999
+}
+
+.stu-window .img-view {
+    border-radius: 20rpx;
+    display: block;
+    margin: 160rpx auto 0;
+    width: 600rpx
+}
+
+.sttt-btn {
+    align-items: center;
+    background: #06c584;
+    border-radius: 21rpx;
+    color: #fff;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 36rpx;
+    justify-content: center;
+    line-height: 36rpx;
+    margin-right: 20rpx;
+    width: 100rpx
+}
+
+.sttt-btn wx-image {
+    display: block;
+    height: 20rpx;
+    margin-right: -5rpx;
+    width: 20rpx
+}
+
+.btn {
+    background: #00c777;
+    border: 1rpx solid #00c777;
+    border-radius: 30rpx;
+    color: #fff;
+    display: inline-block;
+    font-size: 26rpx;
+    font-weight: 700;
+    height: 60rpx;
+    line-height: 60rpx;
+    min-width: 120rpx;
+    position: relative;
+    text-align: center
+}
+
+.btn.btn-border {
+    background: #fff;
+    border: 0;
+    color: #00c777;
+    padding-left: 22rpx;
+    text-align: left
+}
+
+.btn.btn-border::before {
+    border-color: #00c777;
+    border-radius: 60rpx
+}
+
+.btn.btn-border::after {
+    border-left: 3rpx solid #00c777;
+    border-top: 3rpx solid #00c777;
+    content: "";
+    height: 10rpx;
+    position: absolute;
+    right: 22rpx;
+    top: 28rpx;
+    transform: rotate(45deg);
+    width: 10rpx
+}
+
+.btn.orange {
+    background: #ff7864;
+    border: 1rpx solid #ff7864
+}
+
+.btn.orange.btn-border {
+    background: #fff;
+    border: 0;
+    color: #ff7864
+}
+
+.btn.orange.btn-border::before {
+    border-color: #ff7864;
+    border-radius: 60rpx
+}
+
+.btn.orange.btn-border::after {
+    border-left-color: #ff7864;
+    border-top-color: #ff7864
+}
+
+.btn.btn24 {
+    font-size: 24rpx
+}
+
+.btn.disabled {
+    background: #ccc;
+    border: 1px solid #ccc;
+    color: #fff
+}
+
+.icon {
+    height: 48rpx;
+    vertical-align: middle;
+    width: 48rpx
+}
+
+.icon.icon-2 {
+    vertical-align: top
+}
+
+.no-result {
+    margin-top: 130rpx;
+    text-align: center
+}
+
+.no-result wx-image {
+    height: 250rpx;
+    width: 480rpx
+}
+
+.no-result::after {
+    color: #999;
+    content: "当前车次暂无座席";
+    display: inline-block;
+    margin: 30rpx auto;
+    width: 100%
+}
+
+.next.disabled,.pre.disabled {
+    color: #ccc
+}
+
+.title {
+    position: relative
+}
+
+.text-align {
+    text-align: center
+}
+
+.account-free-login {
+    background: #fff;
+    border-radius: 20rpx;
+    min-height: 200rpx;
+    padding-top: 50rpx;
+    position: relative;
+    width: 560rpx
+}
+
+.acc-f-l-title {
+    color: #333;
+    font-size: 30rpx;
+    line-height: 44rpx;
+    min-height: 44rpx;
+    padding-left: 80rpx;
+    padding-right: 80rpx;
+    text-align: center
+}
+
+.acc-f-l-price {
+    color: #333;
+    font-size: 60rpx;
+    font-weight: 500;
+    height: 64rpx;
+    line-height: 64rpx;
+    margin-top: 30rpx;
+    text-align: center
+}
+
+.acc-f-l-price wx-text {
+    font-size: 30rpx
+}
+
+.acc-f-l-content {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin-top: 36rpx;
+    min-height: 40rpx;
+    padding: 0 40rpx;
+    text-align: center
+}
+
+.acc-f-l-btns {
+    color: #333;
+    font-size: 32rpx;
+    height: 100rpx;
+    margin-top: 50rpx;
+    text-align: center
+}
+
+.acc-f-l-btns .flex1.thin-border-right::before,.acc-f-l-btns::before {
+    border-color: #e5e5e5
+}
+
+.acc-f-l-btns .flex1 {
+    height: 100rpx;
+    line-height: 100rpx
+}
+
+.acc-f-l-btns .flex1:last-child {
+    color: #00c777;
+    font-weight: 700
+}
+
+.buy-more {
+    padding-bottom: 8rpx
+}
+
+.buy-more .item {
+    line-height: 1
+}
+
+.buy-more .nt-middle {
+    position: relative;
+    z-index: 1
+}
+
+.buy-more .item:not(:first-child) {
+    margin-top: 32rpx
+}
+
+.buy-more .nt-time {
+    line-height: 1;
+    margin-left: 0;
+    width: 108rpx
+}
+
+.buy-more .nt-station {
+    margin-left: 20rpx
+}
+
+.buy-more .nt-dot.top::before {
+    border-left: 2rpx solid #9be7cd;
+    box-sizing: border-box;
+    height: 54rpx;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto
+}
+
+.buy-more .nt-dot.bottom {
+    position: relative
+}
+
+.buy-more .nt-dot.bottom::before {
+    border-left: 2rpx solid #9be7cd;
+    bottom: 12rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 54rpx;
+    left: 50%;
+    opacity: .4;
+    position: absolute;
+    transform: translateX(-50%)
+}
+
+.buy-more .dashed .nt-station,.buy-more .dashed .nt-time {
+    color: #9be7cd;
+    font-size: 28rpx
+}
+
+.buy-more .dashed .nt-dot {
+    background: 0 0;
+    border: 2rpx solid #9be7cd;
+    position: relative
+}
+
+.buy-more .dashed .nt-dot::before {
+    background-color: initial;
+    border-left: 2rpx dashed #9be7cd!important
+}
+
+.buy-more .nt-tag {
+    background: #edfff8;
+    border-radius: 6rpx;
+    color: #00c777;
+    font-size: 20rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-left: 16rpx;
+    text-align: center;
+    width: 56rpx
+}
+
+.price-detail {
+    color: #333;
+    font-size: 30rpx;
+    padding-bottom: 20rpx
+}
+
+.price-detail-tag {
+    background: #ede8ff;
+    border-radius: 20rpx;
+    font-size: 26rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    margin: 0 32rpx;
+    padding: 0 32rpx
+}
+
+.price-detail-item {
+    height: 110rpx;
+    line-height: 110rpx;
+    padding: 0 32rpx
+}
+
+.btn.grey {
+    background: #fff;
+    border: 1rpx solid #ccc
+}
+
+.btn.grey.btn-border {
+    background: #fff;
+    border: 0;
+    color: #999
+}
+
+.btn.grey.btn-border::before {
+    border-color: #ccc;
+    border-radius: 60rpx
+}
+
+.btn.grey.btn-border::after {
+    border-left-color: #b2b2b2;
+    border-top-color: #b2b2b2
+}
+
+.bd-grab-rate {
+    color: #ff7864;
+    font-size: 20rpx;
+    line-height: 1;
+    margin-left: 16rpx;
+    padding: 6rpx
+}
+
+.bd-grab-rate::before {
+    border-color: #ff7864;
+    border-radius: 12rpx;
+    opacity: .5
+}
+
+.train-silent {
+    color: #00c777;
+    font-size: 20rpx;
+    margin-left: 4rpx;
+    padding: 5rpx
+}
+
+.train-silent::before {
+    border-color: #00c777;
+    border-radius: 8rpx;
+    opacity: .5
+}
+
+.coupon-entry {
+    background: #fffdfb;
+    border-radius: 16rpx;
+    margin-top: 16rpx;
+    padding: 4rpx
+}
+
+.coupon-title {
+    background-image: linear-gradient(261deg,hsla(0,0%,100%,0),#fff3e5);
+    border-radius: 16rpx 16rpx 0 0;
+    padding: 10rpx 20rpx
+}
+
+.coupon-main-title {
+    color: #98703f;
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.coupon-sub-title {
+    color: #98703f;
+    font-size: 22rpx
+}
+
+.coupon-content {
+    background-image: linear-gradient(178deg,rgba(255,247,239,.2),rgba(255,247,239,.2));
+    border-radius: 0 0 16rpx 16rpx;
+    height: 72rpx;
+    padding: 0 32rpx 0 28rpx
+}
+
+.coupon-desc {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 700;
+    line-height: 40rpx
+}
+
+.coupon-btn {
+    background: #fff9f3;
+    color: #bc9668;
+    font-size: 22rpx;
+    font-weight: 700;
+    height: 50rpx;
+    line-height: 50rpx;
+    padding: 0 16rpx;
+    text-align: center;
+    white-space: nowrap
+}
+
+.coupon-btn::before {
+    border-color: #bc9668;
+    border-radius: 60rpx
+}
+
+.grey-coupon-btn {
+    color: #ccc!important
+}
+
+.grey-coupon-btn::before {
+    border-color: #ccc!important
+}
+
+.coupon-icon {
+    height: 40rpx;
+    width: 46rpx
+}
+
+.coupon-icon,.coupon-icon2 {
+    margin-right: 16rpx;
+    vertical-align: middle
+}
+
+.coupon-icon2 {
+    height: 24rpx;
+    padding-right: 16rpx;
+    width: 108rpx
+}
+
+.coupon-desc2 {
+    color: #333;
+    font-size: 26rpx
+}
+
+.coupon-icon2::before {
+    border-color: #e9dac8
+}
+
+.red-text {
+    color: #ff7864;
+    font-weight: 700
+}
+
+.coupon-style3 {
+    border-radius: 20rpx;
+    height: 128rpx;
+    margin-bottom: -10rpx;
+    margin-top: 16rpx;
+    width: 100%
+}
+
+.seats-top-tip {
+    border-radius: 20rpx 20rpx 0 0;
+    margin-top: 16rpx;
+    padding: 30rpx 32rpx 0
+}
+
+.stop-sale-bg {
+    background: url(https://file.40017.cn/trainwechat/miniapp/banner-tingshou-icon.png) #fff;
+    background-size: 100%
+}
+
+.grab-bg {
+    background: url(https://file.40017.cn/trainwechat/miniapp/banner-grab-icon.png) #fff;
+    background-size: 100%
+}
+
+.no-raduis {
+    border-radius: 0 0 20rpx 20rpx;
+    margin-top: 0!important
+}
+
+.rev-bd-wrap {
+    margin: 0rpx 16rpx 16rpx
+}
+
+.rev-mar-top {
+    margin-top: 16rpx
+}
+
+.rev-price-choose-item {
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 20rpx;
+    text-align: center
+}
+
+.rev-bg-linear {
+    background-image: linear-gradient(180deg,#06c584,#06c584 70%,rgba(6,197,132,0))!important;
+    background-repeat: no-repeat;
+    background-size: 100% 235rpx!important;
+    margin-top: -16rpx
+}
+
+.nt-include-item .train-type-img {
+    height: 20rpx;
+    width: 20rpx
+}
+
+.fu-xing,.intell {
+    border-left: 2rpx solid #7fe0c0;
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    padding-left: 16rpx
+}
+
+.train-type-img {
+    background: url("https://file.40017.cn/trainwechat/miniapp/bookopti/arrow-right-white.png") 50%/cover no-repeat;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.rev-loading {
+    background-color: #f1f4f9;
+    flex-direction: column;
+    padding-top: 128rpx
+}
+
+.rev-loading wx-image {
+    height: 164rpx;
+    width: 164rpx
+}
+
+.rev-loading wx-view {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 28rpx;
+    margin-top: 36rpx;
+    text-align: center
+}
+
+.ui-logo {
+    background: url(https://file.40017.cn/trainwechat/icon/bgLogo2.png) #eff1f4 no-repeat;
+    background-size: 100%;
+    bottom: 80rpx;
+    height: 104rpx;
+    left: 50%;
+    margin-left: -218rpx;
+    position: absolute;
+    width: 436rpx
+}
+
+.new-revision2 {
+    background: #eff1f4;
+    min-height: calc(100vh - 164rpx);
+    padding-bottom: 248rpx;
+    position: relative
+}
+
+.no-data-ui {
+    bottom: 30rpx
+}
+
+.train-hotel-pop wx-image {
+    width: 100%
+}
+
+.bottombar {
+    background: #eff1f4
+}
+
+.bottombar::after {
+    background: 0 0;
+    z-index: 90
+}
+
+.revision4 .bottombar {
+    padding: 0
+}
+
+.night-pop {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/night-pop-bg3.png") no-repeat 0 0 #fff;
+    background-size: 100%;
+    border-radius: 20rpx;
+    padding: 40rpx 0;
+    width: 600rpx
+}
+
+.night-pop-content {
+    font-size: 28rpx;
+    margin: 40rpx 0 28rpx
+}
+
+.night-tip-icon {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/night-tip-icon.png") no-repeat;
+    background-size: 100%;
+    height: 64rpx;
+    margin: 0 auto 20rpx;
+    width: 64rpx
+}
+
+.night-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    padding: 0 105rpx;
+    text-align: center
+}
+
+.night-left,.night-right {
+    height: 137rpx;
+    padding: 28rpx 0 0 32rpx;
+    position: relative
+}
+
+.night-left {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/night-pop-bg.png") no-repeat;
+    background-size: 100%;
+    color: #999;
+    margin: 0 16rpx 0 32rpx;
+    width: 218rpx
+}
+
+.night-right {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/night-pop-bg2.png") no-repeat;
+    background-size: 100%;
+    width: 302rpx
+}
+
+.night-red-tip {
+    background: linear-gradient(270deg,#fff,#fef6f4);
+    border-radius: 12rpx;
+    color: #ff7864;
+    font-size: 22rpx;
+    line-height: 60rpx;
+    margin-left: 34rpx;
+    padding-left: 26rpx
+}
+
+.night-red-tip wx-span {
+    color: #999
+}
+
+.night-left-tip,.night-right-tip {
+    background: #fff;
+    border-radius: 100rpx 100rpx 100rpx 16rpx;
+    font-size: 20rpx;
+    left: 32rpx;
+    line-height: 32rpx;
+    position: absolute;
+    text-align: center;
+    top: -16rpx
+}
+
+.night-left-tip {
+    width: 96rpx
+}
+
+.night-right-tip {
+    color: #00c777;
+    width: 210rpx
+}
+
+.night-left-tip::before,.night-right-tip::before {
+    border-radius: 200rpx 200rpx 200rpx 32rpx
+}
+
+.night-btn {
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 90rpx;
+    margin: 48rpx 24rpx 0;
+    text-align: center
+}
+
+.night-sub-title {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    margin: 20rpx 40rpx 0;
+    text-align: center
+}
+
+.buy-less-explain {
+    background: #fafafa;
+    border-radius: 20rpx;
+    color: #666;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin: 12rpx 32rpx 0;
+    padding: 28rpx 32rpx
+}
+
+.buy-less-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 16rpx
+}
+
+.bottom-bg {
+    background-color: #fff
+}
+
+.follow-content {
+    padding: 0 32rpx
+}
+
+.follow-content .content {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 42rpx;
+    text-align: center
+}
+
+.follow-content .content .mark {
+    color: #06c584
+}
+
+.follow-content .img {
+    background: url("https://file.40017.cn/trainwechat/miniapp/detail/collect/img-follow_v2.png") no-repeat;
+    background-size: 100%;
+    height: 204rpx;
+    margin-top: 32rpx;
+    width: 100%
+}
+
+.follow-content .img.img-cart {
+    background: url("https://file.40017.cn/trainwechat/miniapp/listv1/shopcart/bg-cart.png") no-repeat;
+    background-size: 100%
+}
+
+.new-sttt-icon {
+    display: flex
+}
+
+.new-stu-head-icon {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.new-stu-title-icon {
+    height: 24rpx;
+    margin-left: 16rpx;
+    width: 175rpx
+}
+
+.new-sttt-tips .tips-main {
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.new-stu-tip-detail {
+    color: #999;
+    font-size: 22rpx;
+    margin: 0 6rpx
+}
+
+.new-sttt-tips {
+    margin-left: 0
+}
+
+.new-sttt-tips .tips-sub {
+    color: #333;
+    margin-top: 0
+}
+
+.new-stu-title-split {
+    background: #f0f0f0;
+    height: 20rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.new-icon-arrow-rigth.icon-1th.icon-arrow-rigth {
+    transform: scale(.8)
+}
+
+wx-swiper .wx-swiper-dots .wx-swiper-dot {
+    background: rgba(0,0,0,.2);
+    height: 8rpx;
+    width: 8rpx
+}
+
+wx-swiper .wx-swiper-dots .wx-swiper-dot-active {
+    border-radius: 8rpx;
+    box-shadow: 0 0 25px 0 rgba(0,0,0,.09);
+    width: 18rpx
+}
+
+.new-navbar {
+    align-items: center;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.navbar-title {
+    padding-right: 12rpx
+}
+
+.icon-pull {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/icon-pull.png") no-repeat;
+    background-size: 100% 100%;
+    height: 24rpx;
+    width: 24rpx
+}

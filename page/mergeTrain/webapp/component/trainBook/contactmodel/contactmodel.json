@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"cube":"./cube/cube","passenger-item":"./passenger/passenger","popMask":"/page/traincommon/component/popMask/popMask","pointtips":"/page/mergeTrain/webapp/component/pointtips/pointtips","confirmMsg":"/page/traincommon/component/confirmMsg/confirmMsg","loveCare":"/page/mergeTrain/webapp/component/loveCare/loveCare"},"renderer":"skyline"}

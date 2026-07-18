@@ -1,0 +1,27 @@
+<scroll-view scrollY bindscrolltolower="onScrollBottom" class="scroll-wrap" lowerThreshold="220" scrollIntoView="{{scrollIntoView}}" scrollWithAnimation="true" showScrollbar="{{false}}">
+    <view class="placeholder" hidden="{{!isFixed}}" id="placeholder" style="height: {{statusBarHeight+181}}px"></view>
+    <view class="{{isFixed&&'fixed-box trans'}}">
+        <view class="top_bar" style="height: {{statusBarHeight+84+'px'}}; padding-top: {{statusBarHeight+'px'}}; padding-right: {{menuWidth+16+'px'}}">
+            <view class="top_bar--title">同程定制游</view>
+            <image class="title-pic" src="https://pic5.40017.cn/i/ori/1FAf0b6Cc6c.png"></image>
+        </view>
+        <tab activeTab="{{currentTab}}" bindchangeTab="onChangeTab" isFixed="{{isFixed}}"></tab>
+        <myLabel activeTab="{{currentTab}}" bindchange="changeLabel" destObj="{{queryDest}}" id="myLabel" isFixed="{{isFixed}}"></myLabel>
+    </view>
+    <customizers activeTab="{{currentTab}}" currentTabName="{{currentTabName}}" dest="{{destLabel}}"></customizers>
+    <view bindtap="goMore" class="more" id="sticky-ob">
+        <view>查看更多</view>
+        <image class="more-arrow" src="https://pic5.40017.cn/i/ori/1FAicKPhjby.png"></image>
+    </view>
+    <image class="divider" src="https://pic5.40017.cn/i/ori/1FAgpv70QXm.png"></image>
+    <view class="content"></view>
+    <view class="feeds-container">
+        <view class="con-top-bg"></view>
+        <view class="flex-box v-flex-center feeds-title-box">
+            <view class="feeds-title">优质定制案例</view>
+            <view class="feeds-sub-title">行程/玩法/天数可调整</view>
+        </view>
+        <feeds activeTab="{{currentTab}}" currentTabName="{{currentTabName}}" dest="{{destLabel}}" id="feeds"></feeds>
+        <image class="foot-logo" mode="heightFix" src="https://file.40017.cn/vacation_feresource/webapp/assets/footlogo-DZU9o_SL.png"></image>
+    </view>
+</scroll-view>

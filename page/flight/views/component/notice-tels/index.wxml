@@ -1,0 +1,7 @@
+<view wx:if="{{list&&list.length>0}}">
+    <view class="font26 {{index+1<list.length?'border-bottom':''}}" style="padding:23rpx 0" wx:for="{{list}}" wx:key="index">
+        <view catchtap="callTel" data-tel="{{item.tel}}">{{item.ci||''}}{{item.co||''}}<text style="color:#2F4B66;margin-left:16rpx">{{item.tel}}</text>
+        </view>
+        <view style="margin-top: 8rpx" wx:if="{{item.ser}}">服务时间：{{item.ser}}</view>
+    </view>
+</view>

@@ -1,0 +1,68 @@
+<popMask id="trainVoucher">
+    <view class="voucherT-head" slot="head">优惠券</view>
+    <view class="voucherT-body" wx:if="{{voucherList.length}}">
+        <radio-group bind:change="handleVoucherChoose">
+            <label class="flex t-notUsedVoucher">
+                <text class="flex-1 text-align-l">暂不使用优惠</text>
+                <radio checked="{{chooseId==-1}}" value="{{-1}}"></radio>
+            </label>
+            <block wx:for="{{voucherList}}" wx:key="index">
+                <label class="u-voucherT" wx:if="{{!item.isDisabled}}">
+                    <view class="flex u-voucherT-top">
+                        <view class="voucherT-price">¥<text>{{item.price}}</text>
+                        </view>
+                        <view class="flex flex-1 voucherT-detail">
+                            <view class="flex-1">
+                                <view class="fs-36 color-3">{{item.typeName}}</view>
+                                <view class="fs-24 color-9">单张票价大于{{item.minTicketPrice}}元可用</view>
+                            </view>
+                            <radio checked="{{item.voucherCode==chooseId}}" value="{{item.voucherCode}}"></radio>
+                        </view>
+                    </view>
+                    <view class="voucherT-info">有效期至{{item.validityPeriod}}，<text class="color-3">{{item.validityDay}}</text>天后到期</view>
+                </label>
+                <label class="u-voucherT voucherT-disabled {{execMapForVercherList[item.voucherCode]&&'with-exec'}}" wx:else>
+                    <view class="flex u-voucherT-top">
+                        <view class="voucherT-price">¥<text>{{item.price}}</text>
+                        </view>
+                        <view class="flex flex-1 voucherT-detail">
+                            <view class="flex-1">
+                                <view class="fs-36 color-3">{{item.typeName}}</view>
+                                <view class="fs-24 color-9">单张票价大于{{item.minTicketPrice}}元可用</view>
+                            </view>
+                            <radio disabled="disabled" value="{{item.voucherCode}}"></radio>
+                        </view>
+                    </view>
+                    <view class="voucherT-info">有效期至{{item.validityPeriod}}，<text class="color-3">{{item.validityDay}}</text>天后到期</view>
+                    <view class="exec" wx:if="{{execMapForVercherList[item.voucherCode]}}">
+                        <view class="exec-box">
+                            <block wx:if="{{execMapForVercherList[item.voucherCode].canDiscountNum}}">
+                                <view class="exec-content">
+                                    <text>可兑换成{{execMapForVercherList[item.voucherCode].originDiscountMiles}}里程(价值¥{{execMapForVercherList[item.voucherCode].originDiscountNum}})，</text>
+                                    <text class="highlight">本单可抵¥{{execMapForVercherList[item.voucherCode].canDiscountNum}}</text>
+                                </view>
+                                <view catchtap="toExec" class="exec-btn" data-coupon="{{item}}">
+                                    <text>立即兑换</text>
+                                    <image class="discount_btn_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/hx-c2m-item-btn-icon-250609.png"></image>
+                                </view>
+                            </block>
+                            <view class="exec-content" wx:else>
+                                <text>不满足优惠券兑换里程条件</text>
+                            </view>
+                        </view>
+                    </view>
+                </label>
+            </block>
+        </radio-group>
+    </view>
+    <view class="voucher-btn-container" slot="foot" wx:if="{{voucherList.length}}">
+        <view bind:tap="handleSubmit" class="voucher-btn flex-center">确定</view>
+    </view>
+    <view class="u-no-coupon-t" wx:else>
+        <image src="https://file.40017.cn/wisdomtravel/icon/wismini/coupon_no_t.png"></image>
+        <view class="no-coupon-info">
+            <view class="no-coupon-title">您当前没有优惠券</view>
+            <view>关注“同程旅行”公众号，参与更多优惠活动</view>
+        </view>
+    </view>
+</popMask>

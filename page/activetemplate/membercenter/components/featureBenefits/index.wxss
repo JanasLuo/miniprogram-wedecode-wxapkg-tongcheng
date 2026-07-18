@@ -1,0 +1,252 @@
+.omission1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.featureBenefits-1 {
+    position: relative
+}
+
+.featureBenefits-1 .Va {
+    align-items: center;
+    display: flex;
+    margin-bottom: 15rpx;
+    margin-left: -10rpx
+}
+
+.featureBenefits-1 .Va wx-image.ear {
+    height: 48rpx;
+    width: 30rpx
+}
+
+.featureBenefits-1 .Va wx-span {
+    color: #000;
+    display: block;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.featureBenefits-1>.title {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-bottom: 15rpx
+}
+
+.ul .li {
+    align-items: center;
+    background: linear-gradient(270deg,#fdf0da 7%,#fff5e5 96%);
+    border-radius: 10rpx;
+    box-sizing: border-box;
+    height: 110rpx;
+    overflow: hidden;
+    padding: 0 8rpx;
+    position: relative
+}
+
+.ul .li,.ul .li .arr {
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+.ul .li .arr {
+    background: linear-gradient(270deg,#ffecce 6%,#f5dcb5);
+    border-radius: 0rpx 2rpx 20rpx 0rpx;
+    color: #ad6623;
+    font-size: 20rpx;
+    height: 28rpx;
+    left: 0rpx;
+    padding: 0rpx 15rpx;
+    position: absolute;
+    top: -2rpx
+}
+
+.ul .li .title {
+    align-items: center;
+    color: #000;
+    display: flex;
+    margin-top: 8rpx
+}
+
+.ul .li .title,.ul .li .title wx-span {
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.ul .li .title .triangle {
+    border-bottom: 6rpx solid transparent;
+    border-left: 6rpx solid #000;
+    border-top: 6rpx solid transparent;
+    flex-shrink: 0;
+    height: 0;
+    margin-left: 6rpx;
+    width: 0
+}
+
+.ul .li .sub {
+    color: #666;
+    font-size: 22rpx;
+    min-height: 28rpx
+}
+
+.ul.no1 .li wx-p.sub {
+    min-height: 0
+}
+
+.ul.no1,.ul.no2,.ul.no4 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between
+}
+
+.ul.no1 .li,.ul.no2 .li,.ul.no4 .li {
+    margin-bottom: 10rpx;
+    width: calc((100% - 10rpx)/ 2)
+}
+
+.ul.no3 {
+    display: flex;
+    justify-content: space-between
+}
+
+.ul.no3 .li {
+    width: calc((100% - 20rpx)/ 3)
+}
+
+.box {
+    display: flex
+}
+
+.multiple {
+    align-items: center;
+    border-radius: 10rpx;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    height: 110rpx;
+    justify-content: center;
+    margin-right: 10rpx;
+    overflow: hidden;
+    padding: 0 8rpx;
+    position: relative;
+    width: calc((100% - 10rpx)/ 2)
+}
+
+.multiple,.multiple .p.arr {
+    display: flex;
+    flex-direction: column
+}
+
+.multiple .p.arr {
+    background: #ffd6ce;
+    border-radius: 0rpx 2rpx 20rpx 0rpx;
+    color: #ff5346;
+    font-size: 20rpx;
+    height: 28rpx;
+    left: 0rpx;
+    padding: 0rpx 15rpx;
+    position: absolute;
+    top: 0rpx
+}
+
+.multiple wx-view.title {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-size: 26rpx;
+    font-weight: 500;
+    margin-top: 8rpx
+}
+
+.multiple wx-view.title wx-span {
+    font-size: 26rpx
+}
+
+.multiple wx-view.title .triangle {
+    border-bottom: 6rpx solid transparent;
+    border-left: 6rpx solid #000;
+    border-top: 6rpx solid transparent;
+    flex-shrink: 0;
+    height: 0;
+    margin-left: 6rpx;
+    width: 0
+}
+
+.multiple .p.sub {
+    color: #ff5346;
+    font-size: 20rpx;
+    min-height: 28rpx
+}
+
+.multiple:not(.ul2) {
+    background: linear-gradient(0deg,#fde5dc,#fff5f4);
+    border: 1rpx solid #fcd6be
+}
+
+.multiple:not(.ul2) wx-view.title {
+    margin-top: 12rpx
+}
+
+.multiple.ul2 {
+    height: 230rpx;
+    justify-content: flex-start
+}
+
+.multiple.ul2 .p.sub {
+    margin-top: 10rpx
+}
+
+.multiple.ul2 .p.arr {
+    align-items: center;
+    background: rgba(61,54,179,.4);
+    border-radius: 20rpx;
+    color: #fff;
+    flex-direction: row;
+    height: 32rpx;
+    margin-bottom: 10rpx;
+    margin-top: 10rpx;
+    padding: 0rpx 20rpx;
+    position: relative
+}
+
+.multiple.ul2 .p.arr wx-image {
+    height: 12rpx;
+    margin-left: 4rpx;
+    width: 9rpx
+}
+
+.multiple.ul2 wx-view.title {
+    color: #fff;
+    font-size: 32rpx;
+    font-style: italic;
+    margin-top: 14rpx
+}
+
+.multiple.ul2 wx-view.title wx-span {
+    padding-right: 4rpx
+}
+
+.multiple.ul2 wx-view.title wx-image {
+    height: 22rpx;
+    width: 20rpx
+}
+
+.multiple.ul2 wx-view.title wx-image:last-child {
+    margin-left: 4rpx
+}
+
+.multiple.ul2 wx-view.title wx-image:first-child {
+    margin-right: 4rpx
+}
+
+.box .ul {
+    flex: 1
+}
+
+.box .ul.hasN1 .li {
+    width: 100%!important
+}

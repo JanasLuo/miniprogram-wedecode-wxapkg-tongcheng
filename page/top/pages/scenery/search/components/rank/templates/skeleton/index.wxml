@@ -1,0 +1,16 @@
+<template name="sug_rank_skeleton">
+    <view class="rank-skeleton flex">
+        <view style="margin-left: {{item===0?'50rpx':'171rpx'}}" wx:for="{{2}}" wx:key="*this">
+            <view class="row-1"></view>
+            <view style="margin-bottom: 30rpx" wx:for="{{10}}" wx:key="*this">
+                <view class="row-2 flex-center-start">
+                    <view class="item-1"></view>
+                    <view class="item-2"></view>
+                </view>
+                <view class="row-3 flex-center-start flex-wrap">
+                    <view class="item-1"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

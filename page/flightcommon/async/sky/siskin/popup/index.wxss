@@ -1,0 +1,123 @@
+.fd-full {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0
+}
+
+.fd-os {
+    background: #000;
+    opacity: 0;
+    z-index: 300
+}
+
+.fd-os,.fd-ts {
+    animation-fill-mode: forwards;
+    position: absolute
+}
+
+.fd-ts {
+    box-sizing: border-box;
+    z-index: 301
+}
+
+.fd-ts-center {
+    left: 50%;
+    opacity: 0;
+    top: 50%;
+    transform: translate3d(-50%,-50%,0)
+}
+
+.fd-ts-bottom {
+    bottom: 0;
+    left: 0;
+    transform: translateY(100%);
+    width: 100%
+}
+
+.fd-ts-top {
+    left: 0;
+    top: 0;
+    transform: translateY(-100%);
+    width: 100%
+}
+
+@keyframes fd-center-out {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fd-center-in {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes fd-top-out {
+    from {
+        transform: translateY(-100%)
+    }
+
+    to {
+        transform: translateY(0)
+    }
+}
+
+@keyframes fd-top-in {
+    from {
+        transform: translateY(0)
+    }
+
+    to {
+        transform: translateY(-100%)
+    }
+}
+
+@keyframes fd-bottom-out {
+    from {
+        transform: translateY(100%)
+    }
+
+    to {
+        transform: translateY(0)
+    }
+}
+
+@keyframes fd-bottom-in {
+    from {
+        transform: translateY(0)
+    }
+
+    to {
+        transform: translateY(100%)
+    }
+}
+
+@keyframes fd-out {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: .7
+    }
+}
+
+@keyframes fd-in {
+    from {
+        opacity: .7
+    }
+
+    to {
+        opacity: 0
+    }
+}

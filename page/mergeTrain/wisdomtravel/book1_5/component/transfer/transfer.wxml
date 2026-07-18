@@ -1,0 +1,116 @@
+<view class="transfer-wrap {{transferType=='TTT'?'transfer-wrap-ttt':''}}" wx:if="{{fs&&fs.length}}">
+    <view class="flex-center">
+        <view class="trip-time">{{fs[0].fromTime}}</view>
+        <view class="trip-top-center flex-1 flex-center">
+            <view class="trip-time-first">{{fs[0].toTime}}<view class="trip-date" wx:if="{{date.showAddDay(fs[0].fromDateTime,fs[0].toDateTime)}}">{{date.getMD(fs[0].toDateTime)}}<text wx:if="{{transferType!=='TTT'}}">{{date.getWeek(fs[0].toDateTime)}}</text>
+                </view>
+            </view>
+            <block wx:if="{{transferType=='TTT'}}">-</block>
+            <view class="trip-time-second {{transferType=='TTT'?'trip-time-second-ttt':''}}">{{fs[1].fromTime}}<view class="trip-date" wx:if="{{transferType!=='TTT'&&date.showAddDay(fs[0].fromDateTime,fs[1].fromDateTime)}}">{{date.getMD(fs[1].fromDateTime)}}<text>{{date.getWeek(fs[1].fromDateTime)}}</text>
+                </view>
+                <view class="trip-date l0" wx:if="{{transferType==='TTT'&&date.showAddDay(fs[0].toDateTime,fs[1].fromDateTime)}}">{{date.getMD(fs[1].fromDateTime)}}</view>
+            </view>
+        </view>
+        <view class="trip-top-center flex-1 flex-center" wx:if="{{transferType=='TTT'}}">
+            <view class="trip-time-first">{{fs[1].toTime}}<view class="trip-date" wx:if="{{date.showAddDay(fs[1].fromDateTime,fs[1].toDateTime)}}">{{date.getMD(fs[1].toDateTime)}}</view>
+            </view>
+            <block wx:if="{{transferType=='TTT'}}">-</block>
+            <view class="trip-time-second {{transferType=='TTT'?'trip-time-second-ttt':''}}">{{fs[2].fromTime}}<view class="trip-date l0" wx:if="{{date.showAddDay(fs[1].toDateTime,fs[2].fromDateTime)}}">{{date.getMD(fs[2].fromDateTime)}}</view>
+            </view>
+        </view>
+        <view class="trip-time trip-time-end">{{fs[fs.length-1].toTime}}<view class="trip-date trip-date-3" wx:if="{{date.showAddDay(fs[fs.length-1].toDateTime,fs[0].fromDateTime)}}">{{date.getMD(fs[fs.length-1].toDateTime)}}<text wx:if="{{transferType!=='TTT'}}">{{date.getWeek(fs[fs.length-1].toDateTime)}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="trip-middle flex-center">
+        <view class="trip-middle-line">
+            <view></view>
+        </view>
+        <view class="trip-middle-info flex-center">
+            <view class="trip-segment-wrap">
+                <view catchtap="trainStopClick" class="trip-segment border-all" data-ss="{{fs[0]}}">{{transferType=='TTT'?'':'第'}}1程<text>{{fs[0].trafficNo}}</text>
+                    <hxIcon class="segment-arrow-right" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+            <view class="trip-segment-center flex-1 flex-center">
+                <view class="trip-huancheng border-all flex-center" wx:if="{{transferType=='TTT'}}">
+                    <view class="huancheng-text">
+                        <view>{{fs[0].toStation==fs[1].fromStation?'同站':'异站'}}</view>
+                        <view>换乘</view>
+                    </view>
+                </view>
+                <view class="border-all flex-center" wx:else>
+                    <view class="segment-transfer-icon"></view>{{isFromListRecSameTrain?'同车换座':isDifferentStation?isDifferentStation=='1':fs[0].toStation==fs[1].fromStation?'同站换乘':'异站换乘'}}</view>
+            </view>
+            <view class="trip-segment-wrap">
+                <view catchtap="trainStopClick" class="trip-segment border-all" data-ss="{{fs[1]}}">{{transferType=='TTT'?'':'第'}}2程<text>{{fs[1].trafficNo}}</text>
+                    <hxIcon class="segment-arrow-right" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+            <block wx:if="{{transferType=='TTT'}}">
+                <view class="trip-segment-center flex-1 flex-center">
+                    <view class="trip-huancheng border-all flex-center" wx:if="{{transferType=='TTT'}}">
+                        <view class="huancheng-text">
+                            <view>{{fs[0].toStation==fs[1].fromStation?'同站':'异站'}}</view>
+                            <view>换乘</view>
+                        </view>
+                    </view>
+                    <view class="border-all flex-center" wx:else>
+                        <view class="segment-transfer-icon"></view>{{fs[1].toStation==fs[2].fromStation?'同站换乘':'异站换乘'}}</view>
+                </view>
+                <view class="trip-segment-wrap">
+                    <view catchtap="trainStopClick" class="trip-segment border-all" data-ss="{{fs[2]}}">3程<text>{{fs[2].trafficNo}}</text>
+                        <hxIcon class="segment-arrow-right" name="arrow-right"></hxIcon>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view class="flex-center">
+        <view class="trip-station trip-station-first">{{fs[0].fromStation}}站</view>
+        <view class="trip-bottom-center flex-1 flex-center">
+            <view>{{fs[0].toStation}}{{transferType=='TTT'?'':'站'}}</view>
+            <block wx:if="{{transferType=='TTT'&&fs[0].toStation!=fs[1].fromStation}}">·</block>
+            <view class="trip-station-second" wx:if="{{isDifferentStation?isDifferentStation=='2':fs[0].toStation!=fs[1].fromStation}}">{{fs[1].fromStation}}{{transferType=='TTT'?'':'站'}}</view>
+        </view>
+        <view class="trip-bottom-center flex-1 flex-center" wx:if="{{transferType=='TTT'}}">
+            <view>{{fs[1].toStation}}{{transferType=='TTT'?'':'站'}}</view>
+            <block wx:if="{{transferType=='TTT'&&fs[1].toStation!=fs[2].fromStation}}">·</block>
+            <view class="trip-station-second" wx:if="{{fs[1].toStation!=fs[2].fromStation}}">{{fs[2].fromStation}}{{transferType=='TTT'?'':'站'}}</view>
+        </view>
+        <view class="trip-station trip-station-third">{{fs[fs.length-1].toStation}}站</view>
+    </view>
+    <view class="transfer-split" wx:if="{{!isFromListRecSameTrain}}"></view>
+    <view class="transfer-bottom" wx:if="{{!isFromListRecSameTrain}}">
+        <view class="transfer-bottom-type" wx:if="{{isDifferentStation?isDifferentStation=='1':fs[0].toStation==fs[1].fromStation}}">
+            <block wx:if="{{transferType=='TTT'}}">{{fs[0].toStation}}·</block>同站换乘：</view>
+        <view class="transfer-bottom-type" wx:else>
+            <text>
+                <block wx:if="{{transferType=='TTT'}}">{{fs[0].toStation}}·</block>异站换乘</text>：</view>
+        <view class="transfer-bottom-time" wx:if="{{isDifferentStation?isDifferentStation=='1':fs[0].toStation==fs[1].fromStation}}">请在<text class="{{date.timeDiff(fs[0].toDateTime,fs[1].fromDateTime)<30?'tred':''}}">{{date.intMToHM(date.timeDiff(fs[0].toDateTime,fs[1].fromDateTime),'ch')}}</text>内换乘</view>
+        <view class="transfer-bottom-time" wx:else>请在<text class="{{date.timeDiff(fs[0].toDateTime,fs[1].fromDateTime)<30?'tred':''}}">{{date.intMToHM(date.timeDiff(fs[0].toDateTime,fs[1].fromDateTime),'ch')}}内换乘</text>
+        </view>
+        <view catchtap="transferTipClick" class="transfer-bottom-action" data-index="{{0}}" data-transferTime="{{date.intMToHM(date.timeDiff(fs[0].toDateTime,fs[1].fromDateTime),'ch')}}" wx:if="{{isDifferentStation?isDifferentStation=='1':fs[0].toStation==fs[1].fromStation}}">查看<text>换乘攻略</text>
+            <i class="highlight-right-arrow"></i>
+        </view>
+        <view catchtap="transferMapClick" class="transfer-bottom-action" id="transferGuide" wx:else>查看<text>换乘导航</text>
+            <i class="highlight-right-arrow"></i>
+        </view>
+    </view>
+    <view class="transfer-bottom transfer-bottom-2" wx:if="{{transferType=='TTT'}}">
+        <view class="transfer-bottom-type" wx:if="{{fs[1].toStation==fs[2].fromStation}}">{{fs[1].toStation}}·同站换乘：</view>
+        <view class="transfer-bottom-type" wx:else>
+            <text>{{fs[1].toStation}}·异站换乘</text>：</view>
+        <view class="transfer-bottom-time" wx:if="{{fs[1].toStation==fs[2].fromStation}}">请在<text class="{{date.timeDiff(fs[1].toDateTime,fs[2].fromDateTime)<30?'tred':''}}">{{date.intMToHM(date.timeDiff(fs[1].toDateTime,fs[2].fromDateTime),'ch')}}</text>内换乘</view>
+        <view class="transfer-bottom-time" wx:else>请在<text class="{{date.timeDiff(fs[1].toDateTime,fs[2].fromDateTime)<30?'tred':''}}">{{date.intMToHM(date.timeDiff(fs[1].toDateTime,fs[2].fromDateTime),'ch')}}内换乘</text>
+        </view>
+        <view catchtap="transferTipClick" class="transfer-bottom-action" data-index="{{1}}" data-transferTime="{{date.intMToHM(date.timeDiff(fs[1].toDateTime,fs[2].fromDateTime),'ch')}}" wx:if="{{fs[1].toStation==fs[2].fromStation}}">查看<text>换乘攻略</text>
+            <i class="highlight-right-arrow"></i>
+        </view>
+        <view catchtap="transferMapClick" class="transfer-bottom-action" id="transferGuide" wx:else>查看<text>换乘导航</text>
+            <i class="highlight-right-arrow"></i>
+        </view>
+    </view>
+</view>
+
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

@@ -1,0 +1,87 @@
+<view class="topHeader {{isStyleV2?'V2':''}}">
+    <view class="header {{'v'+currentSwiperIndex+1}}">
+        <image bindload="defaultImgLoaded" class="default" data-index="{{index}}" hidden="{{index!=currentSwiperIndex}}" mode="widthFix" src="{{iconUrl+headFile+'/head_bg_h_'+index+1+'.jpg?t=20260417'}}" wx:for="{{memberInfo.businessCarriers.length}}" wx:key="index"></image>
+        <block wx:if="{{hasAllCategoryWelfares}}">
+            <view class="s-bg" wx:if="{{!isStyleV2}}">
+                <swiper bindchange="onSwiperChange" class="swiper" current="{{currentSwiperIndex}}">
+                    <swiper-item class="swiper-slide" wx:for="{{memberInfo.businessCarriers.length}}" wx:key="index"></swiper-item>
+                </swiper>
+            </view>
+            <view class="level-box" wx:if="{{!isStyleV2}}">
+                <view class="level-ul">
+                    <view bindtap="changeVip" class="level-li" data-index="{{index}}" wx:for="{{memberInfo.businessCarriers.length}}" wx:key="index">
+                        <block wx:if="{{index==currentSwiperIndex}}">
+                            <image src="{{iconUrl+'level_h_'+index+1+'.png'}}"></image>
+                            <image class="dot" src="{{iconUrl+'dot_'+index+1+'.png'}}"></image>
+                        </block>
+                        <block wx:else>
+                            <image class="curr" src="{{iconUrl+'level_curr.png'}}" wx:if="{{index==defaultSwiperIndex}}"></image>
+                            <image src="{{iconUrl+'level_g_'+index+1+'.png'}}" wx:else></image>
+                            <image class="dot" src="{{iconUrl+'dot_gray.png'}}" wx:if="{{index<=defaultSwiperIndex}}"></image>
+                            <image class="lock" src="{{iconUrl+'level_lock.png'}}" wx:else></image>
+                        </block>
+                    </view>
+                    <image class="line" src="{{iconUrl+'level_line.png'}}"></image>
+                </view>
+            </view>
+            <view class="realname-box">
+                <block wx:if="{{threeAuthUrl||twoAuthUrl}}">
+                    <image bindtap="clickRealName" class="auth" src="http://pic5.40017.cn/i/ori/1EsRWDeN8GY.png" wx:if="{{authInfo&&authInfo.auth&&threeAuthUrl||authInfo&&authInfo.realNo&&twoAuthUrl}}"></image>
+                    <image bindtap="clickRealName" class="auth" src="http://pic5.40017.cn/i/ori/1EsRXtM0812.png" wx:else></image>
+                </block>
+                <image class="limit" src="{{'https://file.40017.cn/touchweixinqq/wxapp/img/member/head2/icon_limit_'+currentSwiperIndex+1+'.png'}}" wx:if="{{experience&&defaultSwiperIndex==currentSwiperIndex}}"></image>
+            </view>
+            <view class="stars-box">
+                <view bindtap="clickStars" class="stars" wx:if="{{currentSwiperIndex===3&&memberInfo.grade==='4'&&starBusinessCarriersLength&&!experience}}">
+                    <image class="{{item+1>memberInfo.star?'star-gray':''}}" src="http://pic5.40017.cn/i/ori/1KlY5BnbRHa.png" wx:for="{{starBusinessCarriersLength}}" wx:key="item"></image>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="animate-box" wx:if="{{hasAllCategoryWelfares}}">
+        <view class="topHeaderSwiperBox">
+            <view class="top-list" wx:if="{{topList}}">
+                <view bindtap="jump" class="top-li {{'t-item-'+item.type}}" data-type="{{item.type}}" id="{{'top-li-'+item.type}}" wx:for="{{topList}}" wx:key="index">
+                    <image class="light" src="http://pic5.40017.cn/i/ori/1CDGezWtjfW.png" wx:if="{{(item.type==3||item.type==4)&&item.cardIcons&&item.cardIcons.length}}"></image>
+                    <view class="icon-list" wx:if="{{item.cardIcons&&item.cardIcons.length}}">
+                        <image class="icon-img" src="{{icon}}" wx:for="{{item.cardIcons}}" wx:for-item="icon" wx:key="*this"></image>
+                    </view>
+                    <text class="num" wx:else>{{item.num}}</text>
+                    <view class="name">
+                        <text>{{item.name}}</text>
+                        <image src="http://pic5.40017.cn/i/ori/1DqhJE2mqGY.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="bg-white-box" wx:if="{{categoryWelfares&&categoryWelfares.welfares&&categoryWelfares.welfares.length}}">
+                <view class="summary">
+                    <view class="notes">
+                        <image class="ear" src="http://pic5.40017.cn/i/ori/1Mc8hR4NSo0.png"></image>
+                        <view class="title">可享<text class="num">{{categoryWelfares.useableQuantity||0}}</text>项权益</view>
+                        <image class="ear" src="http://pic5.40017.cn/i/ori/1Mc8ieSyw1O.png"></image>
+                        <image class="q-img" src="{{'https://file.40017.cn/touchweixinqq/wxapp/img/member/head2/icon_lv_limit.png'}}" wx:if="{{experience&&defaultSwiperIndex==currentSwiperIndex}}"></image>
+                    </view>
+                    <view bindtap="goEquityList" class="q-name arrowG">全部</view>
+                </view>
+                <view class="grid" wx:if="{{currentCWList&&currentCWList.length>0}}">
+                    <view bindtap="goEquityDetail" class="cell {{item.locked||experience&&item.validForExperience==0?'locked':''}}" data-item="{{item}}" wx:for="{{currentCWList}}" wx:key="uuid">
+                        <image class="corner" mode="heightFix" src="{{item.cornerIcon}}"></image>
+                        <view class="main-bg {{!( !item.locked&&!(categoryWelfares.experience&&item.validForExperience==0) )?'gray':''}}" style="background-image: url({{iconUrl+'head2/icon_bg_'+currentSwiperIndex+1+'.png'}}); background-repeat: no-repeat; background-size: 100% 100%">
+                            <image class="main" src="{{item.iconNew||item.icon}}"></image>
+                        </view>
+                        <view class="lock" wx:if="{{item.locked}}">
+                            <text wx:if="{{item.lowerLimitCarrier}}">{{item.lowerLimitCarrier.maintitle}}</text>
+                        </view>
+                        <view class="lock" wx:elif="{{experience&&item.validForExperience==0}}">
+                            <text>正式卡解锁</text>
+                        </view>
+                        <view class="title omission1">{{item.mainTitle}}</view>
+                    </view>
+                </view>
+            </view>
+            <image bindtap="goEquityList" class="error-default" src="https://file.40017.cn/touchweixinqq/wxapp/img/member/head2/bg_welfare_error.png" wx:else></image>
+        </view>
+    </view>
+    <privateDomain pageName="Page1等级会员中心首页" wxrefid="{{refid}}" wx:if="{{currentSwiperIndex==4&&memberInfo.grade=='5'}}"></privateDomain>
+    <platinumStarsDesc domQueryFun="{{domQueryFun}}" isAtOnce="{{showAtOnce}}" visible="{{showPlatinumStarsDescPopup}}" wx:if="{{hasAllCategoryWelfares&&showPlatinumStarsDescPopup}}"></platinumStarsDesc>
+</view>

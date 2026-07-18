@@ -1,0 +1,86 @@
+.grab-deadline-title {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 600;
+    line-height: 48rpx;
+    padding: 40rpx 40rpx 8rpx;
+    text-align: center
+}
+
+.grab-deadline-page {
+    padding: 24rpx 40rpx 12rpx
+}
+
+.grab-deadline-desc {
+    background: #fff0eb;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    padding: 24rpx 32rpx
+}
+
+.grab-deadline-item {
+    align-items: center;
+    border-bottom: 1rpx solid #f0f0f0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding: 36rpx 0
+}
+
+.grab-deadline-item:last-child {
+    margin-bottom: 0
+}
+
+.grab-deadline-label {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.grab-deadline-check {
+    background: #fff;
+    border: 2rpx solid #d9d9d9;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 36rpx;
+    position: relative;
+    width: 36rpx
+}
+
+.grab-deadline-check.active {
+    background: #06c584;
+    border-color: #06c584
+}
+
+.grab-deadline-check.active::after {
+    border-bottom: 2rpx solid #fff;
+    border-right: 2rpx solid #fff;
+    content: "";
+    height: 14rpx;
+    left: 11rpx;
+    position: absolute;
+    top: 6rpx;
+    transform: rotate(45deg);
+    width: 8rpx
+}
+
+.grab-deadline-footer {
+    background: #fff;
+    padding: 24rpx 24rpx 34rpx
+}
+
+.grab-deadline-btn {
+    align-items: center;
+    background: linear-gradient(135deg,#12d38f,#06c584);
+    border-radius: 44rpx;
+    color: #fff;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 88rpx;
+    justify-content: center;
+    line-height: 44rpx
+}

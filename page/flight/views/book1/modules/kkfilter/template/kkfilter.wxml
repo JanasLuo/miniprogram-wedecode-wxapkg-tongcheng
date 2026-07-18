@@ -1,0 +1,24 @@
+<template name="KK_FILTERS">
+    <view class="filter-box {{isFixed?'top':''}} border-bottom" wx:if="{{transferFilters&&transferFilters.length||kkNewFilters&&kkNewFilters.length}}">
+        <view class="align-center kk-filter-box" wx:if="{{transferFilters.length}}">
+            <view class="kk-filter-icon color-9 font22 flex-center">中转城市</view>
+            <view class="kk-filter-list">
+                <scroll-view scrollWithAnimation scrollX bindscroll="$viewScroll" class="kk-filter-scroll" id="scroll-view33">
+                    <view catchtap="transferFilterClick" class="kk-filter-item color-6 {{item.checked?'check':''}}" data-fc="{{item.fc}}" data-index="{{index}}" wx:for="{{transferFilters}}">{{item.fd}}<view class="arrow-select" wx:if="{{item.checked}}"></view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+        <view class="align-center kk-filter-box" wx:if="{{kkNewFilters&&kkNewFilters.length}}">
+            <view class="kk-filter-icon color-9 font22 flex-center">快捷筛选</view>
+            <view class="kk-filter-list">
+                <scroll-view scrollWithAnimation scrollX bindscroll="$viewScroll" class="kk-filter-scroll" id="scroll-view33">
+                    <view catchtap="kkNewFilterChange" class="kk-filter-item color-6 {{kkf.check?'check':''}}" data-index="{{kkfi}}" wx:if="{{wxs.showKKNewFilterLabel(kkf)}}" wx:for="{{kkNewFilters}}" wx:for-index="kkfi" wx:for-item="kkf">{{wxs.showKKNewFilterLabel(kkf)}}<view class="arrow-select" wx:if="{{kkf.check}}"></view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="wxs" src="../../../../page/flight/views/book1/modules/kkfilter/template/kkfilter.wxs"/>

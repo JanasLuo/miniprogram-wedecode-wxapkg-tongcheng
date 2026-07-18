@@ -1,0 +1,54 @@
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+.business-area {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/list/business_bg_new.png") no-repeat 50%/100%;
+    border-radius: 10rpx;
+    margin: 0 20rpx 24rpx;
+    width: 710rpx
+}
+
+.business-area-title {
+    color: #111;
+    font-size: 32rpx;
+    font-weight: 500;
+    padding: 16rpx 0 15rpx 20rpx
+}
+
+.business-area-list {
+    display: flex;
+    height: 110rpx;
+    overflow: hidden
+}
+
+.business-area-item {
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 10rpx;
+    color: #fff;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 10rpx;
+    text-align: center
+}
+
+.business-area-item:last-child {
+    margin-right: 0
+}
+
+.business-area-item .item-name {
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 34rpx;
+    line-height: 34rpx;
+    overflow: hidden
+}
+
+.business-area-item .item-rate {
+    font-size: 20rpx;
+    height: 28rpx;
+    line-height: 30rpx;
+    overflow: hidden
+}

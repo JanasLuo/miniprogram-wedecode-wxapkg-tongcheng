@@ -1,0 +1,48 @@
+<view class="p-wrap p-wrap-new p-item-wrap_between">
+    <view class="top-arrow"></view>
+    <view class="p-wrap_frame">
+        <view class="p-item-wrap {{'p-item-wrap_new_'+index}}" wx:if="{{item.salePrice>0||item.type=='normal'}}" wx:for="{{list}}" wx:key="index">
+            <view class="p-item p-item-index p-item-index_between">
+                <view class="p-head-icon p-head-icon-{{index}}"></view>
+                <view catchtap="checkDetail" class="left" data-item="{{item}}">
+                    <view class="p-box">
+                        <view class="name no-padding">{{item.productName}}</view>
+                        <hxIcon class="hx-information-line hx-information-line-new" name="information-line" wx:if="{{item.type!=='normal'}}"></hxIcon>
+                        <view class="icon-rec" wx:if="{{item.configTextList&&item.configTextList.recommendTag}}">{{item.configTextList.recommendTag}}</view>
+                    </view>
+                    <view class="p-points">
+                        <block wx:if="{{item.textList}}">
+                            <view class="point new-point" wx:if="{{item.textList.salePointSummary1}}">
+                                <rich-text class="icon-close icon-newcolor" nodes="&#xe7c3;" wx:if="{{item.type=='normal'}}"></rich-text>
+                                <rich-text class="icon-tick" nodes="&#xe701;" wx:else></rich-text>
+                                <rich-text nodes="{{item.textList.salePointSummary1}}"></rich-text>
+                            </view>
+                            <view class="point new-point" wx:if="{{item.textList.salePointSummary2}}">
+                                <rich-text class="icon-close icon-newcolor" nodes="&#xe7c3;" wx:if="{{item.type=='normal'}}"></rich-text>
+                                <rich-text class="icon-tick" nodes="&#xe701;" wx:else></rich-text>
+                                <rich-text nodes="{{item.textList.salePointSummary2}}"></rich-text>
+                            </view>
+                            <view class="point new-point" wx:if="{{item.textList.salePointSummary3}}">
+                                <rich-text class="icon-close icon-newcolor" nodes="&#xe7c3;" wx:if="{{item.type=='normal'}}"></rich-text>
+                                <rich-text class="icon-tick" nodes="&#xe701;" wx:else></rich-text>
+                                <rich-text nodes="{{item.textList.salePointSummary3}}"></rich-text>
+                            </view>
+                            <view class="point new-point" wx:if="{{index==1&&item.salePrice}}">
+                                <rich-text class="icon-tick" nodes="&#xe701;"></rich-text>
+                                <text>+¥{{item.salePrice}}/{{item.extendInfo.unit}}安全保障</text>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+                <view catchtap="xgBookFun" class="book-btn" data-item="{{item}}">订<template is="BookBtnTag" data="{{item:item}}"></template>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<template name="BookBtnTag">
+    <view class="book-btn-tag flex-center" wx:if="{{item.recLabel}}">
+        <view class="book-btn-tag-text overflow">{{item.recLabel}}</view>
+        <view class="triangle"></view>
+    </view>
+</template>

@@ -1,0 +1,10 @@
+<view class="fd-fl-a">
+    <view class="fd-fl-b" wx:if="{{label}}">{{label}}</view>
+    <slot wx:else></slot>
+    <view class="fd-fl-c">
+        <fd-input autoHeight="{{autoHeight}}" bind:blur="handleBlur" bind:change="handleChange" bind:error="handleError" bind:focus="handleFocus" bind:input="handleInput" clear="{{clear}}" confirmType="{{confirmType}}" disabled="{{disabled}}" inputStyle="height: 100%;{{inputStyle}}" mask="{{mask}}" maxlength="{{maxlength}}" value="{{value}}" password="{{password}}" placeholder="{{placeholder}}" placeholderStyle="{{placeholderStyle}}" rules="{{rules}}" style="width: 100%; height: 100%" type="{{type}}">
+            <slot name="clear" wx:if="{{!clear}}"></slot>
+        </fd-input>
+        <div class="fd-fl-d" wx:if="{{error}}">{{error}}</div>
+    </view>
+</view>

@@ -1,0 +1,23 @@
+<template name="hotelCouponTip">
+    <popup-pageContainer bind:close="closehotelCouponTip" visible="{{ishotelCoupon}}">
+        <view class="hotelCouponTip newDetail">
+            <view bindtap="closehotelCouponTip" class="popMask"></view>
+            <view class="content">
+                <view class="title">买门票立返{{couponProjectName}}红包</view>
+                <view class="description">下单后可在我的-红包优惠/代金券查询使用哦</view>
+                <view class="bg_coupon">
+                    <view class="left">
+                        <text class="text1">￥</text>
+                        <text class="text2">{{couponNum}}</text>
+                    </view>
+                    <view class="center"></view>
+                    <view class="right">
+                        <text class="text1">{{couponProjectName}}优惠红包</text>
+                        <text class="text2">在线订酒店越订越便宜</text>
+                    </view>
+                </view>
+                <view bindtap="reserve" class="btn">立即预订</view>
+            </view>
+        </view>
+    </popup-pageContainer>
+</template>

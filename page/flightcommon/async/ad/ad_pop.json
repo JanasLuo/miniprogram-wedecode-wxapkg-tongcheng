@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"empty":"/page/flightcommon/components/empty/index","action-sheet":"/page/flightcommon/async/sky/siskin/actionsheet/index","sis-icon":"/page/flightcommon/async/sky/siskin/icon/index"},"componentPlaceholder":{"action-sheet":"empty","sis-icon":"empty"},"renderer":"skyline"}

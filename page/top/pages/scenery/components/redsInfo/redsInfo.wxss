@@ -1,0 +1,170 @@
+.redsInfoContent {
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    overflow: hidden
+}
+
+.redsInfoHead {
+    width: 750rpx;
+    z-index: 300
+}
+
+.redsInfoHead .close {
+    height: 108rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100rpx;
+    z-index: 100
+}
+
+.redsList {
+    color: #a73f00;
+    font-family: PingFang SC;
+    font-size: 26rpx;
+    margin-top: 20rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.redsTitleText {
+    line-height: 42rpx
+}
+
+.redsTitle {
+    align-items: center;
+    display: inline-flex;
+    flex-direction: column;
+    height: 62rpx;
+    justify-content: center;
+    margin-left: 39rpx
+}
+
+.redsTitle.active {
+    font-size: 32rpx;
+    font-weight: 700
+}
+
+.redsTitle:first-child {
+    margin-left: 0rpx
+}
+
+.redsScroll {
+    margin-bottom: 13rpx;
+    margin-left: 40rpx;
+    padding-right: 40rpx
+}
+
+.redsTitle:last-child {
+    margin-right: 40rpx
+}
+
+.redsScroll .triangle {
+    background-color: #a73f00;
+    border-radius: 3rpx;
+    bottom: 0;
+    height: 6rpx;
+    position: relative;
+    width: 50rpx;
+    z-index: 200
+}
+
+.bottomWhite {
+    background-color: #fff;
+    border-radius: 40rpx;
+    height: 40rpx;
+    position: absolute;
+    top: 200rpx;
+    width: 100%;
+    z-index: 199
+}
+
+.redsMidRulesMulti {
+    border-radius: 40rpx;
+    box-shadow: 0rpx -5rpx 8rpx 0rpx hsla(0,65%,85%,.2)
+}
+
+.redsMidRules {
+    background-color: #fff;
+    width: 100%;
+    z-index: 300
+}
+
+.redsInfoMid {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/redsinfo_bg.png) no-repeat top/100%;
+    border: 2rpx solid #fef7f2;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    margin-left: 30rpx;
+    margin-right: 30rpx;
+    margin-top: 30rpx;
+    overflow: hidden
+}
+
+.redsInfoMidText {
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    font-size: 28rpx;
+    margin-left: 18rpx;
+    margin-right: 18rpx;
+    padding-bottom: 20rpx;
+    padding-top: 20rpx
+}
+
+.redsInfoMidTitle {
+    color: #a73f00;
+    font-size: 28rpx;
+    font-weight: 700;
+    margin-bottom: 6rpx
+}
+
+.redsInfoMidDesc {
+    font-size: 26rpx;
+    margin-top: 18rpx;
+    word-break: break-all
+}
+
+.redsInfoFoot {
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    font-family: PingFang SC;
+    margin-right: 31rpx;
+    margin-top: 30rpx
+}
+
+.redsInfoFoot:last-child {
+    padding-bottom: 126rpx
+}
+
+.redsInfoFootTitle {
+    font-size: 34rpx;
+    font-weight: 700;
+    margin-left: 40rpx
+}
+
+.redsInfoFootRules {
+    font-size: 26rpx;
+    margin-left: 39rpx;
+    margin-top: 16rpx;
+    overflow: scroll;
+    word-break: break-all
+}
+
+.redsHide {
+    background: linear-gradient(0deg,#fff,hsla(0,0%,100%,0));
+    bottom: 0rpx;
+    height: 200rpx;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0
+}
+
+.bottom-btn-iphonex {
+    height: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    width: 100%
+}

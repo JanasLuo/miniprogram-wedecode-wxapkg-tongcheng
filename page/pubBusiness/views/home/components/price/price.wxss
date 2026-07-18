@@ -1,0 +1,35 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.calc-loading {
+    color: #fe5102;
+    font-size: 28rpx
+}
+
+.price-info {
+    align-items: center;
+    color: #fe5102;
+    display: flex
+}
+
+.price-text {
+    align-items: baseline;
+    display: flex;
+    flex: none
+}
+
+.price-symbol {
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-right: -6rpx
+}
+
+.price-amount {
+    font-family: TCloud Number;
+    font-size: 32rpx
+}
+
+.price-unit {
+    font-size: 20rpx;
+    position: relative;
+    top: -2rpx
+}

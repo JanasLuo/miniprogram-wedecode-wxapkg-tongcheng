@@ -1,0 +1,5 @@
+<swiper autoplay="{{bannerList.length>1}}" circular="{{bannerList.length>1}}" class="resource-ban" indicatorActiveColor="#FFA04A" indicatorColor="#D8D8D8" indicatorDots="{{bannerList.length>1}}" interval="5000" wx:if="{{bannerList}}">
+    <swiper-item wx:for="{{bannerList}}" wx:key="*this">
+        <image bind:tap="clickBanner" data-index="{{index}}" data-item="{{item}}" mode="aspectFit" src="{{item.picture}}"></image>
+    </swiper-item>
+</swiper>

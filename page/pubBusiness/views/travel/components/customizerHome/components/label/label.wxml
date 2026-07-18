@@ -1,0 +1,25 @@
+<view class="dest-label-container">
+    <view class="loading-container" wx:if="{{loading}}">
+        <view class="skt-dest"></view>
+        <view class="city loading-city" wx:for="{{6}}" wx:key="index"></view>
+    </view>
+    <view class="content-container {{isFixed?'fixed-box':'un-fixed'}}" wx:if="{{!loading}}">
+        <scroll-view scrollWithAnimation class="scroll-container" scrollLeft="{{scrollLeft}}" scrollX="{{true}}" showScrollbar="{{false}}">
+            <view class="scroll-content">
+                <view bindtap="onChange" class="city-item {{item.id==destObj.id?'active':''}} {{!activeTab&&index===0?'first-item':''}}" data-city="{{item}}" data-index="{{index}}" wx:for="{{destList}}" wx:key="id">
+                    <block wx:if="{{!activeTab&&index===0}}">
+                        <image class="search-icon" hidden="{{item.id!=destObj.id&&!isFixed}}" src="https://pic5.40017.cn/i/ori/1FqAvooRVHq.gif"></image>
+                        <image class="search-icon" hidden="{{item.id==destObj.id||isFixed}}" src="https://pic5.40017.cn/i/ori/1FAAquwTB1C.gif"></image>
+                        <view class="search-text {{item.id==destObj.id?'text-active':''}}">我想去</view>
+                    </block>
+                    <view class="city-name {{!activeTab&&index===0?'first-city-name':''}}">{{item.name}}</view>
+                    <block wx:if="{{!activeTab&&index===0}}">
+                        <image class="arrow-icon" hidden="{{item.id!=destObj.id&&!isFixed}}" src="https://pic5.40017.cn/i/ori/1FqAC0u7SJq.png"></image>
+                        <image class="arrow-icon" hidden="{{item.id==destObj.id||isFixed}}" src="https://pic5.40017.cn/i/ori/1FqADQfAfUA.png"></image>
+                    </block>
+                </view>
+                <view class="placeholder"></view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

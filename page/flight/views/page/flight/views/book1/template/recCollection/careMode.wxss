@@ -1,0 +1,3 @@
+.care-mode .com-rec-B .com-title,.care-mode .mut-card-l .date,.care-mode .mut-card-l .price {
+    font-size: 28rpx
+}

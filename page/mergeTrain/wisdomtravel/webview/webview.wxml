@@ -1,0 +1,5 @@
+<web-view binderror="error" bindload="load" bindmessage="message" src="{{src}}" wx:if="{{canHtml}}"></web-view>
+<view class="tc" style="padding-top: 20%" wx:else>
+    <icon size="85" type="warn"></icon>
+    <view style="color:#999;font-size:28rpx;line-height:1.5;margin-top:30rpx">您的微信版本过低，请升级后访问</view>
+</view>

@@ -1,0 +1,180 @@
+function showSingle(t, n) {
+  var e = (n && n.newLps && n.newLps.bts || []).length;
+  var s = (n.sls || []).length;
+  var r = (n && n.ps && n.ps.g5 && n.ps.g5.sts || []).length;
+  return (e + r === 1 && 0 === s)
+};
+
+function hasYH(t) {
+  return (t = t || [], t.filter((function(t) {
+    return (11 == t.tt || 12 == t.tt || 1 == t.tt)
+  })).length > 0)
+};
+
+function getTtListByTt(t, n) {
+  return (t = t || [], n = n || 2, t.filter((function(t) {
+    return (t.tt == n)
+  })))
+};
+
+function getTtListNot(t, n) {
+  return (t = t || [], t.filter((function(t) {
+    return (t.tt != n)
+  })) || [])
+};
+
+function findIndex(t, n) {
+  t = t || [];
+  var e = -1;
+  if (!t.length) return (e);;
+  for (var s = 0; s < t.length; s++)
+    if (t[((nt_0 = (s), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].tt === n) {
+      e = s;
+      break
+    };
+  return (e)
+};
+
+function processPts(t, n) {
+  t = t || ({});
+  var e = t.pts || [];
+  var s = t.mts || [];
+  var r = e;
+  var i = hasYH(s);
+  var u = getTtListByTt(r, 2).length > 0;
+  var o = getTtListNot(r, 4);
+  if (e.length)
+    if (n) r = i || u ? !i && u ? getTtListByTt(r, n) : [] : o.length ? [o[(0)]] : [];
+    else {
+      if (i || u) !i && u && (r = getTtListNot(r, 2));
+      else {
+        var g = -1;
+        o.length && (g = findIndex(r, o[(0)].tt), r.splice(g, 1))
+      };
+      r = r.filter((function(t, n) {
+        return (2 != t.tt)
+      }))
+    };;
+  return (r)
+};
+
+function showRemainTicketsTag(t) {
+  return ((t || []).filter((function(t) {
+    return (25 == t.tt)
+  }))[(0)])
+};
+var lenDeal = (function(t, n, e) {
+  var s = t;
+  return (t && t.length > n && (s = t.substring(0, e) + "..."), s)
+});
+var robYCabinInfo = (function(t) {
+  var n = t.gtcs || [];
+  return (n.filter((function(t) {
+    return ("Y" == t.cc)
+  }))[(0)])
+});
+var intMToHM = (function(t) {
+  var n = t % 60;
+  return (n > 0 ? (t - n) / 60 == 0 ? n + "分" : (t - n) / 60 + "时" + n + "分" : 0 == n ? t / 60 + "时" : void(0))
+});
+var getHMText = (function(t) {
+  return (t ? t.replace("h", "时").replace("m", "分") : "")
+});
+module.exports = ({
+  hasChildOrBaby: (function(t) {
+    return (t && "0,0" != t.childticket)
+  }),
+  getHMText: getHMText,
+  lenDeal: lenDeal,
+  isG5: (function(t) {
+    return (!!(t.ps && t.ps.g5 && t.ps.g5.g5sc))
+  }),
+  hasG5Icon: (function(t) {
+    return (!!(t.ps && t.ps.g5 && t.ps.g5.fftsd && t.ps.g5.sftsd))
+  }),
+  hasG5Sts: (function(t) {
+    return (!!(t.ps && t.ps.g5 && t.ps.g5.sts && t.ps.g5.sts.length))
+  }),
+  g5MutilData: (function(t) {
+    var n = t.ps.g5.sts || [];
+    var e = n.map((function(t) {
+      return (t.td)
+    }));
+    return (e ? ({
+      td: e.join("·"),
+      type: "g5",
+    }) : null)
+  }),
+  betterTag: (function(t) {
+    var n = t.newLps && t.newLps.bts && t.newLps.bts[(0)] ? t.newLps.bts[(0)] : null;
+    return (n ? n : (n = t.ps.g5.sts[(0)], n ? (n.type = "g5", n) : null))
+  }),
+  getStop: (function(t) {
+    var n = t.ps && t.ps.g5 && t.ps.g5.g5sc || t.g5 && t.g5.sc;
+    var e = t.ps && t.ps.g5 && t.ps.g5.sd;
+    var s = t.g5 && t.g5.sd;
+    var r = t.nos && !n;
+    var i = r ? t.sc : n;
+    return (({
+      key: r ? "经停" : n ? "华夏联程" : "通程",
+      value: lenDeal(i, 5, 4),
+      time: r ? getHMText(t.sd) || "" : e ? intMToHM(parseInt(e || 0), "sm") : s ? intMToHM(parseInt(s || 0), "sm") : "",
+    }))
+  }),
+  checkG5Class: (function(t) {
+    var n = 120;
+    var e = 1200;
+    var s = t.ps && t.ps.g5 && t.ps.g5.sd;
+    return (s ? n >= s || s >= e : !1)
+  }),
+  robYCabinInfo: robYCabinInfo,
+  showRts: (function(t) {
+    var n = (t || []).filter((function(t) {
+      return (7 != t.tt && 25 != t.tt)
+    }));
+    return (n.length ? n.map((function(t) {
+      return (t.td)
+    })).join(" | ") : "")
+  }),
+  showHighCabinsTipsOrRemainTicketsTag: (function(t, n) {
+    var e = (showRemainTicketsTag(t.newLps.rts) || ({})).td || "";
+    var s = e;
+    return (t.ieso && !n && (s = "经济舱已售罄"), s)
+  }),
+  showTagsSingle: (function(t, n) {
+    return (showSingle(t, n))
+  }),
+  showTagsNewLine: (function(t, n) {
+    return (!showSingle(t, n))
+  }),
+  getLabelText: (function(t) {
+    var n = "值机需到实际承运航司柜台办理";
+    if (t && t.newLps && t.newLps.bts && t.newLps.bts.length) {
+      var e = t.newLps.bts.filter((function(t) {
+        return ("21" == t.tt)
+      })).length > 0;
+      return (e ? "共享航班不参与返现活动" : n)
+    };
+    return (n)
+  }),
+  getAmn: (function(t) {
+    var n = t.amn || "";
+    return (n && t.amt && (n += "(" + t.amt + ")"), n)
+  }),
+  processPts: processPts,
+  showPreferential: (function(t, n, e) {
+    return (t && (1 == t.tt || 11 == t.tt || 12 == t.tt))
+  }),
+  getTtListByTt: getTtListByTt,
+  splitYhhText: (function(t) {
+    var n = t.split("¥");
+    var e = ({
+      text: t,
+      price: "",
+    });
+    return (2 == n.length && (e = ({
+      text: n[(0)] + "¥",
+      price: n[(1)],
+    })), e)
+  }),
+});

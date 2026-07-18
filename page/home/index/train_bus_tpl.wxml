@@ -1,0 +1,398 @@
+<template name="traffictpl">
+    <view class="search-box">
+        <view class="city-bar">
+            <view class="city-inner flex">
+                <view bindtap="{{fCityHandler}}" class="city-from posiAb">
+                    <view class="text-from {{fCity.length>5&&fCity.length<=7&&tCity.length<=7||fCity.length<=7&&tCity.length>5&&tCity.length<=7?'text-from-sm':fCity.length>7||tCity.length>7?'text-from-sm2':''}} {{!fCity?fCityLen6?'text-from-sm text-gray':'text-gray':''}} {{move?'left_move':''}}">
+                        <text overflow="ellipsis">{{fCity||fCityText||'选择出发'}}</text>
+                    </view>
+                </view>
+                <view class="change_city_wrap change_city_{{tab==0?'train':tab==1?'flight':tab==2?busActive==3?'bus_flight':busActive==0?'bus':'boat':''}}" wx:if="{{tab==0||tab==1||tab==2}}">
+                    <view bindtap="{{setSwap}}" class="change_city" style="transform: rotate({{rotate}}deg)"></view>
+                </view>
+                <view bindtap="{{tCityHandler}}" class="city-to">
+                    <view class="text-to {{fCity.length>5&&fCity.length<=7&&tCity.length<=7||fCity.length<=7&&tCity.length>5&&tCity.length<=7?'text-from-sm':fCity.length>7||tCity.length>7?'text-from-sm2':''}} tr {{!tCity?tCityLen6?'text-from-sm text-gray':'text-gray':''}} {{move?'right_move':''}}">
+                        <text overflow="ellipsis">{{tCity||tCityText||'选择到达'}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="{{calHandler}}" class="calendar-bar flex">
+            <view class="text-calendar flex">
+                <block wx:if="{{!fCity||!date}}">
+                    <view class="icon_back_date"></view>
+                    <view class="back_txt">出发日期</view>
+                </block>
+                <block wx:else>
+                    <view class="choose-date" style="margin-left:0">{{date}}</view>
+                    <view class="choose-diff">{{diff||week}}出发</view>
+                </block>
+                <view catchtap="{{hideFlightDateTips}}" class="flight_date_tips" wx:if="{{flightDateTips&&!flightIsHideDateTips}}">{{flightDateTips}}</view>
+            </view>
+            <view catchtap="{{backcalHandler}}" class="text-calendar flex" wx:if="{{tab==1||showdateBack}}">
+                <block wx:if="{{!backDate}}">
+                    <view class="icon_back_date"></view>
+                    <view class="back_txt">返程日期</view>
+                    <view class="back-tips" wx:if="{{busActive==1&&linetip}}">选返程，享优惠</view>
+                </block>
+                <block wx:else>
+                    <view catchtap="{{clearBackD}}" class="closeIcon">
+                        <icon size="16" type="clear"></icon>
+                    </view>
+                    <view class="choose-date" style="margin-left:0">{{backDate}}</view>
+                    <view class="choose-diff">{{backdiff||backWeek}}返回</view>
+                </block>
+            </view>
+        </view>
+        <view class="calendar-bar1 flex nobot spe_ab {{flightDateTips&&!flightIsHideDateTips?'calendar-bar2':''}}" wx:if="{{flightActive==0&&!isFightGAT}}">
+            <view class="space-view flex">
+                <view bindtap="{{kindclick}}" class="space {{index==kindIndex?'active':''}}" data-value="{{index}}" wx:for="{{kindArray}}" wx:key="index">{{item}}</view>
+            </view>
+            <view bindtap="{{showBabyTipHandler}}" class="ticket-notice1" wx:if="{{showNotice==1}}">
+                <text>预订</text>
+                <text>须知</text>
+            </view>
+            <view bindtap="{{clickiflightPerson}}" class="select_person select_person_right">
+                <view class="picker-top">
+                    <text>{{selectACBArr[0]}}</text>成人<text>{{selectACBArr[1]}}</text>儿童<text>{{selectACBArr[2]}}</text>婴儿</view>
+            </view>
+            <view class="iflight_person_tips flight_tips_right" hidden="{{flightNumTips!=0}}" wx:if="{{!(flightDateTips&&!flightIsHideDateTips)&&flightTipsText}}">{{flightTipsText}}</view>
+        </view>
+        <view class="calendar-bar1 flex nobot" wx:elif="{{flightActive==1||isFightGAT}}">
+            <view class="space-view flex">
+                <view bindtap="{{chooseCabin}}" class="space {{index==cabinNum?'active':''}}" data-value="{{index}}" wx:for="{{kindArray}}" wx:key="index">{{item}}</view>
+            </view>
+            <view bindtap="{{clickiflightPerson}}" class="select_person select_person_right">
+                <view class="picker-top">
+                    <text>{{selectACBArr[0]}}</text>成人<text>{{selectACBArr[1]}}</text>儿童<text>{{selectACBArr[2]}}</text>婴儿</view>
+            </view>
+            <view bindtap="{{setIFlightNumTips}}" class="iflight_person_tips" hidden="{{iFlightNumTips!=0}}">多人订，获更精准低价</view>
+        </view>
+        <view class="search-bar hascard">
+            <flightrecommend active="{{active}}" bind:couponremind="flightvoucher" bind:searchRecommendReturn="searchRecommonReturn" bind:taskInfoAD="taskInfoAD" couponremind="{{couponremind}}" flashSell="{{flashSell}}" flightActive="{{flightActive}}" flightHotel="{{flightHotel}}" flightStudent="{{flightStudent}}" id="flightrecommend" imgUrl="{{imgUrl}}" recommendReturn="{{recommendReturn}}" showRecommonReturn="{{showRecommonReturn}}" taskInfoAD="{{taskInfoAD}}" wx:if="{{couponRequest&&showFlightAd}}"></flightrecommend>
+            <view bindtap="busCouponBtn" class="bredbagtip flex" wx:if="{{busHBInfo.count}}">
+                <image class="bredbagtipicon" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/icon_homehotelhb.png"></image>
+                <text>您有</text>
+                <text class="highlight">{{busHBInfo.count}}</text>
+                <text>个代金券，今日下单最高省</text>
+                <text class="highlight">{{busHBInfo.amount}}</text>
+                <text>元</text>
+                <image class="hredbagtipjumparr" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png"></image>
+            </view>
+            <template is="ship_hb_tips" data="{{shipHBInfo:shipHBInfo}}" wx:if="{{active==2&&busActive==1&&shipHBInfo&&shipHBInfo.showType!=1}}"></template>
+            <button bindtap="{{searchHandler}}" class="search-btn" hoverClass="search_btn_hover" style="{{skinUtil.skinSearch(skin)}}" type="primary" wx:if="{{tab==2&&(busActive==2||busActive==3||busActive==4)}}">{{btnText}}</button>
+            <button bindtap="{{searchHandler}}" class="search-btn {{is51?'home_51':''}}" hoverClass="search_btn_hover" style="{{skinUtil.skinSearch(skin)}}" type="primary" wx:else>{{btnText+'票查询'}}<text class="train_btn_txt_tips_box" wx:if="{{trainBtnUserADTask}}">
+                    <text class="train_btn_txt_tips">
+                        <text>{{trainBtnUserADTask}}</text>
+                    </text>
+                </text>
+            </button>
+            <image bindtap="{{searchHandler}}" class="fligth_tips" src="{{busBargainimage}}" wx:if="{{busBargainimage}}"></image>
+            <view class="flight_btn_tips" wx:if="{{flightActive==0&&flightMileageInfo.actOuterTitle&&flightMileageInfo.ljPrice}}">
+                <view class="mileage-countdown {{!showFlightMileageCountdown?'pd20':''}}">{{flightMileageInfo.actOuterTitle}}可省{{flightMileageInfo.ljPrice}}元<text class="count-down {{flightMileageCountdown.status==0?'cd':''}}" wx:if="{{showFlightMileageCountdown&&flightMileageCountdown.time}}">{{flightMileageCountdown.time}}</text>
+                </view>
+                <image class="flight_btn_tips_img" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/flight/flight_tips_icon.png"></image>
+            </view>
+            <view class="flight_btn_tips" wx:elif="{{showMileageCountdown&&flightActive==0&&mileageCountdown.time&&(mileageAB=='A'||mileageAB=='C')}}">
+                <view class="mileage-countdown {{mileageAB=='C'?'pd20':''}}">限时里程抵{{mileageValue}}元<text class="count-down {{mileageCountdown.status==0?'cd':''}}" wx:if="{{mileageAB=='A'}}">{{mileageCountdown.time}}</text>
+                </view>
+                <image class="flight_btn_tips_img" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/flight/flight_tips_icon.png"></image>
+            </view>
+            <block wx:else>
+                <image bindtap="{{searchHandler}}" class="ifligth_tip_img" src="{{flightBtnLabel.value}}" wx:if="{{flightBtnLabel.type==2&&flightBtnLabel&&flightBtnLabel.value}}"></image>
+                <rich-text bindtap="{{searchHandler}}" class="flight_tips search-iflight-text ellipsis" mode="compat" nodes="{{flightBtnLabel.value}}" wx:elif="{{flightBtnLabel.type==1&&flightBtnLabel&&flightBtnLabel.value}}"></rich-text>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="hotelsearchbody">
+    <view class="hsb_box hsb2_box">
+        <view class="hsb_loc_tips hsb_loc_tips_1" wx:if="{{hotelLocationType}}">
+            <view class="hsb_loc_tips_bg"></view>
+            <view class="hsb_loading_img"></view>
+            <view class="f_00993D">正在定位中...</view>
+        </view>
+        <view class="hsb_loc_tips hsb_loc_tips_2" wx:elif="{{city&&city.address}}">
+            <view class="hsb_loc_tips_bg"></view>
+            <view class="hsb_location_img flex_none"></view>
+            <view class="f_00993D flex_none">
+                <text style="">已定位到</text>
+            </view>
+            <view class="hsb_location_txt_2 ellipsis_1">
+                <text overflow="ellipsis" style="">{{city.name}}, {{city.address}}附近</text>
+            </view>
+            <view bindtap="hotelRelocation" class="hsb_refresh_img flex_none"></view>
+        </view>
+        <view bindtap="hotelOpenSetting" class="hsb_loc_tips" style="justify-content: space-between" wx:elif="{{locationAuth===1||locationAuth===2}}">
+            <view class="hsb_loc_tips_bg"></view>
+            <view class="hsb_location_img flex_none"></view>
+            <view class="" style="flex: 1">
+                <text style="">开启定位服务，获取附近低价酒店推荐</text>
+            </view>
+            <view class="hsb_loc_open f_00993D flex">
+                <text>去定位</text>
+            </view>
+        </view>
+        <view class="hsb_loc_tips" wx:elif="{{locationAuth===0&&locationEnabled===3}}">
+            <view class="hsb_loc_tips_bg"></view>
+            <view class="hsb_location_img flex_none"></view>
+            <view class="f_00993D flex_none">
+                <text style="">手机定位未开启，请前往系统设置或手动选择城市</text>
+            </view>
+        </view>
+        <view class="hsb_loc_tips" wx:elif="{{hotelLocResType===3}}">
+            <view class="hsb_loc_tips_bg"></view>
+            <view class="f_00993D flex_none">
+                <text style="">当前定位获取失败，可手动选择城市</text>
+            </view>
+        </view>
+        <view class="hsb_tips_p" wx:if="{{util.setHotelGpsTips(hasHotelGpsTips,hotelLocationType,city,hotelActive,ihotelPeopleTip,ihotelPeopleObj,hdatecheck,ihotelDateObj)}}">
+            <view class="hsb_date_tips hsb_gps_tips">
+                <text>GPS信号弱，定位可能不准</text>
+            </view>
+        </view>
+        <view class="hsb_p hsb2_p1">
+            <view bindtap="{{hCityHandler}}" class="hsb2_city ellipsis_1">
+                <text overflow="ellipsis">{{hotelLocationType?'获取附近酒店中...':util.getHotelCity(city)}}</text>
+            </view>
+            <image class="hsb2_jian flex_none" src="https://file.40017.cn/xcxpub/xcx/home/hotel/2025/jian.png"></image>
+            <view catchtap="hotelNearLoction" class="hsb2_loction flex_none" data-loc-type="{{hotelActive==1?21:hotelActive==2?31:hotelActive==3?41:11}}">
+                <block wx:if="{{hotelActive==3}}">
+                    <view class="hsb2_loc_txt f_00993D minsu_view_show">附近民宿</view>
+                    <view class="hsb2_loc_txt f_00993D duanzu_view_show">附近房源</view>
+                </block>
+                <view class="hsb2_loc_txt f_00993D" wx:else>附近{{hotelActive==2?'钟点房':'酒店'}}</view>
+                <image class="hsb2_loc_icon" src="https://file.40017.cn/xcxpub/xcx/home/hotel/2025/loc_icon_green.png"></image>
+            </view>
+        </view>
+        <view bindtap="{{hcalHandler}}" class="hsb_p hsb2_p2" wx:if="{{hotelActive==0}}">
+            <view>
+                <view class="hsb2_date_tag">{{hdatecheck.indateTag}}入住</view>
+                <view class="hsb2_date">{{hdatecheck.indateShow}}</view>
+            </view>
+            <view class="hsb2_day">{{hdatecheck.allDays}}晚</view>
+            <view>
+                <view class="hsb2_date_tag">{{hdatecheck.backdateTag}}离店</view>
+                <view class="hsb2_date">{{hdatecheck.backdateShow}}</view>
+            </view>
+            <view catchtap="ihotelPeopleOpen" class="hsb2_p2_peo">
+                <view class="hsb2_date_tag">入住人数</view>
+                <view class="hsb2_date hsb2_date2">
+                    <text wx:if="{{!util.isgat(city)}}">{{ihotelPeopleObj.adult2}}成人 {{ihotelPeopleObj.child2.length}}儿童</text>
+                    <text wx:else>{{ihotelPeopleObj.adult}}成人 {{ihotelPeopleObj.child.length}}儿童</text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="{{hcalHandler}}" class="hsb_p hsb2_p2" wx:elif="{{hotelActive==1}}">
+            <view>
+                <view class="hsb2_date_tag">{{ihotelDateObj.indate.tag}}入住</view>
+                <view class="hsb2_date">{{ihotelDateObj.indate.title}}</view>
+            </view>
+            <view class="hsb2_day">{{ihotelDateObj.days}}晚</view>
+            <view>
+                <view class="hsb2_date_tag">{{ihotelDateObj.outdate.tag}}离店</view>
+                <view class="hsb2_date">{{ihotelDateObj.outdate.title}}</view>
+            </view>
+            <view catchtap="ihotelPeopleOpen" class="hsb2_p2_peo" hidden="{{!!ihotelPeopleObj.adultIsDef}}">
+                <view class="hsb2_date_tag">入住人数</view>
+                <view class="hsb2_date hsb2_date2">
+                    <text>{{ihotelPeopleObj.adult}}成人 {{ihotelPeopleObj.child.length}}儿童</text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="{{hcalHandler}}" class="hsb_p hsb2_p2" wx:elif="{{hotelActive==3}}">
+            <view>
+                <view class="hsb2_date_tag">{{hdatecheck.indateTag}}入住</view>
+                <view class="hsb2_date">{{hdatecheck.indateShow}}</view>
+            </view>
+            <view class="hsb2_day">{{hdatecheck.allDays}}晚</view>
+            <view>
+                <view class="hsb2_date_tag">{{hdatecheck.backdateTag}}离店</view>
+                <view class="hsb2_date">{{hdatecheck.backdateShow}}</view>
+            </view>
+            <view catchtap="showMinsuFilter" class="hsb2_p2_peo minsu_view_show {{minsuFilter.obj.text?'':'hsb2_p2_peo_2'}}" hidden="{{util.isgat(city)||util.isOut(city)}}">
+                <block wx:if="{{minsuFilter.obj.text}}">
+                    <view class="hsb2_date_tag">人数/床/居室</view>
+                    <view class="hsb2_date hsb2_date2 hsb2_date3">
+                        <view class="ellipsis_1">
+                            <text overflow="ellipsis">{{minsuFilter.obj.text}}</text>
+                        </view>
+                        <image class="hsb2_jian_2 flex_none" src="https://file.40017.cn/xcxpub/xcx/home/hotel/2025/jian.png"></image>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="hsb2_date_tag hsb2_date_tag_0">人数/床/居室</view>
+                    <view class="hsb2_date hsb2_date2 hsb2_date3">
+                        <view>人数/床/居室</view>
+                        <image class="hsb2_jian_2 flex_none" src="https://file.40017.cn/xcxpub/xcx/home/hotel/2025/jian.png"></image>
+                        <view class="hotel_person_tips" wx:if="{{!util.hasNgiht(hotelActive,hdatecheck)&&showMinsuFilterTips}}">选择获精准低价</view>
+                    </view>
+                </block>
+            </view>
+            <view catchtap="showMinsuFilter" class="hsb2_p2_peo duanzu_view_show {{minsuFilter.obj.text2?'':'hsb2_p2_peo_2'}}" hidden="{{util.isgat(city)||util.isOut(city)}}">
+                <block wx:if="{{minsuFilter.obj.text2}}">
+                    <view class="hsb2_date_tag">户型/预算</view>
+                    <view class="hsb2_date hsb2_date2 hsb2_date3">
+                        <view class="ellipsis_1">
+                            <text overflow="ellipsis">{{minsuFilter.obj.text2}}</text>
+                        </view>
+                        <image class="hsb2_jian_2 flex_none" src="https://file.40017.cn/xcxpub/xcx/home/hotel/2025/jian.png"></image>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="hsb2_date_tag hsb2_date_tag_0">户型/预算</view>
+                    <view class="hsb2_date hsb2_date2 hsb2_date3">
+                        <view>户型/预算</view>
+                        <image class="hsb2_jian_2 flex_none" src="https://file.40017.cn/xcxpub/xcx/home/hotel/2025/jian.png"></image>
+                        <view class="hotel_person_tips" wx:if="{{!util.hasNgiht(hotelActive,hdatecheck)&&showMinsuFilterTips}}">选择获精准低价</view>
+                    </view>
+                </block>
+            </view>
+            <view catchtap="ihotelPeopleOpen" class="hsb2_p2_peo" hidden="{{!( util.isgat(city)||util.isOut(city) )}}">
+                <view class="hsb2_date_tag">入住人数</view>
+                <view class="hsb2_date hsb2_date2">
+                    <text>{{ihotelPeopleObj.adult3}}成人 {{ihotelPeopleObj.child3.length}}儿童</text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="{{hcalHandler}}" class="hsb_p hsb2_p4" wx:else>
+            <view class="hsb2_date">{{date}}</view>
+            <view class="hsb2_date_tag">{{diff||week}}入住</view>
+        </view>
+        <view class="hsb_tips_p" wx:if="{{util.hasNgiht(hotelActive,hdatecheck)}}">
+            <view class="hsb_date_tips" style="top: -10rpx">
+                <text>{{hdatecheck.bannerShow.txt}}</text>
+            </view>
+        </view>
+        <view class="hsb_tips_p" wx:if="{{hotelActive==1&&ihotelDateObj.tips}}">
+            <view class="hsb_date_tips" style="top: -10rpx">
+                <text>{{ihotelDateObj.tips}}</text>
+            </view>
+        </view>
+        <view class="hsb_tips_p2 f_00993D" wx:if="{{util.showHotelPeopleTip2(ihotelPeopleTip2,hotelActive,city,ihotelDateObj,hdatecheck)}}">
+            <image class="hsb_tips_p2_bg" src="https://pic5.40017.cn/i/ori/1JI7sBKrymY.png"></image>
+            <view>{{ihotelPeopleTip2}}</view>
+            <view bindtap="closeIHotelPeopleTip2" class="hsb_tips_p2_close"></view>
+        </view>
+        <view bindtap="keywordsHandler" class="hsb2_p3">
+            <block wx:if="{{keywords&&keywords.name}}">
+                <view class="hsb2_kw_search hsb2_kw_search_2 flex_none" wx:if="{{hotelAiSug}}"></view>
+                <view class="hsb2_kw ellipsis_1">
+                    <text overflow="ellipsis">{{keywords.name}}</text>
+                </view>
+                <view catchtap="clearKeywords" class="hsb2_kw_close flex_none"></view>
+                <view catchtap="openVoicePanel" class="hsb_ask_btn flex_none" wx:if="{{hotelAiSug}}"></view>
+            </block>
+            <block wx:else>
+                <view class="hsb2_kw_search flex_none {{hotelAiSug?'hsb2_kw_search_2':''}}"></view>
+                <view class="hsb2_kw_gray">
+                    <block wx:if="{{hotelActive==3}}">
+                        <view class="minsu_view_show">试试搜房源/位置/关键词</view>
+                        <view class="duanzu_view_show">试试搜小区/地铁/商圈</view>
+                    </block>
+                    <text wx:else>试试搜酒店/地点/品牌/设施</text>
+                </view>
+                <view catchtap="openVoicePanel" class="hsb_ask_btn flex_none" wx:if="{{hotelAiSug}}"></view>
+            </block>
+        </view>
+        <hotelsugtips list="{{hotelSugList}}" wx:if="{{hotelActive==0&&hotelSugList&&hotelSugList.length}}"></hotelsugtips>
+        <hotelsugtips list="{{iHotelSugList}}" wx:if="{{hotelActive==1&&iHotelSugList&&iHotelSugList.length}}"></hotelsugtips>
+        <hotelsugtips class="minsu_sug_tips" list="{{minsuSugLists[minsuActive]}}" wx:if="{{hotelActive==3&&minsuSugLists&&minsuSugLists[minsuActive]&&minsuSugLists[minsuActive].length}}"></hotelsugtips>
+        <view class="search-bar">
+            <view bindtap="{{searchHandler}}" class="search-btn" hoverClass="search_btn_hover" style="{{skinUtil.skinSearch(skin)}}">
+                <view class="btn_light_box">
+                    <view class="btn_light btn_light1"></view>
+                    <view class="btn_light btn_light2"></view>
+                </view>
+                <view wx:if="{{hotelActive==3}}">
+                    <text class="minsu_txt_show">民宿公寓查询</text>
+                    <text class="duanzu_txt_show">搜索房源</text>
+                </view>
+                <view wx:else>{{hotelActive==2?'钟点房查询':'酒店查询'}}</view>
+                <view class="hotel_btn_tips hotel_btn_tips_2" wx:if="{{hotelBtnTag&&hotelBtnTag.length}}">
+                    <text class="{{item.type==2?'hotel_btn_tips_num':''}}" wx:for="{{hotelBtnTag}}">{{item.txt}}</text>
+                    <image class="hotel_btn_tips_img" src="https://pic5.40017.cn/i/ori/1IAJxZCI57q.png"></image>
+                </view>
+            </view>
+        </view>
+        <view class="duanzu_slogan_box">
+            <image class="duanzu_slogan" src="https://pic5.40017.cn/i/ori/1MiQxclMVTW.png"></image>
+        </view>
+    </view>
+</template>
+<template name="swiper">
+    <swiper autoplay="{{swiperImgs.length>1&&autoplay}}" bindchange="{{swiperChange}}" circular="{{swiperImgs.length>1}}" class="initHeight {{swiperImgs.length>0?'myswiper':'height0'}}" current="{{current||0}}" duration="300" indicatorActiveColor="#ffe548" indicatorAlignment="{{[1,1]}}" indicatorColor="#ffffff" indicatorDots="{{swiperImgs.length>1}}" indicatorOffset="{{[0,5]}}" indicatorType="expand">
+        <swiper-item bindtap="{{operationJump}}" data-index="{{index}}" data-jumpinfo="{{item}}" data-optype="banner" wx:if="{{item.ImageUrl&&!item.WeiXinAdvertId||item.WeiXinAdvertId&&!item.hide}}" wx:for="{{swiperImgs}}" wx:key="Id">
+            <block wx:if="{{item.BannerType==5}}">
+                <ad bindclose="adLoadError" binderror="adLoadError" bindload="adLoadSucc" bindtap="tapAdBanner" data-index="{{index}}" data-project="{{project}}" unitId="{{item.WeiXinAdvertId}}" wx:if="{{autoplay}}"></ad>
+            </block>
+            <block wx:else>
+                <image mode="aspectFill" src="{{item.ImageUrl}}"></image>
+                <view class="gexin-adv" wx:if="{{item.showGexingAdv}}">
+                    <text>{{item.startCity}} - {{item.endCity}}</text>
+                </view>
+                <view class="train_hotel_remd6" wx:if="{{item.BannerType==6}}">精选<text>{{item.RecommendDes||''}}</text>热门酒店<text class="train_hotel_remd6_red">7.5折</text>起</view>
+            </block>
+            <view class="gg_tips" wx:if="{{swiperImgs.length>0}}">广告</view>
+        </swiper-item>
+    </swiper>
+    <view bindtap="{{closeBanner}}" class="btn_close_slider" wx:if="{{swiperImgs.length>0}}"></view>
+</template>
+<template name="projectopert">
+    <view class="hotel-jingd flex hotel_jingd_5">
+        <view bindtap="operationJump" class="flex" data-index="{{index}}" data-jumpinfo="{{item}}" data-optype="operate" wx:for="{{operationList}}" wx:key="index">
+            <image class="hotel_jingd_icon" src="{{item.OperLogo}}"></image>
+            <block wx:if="{{active==0&&trainActive==0&&train12306Status&&train12306Status.iconId}}">
+                <image class="icon_custom" mode="aspectFit" src="{{train12306Status.tagImage}}" wx:if="{{train12306Status.iconId==item.Id&&train12306Status.tagImage}}"></image>
+            </block>
+            <image class="icon_custom" mode="aspectFit" src="{{item.SubScriptUrl}}" wx:elif="{{item.Subscript==4}}"></image>
+            <view class="{{item.Subscript==1?'red_dot':''}} {{item.Subscript==2?'red_hot':''}} {{item.Subscript==3?'red_NEW':''}}" wx:elif="{{item.Subscript!=0}}"></view>
+            <view class="hotel_jingd_txt ellipsis">
+                <text overflow="ellipsis">{{item.OperTitle}}</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="notice">
+    <template is="pub_notice" data="{{ item:active==3?notice['3-'+hotelActive]:notice[active] }}" wx:if="{{!showTopLowprice&&active==1&&showFlightAd&&travelUnpaidFlag&&!showTopUnpaid||active!=1}}"></template>
+</template>
+<template name="pub_notice">
+    <view bindtap="tipClick" class="index_tip" data-val="{{item}}" wx:if="{{item}}">
+        <view class="tip_rich_box" wx:if="{{item.AppearType==3}}">
+            <rich-text mode="compat" nodes="{{item.NoticeHtml}}"></rich-text>
+        </view>
+        <image binderror="imgErr" src="{{item.ImageUrl}}" wx:elif="{{item.AppearType==2}}"></image>
+        <view class="txtTips" wx:else>
+            <text class="tip-icon tip-broadcast"></text>
+            <text overflow="ellipsis">{{item.Title}}</text>
+        </view>
+        <view catchtap="tipClose" class="close-icon" hidden="{{item.ClickEvent==3}}"></view>
+    </view>
+</template>
+<template name="ship_hb_tips">
+    <block wx:if="{{shipHBInfo.showType==1}}"></block>
+    <view bindtap="clickShipHB" class="bredbagtip flex" wx:elif="{{!shipHBInfo.count}}">
+        <image class="bredbagtipicon" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/icon_homehotelhb.png"></image>
+        <text>先</text>
+        <text class="highlight">领券</text>
+        <text>再购票，更优惠</text>
+        <image class="hredbagtipjumparr" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png"></image>
+    </view>
+    <view bindtap="clickShipHB" class="bredbagtip flex" wx:else>
+        <image class="bredbagtipicon" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/icon_homehotelhb.png"></image>
+        <text>您有</text>
+        <text class="highlight">{{shipHBInfo.count}}</text>
+        <text>张代金券，今日下单最高省</text>
+        <text class="highlight">{{shipHBInfo.amount}}</text>
+        <text>元</text>
+        <image class="hredbagtipjumparr" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png"></image>
+    </view>
+</template>
+<template name="minsu_message_num">
+    <view class="minsu_message_num" wx:if="{{minsuMessage&&minsuMessage.num}}">
+        <text class="minsu_message_num_txt">{{minsuMessage.numStr}}</text>
+    </view>
+</template>
+
+<wxs module="util" src="index.wxs"/>
+<wxs module="skinUtil" src="../../components/tabbar/skin.wxs"/>

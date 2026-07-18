@@ -1,0 +1,113 @@
+var getDecimalLength = (function(t) {
+  var e = (1 * t).toString().split(".")[(1)] || "";
+  return (e.length)
+});
+var enlargeNumber = (function(t, e) {
+  return (1 * (1 * t).toFixed(e).toString().replace(".", ""))
+});
+var util = ({
+  getYearMonthDay: (function(t) {
+    var e = t.substring(0, 10);
+    var n = e.split("-");
+    return (n[(0)] + "年" + n[(1)] + "月" + n[(2)] + "日")
+  }),
+  getMonthDay: (function(t) {
+    return (t.substring(5))
+  }),
+  getDate: (function(t) {
+    return (t.substr(0, 10))
+  }),
+  isIndexActive: (function(t, e) {
+    return (-1 !== e.indexOf("," + t + ","))
+  }),
+  getDateStr: (function(t, e) {
+    return (0 == t ? "今日" : 1 == t ? "明日" : 2 == t ? "后天" : e)
+  }),
+  getHourMinute: (function(t) {
+    var e = t % 60;
+    var n = (t - e) / 60;
+    return (0 == e ? n + "小时" : n + "小时" + e + "分")
+  }),
+  setImageSize: (function(t, e, n) {
+    if (!t) return ("");;
+    0 == t.indexOf("//") && (t = "https:" + t), -1 != t.indexOf("http:") && (t = t.replace("http:", "https:")), e = e || "600x300";
+    var r = "_" + e + "_00";
+    var i = getRegExp("_([0-9]{2,})x([0-9]{2,})_00", "i");
+    var a = t.replace(i, r);
+    if (i.test(a) || a.indexOf("upload.17u.com") > -1 || a.indexOf("file.40017.cn") > -1 || a.indexOf("file.wanchengly.com") > -1) return (a);;
+    if (!i.test(a) && (a.indexOf("pic5.40017.cn") >= 0 || a.indexOf("pic4.40017.cn") >= 0)) {
+      var u = a.split(".");
+      if (u.length > 1 && (u[((nt_4 = (u.length - 2), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))] = u[((nt_5 = (u.length - 2), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))] + r, a = u.join(".")), n) {
+        var g = u[((nt_6 = (u.length - 1), null == nt_6 ? undefined : 'number' === typeof nt_6 ? nt_6 : "" + nt_6))].toLowerCase();
+        ("png" === g || "jpg" === g || "jpeg" === g) && (a += ".webp")
+      }
+    };
+    return (a)
+  }),
+  formatHttps: (function(t) {
+    var e = t;
+    return (-1 != t.indexOf("http:") && (e = t.replace("http:", "https:")), e)
+  }),
+  getRankReason: (function(t) {
+    var e = "";
+    switch (t = Number(t)) {
+      case 0:
+        e = "关键词全匹配";
+        break;
+      case 1:
+        e = "附件置顶";
+        break;
+      case 2:
+        e = "城市置顶";
+        break;
+      case 3:
+        e = "用户浏览";
+        break;
+      case 4:
+        e = "关键包含匹配前置";
+        break;
+      case 5:
+        e = "rank模型";
+        break;
+      case 6:
+        e = "其他";
+    };
+    return (e)
+  }),
+  obj: (function(t) {
+    return (t)
+  }),
+  sub: (function(t, e, n) {
+    var r = Math.max(getDecimalLength(t), getDecimalLength(e));
+    var i = Math.pow(10, r);
+    t = enlargeNumber(t, r), e = enlargeNumber(e, r);
+    var a = (t - e) / i;
+    return (1 * a.toFixed(n || 2))
+  }),
+  includes: (function(t, e) {
+    return (-1 !== t.indexOf(e))
+  }),
+  isSame: (function(t, e) {
+    var n;
+    n = t && "number" == typeof t.length && "string" != typeof t ? t : [t];
+    for (var r = 0; r < n.length; r++)
+      for (var i = 0; i < e.length; i++)
+        if (n[((nt_7 = (r), null == nt_7 ? undefined : 'number' === typeof nt_7 ? nt_7 : "" + nt_7))] === e[((nt_8 = (i), null == nt_8 ? undefined : 'number' === typeof nt_8 ? nt_8 : "" + nt_8))]) return (!0);;
+    return (!1)
+  }),
+});
+module.exports = ({
+  getYMD: util.getYearMonthDay,
+  getMonthDay: util.getMonthDay,
+  isIndexActive: util.isIndexActive,
+  getDateStr: util.getDateStr,
+  getDate: util.getDate,
+  getHourMinute: util.getHourMinute,
+  setImageSize: util.setImageSize,
+  formatHttps: util.formatHttps,
+  getRankReason: util.getRankReason,
+  obj: util.obj,
+  sub: util.sub,
+  includes: util.includes,
+  isSame: util.isSame,
+});

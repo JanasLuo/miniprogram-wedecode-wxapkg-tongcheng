@@ -1,0 +1,75 @@
+.w0 {
+    width: 0
+}
+
+.w1 {
+    width: 1rpx
+}
+
+.w2 {
+    width: 2rpx
+}
+
+.w6 {
+    width: 6rpx
+}
+
+.w20 {
+    width: 20rpx
+}
+
+.w24 {
+    width: 24rpx
+}
+
+.w28 {
+    width: 28rpx
+}
+
+.w30 {
+    width: 30rpx
+}
+
+.w85 {
+    width: 85rpx
+}
+
+.w94 {
+    width: 94rpx
+}
+
+.w102 {
+    width: 102rpx
+}
+
+.w142 {
+    width: 142rpx
+}
+
+.min-w24 {
+    min-width: 24rpx
+}
+
+.max-w200 {
+    max-width: 200rpx
+}
+
+.max-w260 {
+    max-width: 260rpx
+}
+
+.max-w276 {
+    max-width: 276rpx
+}
+
+.max-w418 {
+    max-width: 418rpx
+}
+
+.w-fit {
+    width: fit-content
+}
+
+.w100p {
+    width: 100%
+}

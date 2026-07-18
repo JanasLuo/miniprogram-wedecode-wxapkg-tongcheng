@@ -1,0 +1,8 @@
+<template name="errorView">
+    <view class="neterror">
+        <image class="neterror-image" src="https://file.40017.cn/saiooc/wx-sky/asset/empty.png"></image>
+        <text class="neterror-label">网络超时</text>
+        <text class="neterror-label">请稍后再试</text>
+        <view catch:tap="handleReload" class="reload-btn">点击刷新</view>
+    </view>
+</template>

@@ -1,0 +1,20 @@
+<template name="carTask">
+    <view catch:tap="onAction" class="ad-car-task {{adItems[0].timeLeft?'ad-car-task-hasTime':''}}" data-actions="{{adItems[0]._actions}}" data-index="0">
+        <view class="ad-car-task-timeLeft" wx:if="{{adItems[0].timeLeft}}">距结束{{adItems[0].timeLeft}}</view>
+        <view class="ad-car-task-title">
+            <rich-text class="ad-car-task-title-lf" nodes="{{adItems[0].TITLE}}"></rich-text>
+            <view class="ad-car-task-title-rt">查看详情<sis-icon extendStyle="font-size: 20rpx;font-weight: 600;margin-left: 12rpx; color: #8A4723;" name="arrow-right"></sis-icon>
+            </view>
+        </view>
+        <view class="ad-car-task-con">
+            <image class="ad-car-task-con-left" src="{{adItems[0].IMG}}"></image>
+            <view class="ad-car-task-con-sub">
+                <view class="ad-car-task-con-subTitle">
+                    <rich-text nodes="{{adItems[0].SUBTITLE}}"></rich-text>
+                    <view class="ad-car-task-con-num">{{adItems[0].NUM}}</view>
+                </view>
+                <rich-text class="ad-car-task-con-desc" nodes="{{adItems[0].DESC}}"></rich-text>
+            </view>
+        </view>
+    </view>
+</template>

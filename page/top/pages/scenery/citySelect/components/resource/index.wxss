@@ -1,0 +1,28 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../page/top/styles/safeArea.wxss";
+
+.resource {
+    height: 100%;
+    width: 100%
+}
+
+.resource-content {
+    background: #fff;
+    padding-top: 14rpx
+}
+
+.resource .select-city-box {
+    padding-left: 22rpx
+}
+
+.letter-title {
+    background: #f2f4f7;
+    color: #111;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    padding: 0 30rpx;
+    width: 100%
+}

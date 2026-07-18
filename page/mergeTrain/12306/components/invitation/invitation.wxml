@@ -1,0 +1,16 @@
+<view class="free-acc-buy {{loveCare?'love-care':''}} {{loginCarUI?'new-car-ui':''}}">
+    <view class="fab-panel flex-box v-flex-center">
+        <view class="flex1">
+            <view class="fab-info-title">{{invitaionConfig.title}}</view>
+            <view class="fab-detail flex-box v-flex-end">
+                <view class="fab-entry-msg">{{invitaionConfig.subTitle}}</view>
+            </view>
+            <view class="flex-box v-flex-center" wx:if="{{invitaionConfig.tags&&invitaionConfig.tags.length>0}}">
+                <view class="fab-kp-tag thin-border-all" wx:for="{{invitaionConfig.tags}}">{{item}}</view>
+            </view>
+        </view>
+        <view class="ticket-buy">
+            <view bindtap="goInvitation" class="fab-btn">{{invitaionConfig.btnText||'去邀请'}}</view>
+        </view>
+    </view>
+</view>

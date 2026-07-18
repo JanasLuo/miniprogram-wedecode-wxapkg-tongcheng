@@ -1,0 +1,45 @@
+<layerMask bgclose="false" custom="true" id="commitModel" type="B">
+    <view class="commit-model">
+        <view class="commit-title">
+            <view>请确认车票信息</view>
+            <view class="commit-title-sub">若火车抢票成功，将自动{{guaranteeInfo._type=='bus'?'退票汽车票':'取消顺风车'}}</view>
+        </view>
+        <view class="commit-loader">
+            <view class="commit-loader-item">
+                <view class="commit-loader-title">{{guaranteeInfo._type=='bus'?'汽车':'顺风车'}}保底票</view>
+                <view class="commit-info-txt">
+                    <view class="commit-info-word">{{guaranteeInfo.showDate}}{{guaranteeInfo._type=='bus'?guaranteeInfo.baseScheduleInfo.dptTime:guaranteeInfo.depTime}} 出发</view>
+                    <radio checked="{{'true'}}" class="commit-radio" color="#00C777"></radio>
+                </view>
+                <view class="commit-info-txt">
+                    <view class="commit-info-word" wx:if="{{guaranteeInfo._type=='bus'}}">{{guaranteeInfo.baseScheduleInfo.dptStation}}-{{guaranteeInfo.baseScheduleInfo.arrStation}}</view>
+                    <radio checked="{{'true'}}" class="commit-radio" color="#00C777"></radio>
+                </view>
+            </view>
+            <view class="commit-loader-item thin-border-top {{isGrabing&&'grabing'}}">
+                <view class="commit-loader-title">火车票抢票{{isGrabing?'中...':''}}</view>
+                <view class="commit-info-txt">
+                    <view class="commit-info-word">{{grabInfo.showDate}}出发 {{grabInfo.trainCode}}{{grabSeatInfo.seatClassName}}</view>
+                    <radio checked="{{'true'}}" class="commit-radio" color="#00C777" wx:if="{{!isGrabing}}"></radio>
+                </view>
+                <view class="commit-info-txt">
+                    <view class="commit-info-word">{{grabInfo.depTime}} {{grabInfo.depStationName}}站-{{grabInfo.arrTime}} {{grabInfo.arrStationName}}站</view>
+                    <radio checked="{{'true'}}" class="commit-radio" color="#00C777" wx:if="{{!isGrabing}}"></radio>
+                </view>
+            </view>
+        </view>
+        <view class="commit-progress-container">
+            <view class="commit-progress-bg">
+                <view class="commit-msg">创建订单中</view>
+                <view class="commit-progress">
+                    <view class="ticket-progress"></view>
+                </view>
+                <view class="commit-progress-percent">
+                    <view class="commit-progress-scroll">
+                        <view class="commit-progress-li" wx:for="{{progress}}" wx:key="item">{{index}}%</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</layerMask>

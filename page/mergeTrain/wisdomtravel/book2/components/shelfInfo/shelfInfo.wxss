@@ -1,0 +1,470 @@
+.baggageInfo-content {
+    font-size: 26rpx;
+    margin: 0 30rpx 230rpx
+}
+
+.top-content {
+    border-bottom: 1rpx solid #dcdcdc;
+    padding-bottom: 30rpx
+}
+
+.baggage-tips {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 33rpx
+}
+
+.baggage-bg {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 230rpx
+}
+
+.baggage-pass-cont {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30rpx
+}
+
+.baggage-pass {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.baggage-pass wx-text {
+    margin-right: 20rpx
+}
+
+.baggage-psaa-num {
+    color: #666
+}
+
+.font-bold {
+    font-weight: 500
+}
+
+.baggage-price wx-span {
+    color: #666;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 38rpx
+}
+
+.baggage-price .red-color {
+    color: #f63
+}
+
+.baggage-cont {
+    margin-top: 32rpx
+}
+
+.select-title-cont {
+    align-items: center;
+    display: flex
+}
+
+.select-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 42rpx
+}
+
+.select-tag {
+    background: linear-gradient(135deg,#ff9f62,#f63);
+    border-radius: 15rpx 19rpx 19rpx 0rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-left: 12rpx;
+    padding: 0 10rpx
+}
+
+.select-sub-tips {
+    background-color: #fffcf2;
+    border-radius: 18rpx;
+    color: #aa8e64;
+    display: flex;
+    font-size: 20rpx;
+    justify-content: space-between;
+    margin-top: 10rpx;
+    padding: 4rpx 20rpx
+}
+
+.btn-price {
+    align-items: center;
+    display: flex
+}
+
+.btn-price wx-text {
+    font-size: 28rpx
+}
+
+.baggage-pass-list {
+    margin-top: 20rpx
+}
+
+.select-item-cont {
+    display: flex;
+    margin-top: 24rpx
+}
+
+.baggage-pass-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start
+}
+
+.baggage-pass-item {
+    align-items: center;
+    border: 2rpx solid #dcdcdc;
+    border-radius: 12rpx;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    height: 108rpx;
+    justify-content: center;
+    margin-bottom: 20rpx;
+    margin-right: 23rpx;
+    width: 210rpx
+}
+
+.baggage-pass-item :nth-of-type(3n) {
+    margin-right: 0
+}
+
+.baggage-pass-item.select {
+    background-color: #f0fef6;
+    border-color: #06c584;
+    color: #06c584;
+    font-size: 26rpx
+}
+
+.baggage-pass-item.select .pass-baggage-num {
+    font-size: 22rpx
+}
+
+.select-item {
+    align-items: center;
+    border: 2rpx solid #dcdcdc;
+    border-radius: 12rpx;
+    display: flex;
+    flex-direction: column;
+    height: 100rpx;
+    justify-content: center;
+    margin-right: 20rpx;
+    position: relative;
+    width: 150rpx
+}
+
+.select-item.select {
+    background-color: #f0fef6;
+    border-color: #06c584;
+    color: #06c584
+}
+
+.item-badge {
+    background: linear-gradient(135deg,#ff9a33,#f93b37);
+    border-radius: 8rpx 8rpx 8rpx 0rpx;
+    color: #fff;
+    font-size: 18rpx;
+    padding: 4rpx;
+    position: absolute;
+    right: -18rpx;
+    top: -18rpx
+}
+
+.check-item {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/checked-item.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    bottom: -1rpx;
+    height: 38rpx;
+    position: absolute;
+    right: 0;
+    width: 38rpx
+}
+
+.select-info {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 40rpx
+}
+
+.select-price {
+    color: #f63;
+    font-size: 24rpx;
+    line-height: 33rpx;
+    margin-top: 6rpx
+}
+
+.select-item.select .select-info,.select-item.select .select-price {
+    color: #06c584
+}
+
+.select-price .grey-color {
+    color: #999;
+    margin-left: 8rpx;
+    text-decoration-line: line-through
+}
+
+.select-none {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.service-cont {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20rpx
+}
+
+.service-item {
+    align-items: center;
+    background: #f8fbfa;
+    border-radius: 8rpx;
+    display: flex;
+    flex: 1
+}
+
+.service-item:first-child {
+    margin-right: 30rpx
+}
+
+.step1-img {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/baggage-step1.png)
+}
+
+.step1-img,.step2-img {
+    background-repeat: no-repeat;
+    background-size: contain;
+    flex: 1;
+    height: 170rpx
+}
+
+.step2-img {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/baggage-step2.png)
+}
+
+.step1-info {
+    color: #333;
+    flex: 2;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 33rpx;
+    padding-right: 12rpx
+}
+
+.refundInfo {
+    color: #666;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 42rpx;
+    margin-top: 28rpx
+}
+
+.bottom-btn {
+    bottom: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 11
+}
+
+.mask-bottom {
+    background: linear-gradient(180deg,hsla(0,0%,100%,0),#fff);
+    border-bottom: 1rpx solid #f8fbfa;
+    height: 100rpx
+}
+
+.btn-cont {
+    background-color: #fff;
+    height: 130rpx;
+    justify-content: center
+}
+
+.btn,.btn-cont {
+    align-items: center;
+    display: flex
+}
+
+.btn {
+    background: #06c584;
+    border-radius: 50rpx;
+    color: #fff;
+    font-size: 36rpx;
+    height: 90rpx;
+    justify-content: space-between;
+    padding: 0 74rpx 0 56rpx;
+    width: 710rpx
+}
+
+.btn-title {
+    border-left: 1rpx solid hsla(0,0%,100%,.3);
+    padding-left: 73rpx
+}
+
+.safe-area {
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom);
+    width: 100%
+}
+
+.service-bg {
+    background-repeat: no-repeat;
+    background-size: contain;
+    display: flex;
+    height: 230rpx;
+    justify-content: space-between;
+    padding: 0 25rpx 0 45rpx
+}
+
+.foodservice-bg {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/foodservice-bg.png)
+}
+
+.hotelservice-bg {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/hotelservice-bg.png)
+}
+
+.taxiservice-bg {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/taxiservice-bg.png)
+}
+
+.left-cont {
+    margin-top: 75rpx
+}
+
+.right-cont {
+    margin-top: 96rpx
+}
+
+.left-cont .price {
+    color: #fff;
+    font-size: 56rpx;
+    line-height: 67rpx
+}
+
+.left-cont .text {
+    color: #fff;
+    font-size: 42rpx;
+    line-height: 50rpx;
+    margin-left: 18rpx
+}
+
+.right-cont {
+    color: #da7234;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 33rpx
+}
+
+.right-cont wx-span {
+    font-size: 36rpx
+}
+
+.service-info {
+    color: #999;
+    font-size: 28rpx;
+    line-height: 28px
+}
+
+.service-price {
+    color: #f63;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.service-content {
+    margin-top: 32rpx
+}
+
+.image-box {
+    background-color: #ff0;
+    height: 276rpx;
+    width: 690rpx
+}
+
+.foodservice-info {
+    color: #666;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 42rpx;
+    margin-top: 20rpx
+}
+
+.check-more {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 20rpx;
+    text-align: center;
+    width: 100%
+}
+
+.service-sub {
+    display: flex;
+    margin-top: 16rpx
+}
+
+.service-sub wx-view {
+    margin-left: 32rpx
+}
+
+.service-sub wx-view:first-child {
+    margin-left: 0
+}
+
+.image-cont {
+    display: flex;
+    margin-top: 16rpx
+}
+
+.image-item {
+    height: 250rpx
+}
+
+.image-item,.image-item1 {
+    background-color: #da7234;
+    border-radius: 8rpx
+}
+
+.image-item1 {
+    height: 220rpx;
+    margin-left: 30rpx
+}
+
+.image-item1:first-child {
+    margin-left: 0
+}
+
+.image-item2 {
+    background-color: #da7234;
+    border-radius: 8rpx;
+    height: 204rpx;
+    margin-left: 30rpx;
+    width: 306rpx
+}
+
+.image-item2:first-child {
+    margin-left: 0
+}
+
+.image-content {
+    margin-top: 26rpx;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+    width: 100%
+}
+
+.image-cont wx-scroll-view {
+    height: 100%;
+    overflow: hidden;
+    width: auto
+}

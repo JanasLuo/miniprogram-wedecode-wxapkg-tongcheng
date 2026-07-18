@@ -1,0 +1,283 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../page/top/pages/scenery/detail/template/priceIntro/index.wxss";
+
+@import "../../../../../page/top/styles/safeArea.wxss";
+
+.sh-discount-pop {
+    background: #fff
+}
+
+.sh-discount-pop__content {
+    padding: 0 30rpx
+}
+
+.cps {
+    margin-bottom: 34rpx
+}
+
+.cps__left {
+    background: linear-gradient(138deg,#fff1ec,#fff9f6 51%,#fff1ec 99%);
+    border: 1rpx solid #f7dbdb;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    flex: none;
+    padding: 33rpx 20rpx 28rpx;
+    position: relative;
+    width: 369rpx;
+    z-index: 1
+}
+
+.cps__right {
+    background: #f6f8f9;
+    border: 1rpx solid #e3eaed;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    flex: 1;
+    margin-left: -25rpx;
+    padding: 30rpx 20rpx 28rpx;
+    width: 0
+}
+
+.cps__title-img--left {
+    height: 44rpx;
+    width: 110rpx
+}
+
+.cps__title-img--right {
+    height: 34rpx;
+    width: 179rpx
+}
+
+.cps__price {
+    color: #f30
+}
+
+.cps__price--final {
+    margin-top: 4rpx
+}
+
+.cps__price--origin {
+    color: #444;
+    margin-bottom: 20rpx;
+    margin-top: 8rpx
+}
+
+.cps__price-yuan {
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 45rpx;
+    position: relative;
+    top: -2rpx
+}
+
+.cps__price-num {
+    font-size: 56rpx;
+    font-weight: 600;
+    line-height: 79rpx
+}
+
+.cps__price-origin-num {
+    font-size: 48rpx;
+    font-weight: 500;
+    line-height: 68rpx
+}
+
+.cps__price-start {
+    color: #ff512e;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    position: relative;
+    top: -3rpx
+}
+
+.cps__tips {
+    background: #ff512e;
+    border-radius: 10rpx 10rpx 10rpx 0;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 40rpx;
+    line-height: 40rpx;
+    margin-bottom: 20rpx;
+    padding: 0 8rpx
+}
+
+.cps__package-list {
+    max-width: 100%
+}
+
+.cps__package-item {
+    margin-bottom: 18rpx;
+    width: 100%
+}
+
+.cps__package-item.is-last {
+    margin-bottom: 0
+}
+
+.cps__package-item--right {
+    box-sizing: border-box;
+    padding-left: 20rpx
+}
+
+.cps__mark {
+    flex-shrink: 0;
+    height: 26rpx;
+    margin-right: 20rpx;
+    width: 26rpx
+}
+
+.cps__uncheck-mark {
+    flex-shrink: 0;
+    height: 18rpx;
+    margin-left: 4rpx;
+    margin-right: 24rpx;
+    width: 18rpx
+}
+
+.cps__package-text {
+    color: #111;
+    flex-shrink: 1;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    width: calc(100% - 46rpx)
+}
+
+.cps__package-name {
+    flex-shrink: 1
+}
+
+.cps__package-count {
+    flex-shrink: 0;
+    margin-left: 10rpx
+}
+
+.cps__none {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.cps__arrow {
+    background-image: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_arrow.png");
+    background-size: 100% 100%;
+    bottom: -18rpx;
+    height: 18rpx;
+    left: 60rpx;
+    position: absolute;
+    width: 50rpx
+}
+
+.sh-discount-pop__row {
+    margin-top: 30rpx;
+    width: 100%
+}
+
+.sh-discount-pop__row-title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.sh-discount-pop__row-price {
+    color: #444;
+    font-size: 34rpx;
+    font-weight: 500;
+    line-height: 48rpx
+}
+
+.sh-discount-pop__row-price--discount {
+    color: #f30
+}
+
+.sh-discount-pop__detail {
+    margin-top: 20rpx;
+    width: 100%
+}
+
+.sh-discount-pop__detail-left {
+    min-width: 0
+}
+
+.sh-discount-pop__detail-name {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 36rpx
+}
+
+.sh-discount-pop__detail-desc {
+    background: #ffece8;
+    border-radius: 4rpx;
+    color: #ff512e;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-left: 15rpx;
+    padding: 0 8rpx
+}
+
+.sh-discount-pop__detail-price {
+    color: #999;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    line-height: 36rpx;
+    margin-left: 40rpx
+}
+
+.sh-discount-pop__line {
+    background: #d8d8d8;
+    height: 1rpx;
+    margin: 30rpx 0 40rpx;
+    width: 100%
+}
+
+.sh-discount-pop__end-price {
+    width: 100%
+}
+
+.sh-discount-pop__end-title {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 39rpx
+}
+
+.sh-discount-pop__end-price-num {
+    color: #f30;
+    font-size: 34rpx;
+    font-weight: 600;
+    line-height: 56rpx
+}
+
+.sh-discount-pop__end-yuan {
+    font-size: 24rpx;
+    line-height: 56rpx;
+    margin-right: 2rpx;
+    position: relative;
+    top: -1rpx
+}
+
+.sh-discount-pop .couponlist.pricebox {
+    margin-top: 30rpx
+}
+
+.sh-discount-pop__footer {
+    box-sizing: border-box;
+    padding: 20rpx 30rpx 0
+}
+
+.sh-discount-pop__book-btn {
+    background: linear-gradient(270deg,#ff5526,#ff8133);
+    border-radius: 90rpx;
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 600;
+    height: 88rpx;
+    line-height: 88rpx;
+    width: 100%
+}

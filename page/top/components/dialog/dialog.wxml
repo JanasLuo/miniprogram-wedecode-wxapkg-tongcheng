@@ -1,0 +1,15 @@
+<page-container bind:afterleave="afterleave" bind:close="onClose" bind:closeAndUnmount="closeAndUnmount" visible="{{visible}}" wx:if="{{visible}}">
+    <view class="dialog-bg">
+        <view class="dialog-title">
+            <text class="dialog-title-text">{{title}}</text>
+        </view>
+        <view class="dialog-content">
+            <rich-text class="dialog-content-text" nodes="{{content}}"></rich-text>
+        </view>
+        <slot name="footer" wx:if="{{customFooter}}"></slot>
+        <view class="dialog-footer" wx:else>
+            <view bindtap="onClose" class="dialog-footer-btn cancel-btn">{{cancelText}}</view>
+            <view bindtap="onConfirm" class="dialog-footer-btn">{{confirmText}}</view>
+        </view>
+    </view>
+</page-container>

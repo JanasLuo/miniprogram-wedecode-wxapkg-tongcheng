@@ -1,0 +1,21 @@
+Object.defineProperty(exports, "__esModule", {
+  value: !0
+}), exports.TC_FW_API = exports.RESERVED_PAGE_LIFETIMES_LIKE = exports.RESERVED_PAGE_LIFETIMES = exports.RESERVED_NO_COPY = exports.RESERVED_LIFETIMES = exports.RESERVED_ALL_PROPS = exports.PROMISIFY_APIS = exports.PRIVACY_APIS = exports.MethodProxyExcludes = exports.MethodProxyContains = exports.EXCLUDE_APIS = exports.AUTORELEASE_APIS = void 0;
+var e = require("../../@babel/runtime/helpers/toConsumableArray"),
+  o = ["created", "attached", "ready", "moved", "detached", "error"];
+exports.RESERVED_LIFETIMES = o;
+var t = ["onMemoryWarning", "onUserCaptureScreen", "onAppShow", "onAppHide"];
+exports.RESERVED_PAGE_LIFETIMES_LIKE = t;
+var n = [].concat(t, ["onLoad", "onShow", "onReady", "onHide", "onUnload", "onRouteDone", "onPullDownRefresh", "onReachBottom", "onShareAppMessage", "onShareTimeline", "onAddToFavorites", "onPageScroll", "onResize", "onTabItemTap", "onSaveExitState"]);
+exports.RESERVED_PAGE_LIFETIMES = n;
+exports.RESERVED_NO_COPY = ["systemInfo", "$timeZone", "$fs", "$service", "$utils", "$api", "$router", "$userInfo", "eDate", "$date", "$basicState", "$plugins"];
+var a = ["data", "$data", "properties", "$properties", "behaviors", "$behaviors", "observers", "relations", "externalClasses", "options", "pageLifetimes", "constructor", "worklet"].concat(o, e(n));
+exports.RESERVED_ALL_PROPS = a;
+var r = [].concat(e(a), ["getCurrentPage", "fireEvent", "abGroup", "setAbCache", "eDate", "$date", "getRect", "getRects", "getAllRects", "getLocation", "getLocationInfo", "getLocationPoi", "startRealtimeLocation", "stopRealtimeLocation", "asyncBehaviorReady", "onAsyncBehaviorError"]);
+exports.MethodProxyExcludes = r;
+exports.MethodProxyContains = ["_$touchstart", "_$touchmove", "_$tap", "_$scroll", "_$touchend", "_$touchcancel", "_$wxsevtcb"];
+exports.PRIVACY_APIS = ["authorize", "getLocation", "getFuzzyLocation", "getWeRunData", "setClipboardData", "getClipboardData", "startCompass", "startGyroscope", "startAccelerometer", "startDeviceMotionListening", "startLocationUpdate", "startLocationUpdateBackground", "chooseImage", "chooseMedia", "chooseVideo", "choosePoi", "chooseAddress", "chooseLocation", "chooseInvoice", "chooseMessageFile", "chooseInvoiceTitle", "chooseLicensePlate", "saveImageToPhotosAlbum", "saveVideoToPhotosAlbum"];
+exports.AUTORELEASE_APIS = ["onAppHide", "onAppShow", "onAppRoute", "onMemoryWarning", "onLocationChange", "onLocationChangeError", "onCompassChange", "onGyroscopeChange", "onBatteryInfoChange", "onDeviceMotionChange", "onAccelerometerChange", "onUserCaptureScreen", "onScreenRecordingStateChanged", "onKeyboardHeightChange", "onEmbeddedMiniProgramHeightChange", "onMenuButtonBoundingClientRectWeightChange", "onBLEMTUChange", "onBeaconServiceChange", "onBLEConnectionStateChange", "onBLEConnectionStateChanged", "onBluetoothAdapterStateChange", "onBLECharacteristicValueChange", "onBLEPeripheralConnectionStateChanged", "onNetworkWeakChange", "onNetworkStatusChange", "onVoIPChatStateChanged", "onVoIPChatMembersChanged", "onVoIPChatSpeakersChanged", "onVoIPVideoMembersChanged"];
+exports.PROMISIFY_APIS = ["getSystemInfo", "getFuzzyLocation", "getLocation", "removeSavedFile", "login", "checkSession", "navigateToMiniProgram", "navigateBackMiniProgram", "getUserInfo", "requestPayment", "authorize", "openSetting", "getSetting", "chooseAddress", "openCard", "addCard", "chooseInvoiceTitle", "chooseInvoice", "stopWifi", "startWifi", "setWifiList", "getWifiList", "getConnectedWifi", "addPhoneContact", "getBatteryInfo", "setClipboardData", "getClipboardData", "getNetworkType", "scanCode", "vibrateShort", "vibrateLong", "downloadFile", "uploadFile", "openChannelsLive", "openChannelsActivity", "getChannelsLiveNoticeInfo", "getChannelsLiveInfo", "requestSubscribeMessage"];
+exports.TC_FW_API = ["getLocation", "getSystemInfoSync", "onUserCaptureScreen", "offUserCaptureScreen", "request", "downloadFile", "uploadFile", "getLocationInfo", "getLocationPoi", "getLocInfo", "requireAsync", "getPrivacyAuthorization", "showPrivacyAuthorization"];
+exports.EXCLUDE_APIS = ["tcNowPath", "tcUtil", "tcCommon", "tcValidate", "tcfw", "tcDate", "tn", "elong_api", "tcWorker"];

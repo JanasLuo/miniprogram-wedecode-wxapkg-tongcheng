@@ -1,0 +1,26 @@
+<block wx:if="{{currentProductRecommend}}">
+    <view catch:tap="onRecommendTap" class="recommend-content" data-track="{{({scenery:scenery,clickType:1})}}" mark:trackId="100599" style="height: 48rpx" wx:if="{{scenery.abResult&&scenery.abResult['20260331_WX_BK2xiaoweiba']==='B'}}">
+        <view class="discount-badge" style="margin-right: 0">
+            <text>{{['荐','惠'][currentProductRecommend.tagType-1]}}</text>
+        </view>
+        <text class="recommend-title" style="margin-left: 0;margin-right: 12rpx">{{currentProductRecommend.title}}</text>
+        <view style="display: flex; justify-content: center; align-items: center; border-radius: 4rpx;box-sizing: border-box;border: 1.5rpx solid #FDEAE6;color: #FF3300;font-size: 20rpx;margin-right: 6rpx;padding: 0 6rpx;height: 26rpx" wx:if="{{currentProductRecommend.discountAmount}}">已减{{currentProductRecommend.discountAmount}}</view>
+        <view class="recommend-price" style="margin-left: 0">
+            <text class="currency" style="font-size: 22rpx">¥</text>
+            <text class="font-tc-currency-bold" style="font-size: 26rpx;font-weight: 500">{{currentProductRecommend.afterPrice}}</text>
+        </view>
+    </view>
+    <view catch:tap="onRecommendTap" class="recommend-content" data-track="{{({scenery:scenery,clickType:1})}}" mark:trackId="100599" wx:else>
+        <view class="discount-badge">
+            <text>惠</text>
+        </view>
+        <text class="recommend-title">{{currentProductRecommend.title}}</text>
+        <view class="recommend-price">
+            <text class="currency">¥</text>
+            <text class="font-tc-currency-bold">{{currentProductRecommend.afterPrice}}</text>
+        </view>
+    </view>
+</block>
+<view bind:transitionend="onTransitionEnd" class="recommend-skeleton {{!loading?'collapsed':'expanded'}}" wx:elif="{{isNeed}}">
+    <view class="skeleton-placeholder"></view>
+</view>

@@ -1,0 +1,12 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<view class="page">
+    <image class="logo" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/icon_logo2.png"></image>
+    <view class="appname">同程订酒店机票火车票汽车票门票</view>
+    <view class="desc">您暂未获取微信授权，将无法正常使用小程序的功能~如需要正常使用，请点击“授权登录”按钮，打开头像、昵称等信息的授权。</view>
+    <button bindtap="clickBtn2" hoverClass="btn-hover" wx:if="{{type==2}}">授权登录</button>
+    <button bindgetuserinfo="getUserInfo" bindtap="clickBtn" hoverClass="btn-hover" openType="getUserInfo" wx:else>授权登录</button>
+    <view bindtap="noAuthorization" class="Privacy">暂不授权</view>
+</view>
+<view class="Privacy logo-bottom">
+    <navigator hoverClass="none" url="/page/home/webview/webview?src=https%3A%2F%2Fwx.17u.cn%2Fpub%2Fpage%2Fabout%23page_2">同程旅行隐私政策</navigator>
+</view>

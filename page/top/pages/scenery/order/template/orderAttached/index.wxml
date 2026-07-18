@@ -1,0 +1,64 @@
+<template name="orderAttached">
+    <view class="{{touristsData&&touristsData.needPeopleCount>0?'divider-top':''}}" id="order_attached">
+        <view class="contact-box" wx:if="{{showInputModule}}">联系人</view>
+        <view class="{{scrollId=='order_attached'?'bg-fdeae6':'bg-fff'}} content" style="transition: padding-bottom 0.3s linear">
+            <view>
+                <view class="contact-item" style="transition: margin-bottom 0.3s linear, padding-bottom 0.3s linear; border-bottom: 1rpx solid #F0F0F0;{{item.key==='mobile'&&(showMesTip||showInsteadTip)?'padding-bottom: 74rpx;':''}} {{basicInfo.needAdditionalInfo!==1&&touristsList.length&&index==initUserInfoList.length-1?'border:0;':''}}" wx:for="{{initUserInfoList}}" wx:key="index">
+                    <view class="contact-title">
+                        <text>{{item.title}}</text>
+                    </view>
+                    <view class="contact-input-wrapper">
+                        <view bindtap="openAttachCode" class="phone-code" wx:if="{{item.type==='phone'&&item.infoType==3}}">
+                            <text>+{{additionalInforData.code.val}}</text>
+                            <image class="arrow-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/orderrightarr.png"></image>
+                        </view>
+                        <view class="input-mes-box">
+                            <Input bindblur="attachBlur" bindinput="onInputChange" bindtap="attachInputTrack" class="attach-input {{scrollId=='order_attached'?'bg-fdeae6':'bg-fff'}} {{item.type}}" data-item="{{item}}" placeholder="{{item.placeholder}}" placeholderClass="input-placeholder" type="{{item.inputType=='number'?'number':'text'}}" value="{{additionalInforData[item.key].val}}"></Input>
+                            <TransitionInsert visible="{{additionalInforData[item.key]&&additionalInforData[item.key].checkRes&&additionalInforData[item.key].checkRes.isRuled==false}}">
+                                <eventTrack trackData="{{[ 100848,{noTourists:showInputModule,model:'联系人信息',label:item.title,errorTips:additionalInforData[item.key].checkRes.text} ]}}">
+                                    <view class="error-text">
+                                        <mpImage myClass="explainIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/explain_icon.png" wx:if="{{additionalInforData[item.key].checkRes.text}}"></mpImage>
+                                        <text>{{additionalInforData[item.key].checkRes.text}}</text>
+                                    </view>
+                                </eventTrack>
+                            </TransitionInsert>
+                        </view>
+                        <view class="newTips" style="{{additionalInforData[item.key]&&additionalInforData[item.key].checkRes&&additionalInforData[item.key].checkRes.text?item.infoType==3?'top:76rpx':'top:90rpx':''}}" wx:if="{{item.key==='mobile'&&showMesTip}}">
+                            <image class="tip-black-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/black-arr@3x.png"></image>
+                            <view class="tip-box black-tips">
+                                <text class="tip-text">请注意，此号码作为订单联系手机</text>
+                                <image catchtap="closeMesTip" class="close-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/white-close.png"></image>
+                            </view>
+                        </view>
+                        <view class="newTips" style="{{additionalInforData[item.key]&&additionalInforData[item.key].checkRes&&additionalInforData[item.key].checkRes.text?item.infoType==3?'top:76rpx':'top:90rpx':''}}" wx:elif="{{item.key==='mobile'&&showInsteadTip&&insteadStr}}">
+                            <image class="tip-black-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/black-arr@3x.png"></image>
+                            <view catchtap="clickInstead" class="tip-box black-tips">
+                                <text class="tip-text">{{insteadStr}}</text>
+                                <image catchtap="closeInsteadTip" class="close-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/white-close.png"></image>
+                            </view>
+                        </view>
+                        <image bindtap="chooseContact" class="address-book-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/orderaddressbook@2x.png" wx:if="{{item.type==='phone'&&!fromAgent}}"></image>
+                    </view>
+                </view>
+            </view>
+            <eventTrack trackData="{{[100465]}}">
+                <view bindtap="navToMsgFill" class="additional-info" wx:if="{{basicInfo.needAdditionalInfo==1}}">
+                    <view class="additional-info-title">
+                        <text>附加信息</text>
+                    </view>
+                    <view class="additional-info-content">
+                        <view class="additional-info-item" wx:if="{{msgFillIsEmpty}}">
+                            <view style="{{scrollId=='order_attached'?'color:#ff6b22':'color:#999'}}">请填写附加信息</view>
+                            <image class="arrow-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/orderrightarr.png"></image>
+                        </view>
+                        <view class="additional-info-item" wx:else>
+                            <text class="info-complete">已完善相关信息</text>
+                            <text class="modify-info">修改</text>
+                        </view>
+                    </view>
+                </view>
+            </eventTrack>
+        </view>
+    </view>
+    <choice-area-code bind:select="onAttachCode" defaultSelectFirst="{{false}}" id="attach-area-code"></choice-area-code>
+</template>

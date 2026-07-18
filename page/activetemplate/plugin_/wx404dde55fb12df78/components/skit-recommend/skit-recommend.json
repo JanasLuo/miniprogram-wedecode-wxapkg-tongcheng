@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "styleIsolation": "isolated",
+  "usingComponents": {
+    "expose-wrapper": "../expose-wrapper/expose-wrapper"
+  }
+}

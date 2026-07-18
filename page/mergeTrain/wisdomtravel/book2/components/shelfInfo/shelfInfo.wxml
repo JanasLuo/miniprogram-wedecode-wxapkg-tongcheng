@@ -1,0 +1,208 @@
+<view wx:if="{{name=='baggageInfo1'}}">
+    <view class="baggageInfo-content">
+        <view class="top-content">
+            <view class="baggage-tips">*请为选择的乘机人添加对应行程的行李托运</view>
+            <view class="baggage-pass-cont">
+                <view class="baggage-pass">
+                    <text>乘机人</text>
+                    <text class="font-bold baggage-psaa-num" wx:if="{{passengers.length>1}}">共{{passengers.length}}人</text>
+                    <text class="font-bold baggage-psaa-num" wx:else>{{passengers[0].name}}</text>
+                    <text class="font-bold" wx:if="{{!baggageInfo.hasTwoTrip}}">第{{baggageInfo.hasFirst?'1':'2'}}程</text>
+                </view>
+            </view>
+            <view class="baggage-pass-list" wx:if="{{passengers.length>1}}">
+                <view catchtap="togglePassenger" class="baggage-pass-item {{currentPassengerIndex==index?'select':''}}" data-index="{{index}}" wx:for="{{passengers}}">
+                    <view class="pass-name">{{item.name}}</view>
+                    <view class="pass-baggage-num" hidden="{{currentPassengerIndex!=index}}" wx:if="{{firstHasBaggege[index]>-1}}">
+                        <text>{{baggageInfo.hasTwoTrip?'第1程：':''}}{{selectedBaggeages[index].first[ firstHasBaggege[index] ].productName}}</text>
+                    </view>
+                    <view class="pass-baggage-num" hidden="{{currentPassengerIndex!=index}}" wx:if="{{secondHasBaggege[index]>-1}}">
+                        <text>{{baggageInfo.hasTwoTrip?'第2程：':''}}{{selectedBaggeages[index].second[ secondHasBaggege[index] ].productName}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="baggage-cont" wx:if="{{baggageInfo.hasFirst}}">
+            <view class="select-title-block">
+                <view class="select-title">{{baggageInfo.hasTwoTrip?'为第1程':''}}选择行李额</view>
+                <view class="select-sub-tips">
+                    <view class="select-sub-tips-left">{{routes[0].fromStation}}-{{routes[0].toStation}}</view>
+                    <view class="select-sub-tips-right">无免费托运行李额</view>
+                </view>
+            </view>
+            <view class="select-item-cont">
+                <view catchtap="toggleBaggage" class="select-item {{selectedBaggeages.length&&selectedBaggeages[currentPassengerIndex].first&&selectedBaggeages[currentPassengerIndex].first[index]?'select':''}}" data-index="{{index}}" data-router="1" wx:for="{{baggageInfo.firstTrip}}">
+                    <view class="select-info">{{item.productName}}</view>
+                    <view class="select-price font-bold">
+                        <text>¥{{item.salePrice}}</text>
+                    </view>
+                    <view class="item-badge" wx:if="{{item._max}}">推荐</view>
+                </view>
+                <view catchtap="toggleBaggage" class="select-item {{firstHasBaggege[currentPassengerIndex]>-1?'':'select'}}" data-index="-1" data-router="1">
+                    <view class="select-none">不需要</view>
+                </view>
+            </view>
+        </view>
+        <view class="baggage-cont" wx:if="{{baggageInfo.hasSecond}}">
+            <view class="select-title-block">
+                <view class="select-title">{{baggageInfo.hasTwoTrip?'为第2程':''}}选择行李额</view>
+                <view class="select-sub-tips">
+                    <view class="select-sub-tips-left">{{routes[1].fromStation}}-{{routes[1].toStation}}</view>
+                    <view class="select-sub-tips-right">无免费托运行李额</view>
+                </view>
+            </view>
+            <view class="select-item-cont">
+                <view catchtap="toggleBaggage" class="select-item {{selectedBaggeages.length&&selectedBaggeages[currentPassengerIndex].second&&selectedBaggeages[currentPassengerIndex].second[index]?'select':''}}" data-index="{{index}}" data-router="2" wx:for="{{baggageInfo.secondTrip}}">
+                    <view class="select-info">{{item.productName}}</view>
+                    <view class="select-price font-bold">
+                        <text>¥{{item.salePrice}}</text>
+                    </view>
+                    <view class="item-badge" wx:if="{{item._max}}">推荐</view>
+                </view>
+                <view catchtap="toggleBaggage" class="select-item {{secondHasBaggege[currentPassengerIndex]>-1?'':'select'}}" data-index="-1" data-router="2">
+                    <view class="select-none">不需要</view>
+                </view>
+            </view>
+        </view>
+        <template is="serviewFlow" data="{{list:list,name:'服务流程'}}"></template>
+        <template is="refundDesc" data="{{name:'退订说明',categoryType:'9007'}}"></template>
+    </view>
+    <view class="bottom-btn">
+        <view class="btn-cont">
+            <view class="btn">
+                <view class="btn-price">总共¥{{totalBaggegePrice}}<text wx:if="{{totalBaggegeWeight>0}}">（共{{totalBaggegeWeight}}kg）</text>
+                </view>
+                <view bindtap="confirmBaggage" class="btn-title">确定</view>
+            </view>
+        </view>
+        <view class="safe-area"></view>
+    </view>
+</view>
+<view wx:if="{{name=='baggageInfo3'}}">
+    <view class="baggageInfo-content">
+        <template is="serviceTop" data="{{title:'接送机券',price:120,salePrice:60}}"></template>
+        <template is="serviewFlow" data="{{list:taxiList,name:'使用流程'}}"></template>
+        <template is="refundDesc" data="{{name:'使用说明'}}"></template>
+        <template is="refundDesc" data="{{name:'退订说明'}}"></template>
+    </view>
+</view>
+<view wx:if="{{name=='baggageInfo2'}}">
+    <view class="baggageInfo-content">
+        <template is="serviceTop" data="{{title:'酒店抵用券',price:120,salePrice:60}}"></template>
+        <template is="serviewFlow" data="{{list:hotelList,name:'使用流程'}}"></template>
+        <template is="refundDesc" data="{{name:'使用说明'}}"></template>
+        <template is="refundDesc" data="{{name:'退订说明'}}"></template>
+    </view>
+</view>
+<view wx:if="{{name=='baggageInfo4'}}">
+    <view class="baggageInfo-content">
+        <template is="serviceTop" data="{{title:'餐食代金券',price:120,salePrice:60}}"></template>
+        <template is="serviewFlow" data="{{list:foodList,name:'使用流程'}}"></template>
+        <view class="baggage-cont">
+            <view class="select-title">可用餐厅</view>
+            <view class="service-content" wx:for="{{currentResurantList}}">
+                <view class="image-box"></view>
+                <view class="foodservice-info">
+                    <view>
+                        <span>餐厅名称：</span>
+                        <span>餐厅名称：</span>
+                    </view>
+                    <view>
+                        <span>营业时间：</span>
+                        <span>7:00-21:00</span>
+                    </view>
+                    <view>
+                        <span>餐厅位置：</span>
+                        <span>t3航站楼，安检内，26登机口</span>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="toggleInfo" class="check-more" wx:if="{{resurantList.length>1}}">{{showDetail?'收起':'展开'}}</view>
+        </view>
+        <template is="refundDesc" data="{{name:'使用说明'}}"></template>
+        <template is="refundDesc" data="{{name:'退订说明'}}"></template>
+    </view>
+</view>
+<view wx:if="{{name=='baggageInfo'}}">
+    <view class="baggageInfo-content">
+        <view class="baggage-cont">
+            <view class="select-title">快速通道产品名称</view>
+            <view class="service-sub">
+                <view>
+                    <hxIcon class="tip-icon" name="information-line"></hxIcon>
+                    <span>未过期免费退</span>
+                </view>
+                <view>
+                    <hxIcon class="tip-icon" name="information-line"></hxIcon>
+                    <span>未过期免费退</span>
+                </view>
+                <view>
+                    <hxIcon class="tip-icon" name="information-line"></hxIcon>
+                    <span>未过期免费退</span>
+                </view>
+            </view>
+            <view class="image-cont">
+                <image class="image-item" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png"></image>
+            </view>
+            <view class="image-cont">
+                <image class="image-item1" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png"></image>
+                <image class="image-item1" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png"></image>
+            </view>
+            <view class="image-content">
+                <scroll-view scrollX scrollAnchoring="{{true}}">
+                    <image class="image-item2" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png"></image>
+                    <image class="image-item2" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png"></image>
+                    <image class="image-item2" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/baggage-bg.png"></image>
+                </scroll-view>
+            </view>
+        </view>
+        <template is="serviewFlow" data="{{list:anjianList,name:'服务流程'}}"></template>
+        <template is="refundDesc" data="{{name:'服务说明'}}"></template>
+        <template is="refundDesc" data="{{name:'退订说明'}}"></template>
+    </view>
+</view>
+<template name="refundDesc">
+    <view class="baggage-cont">
+        <view class="select-title">{{name}}</view>
+        <view class="refundInfo">
+            <view wx:if="{{categoryType&&categoryType=='9007'}}">行李额购买成功后，非航变情况不支持退改。</view>
+            <block wx:else>
+                <view>1、付费行李额可支持机票一起退改</view>
+                <view>2、发生航变原因的退票，行李额费用原路退回</view>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="serviewFlow">
+    <view class="baggage-cont">
+        <view class="select-title">{{name}}</view>
+        <view class="service-cont">
+            <view class="service-item" wx:for="{{list}}">
+                <view class="step1-img"></view>
+                <view class="step1-info">
+                    <view>第一步</view>
+                    <view>购买逾重行李额度将自动加到您航段可托运额度上</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="serviceTop">
+    <view class="service-content">
+        <view class="top-content">
+            <view class="service-bg {{title=='酒店抵用券'?'hotelservice-bg':title=='餐食代金券'?'foodservice-bg':'taxiservice-bg'}}">
+                <view class="left-cont">
+                    <span class="price">¥{{price}}</span>
+                    <span class="text">{{title}}</span>
+                </view>
+                <view class="right-cont">只需 <span>¥{{salePrice}}</span> /份</view>
+            </view>
+            <view class="baggage-pass-cont">
+                <view class="service-info">文案文案</view>
+                <view class="service-price">
+                    <span class="red-color">¥{{salePrice}}/份</span>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

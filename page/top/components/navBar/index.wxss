@@ -1,0 +1,109 @@
+@import "../../page/top/styles/flex.wxss";
+
+@import "../../page/top/styles/ellipsis.wxss";
+
+.navbar {
+    background: #fff;
+    overflow: hidden;
+    z-index: 20000
+}
+
+.NavBar-statusBar,.navbar {
+    width: 100%
+}
+
+.NavBar-titlebar {
+    -webkit-box-align: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-box-pack: justify;
+    box-sizing: border-box;
+    display: -webkit-box;
+    flex-direction: row;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0 24rpx;
+    position: relative;
+    width: 100%
+}
+
+.NavBar-left,.NavBar-titlebar {
+    align-items: center;
+    display: flex
+}
+
+.NavBar-left {
+    border-radius: 32px;
+    height: 32px;
+    margin-left: -24rpx;
+    text-align: center;
+    width: 50px
+}
+
+.NavBar-left-more {
+    display: flex;
+    height: 32px;
+    width: 87px
+}
+
+.NavBar-left-more .backToHome {
+    flex: 1
+}
+
+.posBox {
+    left: 0;
+    margin-left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.NavBar-BackIcon {
+    box-sizing: border-box;
+    display: block;
+    flex: 1;
+    height: 18px;
+    padding: 1px 0;
+    width: 10px
+}
+
+.border-right {
+    border-right: 1px solid #d2d2d2
+}
+
+.border-right-w {
+    border-right: 1px solid #efefef
+}
+
+.NavBar-HomeIcon {
+    flex: 1;
+    height: 18px;
+    margin-top: -2px;
+    width: 18px
+}
+
+.NavBar-left-more .NavBar-HomeIcon {
+    flex: 1
+}
+
+.NavBar-content {
+    flex: 1;
+    overflow: hidden
+}
+
+.NavBar-content-title {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 32px;
+    line-height: 32px;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.capsule-holder {
+    height: 100%;
+    width: 100px
+}

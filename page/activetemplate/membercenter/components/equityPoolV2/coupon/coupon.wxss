@@ -1,0 +1,137 @@
+@import "../../../../page/activetemplate/membercenter/util/common.wxss";
+
+.cBlock {
+    background: linear-gradient(180deg,transparent 60rpx,#ffebea 0,#fff);
+    border-radius: 0rpx 0rpx 20rpx 20rpx;
+    margin: 20rpx 0 0
+}
+
+.titleCell {
+    background: url(https://pic5.40017.cn/i/ori/1IM04D83rRS.png) 0 0/100% 70rpx no-repeat;
+    height: 70rpx;
+    position: relative
+}
+
+.titleCell .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 600
+}
+
+.titleCell .titleImg {
+    height: 46rpx;
+    margin-left: 10rpx;
+    width: 46rpx
+}
+
+.titleCell .more {
+    box-sizing: initial;
+    color: #fff;
+    font-size: 20rpx;
+    line-height: 1.4;
+    padding: 7rpx 0 15rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 140rpx
+}
+
+.titleCell .moreImg {
+    height: 18rpx;
+    margin-left: 5rpx;
+    width: 18rpx
+}
+
+.couponList {
+    padding: 0 10rpx 10rpx
+}
+
+.coupon {
+    background: #fff;
+    border-radius: 12rpx;
+    display: flex;
+    margin: 10rpx 0rpx 0;
+    padding: 22rpx 0;
+    position: relative
+}
+
+.coupon:first-child {
+    margin-top: 0
+}
+
+.coupon .tag {
+    background: #ff5346;
+    border-radius: 16rpx 0rpx 16rpx 0rpx;
+    color: #fff;
+    font-size: 18rpx;
+    left: 0;
+    padding: 2rpx 10rpx;
+    position: absolute;
+    top: 0
+}
+
+.coupon .l {
+    align-items: baseline;
+    color: #ff5346;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 40rpx;
+    justify-content: center;
+    margin-left: 6rpx;
+    width: 120rpx
+}
+
+.coupon .l .small {
+    font-size: 20rpx
+}
+
+.coupon .m {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0
+}
+
+.coupon .m .title {
+    color: #000;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.coupon .m .subTitle {
+    color: #999;
+    font-size: 18rpx;
+    margin-top: 5rpx
+}
+
+.coupon .r {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 144rpx
+}
+
+.coupon .r .btn {
+    background: #ff5346;
+    border: 1rpx solid #ff5346;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 40rpx;
+    text-align: center;
+    width: 120rpx
+}
+
+.coupon .r .btn.use {
+    background: #fff;
+    border: 1rpx solid #ff5346;
+    color: #ff5346
+}
+
+.coupon .r .tips {
+    color: #ff5346;
+    font-size: 18rpx;
+    margin-top: 2rpx
+}

@@ -1,0 +1,11 @@
+<view class="mz-info-container{{outStyle?' out-style':''}}">
+    <view class="mz-info-left">
+        <view class="mz-info-item" wx:for="{{mzTipsList}}">
+            <view class="dot"></view>
+            <view class="content">{{item}}</view>
+        </view>
+    </view>
+    <view class="mz-info-right" wx:if="{{!isFT&&!hideCheck&&!isFree}}">
+        <hxIcon catchtap="select" class="price-icon {{checked?'checked':''}}" name="{{checked?'enjoy':'uncheck'}}"></hxIcon>
+    </view>
+</view>

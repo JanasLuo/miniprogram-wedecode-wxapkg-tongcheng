@@ -1,0 +1,130 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<view class="">
+    <view class="order-card-wrap card-shadow flight-card">
+        <view class="trip-tag flc" wx:if="{{order.tags&&order.tags.length}}">
+            <text class="fs18" style="color: #FF5346">*</text>
+            <template is="card-tags2" data="{{tags:order.tags}}"></template>
+        </view>
+        <view class="card-wrap">
+            <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1D9Rutajo9a.png"></image>
+            <view class="flight-main-info">
+                <view catchtap="cardStateClick" class="flight-info flc fs28 fc0 top">
+                    <view class="flight_icon_img no-shrink" style="background: url({{order.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                    <view class="flight-check fill-grow">
+                        <view class="fs28 fc0">{{isMultiFlt?'机票':order.projectName}}<view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                                <view class="calen-img"></view>
+                                <text class="calen-txt fs20">添加日历</text>
+                            </view>
+                        </view>
+                        <view class="actual-info fs20 fc9" wx:if="{{!isMultiFlt&&exd.realCompanyName}}">
+                            <image class="real-img" src="https://pic5.40017.cn/i/ori/1D9S0mNDrag.png"></image>实际承运{{exd.realCompanyName}}</view>
+                    </view>
+                    <view catchtap="cardStateClick" class="flight-state flc no-shrink" data-type="text" wx:if="{{order.orderStatusDesc}}">
+                        <view class="state-doc no-shrink text-ellipsis fs24 fc9">{{order.orderStatusDesc}}</view>
+                    </view>
+                </view>
+                <template is="card-tips2" data="{reminderInfo}"></template>
+                <view catchtap="cardContentClick" class="ticket-info" wx:if="{{!isMultiFlt}}">
+                    <view class="origin flc">
+                        <view class="ticket-dep fill-grow" style="flex-basis: 200rpx">
+                            <view class="fs24 fc0 flt-sta-top flt-st-top-a">{{exd.depFlyStatusText}}</view>
+                            <view class="ticket-time">
+                                <text class="flight-time fc0 fb">{{exd.depTime}}</text>
+                            </view>
+                            <view class="fs22 fc0" style="color:{{order.projectTag==='guojijipiao'&&!exd.depDateTimeDesc&&exd.arrDateTimeDesc?'#fff':''}}">{{exd.depDateTimeDesc}}{{order.projectTag==='guojijipiao'&&!exd.depDateTimeDesc&&exd.arrDateTimeDesc?'.':''}}</view>
+                            <view class="flt-station fs24 fc0 text-ellipsis">{{exd.depCityAirPort}}</view>
+                        </view>
+                        <view catchtap="btnClickForPanel" class="ticket-center flc fdc jcc no-shrink" data-btn="{{exd.flightStatus||order.panel.text}}" data-from="singleFlight" data-panel="{{order.panel}}">
+                            <view class="mid-status flc fdc no-shrink">
+                                <view class="no-shrink mrb icon-a {{order.panelInfo&&order.panelInfo.btnText&&order.panelInfo.panelList&&order.panelInfo.panelList.length&&'icn-mt'}}" wx:if="{{exd.flightStatusColor=='0'||order.projectTag==='guojijipiao'}}"></view>
+                                <view catchtap="btnTapForFlight" class="status-label" data-btn="{{order.panelInfo.btnText}}" data-panel="{{order.panelInfo}}" wx:if="{{order.panelInfo&&order.panelInfo.btnText&&order.panelInfo.panelList&&order.panelInfo.panelList.length}}">
+                                    <view class="fs24 fc6 tik-stas general-border">{{order.panelInfo.btnText}}</view>
+                                </view>
+                            </view>
+                            <view class="tik-stas fs24 del-bk {{(exd.flightStatusColor=='1'||exd.flightStatusColor=='2')&&'mdf-bk fb'}}" style="color: {{exd.flightStatusColor=='2'?'#FF6257':exd.flightStatusColor=='1'?'#FF7724':'#999'}}" wx:if="{{exd.flightStatus}}">{{exd.flightStatus}}</view>
+                            <view class="fs24" wx:if="{{exd.flightStatusColor=='0'&&exd.flySubState}}">{{exd.flySubState}}</view>
+                            <view style="width: 1rpx; height: 1rpx" wx:if="{{exd.flightStatusColor=='1'||exd.flightStatusColor=='2'}}"></view>
+                        </view>
+                        <view class="ticket-arr fill-grow" style="flex-basis: 200rpx">
+                            <view class="fs24 fc0 flt-sta-top flt-st-top-a">{{exd.arrFlyStatusText}}</view>
+                            <view class="ticket-time">
+                                <text class="flight-time fc0 fb {{exd.spanDays&&'spd-r'}}">{{exd.arrTime}}</text>
+                                <text class="span-day fs22" wx:if="{{exd.spanDays}}">+{{exd.spanDays}}</text>
+                            </view>
+                            <view class="fs22 fc0" style="color:{{order.projectTag==='guojijipiao'&&exd.depDateTimeDesc&&!exd.arrDateTimeDesc?'#fff':''}}">{{exd.arrDateTimeDesc}}{{order.projectTag==='guojijipiao'&&exd.depDateTimeDesc&&!exd.arrDateTimeDesc?'.':''}}</view>
+                            <view class="flt-station fs24 fc0 text-ellipsis">{{exd.arrCityAirPort}}</view>
+                        </view>
+                    </view>
+                </view>
+                <block wx:if="{{isMultiFlt}}">
+                    <block wx:for="{{multiFltLs}}" wx:key="index">
+                        <template is="flt-tit" data="{{idx:index,fltObj:item}}"></template>
+                        <template is="flt-time" data="{{fltObj:item}}"></template>
+                        <view class="flt-line" wx:if="{{index<multiFltLs.length-1}}"></view>
+                    </block>
+                </block>
+            </view>
+            <view class="vice-card" wx:if="{{slaveList&&slaveList.length}}">
+                <view class="flc">
+                    <view catchtap="viceCardItemClick" class="vcit flc" data-vice="{{item}}" wx:if="{{item.type!=='passengerSeat'}}" wx:for="{{slaveList}}" wx:key="index">
+                        <text class="vcit-tit">{{item.title}}</text>
+                        <view class="ckin flc" wx:if="{{item.type=='checkInCounter'}}">
+                            <text class="vcit-val fs24 fc0 fb lh1 text-ellipsis">{{item.content2?item.content2:'--'}}</text>
+                            <view class="vcit-arr" wx:if="{{item.popShow}}"></view>
+                        </view>
+                        <view class="vcit-val fs24 fc0 fb lh1 text-ellipsis" wx:else>{{item.content||'--'}}</view>
+                    </view>
+                </view>
+                <view class="vcit psg-vc" wx:if="{{item.type==='passengerSeat'}}" wx:for="{{slaveList}}" wx:key="index">
+                    <text class="vcit-tit psgtt">{{item.title}}</text>
+                    <view class="psg-wrap flc" wx:if="{{item.type=='passengerSeat'}}">
+                        <block wx:if="{{item.content&&item.content.length}}" wx:for="{{item.content}}" wx:for-index="m" wx:for-item="n" wx:key="m">
+                            <text class="vcit-val psg-it fs24 fc0 fb text-ellipsis" wx:if="{{order.projectTag==='guojijipiao'}}">{{n?n:''}}</text>
+                            <text class="vcit-val psg-it fs24 fc0 fb text-ellipsis" wx:else>{{n&&n.name?n.name+(n.seatNo?'('+n.seatNo+')':''):''}}</text>
+                        </block>
+                        <text class="vcit-val fs24 fc0 fb text-ellipsis" wx:if="{{!item.content||!item.content.length}}">--</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <template is="card-btns2" data="{{btns:buttonList}}"></template>
+        <view class="state-btns-div" wx:if="{{!buttonList||!buttonList.length}}"></view>
+    </view>
+    <template is="card-progress2" data="{{pack:packProgress,crossList:crossList,city:order.destinationCity.cityName}}"></template>
+    <template is="car-series2" data="{{carSeries:order.carSeries}}" wx:if="{{order.carSeries}}"></template>
+    <template is="hotel-series2" data="{{hotelSeries:order.hotelSeries}}" wx:if="{{order.hotelSeries}}"></template>
+    <template is="card-rec" data="{{mtit1:jdtit1,mtit2:jdtit2,rc:jd,sch:sch}}" wx:if="{{order.projectTag==='guoneijipiao'}}"></template>
+</view>
+<template name="flt-tit">
+    <view catchtap="cardStateClick" class="flight-info flc fs28 fc0 top flt-title {{idx===0?'flt-first':''}}">
+        <text class="flt-no fs20 no-shrink">{{fltObj.indexDesc}}</text>
+        <view class="flight-check fill-grow">
+            <view class="fs28 fc0">{{fltObj.flightCompanyName}}</view>
+            <view class="actual-info fs20 fc9" wx:if="{{fltObj.realFlightCompanyName}}">
+                <image class="real-img" src="https://pic5.40017.cn/i/ori/1D9S0mNDrag.png"></image>实际承运: {{fltObj.realFlightCompanyName}}</view>
+        </view>
+    </view>
+</template>
+<template name="flt-time">
+    <view catchtap="cardContentClick" class="ticket-info flt-ts">
+        <view class="origin flc">
+            <view class="ticket-dep fill-grow" style="flex-basis: 200rpx">
+                <view class="plan-time fs24 fc0">{{fltObj.depDate}}</view>
+                <view class="ticket-time">
+                    <text class="flight-time fc0 fb">{{fltObj.depTime}}</text>
+                </view>
+                <view class="flt-station fs24 fc0 text-ellipsis">{{fltObj.depCityAirPort}}</view>
+            </view>
+            <view class="ticket-center flc fdc jcc no-shrink">
+                <view class="no-shrink mrb icon-a"></view>
+            </view>
+            <view class="ticket-arr fill-grow" style="flex-basis: 200rpx">
+                <view class="plan-time fs24 fc0">{{fltObj.arrDate}}</view>
+                <view class="ticket-time">
+                    <text class="flight-time fc0 fb">{{fltObj.arrTime}}</text>
+                </view>
+                <view class="flt-station fs24 fc0 text-ellipsis">{{fltObj.arrCityAirPort}}</view>
+            </view>
+        </view>
+    </view>
+</template>

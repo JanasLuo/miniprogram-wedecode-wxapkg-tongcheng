@@ -1,0 +1,18 @@
+<view catchtouchmove="a" class="pops" wx:if="{{popShow}}">
+    <view bindtap="close" class="mask" style="opacity: {{isAnimate?'1':'0'}}"></view>
+    <view class="pop_dialog {{isAnimate?'show':''}}">
+        <image bindtap="close" class="close" src="https://file.40017.cn/touchweixinqq/weixin/img/icon_close1.png"></image>
+        <view class="pop_body">
+            <view class="pop_title flex">
+                <view>请选择</view>
+                <view class="pop_nickname ellipsis">{{linkerName||'对方'}}</view>
+                <view>和您的旅客关系：</view>
+            </view>
+            <view class="pop_list flex">
+                <view bindtap="select" class="pop_item {{selectId==item.id?'pop_select':''}}" data-id="{{item.id}}" data-index="{{index}}" wx:for="{{relationArr}}" wx:key="{{item.id}}">{{item.name}}<view class="pop_label"></view>
+                </view>
+            </view>
+            <view bindtap="submit" class="pop_btn">确认提交</view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,3 @@
+<view class="slogan-container">
+    <mp-image myClass="slogan-img" src="https://file.40017.cn/img140017cnproduct/mpwl/list/slogon.png"></mp-image>
+</view>

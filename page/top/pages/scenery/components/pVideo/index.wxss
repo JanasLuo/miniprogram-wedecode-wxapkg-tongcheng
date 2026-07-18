@@ -1,0 +1,129 @@
+.video-area {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    width: 100%
+}
+
+.video {
+    z-index: 1
+}
+
+.video,.video-poster {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.video-poster {
+    background-origin: border-box;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    bottom: 0;
+    right: 0;
+    transition: all .8s ease-in-out;
+    z-index: 2
+}
+
+.video-button-wrap {
+    bottom: 0rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 3
+}
+
+.video-button-center {
+    height: 78rpx;
+    position: relative;
+    width: 78rpx;
+    z-index: 3
+}
+
+.play-icon {
+    backdrop-filter: blur(10px);
+    background-color: rgba(0,0,0,.6);
+    border-radius: 50%;
+    height: 90rpx;
+    position: relative;
+    width: 90rpx
+}
+
+.play-icon::after {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_arrow_play@2x.png") no-repeat 50%/cover;
+    content: "";
+    height: 42rpx;
+    left: 26rpx;
+    position: absolute;
+    top: 26rpx;
+    width: 42rpx
+}
+
+.none {
+    display: none
+}
+
+.toast {
+    align-items: center;
+    background-color: rgba(0,0,0,.3);
+    bottom: 0;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    font-size: 26rpx;
+    justify-content: center;
+    left: 0;
+    line-height: 1.2;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 0;
+    z-index: 4
+}
+
+.toast-title {
+    font-size: 24rpx;
+    margin-bottom: 20rpx;
+    white-space: nowrap
+}
+
+.toast-btn {
+    align-items: center;
+    background-color: rgba(0,0,0,.6);
+    border-radius: 40rpx;
+    display: inline-block;
+    display: flex;
+    justify-content: center;
+    padding: 16rpx 30rpx;
+    text-align: center
+}
+
+.bold {
+    font-weight: 500
+}
+
+.toast-play-icon::before {
+    background: url("https://file.40017.cn/top/minapp/scenery/icon_play.png") no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    display: block;
+    height: 36rpx;
+    margin-right: 4px;
+    width: 36rpx
+}
+
+.toast-retry-icon::before {
+    background: url("https://file.40017.cn/top/minapp/scenery/icon_replay.png") no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    display: block;
+    height: 36rpx;
+    margin-right: 8px;
+    width: 36rpx
+}

@@ -1,0 +1,178 @@
+<template name="marketPop">
+    <view class="market-pop new-club">
+        <block wx:if="{{type==1}}">
+            <template is="{{'p_'+itemName.type}}" data="{{list:itemName.data,vheight:vheight,imgHeight:imgHeight,lists:lists}}" wx:if="{{itemName&&itemName.data&&itemName.data.length}}" wx:for="{{lists}}" wx:for-item="itemName"></template>
+        </block>
+    </view>
+</template>
+<template name="p_HJ">
+    <block wx:for="{{list}}" wx:key="mIndex">
+        <template is="marketTitle" data="{{name:item.name,icon:item.iconUrl,type:item.type,detail:item.goodsInfos[0].goodsDesc}}"></template>
+        <template is="marketCard" data="{{imgHeight:imgHeight,cardInfo:item}}"></template>
+    </block>
+</template>
+<template name="p_QUP">
+    <template is="marketTitle" data="{{name:'航司券升级',type:'airCoupon',detail:list[0].rule||''}}"></template>
+    <template is="airCoupon" data="{{vheight:vheight,type:'airCouponPop',list:list}}"></template>
+</template>
+<template name="p_TIMEHB">
+    <template is="marketTitle" data="{{name:'限时红包',icon:''}}"></template>
+    <view class="packet-main">
+        <template is="newMarketLqS" data="{{item:item}}" wx:for="{{list}}" wx:key="vIndex"></template>
+        <view class="placeholder" wx:if="{{!marketPop.oddAndEven(list.length)}}">
+            <view class="dot">
+                <text></text>
+                <text></text>
+                <text></text>
+            </view>
+            <view class="text">敬请期待~</view>
+        </view>
+    </view>
+</template>
+<template name="p_COMMON">
+    <template is="marketTitle" data="{{name:name,type:type,detail:detail}}"></template>
+    <template is="giftBagAndStudent" data="{{cardList:detail,type:wrap_type||type}}"></template>
+</template>
+<template name="p_STU">
+    <template is="p_COMMON" data="{{name:'学生专享',type:'student',detail:list}}"></template>
+</template>
+<template name="p_NEW">
+    <template is="p_COMMON" data="{{name:'新人专享',type:'BOX',wrap_type:'user',detail:list}}"></template>
+</template>
+<template name="p_OLD">
+    <template is="p_COMMON" data="{{name:'会员专享',type:'vip',detail:list}}"></template>
+</template>
+<template name="p_DL">
+    <template is="marketTitle" data="{{name:'热门活动',type:'more',detail:list}}"></template>
+    <template is="giftMore" data="{{list:list}}"></template>
+</template>
+<template name="p_MZ">
+    <template is="marketTitle" data="{{name:'热门活动',type:'more',detail:list}}" wx:if="{{!marketPop.hasMoreTitle(lists)}}"></template>
+    <template is="giftMore" data="{{list:list}}"></template>
+</template>
+<template name="marketPopDetail">
+    <rich-text nodes="{{moreAndBlackWhaleAgreement}}" wx:if="{{type=='blackWhale'||type=='mz'}}"></rich-text>
+    <block wx:elif="{{type=='airCouponPop'}}">
+        <view class="air-wrap" wx:if="{{moreAndBlackWhaleAgreement.goodsInfo}}">
+            <view class="air-card align-center color-3">
+                <view class="air-l air-lrwrap">
+                    <view class="air-logo"></view>
+                    <view class="air-price">
+                        <span class="air-yen">{{moreAndBlackWhaleAgreement.goodsInfo.unit}}</span>{{marketPop.wxsParseInt(moreAndBlackWhaleAgreement.goodsInfo.price)}}</view>
+                    <view class="air-tips font18">{{marketPop.transTips(moreAndBlackWhaleAgreement.goodsInfo.minTicketPrice)}}</view>
+                    <view class="air-title">同程机票券</view>
+                </view>
+                <view class="air-m"></view>
+                <view class="air-r air-lrwrap">
+                    <view class="air-fromLogo">
+                        <span class="air-logoSpan" style="background:url('{{moreAndBlackWhaleAgreement.logoUrl}}') no-repeat 0 0;background-size: contain"></span>
+                    </view>
+                    <view class="air-price">
+                        <span class="air-yen">¥</span>{{marketPop.wxsParseInt(moreAndBlackWhaleAgreement.priceMax)}}</view>
+                    <view class="air-title">{{moreAndBlackWhaleAgreement.promotionName}}</view>
+                </view>
+            </view>
+            <view class="air-btn">
+                <span class="font22">升级将无效同程券，操作无法撤销哦~</span>
+                <view catchtap="acUpdateHandle" class="air-b" data-codes="{{moreAndBlackWhaleAgreement.code||''}}">确定升级</view>
+            </view>
+        </view>
+    </block>
+    <rich-text nodes="{{moreAndBlackWhaleAgreement}}" wx:elif="{{type=='airCoupon'}}"></rich-text>
+    <block wx:else>
+        <view class="detail_wrap" wx:for="{{moreAndBlackWhaleAgreement}}" wx:key="index">
+            <view class="detail_name">{{item.name}}</view>
+            <rich-text nodes="{{item.rule||''}}"></rich-text>
+        </view>
+    </block>
+</template>
+<template name="giftBagAndStudent">
+    <view class="activity-body {{cardList.length==1?'activity-body-single':''}}">
+        <image src="https://file.40017.cn/assets/miniApp/book1/{{type}}_i.png"></image>
+        <view class="list">
+            <view class="font28 vlist" style="color: #C68054" wx:for="{{cardList}}" wx:key="vIndex">
+                <text></text>{{item.name}}</view>
+        </view>
+        <view catchtap="goBoxMore" class="btn" wx:if="{{type=='user'}}">查看更多</view>
+        <view catchtap="goStudentAuth" class="btn" wx:elif="{{type=='student'}}">查看更多</view>
+    </view>
+</template>
+<template name="marketTitle">
+    <view class="color-3 font-bold title">
+        <i class="market-icon" style="background:url(\"https://file.40017.cn/assets/miniApp/book1/market/{{icon}}.png\") center no-repeat;background-size: contain" wx:if="{{icon}}"></i> {{name}}<span catchtap="getMoreAndBlackWhaleDetail" class="box-auth font28" data-detail="{{detail}}" data-name="{{name||''}}" data-type="{{type}}" wx:if="{{marketPop.showArrowIcon(type)}}">{{marketPop.showIntroduce(type)}}<font-icon class="icon-arrow" extendStyle="color:#999999;font-size:24rpx;" name="arrow"></font-icon>
+        </span>
+    </view>
+</template>
+<template name="marketCard">
+    <view class="card-wrap font30">
+        <view class="card-img" style="background:url(\"{{cardInfo.goodsInfos[0].book1ShowPicture}}\") center no-repeat;background-size: contain;height: {{imgHeight}}rpx"></view>
+        <view class="align-center card-footer">
+            <span class="color-3">{{cardInfo.goodsInfos[0].newGoodsDesc}}</span>
+            <span class="font-bold card-mz" wx:if="{{cardInfo.cType=='mz'}}">出行成功后获得</span>
+            <span catchtap="{{cardInfo.geted?'':'getMarketActivity'}}" class="font-bold font28 flex-center free-btn {{cardInfo.iconUrl}}" data-code="{{cardInfo.code}}" data-promotionsign="{{cardInfo.promotionSign}}" data-type="1" wx:else>{{cardInfo.geted?'已领取':'免费领取'}}</span>
+        </view>
+    </view>
+</template>
+<template name="newMarketLqS">
+    <view class="red-packet {{item.geted?'get':''}} {{item.goodsInfos[0].book1Style==1?'red-color':''}}">
+        <view class="limit" wx:if="{{item.ext&&item.ext.passengerUse}}">限乘机人</view>
+        <view class="packet-info">
+            <view class="info-tit" wx:if="{{item.goodsInfos[0].value!=0}}">
+                <text class="text">¥</text>
+                <text>{{item.goodsInfos[0].value}}</text>
+            </view>
+            <view class="info-main">
+                <text class="text overflow">{{item.goodsInfos[0].awardName}}</text>
+                <text class="text_sub">{{item.name}}</text>
+            </view>
+        </view>
+        <view class="btn" wx:if="{{item.geted}}">已领取</view>
+        <view catchtap="getMarketActivity" class="btn" data-code="{{item.code}}" data-item="{{item}}" data-promotionsign="{{item.promotionSign}}" data-type="0" wx:else>立即领取</view>
+    </view>
+</template>
+<template name="airCoupon">
+    <view class="ac-wrap align-center" style="height: {{vheight}}rpx" wx:for="{{list}}" wx:key="mIndex">
+        <view class="ac-price color-3 font-bold" wx:if="{{marketPop.wxsParseInt(item.priceMax)}}">
+            <text class="ac-yen font24">¥</text>{{marketPop.wxsParseInt(item.priceMax)}}</view>
+        <view class="ac-desc font-bold font28" wx:if="{{item.promotionName||item.subtitle}}">
+            <view class="color-3 overflow-lc2">{{item.promotionName}}</view>
+            <view class="color-6 ac-tip font24 overflow-lc2">{{item.subtitle}}</view>
+        </view>
+        <view class="ac-btn">
+            <view catchtap="acUpdateUse" class="ac-use font24 ac-v" wx:if="{{item[$geted]}}">立即使用</view>
+            <block wx:else>
+                <view class="ac-btip font22 overflow-lc2" wx:if="{{item.goodsInfo}}">
+                    <text class="ac-yen">{{item.goodsInfo.unit}}{{marketPop.wxsParseInt(item.goodsInfo.price)}}</text>同程机票券</view>
+                <view catchtap="acUpdatePop" class="ac-update font24 ac-v color-3" data-detail="{{item}}" data-type="{{type}}">立即升级</view>
+            </block>
+        </view>
+        <view class="ac-ed" wx:if="{{item[$geted]}}"></view>
+    </view>
+</template>
+<template name="giftMore">
+    <view class="activity-body more-activity-body" wx:for="{{list}}" wx:key="index">
+        <image class="more_img" src="{{item.promotionPicture}}" wx:if="{{item.promotionType=='mz'&&item.promotionPicture}}"></image>
+        <image class="more_img" src="{{item.ext.dlp2Picture}}" wx:elif="{{item.ext&&item.ext.dlp2Picture}}"></image>
+        <view class="list">
+            <view class="font32 color-3 font-bold">{{item.name}}</view>
+            <view class="font26 color-6 overflow-lc2">{{item.promotionType=='mz'?item.tag:item.remark}}</view>
+        </view>
+        <view catchtap="getMoreAndBlackWhaleDetail" class="btn" data-detail="{{item.remark}}" data-name="{{item.name}}" data-type="{{item.promotionType}}" wx:if="{{item.promotionType=='mz'&&item.remark}}">活动说明</view>
+        <view catchtap="goBoxMore" class="btn" data-track="{{item}}" data-url="{{item.ext.dlActUrl}}" wx:elif="{{item.ext&&item.ext.dlActUrl}}">查看详情</view>
+    </view>
+</template>
+<template name="VOUCHER_PASS_LIMIT">
+    <view class="v-p-l border-bottom">
+        <view class="v-desc">*该券需绑定1位使用人，仅该使用人可用，且不可修改</view>
+        <view class="v-name">
+            <view class="n">姓名</view>
+            <input alwaysEmbed bindblur="nameInputFinish" class="input" cursorSpacing="50" maxlength="14" placeholder="请输入乘机人姓名" placeholderClass="placehold" value="{{item.passengerName||''}}"></input>
+        </view>
+    </view>
+    <view class="v-p-l-f border-top" slot="footer">
+        <view catchtap="closeActionSheetSecond" class="btn btn-cancel">取消</view>
+        <view catchtap="confirmGetVoucher" class="btn btn-confirm {{item.passengerName?'':'unclick'}}">确认领取</view>
+    </view>
+</template>
+
+<wxs module="marketPop" src="../../page/flight/views/template/marketPop/marketPop.wxs"/>

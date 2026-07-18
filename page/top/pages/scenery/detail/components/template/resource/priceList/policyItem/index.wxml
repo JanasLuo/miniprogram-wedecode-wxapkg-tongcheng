@@ -1,0 +1,170 @@
+<import src="./page/top/pages/scenery/detail/template/freeTicketPop/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/helpLabelTip.wxml"></import>
+<view class="priceFramePanel {{hasSideBar&&'hasSideBar'}} {{policyIndex!==0?'hasLine':''}}" data-clicktype="订">
+    <view class="imgBox" style="background: url({{utils.setImageSize(policyInfo.productShowUrl,'320x480',isSupportWebp)}}) center/cover no-repeat" wx:if="{{policyInfo&&policyInfo.productShowUrl}}"></view>
+    <view class="priceFrameItem {{!(productItem.product.freeTicketList&&productItem.product.freeTicketList.length||hasCollapse)&&policyIndex===policyLength-1?'noBottom':''}}" style="padding-top: {{productItem.styleInfo&&productItem.styleInfo.atmosphereUrl&&policyIndex===0?'0':'26rpx'}}" wx:if="{{policyInfo}}">
+        <view class="titleinfo">{{policyInfo.productName}}</view>
+        <view class="promotionContent" wx:if="{{productItem.styleInfo&&productItem.styleInfo.showType||policyInfo.showTicketId==='1243014'}}">
+            <labels bind:openBookInfoPop="openBookInfoPop" labelList="{{policyInfo.showLabelList}}" policyIndex="{{policyIndex}}" policyInfo="{{policyInfo}}" productItem="{{productItem}}" resourceIndex="{{resourceIndex}}" resourceItem="{{resourceItem}}" wx:if="{{(productItem.styleInfo?productItem.styleInfo.showType:0)===2}}"></labels>
+            <view class="promotion-content-box">
+                <view class="left flex-1 flex-col">
+                    <view class="" wx:if="{{!( (productItem.styleInfo?productItem.styleInfo.showType:0)===2||(productItem.styleInfo?productItem.styleInfo.showType:0)===4&&policyInfo.stockAndPanicBuyingShowVo&&policyInfo.stockAndPanicBuyingShowVo.leftStockRate&&policyInfo.stockAndPanicBuyingShowVo.showLeftStock )}}">
+                        <labels bind:openBookInfoPop="openBookInfoPop" labelList="{{policyInfo.showLabelList}}" policyIndex="{{policyIndex}}" policyInfo="{{policyInfo}}" productItem="{{productItem}}" resourceIndex="{{resourceIndex}}" resourceItem="{{resourceItem}}"></labels>
+                    </view>
+                    <qgysInfo isShowTime="{{isShowTime}}" isYS="{{isYS}}" policyInfo="{{policyInfo}}" qgInfo="{{qgInfo}}" serverTimeMS="{{serverTimeMS}}" wx:if="{{(productItem.styleInfo?productItem.styleInfo.showType:0)===1}}"></qgysInfo>
+                    <view class="special-line" wx:elif="{{(productItem.styleInfo?productItem.styleInfo.showType:0)===2}}">
+                        <image class="special-line-bg" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/special_line_chart_bg_new.png"></image>
+                        <view class="special-desc zj">直降</view>
+                        <view class="special-desc num flex-center">{{policyInfo.reduceAmount}}<span class="yuan">元</span>
+                        </view>
+                        <view class="special-desc qwdj">全网低价</view>
+                        <view class="special-desc left">
+                            <text wx:if="{{policyInfo.price>0}}">¥{{policyInfo.price}}</text>
+                        </view>
+                        <view class="special-desc right">日常价</view>
+                    </view>
+                    <view class="countdown-row" wx:elif="{{(productItem.styleInfo?productItem.styleInfo.showType:0)===3}}">
+                        <view class="countdown-item">
+                            <image class="icon-alarm-clock" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_discount_v2.png"></image>
+                            <view>
+                                <text>最高优惠</text>
+                                <text>{{policyInfo.reduceAmount}}</text>
+                                <text>元</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="countdown-row" wx:elif="{{(productItem.styleInfo?productItem.styleInfo.showType:0)===4&&policyInfo.stockAndPanicBuyingShowVo}}">
+                        <view class="early-stock" wx:if="{{policyInfo.stockAndPanicBuyingShowVo.leftStockRate&&policyInfo.stockAndPanicBuyingShowVo.showLeftStock}}">
+                            <view class="stock-top">
+                                <text class="stock-top-sale">已抢{{policyInfo.stockAndPanicBuyingShowVo.leftStockRate}}%</text>
+                                <view class="stock-top-line"></view>
+                                <image class="stock-top-fire" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_early_fire.png"></image>
+                                <text class="stock-top-num">仅剩{{policyInfo.stockAndPanicBuyingShowVo.showLeftStock}}份</text>
+                            </view>
+                            <view class="stock-progress">
+                                <view class="stock-progress-over" style="width: {{policyInfo.stockAndPanicBuyingShowVo.leftStockRate}}%"></view>
+                                <view class="stock-progress-icon" style="left: calc({{policyInfo.stockAndPanicBuyingShowVo.leftStockRate}}% - 13px)"></view>
+                            </view>
+                        </view>
+                        <view class="countdown-item" wx:elif="{{policyInfo.stockAndPanicBuyingShowVo.panicBuyingStr}}">
+                            <image class="icon-alarm-clock" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_early_tips.png"></image>
+                            <view>{{policyInfo.stockAndPanicBuyingShowVo.panicBuyingStr}}人正在抢购</view>
+                        </view>
+                    </view>
+                    <view class="countdown-row" wx:elif="{{policyInfo.atmosphereTitle}}">
+                        <view class="countdown-item">
+                            <image class="icon-alarm-clock" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_good_v2.png"></image>
+                            <view class="atmosphereTitle">美美景尽享，品质满分美景尽享，品质满分景尽享，品质满分</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="right flex-end">
+                    <view class="qg_freeText" wx:if="{{policyInfo.amountShowType===2}}">免费</view>
+                    <view bindtap="openDiscountInfoPop" class="price-info {{(policyInfo.cashbackAmount||policyInfo.reduceAmount)&&'hasCoupon'}}" style="padding-bottom:{{policyInfo.reduceAmount?'36rpx':'0'}}" wx:else>
+                        <view bindtap="onTagClick" class="price" data-clicktype="展示价格">
+                            <mutiPrice price="{{policyInfo.cashbackFocusPrice}}" styleConfig="{{detailPriceStyle}}" txtBefore="{{policyInfo.price>0&&policyInfo.price>policyInfo.salePrice?'返现后价':''}}" wx:if="{{policyInfo.cashbackStatus===1&&policyInfo.focusPrice!==0}}"></mutiPrice>
+                            <mutiPrice price="{{policyInfo.focusPrice}}" styleConfig="{{detailPriceStyle}}" wx:else></mutiPrice>
+                        </view>
+                        <view bindtap="onTagClick" class="discount" data-clicktype="已减价格" wx:if="{{policyInfo.reduceAmount}}">
+                            <text>已减¥{{policyInfo.reduceAmount}}</text>
+                            <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/array_right_red.png"></image>
+                        </view>
+                    </view>
+                    <view catch:tap="useBookPop" class="marketing-btn {{(isYS||qgInfo.isQg)&&qgInfo.state!==0&&'disabled'}}" data-clicktype="抢">
+                        <text class="bookbtn">抢</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <block wx:else>
+            <view>
+                <view class="feature-icon bg" wx:if="{{policyInfo.productHighLights}}">
+                    <mpImage myClass="icon big-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_liangdian.png?v=1"></mpImage>
+                    <view class="text">{{policyInfo.productHighLights}}</view>
+                </view>
+                <template is="rich_tag_list" data="{{featureList:policyInfo.mpIncludeInfoList}}" wx:if="{{policyInfo.mpIncludeInfoList&&policyInfo.mpIncludeInfoList.length}}"></template>
+            </view>
+            <template is="line_tag_list" data="{{lineTagList:policyInfo.emotionLabelList}}" wx:if="{{policyInfo.cityPassType===1&&policyInfo.emotionLabelList.length}}"></template>
+            <view class="{{policyInfo.productShowUrl?'':policyInfo.alignItems==='start'?'flex-start-between':'flex-end-between'}}">
+                <view class="leftContent" style="padding-bottom:{{policyInfo.productShowUrl?'16rpx':(policyInfo.discountLabels&&policyInfo.discountLabels.length>0||policyInfo.showLabelForList&&policyInfo.showLabelForList.length>0)&&!policyInfo.atmosphereTitle?'41rpx':'0'}}">
+                    <view class="lifetime flex-center" wx:if="{{policyInfo.ifValidForLife}}">
+                        <image class="icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_lifetime.png"></image>
+                        <view class="desc">{{policyInfo.useDescValidForLife}}</view>
+                    </view>
+                    <eventTrack trackData="{{[ 100145,{resourceItem:resourceItem,productItem:productItem,policyIndex:policyIndex,resourceIndex:resourceIndex,policyInfo:policyInfo} ]}}" wx:elif="{{policyInfo.limitConditionDesV2}}">
+                        <view class="crowd-description flex-center-start">
+                            <view bindtap="openPeopleIntroPop">{{policyInfo.limitConditionDesV2}}</view>
+                            <image bindtap="openPeopleIntroPop" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_free_ticket_tips_new.png"></image>
+                        </view>
+                    </eventTrack>
+                    <labels bind:openBookInfoPop="openBookInfoPop" labelList="{{policyInfo.showLabelList}}" policyIndex="{{policyIndex}}" policyInfo="{{policyInfo}}" productItem="{{productItem}}" resourceIndex="{{resourceIndex}}" resourceItem="{{resourceItem}}"></labels>
+                    <view class="countdown-row" wx:if="{{policyInfo.atmosphereTitle}}">
+                        <view class="countdown-item" wx:if="{{policyInfo.atmosphereType!=1}}">
+                            <image class="icon-alarm-clock" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_advance.png" wx:if="{{productItem.classTypeId==='-1024'}}"></image>
+                            <image class="icon-alarm-clock" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_good_v2.png" wx:else></image>
+                            <view class="title">{{policyInfo.atmosphereTitle}}</view>
+                        </view>
+                        <view class="countdown-item-stock ellipsis" wx:else>
+                            <image class="icon-stock" src="{{policyInfo.atmosphereIcon}}"></image>
+                            <view class="title-stock ellipsis">{{policyInfo.atmosphereTitle}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="rightContent {{(policyInfo.showLabelForList&&policyInfo.showLabelForList.length||policyInfo.discountLabels&&policyInfo.discountLabels.length)&&!(policyInfo.atmosphereTitle&&!policyInfo.reduceAmount)&&!(policyInfo.lowestAmountAdvance===0||policyInfo.amountShowType===2)?'flex-end-center':'flex-center'}}">
+                    <eventTrack trackData="{{[ 100155,{resourceItem:resourceItem,productItem:productItem,policyIndex:policyIndex,resourceIndex:resourceIndex,policyInfo:policyInfo} ]}}" wx:if="{{policyInfo.lowestAmountAdvance===0||policyInfo.amountShowType===2}}">
+                        <view class="qg_freeText">免费</view>
+                    </eventTrack>
+                    <view bindtap="openDiscountInfoPop" class="price-info" style="padding-bottom:{{(policyInfo.showLabelForList&&policyInfo.showLabelForList.length||policyInfo.discountLabels&&policyInfo.discountLabels.length>0)&&!(policyInfo.atmosphereTitle||policyInfo.productShowUrl)||(policyInfo.atmosphereTitle||policyInfo.productShowUrl)&&policyInfo.reduceAmount?'36rpx':'0'}}" wx:else>
+                        <view class="origin" wx:if="{{policyInfo.price>0&&policyInfo.price>policyInfo.salePrice}}">¥{{policyInfo.price}}</view>
+                        <view bindtap="onTagClick" class="price" data-clicktype="展示价格">
+                            <eventTrack trackData="{{[ policyInfo.reduceAmount>0?100151:100149,{productItem:productItem,policyInfo:policyInfo} ]}}">
+                                <mutiPrice price="{{policyInfo.cashbackFocusPrice}}" styleConfig="{{detailPriceStyle}}" txtBefore="返现后价" wx:if="{{policyInfo.cashbackStatus==1&&policyInfo.focusPrice!==0}}"></mutiPrice>
+                                <mutiPrice price="{{policyInfo.focusPrice}}" styleConfig="{{detailPriceStyle}}" wx:elif="{{policyInfo.focusPrice===0}}"></mutiPrice>
+                                <mutiPrice price="{{policyInfo.focusPrice}}" styleConfig="{{detailPriceStyle}}" wx:else></mutiPrice>
+                            </eventTrack>
+                        </view>
+                        <block wx:if="{{policyInfo.atmosphereTitle||policyInfo.productShowUrl}}">
+                            <view bindtap="onTagClick" class="discount" data-clicktype="已减价格" wx:if="{{policyInfo.reduceAmount}}">
+                                <text>已减¥{{policyInfo.reduceAmount}}</text>
+                                <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/array_right_red.png"></image>
+                            </view>
+                        </block>
+                        <view class="price-discount flex-center {{policyInfo.showLabelForList&&policyInfo.showLabelForList.length||policyInfo.discountLabels&&policyInfo.discountLabels.length>0&&!(policyInfo.atmosphereTitle&&policyInfo.productShowUrl)?'absolute':''}}" wx:elif="{{policyInfo.showLabelForList&&policyInfo.showLabelForList.length||policyInfo.discountLabels&&policyInfo.discountLabels.length}}">
+                            <view bindtap="onTagClick" class="price-discount-item inline-block" data-clicktype="已减价格" wx:for="{{policyInfo.showLabelForList}}" wx:key="index">
+                                <mpImage myClass="city-card-text" src="https://file.40017.cn/img140017cnproduct/mpwl/changyou/changyou_text_v2.png" wx:if="{{item.extendData&&item.extendData.cityCardType===1}}"></mpImage>
+                                <mpImage myClass="city-card-text" src="https://file.40017.cn/img140017cnproduct/mpwl/changyou/chaosheng_text_v2.png" wx:elif="{{item.extendData&&item.extendData.cityCardType===2}}"></mpImage>
+                                <text wx:else>{{item.shortName}}</text>
+                            </view>
+                            <view bindtap="onTagClick" class="price-discount-item inline-block" data-clicktype="已减价格" wx:for="{{policyInfo.discountLabels}}" wx:key="index">{{item}}</view>
+                            <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/array_red.png"></image>
+                        </view>
+                    </view>
+                    <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:policyInfo,policyIndex:policyIndex,btnName:unpricedBtnText,type:'未出价提醒'} ]}}" wx:if="{{policyInfo.uncertainTravelType===1001&&unpricedBtnText}}">
+                        <view catch:tap="handleUnpriced" class="btn-info" data-clicktype="{{unpricedBtnText}}">
+                            <text class="bookbtn lang">{{unpricedBtnText}}</text>
+                        </view>
+                    </eventTrack>
+                    <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:policyInfo,policyIndex:policyIndex,btnName:qgInfo.state===-1?'即将开售':'订'} ]}}" wx:elif="{{policyInfo.multipleAttributes===1}}">
+                        <view catch:tap="useBookPop" class="btn-info {{isYS&&qgInfo.state!==0&&'disabled'}}" data-clicktype="{{qgInfo.state===-1?'即将开售':'订'}}">
+                            <text class="bookbtn {{qgInfo.state===-1?'lang':''}}">{{qgInfo.state===-1?'即将开售':'订'}}</text>
+                        </view>
+                    </eventTrack>
+                    <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:policyInfo,policyIndex:policyIndex,btnName:qgInfo.btnText} ]}}" wx:elif="{{isYS||qgInfo.state!==-2}}">
+                        <view catch:tap="useBookPop" class="btn-info {{isYS&&qgInfo.state!==0&&'disabled'}}" data-clicktype="{{qgInfo.btnText}}">
+                            <text class="bookbtn {{(qgInfo.btnText&&qgInfo.btnText.length||0)>1&&'lang'}}">{{qgInfo.btnText}}</text>
+                        </view>
+                    </eventTrack>
+                    <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:policyInfo,policyIndex:policyIndex,btnName:policyInfo.payType!==1?'现场付':'订'} ]}}" wx:else>
+                        <view catch:tap="useBookPop" class="btn-info" data-clicktype="{{policyInfo.payType!==1?'现场付':'订'}}">
+                            <text class="bookbtn" style="{{policyInfo.payType!==1?'font-size: 26rpx':''}}">订</text>
+                            <text class="cashTxt flex-center" wx:if="{{policyInfo.payType!==1}}">现场付</text>
+                        </view>
+                    </eventTrack>
+                </view>
+            </view>
+        </block>
+    </view>
+    <modal id="modal"></modal>
+</view>
+
+<wxs module="utils" src="../../../../../../../../page/top/utils/util.wxs"/>

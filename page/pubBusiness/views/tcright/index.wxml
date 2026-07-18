@@ -1,0 +1,22 @@
+<view class="header dfc pf cbox" style="padding-top:{{navTop}}px;height:{{menuHeight}}px">
+    <view bind:tap="onBack" class="header__back dfc"></view>
+    <image class="header__title" src="https://file.40017.cn/huochepiao/dnfile/assets/fl@1659867219815.png"></image>
+    <image class="header__flg cbox" src="https://file.40017.cn/huochepiao/dnfile/assets/flg@1659868128345.png"></image>
+    <text class="header__tip fw4">同程粉丝专属</text>
+</view>
+<view class="padding cbox" style="min-height:{{navTop+menuHeight}}px;padding-top:20rpx"></view>
+<scroll-view scrollY bind:scroll="onScroll" class="scroll">
+    <view class="benefit dfc">
+        <notice bind:click="goPage" data="{{noticeData}}" wx:if="{{noticeData.advertisingColumnCopy}}"></notice>
+        <travel bind:click="couponCardGoPage" bind:pushEvent="cEventH" data="{{travelData}}" travelIsShowMore="{{travelIsShowMore}}" wx:if="{{travelData.length}}"></travel>
+        <hot bind:click="goPage" data="{{hotData}}" hotIsShowRemain="{{hotIsShowRemain}}" wx:if="{{hotData.length}}"></hot>
+        <super bind:click="goPage" data="{{superData}}" more="{{superMore}}" wx:if="{{superData.length}}"></super>
+        <swiper autoplay="{{true}}" circular="{{true}}" class="banner" interval="{{4000}}" wx:if="{{swipeList.length}}">
+            <swiper-item class="banner__item" wx:for="{{swipeList}}">
+                <image catch:tap="goPage" data-item="{{item}}" data-title="banner" data-type="banner" src="{{item.picture}}"></image>
+            </swiper-item>
+        </swiper>
+        <more bind:click="goPage" data="{{moreData}}" wx:if="{{moreData.length}}"></more>
+    </view>
+</scroll-view>
+<ad active="{{adActive}}" bind:clickIcon="cEventH" bind:clickPop="goPage" info="{{adData}}"></ad>

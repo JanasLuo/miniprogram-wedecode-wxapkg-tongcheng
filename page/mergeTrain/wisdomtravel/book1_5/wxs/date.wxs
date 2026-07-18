@@ -1,0 +1,133 @@
+var supplyZero = (function(e) {
+  return (10 > e ? "0" + e : e)
+});
+var dateParse = (function(e) {
+  var t = getRegExp("-", "g");
+  return (e.replace(t, "/"))
+});
+var getYMD = (function(e) {
+  var t = getDate(dateParse(e));
+  return (({
+    y: t.getFullYear(),
+    m: t.getMonth() + 1,
+    d: t.getDate(),
+  }))
+});
+var getDateWeeK = (function(e) {
+  return (e ? getMD(e) + " " + getWeek(e) : void(0))
+});
+var getWeek = (function(e) {
+  if (e) {
+    var t = getDate(dateParse(e));
+    var r = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    return (r[((nt_0 = (t.getDay()), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+  }
+});
+var timeDiff = (function(e, t) {
+  if (e && t) {
+    var r = 100;
+    return (parseInt((getDate(dateParse(t)) - getDate(dateParse(e))) / (60 * r * 10)))
+  }
+});
+var timesDiffNew = (function(e, t, r) {
+  if (!e || !t) return (0);;
+  var a = 0;
+  var n = 100;
+  var s = getDate(dateParse(e));
+  var i = getDate(dateParse(t));
+  switch (r) {
+    case "Day":
+      s = resetTime(s).getTime(), i = resetTime(i).getTime(), a = Math.ceil((i - s) / (864 * n * 10 * n));
+      break;
+    case "Hour":
+      break;
+    case "Minute":
+      a = parseInt((i.getTime() - s.getTime()) / (60 * n * 10));
+  };
+  return (a)
+});
+var intMToHM = (function(e, t) {
+  var r = e % 60;
+  var a = ({
+    en: ({
+      h: "h",
+      m: "m",
+    }),
+    ch: ({
+      h: "时",
+      m: "分",
+    }),
+  })[((nt_1 = (t || "en"), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))];
+  return (r > 0 ? (e - r) / 60 == 0 ? r + a.m : (e - r) / 60 + a.h + r + a.m : 0 == r ? e / 60 + a.h : void(0))
+});
+var strTToHM = (function(e) {
+  return (e ? e.replace("小时", "h").replace("分钟", "m") : "")
+});
+var addDay = (function(e, t) {
+  var r = getDate(e);
+  return (r.setDate(r.getDate() + 1 * t), r)
+});
+var resetTime = (function(e) {
+  return (e.setHours(0), e.setMinutes(0), e.setSeconds(0), e.setMilliseconds(0), e)
+});
+var getHM = (function(e) {
+  var t = getDate(dateParse(e));
+  return (supplyZero(t.getHours()) + ":" + supplyZero(t.getMinutes()))
+});
+var getMD = (function(e) {
+  if (e) {
+    var t = getYMD(dateParse(e));
+    return (t.m + "月" + t.d + "日")
+  }
+});
+var crossDay = (function(e, t) {
+  var r = "";
+  return (dateFormat(e, "MM-dd") != dateFormat(t, "MM-dd") && (r = dateFormat(t, "MM-dd")), r)
+});
+var dateFormat = (function(e, t) {
+  function r(e) {
+    return (10 > e ? "0" + e : e)
+  };
+  if (!e) return ("");;
+  t || (t = "yyyy-MM-dd hh:mm:ss");
+  var a = getDate(dateParse(e));
+  var n = [
+    ["M+", r(a.getMonth() + 1)],
+    ["d+", r(a.getDate())],
+    ["h+", r(a.getHours())],
+    ["m+", r(a.getMinutes())],
+    ["s+", r(a.getSeconds())],
+    ["q+", Math.floor((a.getMonth() + 3) / 3)],
+    ["S+", a.getMilliseconds()]
+  ];
+  var s = getRegExp("(y+)", "i");
+  var i = s.exec(t);
+  i && (t = t.replace(i[(1)], (a.getFullYear() + "").substring(4 - i[(1)].length)));
+  for (var g = 0; g < n.length; g++) {
+    var o = n[((nt_4 = (g), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))][(0)];
+    var u = n[((nt_5 = (g), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))][(1)];
+    var d = getRegExp("(" + o + ")").exec(t);
+    d && (t = t.replace(d[(1)], 1 == d[(1)].length ? u : ("00" + u).substring(("" + u).length)))
+  };
+  return (t)
+});
+var showAddDay = (function(e, t) {
+  return (e && t ? e.split(" ")[(0)] != t.split(" ")[(0)] : !1)
+});
+module.exports = ({
+  dateParse: dateParse,
+  getYMD: getYMD,
+  getWeek: getWeek,
+  timeDiff: timeDiff,
+  intMToHM: intMToHM,
+  strTToHM: strTToHM,
+  resetTime: resetTime,
+  addDay: addDay,
+  getHM: getHM,
+  getMD: getMD,
+  crossDay: crossDay,
+  dateFormat: dateFormat,
+  timesDiffNew: timesDiffNew,
+  showAddDay: showAddDay,
+  getDateWeeK: getDateWeeK,
+});

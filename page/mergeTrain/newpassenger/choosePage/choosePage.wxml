@@ -1,0 +1,14 @@
+<view class="wrap">
+    <view class="search-box-holder"></view>
+    <view class="search-box">
+        <input alwaysEmbed="{{!0}}" bindblur="onBlur" bindfocus="onFocus" bindinput="onInput" class="txt" confirmType="search" focus="{{inputFocus}}" placeholder="{{placeholder}}" placeholderClass="placeholder" type="text" value="{{keywords}}"></input>
+        <image catch:touchstart="onClear" class="clear" hidden="{{!showClear||!keywords}}" src="https://file.40017.cn/trainwechat/product/miniapp/newpassenger/clear.png"></image>
+    </view>
+    <scroll-view class="list-box" scrollTop="{{scrollTop}}" scrollY="{{true}}">
+        <view class="selected-letter" wx:if="{{!isRunSearch&&selectedLetter}}">{{selectedLetter}}</view>
+        <view bind:tap="onSelected" class="item {{index===list.length-1&&'no-border'}}" data-index="{{item.index}}" wx:for="{{isRunSearch?searchList:list}}">{{item.text}}</view>
+    </scroll-view>
+    <view class="letter-wrap" wx:if="{{showLetter}}">
+        <view catch:tap="onLetterTap" class="letter-item" data-val="{{item}}" wx:for="{{letters}}">{{item}}</view>
+    </view>
+</view>

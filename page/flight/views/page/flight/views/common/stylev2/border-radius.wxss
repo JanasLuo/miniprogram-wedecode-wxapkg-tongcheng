@@ -1,0 +1,19 @@
+.rd-4 {
+    border-radius: 4rpx
+}
+
+.rd-8 {
+    border-radius: 8rpx
+}
+
+.rd-16 {
+    border-radius: 16rpx
+}
+
+.rd-tl16 {
+    border-top-left-radius: 16rpx
+}
+
+.rd-tr16 {
+    border-top-right-radius: 16rpx
+}

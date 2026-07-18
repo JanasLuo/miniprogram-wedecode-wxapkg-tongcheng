@@ -1,0 +1,53 @@
+<dialog class="confirm-info" contentStyle="width:100%;max-height:100%;padding: 0 32rpx;" show="{{show}}" title="请确认乘机人信息" titleStyle="padding: 0 32rpx 32rpx;" zIndex="{{25000}}">
+    <view class="note-wrap">
+        <text class="light" wx:if="{{passenger&&passenger.type!='add'&&passenger.realName!=1&&passenger.hasIdCard}}">乘客姓名与历史订单不一致，姓名、证件号有误将无法登机，为了保障您正常出行，请点击【修改】</text>
+        <block wx:else>
+            <text class="light">姓名、证件号码错误将影响登机，</text>请您仔细核对，确保信息与乘机人证件一致</block>
+    </view>
+    <view class="detail">
+        <view class="item" wx:if="{{passenger.linkerName}}">
+            <view class="label">中文姓名</view>
+            <view class="conf">{{passenger.linkerName}}</view>
+        </view>
+        <block wx:if="{{helper.showEnglish(passenger,source.scope)}}">
+            <view class="item" wx:if="{{passenger.englishXin}}">
+                <view class="label">
+                    <text>姓（拼音）</text>
+                    <text class="small">Surname</text>
+                </view>
+                <view class="conf">{{passenger.englishXin}}</view>
+            </view>
+            <view class="item" wx:if="{{passenger.englishMing}}">
+                <view class="label">
+                    <text>名（拼音）</text>
+                    <text class="small">Given name</text>
+                </view>
+                <view class="conf">{{passenger.englishMing}}</view>
+            </view>
+        </block>
+        <view class="item" wx:if="{{passenger.showBirthAndSex&&passenger.birthday}}">
+            <view class="label">出生日期</view>
+            <view class="conf">{{helper.dateToChinese(passenger.birthday)}}</view>
+        </view>
+        <view class="item" wx:if="{{passenger.nationality&&passenger.nationalCode}}">
+            <view class="label">国籍</view>
+            <view class="conf">{{passenger.nationality}}</view>
+        </view>
+        <block wx:if="{{passenger.cert}}">
+            <view class="item">
+                <view class="label" wx:if="{{passenger.cert.certName}}">{{passenger.cert.certName}}</view>
+                <view class="conf" wx:if="{{passenger.cert.certNo}}">{{passenger.cert.certNo}}</view>
+            </view>
+            <view class="item" wx:if="{{passenger.cert.certActiveTime}}">
+                <view class="label">有效期</view>
+                <view class="conf">{{helper.dateToChinese(passenger.cert.certActiveTime)}}</view>
+            </view>
+        </block>
+    </view>
+    <view class="footer" slot="footer">
+        <view bindtap="modify" class="btn cancel">返回修改</view>
+        <view bindtap="save" class="btn confirm">确认保存</view>
+    </view>
+</dialog>
+
+<wxs module="helper" src="../../../../page/flightcommon/async/pages/inlandPassenger/scripts/helper.wxs"/>

@@ -1,0 +1,22 @@
+var t = getApp().globalData || {};
+Component({
+  properties: {
+    isCareMode: Boolean,
+    title: String,
+    color: String,
+    background: String,
+    image: String,
+    size: String
+  },
+  data: {
+    isIPhone: !0,
+    totalTopHeight: t.totalNavHeightNew,
+    statusBarHeight: t.statusBarHeightNew,
+    titleBarHeight: t.totalNavHeightNew - t.statusBarHeightNew
+  },
+  methods: {
+    handleBack: function() {
+      this.triggerEvent("navigateback")
+    }
+  }
+});

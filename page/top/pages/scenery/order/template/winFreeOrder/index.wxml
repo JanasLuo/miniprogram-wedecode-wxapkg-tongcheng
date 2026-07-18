@@ -1,0 +1,87 @@
+<template name="winFreeOrder">
+    <eventTrack trackData="{{[ 100914,{winFreeOrderList:winFreeOrderInfo.winFreeOrderList,amount:winFreeOrderInfo.amount} ]}}">
+        <view class="win-freeorder">
+            <view class="win-title">
+                <text>{{winFreeOrderInfo.amount}}元购券 赢免单</text>
+                <view bind:tap="openTiedSaleExplainPop">稳享福利</view>
+                <image bind:tap="openTiedSaleExplainPop" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_infos.png"></image>
+            </view>
+            <view class="win-content {{winFreeOrderInfo.winFreeOrderNormal?'normal':'other'}}">
+                <view class="triangle" wx:if="{{winFreeOrderInfo.winFreeOrderNormal}}"></view>
+                <scroll-view scrollX class="win-content-left-normal" scrollWithAnimation="{{true}}" wx:if="{{winFreeOrderInfo.winFreeOrderNormal}}">
+                    <view class="win-content-normal">
+                        <view class="cont-item {{index==winFreeOrderInfo.winFreeOrderList.length-1?'mr0':''}}" wx:for="{{winFreeOrderInfo.winFreeOrderList}}" wx:key="index">
+                            <image class="icon-add" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_add2@3x.png" wx:if="{{index!=0}}"></image>
+                            <view class="cont-item-left">
+                                <image src="{{item.img}}"></image>
+                            </view>
+                            <view class="cont-item-line"></view>
+                            <view class="cont-item-right {{item.list.length==1?'one-item':item.list.length==2?'two-item':'more-item'}}">
+                                <view class="right-item {{item.list.length>1&&subindex!=0?'border-left':''}}" wx:for="{{item.list}}" wx:for-index="subindex" wx:for-item="subitem" wx:key="subindex">
+                                    <view class="dash-bg" wx:if="{{item.list.length>1&&subindex!=0}}"></view>
+                                    <view class="title {{item.type==2?'font-tc-currency fz-36':''}}">
+                                        <text wx:if="{{item.type==2}}">¥</text>{{subitem.title}}</view>
+                                    <view class="subtxt">{{subitem.subTitle}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </scroll-view>
+                <view class="win-content-left-other" wx:else>
+                    <view class="win-content-other" wx:for="{{winFreeOrderInfo.winFreeOrderList}}" wx:key="index">
+                        <view class="cont-item-line-left"></view>
+                        <view class="cont-item-middle">
+                            <image class="cont-item-icon" src="{{item.img}}"></image>
+                            <view class="cont-item-text" wx:if="{{item.list.length}}">
+                                <block wx:if="{{item.type!=3}}">
+                                    <view class="title {{item.type==2?'font-tc-currency fz-24':''}}">
+                                        <text wx:if="{{item.type==2}}">¥</text>{{item.list[0].title}}</view>
+                                    <view class="cont-middle-line"></view>
+                                </block>
+                                <view class="subtxt">{{item.type==3?item.list[0].title:item.list[0].subTitle}}</view>
+                            </view>
+                        </view>
+                        <view class="cont-item-line-right"></view>
+                    </view>
+                </view>
+                <view class="win-content-right">
+                    <view class="price font-tc-currency">¥{{winFreeOrderInfo.amount}}</view>
+                    <view bind:tap="chooseWinFreeOrder" class="icon-checkbox">
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_checkbox_selected.png" wx:if="{{chooseWinFreeOrder}}"></image>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_checkbox.png" wx:else></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </eventTrack>
+</template>
+<template name="winFreeOrderPop">
+    <popupBase safeArea bind:afterleave="winFreeOrderPopAfterleave" visible="{{showWinFreeOrderPop}}">
+        <view class="win-freeorder-pop">
+            <image class="win-pop-title" src="{{winFreeOrderInfo.winFreeOrderTitle}}"></image>
+            <view bind:tap="openTiedSaleExplainPop" class="win-pop-rule">
+                <text>详见使用规则与说明</text>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_arrow_right.png"></image>
+            </view>
+            <image class="win-pop-cont" src="https://file.40017.cn/img140017cnproduct/mpwl/order/win_pop_cont@2x.png"></image>
+            <view class="win-pop-price">
+                <text>仅需</text>
+                <text class="font-tc-currency price">{{winFreeOrderInfo.amount}}</text>
+                <text>元</text>
+                <view class="line"></view>
+                <text>购券赢免单</text>
+            </view>
+            <view class="win-pop-labels">
+                <view class="{{index!=winFreeOrderInfo.winTextList.length-1?'mr':''}}" wx:for="{{winFreeOrderInfo.winTextList}}" wx:key="index">
+                    <image class="win-icon-gou" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_gou.png"></image>
+                    <text>
+                        <text class="color-gray" wx:if="{{item.txt}}">{{item.txt}}</text>{{item.subTxt}}</text>
+                </view>
+            </view>
+            <view class="win-pop-btns">
+                <view catchtap="noBuyAndSubmitOrder" class="btn">暂不需要</view>
+                <view catchtap="buyAndSubmitOrder" class="btn">继续支付</view>
+            </view>
+        </view>
+    </popupBase>
+</template>

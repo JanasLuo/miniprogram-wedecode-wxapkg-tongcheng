@@ -1,0 +1,648 @@
+@import "careMode.wxss";
+
+@import "../../../common/style/style.wxss";
+
+.collect-btn::after {
+    content: "";
+    height: 86rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 86rpx;
+    z-index: 2
+}
+
+.f_dir {
+    background: #fff;
+    letter-spacing: 1rpx;
+    padding-bottom: 16rpx
+}
+
+.f_dir.border-bottom::after {
+    border-bottom: 2rpx solid #f0f0f0
+}
+
+.f_dir.border-top::before {
+    border-top: 2rpx solid #f0f0f0
+}
+
+.f_dir.active {
+    background-color: #f0fcf8
+}
+
+.f_dir .f-1 {
+    align-items: center;
+    display: flex
+}
+
+.f_dir .f-1 .f-1-c {
+    background: rgb(0 155 226/8%);
+    border-radius: 0 0 8rpx;
+    color: #009be2;
+    line-height: 28rpx;
+    padding: 0 8rpx 0 12rpx;
+    position: relative
+}
+
+.f_dir .f-1 .f-1-c,.f_dir .f-1-c .rts-label {
+    align-items: center;
+    display: flex;
+    font-size: 20rpx
+}
+
+.f_dir .f-1-c .rts-label {
+    height: 28rpx
+}
+
+.f_dir .f-1 .f-1-c::after {
+    border-color: transparent rgb(0 155 226/8%);
+    border-style: solid;
+    border-width: 0 0 20rpx 8rpx;
+    content: "";
+    height: 0;
+    position: absolute;
+    right: -8rpx;
+    top: 0;
+    width: 0
+}
+
+.f_dir .f-1 .f-1-c:nth-child(n+2) {
+    border-radius: 0 0 8rpx;
+    margin-left: 18rpx;
+    padding-left: 6rpx
+}
+
+.f_dir .f-1 .f-1-c:nth-child(n+2)::before {
+    border-color: rgb(0 155 226/8%) transparent;
+    border-radius: 0 0 0 8rpx;
+    border-style: solid;
+    border-width: 0 0 28rpx 11.2rpx;
+    bottom: 0;
+    content: "";
+    height: 0;
+    left: -11.2rpx;
+    position: absolute;
+    width: 0
+}
+
+.f_dir .f-1-e {
+    height: 8rpx
+}
+
+.f_dir .f-2 {
+    display: flex;
+    padding: 20rpx 28rpx 0
+}
+
+.f_dir .f-2-l {
+    flex: 1
+}
+
+.f_dir .f2lt {
+    color: #333;
+    margin-bottom: 16rpx
+}
+
+.f_dir .f2lt .t-p {
+    flex: 0 0 122rpx
+}
+
+.f_dir .f2lt .time {
+    font-size: 38rpx;
+    letter-spacing: 1rpx;
+    line-height: 1
+}
+
+.f_dir .f2lt .port {
+    height: 28rpx;
+    letter-spacing: 1rpx;
+    margin-top: 4rpx
+}
+
+.f_dir .f2lb,.f_dir .f2lt .port {
+    font-size: 22rpx;
+    line-height: 28rpx
+}
+
+.f_dir .f2lb {
+    color: #888;
+    flex-wrap: wrap
+}
+
+.f_dir .f2lb>wx-view {
+    line-height: 1;
+    margin: 8rpx 0
+}
+
+.f_dir .yt-tag {
+    color: #009be2;
+    font-size: 22rpx;
+    margin-right: 8rpx
+}
+
+.f_dir .f2lb .logo {
+    display: inline-block;
+    height: 20rpx;
+    margin-right: 8rpx;
+    width: 20rpx
+}
+
+.f_dir .f2lb .v-line {
+    background-color: #e6e6e6;
+    height: 15rpx;
+    margin: 0 8rpx;
+    position: relative;
+    top: 0;
+    transform: scaleX(.5);
+    transform-origin: 0 0;
+    width: 2rpx
+}
+
+.f_dir .share-t {
+    color: #313332;
+    margin-left: 4rpx
+}
+
+.f_dir .f-2-r {
+    align-items: flex-end;
+    display: flex;
+    flex: 0 0 276rpx;
+    flex-direction: column
+}
+
+.f_dir .flight-price {
+    position: relative
+}
+
+.f_dir .flight-price .limit-label {
+    font-size: 18rpx;
+    line-height: 1;
+    max-width: 244rpx;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    text-overflow: ellipsis;
+    top: -18rpx;
+    white-space: nowrap
+}
+
+.f_dir .line-b {
+    flex: 0 0 166rpx;
+    height: 68rpx;
+    position: relative
+}
+
+.f_dir .stop-w {
+    bottom: 0;
+    flex-direction: column;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.f_dir .line-b .stop-t {
+    color: #919997;
+    font-size: 18rpx;
+    height: 20rpx;
+    line-height: 1;
+    margin-top: 4rpx
+}
+
+.f_dir .line-b .stop-t.org {
+    color: #ff6a39
+}
+
+.f_dir .stop-k {
+    align-items: center;
+    background-color: #fff;
+    display: flex;
+    font-size: 18rpx;
+    height: 22rpx;
+    padding: 0 4rpx;
+    position: relative
+}
+
+.f_dir .stop-k.border-all::after {
+    border-color: #dcdcdc;
+    border-radius: 8rpx
+}
+
+.f_dir .line-b .stop-n {
+    font-size: 18rpx;
+    height: 18rpx;
+    line-height: 1;
+    margin-top: 4rpx
+}
+
+.f_dir .line-b .arrow-line {
+    background-color: #e6e6e6;
+    height: 4rpx;
+    position: relative;
+    width: 102rpx
+}
+
+.f_dir .line-b .arrow-line::after {
+    border-bottom: 8rpx solid #e6e6e6;
+    border-right: 12rpx solid transparent;
+    bottom: 0;
+    content: "";
+    height: 0;
+    position: absolute;
+    right: -6rpx;
+    width: 0
+}
+
+.f_dir .a-t-p {
+    position: relative;
+    text-align: right
+}
+
+.f_dir .a-t-p .cross {
+    font-size: 18rpx;
+    line-height: 1;
+    position: absolute;
+    right: 0;
+    top: -18rpx;
+    white-space: nowrap
+}
+
+.f_dir .psign {
+    margin-left: 4rpx
+}
+
+.f_dir .leabl-t1s {
+    font-size: 20rpx;
+    margin-top: 4rpx;
+    text-align: right
+}
+
+.f_dir .leabl-t1 {
+    border-radius: 4rpx;
+    color: #ff6a39;
+    display: inline-block;
+    font-size: 20rpx;
+    height: 28rpx;
+    letter-spacing: 1rpx;
+    margin-left: 4rpx;
+    padding: 2rpx 4rpx
+}
+
+.f_dir .leabl-t2s {
+    font-size: 22rpx
+}
+
+.f_dir .leabl-t2 {
+    color: #999;
+    display: flex;
+    justify-content: flex-end;
+    line-height: 28rpx;
+    margin-top: 2rpx;
+    text-align: right
+}
+
+.f_dir .leabl-t2:first-child {
+    margin-top: 0
+}
+
+.f_dir .leabl-t3 {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 22rpx;
+    height: 28rpx;
+    justify-content: flex-end;
+    line-height: 28rpx
+}
+
+.grab-price {
+    color: #ff6a39;
+    line-height: 1
+}
+
+.grab-flag {
+    font-size: 18rpx;
+    margin-right: 4rpx
+}
+
+.grab-sign {
+    font-size: 20rpx;
+    font-weight: 600
+}
+
+.grab-pn {
+    font-size: 38rpx;
+    font-weight: 600
+}
+
+.f_dir .n-label {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 28rpx;
+    letter-spacing: 1rpx;
+    margin-top: 4rpx
+}
+
+.f_dir .npsign {
+    margin-left: 4rpx
+}
+
+.f-baggage {
+    color: #999;
+    font-size: 22rpx;
+    letter-spacing: 1rpx;
+    line-height: 28rpx;
+    margin-top: 16rpx
+}
+
+.average {
+    color: #333
+}
+
+.tag-wrap {
+    border-top: 1rpx solid transparent;
+    line-height: 1;
+    margin-top: -4rpx;
+    padding: 0 28rpx
+}
+
+.tag-wrap.zk>.tag-box {
+    display: block
+}
+
+.tag-wrap .bts-wrap {
+    align-items: flex-start;
+    display: inline-flex;
+    flex-wrap: wrap
+}
+
+.tag-wrap.zk .bts-wrap {
+    display: flex
+}
+
+.bts-wrap.g5style {
+    flex-wrap: nowrap;
+    overflow-x: auto
+}
+
+.bts-wrap.g5style::-webkit-scrollbar {
+    display: none
+}
+
+.tag-wrap .info-box {
+    display: inline-flex;
+    flex-wrap: wrap
+}
+
+.tag-wrap .has-share .logo-list {
+    align-items: center;
+    display: inline-flex;
+    padding: 4rpx
+}
+
+.tag-wrap .has-share .logo-list::after {
+    border-color: #e6e6e6;
+    border-radius: 8rpx;
+    content: ""
+}
+
+.tag-wrap .has-share .share-text {
+    color: #999;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 20rpx;
+    line-height: 20rpx
+}
+
+.tag-wrap .has-share .lg-wrap {
+    background: #fff;
+    border: 2rpx solid #f2f2f2;
+    border-radius: 50%;
+    height: 20rpx;
+    justify-content: center;
+    margin-left: -10rpx;
+    margin-right: 4rpx;
+    width: 20rpx
+}
+
+.tag-wrap .has-share .lg-wrap:first-child {
+    margin-left: 4rpx
+}
+
+.tag-wrap .has-share .lg {
+    display: inline-block;
+    height: 16rpx;
+    width: 16rpx
+}
+
+.tag-wrap .sf-item .lg {
+    display: inline-block;
+    height: 20rpx;
+    margin-right: 4rpx;
+    width: 20rpx
+}
+
+.tag-wrap .has-share .lg:last-of-type {
+    background: red;
+    margin-right: 0
+}
+
+.tag-wrap .info-box .sf-wrap {
+    display: inline-flex;
+    flex-wrap: wrap
+}
+
+.tag-wrap .info-box .sf-item {
+    align-items: center;
+    color: #999;
+    display: inline-flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    line-height: 20rpx;
+    margin: 8rpx 8rpx 8rpx 0;
+    padding: 10rpx 8rpx
+}
+
+.tag-wrap .sf-item .price {
+    margin-left: 8rpx
+}
+
+.tag-wrap .info-box .sf-item.border-all::after {
+    border-color: #e6e6e6;
+    border-radius: 8rpx
+}
+
+.tag-wrap .has-share {
+    padding: 8rpx 0
+}
+
+.tag-wrap .share-wrap {
+    overflow: hidden
+}
+
+.tag-wrap .sf-extra {
+    padding: 8rpx 0
+}
+
+.b1-btag-item {
+    color: #999;
+    font-size: 20rpx;
+    line-height: 1;
+    margin: 8rpx 8rpx 8rpx 0;
+    padding: 4rpx 8rpx;
+    position: relative;
+    white-space: nowrap
+}
+
+.b1-btag-item .lb-icon {
+    background: url("https://file.40017.cn/assets/xcx/icon-cash4.png") 50% no-repeat;
+    background-size: contain;
+    height: 28rpx;
+    width: 111rpx
+}
+
+.b1-btag-item.tag29 .lb-icon {
+    width: 85rpx
+}
+
+.b1-btag-item .drlj-icon {
+    height: 20rpx;
+    margin-right: 4rpx;
+    width: 20rpx
+}
+
+.b1-btag-item::after {
+    border-radius: 8rpx
+}
+
+.b1-btag-item.single {
+    margin-bottom: unset;
+    margin-right: unset
+}
+
+.b1-btag-item:nth-of-type(1) {
+    margin-left: 0
+}
+
+.b1-btag-item.border-all::after {
+    border-color: #e6e6e6
+}
+
+.b1-btag-item.tag21.border-all::after,.b1-btag-item.tag29.border-all::after {
+    border-color: rgba(255,106,57,.3)
+}
+
+.b1-btag-item.tag21,.b1-btag-item.tag29 {
+    color: #ff6a39;
+    padding: 0 4rpx 0 0
+}
+
+.b1-btag-item.tag28 {
+    padding-right: 4rpx
+}
+
+.f_dir .hxj {
+    text-decoration: line-through
+}
+
+.f_dir .hxj.ml8 {
+    margin-left: 8rpx
+}
+
+.f_dir .f-1 .f-1-c.remain-ticket {
+    background: rgba(255,106,57,.1);
+    color: #ff6a39
+}
+
+.f_dir .f-1 .f-1-c.remain-ticket::after {
+    border-color: transparent rgba(255,106,57,.1)
+}
+
+.f_dir .f-1 .f-1-c.remain-ticket::before {
+    border-color: rgba(255,106,57,.1) transparent
+}
+
+.f_dir .leabl-t1s wx-view {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center
+}
+
+.upgrade-cabin-box {
+    padding: 16rpx 28rpx
+}
+
+.upgrade-cabin {
+    border-radius: 8rpx;
+    height: 48rpx
+}
+
+.upgrade-cabin .icon-upgrade {
+    background: url("https://file.40017.cn/img140017cnproduct/fed/tcelxcx/icon-upgrade.png") 50% no-repeat;
+    background-size: 24rpx 22rpx
+}
+
+.upgrade-cabin-box .border-outer {
+    background: linear-gradient(90deg,#fffdf9,#ffedc5);
+    border-radius: 8rpx;
+    padding: 2rpx
+}
+
+.upgrade-cabin-box .border-inner {
+    background: linear-gradient(90deg,#fffdf9,#fffaee)
+}
+
+.upgrade-cabin-box .sale-point {
+    overflow-x: scroll;
+    padding-right: 12rpx;
+    white-space: nowrap
+}
+
+.upgrade-cabin-box .price-desc {
+    position: relative
+}
+
+.upgrade-cabin-box .price-desc::after {
+    background: linear-gradient(270deg,#fff9f7,rgba(255,250,248,.88) 44%,hsla(0,0%,100%,0));
+    bottom: 0;
+    content: "";
+    height: 30rpx;
+    left: -42rpx;
+    position: absolute;
+    width: 42rpx;
+    z-index: 2
+}
+
+.yyh-n-bg {
+    background-image: url("https://file.40017.cn/assets/miniApp/book1/b1-yhh-bg.png")
+}
+
+.yhh-ns {
+    border-radius: 4rpx;
+    color: #ff6a39;
+    display: flex!important;
+    font-size: 18rpx;
+    font-weight: 700;
+    height: 28rpx;
+    letter-spacing: 1rpx;
+    line-height: 1;
+    margin-left: 4rpx;
+    padding: 2rpx 0 2rpx 4rpx
+}
+
+.ai-baseline {
+    align-items: baseline!important
+}
+
+.ai-flex-end {
+    align-items: flex-end!important
+}
+
+.flex-td-e {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end
+}

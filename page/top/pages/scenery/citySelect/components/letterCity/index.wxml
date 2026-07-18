@@ -1,0 +1,1 @@
+<view bind:tap="selectCity" class="letter flex-center-start {{cityId==item.cityId?'selected':''}}" data-item="{{item}}" wx:for="{{letterCityList}}" wx:key="index">{{item.showName}}</view>

@@ -1,0 +1,6 @@
+var setNum = (function(e) {
+  return (e > 9 ? e : "0" + e)
+});
+module.exports = ({
+  setNum: setNum,
+});

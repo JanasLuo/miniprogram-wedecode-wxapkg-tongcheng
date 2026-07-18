@@ -1,0 +1,36 @@
+function taskProgShowStyle(t) {
+  return (2 != t.task.status && 3 != t.task.status || 1 == t.task.itemModel ? !1 : !0)
+};
+
+function taskEndDateStr(t) {
+  if (1 == t.attrModel && 4 == t.status) return ("");;
+  var s = null;
+  var r = "截止领取：";
+  2 == t.status ? (s = t.recordEndTime, r = "截止完成：") : s = 3 == t.status ? t.prizeEndTime : t.endTime;
+  var e = s.split(" ")[(0)].split("-");
+  return (r + e[(0)] + "年" + e[(1)] + "月" + e[(2)] + "日")
+};
+
+function taskProgressShow(t, s) {
+  return (s >= t ? t + "/" + s : "100%")
+};
+
+function taskButtonText(t, s) {
+  if (!s && 1 == t.attrModel) return (t.action.buttonTitle);;
+  var r = s ? t.task.status : t.status;
+  if (1 == r || 2 == r || 3 == r) return (s ? t.task.action.buttonTitle : t.action.buttonTitle);;
+  var e = ({
+    q0: "未解锁",
+    q4: "已领取",
+    q5: "无库存",
+    q6: "挑战失败",
+    q7: "已结束",
+  });
+  return (e[((nt_4 = ("q" + r), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))])
+};
+module.exports = ({
+  progShowStyle: taskProgShowStyle,
+  endDateStr: taskEndDateStr,
+  progressShow: taskProgressShow,
+  taskButtonText: taskButtonText,
+});

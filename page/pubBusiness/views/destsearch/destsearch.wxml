@@ -1,0 +1,3 @@
+<destHome pageOptions="{{pageOptions}}" wx:if="{{!optionsLoading}}"></destHome>
+<privateDomainChild id="private-domain-cid"></privateDomainChild>
+<privateDomainChildDJ id="private-domain-cid-dujia"></privateDomainChildDJ>

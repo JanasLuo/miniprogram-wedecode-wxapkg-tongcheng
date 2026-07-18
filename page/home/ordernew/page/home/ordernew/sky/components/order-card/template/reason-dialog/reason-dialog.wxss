@@ -1,0 +1,67 @@
+.cance-warp {
+    position: fixed;
+    z-index: 101
+}
+
+.cance-warp,.cancel-mask {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0
+}
+
+.cancel-mask {
+    background: rgba(0,0,0,.3);
+    position: absolute
+}
+
+.cancel-main {
+    background: #fff;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 85%
+}
+
+.cancel-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    padding: 50rpx 0;
+    text-align: center
+}
+
+.radio-group {
+    padding: 0 60rpx
+}
+
+.radio-group-label {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    justify-content: space-between;
+    line-height: 0;
+    margin-bottom: 40rpx
+}
+
+.cancel-radio {
+    transform: scale(.75)
+}
+
+.cancel-btn {
+    border-top: 1rpx solid #ccc;
+    display: flex;
+    height: 100rpx
+}
+
+.cancel-btn-view {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    font-size: 32rpx;
+    justify-content: center
+}

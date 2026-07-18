@@ -1,0 +1,9 @@
+<template name="moreTag">
+    <view class="mb-19 last">
+        <widthauto amountRects="{{amountRects}}" compareNode="{{positionRelationship.tags}}" isHidden="{{scenery.isHidden}}">
+            <view class="oneline-tags-container tag-one-line">
+                <view class="oneline-tag {{item.isMain?'main-tag':'normal-tag'}}" data-index="{{index}}" hidden="{{showIndex!==-1&&showIndex<index}}" wx:for="{{moreTags}}" wx:key="index">{{item.text}}</view>
+            </view>
+        </widthauto>
+    </view>
+</template>

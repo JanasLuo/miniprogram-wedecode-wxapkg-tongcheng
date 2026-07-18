@@ -1,0 +1,220 @@
+.national-sheet {
+    position: relative
+}
+
+.national-sheet .search-icon {
+    height: 100%;
+    position: absolute;
+    width: 88rpx
+}
+
+.national-sheet .search-icon.search {
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 66rpx
+}
+
+.national-sheet .search-icon.search .iconx.magnifier {
+    left: 30rpx;
+    line-height: 1;
+    position: absolute;
+    top: 24rpx
+}
+
+.national-sheet .search-icon.clear {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 99
+}
+
+.national-sheet .search-icon.clear.active {
+    display: block
+}
+
+.national-sheet .search-icon.clear .iconx.clear {
+    left: 28rpx;
+    line-height: 1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.national-sheet .search-icon .icon {
+    left: 50%;
+    margin-top: -5rpx;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%)
+}
+
+.national-sheet .top-box {
+    background: #fff;
+    padding-bottom: 32rpx
+}
+
+.national-sheet .top-box .search-box {
+    background: #f5f5f5;
+    border-radius: 8rpx;
+    height: 82rpx;
+    margin: 0 30rpx;
+    position: relative
+}
+
+.national-sheet .top-box .search-box .search-input {
+    box-sizing: border-box;
+    color: #333;
+    font-size: 28rpx;
+    height: 82rpx;
+    line-height: 40rpx;
+    margin-left: 66rpx
+}
+
+.national-sheet .top-box .search-box .phcolor {
+    color: #999;
+    font-size: 28rpx;
+    line-height: 40rpx
+}
+
+.national-sheet .search-detail {
+    color: #333;
+    font-size: 30rpx;
+    overflow-x: hidden
+}
+
+.national-sheet .search-list {
+    padding: 16rpx 30rpx 0
+}
+
+.national-sheet .search-item {
+    border-bottom: 1rpx solid #dcdcdc;
+    padding: 24rpx 0
+}
+
+.national-sheet .hot-title {
+    color: #999;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    margin-bottom: 20rpx
+}
+
+.national-sheet .hot-list {
+    display: flex;
+    flex-wrap: wrap
+}
+
+.national-sheet .hot-item {
+    align-items: center;
+    border: 1rpx solid #d1d1d1;
+    border-radius: 4rpx;
+    display: flex;
+    font-size: 30rpx;
+    height: 70rpx;
+    justify-content: center;
+    line-height: 42rpx;
+    margin: 0 18rpx 20rpx 0;
+    width: 212rpx
+}
+
+.national-sheet .hot-item:nth-of-type(3n) {
+    margin: 0 0 20rpx
+}
+
+.national-sheet .hot-item.checked {
+    background: rgba(34,186,102,.1);
+    border-color: #19c580;
+    color: #19c580
+}
+
+.national-sheet .national-box {
+    position: relative
+}
+
+.national-sheet .national-box .hot-box {
+    color: #333;
+    font-size: 30rpx;
+    padding: 0 30rpx 12rpx
+}
+
+.national-sheet .national-box .letter-box .letter-holder {
+    color: #999;
+    font-size: 24rpx;
+    text-align: center
+}
+
+.national-sheet .national-box .letter-box .letter-list {
+    padding-bottom: 30rpx
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    position: relative
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col.active .letter-head {
+    border: none
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col.active .letter-page {
+    display: block
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col .letter-head {
+    align-items: center;
+    background: #f5f5f5;
+    color: #333;
+    display: flex;
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 34rpx;
+    padding: 0 30rpx
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col .letter-page {
+    background: #fff;
+    display: none;
+    padding: 0 30rpx;
+    position: relative
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col .letter-body .letter-item {
+    border-bottom: 1rpx solid #dcdcdc;
+    padding: 24rpx 0
+}
+
+.national-sheet .national-box .letter-box .letter-list .letter-col .letter-body .letter-item:last-child {
+    border-bottom: none
+}
+
+.national-sheet .national-box .right-box {
+    color: #38a87e;
+    display: flex;
+    flex-flow: column;
+    font-size: 20rpx;
+    line-height: 30rpx;
+    position: fixed;
+    right: 6rpx;
+    text-align: center;
+    width: 44rpx;
+    z-index: 1000
+}
+
+.national-sheet .swipe-letter {
+    background: rgba(0,0,0,.5);
+    border-radius: 50rpx;
+    color: #fff;
+    font-size: 38rpx;
+    height: 100rpx;
+    left: 50%;
+    line-height: 100rpx;
+    margin: -50rpx 0 0 -50rpx;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    width: 100rpx;
+    z-index: 11
+}

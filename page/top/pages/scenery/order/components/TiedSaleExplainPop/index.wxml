@@ -1,0 +1,125 @@
+<popupBase closeIcon footerSlot heightFull safeArea scrollAuto titleSlot bind:close="onClose" containerStyle="background-color: #F4F3F3;" visible="{{visible}}">
+    <view slot="title">
+        <view class="title-container">
+            <image class="title-image" src="{{explainObj.winFreeOrderTitle}}"></image>
+        </view>
+    </view>
+    <view class="content-container">
+        <view class="benefit-container" wx:if="{{explainObj.couponList&&explainObj.couponList.length>0||explainObj.guide}}">
+            <view class="benefit-header">
+                <view class="benefit-header-tag">权益一</view>
+                <view class="benefit-header-text">{{explainObj.couponList&&explainObj.couponList.length>0?'超省券包 即刻到账':explainObj.guide?'智能导览 专属礼遇':''}}</view>
+            </view>
+            <view class="benefit-card-container" wx:if="{{cardListLength===1}}">
+                <mpImage myClass="benefit-guide-1" src="https://file.40017.cn/img140017cnproduct/mpwl/order/guide_1.png" wx:if="{{explainObj.guide}}"></mpImage>
+                <template is="intelligentOtherCardSingle" data="{{ couponItem:explainObj.couponList[0] }}" wx:elif="{{explainObj.couponList&&explainObj.couponList.length===1}}"></template>
+            </view>
+            <view class="benefit-card-container gap-14" wx:if="{{cardListLength===2}}">
+                <mpImage myClass="benefit-guide-2" src="https://file.40017.cn/img140017cnproduct/mpwl/order/guide_2.png" wx:if="{{explainObj.guide}}"></mpImage>
+                <template is="intelligentOtherCardDouble" data="{{couponItem:couponItem}}" wx:if="{{explainObj.couponList&&explainObj.couponList.length>0}}" wx:for="{{explainObj.couponList}}" wx:for-item="couponItem" wx:key="index"></template>
+            </view>
+            <view class="benefit-card-container gap-8" wx:if="{{cardListLength===3}}">
+                <mpImage myClass="benefit-guide-3" src="https://file.40017.cn/img140017cnproduct/mpwl/order/guide_3_new.png" wx:if="{{explainObj.guide}}"></mpImage>
+                <template is="intelligentOtherCardMore" data="{{couponItem:couponItem}}" wx:if="{{explainObj.couponList&&explainObj.couponList.length>0}}" wx:for="{{explainObj.couponList}}" wx:for-item="couponItem" wx:key="index"></template>
+            </view>
+            <view class="benefit-card-container gap-14" wx:if="{{cardListLength>3}}">
+                <mpImage myClass="benefit-guide-4" src="https://file.40017.cn/img140017cnproduct/mpwl/order/guide_4.png" wx:if="{{explainObj.guide}}"></mpImage>
+                <template is="intelligentOtherCard" data="{{couponItem:couponItem}}" wx:if="{{explainObj.couponList&&explainObj.couponList.length>0}}" wx:for="{{explainObj.couponList}}" wx:for-item="couponItem" wx:key="index"></template>
+            </view>
+        </view>
+        <view class="benefit-container" wx:if="{{explainObj.rights2Desc&&explainObj.rights2Icon}}">
+            <view class="benefit-header">
+                <view class="benefit-header-tag">权益{{explainObj.guide||explainObj.couponList&&explainObj.couponList.length>0?'二':''}}</view>
+                <view class="benefit-header-text">出游次日 免单抽奖</view>
+            </view>
+            <mpImage myClass="benefit-image" src="{{explainObj.rights2Icon}}" wx:if="{{explainObj.rights2Icon}}"></mpImage>
+            <view class="benefit-rule" wx:if="{{explainObj.rights2Desc}}">
+                <view class="benefit-rule-desc">{{explainObj.rights2Desc}}</view>
+                <view class="benefit-rule-title">免单说明</view>
+                <view class="benefit-rule-item">
+                    <rich-text nodes="{{explainObj.freeDesc}}"></rich-text>
+                </view>
+            </view>
+        </view>
+        <view class="active-rule-container" wx:if="{{explainObj.freeRule}}">
+            <view class="active-rule-title">活动规则</view>
+            <view class="active-rule-item">
+                <rich-text nodes="{{explainObj.freeRule}}"></rich-text>
+            </view>
+        </view>
+    </view>
+    <view slot="footer">
+        <view class="footer-container">
+            <view bindtap="onGoBuy" class="footer-button">{{footerBtnText}}</view>
+        </view>
+    </view>
+</popupBase>
+<template name="intelligentCard">
+    <view class="benefit-card">
+        <view class="benefit-card-intelligent">
+            <view class="benefit-card-intelligent-title">智能导览</view>
+        </view>
+        <view class="benefit-card-intelligent-desc">本单可用</view>
+    </view>
+</template>
+<template name="intelligentOtherCard">
+    <view class="benefit-card">
+        <view class="benefit-card-other">
+            <view class="benefit-card-other-price">
+                <view class="benefit-card-other-price-symbol">¥</view>
+                <TextFit customClass="benefit-card-other-price-number" defaultFontSize="{{54}}" maxLength="{{4}}" text="{{couponItem.amount}}"></TextFit>
+            </view>
+            <view class="benefit-card-other-name">{{couponItem.couponName}}</view>
+        </view>
+        <view class="benefit-card-other-desc">{{couponItem.sill}}</view>
+    </view>
+</template>
+<template name="intelligentOtherCardSingle">
+    <view class="otherCardSingle">
+        <view class="otherCardSingle-left">
+            <view class="otherCard-left-box">
+                <view class="baseLine">
+                    <view class="benefit-card-other-price-symbol">¥</view>
+                    <view class="benefit-card-other-single-price-number">{{couponItem.amount}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="otherCard-right">
+            <view class="otherCard-right-name">{{couponItem.couponName}}</view>
+            <view class="otherCard-right-desc">{{couponItem.sill}}</view>
+        </view>
+    </view>
+</template>
+<template name="intelligentOtherCardDouble">
+    <view class="otherCardDouble">
+        <view class="otherCardDouble-left">
+            <view class="otherCard-left-box">
+                <view class="baseLine">
+                    <view class="benefit-card-other-price-symbol">¥</view>
+                    <view class="benefit-card-other-double-price-number">{{couponItem.amount}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="otherCard-right">
+            <view class="otherCard-right-name">{{couponItem.couponName}}</view>
+            <view class="otherCard-right-desc">{{couponItem.sill}}</view>
+        </view>
+    </view>
+</template>
+<template name="intelligentOtherCardMore">
+    <view class="otherCardMore">
+        <view class="otherCardMore-left">
+            <view class="otherCard-left-box">
+                <view class="baseLine">
+                    <view class="benefit-card-other-price-symbol">¥</view>
+                    <view class="benefit-card-other-double-price-number">{{couponItem.amount}}</view>
+                </view>
+            </view>
+        </view>
+        <mpImage myClass="otherCardMore-split" src="https://file.40017.cn/img140017cnproduct/mpwl/order/othercardsplit_bg.png"></mpImage>
+        <view class="otherMoreCard-right">
+            <view class="otherCard-right-name">{{couponItem.couponName}}</view>
+            <view class="otherCard-right-desc">{{couponItem.sill}}</view>
+        </view>
+    </view>
+</template>

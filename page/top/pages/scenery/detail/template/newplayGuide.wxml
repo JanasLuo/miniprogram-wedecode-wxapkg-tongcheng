@@ -1,0 +1,61 @@
+<template name="newdetaiPlayGuide">
+    <view class="newplayGuide detail_B" data-name="游玩指南" id="newplayGuide" wx:if="{{playGuideList.length}}">
+        <eventTrack trackData="{{[100199]}}">
+            <view class="playGuide-title">
+                <text class="title">游玩指南</text>
+                <view bindtap="gotoPlayGuild" class="right" data-type="head" mark:trackId="100200">
+                    <text>查看全部</text>
+                    <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></image>
+                </view>
+            </view>
+            <scroll-view scrollLeft="0" scrollX="{{true}}">
+                <view class="{{playGuideList.length>3?'playGuide-list-warp':'flexAutoList'}}">
+                    <view bind:tap="jumpPoi" class="list-box" data-id="{{item.Id}}" data-index="{{item.PlayName}}" data-track="{{({index:index,name:item.PlayName})}}" mark:trackId="100202" style="margin-left: {{index==0?24:10}}rpx" wx:for="{{playGuideList}}" wx:key="index">
+                        <eventTrack style="width:100%" trackData="{{[ [100201,100202,100203],{index:index,name:item.PlayName} ]}}">
+                            <view class="img-box">
+                                <image class="playimg" mode="aspectFill" src="{{item.PlayPics}}"></image>
+                                <view class="btm-filter">
+                                    <view class="playName">{{item.PlayName}}</view>
+                                    <view class="play-type-name">{{item.PlayTypeName}}</view>
+                                </view>
+                            </view>
+                        </eventTrack>
+                    </view>
+                </view>
+            </scroll-view>
+        </eventTrack>
+    </view>
+</template>
+<template name="newSceneryIntro">
+    <view mart bind:tap="jumpNoIntro" class="sceintro" data-flag="playGuide" data-name="景点介绍" id="PlayGuide" mark:trackId="100198" wx:if="{{sceneryIntoObj}}">
+        <eventTrack trackData="100197">
+            <view class="title">
+                <view class="left">
+                    <text>景点介绍</text>
+                </view>
+                <view class="right" wx:if="{{!fromAgent}}">
+                    <text>查看全部</text>
+                    <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></image>
+                </view>
+            </view>
+            <scroll-view scrollLeft="0" scrollX="{{true}}">
+                <view class="sceIntroList">
+                    <view class="scetitle" wx:if="{{sceneryIntoObj&&sceneryIntoObj.title}}">
+                        <text class="s-title">{{sceneryIntoObj.title}}
+</text>
+                    </view>
+                    <view class="s-text {{fromAgent?'':'clamp'}}" wx:if="{{sceneryIntoObj&&sceneryIntoObj.des}}">
+                        <rich-text nodes="{{sceneryIntoObj.des}}"></rich-text>
+                    </view>
+                    <view class="listbox" wx:if="{{sceneryIntoObj.imglist&&sceneryIntoObj.imglist.length}}">
+                        <view class="playimgContent" wx:for="{{sceneryIntoObj.imglist}}" wx:key="index">
+                            <mpImage myClass="{{sceneryIntoObj.imglist.length>=2?'imgbox':'duimgbox'}}" name="主图" site="景点介绍" src="{{item}}"></mpImage>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </eventTrack>
+    </view>
+</template>
+
+<wxs module="utils" src="../../../../page/top/utils/util.wxs"/>

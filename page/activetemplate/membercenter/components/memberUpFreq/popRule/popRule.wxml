@@ -1,0 +1,10 @@
+<root-portal>
+    <view catchtouchmove="true" class="rule-mask" wx:if="{{visible}}"></view>
+    <view class="rule-box" wx:if="{{visible}}">
+        <view class="title">{{title}}</view>
+        <scroll-view class="content">
+            <rich-text nodes="{{text}}" style="text-align: justify;font-size: 30rpx"></rich-text>
+        </scroll-view>
+        <view bind:tap="clickClose" class="btn">{{button}}</view>
+    </view>
+</root-portal>

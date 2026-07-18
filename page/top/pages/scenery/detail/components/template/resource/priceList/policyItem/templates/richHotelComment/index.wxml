@@ -1,0 +1,6 @@
+<template name="rich_hotel_comment">
+    <view class="rich-hotel-comment flex-center-start">
+        <view class="score flex-center font-tc-currency" wx:if="{{commentInfo.commentScore&&commentInfo.sceneCommentPhrase}}">{{commentInfo.commentScore}}</view>
+        <view class="phrase ellipsis" wx:if="{{commentInfo.sceneCommentPhrase}}">{{commentInfo.sceneCommentPhrase}}</view>
+    </view>
+</template>

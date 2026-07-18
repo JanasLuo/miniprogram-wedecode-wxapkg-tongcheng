@@ -1,0 +1,26 @@
+<view class="goods" wx:if="{{skuList.length}}">
+    <view class="title flex">
+        <view class="h1">{{titleInfo.title}}</view>
+        <view bindtap="goMileage" class="sub">可用里程积分<text class="orange">{{mileage}}</text>
+        </view>
+    </view>
+    <view class="ul flex">
+        <view bindtap="goDetail" class="li bsha" data-idx="{{index}}" wx:for="{{skuList}}" wx:key="skuId">
+            <view class="grade" wx:if="{{item.saleInfo.satisfyMemberGrade}}">{{item.saleInfo.satisfyMemberGrade}}</view>
+            <image lazyLoad class="img" mode="" src="{{item.baseInfo.imgUrl}}"></image>
+            <view class="goods-content">
+                <view class="goods-title t-ellipsis">{{item.baseInfo.title}}</view>
+                <view class="goods-label {{item.saleInfo.deductionMileageContent?'':'inactive'}}">{{item.saleInfo.deductionMileageContent}}</view>
+                <view class="goods-price">{{item.saleInfo.salePrice}}里程</view>
+                <view class="goods-redeemed">{{item.saleInfo.cumulativeSaleContent}}</view>
+            </view>
+        </view>
+    </view>
+    <view bindtap="lookMore" class="look-more" wx:if="{{isOver}}">
+        <text class="look-txt">暂无更多资源了哦</text>
+    </view>
+    <view class="goods-load flex" wx:else>
+        <image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/audiy/icon_tg_loading1.gif"></image>
+        <text class="db t24 c4">努力加载中～</text>
+    </view>
+</view>

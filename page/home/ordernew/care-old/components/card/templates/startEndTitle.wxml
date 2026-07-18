@@ -1,0 +1,6 @@
+<template name="startEndTitle">
+    <view class="startEndTitle {{last?'last':''}}">
+        <text class="circle {{last?'active':''}}"></text>
+        <text class="label">{{Title}}</text>
+    </view>
+</template>

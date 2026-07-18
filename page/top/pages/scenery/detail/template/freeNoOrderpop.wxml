@@ -1,0 +1,23 @@
+<template name="freeNoOrderpop">
+    <popup-base bind:close="closeFreeNoOrderpop" visible="{{isFreeNoOrderpop}}">
+        <view class="freeNoOrder-content">
+            <view class="topline">
+                <view class="title">使用人群说明</view>
+                <image bindtap="closeFreeNoOrderpop" class="img" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></image>
+            </view>
+            <view class="useintro" wx:if="{{isMountList}}">
+                <view class="people-content" wx:for="{{preferntialitem}}" wx:key="index">
+                    <view class="ticketname">{{item.title}}</view>
+                    <text class="ticketnotice">{{item.des||item.limitDesc}}</text>
+                    <text class="ticketnotice" wx:if="{{item.detail}}">；{{item.detail}}</text>
+                </view>
+            </view>
+            <view class="useintro" wx:else>
+                <view class="ticketname">{{preferntialitem.ticketName}}</view>
+                <text class="ticketnotice" wx:if="{{preferntialitem.limitDesc}}">适用条件：{{preferntialitem.limitDesc}}</text>
+                <text class="ticketnotice" wx:if="{{preferntialitem.detail&&preferntialitem.limitDesc}}">；</text>
+                <text class="ticketnotice" wx:if="{{preferntialitem.detail}}">{{preferntialitem.detail}}</text>
+            </view>
+        </view>
+    </popup-base>
+</template>

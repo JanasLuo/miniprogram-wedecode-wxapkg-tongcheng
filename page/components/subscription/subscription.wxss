@@ -1,0 +1,40 @@
+.mask {
+    background: rgba(0,0,0,.8);
+    bottom: 0;
+    top: 0;
+    z-index: 11000
+}
+
+.mask,.tips {
+    left: 0;
+    position: fixed;
+    right: 0
+}
+
+.tips {
+    bottom: 750rpx;
+    z-index: 11001
+}
+
+.tips2 {
+    bottom: 870rpx
+}
+
+.tips3 {
+    bottom: 990rpx
+}
+
+.tips wx-image {
+    display: block;
+    height: 236rpx;
+    margin: auto;
+    width: 620rpx
+}
+
+.tipsTxt {
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin-bottom: 40rpx;
+    text-align: center
+}

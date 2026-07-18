@@ -1,0 +1,46 @@
+.select-single-item {
+    border-bottom: 1rpx solid #f0f0f0;
+    box-sizing: border-box;
+    line-height: 40rpx;
+    padding: 25rpx 0
+}
+
+.select-single-item:last-child {
+    border-bottom: none
+}
+
+.select-single-item .item-label {
+    font-size: 28rpx;
+    word-break: break-all
+}
+
+.select-single-item .item-active {
+    color: #00b075;
+    font-weight: 500
+}
+
+.select-single-item .selected-icon {
+    height: 36rpx;
+    margin-left: 4rpx;
+    visibility: hidden;
+    width: 36rpx
+}
+
+.select-single-item .selected-icon-visible {
+    visibility: visible
+}
+
+.select-single-item .select-rate {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 1;
+    margin: 6rpx 0 2rpx
+}
+
+.select-single-item .select-rate .select-rate-num {
+    color: #00b075
+}
+
+.select-single-item-area {
+    padding: 22rpx 0
+}

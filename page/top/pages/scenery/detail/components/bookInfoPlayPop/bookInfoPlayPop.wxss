@@ -1,0 +1,429 @@
+.bookPop {
+    -webkit-overflow-scrolling: auto;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 80vh;
+    overflow-y: scroll
+}
+
+.bTicket {
+    align-items: flex-start;
+    background: #fff;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 36rpx 30rpx 24rpx 31rpx;
+    position: relative
+}
+
+.btMiddle {
+    flex: auto;
+    margin-right: 60rpx;
+    margin-top: -2rpx
+}
+
+.btMiddle.title {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500;
+    line-height: 50rpx;
+    word-break: break-all
+}
+
+.skeletonTitle {
+    flex: none;
+    height: 50rpx;
+    width: 144rpx
+}
+
+.btRight {
+    background: url(https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png) 50% no-repeat;
+    background-size: 40rpx 40rpx;
+    height: 80rpx;
+    position: absolute;
+    right: 10rpx;
+    top: 6rpx;
+    width: 80rpx
+}
+
+.costTabBox {
+    white-space: nowrap
+}
+
+.costTabItemBox {
+    display: inline-block;
+    margin-right: 16rpx;
+    vertical-align: top
+}
+
+.costTabItemBox:last-child {
+    margin-right: 0
+}
+
+.costTabItem {
+    background-color: #f7f8fb;
+    border: 1.5rpx solid #e9ebee;
+    border-radius: 10rpx;
+    font-size: 28rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    padding: 0 52rpx;
+    text-align: center
+}
+
+.costTabItemActive {
+    background-color: #f3fcf7;
+    border: 1.5rpx solid #47be96;
+    color: #00b075
+}
+
+.personDetail {
+    font-size: 26rpx
+}
+
+.personDesc {
+    color: #767676;
+    margin-top: 16rpx
+}
+
+.costIncludes {
+    margin-top: 12rpx
+}
+
+.costItems {
+    margin-top: 20rpx
+}
+
+.costItems:first-child {
+    margin-top: 0
+}
+
+.costItemsTypeName {
+    background-color: #f5f7fa;
+    border: 1.5rpx solid #eaeaea;
+    border-top-left-radius: 8rpx;
+    border-top-right-radius: 8rpx;
+    color: #111;
+    font-weight: 500;
+    height: 70rpx;
+    line-height: 70rpx;
+    padding: 0 20rpx
+}
+
+.costItemsBox {
+    display: flex
+}
+
+.costItemName {
+    align-items: center;
+    border: 1.5rpx solid #eaeaea;
+    border-top-width: 0;
+    display: flex;
+    flex: none;
+    font-weight: 500;
+    padding: 22rpx 0;
+    width: 254rpx
+}
+
+.costItemNameLast {
+    border-bottom-left-radius: 8rpx
+}
+
+.costItemDesc {
+    align-items: center;
+    border: 1.5rpx solid #eaeaea;
+    border-width: 0 1.5rpx 1.5rpx 0;
+    display: flex;
+    flex: auto;
+    padding: 22rpx 0;
+    width: 254px
+}
+
+.costItemDescLast {
+    border-bottom-right-radius: 8rpx
+}
+
+.costItemText {
+    margin: 0 19rpx;
+    white-space: pre-line
+}
+
+.refundRuleBox {
+    font-size: 26rpx
+}
+
+.cancelTime {
+    margin-top: 24rpx
+}
+
+.titleList {
+    align-items: center;
+    background-color: #f5f7fa;
+    border: 1.5rpx solid #eaeaea;
+    border-top-left-radius: 8rpx;
+    border-top-right-radius: 8rpx;
+    display: flex;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 70rpx;
+    justify-content: space-between;
+    line-height: 70rpx
+}
+
+.titleTime {
+    flex: none;
+    margin-left: 20rpx;
+    width: 60%
+}
+
+.titleMoney {
+    flex: 1
+}
+
+.cancelItemBox {
+    display: flex;
+    justify-content: space-between
+}
+
+.cancelName {
+    align-items: center;
+    border: 1.5rpx solid #eaeaea;
+    border-top-width: 0;
+    display: flex;
+    flex: none;
+    padding: 22rpx 0;
+    width: 60%
+}
+
+.cancelName wx-text {
+    margin: 0 18rpx
+}
+
+.cancelNameLast {
+    border-bottom-left-radius: 8rpx
+}
+
+.cancelFee {
+    align-items: center;
+    border: 1.5rpx solid #eaeaea;
+    border-width: 0 1.5rpx 1.5rpx 0;
+    display: flex;
+    flex: 1
+}
+
+.cancelFee wx-text {
+    margin: 0 18rpx
+}
+
+.cancelFeeLast {
+    border-bottom-right-radius: 8rpx
+}
+
+.refundMoreTextTop {
+    display: block;
+    margin-left: 6rpx;
+    margin-top: 20rpx
+}
+
+.refundMoreTextBottom {
+    display: block;
+    margin-left: 6rpx;
+    margin-top: 10rpx
+}
+
+.useMethodsBox {
+    font-size: 26rpx
+}
+
+.useMethodsItem {
+    margin-top: 40rpx
+}
+
+.useMethodsItem:first-child {
+    margin-top: 0
+}
+
+.useMethodsTypeName {
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-bottom: 26rpx
+}
+
+.otherInfoBox {
+    font-size: 26rpx
+}
+
+.otherItemContent {
+    line-height: 40rpx;
+    margin-bottom: 30rpx
+}
+
+.otherItemContent:last-child {
+    margin-bottom: 0
+}
+
+.otherItemBox {
+    margin-bottom: 20rpx
+}
+
+.otherItemBox:last-child {
+    margin-bottom: 0
+}
+
+.otherItemTitle {
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-bottom: 16rpx
+}
+
+.otherLinkUrl {
+    color: #4247b3
+}
+
+.companyBox {
+    border-radius: 5rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.companyBox .companyImg {
+    width: 100%
+}
+
+.companyBox .companyText {
+    background: linear-gradient(0deg,rgba(0,0,0,.6),transparent);
+    bottom: 0;
+    color: #fff;
+    font-size: 24rpx;
+    height: 120rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.companyBox wx-view {
+    bottom: 25rpx;
+    left: 20rpx;
+    position: absolute
+}
+
+.playBottomBar {
+    border-top: 1rpx solid #e4e4e4;
+    flex: none;
+    width: 100%
+}
+
+.playBottomBar .playBottomBarBtn {
+    background: linear-gradient(270deg,#ff5526,#ff8133);
+    border-radius: 44rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 20rpx 33rpx 0;
+    text-align: center
+}
+
+.safeTabContent {
+    color: #111;
+    font-size: 26rpx;
+    padding: 0 30rpx 34rpx
+}
+
+.safeItemContent {
+    line-height: 40rpx;
+    margin-bottom: 30rpx
+}
+
+.safeItemTitle {
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-bottom: 16rpx
+}
+
+.safeLink {
+    margin-right: 10rpx;
+    text-decoration: underline
+}
+
+.skeletonCommon {
+    background: #f3f5f7;
+    border-radius: 4rpx;
+    height: 48rpx;
+    width: 136rpx
+}
+
+.skeletonContent {
+    padding: 30rpx
+}
+
+.skeletonTrip {
+    display: flex;
+    margin-top: 30rpx
+}
+
+.skeletonIcon {
+    border-radius: 100rpx;
+    height: 34rpx;
+    margin-right: 18rpx;
+    width: 34rpx
+}
+
+.skeletonDetail {
+    width: 224rpx
+}
+
+.skeletonDetailTwo {
+    margin-top: 16rpx;
+    width: 556rpx
+}
+
+.skeletonTripTwo {
+    border-bottom: 1rpx solid #f3f5f7;
+    display: flex;
+    margin-top: 50rpx;
+    padding-bottom: 61rpx;
+    position: relative
+}
+
+.skeletonDetailThird {
+    height: 172rpx;
+    margin-top: 16rpx;
+    width: 314rpx
+}
+
+.skeletonMask {
+    align-items: flex-end;
+    background: linear-gradient(180deg,hsla(0,0%,100%,0),#fff 50%,#fff 99%);
+    bottom: 29rpx;
+    display: flex;
+    height: 110rpx;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.skeletonBtn {
+    height: 53rpx;
+    width: 194rpx
+}
+
+.skeletonTab {
+    align-items: center;
+    border-bottom: 1rpx solid #f3f5f7;
+    display: flex;
+    justify-content: space-between;
+    padding: 31rpx 0 30rpx
+}
+
+.skeletonTabIcon {
+    background: #f3f5f7;
+    border-radius: 1rpx;
+    height: 10rpx;
+    width: 18rpx
+}

@@ -1,0 +1,74 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/common.wxss";
+
+.l_train {
+    color: #ff7864
+}
+
+.segment-d-new {
+    justify-content: space-between
+}
+
+.journey-parent {
+    position: relative
+}
+
+.journey-parent .journey-tip {
+    background-color: #f6f6f6;
+    border-radius: 4rpx;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 22rpx;
+    justify-content: center;
+    left: 0;
+    letter-spacing: 20rpx;
+    line-height: 100%;
+    padding: 10rpx 0;
+    position: absolute;
+    width: 36rpx
+}
+
+.journey-parent .journey-tip.special {
+    padding: 8rpx 0
+}
+
+.journey-position {
+    padding-left: 7rpx
+}
+
+.journey-tip.top24 {
+    top: 24rpx
+}
+
+.journey-tip.top16 {
+    top: 16rpx
+}
+
+.journey-tip-number {
+    letter-spacing: 8rpx;
+    margin: 12rpx 0;
+    text-align: center
+}
+
+.arrow-stop {
+    height: 12rpx;
+    width: 12rpx
+}
+
+.color-FF6A39 {
+    color: #ff6a39!important
+}
+
+.journey-tip_tg {
+    display: flex;
+    font-size: 24rpx;
+    margin-bottom: 4rpx
+}
+
+.journey-tip_tg .journey-position {
+    font-weight: 600;
+    margin-right: 20rpx;
+    padding-left: 0
+}

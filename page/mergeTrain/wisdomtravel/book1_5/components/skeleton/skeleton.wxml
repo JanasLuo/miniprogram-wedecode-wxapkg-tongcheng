@@ -1,0 +1,186 @@
+<template is="{{name}}" data="{{name:name,isSeatLoad:isSeatLoad,isTtTrafficLoaded:isTtTrafficLoaded}}"></template>
+<template name="customSeat">
+    <view class="custom-seat-skeleton flex-center">
+        <view class="tc-skeleton custom-seat-{{index}}" wx:for="{{[1,2]}}" wx:key="index"></view>
+    </view>
+</template>
+<template name="TTSameTrip">
+    <view class="new-trip">
+        <view class="flex">
+            <view class="new-tc-skeleton color-blue" style="width: 230rpx"></view>
+            <view class="new-tc-skeleton" style="width: 300rpx; margin-left: 4rpx"></view>
+        </view>
+        <template is="trip-skeleton" data="{{name:name}}"></template>
+        <view class="border-dash"></view>
+        <view class="new-trip-desc new-tc-skeleton"></view>
+    </view>
+</template>
+<template name="TBTrip">
+    <view class="new-trip">
+        <view class="flex">
+            <view class="new-tc-skeleton color-blue" style="width: 230rpx"></view>
+            <view class="new-tc-skeleton" style="width: 300rpx; margin-left: 4rpx"></view>
+        </view>
+        <template is="trip-skeleton" data></template>
+        <view class="new-tc-skeleton trip-gutter" style="width: 470rpx"></view>
+        <template is="trip-skeleton" data></template>
+        <view class="border-dash"></view>
+        <view class="new-trip-desc new-tc-skeleton"></view>
+    </view>
+</template>
+<template name="TTTrip">
+    <view class="new-tt-trip">
+        <view class="tt-rectangle" style="margin-bottom:34rpx;width: 387rpx;height:38rpx"></view>
+        <view class="flex" style="padding: 0 78rpx;justify-content: space-between;align-items: center">
+            <view>
+                <view class="tt-rectangle" style="margin-bottom:16rpx;width: 116rpx;height:38rpx"></view>
+                <view class="tt-rectangle" style="width: 132rpx;height:24rpx"></view>
+            </view>
+            <view class="tt-rectangle" style="width: 180rpx;height:80rpx"></view>
+            <view>
+                <view class="tt-rectangle" style="margin-bottom:16rpx;width: 116rpx;height:38rpx;margin-left:16rpx"></view>
+                <view class="tt-rectangle" style="width: 132rpx;height:24rpx"></view>
+            </view>
+        </view>
+        <view class="transfer-split"></view>
+        <view class="flex" style="justify-content: space-between;align-items: center">
+            <view class="tt-rectangle" style="width: 595rpx;height:65rpx"></view>
+            <view class="tt-rectangle" style="width: 40rpx;height:40rpx"></view>
+        </view>
+    </view>
+</template>
+<template name="TTSeat">
+    <view class="tt-seat" style="padding:16rpx 16rpx 0 32rpx">
+        <view class="flex" style="justify-content: space-between;align-items: center">
+            <view class="tt-rectangle-r" style="width:36rpx;border-radius: 4rpx"></view>
+            <view class="tt-rectangle-r" style="width:200rpx;margin:0 0rpx 0 12rpx"></view>
+            <view class="tt-rectangle-r" style="margin:0 0rpx 0 12rpx"></view>
+            <view class="tt-rectangle-r" style="margin:0 0rpx 0 12rpx"></view>
+            <view class="tt-rectangle-r" style="width:50rpx;border-radius: 16rpx 0rpx 0rpx 16rpx;margin-left:12rpx"></view>
+        </view>
+        <view class="flex" style="justify-content: space-between;align-items: center;margin-top:16rpx">
+            <view class="tt-rectangle-r" style="width:36rpx;border-radius: 4rpx"></view>
+            <view class="tt-rectangle-r" style="width:200rpx;margin:0 0rpx 0 12rpx"></view>
+            <view class="tt-rectangle-r" style="margin:0 0rpx 0 12rpx"></view>
+            <view class="tt-rectangle-r" style="margin:0 0rpx 0 12rpx"></view>
+            <view class="tt-rectangle-r" style="width:50rpx;border-radius: 16rpx 0rpx 0rpx 16rpx;margin-left:12rpx"></view>
+        </view>
+    </view>
+</template>
+<template name="TTChannel">
+    <view class="tt-channel {{isSeatLoad?'tt-channel-2':''}}">
+        <view class="flex tt-channel-item {{index==2?'last':''}}" wx:for="{{[1,2,3]}}" wx:key="index">
+            <view class="tt-circule"></view>
+            <view style="flex:1;margin-left:19rpx">
+                <view class="tt-rectangle" style="width: 138rpx;height:36rpx;margin-bottom:4rpx"></view>
+                <view class="tt-rectangle" style="width: 221rpx;height:36rpx"></view>
+            </view>
+            <view class="tt-rectangle-r-large"></view>
+        </view>
+    </view>
+</template>
+<template name="TBSeat">
+    <view class="new-seat tb-seat">
+        <view class="flex-center-between{{item<3?' border-bottom':''}}" style="height:124rpx" wx:for="{{[1,2,3]}}" wx:key="index">
+            <view class="new-tc-skeleton" style="width:275rpx"></view>
+            <view class="flex-center new-seat-content">
+                <view class="new-tc-skeleton"></view>
+                <view class="new-tc-skeleton color-blue"></view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="TTcustomSeat">
+    <view class="new-custom-seat new-seat flex-center">
+        <view class="new-tc-skeleton new-custom-skeleton color-blue" style="width: 358rpx"></view>
+    </view>
+</template>
+<template name="TFTrip">
+    <view class="new-trip">
+        <view class="flex">
+            <view class="new-tc-skeleton color-blue" style="width: 230rpx"></view>
+            <view class="new-tc-skeleton" style="width: 300rpx;margin-left: 4rpx"></view>
+        </view>
+        <template is="trip-skeleton" data></template>
+        <view class="new-tc-skeleton trip-gutter" style="width: 470rpx"></view>
+        <template is="trip-skeleton" data></template>
+        <view class="new-tc-skeleton trip-gutter1" style="width: 570rpx"></view>
+        <view class="border-dash"></view>
+        <view class="new-trip-desc new-tc-skeleton"></view>
+    </view>
+</template>
+<template name="TFSeat">
+    <view class="new-tf-box">
+        <view class="new-tf-tab">
+            <view class="new-tc-skeleton" style="width: 120rpx"></view>
+            <view class="new-tc-skeleton" style="width: 160rpx"></view>
+        </view>
+        <view class="new-tf-content">
+            <view class="new-tf-seat" wx:for="{{[1,2,3]}}" wx:key="index">
+                <view wx:if="{{index<2}}">
+                    <view class="new-tc-skeleton tf-seat-2 color-pink" style="width: 122rpx"></view>
+                    <view class="new-tc-skeleton tf-seat-3" style="width: 448rpx"></view>
+                </view>
+                <view wx:else>
+                    <view class="new-tc-skeleton tf-seat-2" style="width: 448rpx"></view>
+                    <view class="new-tc-skeleton tf-seat-3" style="width: 220rpx"></view>
+                </view>
+                <view class="new-tc-skeleton tf-seat-4 color-blue" style="width: 100rpx"></view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="FFTrip">
+    <view class="new-trip">
+        <view class="new-ff-tc-skeleton" style="width: 290rpx;margin-bottom: 16rpx"></view>
+        <view class="ff-trip-flex" style="margin-bottom: 16rpx">
+            <view class="new-ff-tc-skeleton" style="width: 112rpx; height: 40rpx;margin-right: 16rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 40rpx; height: 4rpx;margin-right: 16rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 112rpx; height: 40rpx;margin-right: 16rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 168rpx"></view>
+        </view>
+        <view class="new-ff-tc-skeleton" style="width: 570rpx;margin-bottom: 24rpx"></view>
+        <view class="ff-color-blue" style="width: 177rpx; height: 22rpx; margin-bottom: 16rpx"></view>
+        <view class="ff-trip-flex" style="margin-bottom: 16rpx">
+            <view class="new-ff-tc-skeleton" style="width: 112rpx; height: 40rpx;margin-right: 16rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 40rpx; height: 4rpx;margin-right: 16rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 112rpx; height: 40rpx;margin-right: 16rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 168rpx"></view>
+        </view>
+        <view class="new-ff-tc-skeleton" style="width: 570rpx"></view>
+    </view>
+</template>
+<template name="FFSeat">
+    <view class="new-tf-box">
+        <view class="new-tf-tab new-ff-tab">
+            <view class="new-ff-tc-skeleton" style="width: 180rpx; height: 32rpx"></view>
+            <view class="new-ff-tc-skeleton" style="width: 250rpx; height: 32rpx;; margin-left: 85rpx"></view>
+        </view>
+        <view class="new-tf-content new-ff-content">
+            <view class="new-ff-seat" wx:for="{{[1,2,3]}}" wx:key="index">
+                <view class="ff-seat-1 ff-color-pink" style="width: 105rpx"></view>
+                <view class="new-ff-tc-skeleton h-22" style="width: 440rpx; margin-bottom: 10rpx"></view>
+                <view class="new-ff-tc-skeleton h-22" style="width: 440rpx; margin-bottom: 10rpx"></view>
+                <view class="new-ff-tc-skeleton h-22" style="width: 224rpx"></view>
+                <view class="ff-seat-4 ff-color-green" style="width: 100rpx"></view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="notice">
+    <view class="new-tc-skeleton color-pink" style="height: 68rpx"></view>
+</template>
+<template name="trip-skeleton">
+    <view class="new-trip-content flex">
+        <view class="new-tc-skeleton {{name=='FFTrip'?'trip1':'trip-1'}}" style="width: 36rpx" wx:if="{{name!='TTSameTrip'}}"></view>
+        <view class="left" style="width: 118rpx">
+            <view class="top new-tc-skeleton"></view>
+            <view class="bottom new-tc-skeleton"></view>
+        </view>
+        <view class="center new-tc-skeleton" style="width: 160rpx"></view>
+        <view class="right" style="width: 118rpx">
+            <view class="top new-tc-skeleton"></view>
+            <view class="bottom new-tc-skeleton"></view>
+        </view>
+    </view>
+</template>

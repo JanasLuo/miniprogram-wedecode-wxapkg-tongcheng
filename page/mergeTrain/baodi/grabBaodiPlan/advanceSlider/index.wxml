@@ -1,0 +1,26 @@
+<view class="combo-main">
+    <view class="combo-list flex-box" id="list">
+        <view class="flex1 combo-item" wx:for="{{advanceList}}" wx:key="index">
+            <view class="citem-title">{{item.productName}}</view>
+            <view class="citem-tip" wx:if="{{grabFitRule&&item.extendInfo&&item.extendInfo.configTextList}}">{{item.extendInfo.configTextList.supportSubtitle}}</view>
+            <view class="citem-tip" wx:elif="{{item.salePrice!=0&&item.extendInfo}}">{{item.extendInfo.speedFrequency}}次/分</view>
+            <view class="citem-tip" wx:else>排队购票</view>
+            <view class="citem-icon"></view>
+        </view>
+    </view>
+    <view class="slider flex-box" id="slider">
+        <view bindtap="touchSliderEv" class="slider-start flex1" data-type="left">
+            <view class="take-place"></view>
+        </view>
+        <view catchtap="touchSliderEv" class="slider-track" data-type="track" id="track" style="width:{{trackWidth}}px">
+            <view class="slider-track-bg"></view>
+            <view class="slider-progress {{closeAnim?'':'ani'}}" style="width:{{progressWidth}}px">
+                <view class="slider-progress-bg"></view>
+                <view catchtouchcancel="touchEndEv" catchtouchend="touchEndEv" catchtouchmove="touchMoveEv" catchtouchstart="touchStartEv" class="slider-handle"></view>
+            </view>
+        </view>
+        <view bindtap="touchSliderEv" class="slider-end flex1" data-type="right">
+            <view class="take-place"></view>
+        </view>
+    </view>
+</view>

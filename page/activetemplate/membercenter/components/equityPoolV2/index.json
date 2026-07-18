@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"coupon":"./coupon/coupon","recommend":"./recommend/recommend","messagebox":"/page/home/subPackages/finger/components/messagebox/messagebox","ai-news-footprints":"/page/home/news/components/ai-news-footprints/ai-news-footprints"},"componentPlaceholder":{"messagebox":"view","ai-news-footprints":"view"},"renderer":"skyline"}

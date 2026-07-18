@@ -1,0 +1,20 @@
+<popMask id="pList">
+    <view class="del-tip flex-box v-flex-center" slot="head">
+        <view class="del-tip-icon"></view>
+        <view>您的12306乘客数量已满，<text>删除部分乘客</text>后可继续添加</view>
+    </view>
+    <view class="passen-list">
+        <view bindtap="checkItem" class="item thin-border-top flex-box v-flex-center" data-index="{{index}}" wx:for="{{list}}" wx:key="idx">
+            <view class="flex1">
+                <view class="flex-box v-flex-center">
+                    <view class="pname">{{item.passengerName}}</view>
+                    <view class="item-tag" wx:if="{{item.isOwner}}">本人</view>
+                </view>
+                <view class="certno">
+                    <text style="padding-right:16rpx">{{item.showCtype}}</text>{{item.cardNoEn}}</view>
+            </view>
+            <view class="p-warn" wx:if="{{item.showStatus}}">{{item.showStatus}}</view>
+            <view class="train-radio {{item.isOwner?'disabled1':''}} {{index==checkedIndex?'checked':''}}"></view>
+        </view>
+    </view>
+</popMask>

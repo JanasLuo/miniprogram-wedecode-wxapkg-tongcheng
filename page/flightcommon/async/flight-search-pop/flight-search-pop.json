@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"sis-popup":"/page/flightcommon/async/sky/siskin/popup/index","passenger":"/page/home/subPackages/finger/components/passenger/index"},"componentPlaceholder":{"passenger":"view"},"renderer":"skyline"}

@@ -1,0 +1,37 @@
+<view class="pre-book {{listUIAB&&'uiv1'}}">
+    <view class="pre-book-inner">
+        <block wx:if="{{preOrder}}">
+            <view class="pre-book-box">
+                <view class="pre-book-head">
+                    <view class="pre-book-title">{{timeData.differTime?'您的预填写订单 距开售还有':'您的预填写订单已开售 快去看看吧'}}</view>
+                    <view class="pre-time-count" hidden="{{!timeData.differTime}}">
+                        <block wx:if="{{!timeData.isLess10Minute}}">
+                            <view class="time-box" hidden="{{timeData.day=='00'}}">{{timeData.day}}</view>
+                            <view class="time-sp" hidden="{{timeData.day=='00'}}">天</view>
+                            <view class="time-box">{{timeData.hour}}</view>
+                            <view class="time-sp">时</view>
+                        </block>
+                        <view class="time-box">{{timeData.minute}}</view>
+                        <view class="time-sp">分</view>
+                        <block wx:if="{{timeData.isLess10Minute}}">
+                            <view class="time-box">{{timeData.second}}</view>
+                            <view class="time-sp">秒</view>
+                        </block>
+                    </view>
+                </view>
+                <view class="pre-book-sub">{{sub}}</view>
+            </view>
+            <view bindtap="goOrderDetail" class="pre-book-btn thin-border-all">{{timeData.differTime&&timeData.isLess10Minute?'去秒杀':'查看'}}</view>
+        </block>
+        <block wx:else>
+            <view class="pre-book-box">
+                <view class="pre-book-head">
+                    <view class="icon-pre-book"></view>
+                    <view catch:tap="showPreBookTip" class="icon-1th icon-explain"></view>
+                </view>
+                <view class="pre-book-sub">开售后来访小程序自动秒杀，无需拼手速</view>
+            </view>
+            <view bindtap="goPreBookList" class="pre-book-btn thin-border-all">去填写</view>
+        </block>
+    </view>
+</view>

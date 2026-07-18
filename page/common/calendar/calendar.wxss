@@ -1,0 +1,747 @@
+.calendar-container,page {
+    display: flex;
+    flex-direction: column;
+    width: 100%
+}
+
+.calendar-container {
+    background: #fff;
+    box-sizing: border-box;
+    flex: 1;
+    height: 100%;
+    padding: 0 0 20px;
+    position: relative
+}
+
+.header {
+    left: 0;
+    position: relative;
+    top: 0;
+    width: 100%;
+    z-index: 100
+}
+
+.tips-message {
+    background-color: #ffe8a1;
+    color: #9a7126;
+    font-size: 24rpx;
+    height: 35px;
+    line-height: 35px;
+    overflow: hidden;
+    padding-left: 33px;
+    position: relative
+}
+
+.message-icon {
+    background-image: url(https://file.40017.cn/touchweixinqq/olderversion/icon_message.png);
+    background-size: 100% 100%;
+    height: 28rpx;
+    left: 10px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28rpx;
+    z-index: 10
+}
+
+.calendar-scroll {
+    box-sizing: border-box;
+    height: auto
+}
+
+.calendar-scroll-hotel {
+    padding: 28px 0 50px
+}
+
+.calendar-scroll-more {
+    padding-top: 63px
+}
+
+.calendar-scroll-more-b .month-wrapper:last-child {
+    padding-bottom: 60px
+}
+
+.month-wrapper {
+    margin-top: 5px;
+    padding: 0 2px
+}
+
+.week-title {
+    align-items: center;
+    background: #f7f7f7;
+    color: #333;
+    display: flex;
+    height: 28px;
+    justify-content: center;
+    width: 100%
+}
+
+.week-title .weekday {
+    flex: 1;
+    line-height: 28px
+}
+
+.month-title {
+    color: #000;
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 15px 0 10px
+}
+
+.month-line {
+    -webkit-box-pack: center;
+    height: 114rpx;
+    justify-content: center;
+    margin-bottom: 10rpx;
+    position: relative;
+    z-index: 10
+}
+
+.month-week {
+    height: 40px
+}
+
+.weekday {
+    color: #333;
+    font-size: 14px;
+    line-height: 40px;
+    text-align: center;
+    width: 14.28%
+}
+
+.month-container {
+    position: relative
+}
+
+.lunars-container .month-line {
+    height: 132rpx
+}
+
+.lunars-container .day-item {
+    height: 68px
+}
+
+.days {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    align-items: center;
+    box-sizing: border-box;
+    flex-direction: column;
+    font-size: 14px;
+    justify-content: center;
+    padding: 5px 0;
+    position: relative;
+    width: 14.28%
+}
+
+.day-zindex {
+    z-index: 5
+}
+
+.day-item {
+    color: #333;
+    font-weight: 700;
+    height: 50px;
+    line-height: 50px;
+    width: 100%
+}
+
+.selectMiddle .day-item {
+    color: #1fba22
+}
+
+.day-color,.weekday-color {
+    color: #09bb07
+}
+
+.day-disable {
+    color: #999!important
+}
+
+.day-current .day-disable,.day-current2 .day-disable {
+    color: #fff!important
+}
+
+.day-holiday,.day-workday {
+    font-size: 9px;
+    height: 12px;
+    line-height: 12px;
+    position: absolute;
+    right: 1px;
+    top: -1px
+}
+
+.day-top {
+    font-size: 10px;
+    line-height: 1;
+    position: absolute;
+    right: 0;
+    top: 3px;
+    width: 100%
+}
+
+.day-top-disable {
+    color: #b2b2b2
+}
+
+.day-active .day-top,.day-current .day-top,.day-current2 .day-top {
+    color: #fff
+}
+
+.day-bottomTxt {
+    bottom: 4px;
+    color: #09bb07;
+    font-size: 10px;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.lunars {
+    bottom: 21px;
+    color: #333
+}
+
+.lunars.weekday-color {
+    color: #09bb07
+}
+
+.lunars.day-color-white {
+    color: #fff
+}
+
+.day-today {
+    background-color: #e7e7e7;
+    border-radius: 2px;
+    font-size: 14px
+}
+
+.day-item-box {
+    border-radius: 8rpx;
+    line-height: 1;
+    margin: 0;
+    position: relative;
+    width: 100%
+}
+
+.day-active,.day-current,.day-current2 {
+    background-color: #22ba66;
+    border-radius: 8rpx;
+    color: #fff;
+    font-size: 16px
+}
+
+.day-current .day-item,.day-current2 .day-item {
+    color: #fff
+}
+
+.flight_backD {
+    background: #ff8c66
+}
+
+.left-acitve {
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 0
+}
+
+.right-active {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 5px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 5px
+}
+
+.selectMiddle {
+    background-color: #d2f1d3;
+    border-radius: 0;
+    color: #1fba22
+}
+
+.flightselectM {
+    background-color: #f5f5f5;
+    border-radius: 0
+}
+
+.day-current .day-bottomTxt,.day-current2 .day-bottomTxt {
+    color: #fff
+}
+
+.flight-tips {
+    background: rgba(0,0,0,.6);
+    border-radius: 3px;
+    color: #fff;
+    font-size: 10px;
+    line-height: 10px;
+    padding: 3px;
+    position: absolute;
+    right: 70%;
+    top: -10px;
+    white-space: nowrap;
+    z-index: 9
+}
+
+.tips-right {
+    left: 70%;
+    right: auto
+}
+
+.flight-tips:after {
+    border: 4px solid transparent;
+    border-top-color: rgba(0,0,0,.6);
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 100%;
+    -webkit-transform: skewX(50deg);
+    transform: skewX(50deg)
+}
+
+.tips-right:after {
+    left: 0;
+    right: auto;
+    -webkit-transform: skewX(-50deg);
+    transform: skewX(-50deg)
+}
+
+.recent-day {
+    bottom: 4px;
+    color: #09bb07;
+    font-size: 10px;
+    left: 0;
+    line-height: 12px;
+    position: absolute;
+    width: 100%
+}
+
+.day-active-disable,.day-current-disable,.day-today-disable {
+    color: #09bb07;
+    font-size: 14px
+}
+
+.day-active-disable .red,.day-current-disable .red,.day-today-disable .red {
+    color: #b2b2b2
+}
+
+.day-color-white,.day-holiday-white,.day-recent-white,.flight-choose {
+    color: #fff
+}
+
+.totast-tips {
+    background: rgba(0,0,0,.6);
+    border-radius: 5px;
+    bottom: 100px;
+    color: #fff;
+    font-size: 14px;
+    left: 50%;
+    line-height: 20px;
+    padding: 10px 15px;
+    position: absolute;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 10
+}
+
+.totast-bottom {
+    bottom: 42px
+}
+
+.day-active .prices {
+    color: #fff
+}
+
+.prices {
+    color: #999
+}
+
+.red {
+    color: red
+}
+
+.orange {
+    color: #ff7200
+}
+
+.ship-red {
+    color: #ff5346
+}
+
+.light-red {
+    color: #e98591
+}
+
+.ship-dark {
+    color: #333
+}
+
+.month-bg {
+    color: #f3faf5;
+    font-size: 350rpx;
+    font-weight: 700;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 0
+}
+
+.btn_train_tips {
+    border: 1px solid #ff5346;
+    border-radius: 40rpx;
+    box-sizing: initial;
+    color: #ff5346;
+    font-size: 24rpx;
+    line-height: 40rpx;
+    padding: 0 15rpx;
+    position: absolute;
+    right: 20rpx;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.train_dialog {
+    height: 100%;
+    width: 100%
+}
+
+.td_layer,.train_dialog {
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 100
+}
+
+.td_layer {
+    background: rgba(0,0,0,.6);
+    bottom: 0;
+    right: 0
+}
+
+.td_content {
+    background: url(https://file.40017.cn/touchweixinqq/weixin/home_tcyl/img/train/train_calendar_tips_bg_2.png);
+    background-size: 100% 100%;
+    height: 596rpx;
+    left: 50%;
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 560rpx;
+    z-index: 101
+}
+
+.td_h2 {
+    color: #fff;
+    font-size: 40rpx;
+    line-height: 1;
+    padding: 200rpx 0 30rpx
+}
+
+.td_seat {
+    height: 30rpx
+}
+
+.td_info {
+    background: url(https://file.40017.cn/touchweixinqq/weixin/home_tcyl/img/train/train_calendar_tips_bg_quan.png);
+    background-size: 100% 100%;
+    display: flex;
+    height: 134rpx;
+    left: 50%;
+    margin: 0;
+    position: relative;
+    transform: translateX(-50%);
+    width: 450rpx
+}
+
+.td_info,.td_info_left {
+    align-items: center;
+    flex-direction: row
+}
+
+.td_info_left {
+    justify-content: center;
+    width: 32.4%
+}
+
+.td_info_right {
+    color: #333;
+    font-size: 36rpx;
+    line-height: 1.4;
+    max-height: 2.8em;
+    overflow: hidden;
+    padding: 0 10px;
+    width: 67.6%
+}
+
+.td_info_yen {
+    color: #f11d45;
+    font-size: 30rpx
+}
+
+.td_info_price {
+    font-size: 50rpx
+}
+
+.td_btn,.td_info_price {
+    color: #f11d45;
+    font-weight: 700
+}
+
+.td_btn {
+    background: #ffd054;
+    border-radius: 90rpx;
+    bottom: 50rpx;
+    font-size: 48rpx;
+    height: 90rpx;
+    left: 50%;
+    line-height: 90rpx;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 450rpx
+}
+
+.td_content_2 .td_btn,.td_content_3 .td_btn {
+    bottom: -120rpx
+}
+
+.td_content_3 .td_h2 {
+    display: none
+}
+
+.td_content_3 .td_info_box {
+    bottom: 0;
+    height: 400rpx;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    right: 0
+}
+
+.day-item.hotellessen {
+    font-size: 24rpx
+}
+
+.footer {
+    background: #fff;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    z-index: 100
+}
+
+.footer-txt {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 60rpx;
+    text-align: center
+}
+
+.footer-txt,.footerWhite {
+    height: 60rpx
+}
+
+.isPhoneX {
+    height: 100rpx
+}
+
+.oldVersion .message-icon {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.oldVersion .tips-message {
+    font-size: 36rpx
+}
+
+.oldVersion .tips-message wx-text {
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.oldVersion .week-title {
+    height: 50px
+}
+
+.oldVersion .week-title .weekday {
+    line-height: 50px
+}
+
+.oldVersion .weekday {
+    font-size: 19px
+}
+
+.oldVersion .day-item {
+    height: 65px;
+    line-height: 65px
+}
+
+.oldVersion .month-title {
+    font-size: 19px;
+    padding: 25px 0 15px
+}
+
+.oldVersion .days {
+    font-size: 22px
+}
+
+.oldVersion .day-today {
+    font-size: 18px
+}
+
+.oldVersion .day-active,.oldVersion .day-current,.oldVersion .day-current2 {
+    font-size: 22px
+}
+
+.oldVersion .month-line {
+    height: 134rpx
+}
+
+.oldVersion .day-bottomTxt,.oldVersion .day-top {
+    font-size: 13px
+}
+
+.oldVersion .lunars {
+    display: none
+}
+
+.day_red_dot {
+    background: #ff5346;
+    border-radius: 100%;
+    height: 6px;
+    left: 50%;
+    margin-left: 30rpx;
+    position: absolute;
+    top: 5px;
+    transform: translate(-50%,0);
+    width: 6px
+}
+
+.day_red_dot_3 {
+    margin-left: 40rpx
+}
+
+.day-current .day_red_dot,.day-current2 .day_red_dot {
+    background: #fff
+}
+
+.nh_day_box {
+    border-bottom: 1px solid #e4e4e4;
+    margin: 0 30rpx;
+    padding: 20rpx 0 40rpx
+}
+
+.nh_day {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 14px;
+    line-height: 20px
+}
+
+.nh_dot {
+    background: #ff5346;
+    border-radius: 100%;
+    flex: none;
+    height: 6px;
+    width: 6px
+}
+
+.nh_title {
+    flex: none;
+    margin: 0 5px
+}
+
+.nh_cname {
+    margin-right: 5px
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.iflight-direct {
+    align-items: center;
+    display: flex;
+    margin: 0 30rpx 20rpx
+}
+
+.iflight-direct .direct-title {
+    color: #333;
+    font-size: 24rpx;
+    margin-right: 10rpx;
+    margin-top: 10rpx
+}
+
+.iflight-direct .direct-switch-view {
+    align-items: center;
+    display: flex
+}
+
+.iflight-direct .direct-switch {
+    height: 50rpx;
+    transform: scale(.8);
+    width: 82rpx
+}
+
+.flight-tab-list {
+    display: flex;
+    justify-content: center
+}
+
+.flight-tab-item {
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+.tab-right {
+    margin-right: 60rpx
+}
+
+.flight-tab-item .tab-name {
+    color: #666;
+    font-size: 32rpx
+}
+
+.flight-tab-item .tab-name-active {
+    color: #000;
+    font-size: 32rpx
+}
+
+.tab-line {
+    background-color: #22ba66;
+    border-radius: 2rpx;
+    height: 4rpx;
+    width: 48rpx
+}
+
+.discount-red {
+    background: #fff2f1;
+    border-radius: 4rpx;
+    color: #ff5346;
+    height: 26rpx;
+    left: 50%;
+    line-height: 26rpx;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    width: 80rpx
+}
+
+.day-active .discount-red {
+    background: 0 0;
+    color: #fff
+}
+
+@media only screen and (max-width:321px) {
+    .discount-red {
+        font-size: 8px
+    }
+}

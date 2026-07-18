@@ -1,0 +1,15 @@
+var filters = ({
+  carNumSplit: (function(r) {
+    var s = r.substring(0, 2);
+    var i = r.substring(2);
+    var t = [s, i];
+    return (t)
+  }),
+  sliceLs: (function(r, s, i) {
+    return (r && r.length > 0 ? r.slice(s, i) : [])
+  }),
+});
+module.exports = ({
+  sliceLs: filters.sliceLs,
+  carNumSplit: filters.carNumSplit,
+});

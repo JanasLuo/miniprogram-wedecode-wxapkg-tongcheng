@@ -1,0 +1,30 @@
+<template name="footer">
+    <view style="height: {{FH}}px"></view>
+    <view catchtouchmove="TM" class="{{FH?name=='AS'?'fd-as-e':'fd-dl-h':''}}" id="FT" style="{{name=='AS'?'background: #FFFFFF;':''}}{{footerStyle}}">
+        <view style="height: 48rpx" wx:if="{{name=='DL'}}"></view>
+        <block wx:if="{{confirmText||cancelText}}">
+            <view class="fd-dl-c" wx:if="{{buttonType=='default'&&name=='DL'}}">
+                <view bind:tap="cancel" class="fd-dl-b {{confirmText?'':'fd-dl-g'}}" hoverClass="fd-dl-b_active" style="width: {{confirmText?'50%':'100%'}};border-right: {{confirmText?'solid 1rpx #F0F0F0':'solid 1rpx transparent'}};{{cancelStyle}}" wx:if="{{cancelText}}">
+                    <slot name="cancel" wx:if="{{cancelText=='slot'}}"></slot>
+                    <rich-text nodes="{{cancelText}}" wx:else></rich-text>
+                </view>
+                <view bind:tap="confirm" class="fd-dl_b {{cancelText?'':'fd-dl-g'}}" hoverClass="fd-dl_b_active" style="width: {{cancelText?'50%':'100%'}};color: #06C584;font-weight: 600;{{confirmStyle}}" wx:if="{{confirmText}}">
+                    <slot name="confirm" wx:if="{{confirmText=='slot'}}"></slot>
+                    <rich-text nodes="{{confirmText}}" wx:else></rich-text>
+                </view>
+            </view>
+            <view class="{{name=='AS'?'fd-as-d':'fd_dl_c'}}" wx:else>
+                <fd-button bind:tap="cancel" disabled="{{cancelDisabled}}" extendStyle="{{cancelStyle}}" plain="{{plain}}" style="width: {{confirmText?'50%':'100%'}};margin-right: {{confirmText?'32rpx':'0'}}" wx:if="{{cancelText}}">
+                    <slot name="cancel" wx:if="{{cancelText=='slot'}}"></slot>
+                    <rich-text nodes="{{cancelText}}" wx:else></rich-text>
+                </fd-button>
+                <fd-button bind:tap="confirm" disabled="{{confirmDisabled}}" extendStyle="{{confirmStyle}}" style="width: {{cancelText?'50%':'100%'}}" type="primary" wx:if="{{confirmText}}">
+                    <slot name="confirm" wx:if="{{confirmText=='slot'}}"></slot>
+                    <rich-text nodes="{{confirmText}}" wx:else></rich-text>
+                </fd-button>
+            </view>
+        </block>
+        <slot name="footer" wx:else></slot>
+        <view class="fd-IX" wx:if="{{IX&&name=='AS'}}"></view>
+    </view>
+</template>

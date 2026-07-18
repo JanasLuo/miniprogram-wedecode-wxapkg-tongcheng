@@ -1,0 +1,28 @@
+<popMask id="mask">
+    <view class="mask-container{{currentData.showBtn?' has-btn':''}}">
+        <view wx:if="{{type==='yanwuxian'}}"></view>
+        <view class="sku-info" wx:if="{{currentData.categoryType=='9011'&&currentData.extendInfo&&currentData.extendInfo.compensateNotice}}">
+            <rich-text nodes="{{currentData.extendInfo.compensateNotice}}" wx:if="{{currentData.extendInfo.compensateNotice}}"></rich-text>
+            <convertHtml html="{{currentData.extendInfo.compensateNoticeUrl}}" wx:if="{{currentData.extendInfo.compensateNoticeUrl}}"></convertHtml>
+        </view>
+        <block wx:else>
+            <parseHtml html="{{content}}" wx:if="{{type==='default'}}"></parseHtml>
+        </block>
+        <view class="safe-area"></view>
+        <view class="u-foot" wx:if="{{currentData.showBtn}}">
+            <view class="ins-btn-wrap" wx:if="{{currentData.pos=='3'}}">
+                <view catchtap="selectCancel" class="ins-cancel-btn">{{currentData.cancelBtnText||'暂不需要'}}</view>
+                <view catchtap="selectConfirm" class="ins-custom-btn ins-custom-ffbtn">
+                    <view class="ff-price">+¥{{currentData.salePrice}}/{{currentData.unit}}</view>
+                    <view class="ff-btn">{{currentData.sureBtnText||'继续支付'}}</view>
+                </view>
+            </view>
+            <block wx:else>
+                <view catchtap="selectAdditional" class="foot-btn-1" data-checked="1" wx:if="{{currentData.checked=='0'}}">{{currentData.sureBtnText||'立即选择'}}</view>
+                <view catchtap="selectAdditional" class="foot-btn-2" data-checked="0" wx:if="{{currentData.checked=='1'}}">{{currentData.cancelBtnText||'取消选择'}}</view>
+                <view catchtap="selectCancel" class="foot-btn-1" data-checked="1" wx:if="{{currentData.checked=='2'}}">{{currentData.sureBtnText||'知道了'}}</view>
+            </block>
+            <view class="safe-area"></view>
+        </view>
+    </view>
+</popMask>

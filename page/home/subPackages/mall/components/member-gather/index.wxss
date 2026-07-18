@@ -1,0 +1,54 @@
+.page {
+    background: #f0f2f5;
+    min-height: 100vh;
+    overflow: hidden
+}
+
+.top_bg {
+    background: linear-gradient(90deg,#fffdeb,#ffedf3);
+    height: 582rpx;
+    top: 0;
+    z-index: 2
+}
+
+.top_bg,.top_bg_bt {
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.top_bg_bt {
+    background: linear-gradient(180deg,rgba(240,242,245,0),#f0f2f5);
+    bottom: 0;
+    height: 200rpx
+}
+
+.page_content {
+    overflow: hidden;
+    position: relative;
+    z-index: 10
+}
+
+.logo_box {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.logo {
+    display: block;
+    height: 40rpx;
+    margin: 0 auto;
+    width: 231rpx
+}
+
+.entry_1 {
+    height: 114rpx
+}
+
+.entry_2 {
+    height: 0;
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom)
+}

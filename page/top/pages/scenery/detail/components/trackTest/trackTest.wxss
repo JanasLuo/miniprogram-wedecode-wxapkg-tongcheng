@@ -1,0 +1,23 @@
+.track-type {
+    margin: 50rpx 0
+}
+
+.track-swipe {
+    background: #acc3e3;
+    width: 100%
+}
+
+.list {
+    display: flex;
+    overflow: auto;
+    width: 100%
+}
+
+.item {
+    flex-shrink: 0;
+    width: 200rpx
+}
+
+.item+.item {
+    margin-left: 20rpx
+}

@@ -1,0 +1,42 @@
+<view wx:if="{{coupon}}">
+    <view class="{{usedType?'coupon-item':'coupon-item-unused'}}" style="width: 690rpx; height: 150rpx; margin-inline: auto; margin-bottom: 20rpx; box-sizing: border-box">
+        <view class="flex-center-between" style="position: relative; width: 100%; height: 100%; box-sizing: border-box; border-radius: 20rpx; background-color: {{usedType?'#FFFAF9':'#F6F6F6'}}">
+            <image src="{{coupon.extendData.cornerImg}}" style="width: 70rpx; height: 36rpx; position: absolute; left: 0; top: 0" wx:if="{{coupon.extendData&&coupon.extendData.cornerImg}}"></image>
+            <view class="flex-none" style="width: 170rpx">
+                <view style="font-size: 30rpx; line-height: 1; color: #FF512E; display: flex; justify-content: center" wx:if="{{coupon.promotionTypeId===21111}}">随机金额</view>
+                <block wx:else>
+                    <view style="height: 60rpx; display: flex; justify-content: center; align-items: baseline; color: {{usedType?'#FF512E':'#999'}}">
+                        <text class="font-tc-currency priceFontSize" style="line-height: 60rpx; font-size: {{fontSize.priceFontSize(coupon.reduceAmount)}}">{{coupon.reduceAmount}}</text>
+                        <text style="font-size: 30rpx; line-height: 1; margin-left: 2rpx">元</text>
+                    </view>
+                    <view class="flex-center" style="font-size: 20rpx; line-height: 22rpx; margin-top: 3rpx; color: {{usedType?'#FF704F':'#999'}}" wx:if="{{coupon.leftAmount||coupon.leftAmount===0}}">{{coupon.leftAmount===0?'无门槛':'满'+coupon.leftAmount+'可用'}}</view>
+                </block>
+            </view>
+            <view style="height: 120rpx; display: flex; flex: 1">
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/couponpop_item_line_{{usedType?'light':'dark'}}.png" style="width: 2rpx; height: 200%; flex: none;transform: scale(0.5);transform-origin: 0 0"></image>
+                <view class="flex-1 flex-center-between">
+                    <view class="flex-1" style="padding-left: 30rpx; color: #999; font-size: 22rpx; line-height: 31rpx; {{usedType?'':'padding-right: 30px;'}}">
+                        <view style="color: {{usedType?'#111':'#999'}}; font-size: 28rpx; font-weight: 500; line-height: 39rpx; margin-bottom: 3rpx; display: flex; align-items: center">
+                            <text class="text-overflow" wx:if="{{coupon.title}}">{{coupon.title}}</text>
+                            <text class="text-overflow" wx:if="{{coupon.name}}">{{coupon.name}}</text>
+                            <view class="flex-none" style="background-color: {{usedType?'#FFE7E3':'#E7E7E7'}}; color: {{usedType?'#FF704F':'#999'}}; display: flex; justify-content: center; align-items: center; height: 26rpx; padding-left: 8rpx; padding-right: 8rpx; font-size: 20rpx; line-height: 1; margin-left: 5rpx; border-radius: 4rpx; font-weight: 600" wx:if="{{coupon.redPackageDiscount}}">{{coupon.redPackageDiscount}}</view>
+                        </view>
+                        <view class="text-overflow" style="margin-bottom: 2rpx">{{coupon.subTitle}}</view>
+                        <view class="text-overflow" wx:if="{{coupon.desc}}">{{coupon.desc}}</view>
+                        <block wx:else>
+                            <view bind:tap="showCouponDescribe" data-track="{{({type:'查看使用说明',coupon:coupon})}}" mark:trackId="{{100473}}" style="display: flex; align-items: center" wx:if="{{usedType&&coupon.extendDesc}}">
+                                <text class="text-overflow">{{coupon.extendDesc}}</text>
+                                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_coupon_item_arrow.png" style="flex: none; height: 10rpx; width: 18rpx; margin-left: 6rpx; transform: {{isHideDescribe?'rotate(180deg)':'rotate(0)'}}"></image>
+                            </view>
+                            <view class="text-overflow" style="color: #111" wx:else>{{coupon.reasonDesc}}</view>
+                        </block>
+                    </view>
+                    <image bind:tap="onCheck" class="flex-none" data-coupon="{{coupon}}" data-track="{{({type:'更换优惠',coupon:coupon})}}" mark:trackId="{{100473}}" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_discount_{{coupon.selectChoice===2?'un':''}}checked.png" style="width: 36rpx; height: 36rpx; padding: 30rpx; {{coupon.selectChoice===3?'opacity: .3;':''}}" wx:if="{{usedType}}"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view style="font-size: 24rpx; color: #999; line-height: 36rpx; margin-left: 40rpx; margin-right: 40rpx; padding-top: 4rpx; padding-bottom: 24rpx; box-sizing: border-box; white-space: pre-wrap; display: {{isHideDescribe?'block':'none'}}">{{coupon.detailInfo}}</view>
+</view>
+
+<wxs module="fontSize" src="../../../../../page/top/pages/scenery/order/components/couponItem/index.wxs"/>

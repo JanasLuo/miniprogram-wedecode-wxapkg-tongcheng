@@ -1,0 +1,15 @@
+<view class="notice" wx:if="{{show}}">
+    <view catchtouchmove="preventTouchMove" class="mask-layer"></view>
+    <view catchtouchmove="preventTouchMove" class="notice-content">
+        <view bindtap="onCloseBtn" class="notice-close">×</view>
+        <view class="notice-title">重要通知</view>
+        <view class="notice-cell">
+            <text>1.在同程旅行小程序观看短剧可以赚里程哦~</text>
+            <text>2.同程小程序将获取你进入”短剧”小程序的短剧观看记录,用于计算赚得的里程数。</text>
+        </view>
+        <view class="notice-btns">
+            <view bindtap="onCancel" class="notice-btn-cancel">我再想想</view>
+            <view bindtap="onConfirm" class="notice-btn">我已知悉</view>
+        </view>
+    </view>
+</view>

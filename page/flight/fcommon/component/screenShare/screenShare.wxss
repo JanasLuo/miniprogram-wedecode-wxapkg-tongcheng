@@ -1,0 +1,316 @@
+.org {
+    color: #f63
+}
+
+.org-n {
+    color: #ff6a39
+}
+
+.green {
+    color: #19c580
+}
+
+.green-n {
+    color: #06c584
+}
+
+.dark-blue {
+    color: #2f4b66
+}
+
+.color-3 {
+    color: #333
+}
+
+.color-6 {
+    color: #666
+}
+
+.color-9 {
+    color: #999
+}
+
+.color-c {
+    color: #ccc
+}
+
+.color-fff {
+    color: #fff
+}
+
+.font-bold {
+    font-weight: 600
+}
+
+.font-normal {
+    font-weight: 400
+}
+
+.flex {
+    display: flex
+}
+
+.flex-center {
+    justify-content: center
+}
+
+.align-center,.flex-center {
+    align-items: center;
+    display: flex
+}
+
+.just-center {
+    display: flex;
+    justify-content: center
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column
+}
+
+.border-all,.border-bottom,.border-left,.border-top {
+    position: relative
+}
+
+.border-all::after {
+    border: 1px solid #dedede;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: left top;
+    width: 200%;
+    z-index: 1
+}
+
+.border-top::before {
+    border-top: 2rpx solid #dedede;
+    top: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 0
+}
+
+.border-bottom::after,.border-top::before {
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.border-bottom::after {
+    border-bottom: 2rpx solid #dedede;
+    bottom: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 100%
+}
+
+.border-left::before {
+    border-left: 2rpx solid #dedede;
+    bottom: 0;
+    content: " ";
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scaleX(.5);
+    transform-origin: 0 0;
+    width: 2rpx
+}
+
+.lh-1 {
+    line-height: 1
+}
+
+.font18 {
+    font-size: 18rpx
+}
+
+.font20 {
+    font-size: 20rpx
+}
+
+.font22 {
+    font-size: 22rpx
+}
+
+.font24 {
+    font-size: 24rpx
+}
+
+.font26 {
+    font-size: 26rpx
+}
+
+.font28 {
+    font-size: 28rpx
+}
+
+.font30 {
+    font-size: 30rpx
+}
+
+.font32 {
+    font-size: 32rpx
+}
+
+.font34 {
+    font-size: 34rpx
+}
+
+.font36 {
+    font-size: 36rpx
+}
+
+.font38 {
+    font-size: 38rpx
+}
+
+.font40 {
+    font-size: 40rpx
+}
+
+.font42 {
+    font-size: 42rpx
+}
+
+.font48 {
+    font-size: 48rpx
+}
+
+.font52 {
+    font-size: 52rpx
+}
+
+.font60 {
+    font-size: 60rpx
+}
+
+.invisible {
+    visibility: hidden
+}
+
+.overflow {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.aux-line-through {
+    text-decoration: line-through solid #999
+}
+
+.overflow-lc2 {
+    -webkit-line-clamp: 2;
+    display: -webkit-box
+}
+
+.of1,.overflow-lc2 {
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.of1 {
+    -webkit-line-clamp: 1;
+    display: -webkit-box!important
+}
+
+.m-left-auto {
+    margin-left: auto
+}
+
+.text-l {
+    text-align: left
+}
+
+.text-r {
+    text-align: right
+}
+
+.break-spaces {
+    white-space: break-spaces
+}
+
+.break-word {
+    word-wrap: break-word
+}
+
+.break-all {
+    word-break: break-all
+}
+
+.s-cs {
+    background: rgba(51,51,51,.8);
+    border-radius: 8rpx;
+    bottom: 460rpx;
+    padding: 16rpx 16rpx 0;
+    position: fixed;
+    right: 0;
+    width: 216rpx;
+    z-index: 999999
+}
+
+.s-cs .close-btn,.skyline {
+    position: absolute
+}
+
+.s-cs .close-btn {
+    background: url("https://file.40017.cn/assets/miniApp/book1/screen-close.png") no-repeat;
+    background-size: contain;
+    height: 48rpx;
+    right: 0;
+    top: 0;
+    width: 48rpx
+}
+
+.s-cs .img {
+    border-radius: 5rpx;
+    height: 180rpx;
+    width: 100%
+}
+
+.btn-con {
+    padding: 26rpx 0
+}
+
+.btn-con.double {
+    padding: 16rpx 0
+}
+
+.btn-con .btn {
+    background: #999;
+    background: hsla(0,0%,60%,.49);
+    border-radius: 4rpx;
+    color: #fff;
+    font-size: 26rpx;
+    height: 53rpx;
+    padding: 0 16rpx;
+    width: 100%
+}
+
+.btn-con .write {
+    height: 80rpx;
+    line-height: 32rpx;
+    margin-top: 16rpx
+}
+
+.btn-con .i {
+    flex-shrink: 0;
+    height: 32rpx;
+    margin-right: 12rpx;
+    width: 32rpx
+}
+
+.share .i {
+    background: url("https://file.40017.cn/assets/miniApp/book1/screen-share.png") no-repeat;
+    background-size: 32rpx 32rpx
+}
+
+.btn-con .write .i {
+    background: url("https://file.40017.cn/assets/miniApp/book2/b2-screen-write.png") no-repeat;
+    background-size: 32rpx 32rpx
+}

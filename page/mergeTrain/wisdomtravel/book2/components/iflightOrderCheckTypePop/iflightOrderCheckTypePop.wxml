@@ -1,0 +1,28 @@
+<view></view>
+<popMask class="risk-bg" id="iflightOrderCheckTypePop">
+    <view class="tips">*当前价格要求下单人数与搜索时设置的人数一致，请您确认出行乘客人数后，重新查询可订航班</view>
+    <view class="content">
+        <view class="person">
+            <view class="person-type iocn_adt">成人</view>
+            <view class="person-tips">12周岁及以上</view>
+            <view class="person-range">
+                <hxIcon bind:tap="onSub" class="ings-sub {{adtNum>0&&'ings-enable'}}" data-type="adt" name="delete"></hxIcon>
+                <view class="perosn-num">{{adtNum}}</view>
+                <hxIcon bind:tap="onAdd" class="ings-add {{chdNum+adtNum<9&&'ings-enable'}}" data-type="adt" name="add"></hxIcon>
+            </view>
+        </view>
+        <view class="person">
+            <view class="person-type iocn_chd">儿童</view>
+            <view class="person-tips">2-12周岁(不含)</view>
+            <view class="person-range">
+                <hxIcon bind:tap="onSub" class="ings-sub {{chdNum>0&&'ings-enable'}}" data-type="chd" name="delete"></hxIcon>
+                <view class="perosn-num">{{chdNum}}</view>
+                <hxIcon bind:tap="onAdd" class="ings-add {{chdNum/adtNum<2&&chdNum+adtNum<9&&'ings-enable'}}" data-type="chd" name="add"></hxIcon>
+            </view>
+        </view>
+    </view>
+    <view class="foot flex-box" slot="foot">
+        <view bind:tap="onCancel" class="flex1 popup-btn first-btn thin-border-all">再想想</view>
+        <view bind:tap="onBack" class="popup-btn flex1">查询可订航班</view>
+    </view>
+</popMask>

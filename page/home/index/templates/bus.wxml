@@ -1,0 +1,27 @@
+<import src="../train_bus_tpl.wxml"></import>
+<import src="./location_tips.wxml"></import>
+<view class="secondTab tc flex busSecondTab busSecondTab4">
+    <view bindtap="setBusActive" class="secondOpt bus_second_tab_{{item.busActive}} {{item.busActive===busActive&&isNew2025?'active':''}}" data-index="{{item.index}}" data-markinfo="{{tabMark[item.tabMark]}}" wx:if="{{!item.isHide}}" wx:for="{{busTabs}}">
+        <view class="secTab">
+            <text class="{{item.busActive===busActive?'active':''}}">{{item.name}}</text>
+            <block wx:if="{{tabMark[item.tabMark]}}">
+                <image class="second_tab_icon" mode="aspectFit" src="{{tabMark[item.tabMark].SubScriptUrl}}" wx:if="{{tabMark[item.tabMark].Subscript==4}}"></image>
+                <view class="second_topRed" wx:elif="{{tabMark[item.tabMark].Subscript==1}}"></view>
+            </block>
+        </view>
+    </view>
+    <view class="second_tab_line_box">
+        <view class="bottom-line-2 bottom-line-bus bus-line-select-{{busActive}}"></view>
+    </view>
+</view>
+<template is="tiploction" data="{{locationState:locationState,tipToLocation:'busToLocation',mt:'mt'}}" wx:if="{{busActive==0&&locationState!=1}}"></template>
+<block wx:if="{{busActive==0}}">
+    <template is="traffictpl" data="{{skin:skin,newHome:newHome,fCityHandler:'toBusStartCity',fCity:busStartCity.showName,setSwap:'bsetSwap',btnText:'汽车',tCityHandler:'toBusEndCity',tCity:busEndCity.showName,calHandler:'toBusCalendar',date:bshowDate,diff:bdiff,week:bweek,searchHandler:'bsetSearch',tab:2,rotate:rotate,busActive:busActive,busBargainimage:busBargainimage,busHBInfo:busHBInfo,busCouponBtn:busCouponBtn,move:busMove}}"></template>
+    <searchbtnhistory bindclick="clickBusSearchHistory" list="{{busSearchHistory.list}}" wx:if="{{busSearchHistory.list.length}}"></searchbtnhistory>
+</block>
+<block wx:elif="{{busActive==1}}">
+    <template is="traffictpl" data="{{skin:skin,newHome:newHome,fCityHandler:'sCityHandler',fCity:sfromPort||sfromCity,setSwap:'bsetSwap',btnText:'船',tCityHandler:'sCityHandler',tCity:stoPort||stoCity,calHandler:'scalendarHandler',date:sshowDate,diff:sdiff,week:sweek,searchHandler:'ssetSearch',tab:2,rotate:rotate,showdateBack:sshowBack,backcalHandler:'shipBackDate',backDate:sshowBackDate,backWeek:sBackweek,backdiff:sBackdiff,clearBackD:'clearsBackDate',active:2,busActive:busActive,shipHBInfo:shipHBInfo,linetip:linetip,move:busMove}}"></template>
+    <searchbtnhistory bindclick="clicShipSearchHistory" list="{{shipSearchHistory.list}}" wx:if="{{shipSearchHistory.list.length}}"></searchbtnhistory>
+</block>
+<busAirport active="{{active}}" busActive="{{busActive}}" busFlightActive="{{busFlightActive}}" isNew2025="{{isNew2025}}" skin="{{skin}}" wxrefid="{{busWxRefid}}" wx:if="{{busActive==3}}"></busAirport>
+<busTravel active="{{active}}" busActive="{{busActive}}" isNew2025="{{isNew2025}}" opt="{{bsData}}" skin="{{skin}}" wxrefid="{{busWxRefid}}" wx:if="{{busActive==4}}"></busTravel>

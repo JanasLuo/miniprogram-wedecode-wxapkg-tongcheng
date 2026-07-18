@@ -1,0 +1,32 @@
+<view class="card" wx:if="{{flightList&&flightList.length}}">
+    <view class="card_title">
+        <text>{{desc}}</text>
+        <image bindtap="bannerLink" class="rightadvert" src="{{banner.picurl}}" wx:if="{{banner.viewBanner}}"></image>
+    </view>
+    <view class="rcm_flight_wrap">
+        <view bindtap="flightLink" class="rcm_flight_item_container flight-item{{index}}" data-index="{{index+1}}" data-item="{{item}}" wx:for="{{flightList}}">
+            <view class="rcm_flight_item">
+                <view class="rcm_flight_item_left">
+                    <view class="rcm_flight_item_city">
+                        <text class="rcm_flight_item_cityname">{{item.extendData.startCityName}}</text>
+                        <view class="hotitem_arrow"></view>
+                        <text class="rcm_flight_item_cityname">{{item.extendData.endCityName}}</text>
+                    </view>
+                    <view class="rcm_flight_item_date">
+                        <text class="rcm_flight_item_date_text">{{item.extendData.startDateDesc}}</text>
+                        <text class="rcm_flight_item_date_text">{{item.extendData.weekTxt}}</text>
+                    </view>
+                </view>
+                <view class="rcm_flight_item_right">
+                    <view class="rcm_flight_item_price" wx:if="{{item.price}}">
+                        <text class="rcm_flight_item_yen">￥</text>
+                        <text class="rcm_flight_item_num">{{item.price}}</text>
+                    </view>
+                    <view class="rcm_flight_no_price" wx:else>
+                        <text>去预订</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

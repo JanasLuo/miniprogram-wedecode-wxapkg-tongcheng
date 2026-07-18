@@ -1,0 +1,11 @@
+<import src="../../template/passenger/passenger.wxml"></import>
+<template name="AV_PRICE_TIPS">
+    <view class="av-price-tips {{memberRightsData.show?'no-radius':''}}">
+        <view class="av-tips-l" wx:if="{{searchParams.an}}">已选“{{b1Wxs.getPassStr(searchParams.an,searchParams.cn,searchParams.baby)}}”</view>
+        <view class="av-tips-l" wx:elif="{{searchParams.takeChildOrBaby}}">已选“成人{{searchParams.takeChildOrBaby==1?'+儿童':searchParams.takeChildOrBaby==2?'+婴儿':'+儿童+婴儿'}}”</view>
+        <template is="passenger" data="{{passStr:b1Wxs.getPassengerCount(searchParams,tt),showPassengerTips:showPassengerTips}}" wx:if="{{tt==1&&abModel&&abModel.passengerAB}}"></template>
+        <view class="av-tips-r" wx:elif="{{!(abModel&&abModel.passengerAB)||tt!=1}}">{{b1Wxs.getPassengerCount(searchParams)}}</view>
+    </view>
+</template>
+
+<wxs module="b1Wxs" src="../../../page/flight/views/book1/book1.wxs"/>

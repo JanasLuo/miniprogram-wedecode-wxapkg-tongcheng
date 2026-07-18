@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"popup-base":"../../../../components/popup/base/base","priceCalendar":"../priceCalendar/priceCalendar","eventTrack":"../../../../components/eventTrack/eventTrack","dialog":"../../../../components/dialog/dialog","modal":"../../../../components/modal/modal"}}

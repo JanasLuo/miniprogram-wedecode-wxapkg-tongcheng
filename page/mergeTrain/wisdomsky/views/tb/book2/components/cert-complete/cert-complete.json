@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"fd-dialog":"/page/flightcommon/async/sky/siskin/dialog/index","hxIcon":"../../../../../components/icon/index","complete-input":"../complete-input/complete-input"},"componentPlaceholder":{"fd-dialog":"view"},"renderer":"skyline"}

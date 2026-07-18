@@ -1,0 +1,41 @@
+<view catchtouchmove="a" class="sign-popup" wx:if="{{isShowSignPopup}}">
+    <view bind:tap="closePopup" catchtouchmove="a" class="s-mask"></view>
+    <view class="s-container" wx:if="{{signWeekDate}}">
+        <image bind:tap="closePopup" class="s-close" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/x.png"></image>
+        <view class="s-title-wrap">
+            <view class="s-title" wx:if="{{totalMile}}">连续签到领<text class="s-mile">{{totalMile}}</text>
+                <text class="s-title-y">里程</text>
+                <image class="s-wave" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/wave.png"></image>
+            </view>
+            <view class="s-sub-title">里程可用于<text>下单抵扣</text>
+            </view>
+        </view>
+        <view class="sp-list-wrap">
+            <view class="{{index==6?'sp-list last':'sp-list'}}" data-item="{{item}}" style="{{item.isSigned&&!item.isToday?'opacity: 0.7;':'background: #fff;'}}" wx:for="{{signWeekDate.dateInfo}}" wx:key="index">
+                <view class="sp-cell last" wx:if="{{index==6}}">
+                    <view class="sp-mile-wrap">
+                        <image class="sp-more-icon" mode="widthFix" src="{{item.isSigned?'https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/more_gold_sign.png':'https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/more_gold_coin.png'}}"></image>
+                        <text class="sp-mile1">+{{item.mileage}}</text>
+                    </view>
+                    <text class="{{item.isSigned?'sp-sign-text1 today':'sp-sign-text1'}}">{{item.isSigned?'今日已签':'7天连签'}}</text>
+                </view>
+                <view class="sp-cell" wx:else>
+                    <view class="sp_middle_bg">
+                        <image class="sp_middle_coin" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/coin.png"></image>
+                        <image class="sp_middle_tick" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/tick.png" wx:if="{{item.isSigned}}"></image>
+                    </view>
+                    <view class="sp-mile">+{{item.mileage}}</view>
+                    <view class="{{item.isToday?'sp-sign-text today':'sp-sign-text'}}">{{item.isToday&&item.isSigned?'今日已签':item.isSigned?'已签':'第'+index+1+'天'}}</view>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="saveSignInfo" class="{{signWeekDate.todaySigned?'sp-btn sign':'sp-btn'}}">{{signWeekDate.todaySigned?'已领取':'签到领取'}}</view>
+        <shareTaskBar bind:clickShareFission="clickShareFission" bind:closePopup="closePopup" fissionInfo="{{fissionInfo}}" id="shareTaskBar" signInfo="{{signInfo}}" signMileage="{{signMileage}}"></shareTaskBar>
+        <view class="sub-wrap">
+            <view class="sub-text">提醒我： 明天<text>领里程</text>
+            </view>
+            <view bind:tap="subscription" class="sub-btn" wx:if="{{!isSub}}">订阅</view>
+            <view class="sub-btn gary" wx:else>已订阅</view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,66 @@
+.confirmMsg {
+    background-color: #fff;
+    border-radius: 20rpx;
+    height: auto;
+    left: 50%;
+    margin-left: -300rpx;
+    margin-top: -300rpx;
+    position: fixed;
+    top: 50%;
+    transform: rotateZ(0);
+    width: 600rpx;
+    z-index: 999
+}
+
+.confirm-msg-slot,.confirm-title-slot,.control-btn {
+    text-align: center
+}
+
+.control-btn {
+    border-top: 1rpx solid #f0f0f0;
+    bottom: 0;
+    display: flex;
+    display: -webkit-flex;
+    font-size: 36rpx;
+    height: 110rpx;
+    left: 0;
+    line-height: 110rpx;
+    position: relative;
+    width: 100%
+}
+
+.cancel-btn {
+    border-right: 1rpx solid #f0f0f0;
+    color: #333;
+    flex: 1;
+    -webkit-flex: 1
+}
+
+.confirm-btn {
+    color: #00c777;
+    flex: 1;
+    -webkit-flex: 1
+}
+
+.confirm-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 140rpx;
+    padding-top: 56rpx
+}
+
+.confirm-msg,.confirm-title {
+    line-height: 50rpx;
+    text-align: center
+}
+
+.confirm-msg {
+    font-size: 28rpx;
+    padding: 0 40rpx 40rpx
+}
+
+.btn-lab {
+    display: block;
+    font-weight: 700
+}

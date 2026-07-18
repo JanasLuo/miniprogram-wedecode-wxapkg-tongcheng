@@ -1,0 +1,17 @@
+
+<wxs module="tool">
+var isFailStatus = (function(status) {
+  return ([1, 6, 7, 8, 12, 13].indexOf(status) !== -1)
+});
+var isString = (function(value) {
+  return (typeof value === 'string')
+});
+var arraySpliter = (function(array) {
+  return (array.split(','))
+});
+module.exports = ({
+  isFailStatus: isFailStatus,
+  isString: isString,
+  arraySpliter: arraySpliter,
+});
+</wxs>

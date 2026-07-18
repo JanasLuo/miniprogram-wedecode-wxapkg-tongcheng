@@ -1,0 +1,23 @@
+<view class="tile-wrap" style="background: {{config.gradientBg}}">
+    <image class="bg-img" mode="aspectFit" src="{{config.imgBg}}" wx:if="{{config.imgBg}}"></image>
+    <view class="roll-wrap flex-vc-hb" wx:if="{{config.tileRoll.length}}">
+        <view class="flex-vc roll-text">
+            <image class="roll-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HUUR7xnEru.png"></image>
+            <swiper autoplay circular vertical bindchange="onChange" class="roll-swipe" interval="3000">
+                <swiper-item bindtap="rollClick" class="roll-item ellipsis1" wx:for="{{config.tileRoll}}" wx:for-item="roll" wx:key="brief">{{roll.brief}}</swiper-item>
+            </swiper>
+        </view>
+        <view bindtap="rollClick" class="arrow-wrap flex-center">
+            <image class="arrow-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HUVpwzwm2Y.png"></image>
+        </view>
+    </view>
+    <view class="content-wrap {{'len-'+config.tileContent.length}}" wx:if="{{config.tileContent.length}}">
+        <view bindtap="contentClick" class="content-item content-item-{{index}}" data-item="{{content}}" wx:for="{{config.tileContent}}" wx:for-item="content" wx:key="tileContent">
+            <image class="content-icon" mode="aspectFit" src="{{content.icon}}"></image>
+            <view class="ellipsis1">
+                <view class="t14 fw6 c222222">{{content.mainTitle}}</view>
+                <view class="t12 ellipsis1" style="color: {{content.rgb}}">{{content.subTitle}}</view>
+            </view>
+        </view>
+    </view>
+</view>

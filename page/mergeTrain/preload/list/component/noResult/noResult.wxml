@@ -1,0 +1,31 @@
+<block wx:if="{{hasNearCityTrain}}">
+    <view class="uinew-no-result" wx:if="{{isNewUI}}">当前线路无直达车次，为您推荐以下出行方案</view>
+    <view class="no-result-box {{!isShowCrossPlan&&'box-bottom'}} {{isCareMode?'caring-model':''}}" wx:else>
+        <view class="title">当前线路无直达火车</view>
+        <view class="subtitle">为您推荐以下出行方案</view>
+    </view>
+</block>
+<block wx:elif="{{!hasTrainList&&hasTransfer&&!transferReqing}}">
+    <view class="uinew-no-result" wx:if="{{isAllOutOfService&&isNewUI}}">全部直达车次已停运</view>
+    <view class="no-result-tiny" wx:elif="{{isAllOutOfService}}">
+        <view class="img"></view>全部直达车次已停运</view>
+    <view class="uinew-no-result {{listUIAB?'uiv1':''}}" wx:elif="{{isNewUI}}">当前线路无直达车次，为您推荐以下出行方案</view>
+    <view class="no-result-box {{!isShowCrossPlan&&'box-bottom'}} {{isCareMode?'caring-model':''}}" wx:else>
+        <view class="title">当前线路无直达火车</view>
+        <view class="subtitle">为您推荐以下出行方案</view>
+    </view>
+</block>
+<block wx:elif="{{isAccurateOpen}}">
+    <block wx:if="{{hasTrainList&&!accurateNumAfterFilter&&jingZhuiDataLen==0}}">
+        <view class="uinew-no-result {{listUIAB?'uiv1':''}}" wx:if="{{isNewUI}}">没有符合筛选条件的车次</view>
+        <view class="no-result-tiny {{isCareMode?'caring-model':''}} font-size-32" wx:else>
+            <view class="img"></view>没有符合筛选条件的车次</view>
+    </block>
+</block>
+<block wx:else>
+    <block wx:if="{{hasTrainList&&!hasTrainListAfterFilter}}">
+        <view class="uinew-no-result {{listUIAB?'uiv1':''}}" wx:if="{{isNewUI}}">没有符合筛选条件的车次</view>
+        <view class="no-result-tiny {{isCareMode?'caring-model':''}} font-size-32" wx:else>
+            <view class="img"></view>没有符合筛选条件的车次</view>
+    </block>
+</block>

@@ -1,0 +1,3 @@
+<template name="search_suggest_title">
+    <rich-text class="search-suggest-title line-clamp-{{isDayTrip?'2':'1'}}" nodes="{{title}}"></rich-text>
+</template>

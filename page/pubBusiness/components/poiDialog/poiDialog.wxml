@@ -1,0 +1,12 @@
+<view catchanimationend="aniEnd" class="changecity-main flex flex-pack-center flex-align-center {{isShow?'show':'hidden'}}" wx:if="{{showDom}}">
+    <view class="content flex flex-v flex-align-center">
+        <image alt="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/ctg/vacation/poi.png"></image>
+        <view class="tips1">
+            <span>目前定位到您在</span>{{curCity.cname}}</view>
+        <view class="tips2">是否要切换到该城市下查看</view>
+        <view class="flex btn-box">
+            <view catchtap="cancel" class="btn left">取消</view>
+            <view catchtap="change" class="btn right">切换</view>
+        </view>
+    </view>
+</view>

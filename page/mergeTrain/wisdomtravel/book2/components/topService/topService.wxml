@@ -1,0 +1,59 @@
+<view class="module-container" hidden="{{passengersLength<1}}">
+    <view class="module-header">
+        <view class="font-bold">尊享服务</view>
+    </view>
+    <view class="module-content">
+        <view class="aux-scroll">
+            <scroll-view scrollX scrollAnchoring="{{true}}">
+                <view class="aux-product-box">
+                    <view class="aux-product{{item.checked?' checked':''}}{{showIncreaseData.length>1?showIncreaseData.length==2?' max-width':' middle-width':' flex-box'}}" wx:for="{{showIncreaseData}}" wx:for-index="key" wx:key="key">
+                        <view class="top-content">
+                            <view class="aux-title-cont">
+                                <view class="aux-title" wx:if="{{item.shelfCode=='HX-WECHAT-CX-HX-DDTX-P15'&&(transferType=='FT'||transferType=='TF')}}">{{item.categoryType=='9024'?item.productName:item.categoryName}}</view>
+                                <view class="aux-title" wx:else>{{item.categoryName}}<span wx:if="{{item.subPTitle}}">({{item.subPTitle}})</span>
+                                </view>
+                                <hxIcon catchtap="{{item.categoryType=='9007'?'openBaggageByi':'additionalServices'}}" class="info-icon" id="{{item.categoryType}}" name="information-line"></hxIcon>
+                            </view>
+                            <view class="aux-describe" wx:if="{{item.shelfCode=='HX-WECHAT-CX-HX-DDTX-P15'&&item.categoryType=='9024'&&(transferType=='FT'||transferType=='TF')}}">
+                                <block wx:if="{{item.newSalePointSummaryIsList}}">
+                                    <text wx:for="{{item.imageText.salePointSummary}}" wx:for-item="el" wx:key="index">{{el.text}}</text>
+                                </block>
+                                <block wx:else>{{item.imageText.salePointSummary}}</block>
+                            </view>
+                            <view class="aux-describe" wx:else>
+                                <block wx:if="{{item.salePointSummaryIsList}}">
+                                    <text wx:for="{{item.configTextList.salePointSummary}}" wx:for-item="el" wx:key="index">{{el.text}}</text>
+                                </block>
+                                <block wx:else>{{item.configTextList.salePointSummary}}</block>
+                            </view>
+                        </view>
+                        <view bindtap="{{item.categoryType=='9007'?'openBaggageInfo':'selectService'}}" class="aux-price-cont" data-cateType="{{item.categoryType}}" data-flag="1" id="{{key}}">
+                            <view class="aux-price">
+                                <block wx:if="{{item.categoryType=='9007'}}">
+                                    <block wx:if="{{item.checked}}">
+                                        <span class="red-color">共¥{{totalBaggegePrice||0}}</span>
+                                        <text>(共{{totalBaggegeWeight}}kg)</text>
+                                    </block>
+                                    <block wx:else>
+                                        <span class="red-color">¥{{item.salePrice||0}}</span> 起</block>
+                                </block>
+                                <block wx:elif="{{item.shelfCode=='HX-WECHAT-CX-HX-DDTX-P15'&&item.categoryType=='9024'}}">
+                                    <span class="red-color">¥{{item.salePrice||0}}</span> /（共{{passengersLength}}{{item.newUnit||'份'}}）</block>
+                                <block wx:else>
+                                    <span class="red-color">¥{{item.salePrice||0}}</span> /{{item.unit}}</block>
+                            </view>
+                            <hxIcon class="agreement-icon {{item.checked?'checked':''}}" name="{{item.checked?'enjoy':'uncheck'}}" wx:if="{{item.categoryType!='9007'}}"></hxIcon>
+                            <view class="aux-price-cont border-none" wx:else>
+                                <view class="aux-baggage-btn {{item.checked?'choose':''}}">{{!item.checked?'选择':'修改'}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+</view>
+<additionalServices bind:change="selectAdditional" id="additionalServices" transferType="{{transferType}}"></additionalServices>
+<popMask id="baggageInfo">
+    <shelfInfo baggageInfo="{{baggageInfo}}" bindconfirm="confirmBaggage" id="baggageInfo1" name="baggageInfo1" passengers="{{passengers}}" routes="{{routes}}"></shelfInfo>
+</popMask>

@@ -1,0 +1,35 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+.filter-location {
+    color: #666;
+    font-size: 22rpx;
+    padding: 30rpx 0
+}
+
+.filter-location-left {
+    overflow: hidden
+}
+
+.filter-location-icon {
+    flex-shrink: 0;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.filter-location-address {
+    margin-left: 8rpx
+}
+
+.filter-location-refresh {
+    flex-shrink: 0;
+    line-height: 1;
+    padding-left: 10rpx
+}
+
+.filter-location-refresh-icon {
+    height: 22rpx;
+    margin-right: 6rpx;
+    width: 22rpx
+}

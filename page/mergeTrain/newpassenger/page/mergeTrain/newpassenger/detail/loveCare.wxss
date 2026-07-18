@@ -1,0 +1,35 @@
+.love-care .ii-icon {
+    height: 39rpx;
+    width: 44rpx
+}
+
+.love-care .ii-text {
+    color: #06c584;
+    font-size: 44rpx
+}
+
+.love-care .sub-btn {
+    background-color: #06c584;
+    height: 100rpx
+}
+
+.love-care .cdt-left,.love-care .cli-label,.love-care .flex-y-center,.love-care .pn-label,.love-care .ps-label,.love-care .pt-label,.love-care .ptp-label,.love-care .text-val {
+    font-size: 36rpx
+}
+
+.love-care .cdt-right,.love-care .child-cert-tips,.love-care .pt-item-new,.love-care .sub-title,.love-care .ut-txt {
+    font-size: 28rpx
+}
+
+.love-care .main-title {
+    font-size: 32rpx
+}
+
+.love-care .holder-style,.love-care .input-val {
+    font-size: 36rpx
+}
+
+.love-care .pt-item-new-checked.thin-border-all::before {
+    border-color: #06c584;
+    border-width: 2px
+}

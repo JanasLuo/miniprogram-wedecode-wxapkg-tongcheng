@@ -1,0 +1,15 @@
+<view class="m-12306-login" wx:if="{{!loginInfo.isLogin}}">
+    <view class="flex login-box">
+        <view class="flex-1">
+            <view class="title">登录12306账号</view>
+            <view class="tips">
+                <text class="label-r">购票需实名</text>
+                <text class="label-r">出票更快</text>
+                <text>积分兑换车票</text>
+            </view>
+        </view>
+        <view class="flex login-btn">
+            <text catchtap="login12306">立即登录</text>
+        </view>
+    </view>
+</view>

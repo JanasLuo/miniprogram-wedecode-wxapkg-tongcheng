@@ -1,0 +1,190 @@
+<import src="./page/mergeTrain/wisdomtravel/book2/components/errorCode/errorCode.wxml"></import>
+<view class="transport-wrap{{fromSource==2?' more-padding-gap':''}}">
+    <view bindtap="closePopMask" class="arrow-content-new" wx:if="{{book15NewStyle&&showCollapseBtn}}">收起<hxIcon class="caret-up" name="caret-up"></hxIcon>
+    </view>
+    <view bindtap="closePopMask" class="arrow-content" wx:elif="{{showCollapseBtn}}">
+        <image class="arrow-grey" mode="widthFix" src="https://file.40017.cn/wisdomtravel/hxmix/arrow-grey.png"></image>
+    </view>
+    <block wx:if="{{fs.length>0}}">
+        <template is="ttTransportInfo" data="{{fs:fs,transferType:transferType,fromSource:fromSource,tcDuomaiInfo:tcDuomaiInfo,isExpand:isExpand,tg_Type:tg_Type}}" wx:if="{{book15NewStyle}}"></template>
+        <block wx:else>
+            <view class="ft-brief flex-start" wx:if="{{!ffInfoAb}}">
+                <view class="ft-bg-color_new" wx:if="{{(transferType=='TT'||transferType=='TTT')&&(wxs.travelTitle(transferType)=='中转'||fs[0].sameTrain)}}"></view>
+                <view class="ft-bg-color" wx:else></view>
+                <view class="img-tit-slogn" wx:if="{{(transferType=='TT'||transferType=='TTT')&&wxs.travelTitle(transferType)=='中转'&&!fs[0].sameTrain}}">
+                    <image alt="" class="img-tit-transfer" src="https://file.40017.cn/trainwechat/hx-bk1.5-tt-zc-0521.png"></image>
+                </view>
+                <view class="img-tit-slogn" wx:elif="{{(transferType=='TT'||transferType=='TTT')&&fs[0].sameTrain}}">
+                    <image alt="" class="img-tit-sametrian" src="https://file.40017.cn/trainwechat/hx-bk1.5-tt-tc-0521.png"></image>
+                </view>
+                <view class="travel-type {{transferType!='TT'&&fromSource==2?'new-travel-type':''}}" wx:elif="{{transferTitle}}">
+                    <text>{{transferTitle}}</text>
+                </view>
+                <view class="travel-type {{transferType!='TT'&&fromSource==2?'new-travel-type':''}}" wx:else>
+                    <text>{{wxs.travelTitle(transferType)}}</text>
+                </view>
+                <view class="ft-desc desc-green" wx:if="{{transferType!='TT'&&transferType!='TTT'}}">{{date.getMD(fs[0].fromDateTime)}} {{date.getWeek(fs[0].fromDateTime)}}</view>
+                <view class="multisametrain" wx:if="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}">
+                    <text>{{fs[0].fromStation}}</text>
+                    <view class="sametrain_station_icon"></view>
+                    <text>{{fs[fs.length-1].toStation}}</text>
+                    <text class="taketime">全程约 {{date.intMToHM(date.timeDiff(fs[0].fromDateTime,fs[fs.length-1].toDateTime),'ch')}}</text>
+                </view>
+                <view class="city-wrapper flex" wx:else>
+                    <view class="ft-text" wx:if="{{transferType=='T'}}">
+                        <text class="taketime" wx:if="{{transferType!='T'}}">全程约 {{date.intMToHM(date.timeDiff(fs[0].fromDateTime,fs[1].toDateTime),'ch')}}</text>
+                    </view>
+                    <view class="ft-text ft-text-ti" wx:if="{{transferType=='TI'||transferType=='IT'}}">
+                        <view class="taketime-city">{{fs[0].fromCity}}<view class="image-arrow"></view>{{fs[1].toCity}}</view>
+                        <view class="taketime">全程约 {{date.intMToHM(fs[0].timeCosts+fs[0].transferTimeCosts+fs[1].timeCosts,'ch')}}</view>
+                    </view>
+                    <view class="ft-text flex-center" wx:else>
+                        <block wx:if="{{tcDuomaiInfo&&tcDuomaiInfo.buyMoreSegment}}">
+                            <text class="taketime" decode="{{true}}">{{fs[0].trafficNo}}&nbsp;</text>
+                            <text class="taketime" wx:if="{{tcDuomaiInfo.flag==3}}">全程约{{date.intMToHM(date.timeDiff(tcDuomaiInfo.onStationDateTime,fs[fs.length-1].toDateTime),'ch')}}</text>
+                            <text class="taketime" wx:else>全程约{{date.intMToHM(date.timeDiff(fs[0].fromDateTime,tcDuomaiInfo.offStationDateTime),'ch')}}</text>
+                        </block>
+                        <text class="taketime" wx:else>全程约 {{date.intMToHM(date.timeDiff(fs[0].fromDateTime,fs[fs.length-1].toDateTime),'ch')}}</text>
+                    </view>
+                </view>
+                <view bind:tap="sameTrainStopClick" class="ft-text flex-center" wx:if="{{tcDuomaiInfo&&tcDuomaiInfo.buyMoreSegment}}">
+                    <view>经停站</view>
+                    <view class="arrowIcon"></view>
+                </view>
+            </view>
+            <view class="ft-brief ff-brief flex" wx:else>
+                <view class="ft-desc">{{date.getMD(fs[0].fromDateTime)}} {{date.getWeek(fs[0].fromDateTime)}}</view>
+                <i class="split split-s"></i>
+                <view class="city-wrapper">
+                    <view class="ft-text">
+                        <text class="taketime">全程约 {{date.intMToHM(date.timeDiff(fs[0].fromDateTime,fs[fs.length-1].toDateTime),'ch')}}</text>
+                    </view>
+                </view>
+            </view>
+            <threeSameTrainInfo bind:train-stop-click-fun="sameTrainStopClick" data-train="{{fs}}" day1="{{fs[0].fromDateTime}}" fs="{{fs}}" si="{{si}}" wx:if="{{transferType=='TTT'&&threeSameTrain&&!(threeSameTrainType===9||threeSameTrainType===10)}}"></threeSameTrainInfo>
+            <transfer bind:train-stop-click-fun="trainStopClick" bind:transfer-map-click-fun="transferMapClick" bind:transfer-tip-click-fun="transferTipClick2" fs="{{fs}}" id="ttTransfer" isDifferentStation="{{isDifferentStation}}" isFromListRecSameTrain="{{isFromListRecSameTrain}}" transferType="{{transferType}}" wx:elif="{{fromSource==1&&transferType=='TT'&&fs.length==2&&!(transferType=='TT'&&fs[0].sameTrain)||transferType=='TTT'&&fromSource==1||transferType==='TT'&&isFromListRecSameTrain}}"></transfer>
+            <block wx:elif="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}">
+                <block wx:for="{{fs.length/2}}">
+                    <multiSameTrainInfo routes="{{[ fs[index*2],fs[index*2+1] ]}}"></multiSameTrainInfo>
+                    <view style="margin: 32rpx 0rpx">
+                        <template is="TRANSFER" data="{{fs:fs,fromSource:fromSource,transferType:transferType,sIndex:index*2+1,show:true,transferGuideSwitch:transferGuideSwitch,isTTAndAllSameTrain:isTTAndAllSameTrain,isDifferentStation:isDifferentStation}}" wx:if="{{index<fs.length/2-1}}"></template>
+                    </view>
+                </block>
+                <view class="multisametrain-count" wx:if="{{fs.length>2}}">
+                    <text>总票价</text>
+                    <text class="multisametrain-count_num">¥{{wxs.countPrice(fs)}}</text>
+                </view>
+            </block>
+            <block wx:else>
+                <block wx:for="{{fs}}" wx:for-index="si" wx:for-item="s" wx:key="si">
+                    <flightInfo bind:jump-airport-brief="jumpAirportBrief" bind:service-click-fun="checkServiceFun" bind:stop-click-fun="checkStopFun" day1="{{fs[0].fromDateTime}}" ffInfoAb="{{ffInfoAb}}" flightInfoStyle0="{{flightInfoStyle0}}" flightInfoStyle1="{{flightInfoStyle1}}" fromSource="{{fromSource}}" fs="{{fs}}" logoV="{{logoV}}" s="{{s}}" si="{{si}}" transferType="{{transferType}}" wx:if="{{s.routeType=='F'}}"></flightInfo>
+                    <flightInfo bind:jump-airport-brief="jumpAirportBrief" bind:service-click-fun="checkServiceFun" bind:stop-click-fun="checkStopFun" day1="{{fs[0].fromDateTime}}" flightInfoStyle0="{{flightInfoStyle0}}" flightInfoStyle1="{{flightInfoStyle1}}" fromSource="{{fromSource}}" fs="{{fs}}" logoV="{{logoV}}" s="{{s}}" si="{{si}}" transferType="{{transferType}}" wx:if="{{s.routeType=='I'}}"></flightInfo>
+                    <block wx:if="{{fromSource==2&&threeSameTrainType>0&&transferType!=='TTT'&&!(threeSameTrainType===9||threeSameTrainType===10)}}">
+                        <block wx:if="{{threeSameTrainType==1||threeSameTrainType==2}}">
+                            <template is="TRANSFER" data="{{fs:fs,fromSource:fromSource,transferType:transferType,sIndex:0,show:true,isDifferentStation:isDifferentStation}}" wx:if="{{threeSameTrainType==1&&si==1}}"></template>
+                            <trainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" isLaosTrain="{{isLaosTrain}}" laosStations="{{laosStations}}" moreTrainStyle="{{fromSource==2&&(fs[0].seating.flag==2||fs[0].seating.flag==3||fs[1].seating.flag==2||fs[1].seating.flag==3)}}" s="{{s}}" si="{{si}}" tg_Type="{{tg_Type}}" threeSameTrainType="{{threeSameTrainType}}" transferType="{{transferType}}" wx:if="{{threeSameTrainType==1?si==0:si==2}}"></trainInfo>
+                            <sameTrainInfo bind:train-stop-click-fun="sameTrainStopClick" data-train="{{fs}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" fs="{{fs}}" planInfo="{{planInfo}}" s="{{s}}" si="{{si}}" tg_Type="{{tg_Type}}" threeSameTrainType="{{threeSameTrainType}}" transferType="{{transferType}}" wx:else></sameTrainInfo>
+                            <template is="TRANSFER" data="{{fs:fs,kongkongB15service:kongkongB15service,fromSource:fromSource,transferType:transferType,sIndex:1,show:true,isDifferentStation:isDifferentStation}}" wx:if="{{threeSameTrainType==2&&si==0}}"></template>
+                        </block>
+                        <block wx:elif="{{threeSameTrainType==3||threeSameTrainType==4}}">
+                            <template is="TRANSFER" data="{{fs:fs,kongkongB15service:kongkongB15service,fromSource:fromSource,transferType:transferType,sIndex:0,show:true,isDifferentStation:isDifferentStation}}" wx:if="{{threeSameTrainType==3&&si==1}}"></template>
+                            <moreTrainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" s="{{s}}" si="{{si}}" threeSameTrainType="{{threeSameTrainType}}" transferType="{{transferType}}" wx:if="{{threeSameTrainType==3?si==0:si==2}}"></moreTrainInfo>
+                            <sameTrainInfo bind:train-stop-click-fun="sameTrainStopClick" data-train="{{fs}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" fs="{{fs}}" planInfo="{{planInfo}}" s="{{s}}" si="{{si}}" tg_Type="{{tg_Type}}" threeSameTrainType="{{threeSameTrainType}}" transferType="{{transferType}}" wx:else></sameTrainInfo>
+                            <template is="TRANSFER" data="{{fs:fs,kongkongB15service:kongkongB15service,fromSource:fromSource,transferType:transferType,sIndex:1,show:true,isDifferentStation:isDifferentStation}}" wx:if="{{threeSameTrainType==4&&si==0}}"></template>
+                        </block>
+                        <block wx:elif="{{threeSameTrainType==5}}">
+                            <trainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" isLaosTrain="{{isLaosTrain}}" laosStations="{{laosStations}}" moreTrainStyle="{{fromSource==2&&(fs[0].seating.flag==2||fs[0].seating.flag==3||fs[1].seating.flag==2||fs[1].seating.flag==3)}}" s="{{s}}" si="{{si}}" tg_Type="{{tg_Type}}" threeSameTrainType="{{threeSameTrainType}}" transferType="{{transferType}}"></trainInfo>
+                            <template is="TRANSFERMORE" data="{{fs:fs,si:si,transferType:transferType,show:true,sIndex:si+1}}" wx:if="{{si<2}}"></template>
+                        </block>
+                    </block>
+                    <block wx:elif="{{threeSameTrainType===9||threeSameTrainType===10}}">
+                        <moreTrainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" s="{{s}}" si="{{si}}" transferType="{{transferType}}" wx:if="{{si===0&&s.seating.flag===3||si===fs.length-1&&s.seating.flag===2}}"></moreTrainInfo>
+                        <trainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" laosStations="{{laosStations}}" s="{{s}}" si="{{si}}" threeSameTrainType="{{threeSameTrainType}}" transferType="{{transferType}}" wx:else></trainInfo>
+                        <template is="TRANSFERMORE" data="{{fs:fs,si:si,transferType:transferType,sIndex:si+1,show:si<fs.length-1}}"></template>
+                    </block>
+                    <sameAndMoreTrainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{fs}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" fs="{{fs}}" s="{{s}}" si="{{si}}" trainMore="{{trainMore}}" transferType="{{transferType}}" wx:elif="{{fromSource==2&&transferType=='TT'&&fs[0].sameTrain&&trainMore}}"></sameAndMoreTrainInfo>
+                    <moreTrainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" s="{{s}}" si="{{si}}" tg_Type="{{tg_Type}}" transferType="{{transferType}}" wx:elif="{{fromSource==2&&s.routeType=='T'&&(s.seating.flag==2||s.seating.flag==3)}}"></moreTrainInfo>
+                    <sameTrainInfo bind:train-stop-click-fun="sameTrainStopClick" data-train="{{fs}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" fs="{{fs}}" planInfo="{{planInfo}}" s="{{s}}" si="{{si}}" tcDuomaiInfo="{{tcDuomaiInfo}}" tg_Type="{{tg_Type}}" transferType="{{transferType}}" wx:elif="{{transferType=='TT'&&fs[0].sameTrain&&!isFromListRecSameTrain}}"></sameTrainInfo>
+                    <trainInfo bind:train-stop-click-fun="trainStopClick" data-train="{{s}}" day1="{{fs[0].fromDateTime}}" fromSource="{{fromSource}}" laosStations="{{laosStations}}" moreTrainStyle="{{fromSource==2&&(fs[0].seating.flag==2||fs[0].seating.flag==3||fs[1].seating.flag==2||fs[1].seating.flag==3)}}" s="{{s}}" si="{{si}}" tg_Type="{{tg_Type}}" transferType="{{transferType}}" wx:elif="{{s.routeType=='T'}}"></trainInfo>
+                    <template is="TRANSFER" data="{{show:true,fs:fs,kongkongB15service:kongkongB15service,transfer:transfers[si].ss[0],fromSource:fromSource,transferType:transferType,sIndex:si,isDifferentStation:isDifferentStation,ffInfoAb:ffInfoAb,enjoyList:enjoyList,hasFlightChangeFreeRefund:hasFlightChangeFreeRefund,signs:signs,enjoyText:transferServiceConfig&&transferServiceConfig.displayText?transferServiceConfig.displayText:'',enjoyTitle:enjoyTitle}}" wx:if="{{!(fromSource==2&&threeSameTrainType>0&&transferType!=='TTT')&&transferType&&transferType.length>1&&si<transferType.length-1&&!(threeSameTrainType===9||threeSameTrainType===10)}}"></template>
+                    <template is="TRANSFERMORE" data="{{fs:fs,kongkongB15service:kongkongB15service,si:si,transferType:transferType,sIndex:1}}" wx:if="{{!(fromSource==2&&threeSameTrainType>0)&&fs[0].sameTrain&&trainMore==2&&transferType=='TT'}}"></template>
+                </block>
+            </block>
+        </block>
+    </block>
+</view>
+<popMask id="stopPop">
+    <view class="stop-pop-out-box">
+        <view class="stop-pop" wx:for="{{stopList}}" wx:key="index">
+            <view class="stop-content">
+                <view class="stop-place-time">
+                    <view class="c-center-stop-place">{{stopList.length>1?'第'+index+1+'次':''}}经停 {{item.stopCity.cityName}}</view>
+                    <view class="c-center-stop-time">{{date.intMToHM(item.stopDuration,'ch')}}</view>
+                </view>
+                <view class="stop-info">
+                    <view class="c-left">
+                        <view class="time">{{date.dateFormat(item.arrivalTime,'hh:mm')}}</view>
+                        <view class="airport-box">
+                            <view class="departure-title">抵达</view>
+                            <view class="d-airport">{{item.stopAirport.airportShortName}}<text class="{{item.departureAirportTerminal!=item.arrivalAirportTerminal?'org':''}}">{{item.arrivalAirportTerminal||''}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="center-line-box">
+                        <view class="c-center-stop-wrapper">
+                            <view class="c-center-stop-dash"></view>
+                        </view>
+                    </view>
+                    <view class="c-right">
+                        <view class="time">{{date.dateFormat(item.departureTime,'hh:mm')}}</view>
+                        <view class="airport-box">
+                            <view class="departure-title">起飞</view>
+                            <view class="a-airport">{{item.stopAirport.airportShortName}}<text class="{{item.departureAirportTerminal!=item.arrivalAirportTerminal?'org':''}}">{{item.departureAirportTerminal||''}}</text>
+                            </view>
+                        </view>
+                        <view class="add-day" wx:if="{{date.timesDiffNew(item.sat,item.sfot,'Day')}}">{{date.dateFormat(item.sfot,'MM-dd')}} {{date.getWeek(item.sfot)}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<template name="TRANSFER">
+    <view catchtap="ffTransferClick" class="{{sIndex===0&&transferType==='FF'&&fromSource!=2?'ff-transfer-wrap':''}}" data-index="{{sIndex}}" data-show="{{show}}" data-transferType="{{transferType}}">
+        <view class="transfer-line" hidden="{{transferType=='TT'&&fs[0].sameTrain}}" wx:if="{{!ffInfoAb}}">
+            <view class="transfer-city {{date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime)<=120||transferType=='FF'&&date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime)>=1200?'org':''}}" wx:if="{{transferType!='TT'&&transferType!='TTT'}}">中转: {{wxs.replaceCityText(fs[sIndex].toCity)}} {{date.intMToHM(date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime),'ch')}}<view catchtap="transferMapClick" class="transfer-lighthigh-text" data-trains="fs" id="transferGuide" wx:if="{{fromSource!=2&&transferType!='FF'}}">换乘导航<i class="highlight-right-arrow"></i>
+                </view>
+            </view>
+            <view class="transfer-city" wx:else>
+                <text class="import-font {{isTTAndAllSameTrain?'bolder':''}}">{{isDifferentStation?isDifferentStation==='1':fs[sIndex].toStation==fs[sIndex+1].fromStation?'同站换乘: ':'异站换乘: '}}</text>请在<text class="time-padding">{{date.intMToHM(date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime),'ch')}} 内换乘</text>
+                <view class="transfer-lighthigh-text" data-trains="fs" wx:if="{{fromSource!=2&&(isDifferentStation?isDifferentStation=='2':fs[sIndex].toStation!=fs[sIndex+1].fromStation)}}">
+                    <text class="normal-color">查看</text>
+                    <view catchtap="transferMapClick" class="align-center" id="transferGuide">换乘导航<i class="highlight-right-arrow"></i>
+                    </view>
+                </view>
+                <view class="transfer-lighthigh-text" data-trains="fs" wx:elif="{{fromSource!=2&&(isDifferentStation?isDifferentStation=='1':fs[sIndex].toStation==fs[sIndex+1].fromStation)}}">
+                    <text class="normal-color">查看</text>
+                    <view catchtap="transferTipClick" class="align-center" data-transferTime="{{date.intMToHM(date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime),'ch')}}">换乘攻略 <i class="highlight-right-arrow"></i>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="transfer-city-new enjoy-services {{transferType==='FF'&&(enjoyList&&enjoyList.length||enjoyText)?'pb10':''}} {{date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime)<=120||transferType=='FF'&&date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime)>=1200?'org':''}}" wx:if="{{transferType==='FF'&&fromSource!=2}}">中转: {{wxs.replaceCityText(fs[sIndex].toCity)}}<text class="transfer-city-new-time {{date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime)<=120||transferType=='FF'&&date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime)>=1200?'org':''}}">{{date.intMToHM(date.timeDiff(fs[sIndex].toDateTime,fs[sIndex+1].fromDateTime),'ch')}}</text>
+        </view>
+        <view wx:if="{{show&&sIndex===0&&transferType==='FF'}}">
+            <enjoy-services HUTC="{{signs.huTc}}" bind:show-enjoy-detail="checkEnjoyDetail" enjoyText="{{enjoyText}}" enjoyTitle="{{enjoyTitle}}" ffNewHead="{{true}}" hasFlightChangeFreeRefund="{{hasFlightChangeFreeRefund}}" kongkongB15service="{{kongkongB15service}}" showArrow="{{false}}" sts="{{enjoyList}}" trafficInfos="{{fs}}" transferType="{{transferType}}" tt="3"></enjoy-services>
+        </view>
+    </view>
+</template>
+<template name="TRANSFERMORE">
+    <view class="transfer-line" wx:if="{{si==0||show}}">
+        <view class="transfer-city">
+            <text>同车换座：仅需在「{{fs[sIndex].fromStation}}站」换个座</text>
+        </view>
+    </view>
+</template>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/index.wxs"/>
+<wxs module="logoWxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/airLogo.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>
+<wxs module="stopWxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/stop.wxs"/>

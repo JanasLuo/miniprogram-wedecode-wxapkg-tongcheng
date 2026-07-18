@@ -1,0 +1,56 @@
+<template name="trafficRecommand">
+    <view style="margin-top:10rpx; width:100%">
+        <template is="singleTraffic" data="{{trafficRecommend:trafficRecommend}}" wx:if="{{trafficRecommend&&trafficRecommend.recommendTrafficList&&trafficRecommend.recommendTrafficList.length&&trafficRecommend.recommendTrafficList.length==1}}"></template>
+        <template is="doubleTraffic" data="{{trafficRecommend:trafficRecommend}}" wx:elif="{{trafficRecommend&&trafficRecommend.recommendTrafficList&&trafficRecommend.recommendTrafficList.length&&trafficRecommend.recommendTrafficList.length==2}}"></template>
+    </view>
+</template>
+<template name="singleTraffic">
+    <eventTrack trackData="{{[ [100846],{num:1,productId:trafficRecommend.recommendTrafficList[0].productId,index:1,recommendTrafficList:trafficRecommend.recommendTrafficList} ]}}">
+        <view class="traffic-card">
+            <view bindtap="JumpToTrafficList" class="traffic-card__inner" data-index="{{0}}" data-product-id="{{trafficRecommend.recommendTrafficList[0].productId}}" data-url="{{trafficRecommend.recommendTrafficList[0].jumpUrl}}">
+                <view class="traffic-card__route">
+                    <view class="traffic-card__city" style="min-width: {{trafficRecommend.recommendTrafficList[0].departureCity.length>2?'3em':'2em'}}" wx:if="{{trafficRecommend&&trafficRecommend.recommendTrafficList&&trafficRecommend.recommendTrafficList[0]}}">{{trafficRecommend.recommendTrafficList[0].departureCity}}</view>
+                    <image class="traffic-card__icon" mode="aspectFit" src="{{trafficRecommend&&trafficRecommend.recommendTrafficList&&trafficRecommend.recommendTrafficList[0]&&trafficRecommend.recommendTrafficList[0].icon||''}}"></image>
+                    <view class="traffic-card__city" style="min-width: {{trafficRecommend.recommendTrafficList[0].arriveCity.length>2?'3em':'2em'}}" wx:if="{{trafficRecommend&&trafficRecommend.recommendTrafficList&&trafficRecommend.recommendTrafficList[0]}}">{{trafficRecommend.recommendTrafficList[0].arriveCity}}</view>
+                    <view class="traffic-card__time">
+                        <view class="traffic-card__time-text">{{trafficRecommend.recommendTrafficList[0].timeDesc}}</view>
+                        <image class="traffic-card__arrow" mode="aspectFit" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/transportarr.png"></image>
+                    </view>
+                </view>
+                <view class="traffic-card__price-info">
+                    <view class="traffic-card__badge" wx:if="{{trafficRecommend.recommendTrafficList[0].discount}}">{{trafficRecommend.recommendTrafficList[0].discount}}折</view>
+                    <view class="traffic-card__price">
+                        <text class="traffic-card__price-value font-tc-currency">¥{{trafficRecommend.recommendTrafficList[0].amount}}</text>
+                        <text class="traffic-card__price-prefix">起</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </eventTrack>
+</template>
+<template name="doubleTraffic">
+    <eventTrack trackData="{{[ [100846],{num:trafficRecommend.recommendTrafficList.length,recommendTrafficList:trafficRecommend.recommendTrafficList} ]}}">
+        <view class="transport-container">
+            <view bindtap="JumpToTrafficList" class="transport-card-container" data-index="{{index}}" data-product-id="{{item.productId}}" data-url="{{item.jumpUrl}}" wx:for="{{trafficRecommend.recommendTrafficList}}" wx:key="index">
+                <view class="transport-card {{additionalClass}}">
+                    <view class="transport-card__left">
+                        <view class="transport-card__route">
+                            <view class="transport-card__city">{{item.departureCity||''}}</view>
+                            <image class="transport-card__icon" mode="aspectFit" src="{{item.icon||''}}"></image>
+                            <view class="transport-card__city">{{item.arriveCity||''}}</view>
+                            <image class="transport-card__arrow" mode="aspectFit" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/transportarr.png"></image>
+                        </view>
+                        <view class="transport-card__badge" wx:if="{{item.discount}}">{{item.discount}}折</view>
+                    </view>
+                    <view class="transport-card__right">
+                        <view class="transport-card__duration">{{item.timeDesc||''}}</view>
+                        <view class="transport-card__price">
+                            <text class="transport-card__price-value font-tc-currency">¥{{item.amount||''}}</text>
+                            <text class="transport-card__price-prefix">起</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </eventTrack>
+</template>

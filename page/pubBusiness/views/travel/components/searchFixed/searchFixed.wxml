@@ -1,0 +1,8 @@
+<view class="search-fixed" style="height: {{toolbarHeight+'px'}}; padding-top: {{statusBarHeight+'px'}}; padding-right: {{menuWidth+16+'px'}}">
+    <view bindtap="onBack" class="search-navbar-back" style="width: {{menuHeight-8+'px'}}; height: {{menuHeight-8+'px'}}" wx:if="{{hidetabbar}}"></view>
+    <view class="search-content" style="height: {{menuHeight+'px'}}">
+        <view bindtap="onGotoDep" class="search-location ellipsis1">{{locationType==1?'定位中':locationCity.cname+'出发'}}</view>
+        <view class="search-divider"></view>
+        <view bindtap="onGotoDest" class="search-text">去哪儿玩，搜心动目的地</view>
+    </view>
+</view>

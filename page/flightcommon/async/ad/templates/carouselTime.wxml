@@ -1,0 +1,17 @@
+<template name="carouselTime">
+    <view class="ad-carousel-time" style="background-image: url({{adItems[0].IMG}})">
+        <view class="ad-carousel-time-inner">
+            <view class="ad-carousel-time-title">
+                <view class="ad-carousel-time-title-left">
+                    <image class="ad-carousel-time-title-icon" mode="heightFix" src="{{adItems[0].ICON}}"></image>
+                    <view class="ad-carousel-time-title-spacer"></view>
+                    <rich-text class="ad-carousel-time-title-text" nodes="<p style='overflow: hidden; white-space: nowrap; text-overflow: ellipsis;'>{{adItems[0].TITLE}}</p>"></rich-text>
+                </view>
+                <view class="{{['ad-carousel-time-title-right',adItems[0].day<=0?'red':'']}}">{{adItems[0].timeLeft?adItems[0].timeLeft:''}}</view>
+            </view>
+            <view class="ad-carousel-time-desc">
+                <view class="ad-carousel-time-desc-text" wx:for="{{adItems[0].texts}}" wx:key="index">{{item}}</view>
+            </view>
+        </view>
+    </view>
+</template>

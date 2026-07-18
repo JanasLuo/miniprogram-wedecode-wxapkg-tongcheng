@@ -1,0 +1,12 @@
+<template name="highlight">
+    <view class="highlight-card" style="{{'background: linear-gradient(90deg, #FFFFFF 0%, #F0F9F4 19%, rgba(243, 252, 247, 0) '+scenery.comment.length+'em);'}}">
+        <image class="highlight-card-image" mode="aspectFit" src="https://file.40017.cn/img140017cnproduct/mpwl/list/liangdian-2@2x.png"></image>
+        <view class="highlight-card-comment">
+            <view class="quote-container">
+                <text class="quote-symbol">“</text>
+                <text class="quote-content">{{scenery.comment}}</text>
+                <text class="quote-symbol">”</text>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,20 @@
+<view class="limited-rights" wx:if="{{extPrizeInfo}}">
+    <view class="countD" wx:if="{{extPrizeInfo.prizeStatus==99&&countDown}}">限时{{countDown.dayS}}天{{countDown.hourS}}:{{countDown.minuteS}}:{{countDown.secondS}}</view>
+    <view class="p omission1">{{extPrizeInfo.prompt}}</view>
+    <view bind:tap="extPrizeInfoBtn" class="btn">{{extPrizeInfo.prizeStatus==99?'去领取':'去使用'}}</view>
+</view>
+<view class="limited-task" wx:if="{{taskInfo}}">
+    <view class="title-m">正式会员等级挑战<view class="p">{{taskInfo.endTime}}前完成</view>
+    </view>
+    <view class="content">
+        <view class="left">
+            <view class="p">{{taskInfo.title}}</view>
+            <view class="sub">
+                <image src="http://pic5.40017.cn/i/ori/1GLlyxQ3zCU.png"></image>{{taskInfo.subTitle}}</view>
+            <view class="ul" wx:if="{{taskInfo.projectOrderProgress.length}}">
+                <view class="li" wx:for="{{taskInfo.projectOrderProgress}}" wx:key="index">{{item}}</view>
+            </view>
+        </view>
+        <view bind:tap="taskInfoBtn" class="btn">{{taskBtnText}}</view>
+    </view>
+</view>

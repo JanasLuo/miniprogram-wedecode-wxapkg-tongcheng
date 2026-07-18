@@ -1,0 +1,58 @@
+<import src="./hotHotelCoupon.wxml"></import>
+<template name="priceListHeader">
+    <view style="position: relative">
+        <view class="price-list-header {{hasLine&&!(resourceItem.needCollapse===1&&resourceItem.isCollapse)?'price-list-header-border':''}}" wx:if="{{!(productItem.styleInfo&&productItem.styleInfo.atmosphereUrl)&&productItem}}">
+            <view class="header-desc {{resourceItem.isCollapse?'flex-center-between':'flex-baseline-between'}}">
+                <text>{{productItem.classTypeName}}</text>
+                <view class="collapse flex-center" wx:if="{{resourceItem.needCollapse===1&&productItem.product&&productItem.product.crossOutResourceData&&productItem.product.crossOutResourceData.dataList&&productItem.product.crossOutResourceData.dataList.length}}">
+                    <eventTrack trackData="{{[ [101098],{resourceItem:resourceItem,resourceIndex:resourceIndex,productItem:productItem} ]}}">
+                        <view bind:tap="toggleCollapse" class="flex-baseline-center" data-resource-item="{{resourceItem}}" data-track="{{({resourceItem:resourceItem,resourceIndex:resourceIndex,productItem:productItem})}}" mark:trackId="101099">
+                            <block wx:if="{{resourceItem.isCollapse}}">
+                                <view class="pre">¥</view>
+                                <view class="price font-tc-currency">{{productItem.product.crossOutResourceData.dataList[0].couponShowType===1?productItem.product.crossOutResourceData.dataList[0].discountAmount:productItem.product.crossOutResourceData.dataList[0].minSalePrice}}</view>
+                                <view class="qi">起</view>
+                            </block>
+                            <view class="expand flex-center">
+                                <text>{{resourceItem.isCollapse?'展开':'收起'}}</text>
+                                <mpImage myClass="expand-icon {{resourceItem.isCollapse?'rotate':''}}" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/bk3-resource-arrow.png"></mpImage>
+                            </view>
+                        </view>
+                    </eventTrack>
+                </view>
+            </view>
+            <view bindtap="openEarlyPopup" class="early-book flex-center-start" data-des="{{productItem.needShowInfo.des}}" wx:if="{{resourceItem.navigationBarId==='29901'&&productItem.classTypeId==='23401'&&productItem.needShowInfo&&productItem.needShowInfo.name}}">
+                <image class="early-book-icon" src="https://file.40017.cn/img140017cnproduct/2023/main_mini/early_detail_icon.png"></image>
+                <text>{{productItem.needShowInfo.name}}</text>
+                <image class="early-book-arrow" src="https://file.40017.cn/img140017cnproduct/cn/s/2024/miniprogram/right-arrow.png"></image>
+            </view>
+            <template is="cardClassTip" data="{{productItem:productItem,isAtmosphere:false}}" wx:elif="{{productItem&&productItem.classTipInfo&&productItem.classTipInfo.title}}"></template>
+            <view class="header-subTitle" wx:elif="{{productItem.noResource||productItem.title}}">{{productItem.noResource?'抱歉，「'+productItem.classTypeName+'」不符合您筛选的结果，您可以更换筛选条件':productItem.title}}</view>
+            <template is="hot_hotel_coupon" data="{{hotelCouponRightsInfo:hotelCouponRightsInfo}}" wx:if="{{(hotelCrossAbResult==='B'||hotelCrossAbResult==='C')&&resourceItem.navigationBarId==='29909'&&hotelCouponRightsInfo&&hotelCrossCouponType===1}}"></template>
+        </view>
+        <block wx:else>
+            <view class="price-list-marketing" style="background: url({{productItem.styleInfo.atmosphereUrl}}) center center / cover" wx:if="{{productItem.styleInfo&&productItem.styleInfo.atmosphereUrl}}">
+                <view class="marketing-content flex-center-start" wx:if="{{productItem.styleInfo&&productItem.styleInfo.title}}">
+                    <text class="marketing-title">{{productItem.styleInfo.title}}</text>
+                    <image src="{{productItem.styleInfo.iconUrl}}" wx:if="{{productItem.styleInfo.iconUrl}}"></image>
+                    <text class="marketing-subTitle flex-1" wx:if="{{productItem.styleInfo.subTitle}}">{{productItem.styleInfo.subTitle}}</text>
+                </view>
+                <view class="header-blur {{productItem.styleInfo&&productItem.styleInfo.borderStyle?'with-border':''}}" style="position: absolute; bottom: -2px"></view>
+            </view>
+            <template is="cardClassTip" data="{{productItem:productItem,isAtmosphere:true}}" wx:if="{{productItem&&productItem.classTipInfo&&productItem.classTipInfo.title}}"></template>
+            <view class="promotion-border promotion-no-resource" style="border-color: {{productItem.styleInfo&&productItem.styleInfo.borderStyle||'transparent'}}" wx:if="{{productItem.noResource}}">{{productItem.noResource?'抱歉，「'+productItem.classTypeName+'」不符合您筛选的结果，您可以更换筛选条件':productItem.title}}</view>
+        </block>
+        <eventTrack trackData="{{[ [101085] ]}}">
+            <mpImage bindtap="openHotelMap" data-mapurl="{{productItem.hotelJumpInfo.url}}" mark:trackId="101086" myClass="hot-hotel-map" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/dituzhaofang@2x.png" wx:if="{{(hotelCrossAbResult==='B'||hotelCrossAbResult==='C')&&resourceItem.navigationBarId==='29909'&&productItem.hotelJumpInfo&&productItem.hotelJumpInfo.locationType===1}}"></mpImage>
+        </eventTrack>
+    </view>
+</template>
+<template name="cardClassTip">
+    <view bindtap="showCouponandTips" class="card-class-tips flex-cenetr-start {{isAtmosphere?'atmosphere-tips':''}}" data-classtips="{{productItem.classTipInfo}}">
+        <text>{{productItem.classTipInfo.title}}</text>
+        <block wx:if="{{productItem.classTipInfo}}">
+            <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_arrow_grey.png" wx:if="{{productItem.classTipInfo.typeContent||productItem.classTipInfo.urlLst&&productItem.classTipInfo.urlLst.length}}"></image>
+        </block>
+    </view>
+</template>
+
+<wxs module="computed" src="../../../../../../../page/top/pages/scenery/detail/components/template/resource/index.wxs"/>

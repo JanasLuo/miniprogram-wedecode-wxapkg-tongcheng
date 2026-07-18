@@ -1,0 +1,3 @@
+<template name="subTitle">
+    <view class="subTitle">{{Title}}</view>
+</template>

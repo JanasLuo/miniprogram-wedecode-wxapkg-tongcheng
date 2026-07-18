@@ -1,0 +1,20 @@
+@import "../../page/traincommon/style/common.wxss";
+
+@import "../../page/mergeTrain/newpassenger/detail/certlistBehavior.wxss";
+
+@import "../../page/mergeTrain/newpassenger/detail/loveCare.wxss";
+
+.arrow {
+    height: 20rpx;
+    margin-top: -10rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 50%;
+    width: 12rpx
+}
+
+.cl-item {
+    background-color: #fff;
+    padding-left: 32rpx;
+    position: relative
+}

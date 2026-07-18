@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"icon-font":"/page/hotelfw/components/icon-font/index","virtual-show-in-viewport":"/page/hotelfw/components/virtual-show-in-viewport/index","biz-countdown":"/page/hotel/asyncmod/components/countdown/index","count-up":"../../../count-up/index"},"componentPlaceholder":{"biz-countdown":"view"},"renderer":"skyline"}

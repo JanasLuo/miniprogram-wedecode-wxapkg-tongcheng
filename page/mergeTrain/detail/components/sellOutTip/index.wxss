@@ -1,0 +1,38 @@
+.sell-out-toast {
+    align-items: center;
+    background-color: rgba(0,0,0,.8);
+    border-radius: 40rpx;
+    bottom: 180rpx;
+    display: flex;
+    height: 80rpx;
+    justify-content: center;
+    left: 50%;
+    opacity: 0;
+    padding: 0 32rpx;
+    position: fixed;
+    transform: translateX(-50%);
+    transition: opacity .5s ease-in-out;
+    z-index: 2
+}
+
+.sell-out-toast.shown {
+    opacity: 1
+}
+
+.sell-out-toast wx-image {
+    height: 48rpx;
+    margin-right: 12rpx;
+    width: 48rpx
+}
+
+.sell-out-toast .rich-text {
+    color: #fff;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap
+}
+
+.sell-out-toast .rich-text .highlight {
+    color: #ff6a39
+}

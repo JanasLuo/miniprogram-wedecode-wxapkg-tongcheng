@@ -1,0 +1,30 @@
+<view class="customized-carriage_box {{disable&&'disable'}}" wx:if="{{shelf&&shelf.trainCoachList.length}}">
+    <view catchtap="showTip" class="customized-carriage">
+        <view class="disabled" wx:if="{{disable}}">
+            <text>{{shelf.productName}}</text>
+            <text class="disable-tip">当前服务不可选</text>
+        </view>
+        <view class="title" wx:else>
+            <view class="title-left" wx:if="{{!choosedLabel}}">
+                <text>{{shelf.productName}}</text>
+                <text class="thin-border-all" wx:if="{{passengers&&passengers.length>1}}">多人同车厢</text>
+            </view>
+            <text wx:else>{{choosedLabel}}</text>
+            <text class="price">¥{{shelf.salePrice}}/人</text>
+        </view>
+        <scroll-view class="scroll-view" scrollLeft="{{scrollLeft}}" scrollX="true" wx:if="{{!disable}}">
+            <view class="content">
+                <view catchtap="onHandleChoose" class="carriage-item_box" data-disable="{{!item.selectAble}}" data-id="{{index}}" data-isDiner="{{item.isDiner}}" id="{{'carriage_'+shelfETicketSeat.routeIndex+'_'+index}}" wx:for="{{shelf.trainCoachList}}">
+                    <view class="carriage-item {{item.isDiner&&'dining-item'}} {{!item.selectAble&&'disable'}} {{item.checked&&'active'}}">
+                        <text>{{item.label}}</text>
+                        <view class="item-tip {{item.isCloseToExit&&'out-tip'}} {{item.isCloseToDiner&&'dining-tip'}}" wx:if="{{item.isCloseToExit||item.isCloseToDiner}}">
+                            <block wx:if="{{item.isCloseToExit}}">出站快</block>
+                            <block wx:if="{{item.isCloseToDiner}}">就餐近</block>
+                        </view>
+                        <view class="item-bottom" wx:if="{{item.isDiner}}">餐车</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

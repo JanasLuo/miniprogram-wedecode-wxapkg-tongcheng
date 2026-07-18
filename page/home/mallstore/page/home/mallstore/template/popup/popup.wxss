@@ -1,0 +1,273 @@
+.popup-wrap {
+    overflow: hidden;
+    padding: 30rpx 0;
+    position: relative;
+    width: 100%
+}
+
+.popup-wrap-bg {
+    display: flex;
+    justify-content: center
+}
+
+.tipsMore {
+    background: inherit;
+    height: 60rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 50rpx;
+    width: 160rpx;
+    z-index: 1
+}
+
+.popup-wrap-bg wx-image {
+    background: inherit;
+    border-radius: 20rpx;
+    height: 360rpx;
+    width: 710rpx
+}
+
+.popup-prodct-list {
+    display: inline-flex;
+    height: 260rpx;
+    left: 35rpx;
+    overflow-y: scroll;
+    position: absolute;
+    top: 110rpx;
+    width: 685rpx
+}
+
+.popup-prodct-cell {
+    background: #fff;
+    border-radius: 10rpx;
+    height: 260rpx;
+    margin-right: 10rpx;
+    text-align: center;
+    width: 184rpx
+}
+
+.popup-cell-header {
+    align-items: center;
+    display: flex;
+    height: 190rpx;
+    justify-content: center;
+    width: 184rpx
+}
+
+.popup-cell-header wx-image {
+    display: block;
+    padding: 0 20rpx;
+    width: 100%
+}
+
+.popup-cell-tag {
+    align-items: center;
+    background: #ffdef2;
+    border-radius: 6rpx;
+    color: #ff1d04;
+    display: flex;
+    font-size: 16rpx;
+    height: 24rpx;
+    margin: 0 30rpx
+}
+
+.popup-cell-tag wx-text {
+    display: inline-block;
+    text-align: center;
+    width: 128rpx
+}
+
+.popup-cell-tag wx-image {
+    height: 23rpx;
+    width: 58rpx
+}
+
+.popup-cell-price {
+    align-items: center;
+    color: #ff0347;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 700;
+    justify-content: center;
+    padding-top: 7rpx
+}
+
+.popup-cell-price wx-text {
+    display: inline-block;
+    font-size: 20rpx;
+    left: 2rpx;
+    position: relative
+}
+
+.popup-red-cell {
+    text-align: center;
+    width: 184rpx
+}
+
+.popup-red-header {
+    background: url("https://pic5.40017.cn/i/ori/1hOMbe0HtwA.png") 0 0/100% 100% repeat;
+    color: #fefbe5;
+    height: 161rpx;
+    margin: 20rpx 10rpx;
+    position: relative;
+    width: 162rpx
+}
+
+.popup-cell-red {
+    align-items: center;
+    border: 1px solid #ed7e51;
+    border-radius: 22rpx;
+    color: #ed7e51;
+    display: flex;
+    font-size: 25rpx;
+    height: 45rpx;
+    justify-content: center;
+    line-height: 45rpx;
+    margin: 0 12rpx
+}
+
+.popup-cell-red .popup-cell-red {
+    font-size: 18rpx
+}
+
+.popup-red-title {
+    align-items: baseline;
+    display: flex;
+    font-size: 60rpx;
+    justify-content: center;
+    padding-top: 15rpx;
+    width: 100%
+}
+
+.popup-red-title wx-text {
+    display: block;
+    font-size: 24rpx;
+    left: 5rpx;
+    position: relative;
+    top: -4rpx
+}
+
+.popup-red-subtitle {
+    align-items: center;
+    bottom: 10rpx;
+    font-size: 20rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.popup-exchange {
+    background: #fff;
+    border-radius: 26rpx;
+    left: 50%;
+    margin-left: -250rpx;
+    position: absolute;
+    top: 20%;
+    width: 500rpx;
+    z-index: 120
+}
+
+.zxtq-content {
+    -webkit-box-orient: vertical;
+    -webkit-box-align: center;
+    background: #fff;
+    border-radius: 20rpx;
+    display: -webkit-box;
+    padding-top: 50rpx;
+    width: 500rpx
+}
+
+.zxtq-pop-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    padding-bottom: 30rpx
+}
+
+.zxtq-contents {
+    box-sizing: border-box;
+    overflow-y: scroll;
+    text-align: center;
+    width: 100%
+}
+
+.zxtq-contents-header {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    min-height: 220rpx
+}
+
+.zxtq-contents-header wx-image,.zxtq-contents-iamge {
+    height: 220rpx;
+    width: 220rpx
+}
+
+.zxtq-contents-title {
+    box-sizing: border-box;
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    padding: 0 60rpx
+}
+
+.zxtq-contents-tips {
+    box-sizing: border-box;
+    display: block;
+    margin: 40rpx 60rpx
+}
+
+.zxtq-contents-tips wx-text {
+    display: block;
+    font-size: 24rpx;
+    line-height: 2;
+    text-align: justify
+}
+
+.zxtq-red-tips {
+    align-items: center;
+    color: #ff5d6c;
+    display: flex;
+    height: 50rpx;
+    line-height: 50rpx;
+    padding: 10rpx 0
+}
+
+.zxtq-contents-tips wx-image {
+    height: 23rpx;
+    margin-right: 10rpx;
+    position: relative;
+    width: 26rpx
+}
+
+.zxtq-btns {
+    border-top: 1rpx solid #e4e4e4;
+    display: -webkit-box;
+    height: 110rpx;
+    line-height: 110rpx;
+    width: 100%
+}
+
+.zxtq-btn-left {
+    border-right: 1rpx solid #e4e4e4;
+    color: #333
+}
+
+.zxtq-btn-left,.zxtq-btn-right {
+    -webkit-box-flex: 1;
+    font-size: 32rpx;
+    font-weight: 700;
+    text-align: center
+}
+
+.zxtq-btn-right {
+    color: #16d16e
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}

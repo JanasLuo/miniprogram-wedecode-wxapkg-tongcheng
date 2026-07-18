@@ -1,0 +1,23 @@
+<view class="pass-info-card">
+    <view class="pass-info-item" wx:for="{{passengers}}" wx:key="Lid">
+        <view class="pass-info-main">
+            <view class="pass-info-name-row">
+                <text class="pass-info-name">{{item.showName}}</text>
+                <view class="pass-info-type-tag thin-border-all">{{item.pTypeCn}}</view>
+            </view>
+            <text class="pass-info-cert">{{item.cardTypeCn}} {{item.showCardNo}}</text>
+        </view>
+        <view bindtap="onDeletePassenger" class="pass-info-delete" data-index="{{index}}"></view>
+    </view>
+    <view class="pass-info-item-divider" hidden="{{passengers.length>0}}">请添加乘客</view>
+    <view bindtap="onEditPassenger" class="pass-info-add-btn">
+        <view class="pass-info-add-icon"></view>
+        <text class="pass-info-add-text">添加/编辑乘客</text>
+    </view>
+    <view class="pass-info-phone-row {{phoneHighlight?'pass-info-phone-row--highlight':''}}">
+        <view class="pass-info-phone-label">手机号码</view>
+        <view catch:touchmove="onPreventTouch" class="flex1">
+            <input alwaysEmbed="{{true}}" bindfocus="onPhoneFocus" bindinput="onPhoneInput" class="pass-info-phone-input" cursorSpacing="20" focus="{{phoneFocus}}" maxlength="13" placeholder="用于接收订单信息" placeholderClass="phone-input-place" type="number" value="{{phone}}"></input>
+        </view>
+    </view>
+</view>

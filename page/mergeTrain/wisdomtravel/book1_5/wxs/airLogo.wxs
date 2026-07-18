@@ -1,0 +1,29 @@
+var getAirLogo = (function(o, i, t) {
+  var g = "";
+  var r = t || "";
+  switch (o) {
+    case 0:
+      g = "logo/";
+      break;
+    case 1:
+      g = "logoname/";
+  };
+  return (g ? "https://m.elongstatic.com/flight/configmng/prod/airline/" + g + i + ".svg?v\x3d" + r : "")
+});
+var airLogoStyle = (function(o, i) {
+  if (o) {
+    var t = "https://m.elongstatic.com/flight/configmng/prod/airline/logo/" + o + ".svg?v\x3d" + (i || "");
+    return ("background:url(" + t + ") center no-repeat;background-size: contain;")
+  }
+});
+var airLogoiFlightStyle = (function(o, i) {
+  if (o) {
+    var t = "https://file.40017.cn/iflight/common/img/pcaircompanylogo/" + o + ".png?v\x3d" + (i || "");
+    return ("background:url(" + t + ") center no-repeat;background-size: contain;")
+  }
+});
+module.exports = ({
+  getAirLogo: getAirLogo,
+  airLogoStyle: airLogoStyle,
+  airLogoiFlightStyle: airLogoiFlightStyle,
+});

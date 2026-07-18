@@ -1,0 +1,140 @@
+.NavBar {
+    background: #fff;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 20000
+}
+
+.NavBar-holder {
+    height: 0
+}
+
+.NavBar-statusBar {
+    width: 100%
+}
+
+.NavBar-titlebar {
+    -webkit-box-align: center;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+    -webkit-box-pack: justify;
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0 24rpx;
+    position: relative;
+    width: 100%
+}
+
+.capsule-holder {
+    height: 100%;
+    width: 100px
+}
+
+.NavBar-SearchBar {
+    padding: 0 16px
+}
+
+.NavBar-SearchBar,.NavBar-content {
+    flex: 1;
+    overflow: hidden
+}
+
+.NavBar-left {
+    align-items: center;
+    border-radius: 32px;
+    display: flex;
+    height: 32px;
+    justify-content: center;
+    margin-left: -24rpx;
+    text-align: center;
+    width: 55px
+}
+
+.NavBar-content-title {
+    flex: 1;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 32px;
+    line-height: 32px;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.backToHome {
+    height: 32px
+}
+
+.NavBar-HomeIcon {
+    align-self: center;
+    display: block;
+    height: 30px;
+    justify-content: center;
+    width: 30px
+}
+
+.NavBar-left-area {
+    width: 87px
+}
+
+.NavBar-left-more {
+    display: flex;
+    height: 32px;
+    width: 87px
+}
+
+.posBox {
+    left: 0;
+    margin-left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.NavBar-BackIcon,.NavBar-left-more .backToHome {
+    flex: 1;
+    height: 18px
+}
+
+.NavBar-BackIcon {
+    box-sizing: border-box;
+    display: block;
+    padding: 1px 0;
+    width: 10px
+}
+
+.border-right {
+    border-right: 1px solid #d2d2d2
+}
+
+.border-right-w {
+    border-right: 1px solid #efefef
+}
+
+.backhome {
+    background: rgba(0,0,0,.6);
+    border-bottom-right-radius: 40rpx;
+    border-top-right-radius: 40rpx;
+    color: #fff;
+    font-size: 24rpx;
+    left: 0;
+    line-height: 50rpx;
+    padding-right: 2rpx;
+    position: fixed;
+    right: auto;
+    text-align: center;
+    transition: left .3s ease-in;
+    width: 110rpx
+}
+
+.defaultPos {
+    top: 80rpx;
+    z-index: 20000
+}

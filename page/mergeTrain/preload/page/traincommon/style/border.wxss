@@ -1,0 +1,79 @@
+.thin-border-all,.thin-border-bottom,.thin-border-left,.thin-border-right,.thin-border-top {
+    position: relative
+}
+
+.thin-border-all::before,.thin-border-bottom::before,.thin-border-left::before,.thin-border-right::before,.thin-border-top::before {
+    border: 0 solid #eaeaea;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    content: "";
+    position: absolute;
+    z-index: 1
+}
+
+.thin-border-all::before,.thin-border-left::before,.thin-border-top::before {
+    left: 0;
+    top: 0;
+    -webkit-transform-origin: left top;
+    transform-origin: left top
+}
+
+.thin-border-right::before {
+    right: 0;
+    top: 0;
+    -webkit-transform-origin: right top;
+    transform-origin: right top
+}
+
+.thin-border-bottom::before {
+    bottom: 0;
+    left: 0;
+    -webkit-transform-origin: left bottom;
+    transform-origin: left bottom
+}
+
+.thin-border-all::before {
+    height: 200%;
+    -webkit-transform: scale(.5);
+    transform: scale(.5);
+    width: 200%
+}
+
+.thin-border-bottom::before,.thin-border-top::before {
+    height: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    width: 100%
+}
+
+.thin-border-left::before,.thin-border-right::before {
+    height: 100%;
+    -webkit-transform: scaleX(.5);
+    transform: scaleX(.5);
+    width: 0
+}
+
+.thin-border-all::before {
+    border-width: 1px
+}
+
+.thin-border-top::before {
+    border-top-width: 1px
+}
+
+.thin-border-right::before {
+    border-right-width: 1px
+}
+
+.thin-border-bottom::before {
+    border-bottom-width: 1px
+}
+
+.thin-border-left::before {
+    border-left-width: 1px
+}
+
+.thin-border-all {
+    position: relative;
+    z-index: 1
+}

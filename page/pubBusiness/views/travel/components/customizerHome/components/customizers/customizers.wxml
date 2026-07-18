@@ -1,0 +1,56 @@
+<import src="./page/pubBusiness/views/destsearch/components/destPop/destPop.wxml"></import>
+<template is="skeleton" data wx:if="{{loading&&!isHarmony}}"></template>
+<view class="customizers" hidden="{{loading&&!isHarmony}}">
+    <view class="mask-shadow shadow-l"></view>
+    <view class="mask-shadow shadow-r"></view>
+    <swiper autoplay="{{autoplay}}" bindanimationfinish="onAnimationFinish" bindchange="onChangeIdx" class="swiper-wrap" current="{{currentIdx}}" duration="{{duration}}" easingFunction="easeInOutCubic" nextMargin="154rpx" previousMargin="154rpx">
+        <swiper-item class="swiper-item-wrap swiper-item-{{index}}" wx:for="{{customizerList}}" wx:key="index">
+            <view bindtap="goDetail" class="swiper-item customizer {{item.GoldFlag?'pink_bg':'green_bg'}} {{index===currentIdx?'active':''}}" data-customizer="{{item}}">
+                <image alt="" class="portrait" mode="aspectFit" src="{{item.HeadPortraitUrl}}"></image>
+                <view class="customizer_title ellipsis1">{{item.Name}}</view>
+                <view class="score-box">
+                    <view class="font-tc-num score">{{item.Score}}</view>
+                    <image alt="" class="gold_icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1Fqmbwg6OYw.png" wx:if="{{item.GoldFlag}}"></image>
+                </view>
+                <view class="main_dest">主营{{item.MainDestination}}</view>
+                <view class="travel_num">{{tool.parseNum(item.PersonCount)}}人出游</view>
+                <view class="blurb-box">
+                    <image class="quote-left" src="{{item.GoldFlag?'https://pic5.40017.cn/i/ori/ed500-1xXVDk9oSU8.png':'https://pic5.40017.cn/i/ori/ed500-1xXuVB5aYCY.png'}}"></image>
+                    <image class="quote-right" src="{{item.GoldFlag?'https://pic5.40017.cn/i/ori/ed500-1xXVDk9oSU8.png':'https://pic5.40017.cn/i/ori/ed500-1xXuVB5aYCY.png'}}"></image>
+                    <view class="blurb flex-v flex-center {{item.GoldFlag&&'blurb-active'}}">
+                        <image lazyLoad alt="" class="blurb-icon" mode="heightFix" src="{{tool.http2Https( item.SpecializesTagImgList[0] )}}"></image>
+                        <view class="blurb-tag {{item.GoldFlag&&'pink'}}">{{item.SpecializesTags}}</view>
+                    </view>
+                </view>
+                <view class="flex-box tag-box">
+                    <view class="thin-border-all tag-item" wx:for="{{item.PersonalityTags}}" wx:for-item="tag" wx:key="*this">{{tag}}</view>
+                </view>
+                <view class="flex-vc-hb footer-box">
+                    <view class="v-flex-center flex1 ellipsis1">
+                        <image alt="" class="position" src="https://pic5.40017.cn/i/ori/1Fqm931yRyg.png"></image>
+                        <view class="city">玩</view>
+                        <view class="city ellipsis1">{{dest.name}}</view>
+                    </view>
+                    <view class="btn">选TA定制</view>
+                </view>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>
+
+<wxs module="tool">
+function http2Https(url) {
+  return (url.replace('http://', 'https://'))
+};
+
+function parseNum(num) {
+  if (num >= 10000) {
+    return (parseFloat((num / 10000).toFixed(1)) + 'w+')
+  };
+  return (num)
+};
+module.exports = ({
+  http2Https: http2Https,
+  parseNum: parseNum,
+});
+</wxs>

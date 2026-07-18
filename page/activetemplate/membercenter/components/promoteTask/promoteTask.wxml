@@ -1,0 +1,27 @@
+<view class="promote-task" wx:if="{{isInit}}">
+    <view class="title-bg">
+        <view class="title-bg-l">{{task.title}}<view class="p">{{taskInfo.expeired}}前完成</view>
+        </view>
+        <view bind:tap="clickAll" class="title-bg-r">全部<image src="http://pic5.40017.cn/i/ori/1DqhJE2mqGY.png"></image>
+        </view>
+    </view>
+    <view class="task-bg">
+        <view class="task">
+            <view class="title">{{task.subTitle}}</view>
+            <view class="pace {{task.status!=1?'active':''}} {{task.status==3||task.status==5?'done':''}}">
+                <view class="l-top" style="margin-left: {{taskStatusMarginLeft}}px; margin-right: {{taskPrizeMarginRight}}px">
+                    <image class="sel" src="http://pic5.40017.cn/i/ori/1JL80otfzFK.png" wx:if="{{task.status===1}}"></image>
+                    <image class="sel" src="http://pic5.40017.cn/i/ori/1JL7ZeogRxK.png" wx:else></image>
+                    <view class="line line-l"></view>
+                    <view class="line line-r"></view>
+                    <image class="prize" mode="widthFix" src="{{task.prizeList[0].img}}"></image>
+                </view>
+                <view class="r-top">
+                    <view class="bot" id="taskStatus">{{taskInfo.tips}}</view>
+                    <view class="bot" id="taskPrize">{{task.prizeList[0].prizeName}}</view>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="clickButton" class="btn">{{task.action.buttonTitle}}</view>
+    </view>
+</view>

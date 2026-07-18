@@ -1,0 +1,12 @@
+.stroke-font {
+    position: relative
+}
+
+.stroke-font .tit1 {
+    position: absolute;
+    z-index: 1
+}
+
+.stroke-font .tit2 {
+    position: relative
+}

@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"mpImage":"../../../../../components/mpImage/index","search-suggest-card":"./card/index","search-suggest-content":"./content/index","networkError":"../../../../../components/networkError/index","eventTrack":"../../../../../components/eventTrack/eventTrack"}}

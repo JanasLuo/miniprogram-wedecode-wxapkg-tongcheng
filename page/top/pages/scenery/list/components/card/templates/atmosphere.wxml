@@ -1,0 +1,15 @@
+<template name="atmosphere">
+    <view class="pt-1 mb-18 last last-space">
+        <widthauto amountRects="{{amountRects}}" compareNode="{{positionRelationship.herdAtmosphere}}" isHidden="{{scenery.isHidden}}">
+            <view class="holiday-text ellipsis" wx:if="{{scenery.holidayNotice}}">
+                <text class="ellipsis">{{scenery.holidayNotice}}</text>
+            </view>
+            <view wx:else>
+                <view class="atmosphere-content {{scenery.herdAtmosphere.icon?'text-red':'text-gray'}}">
+                    <image class="atmosphere-icon" src="{{scenery.herdAtmosphere.icon}}" wx:if="{{scenery.herdAtmosphere.icon}}"></image>
+                    <text class="atmosphere-text ellipsis" style="{{scenery.herdAtmosphere.color?'color: '+scenery.herdAtmosphere.color:''}}">{{scenery.herdAtmosphere.desc}}</text>
+                </view>
+            </view>
+        </widthauto>
+    </view>
+</template>

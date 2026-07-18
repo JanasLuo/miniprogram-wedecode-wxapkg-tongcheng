@@ -1,0 +1,97 @@
+@import "../../../suggest/templates/tags/index.wxss";
+
+.rank-item {
+    border-radius: 20rpx;
+    flex-shrink: 0;
+    margin-bottom: 2rpx;
+    padding: 0 20rpx;
+    position: relative;
+    width: 409rpx
+}
+
+.rank-item::after {
+    border: 2rpx solid rgba(255,72,72,.33);
+    border-radius: 40rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.rank-item:not(:first-child) {
+    margin-left: 20rpx
+}
+
+.rank-item-pic {
+    font-size: 0;
+    line-height: 1;
+    margin: 28rpx 0
+}
+
+.rank-item-pic .pic {
+    height: 32rpx;
+    width: 190rpx
+}
+
+.rank-list-item {
+    margin-bottom: 30rpx
+}
+
+.rank-list-item .item-no {
+    background-color: rgba(0,0,0,.06);
+    border-radius: 6rpx;
+    color: #797979;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 30rpx;
+    margin-right: 12rpx;
+    width: 30rpx
+}
+
+.rank-list-item .item-no.rank-item-1 {
+    background: rgba(239,52,71,.12);
+    color: #ef3447
+}
+
+.rank-list-item .item-no.rank-item-2 {
+    background: rgba(255,93,0,.12);
+    color: #ff5d00
+}
+
+.rank-list-item .item-no.rank-item-3 {
+    background: rgba(255,134,0,.14);
+    color: #ff8600
+}
+
+.rank-list-item .item-content {
+    line-height: 1;
+    margin-top: 2rpx;
+    overflow: hidden
+}
+
+.rank-list-item .item-content .name {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.rank-list-item .item-content .desc {
+    margin-top: 10rpx
+}
+
+.rank-list-item .item-content .icon-rank-hot,.rank-list-item .item-content .icon-rank-up {
+    height: 22rpx;
+    margin-right: 4rpx;
+    width: 16rpx
+}
+
+.rank-list-item .item-content .desc .search-suggest-tags {
+    margin-top: 3rpx!important
+}

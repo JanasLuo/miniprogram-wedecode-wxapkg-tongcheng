@@ -1,0 +1,111 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/common/style/font.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/common.wxss";
+
+.services {
+    flex-wrap: wrap;
+    height: unset
+}
+
+.hightOrg {
+    color: #f63!important
+}
+
+.icon-share {
+    background: url(https://file.40017.cn/trainwechat/icon/share_train_icon.png) no-repeat 50%;
+    background-size: 100%;
+    font-size: 20rpx;
+    height: 6rpx;
+    margin-left: -8rpx;
+    width: 32rpx
+}
+
+.air-info .real-sit {
+    margin: 0 8rpx
+}
+
+.services .hx-i-icon {
+    color: #b2b2b2!important
+}
+
+.split-s {
+    background: #e6e6e6!important;
+    margin: 0 8rpx!important;
+    width: 1rpx
+}
+
+.journey-parent {
+    position: relative
+}
+
+.journey-parent .journey-tip {
+    background-color: #f6f6f6;
+    border-radius: 4rpx;
+    bottom: 0;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 22rpx;
+    justify-content: center;
+    left: 0;
+    letter-spacing: 20rpx;
+    line-height: 100%;
+    padding-left: 7.2rpx;
+    position: absolute;
+    width: 36rpx
+}
+
+.journey-tip.top24 {
+    top: 24rpx
+}
+
+.journey-tip.top16 {
+    top: 16rpx
+}
+
+.journey-tip-number {
+    letter-spacing: 8rpx;
+    margin: 12rpx 0;
+    text-align: center
+}
+
+.color-FF6A39 {
+    color: #ff6a39!important
+}
+
+.ff-journey-line {
+    background: #e6e6e6;
+    position: absolute;
+    width: 8rpx
+}
+
+.ff-journey-line-1 {
+    bottom: -70rpx;
+    top: 60rpx
+}
+
+.ff-journey-line-2 {
+    height: 135rpx;
+    top: -100rpx
+}
+
+.ff-journey-line-1::after {
+    top: -10px
+}
+
+.ff-journey-line-1::after,.ff-journey-line-2::after {
+    background: #e6e6e6;
+    border-radius: 12rpx;
+    content: "";
+    height: 12rpx;
+    left: -2rpx;
+    position: absolute;
+    width: 12rpx;
+    z-index: 2
+}
+
+.ff-journey-line-2::after {
+    bottom: -10px
+}

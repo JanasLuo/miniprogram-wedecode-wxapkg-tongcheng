@@ -1,0 +1,21 @@
+<import src="./bottomBar.wxml"></import>
+<template name="newSceneryCommonPop">
+    <popup-base bind:close="handleNewSceneryCommonPop" visible="{{showNewSceneryCommonPop}}">
+        <eventTrack trackData="100027" wx:if="{{newSceneryPopContentObj&&newSceneryPopContentObj.title&&newSceneryPopContentObj.content}}">
+            <view class="announcementContainer" wx:if="{{newSceneryPopContentObj&&newSceneryPopContentObj.title&&newSceneryPopContentObj.content}}">
+                <view class="titleBox">
+                    <text class="titleText" wx:if="{{newSceneryPopContentObj.title}}">{{newSceneryPopContentObj.title}}</text>
+                    <image bindtap="handleNewSceneryCommonPop" data-flag="false" mark:trackId="100028" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png" style="width: 40rpx; height: 40rpx"></image>
+                </view>
+                <view class="contentScroll">
+                    <eventTrack trackData="{{[ 100033,{__track_touch_vertical:true} ]}}">
+                        <view class="contentText" wx:if="{{newSceneryPopContentObj.content}}">
+                            <rich-text nodes="{{newSceneryPopContentObj.content}}"></rich-text>
+                        </view>
+                    </eventTrack>
+                </view>
+                <template is="bottomBar" data="{{btmBarController:btmBarController,fromtype:fromtype,isRelative:true,isPopName:'showNewSceneryCommonPop',hotelTrackParam:[100029,100030],sceneryTrackParam:[100031,100032],unionId:unionId,cityId:newSceneryInfo.cityId||'',pageVisible:pageVisible,cityCardVisible:cityCardVisible,sceneryId:sceneryId,noticeBottomBtnVisible:noticeBottomBtnVisible}}" wx:if="{{btmBarController.show}}"></template>
+            </view>
+        </eventTrack>
+    </popup-base>
+</template>

@@ -1,0 +1,11 @@
+<view wx:if="{{isShow}}">
+    <view catchtap="cancel" class="mask"></view>
+    <view class="m-popup-content-new" wx:if="{{custom}}">
+        <view style="height:{{customNavBarHeight}}px"></view>
+        <slot></slot>
+    </view>
+    <view class="m-popup-content {{hasBangs?'hasBangs':''}}" wx:else>
+        <slot></slot>
+        <hxIcon catchtap="cancel" class="hx-a-huaban2fuben238" name="a-huaban2fuben238"></hxIcon>
+    </view>
+</view>

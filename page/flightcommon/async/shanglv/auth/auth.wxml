@@ -1,0 +1,72 @@
+<view bind:tap="handFuzzyOutClick">
+    <siskin-popup dragClose="{{false}}" overlayClose="{{false}}" position="{{pop.position}}" show="{{show}}" transitionStyle="max-height:{{maxHeight}}rpx;border-radius:16rpx;{{pop.status==3?'overflow:unset;':''}}" zIndex="{{30000}}">
+        <view class="shanglv" wx:if="{{pop.status==1||pop.status==2}}">
+            <block wx:if="{{pop.status==1}}">
+                <view class="shanglv-title">
+                    <image class="shanglv-title-img" mode="widthFix" src="https://file.40017.cn/flightnew/xcx/shanglv/tit-bg.png"></image>
+                    <view bind:tap="closePop" class="shanglv-title-close"></view>
+                </view>
+                <scroll-view scrollY bindscroll="$viewScroll" class="shangv-content" id="shangv-content" style="max-height: {{maxHeight-122}}rpx">
+                    <image class="shanglv-info-img" mode="widthFix" src="{{config.guideImgUrl}}" wx:if="{{config.guideImgUrl}}"></image>
+                    <view class="ipt-wrap">
+                        <view class="ipt-item">
+                            <view class="ipt-item-name">公司名称</view>
+                            <input alwaysEmbed bindinput="handleInput" class="ipt-item-edit" cursorSpacing="{{200}}" data-type="companyName" maxlength="50" minlength="4" placeholder="请输入公司名称" type="text" value="{{companyName}}"></input>
+                        </view>
+                        <view class="ipt-item bordernone">
+                            <view class="ipt-item-name">纳税人识别号</view>
+                            <input alwaysEmbed bindinput="handleInput" class="ipt-item-edit" cursorSpacing="{{50}}" data-type="companyNo" maxlength="20" minlength="15" placeholder="公司税务登记证上编号，最少15位" type="text" value="{{companyNo}}"></input>
+                        </view>
+                        <view class="fuzzy-wrap" wx:if="{{fuzzySearch&&fuzzySearch.length}}">
+                            <view class="arrow"></view>
+                            <view class="search-content">
+                                <view catch:tap="setCompany" class="search-item" data-company="{{item}}" wx:for="{{fuzzySearch}}" wx:key="index">
+                                    <view class="name">{{item.ci_name}}</view>
+                                    <view class="no">税号：{{item.ci_tyshxydm}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ipt-wrap" wx:if="{{!showBeneficiary}}">
+                        <view class="ipt-item">
+                            <view class="ipt-item-name">权益人姓名</view>
+                            <input alwaysEmbed bindinput="handleInput" class="ipt-item-edit" cursorSpacing="{{50}}" data-type="userName" maxlength="18" minlength="2" placeholder="请输入权益人姓名" type="text" value="{{userName}}"></input>
+                        </view>
+                        <view class="ipt-item bordernone">
+                            <view class="ipt-item-name">身份证号</view>
+                            <input alwaysEmbed bindinput="handleInput" class="ipt-item-edit" cursorSpacing="{{50}}" data-type="certNo" maxlength="18" placeholder="请输入身份证号" type="text" value="{{certNo}}"></input>
+                        </view>
+                    </view>
+                    <view class="beneficiary" wx:else>
+                        <view class="beneficiary-tip" wx:if="{{passenger.isMe}}">*权益仅限{{passenger.name}}使用</view>
+                        <block wx:else>
+                            <view class="beneficiary-tip">权益享有人：{{passenger.name}}({{auth.replaceCretNo(passenger.certNo)}})</view>
+                            <view bind:tap="notMeClick" class="beneficiary-not-me">不是本人</view>
+                        </block>
+                    </view>
+                    <view class="rule" wx:if="{{agreementList.length}}">点击按钮表示同意<text bind:tap="ruleClick" class="rule-item" data-item="{{item}}" wx:for="{{agreementList}}" wx:key="index">《{{item.btAgreementName}}》</text>
+                    </view>
+                </scroll-view>
+                <view class="btn-wrap">
+                    <view bind:tap="sumitAuth" class="commit-btn">立即提交</view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="rule-pop-tit">{{currentRule.btAgreementName}}</view>
+                <scroll-view scrollY bindscroll="$viewScroll" class="rule-pop-content" id="rule-pop-content" style="max-height: {{maxHeight-122}}rpx">
+                    <rich-text nodes="{{currentRule.btAgreementContent}}" space="nbsp"></rich-text>
+                </scroll-view>
+                <view class="btn-wrap">
+                    <view bind:tap="closeRulePop" class="commit-btn">我知道了</view>
+                </view>
+            </block>
+        </view>
+        <view class="shanglv-auth-success" wx:else>
+            <view class="shanglv-auth-success-bg"></view>
+            <image class="shanglv-auth-success-img" mode="widthFix" src="{{config.successImgUrl||'https://file.40017.cn/flightnew/xcx/shanglv/auth-success.png'}}"></image>
+            <view bind:tap="closePop" class="shanglv-auth-success-btn">我知道了</view>
+        </view>
+    </siskin-popup>
+</view>
+
+<wxs module="auth" src="../../page/flightcommon/async/shanglv/auth/auth.wxs"/>

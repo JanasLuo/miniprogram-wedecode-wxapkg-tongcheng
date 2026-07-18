@@ -1,0 +1,102 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/category/index.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/star/index.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/title/index.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/tags/index.wxss";
+
+.suggest-content-main {
+    overflow: hidden
+}
+
+.suggest-content-main .search-suggest-tags {
+    flex: 1;
+    margin-left: 12rpx;
+    margin-top: 0!important
+}
+
+.suggest-content-right {
+    flex-shrink: 0;
+    margin-top: 4rpx;
+    padding-left: 48rpx
+}
+
+.suggest-content-right .show-more {
+    line-height: 1;
+    margin-top: 4rpx
+}
+
+.suggest-content-right .show-more .text {
+    color: #666;
+    font-size: 24rpx;
+    margin-right: 8rpx
+}
+
+.suggest-content-right .show-more .array-icon {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.suggest-content-price {
+    transform: translateY(3rpx)
+}
+
+.suggest-content-label {
+    position: relative
+}
+
+.suggest-content-label .search-suggest-tags {
+    flex: 1
+}
+
+.suggest-content-discount {
+    background: #fff;
+    bottom: 0;
+    height: 28rpx;
+    position: absolute;
+    right: 0
+}
+
+.suggest-content-discount .search-suggest-tags {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx 4rpx 10rpx 4rpx;
+    color: #fc2e13!important;
+    display: flex;
+    font-size: 20rpx!important;
+    height: 28rpx!important;
+    justify-content: center;
+    margin-top: 2rpx!important;
+    overflow: visible;
+    padding: 0 8rpx
+}
+
+.suggest-content-discount .search-suggest-tags .suggest-tags-item {
+    margin-bottom: 0!important
+}
+
+.suggest-content-discount .search-suggest-tags .suggest-tags-item:last-child {
+    margin-right: 0
+}
+
+.suggest-content-discount .search-suggest-tags .suggest-tags-item.with-divider::before {
+    background-color: #ff512e;
+    height: 16rpx;
+    opacity: .5
+}
+
+.suggest-content-discount::before {
+    background: linear-gradient(270deg,#fff,#fff 10px,hsla(0,0%,100%,0));
+    content: "";
+    height: 100%;
+    left: -50rpx;
+    position: absolute;
+    top: 0;
+    width: 50rpx;
+    z-index: 2
+}

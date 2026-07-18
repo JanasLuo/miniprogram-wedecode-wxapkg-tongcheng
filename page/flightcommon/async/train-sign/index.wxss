@@ -1,0 +1,227 @@
+.sign-card {
+    background: linear-gradient(180deg,#fff8f8,#fff);
+    border: 2rpx solid #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 104rpx;
+    padding: 18rpx 22rpx 20rpx 26rpx;
+    position: relative
+}
+
+.sign-card::before {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-tag2.png) no-repeat 50%;
+    background-size: contain;
+    height: 46rpx;
+    left: 2rpx;
+    width: 40rpx
+}
+
+.sign-card::after,.sign-card::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 2rpx;
+    z-index: 0
+}
+
+.sign-card::after {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-tag1.png) no-repeat 50%;
+    background-size: contain;
+    height: 70rpx;
+    right: 2rpx;
+    width: 70rpx
+}
+
+.sign-main {
+    align-items: center;
+    display: flex;
+    gap: 12rpx;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1
+}
+
+.sign-left {
+    flex: 1;
+    min-width: 0
+}
+
+.sign-title-row {
+    align-items: center;
+    display: flex;
+    gap: 12rpx;
+    white-space: nowrap
+}
+
+.sign-title {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-title.png) no-repeat 50%;
+    background-size: contain;
+    flex-shrink: 0;
+    height: 28rpx;
+    width: 136rpx
+}
+
+.sign-divider {
+    background: #a2523f;
+    height: 28rpx;
+    opacity: .3;
+    width: 1rpx
+}
+
+.sign-desc {
+    color: #a2523f;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 28rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.sign-desc>wx-text {
+    color: #fe7341
+}
+
+.sign-tag-row {
+    display: flex;
+    gap: 8rpx;
+    margin-top: 8rpx
+}
+
+.sign-tag {
+    background: #fff;
+    border: 1rpx solid #e0e0e0;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #666;
+    display: inline-flex;
+    font-size: 18rpx;
+    height: 28rpx;
+    padding: 4rpx 5rpx
+}
+
+.sign-action,.sign-tag {
+    align-items: center;
+    line-height: 1
+}
+
+.sign-action {
+    color: #fe7341;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 60rpx
+}
+
+.sign-action .sign-action-icon {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-r.png) no-repeat 50%;
+    background-size: contain;
+    height: 22rpx;
+    margin-left: 6rpx;
+    width: 12rpx
+}
+
+.sign-yet {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-yet.png) no-repeat 50%;
+    background-size: contain;
+    height: 80rpx;
+    position: absolute;
+    right: 2rpx;
+    top: 2rpx;
+    width: 88rpx
+}
+
+.sign-main-yet::after {
+    display: none
+}
+
+.sign-main-yet .sign-main .sign-left .sign-title-row .sign-desc {
+    max-width: 400rpx
+}
+
+.sign-bar {
+    background: linear-gradient(90deg,#fff6f6,#fff);
+    border: 2rpx solid #fff;
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    height: 68rpx;
+    overflow: hidden;
+    padding: 14rpx 18rpx
+}
+
+.sign-bar-main {
+    gap: 12rpx;
+    height: 100%;
+    justify-content: space-between
+}
+
+.sign-bar-left,.sign-bar-main {
+    align-items: center;
+    display: flex
+}
+
+.sign-bar-left {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden
+}
+
+.sign-bar-coin {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-coin.png) no-repeat 50%;
+    background-size: contain;
+    border-radius: 50%;
+    flex-shrink: 0;
+    height: 36rpx;
+    margin-right: 4rpx;
+    width: 36rpx
+}
+
+.sign-bar-title {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-title.png) no-repeat 50%;
+    background-size: contain;
+    flex-shrink: 0;
+    height: 28rpx;
+    width: 136rpx
+}
+
+.sign-bar-divider {
+    background: #a2523f;
+    height: 28rpx;
+    margin: 0 12rpx;
+    opacity: .3;
+    width: 1rpx
+}
+
+.sign-bar-desc {
+    color: #a2523f;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.sign-bar-desc>wx-text {
+    color: #fe7341
+}
+
+.sign-bar-action {
+    align-items: center;
+    color: #ff6a31;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 1
+}
+
+.sign-bar-action .sign-action-icon {
+    background: url(https://file.40017.cn/flightnew/natto/trainSign/sign-r.png) no-repeat 50%;
+    background-size: contain;
+    display: inline-block;
+    height: 22rpx;
+    margin-left: 4rpx;
+    width: 12rpx
+}

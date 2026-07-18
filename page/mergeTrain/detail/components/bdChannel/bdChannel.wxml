@@ -1,0 +1,96 @@
+<view class="flex-box new-rev-normal-box" wx:if="{{item}}">
+    <view class="rev-normal-view">
+        <view class="rev-left">
+            <image class="new-rev-img" src="https://file.40017.cn/wisdomtravel/icon/icon-bd.png"></image>
+            <view class="new-rev-left-text">
+                <view class="flex-box" style="align-items: center">
+                    <rich-text nodes="{{'保底抢票'}}"></rich-text>
+                </view>
+                <view class="sub-title">
+                    <rich-text nodes="{{subTitle1}}"></rich-text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="optBtnTap" class="new-rev-right">保底抢</view>
+    </view>
+</view>
+<view class="guide-map-wrap" wx:if="{{item}}">
+    <view class="guide-map flex-box">
+        <block wx:if="{{item._type=='train'}}">
+            <view>
+                <view class="guide-title" wx:if="{{item.curPlan.type==6}}">多买{{item.curPlan.diffNum}}站</view>
+                <view class="guide-title" wx:else>购{{item.curPlan.type==2?item.bdTrainInfo.trainCode:item.curPlan.seatName}}</view>
+                <view class="guide-subtitle">{{item.curPlan.type==2?'临近车次保底':'保底票'}}</view>
+            </view>
+            <view>
+                <view class="plus"></view>
+                <view class="guide-subtitle"></view>
+            </view>
+            <view>
+                <view class="guide-title" wx:if="{{item.curPlan.type==6}}">当前选择站点</view>
+                <view class="guide-title" wx:else>抢{{item.curPlan.type==2?trainInfo.trainCode:item.curPlan.grabSeatName}}</view>
+                <view class="guide-subtitle">{{item.curPlan.type==6?'心仪车票':'抢票'}}</view>
+            </view>
+            <view class="flex1">
+                <view class="arrow">
+                    <view class="arrow-text">若抢成功</view>
+                </view>
+                <view class="guide-subtitle"></view>
+            </view>
+            <view>
+                <view class="guide-title guide-title-w" wx:if="{{item.curPlan.type==6}}">当前选择站点</view>
+                <view class="guide-title guide-title-w" wx:else>{{item.curPlan.type==2?trainInfo.trainCode:item.curPlan.grabSeatName}}出行</view>
+                <view class="guide-subtitle">保底票自动改签</view>
+            </view>
+        </block>
+        <block wx:elif="{{item._type=='bus'||item._type=='sfc'}}">
+            <view>
+                <view class="guide-title">{{item._type=='bus'?'购买汽车票':'下单顺风车'}}</view>
+                <view class="guide-subtitle">保底票</view>
+            </view>
+            <view>
+                <view class="plus"></view>
+                <view class="guide-subtitle"></view>
+            </view>
+            <view>
+                <view class="guide-title">抢{{trainInfo.trainCode}}</view>
+                <view class="guide-subtitle">抢票</view>
+            </view>
+            <view class="flex1">
+                <view class="arrow">
+                    <view class="arrow-text">若抢成功</view>
+                </view>
+                <view class="guide-subtitle"></view>
+            </view>
+            <view>
+                <view class="guide-title">{{trainInfo.trainCode}}出行</view>
+                <view class="guide-subtitle">保底票自动退票</view>
+            </view>
+        </block>
+        <block wx:elif="{{item._type=='TT'}}">
+            <view>
+                <view class="guide-title">购中转车票</view>
+                <view class="guide-subtitle">保底票</view>
+            </view>
+            <view>
+                <view class="plus"></view>
+                <view class="guide-subtitle"></view>
+            </view>
+            <view>
+                <view class="guide-title">抢{{trainInfo.trainCode}}</view>
+                <view class="guide-subtitle">抢票</view>
+            </view>
+            <view class="flex1">
+                <view class="arrow">
+                    <view class="arrow-text">若抢成功</view>
+                </view>
+                <view class="guide-subtitle"></view>
+            </view>
+            <view>
+                <view class="guide-title">{{trainInfo.trainCode}}出行</view>
+                <view class="guide-subtitle">保底票自动改签</view>
+            </view>
+        </block>
+    </view>
+</view>
+<view class="bd-channel thin-border-bottom" wx:if="{{pos=='top'&&item}}"></view>

@@ -1,0 +1,19 @@
+<view class="title">{{regionName}}</view>
+<view class="flex-center-between flex-wrap image-city" wx:if="{{showImageCity&&imageCitys.length}}">
+    <view bind:tap="selectCity" class="image-city-list" data-item="{{item}}" style="background: url({{item.cityImage}}) center / cover no-repeat" wx:for="{{imageCitys}}" wx:key="index">
+        <view class="image-item flex-start-center flex-col">
+            <view class="image-item-name ellipsis">{{item.shortName}}</view>
+            <view class="image-item-label ellipsis" wx:if="{{item.labelName}}">{{item.labelName}}</view>
+        </view>
+    </view>
+</view>
+<view class="flex-center-start flex-wrap">
+    <view bind:tap="handleClickLocation" class="location-city city-item flex-center {{cityId==(locationCity&&locationCity.cityId)?'select-city':'primary-city'}}" wx:if="{{showLocation}}">
+        <mpImage myClass="icon-location" src="https://file.40017.cn/img140017cnproduct/mpwl/cityselect/icon_cityselect_{{locationCity&&locationCity.cityId?'location':'refresh'}}.png"></mpImage>
+        <text class="text">{{locationCity&&locationCity.cityId?locationCity.cityName:'定位失败'}}</text>
+    </view>
+    <view bind:tap="selectCity" class="city-item flex-center {{cityId==item.cityId?'select-city':'primary-city'}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{regionCityList}}" wx:key="index">
+        <text class="text">{{item.shortName}}</text>
+        <view class="tag" wx:if="{{!showLocation&&item.isShowLabel}}">{{item.labelName}}</view>
+    </view>
+</view>

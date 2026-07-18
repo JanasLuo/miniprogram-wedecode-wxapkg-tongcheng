@@ -1,0 +1,10 @@
+<view class="share-wrap" wx:if="{{isShowShare}}">
+    <button class="share-btn" data-image="{{shareData.image}}" data-link="{{shareData.link}}" data-sharetype="cutscreen" data-title="{{shareData.title}}" openType="share">
+        <image class="share-logo" src="https://file.40017.cn/trainwechat/product/img/20201015/share-logo.png"></image>
+        <image class="share-img" src="{{thumbnail}}"></image>
+        <view class="share-text">
+            <view class="share-icon"></view>
+            <view>分享给好友</view>
+        </view>
+    </button>
+</view>

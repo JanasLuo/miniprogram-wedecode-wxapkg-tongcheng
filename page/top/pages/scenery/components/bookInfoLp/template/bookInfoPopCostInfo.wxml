@@ -1,0 +1,51 @@
+<template name="BookInfoPopCostInfo">
+    <view class="bmBlock" wx:if="{{bookingNotes.feeIncludeVoList&&bookingNotes.feeIncludeVoList.length}}">
+        <view class="bmTitle">费用说明</view>
+        <view class="bn-table-box">
+            <view class="bn-table">
+                <view class="bn-thead">
+                    <view class="bn-th">
+                        <view>费用</view>
+                    </view>
+                    <view class="bn-th flex">
+                        <view>费用说明</view>
+                    </view>
+                </view>
+                <view class="bn-rows" wx:for="{{bookingNotes.feeIncludeVoList}}" wx:key="index">
+                    <view class="bn-th">
+                        <view class="bn-cols center">{{item.freeName}}</view>
+                    </view>
+                    <view class="bn-th flex" wx:if="{{item.freeList&&item.freeList.length}}">
+                        <view class="bn-cols {{subIndex==item.freeList.length-1?'':'bb'}}" wx:for="{{item.freeList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                            <view wx:if="{{subItem.includeDescList&&subItem.includeDescList.length}}">
+                                <text wx:if="{{subItem.type}}">{{subItem.type}}:</text>
+                                <view class="{{includeDescIndexCopy>=includeDescIndex?'maxHeight2':''}} includeDesc more-fix {{includeDescIndex>includeDescIndexCopy&&'up'}}">
+                                    <view class="bm-text" wx:if="{{includeDescIndex==-1||includeDescIndex>-1&&includeDescIndex>=idx}}" wx:for="{{subItem.includeDescList}}" wx:for-index="idx" wx:for-item="itm" wx:key="idx">
+                                        <rich-text nodes="{{itm}}"></rich-text>
+                                    </view>
+                                    <view bindtap="includeDescIndexMoreBoxFn" class="other-more-btn" wx:if="{{includeDescIndex>-1}}">
+                                        <image class="more-icon {{includeDescIndex>includeDescIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                                    </view>
+                                </view>
+                            </view>
+                            <view wx:elif="{{subItem.sceneryExcludeList&&subItem.sceneryExcludeList.length}}">
+                                <view class="{{excludeListIndexCopy>=excludeListIndex?'maxHeight2':''}} more-fix {{excludeListIndex>excludeListIndexCopy&&'up'}}">
+                                    <view class="bm-text" wx:if="{{excludeListIndex==-1||excludeListIndex>-1&&excludeListIndex>=idx}}" wx:for="{{subItem.sceneryExcludeList}}" wx:for-index="idx" wx:for-item="itm" wx:key="idx">
+                                        <text>{{itm}}</text>
+                                    </view>
+                                    <view bindtap="excludeListIndexMoreBoxFn" class="other-more-btn" wx:if="{{excludeListIndex>-1}}">
+                                        <image class="more-icon {{excludeListIndex>excludeListIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                                    </view>
+                                </view>
+                            </view>
+                            <block wx:elif="{{!!subItem.name}}">
+                                <text wx:if="{{subItem.type}}">{{subItem.type}}:</text>{{subItem.name}}<text wx:if="{{subItem.num&&subItem.unit}}">{{subItem.num}}{{subItem.unit}}</text>
+                            </block>
+                            <block wx:else>{{subItem}}</block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

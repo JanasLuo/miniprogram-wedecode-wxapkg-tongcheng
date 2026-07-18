@@ -1,0 +1,20 @@
+function touchstart(t, o) {};
+
+function touchmove(t, o) {};
+
+function touchend(t, o) {};
+var deltaY = 0;
+var lastDeltaY = 0;
+var pointY = 0;
+var hideLength = 40;
+var isAnimating = !1;
+var isMove = !1;
+var isLock = !1;
+var endTime = "";
+var hideTime = "";
+module.exports = ({
+  propObserver: (function(t, o, n) {}),
+  _onStart: touchstart,
+  _onMove: touchmove,
+  _onEnd: touchend,
+});

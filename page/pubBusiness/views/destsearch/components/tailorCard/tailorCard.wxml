@@ -1,0 +1,22 @@
+<view bindtap="toTailor" class="card-wrap r8 relative">
+    <view class="title t16 fw6">
+        <text class="text">同程定制·出行省心·玩乐尽心</text>
+    </view>
+    <view class="help-now flex-box v-flex-center h-flex-center" wx:if="{{dest.length}}">马上帮我定制<view class="arrow-icon"></view>
+    </view>
+    <image alt="" class="help-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1u9xrBr5O8w.png" wx:else></image>
+    <view class="card-content">
+        <view class="t16 fw6 c333333 flex-box v-flex-center h-flex-center" wx:if="{{dest.length}}">想去<text class="dest-text">{{dest}}</text>，找个定制师来帮您</view>
+        <view class="text-center t16 fw6 title" wx:else>一站式服务·从策划到执行·说到做到</view>
+        <view class="icon-list flex-box v-flex-center h-flex-between">
+            <block wx:for="{{icons}}" wx:key="index">
+                <view class="flex-box flex-v v-flex-center">
+                    <image alt="" class="icon-img" src="{{item.icon}}"></image>
+                    <view class="text">{{item.text}}</view>
+                </view>
+                <view class="arrow-icon" wx:if="{{index<3}}"></view>
+            </block>
+        </view>
+        <view bindtap="openTailor" class="free-btn t16 fw6" wx:if="{{!dest.length}}">马上免费定制行程</view>
+    </view>
+</view>

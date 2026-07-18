@@ -1,0 +1,20 @@
+<view class="{{['base-container',inner?'':'error-container']}} custom-class">
+    <view class="error-header" style="height:{{navBarHeight||defaultNavBarHeight}}px;margin-top:{{statusBarHeight||defaultStatusBarHeight}}px" wx:if="{{!inner}}">
+        <view bindtap="handleBack" style="display: flex;align-items: center;padding-left: 30rpx;width:{{navBarHeight||defaultNavBarHeight}}px;height:{{navBarHeight||defaultNavBarHeight}}px">
+            <image class="back-arrow" src="https://file.40017.cn/img140017cnproduct/cn/s/2025/0226/back_balck_icon.png"></image>
+        </view>
+    </view>
+    <image class="{{['error-img',inner?'':'mt-320']}}" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/error_img.png"></image>
+    <view wx:if="{{requestStatus===ApiRequestStatus.FAIL}}">
+        <view class="error-text">啊哦页面出错了</view>
+        <view bindtap="handleBack" class="error-btn">返回上一级页面</view>
+    </view>
+    <view wx:elif="{{requestStatus===ApiRequestStatus.TIMEOUT}}">
+        <view class="error-text">{{pageType==='list'?'啊哦网络不稳加载失败，检查网络后点击刷新重试～':'啊哦加载不出来，刷新试试～'}}</view>
+        <view bindtap="handleRefresh" class="error-btn">刷新</view>
+    </view>
+    <view wx:elif="{{tip}}">
+        <view class="error-text">{{tip}}</view>
+    </view>
+    <image class="error-logo" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/foot-logo.png" wx:if="{{!inner}}"></image>
+</view>

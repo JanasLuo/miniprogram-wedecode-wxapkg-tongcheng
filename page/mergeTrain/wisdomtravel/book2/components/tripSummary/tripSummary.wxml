@@ -1,0 +1,352 @@
+<import src="../../template/tripInfo/index.wxml"></import>
+<view>
+    <view class="m-tripSummary">
+        <template is="tripInfo" data="{{segments:tripInfoData.segments}}" wx:if="{{book15NewStyle}}"></template>
+        <block wx:else>
+            <view class="align-center">
+                <view class="flex" wx:if="{{transferTitle==='中转'&&(transferType==='TT'||transferType==='TTT')}}">
+                    <image alt="" class="img-tit-transfer" src="https://file.40017.cn/trainwechat/hx-bk1.5-tt-zc-0521.png"></image>
+                </view>
+                <view class="flex" wx:elif="{{transferTitle==='同车换座'&&(transferType==='TT'||transferType==='TTT')}}">
+                    <image alt="" class="img-tit-sametrian" src="https://file.40017.cn/trainwechat/hx-bk1.5-tt-tc-0521.png"></image>
+                </view>
+                <view class="label-transfer" wx:else>{{transferTitle}}</view>
+                <view class="trip-info trip-info-hidden {{transferType==='FF'?'trip-info-ff':''}}">
+                    <block wx:if="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}">
+                        <text>{{wxs.nameDeal(trafficInfos.trafficInfos[0].fromStation,5,4)}}站</text>
+                        <image class="image" src="https://file.40017.cn/trainwechat/icon/icon-arrow-right.png"></image>
+                        <text>{{wxs.nameDeal(trafficInfos.trafficInfos[trafficInfos.trafficInfos.length-1].toStation,5,4)}}站</text>
+                    </block>
+                    <block wx:else>
+                        <block wx:if="{{!isCombineBook&&bookType==='12306split'&&routeIndex==1}}">
+                            <text>{{wxs.nameDeal(trafficInfos.trafficInfos[0].fromStation,5,4)}}站</text>
+                            <image class="image" src="https://file.40017.cn/trainwechat/icon/icon-arrow-right.png"></image>
+                            <text>{{wxs.nameDeal(trafficInfos.trafficInfos[0].toStation,5,4)}}站</text>
+                            <text class="text text-first">{{date.getMD(trafficInfos.trafficInfos[0].fromDateTime)}}</text>
+                            <text class="text">{{date.getWeek(trafficInfos.trafficInfos[0].fromDateTime)}}</text>
+                            <text class="text">{{trafficInfos.trafficInfos[0].fromTime}}</text>
+                        </block>
+                        <block wx:if="{{bookType==='12306split'&&routeIndex==2}}">
+                            <text>{{wxs.nameDeal(trafficInfos.trafficInfos[1].fromStation,5,4)}}站</text>
+                            <image class="image" src="https://file.40017.cn/trainwechat/icon/icon-arrow-right.png"></image>
+                            <text>{{wxs.nameDeal(trafficInfos.trafficInfos[1].toStation,5,4)}}站</text>
+                            <text class="text text-first">{{date.getMD(trafficInfos.trafficInfos[1].fromDateTime)}}</text>
+                            <text class="text">{{date.getWeek(trafficInfos.trafficInfos[1].fromDateTime)}}</text>
+                            <text class="text">{{trafficInfos.trafficInfos[1].fromTime}}</text>
+                        </block>
+                        <block wx:if="{{routeIndex==3}}">{{wxs.nameDeal(trafficInfos.trafficInfos[2].fromStation,5,4)}}站<image class="image" src="https://file.40017.cn/trainwechat/icon/icon-arrow-right.png"></image>{{wxs.nameDeal(trafficInfos.trafficInfos[2].toStation,5,4)}}站 {{date.getMD(trafficInfos.trafficInfos[2].fromDateTime)}} {{date.getWeek(trafficInfos.trafficInfos[2].fromDateTime)}} {{trafficInfos.trafficInfos[2].fromTime}}</block>
+                        <block wx:if="{{isCombineBook&&bookType==='12306split'&&routeIndex==1||bookType!='12306split'}}">
+                            <text wx:if="{{transferType==='TT'||transferType==='TTT'}}">{{wxs.nameDeal(trafficInfos.trafficInfos[0].fromStation,4,3)}}站</text>
+                            <text wx:else>{{wxs.nameDeal(trafficInfos.trafficInfos[0].fromCity,4,3)}}</text>
+                            <image class="image" src="https://file.40017.cn/trainwechat/icon/icon-arrow-right.png"></image>
+                            <text wx:if="{{transferType==='TT'||transferType==='TTT'}}">{{wxs.nameDeal(trafficInfos.trafficInfos[threeSameTrainType>0?trafficInfos.trafficInfos.length-1:1].toStation,4,3)}}站</text>
+                            <text wx:else>{{wxs.nameDeal(trafficInfos.trafficInfos[threeSameTrainType>0?trafficInfos.trafficInfos.length-1:1].toCity,4,3)}}</text>
+                            <block wx:if="{{transferType!=='TT'&&transferType!=='TTT'}}">
+                                <text class="text text-first {{transferType==='FF'?'font-tc-currency-bold':''}}">{{date.getMD(trafficInfos.trafficInfos[0].fromDateTime)}}</text>
+                                <text class="text">{{date.getWeek(trafficInfos.trafficInfos[0].fromDateTime)}}</text>
+                                <text class="text {{transferType==='FF'?'font-tc-currency-bold':''}}">{{trafficInfos.trafficInfos[0].fromTime}}</text>
+                            </block>
+                        </block>
+                    </block>
+                </view>
+                <view catchtap="openTripDetails" class="trip-details flex-1">
+                    <text class="detail-tag">详情</text>
+                    <hxIcon class="hx-caret-down" name="caret-down"></hxIcon>
+                </view>
+            </view>
+            <view class="u-trip-list">
+                <view wx:if="{{transferType==='TT'||transferType==='TTT'}}">
+                    <view class="sametrain-routes" wx:if="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}">
+                        <view class="flex sametrain-routes_item" wx:if="{{segments[item*2]&&segments[item*2+1]}}" wx:for="{{bookType==='12306split'?1:2}}">
+                            <view class="sametrain_index">第{{segments[item*2].stageNo>1?2:1}}程</view>
+                            <view class="flex sametrain_station">
+                                <view class="sametrain_station_start">{{segments[item*2]['fromStation']}}站</view>
+                                <view class="sametrain_station_icon"></view>
+                                <view class="sametrain_station_end">{{segments[item*2+1]['toStation']}}站</view>
+                            </view>
+                            <view class="flex sametrain_seatmsg">
+                                <text>{{segments[item*2].seating.seatName}}+{{segments[item*2+1].seating.seatName}}(同车换座)</text>
+                                <text class="sametrain_price">¥{{segments[item*2].seating.price-0+segments[item*2+1].seating.price-0}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="flex" wx:else>
+                        <view catchtap="checkSleeperInfo" class="seat-info" data-info="{{segments[0]}}" wx:if="{{segments[0].woArr&&segments[0].woArr.length>0}}">
+                            <text>{{segments[0].seating.seatName}}</text>
+                            <text class="colr" wx:if="{{grabSegmentFlags[0]}}">(抢票)</text>
+                            <text wx:if="{{segments[0].seating.flag==2||segments[0].seating.flag==3}}">（多买{{segments[0].seating.diffSequence}}站）</text>
+                            <text>¥{{segments[0].seating.price}}</text>
+                            <hxIcon class="hx-information-line" name="information-line"></hxIcon>
+                        </view>
+                        <view wx:else>{{segments[0].seating.seatName}}<text class="colr" wx:if="{{grabSegmentFlags[0]}}">(抢票)</text>
+                            <text wx:if="{{segments[0].seating.flag==2||segments[0].seating.flag==3}}">（多买{{segments[0].seating.diffSequence}}站）</text>¥{{segments[0].seating.price}}</view>
+                        <block wx:if="{{segments.length>1}}">
+                            <text class="plus-padding">+</text>
+                            <view catchtap="checkSleeperInfo" class="seat-info" data-info="{{segments[1]}}" wx:if="{{segments[1].woArr&&segments[1].woArr.length>0}}">
+                                <text>{{segments[1].seating.seatName}}</text>
+                                <text class="colr" wx:if="{{grabSegmentFlags[1]}}">(抢票)</text>
+                                <text wx:if="{{segments[1].seating.flag==2||segments[1].seating.flag==3}}">（多买{{segments[1].seating.diffSequence}}站）</text>
+                                <text>¥{{segments[1].seating.price}}</text>
+                                <hxIcon class="hx-information-line" name="information-line"></hxIcon>
+                            </view>
+                            <view wx:else>{{segments[1].seating.seatName}}<text class="colr" wx:if="{{grabSegmentFlags[1]}}">(抢票)</text>
+                                <text wx:if="{{segments[1].seating.flag==2||segments[1].seating.flag==3}}">（多买{{segments[1].seating.diffSequence}}站）</text>¥{{segments[1].seating.price}}</view>
+                        </block>
+                        <block wx:if="{{segments.length==3&&threeSameTrainType>0}}">
+                            <text class="plus-padding">+</text>
+                            <view catchtap="checkSleeperInfo" class="seat-info" data-info="{{segments[2]}}" wx:if="{{segments[2].woArr&&segments[2].woArr.length>0}}">
+                                <text>{{segments[2].seating.seatName}}</text>
+                                <text class="colr" wx:if="{{grabSegmentFlags[2]}}">(抢票)</text>
+                                <text wx:if="{{segments[2].seating.flag==2||segments[2].seating.flag==3}}">（多买{{segments[2].seating.diffSequence}}站）</text>
+                                <text>¥{{segments[2].seating.price}}</text>
+                                <hxIcon class="hx-information-line" name="information-line"></hxIcon>
+                            </view>
+                            <view wx:else>{{segments[2].seating.seatName}}<text class="colr" wx:if="{{grabSegmentFlags[2]}}">(抢票)</text>
+                                <text wx:if="{{segments[2].seating.flag==2||segments[2].seating.flag==3}}">（多买{{segments[2].seating.diffSequence}}站）</text>¥{{segments[2].seating.price}}</view>
+                        </block>
+                    </view>
+                </view>
+                <view wx:if="{{transferType==='FT'||transferType==='TF'}}">
+                    <text>空铁组合票¥{{trafficInfos.totalPrice}} + 机建燃油¥{{oilAndPortTax}}</text>
+                    <hxIcon catchtap="openAircraftFuelInfo" class="hx-information-line" name="information-line"></hxIcon>
+                </view>
+                <view class="ff-inline" wx:if="{{transferType==='FF'}}">
+                    <view class="ff-child-tip" wx:if="{{childPassengerText}}">{{childPassengerText}}<text class="text-split"></text>
+                    </view>
+                    <view>成人¥{{trafficInfos.totalPrice}}<view wx:if="{{studentPrice>0}}">
+                            <text class="text-split"></text>学生价¥{{studentPrice}}</view>
+                        <view wx:if="{{childTicketPrice>0&&(fromPassengerType==1||fromPassengerType==3)}}">
+                            <text class="text-split"></text>儿童¥{{childTicketPrice}}</view>
+                        <view wx:if="{{infantTicketPrice>0&&(fromPassengerType==2||fromPassengerType==3)}}">
+                            <text class="text-split"></text>婴儿¥{{infantTicketPrice}}</view>
+                        <text class="text-plus">+</text>
+                        <view wx:if="{{packageSalePrice>0}}">{{packageName}}¥{{packageSalePrice}}<text class="text-plus">+</text>
+                        </view>
+                        <view wx:if="{{choosedFFShelf.length}}">{{choosedFFShelf[0].productName}}¥{{choosedFFShelf[0].salePrice}}<text class="text-plus">+</text>
+                        </view>机建燃油¥{{oilAndPortTax}}</view>
+                    <hxIcon catchtap="openAircraftFuelInfo" class="hx-information-line" extendStyle="color:#a2a2a2;" name="information-line"></hxIcon>
+                </view>
+                <view wx:if="{{transferType==='TB'||transferType==='BT'}}">
+                    <block wx:if="{{busServiceFee.price}}">
+                        <view>
+                            <text>火汽组合票¥{{trafficInfos.totalTicketPrice}} + 汽车服务费¥{{busServiceFee.price}}</text>
+                            <hxIcon bindtap="showBusServiceInfo" class="info-icon" extendStyle="color:#a2a2a2; margin-left:4rpx" name="information-line"></hxIcon>
+                        </view>
+                        <view class="tb-ticket-otice-space">
+                            <text catchtap="goExplain" class="label-special-r">火车票购票须知</text>
+                            <text catchtap="goCarExplain">汽车票购票须知</text>
+                            <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <text class="label-special-r">火汽组合票¥{{trafficInfos.totalTicketPrice}}</text>
+                        <text catchtap="goExplain" class="label-trip-r">火车票购票须知</text>
+                        <text catchtap="goCarExplain">汽车票购票须知</text>
+                        <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                    </block>
+                </view>
+                <view wx:if="{{transferType!=='TB'&&transferType!=='BT'&&(fourthTrainAB!=='A'||!isTTAndAllSameTrain)}}">
+                    <block wx:if="{{transferType!=='FF'}}">
+                        <text catchtap="goExplain" class="label-special-r{{transferType[0]=='F'||transferType[1]=='F'||transferType[0]=='I'||transferType[1]=='I'?'':' no-padding no-after'}}" wx:if="{{transferType[0]=='T'||transferType[0]=='F'||transferType[0]=='I'}}">火车票购票须知</text>
+                        <text catchtap="goBaggageStatementUrl" class="label-trip-f label-trip-ff" wx:if="{{transferType[0]=='F'||transferType[1]=='F'||transferType[0]=='I'||transferType[1]=='I'}}">机票退改规则与行李额</text>
+                    </block>
+                    <block wx:else>
+                        <text catchtap="goBaggageStatementUrl" class="label-trip-r label-trip-ff">退改说明</text>
+                        <text class="text-split"></text>
+                        <text catchtap="goBaggageStatementUrl" class="label-trip-f label-trip-ff">托运行李额</text>
+                    </block>
+                    <block wx:for="{{mailTypeList}}" wx:for-index="mIndex" wx:for-item="mailItem" wx:key="mIndex">
+                        <text class="text-split" wx:if="{{mIndex==0}}"></text>
+                        <hxIcon class="explain-line" name="explain-line" wx:if="{{mailItem=='全额发票'}}"></hxIcon>
+                        <text catchtap="goBaggageStatementUrl" class="label-trip-f label-trip-ff" wx:if="{{mailItem}}">{{mIndex+1}}程 {{mailItem}}<text wx:if="{{mIndex==0&&mailTypeList[1]}}">；</text>
+                        </text>
+                    </block>
+                    <block wx:if="{{mailTypeText}}">
+                        <text class="text-split"></text>
+                        <hxIcon class="explain-line" name="explain-line" wx:if="{{mailTypeText=='全额发票'}}"></hxIcon>
+                        <text wx:if="{{transferType==='FT'||transferType==='TF'}}">机票</text>
+                        <text catchtap="goBaggageStatementUrl" class="label-trip-f label-trip-ff">{{mailTypeText}}</text>
+                    </block>
+                    <hxIcon class="hx-arrow-right label-trip_arrow" extendStyle="color:#b2b2b2;" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+        </block>
+        <view class="u-tips night-u-tips" wx:if="{{noBianjieEntranceYejianAB&&isNightOrder&&ticketType===1&&(transferType==='TT'||transferType==='TTT')}}">
+            <text class="color-3 font-bold">预订提示：</text>
+            <text class="color-3">当前为系统夜间维护时段，将在早上{{beginSellTimeHour||'5'}}点后为您出票。</text>
+            <view class="u-candy"></view>
+        </view>
+        <view class="u-tips" wx:elif="{{!isGrabOrder&&!isShowNewCmp&&(transferType==='TT'||transferType==='TTT')&&( splitToMergeFalg||segments.length==3&&threeSameTrainType>0||buyMore&&segments.length||ticketType==2||preBook||isNewTips&&segments.length!=3&&(bookType==='12306youxiang'||isCombineBook)||!isCombineBook&&bookType==='12306split'&&(routeIndex==1||routeIndex==2&&multiFlag||isNewTips) )}}">
+            <view>
+                <block wx:for="{{buyMoresegments}}" wx:for-index="si" wx:for-item="s">
+                    <text class="color-3 font-bold" wx:if="{{si==0}}">温馨提示：</text>
+                    <text class="color-3">第{{s.stageNo}}程{{s.seating.flag==2?'往后':'往前'}}多买{{s.seating.diffSequence}}站</text>
+                    <text class="color-3" wx:if="{{s.seating.flag==3}}">可在「{{s.fromStation}}站」上车</text>
+                    <text class="color-3" wx:if="{{s.seating.flag==2}}">可在「{{s.toStation}}站」下车</text>
+                    <text wx:if="{{si!=buyMoresegments.length-1}}">、</text>
+                </block>
+            </view>
+            <view wx:if="{{ticketType==2}}">
+                <text class="color-3 font-bold">预订提示：</text>
+                <text class="color-3">专人出票，可线上或车站办理退改</text>
+            </view>
+            <view wx:if="{{preBook}}">
+                <text class="color-3 font-bold">预订提示：</text>
+                <text class="color-3">当前为预约订单，开售后将自动为您抢票，但不保证100%抢票成功。抢票失败/取消订单时，将全额退款</text>
+            </view>
+            <view wx:if="{{!is12306Combine&&!isCombineBook&&bookType==='12306split'&&(isTTAndAllSameTrain?routeIndex<=1:true)}}">
+                <text class="color-3 font-bold">预订提示：</text>
+                <text class="color-3" wx:if="{{isNewTips&&routeIndex==1}}">第1程预订成功后可继续预订第2程。若余票不足，可能会出票失败，建议及时补买其他车次，若有退改费需自理</text>
+                <text class="color-3" wx:elif="{{isNewTips&&routeIndex==2&&multiFlag}}">第2程预订成功后可继续预订第3程。若遇余票不足等情况，可能会出票失败，建议您及时补买其他车次，若产生退改费用需自理</text>
+                <text class="color-3" wx:elif="{{isNewTips&&routeIndex==3&&multiFlag}}">若遇余票不足等情况，可能会出票失败，建议您及时补买其他车次，若产生退改费用需自理</text>
+                <text class="color-3" wx:elif="{{isNewTips&&routeIndex==2&&!multiFlag}}">若遇余票不足等情况，可能会出票失败，建议您及时补买其他车次，若产生退改费用需自理</text>
+                <text class="color-3" wx:elif="{{routeIndex==1}}">第1程预订成功后可继续预订第2程</text>
+                <text class="color-3" wx:elif="{{routeIndex==2&&multiFlag}}">第2程预订成功后可继续预订第3程</text>
+            </view>
+            <view wx:if="{{splitToMergeFalg}}">
+                <text class="color-3 font-bold">预订提示：</text>
+                <text class="color-3" wx:if="{{multiFlag&&!isTTAndAllSameTrain}}">第1程支付成功后可继续支付第2、3程</text>
+                <text class="color-3" wx:else>第1程支付成功后可继续支付第2程</text>
+            </view>
+            <view wx:if="{{isNewTips&&segments.length!=3&&(bookType==='12306youxiang'||isCombineBook)&&!splitToMergeFalg}}">
+                <text class="color-3 font-bold">预订提示：</text>
+                <text class="color-3">若遇余票不足，可能会出票失败，建议您及时补买其他车次，若产生退改费用需自理</text>
+            </view>
+            <view id="tripTrainDisclaimer" wx:if="{{!splitToMergeFalg&&segments.length==3&&threeSameTrainType>0&&ticketType!==2||transferType==='TTT'}}">
+                <text class="color-3 font-bold">温馨提示：</text>
+                <text class="color-3">若遇余票不足等情况，可能会出票失败，建议您补买其他车次，退改费用需自行承担</text>
+            </view>
+            <view class="u-candy"></view>
+        </view>
+        <view class="u-tips grab-tips" wx:if="{{isGrabOrder}}">
+            <view class="tg-tips1">
+                <view class="tg-circle"></view>
+                <view>当前订单{{grabStageText}}为<text class="colr">抢票</text>，如抢票失败，该程将全额退款</view>
+            </view>
+            <view class="tg-tips2 flex" wx:if="{{grabStageText!=='第1程'&&isGrabOrder&&transferTitle==='同车换座'}}">
+                <view class="circle-box">
+                    <view class="tg-circle"></view>
+                </view>
+                <view>
+                    <text>您可持票先上车。若抢票成功，</text>
+                    <text wx:if="{{grabTransferStation}}">在{{grabTransferStation}}站换个座位；</text>
+                    <text wx:else>可按车内提示换个座位；</text>
+                    <text>若抢票失败，上车后找列车员协商补票</text>
+                    <view bindtap="showTGInfo" class="ts-inline">
+                        <view class="ts-flex">提示<view class="highlight-right-arrow"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="ff-ydx flex" wx:if="{{transferType==='FF'}}">
+            <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_s.png"></image>
+            <view class="ff-ydx-zz-box flex-1">
+                <view bindtap="bookXTap" class="flex" wx:if="{{showYdxTitle&&selectedPassengers.length&&showYdxTitle!='1'}}">
+                    <view class="text flex-1">{{showYdxTitle}}</view>
+                    <hxIcon class="hx-arrow-right" extendStyle="color:#06C584;" name="arrow-right"></hxIcon>
+                </view>
+                <view class="flex {{showYdxTitle&&selectedPassengers.length&&enjoyListName&&showYdxTitle!='1'?'thin-border-top ydx-mgt8':''}}">
+                    <view class="text flex-1" wx:if="{{!selectedPassengers.length}}">添加乘机人后查看权益</view>
+                    <view class="text flex-1" wx:elif="{{selectedPassengers.length&&!enjoyListName&&showYdxTitle==''}}">恭喜你，当前航班已十分优惠！</view>
+                    <view bindtap="bookTransferMarket" class="text flex-1 {{enjoyListName&&showYdxTitle&&showYdxTitle!='1'?'ydx-mgt8':''}}" wx:elif="{{selectedPassengers.length&&enjoyListName}}">{{enjoyListName}}</view>
+                    <hxIcon class="hx-arrow-right {{enjoyListName&&showYdxTitle&&showYdxTitle!='1'?'ydx-mgt8':''}}" extendStyle="color:#06C584;" name="arrow-right" wx:if="{{selectedPassengers.length&&enjoyListName}}"></hxIcon>
+                </view>
+            </view>
+        </view>
+        <reserve bind:expandBindingDesc="expandBindingDesc" bind:expandDesc="expandDescTF" bind:expandProductDesc="expandProductDesc" enjoyList="{{enjoyList}}" enjoyListName="{{enjoyListName}}" passengersLength="{{selectedPassengers.length}}" products="{{flightProducts}}" pushActivePoint="{{pushActivePoint}}" showBindingShelfs="{{showBindingShelfs}}" showFtYdxTitle="{{showFtYdxTitle}}" tfTransferVip="{{tfTransferVip}}" transferType="{{transferType}}" wx:if="{{transferType==='TF'||transferType==='FT'||transferType==='IT'||transferType==='TI'}}"></reserve>
+    </view>
+</view>
+<popup custom="{{true}}" id="tripDetails" isShow="{{isShow}}">
+    <view class="trans-info" wx:if="{{isShow}}">
+        <transportInfo abModel="{{abModel}}" ac="{{arriveCity}}" bind:check-transfer-plan="checkTransferPlan" bind:closeTripDetails="closeTripDetails" bind:show-tt-transport-info-pop="showTtTransportInfoPop" bind:stop-over-click-fun="stopOverClickFun" bind:transfer-click-fun="showTransferInfo" bind:transfer-map-click-fun="showTransferMap" bind:transfer-tip-click-fun="showTransferTip" book15NewStyle="{{book15NewStyle}}" collectReqParams="{{collectReqParams}}" dc="{{departCity}}" fourthTrainAB="{{fourthTrainAB}}" fromSource="2" huTc="{{signs.huTc}}" id="transportInfo" isDifferentStation="{{isDifferentStation}}" isLaosTrain="{{isLaosTrain}}" isTTAndAllSameTrain="{{isTTAndAllSameTrain}}" laosStations="{{laosStations}}" logoV="{{logoV}}" planInfo="{{trafficInfos}}" showCollapseBtn="{{true}}" ss="{{segments}}" tg_Type="{{tg_Type}}" threeSameTrain="{{threeSameTrain}}" threeSameTrainType="{{threeSameTrainType}}" transferTitle="{{transferTitle}}" transferType="{{bookType==='12306split'&&!isCombineBook?'T':transferType}}" transfers="{{transfers}}" tt="{{tt}}"></transportInfo>
+    </view>
+</popup>
+<popMask id="aircraftFuelInfo">
+    <view class="aircraftFuelInfo-box">
+        <rich-text nodes="{{item}}" wx:for="{{oilContents}}"></rich-text>
+    </view>
+</popMask>
+<popMask id="sleeperPricePop">
+    <view class="sleeperPricePop-box">
+        <view class="sleeperPricePop-tip">卧铺价格仅供参考，实际以占座成功后为准</view>
+        <view class="sleeper-price-list">
+            <view class="sleeper-price-item flex{{si!==0?' bd-t':''}}" wx:for="{{sleeperPriceArr}}" wx:for-index="si" wx:for-item="s">
+                <text class="sleeper-price-item-title">{{s.name}}</text>
+                <view class="sleeper-price-item-price flex-1 text-align-r">¥{{s.price}}</view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<popMask id="bookXPop">
+    <view class="ydx_top" slot="head">
+        <image class="ydx_bg" mode="" src="https://file.40017.cn/trainwechat/hx/ydx_bg.png"></image>
+        <view class="ydx_title">
+            <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_s.png"></image>
+            <view class="ydx_sub">预订当前航班，享优惠豪礼</view>
+        </view>
+    </view>
+    <block wx:if="{{item.products&&item.products.length}}" wx:for="{{showBindingShelfs}}" wx:key="index">
+        <view class="ydx_body" wx:for="{{item.products}}" wx:for-index="id" wx:for-item="goods" wx:key="id">
+            <view class="inner">
+                <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_gift.png"></image>
+                <view class="content">
+                    <view>{{goods.productName}}</view>
+                    <view>数量：{{goods.rulesValidPassengers.length}}</view>
+                </view>
+            </view>
+            <view bindtap="expandBindingDesc" data-id="{{goods.data}}" data-index="{{index}}">
+                <view class="desc">
+                    <view class="describe">活动说明</view>
+                    <view class="expand">{{goods.showQi?'收起':'查看'}}<hxIcon class="expand-icon" name="{{goods.showQi?'arrow-up':'arrow-down'}}"></hxIcon>
+                    </view>
+                </view>
+                <view class="common">
+                    <rich-text nodes="<div class='{{goods.showQi?'showAllTip':'tip'}}'>{{goods.showQi?goods.ancillaryProductDetail&&goods.ancillaryProductDetail.serviceDescription:goods.ancillaryProductDetail&&goods.ancillaryProductDetail.useIntroduction}}</div>"></rich-text>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{item.goodsInfos&&item.goodsInfos.length}}" wx:for="{{promotionsList}}" wx:key="index">
+        <view class="ydx_body {{promotionsList.length==1&&item.goodsInfos.length==1&&'ydx_bottom'}}" wx:for="{{item.goodsInfos}}" wx:for-index="id" wx:for-item="goods" wx:key="id">
+            <view class="inner">
+                <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_gift.png"></image>
+                <view class="content">
+                    <view>{{goods.awardName}}</view>
+                    <view>数量：{{goods.count}}</view>
+                </view>
+                <hxIcon bindtap="bookEnjoyTap" class="agreement-icon {{item.checked?'checked':''}}" data-id="{{index}}" name="{{item.checked?'enjoy':'uncheck'}}"></hxIcon>
+            </view>
+            <view bindtap="expandDesc" data-id="{{id}}" data-index="{{index}}">
+                <view class="desc">
+                    <view class="describe">活动说明</view>
+                    <view class="expand">{{goods.showQi?'收起':'查看'}}<hxIcon class="expand-icon" name="{{goods.showQi?'arrow-up':'arrow-down'}}"></hxIcon>
+                    </view>
+                </view>
+                <view class="common">
+                    <rich-text nodes="<div class='{{goods.showQi?'showAllTip':'tip'}}'>{{goods.showQi?goods.newGoodsDesc||goods.goodsDesc:goods.contentText}}</div>"></rich-text>
+                </view>
+            </view>
+        </view>
+    </block>
+</popMask>
+<popMask class="transferInfoPop" id="enjoyListPop">
+    <view class="transfer-info-list">
+        <view class="transfer-info-item" wx:for="{{enjoyList}}" wx:key="index">
+            <view class="item-title">{{item.serviceName}}</view>
+            <view class="item-content">
+                <view wx:for="{{item.serviceDesc}}" wx:for-item="serviceItem" wx:key="serviceIndex">{{serviceItem}}</view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<stopOver id="stopOver"></stopOver>
+<popMask id="tgInfoPop">
+    <view class="tg-info-content">
+        <rich-text nodes="{{tgInfo}}"></rich-text>
+    </view>
+</popMask>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/index.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>
+<wxs module="laosTrain" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/laosTrain.wxs"/>

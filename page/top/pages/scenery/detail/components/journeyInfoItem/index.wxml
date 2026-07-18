@@ -1,0 +1,61 @@
+<view class="item-wrap {{itemIndex!==allIndex?'has-pb':''}}">
+    <view class="timeline-line {{itemIndex===0?'line-first':''}}" wx:if="{{itemIndex!==allIndex}}"></view>
+    <view class="timeline-line line-last" wx:if="{{itemIndex===allIndex}}"></view>
+    <view class="item-header">
+        <mpImage myClass="header-icon" src="{{item.iconUrl}}" wx:if="{{item.iconUrl}}"></mpImage>
+        <text class="header-title span-compat">{{inFirstLineTitle||item.typeName}}</text>
+        <view bindtap="goNearbyHotel" class="action-btn span-compat" data-hotel="{{item.nearbyHotel}}" wx:if="{{inFirstLineTitle&&item.nearbyHotel}}">住附近<view class="action-line"></view>
+        </view>
+    </view>
+    <view class="item-body">
+        <block wx:if="{{item.contentList&&item.contentList.length>1}}">
+            <view class="scenery-item {{index!==0?'mt-20':'mt-16'}}" wx:for="{{item.contentList}}" wx:for-item="scenery" wx:key="index">
+                <view wx:if="{{item.funFirstType===1||item.funFirstType===3||item.funFirstType===8&&index!==0}}">
+                    <view class="action-slot">
+                        <actionText bind:NearbyHotel="goNearbyHotel" data-hotel="{{item.nearbyHotel}}" hotel="{{item.nearbyHotel}}" text="{{scenery.name||''}}" wx:if="{{item.nearbyHotel}}"></actionText>
+                        <textClampWithAction expandable contentText="{{scenery.name||''}}" textClass="desc-text-class-big" wx:else></textClampWithAction>
+                    </view>
+                </view>
+                <view class="scenery-tag mt-16" wx:if="{{item.funFirstType===3&&scenery.remark}}">
+                    <text class="tag-text">{{scenery.remark}}</text>
+                </view>
+                <mpImage myClass="scenery-img" src="{{scenery.imgUrl}}" wx:if="{{scenery.imgUrl}}"></mpImage>
+            </view>
+            <view class="mt-16" wx:if="{{item.funFirstType===2&&item.contentList.length>1&&!inFirstLineTitle}}">
+                <view class="action-slot">
+                    <actionText bind:NearbyHotel="goNearbyHotel" data-hotel="{{item.nearbyHotel}}" hotel="{{item.nearbyHotel}}" text="{{firstContent.name+'·'+item.contentList[1].name}}" wx:if="{{item.nearbyHotel}}"></actionText>
+                    <textClampWithAction expandable contentText="{{firstContent.name+'·'+item.contentList[1].name}}" textClass="desc-text-class-big" wx:else></textClampWithAction>
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="mt-16" wx:if="{{!TitleLineFlag&&firstContent.name}}">
+                <view class="action-slot">
+                    <actionText bind:NearbyHotel="goNearbyHotel" data-hotel="{{item.nearbyHotel}}" hotel="{{item.nearbyHotel}}" text="{{firstContent.name}}" wx:if="{{item.nearbyHotel}}"></actionText>
+                    <textClampWithAction expandable contentText="{{firstContent.name}}" textClass="desc-text-class-big" wx:else></textClampWithAction>
+                </view>
+            </view>
+            <view class="single-img-wrap mt-20" wx:if="{{item.funFirstType===3&&item.contentList.length===1&&firstContent.imgUrl}}">
+                <mpImage myClass="scenery-img-single" src="{{firstContent.imgUrl}}"></mpImage>
+            </view>
+        </block>
+        <view class="time-block mt-16" wx:if="{{showTimeActivityBlock}}">
+            <mpImage myClass="time-icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_trip_time.png"></mpImage>
+            <text class="time-text" wx:if="{{hasTimeTag}}">{{item.beginTime}}</text>
+            <view class="divider" wx:if="{{hasTimeTag&&item.activityDesc}}"></view>
+            <view class="activity-text" wx:if="{{item.activityDesc}}">
+                <text>{{item.activityDesc}}：</text>
+                <text wx:if="{{item.activityHour||item.activityMinute}}">约</text>
+                <text wx:if="{{item.activityHour}}">{{item.activityHour}}小时</text>
+                <text wx:if="{{item.activityMinute}}">{{item.activityMinute}}分钟</text>
+            </view>
+            <block wx:if="{{item.contentList.length===1&&firstContent.remark}}">
+                <view class="divider"></view>
+                <text class="activity-text">{{firstContent.remark}}</text>
+            </block>
+        </view>
+        <view class="desc-block" wx:if="{{item.description&&item.description.length}}">
+            <textClampWithAction expandable class="{{index!==0?'mt-16':''}}" contentText="{{des}}" textClass="desc-text-class" wx:for="{{item.description}}" wx:for-item="des" wx:key="index"></textClampWithAction>
+        </view>
+    </view>
+</view>

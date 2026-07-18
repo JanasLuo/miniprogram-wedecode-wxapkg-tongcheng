@@ -1,0 +1,140 @@
+.hotsRankPopBody {
+    -webkit-overflow-scrolling: auto;
+    background: linear-gradient(0deg,#fff2e7,#fff2e7),linear-gradient(180deg,#fff2e7,#fff 10%);
+    height: 100%;
+    max-height: 85vh;
+    overflow-y: scroll;
+    position: relative;
+    z-index: 201
+}
+
+.hotsRankPopBody .close {
+    height: 40rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 40rpx;
+    width: 40rpx;
+    z-index: 2
+}
+
+.hotsRankPopBodyTitle {
+    background: linear-gradient(0deg,#fff2e7,#fff2e7),linear-gradient(180deg,#fff2e7,#fff 10%);
+    font-size: 0
+}
+
+.hotsRankPopBodyTitle .img {
+    height: 112rpx;
+    width: 750rpx
+}
+
+.hotsRankPopBody .scroll-content {
+    -webkit-overflow-scrolling: touch;
+    background: linear-gradient(0deg,#fff2e7,#fff2e7),linear-gradient(180deg,#fff2e7,#fff 10%);
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 15rpx;
+    z-index: 1
+}
+
+.hotsRankPopBody .scroll-content .inner {
+    border-radius: 20rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item {
+    background-color: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 16rpx;
+    padding: 30rpx 26rpx 26rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .titletxt {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 600;
+    margin-top: 30rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags {
+    align-items: center;
+    display: flex;
+    height: 32rpx;
+    margin-bottom: 20rpx;
+    margin-top: 10rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .mr8 {
+    margin-right: 8rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .icon {
+    height: 32rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .iconwidth1,.hotsRankPopBody .scroll-content .inner .item .tags .iconwidth2 {
+    width: 120rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .iconwidth3 {
+    width: 100rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .numdesc {
+    align-items: center;
+    background-color: #e9f6ef;
+    border-radius: 6rpx;
+    color: #579e77;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 32rpx;
+    justify-content: center;
+    padding: 0 8rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .numdesc .person {
+    height: 20rpx;
+    margin-right: 4rpx;
+    width: 20rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .tags .iconnew {
+    height: 32rpx;
+    width: 52rpx
+}
+
+.hotsRankPopBody .scroll-content .inner .item .richtxt {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 1.5
+}
+
+.hotsRankPopBody .scroll-content .inner .item .imgcontain {
+    border-radius: 12rpx;
+    max-height: 890rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.hotsRankPopBody .scroll-content .inner .item .contimg {
+    border-radius: 12rpx;
+    margin-top: 20rpx;
+    width: 100%
+}
+
+.rankfoot-bottom-bar {
+    border-top: 1rpx solid #e4e4e4;
+    flex: none;
+    width: 100%
+}
+
+.rankfoot-bottom-bar .rankfoot-bottom-bar-btn {
+    background: linear-gradient(270deg,#ff5526,#ff8133);
+    border-radius: 44rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 20rpx 33rpx 0;
+    text-align: center
+}

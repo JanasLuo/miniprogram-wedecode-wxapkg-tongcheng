@@ -1,0 +1,80 @@
+<popup-base bind:close="closeCalendarPop" visible="{{true}}">
+    <view class="newCalendarContainerBox">
+        <view class="newCalendarHeaderBox">
+            <view class="newCalendarTitleBox {{selectedDateObj&&(selectedDateObj.precastType===1||selectedDateObj.allStandByDay===1)?'headerTips':''}}">
+                <text>选择日期{{countryId===1?'':'(当地时间)'}}</text>
+                <mpImage bindtap="closeCalendarPop" mode="aspectFit" myClass="closeIcon" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></mpImage>
+            </view>
+            <view class="newCalendarHeaderTipsBox" wx:if="{{selectedDateObj&&(selectedDateObj.uncertainTravelDay===1001||selectedDateObj.uncertainTravelDay===1002)&&calendarDes&&calendarDes.bookingBtnTxt}}">
+                <text class="newCalendarTipsBtnText">{{selectedDateObj.uncertainTravelDay===1001?'提示':calendarDes.bookingBtnTxt}}</text>
+                <text>{{selectedDateObj.uncertainTravelDay===1001?calendarDes.uncertainRemindTxt:calendarDes.uncertainBookTxt}}</text>
+            </view>
+            <view class="newCalendarHeaderTipsBox" wx:elif="{{selectedDateObj&&selectedDateObj.precastType===1&&calendarDes&&calendarDes.bookingBtnTxt&&calendarDes.bookingGrabbingTxt}}">
+                <text class="newCalendarTipsBtnText">{{calendarDes.bookingBtnTxt}}</text>
+                <text>{{calendarDes.bookingGrabbingTxt}}</text>
+            </view>
+            <view class="newCalendarHeaderTipsBox" wx:elif="{{selectedDateObj&&selectedDateObj.allStandByDay===1&&calendarDes&&calendarDes.standByBtnTxt&&calendarDes.standByDescTxt}}">
+                <text class="newCalendarTipsBtnText">{{calendarDes.standByBtnTxt}}</text>
+                <text>{{calendarDes.standByDescTxt}}</text>
+            </view>
+            <scroll-view class="newCalendarMonthListBox" scrollWithAnimation="{{true}}" scrollX="{{true}}" wx:if="{{months.length>=4}}">
+                <view style="display: inline-block; white-space: nowrap">
+                    <view bindtap="handleMonthTab" class="newCalendarMonthItemBox" data-index="{{index}}" data-month="{{item}}" wx:for="{{months}}" wx:key="index">
+                        <view class="newCalendarMonthItem">
+                            <text style="font-size: 30rpx">{{item}}</text>
+                            <text style="font-size: 28rpx">月</text>
+                        </view>
+                        <view class="newCalendarMonthItemSelectedLine" wx:if="{{item===currentMonth}}"></view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="newCalendarWeekListBox">
+                <view class="newCalendarWeekItemBox {{index===0||index===6?'activeDay':''}}" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="index">
+                    <text class="newCalendarWeekItem">{{item}}</text>
+                </view>
+            </view>
+        </view>
+        <scroll-view scrollY class="newCalendarContainer safe-padding-bottom" scrollIntoView="{{scrollIntoView}}" style="{{'height:'+scrollHeight+'px;'}}">
+            <eventTrack trackData="{{fromType==='citypass'?[]:[ type===0?100161:fromType==='calendarTicket'?100421:100179,{__track_touch_vertical:true} ]}}">
+                <view class="month-module font-tc-currency" data-index="{{index}}" data-month-module="{{index}}" id="monthModuleView{{index}}" wx:for="{{calendarData}}" wx:for-item="month" wx:key="index">
+                    <view class="newCalendarMonthTitleBox">
+                        <text>{{month.header}}</text>
+                    </view>
+                    <view class="newCalendarWeekContainer">
+                        <view class="weekItem {{type===0||type===2?'h-126':'h-150'}}" wx:for="{{month.weeks}}" wx:for-index="wIdx" wx:for-item="week" wx:key="wIdx">
+                            <template is="PriceDateItem" data="{{week:week,dateSelected:dateSelected,calendarDes:calendarDes,fromType:fromType,hasYuYueQiang:hasYuYueQiang}}" wx:if="{{type===1}}"></template>
+                            <template is="MoreDateDayItem" data="{{week:week,dateSelected:dateSelected,hasYuYueQiang:hasYuYueQiang,sceneProps:sceneProps,isMain:isMain,startEndDateSelected:startEndDateSelected,index:index,wIdx:wIdx}}" wx:else></template>
+                        </view>
+                    </view>
+                </view>
+            </eventTrack>
+        </scroll-view>
+    </view>
+</popup-base>
+<template name="MoreDateDayItem">
+    <view bindtap="handleSelectDate" class="MoreDateDayItemBigBox" data-dIdx="{{dIdx}}" data-day="{{day}}" data-index="{{index}}" data-track="{{({includeYyq:hasYuYueQiang,selectedDate:day.date,sceneProps:sceneProps,isMain:isMain,type:day.precastType===1?'预约抢':day.allStandByDay===1?'候补抢':'无'})}}" data-wIdx="{{wIdx}}" mark:trackId="{{fromType==='citypass'?'':sceneProps?100178:100160}}" wx:for="{{week}}" wx:for-index="dIdx" wx:for-item="day" wx:key="dIdx">
+        <view class="MoreDateDayItemBox {{day.weekday===0||day.weekday===6?'weekColor':''}} {{day.date&&day.date===dateSelected?'date-item-selected':''}} {{day.isBeginDate||day.isEndDate?'date-item-selected':''}} {{day.isBeginEndBetween?'area-date':''}}">
+            <text style="{{'position: absolute; top: 10rpx;'+'color: '+colorFn.getDateColor(day,dateSelected,startEndDateSelected)+';'+'font-size: 20rpx; height: 28rpx; line-height: 18rpx;'}}">{{day.isBeginDate?'入住':day.isEndDate?'离店':day.holiday||day.dayTag}}</text>
+            <text style="{{'font-size: 36rpx; font-weight: 700;'+(!day.isBook?'color: #CECECE;':'')}}">{{day.day>0?day.day:''}}</text>
+        </view>
+    </view>
+</template>
+<template name="PriceDateItem">
+    <view bindtap="handleSelectDate" class="price-date-item {{day.disabled?'disabled':''}}" data-day="{{day}}" data-track="{{({includeYyq:hasYuYueQiang||hasUncertain,selectedDate:day.day,type:day.uncertainTravelDay===1002?'未出价预约抢':day.uncertainTravelDay===1001?'未出价提醒':day.precastType===1?'预约抢':day.allStandByDay===1?'候补抢':'无',lowPriceFlag:day.lowestPriceMark===1||day.lowestPriceMark===2})}}" mark:trackId="{{fromType==='citypass'?'':fromType==='calendarTicket'?100420:100178}}" wx:for="{{week}}" wx:for-item="day" wx:key="dIdx">
+        <view class="price-date-item-content {{day.weekday===0||day.weekday===6?'weekColor':''}} {{day.date&&day.date===dateSelected?'date-item-selected':''}}">
+            <view class="top-desc" style="color:{{colorFn.getDateColor(day,dateSelected)}}">{{day.holiday||day.dayTag}}</view>
+            <view class="date-num" style="{{!day.isBook?'color:#cecece;':''}}">{{day.day===0?'':day.day}}</view>
+            <view class="date-price" style="color:{{day.date&&day.date===dateSelected?'#fff':day.lowestPriceMark===1||day.lowestPriceMark===2?'#FF6B22':'#666'}}" wx:if="{{day.isBook}}">
+                <block wx:if="{{day.disabledDesc}}">{{day.disabledDesc}}</block>
+                <block wx:elif="{{day.uncertainTravelDay===1001}}">待开售</block>
+                <TextFit customClass="font-tc-currency" defaultFontSize="{{24}}" maxLength="{{6}}" text="{{day.price||day.price===0?colorFn.isString(day.price)?day.price:'¥'+day.price:''}}" wx:else></TextFit>
+            </view>
+            <view class="bottom-desc" style="color:{{day.date&&day.date===dateSelected?'#fff':'#ff6b22'}}" wx:if="{{day.isBook&&(day.precastType===1||day.uncertainTravelDay===1002)&&calendarDes&&calendarDes.bookingBtnTxt}}">{{calendarDes.bookingBtnTxt}}</view>
+            <view class="bottom-desc" style="color:{{day.date&&day.date===dateSelected?'#fff':'#ff6b22'}}" wx:elif="{{day.isBook&&day.allStandByDay===1&&calendarDes&&calendarDes.standByBtnTxt}}">{{calendarDes.standByBtnTxt}}</view>
+            <view class="bottom-desc" style="color:{{day.date&&day.date===dateSelected?'#fff':'#ff6b22'}}" wx:elif="{{day.isBook&&!day.disabled&&day.stockDesc}}">即将售罄</view>
+            <view class="bottom-desc" style="color:{{day.date&&day.date===dateSelected?'#fff':'#ff6b22'}}" wx:elif="{{day.isBook&&!day.disabled&&day.lowestPriceMark===1}}">低价</view>
+        </view>
+    </view>
+</template>
+
+<wxs module="colorFn" src="../../page/top/components/newCalendarPop/index.wxs"/>

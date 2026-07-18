@@ -1,0 +1,531 @@
+@font-face {
+    font-family: iconfont;
+    src: url("https://file.40017.cn/iflight/common/img/miniappbgimgs/iconfront220817/iconfont.ttf") format("truetype")
+}
+
+wx-i {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: iconfont!important;
+    font-style: normal;
+    font-weight: 400
+}
+
+.icon-book1_clock:before {
+    content: "\e6e3"
+}
+
+.icon-book1_cancel:before {
+    content: "\e6e4"
+}
+
+.icon-book15_info:before {
+    content: "\e6e5"
+}
+
+.icon-book15_arrow_B:before {
+    content: "\e6e6"
+}
+
+.icon-book2_nocheck:before {
+    content: "\e6e9"
+}
+
+.icon-book2_circle_check:before {
+    content: "\e6ea"
+}
+
+.icon-book2_arrow:before {
+    content: "\e6eb"
+}
+
+.icon-book2_clear:before {
+    content: "\e6ec"
+}
+
+.icon-book1-airplane-circle:before {
+    content: "\e6f1"
+}
+
+.icon-book1-train:before {
+    content: "\e6f2"
+}
+
+.icon-book15-train:before {
+    content: "\e6f4"
+}
+
+.icon-book2-add:before {
+    content: "\e6f8"
+}
+
+.icon-book1-nostick:before {
+    content: "\e710"
+}
+
+.icon-arr-sort:before {
+    content: "\e71c"
+}
+
+.icon-time-sort:before {
+    content: "\e71d"
+}
+
+.icon-price-sort:before {
+    content: "\e71e"
+}
+
+.icon-flight-time-sort:before {
+    content: "\e71f"
+}
+
+.icon-rec-sort:before {
+    content: "\e720"
+}
+
+.icon-sort-time-icon:before {
+    content: "\e721"
+}
+
+.icon-time-sort-icon:before {
+    content: "\e722"
+}
+
+.icon-sound-icon:before {
+    content: "\e724"
+}
+
+.icon-pay_multi:before {
+    content: "\e751"
+}
+
+.icon-pay_other:before {
+    content: "\e752"
+}
+
+.icon-pay_wx:before {
+    content: "\e753"
+}
+
+.icon-baggage-ck:before {
+    content: "\e754"
+}
+
+.icon-baggage-cr:before {
+    content: "\e755"
+}
+
+.iphoneX {
+    background: #fff;
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.border-1px,.border-top-1px {
+    border: none;
+    position: relative
+}
+
+.border-1px:after {
+    border: 2rpx solid #ccc;
+    border-radius: 24rpx;
+    bottom: -100%;
+    box-sizing: border-box;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: -100%;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+@font-face {
+    font-family:iconfontnew;src:url("https://file.40017.cn/flightnew/icons/iconfont.ttf?t=1675926870306") format("truetype")
+}
+
+@font-face {
+    font-display:swap;font-family:TongChengCurrency-Bold;src:url("https://file.40017.cn/iflight/font/TongChengCurrency-Bold.ttf")
+}
+
+.font-tc-currency-bold {
+    font-family: TongChengCurrency-Bold!important;
+    font-weight: 400!important
+}
+
+wx-i.icon,wx-span.icon {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: iconfontnew!important;
+    font-style: normal;
+    font-weight: 400
+}
+
+.border-L,.border-a,.border-b,.border-t {
+    position: relative
+}
+
+.border-t::after {
+    border-top: 2rpx solid #f0f0f0;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0
+}
+
+.border-a::after {
+    border: 1px solid #f0f0f0;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: left top;
+    width: 200%;
+    z-index: 1
+}
+
+.border-b::after {
+    border-bottom: 2rpx solid #f0f0f0;
+    height: 2rpx;
+    right: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%
+}
+
+.border-L::before,.border-b::after {
+    bottom: 0;
+    content: " ";
+    left: 0;
+    position: absolute
+}
+
+.border-L::before {
+    border-left: 2rpx solid #f0f0f0;
+    top: 0;
+    -webkit-transform: scaleX(.5);
+    transform: scaleX(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    width: 2rpx
+}
+
+.f-center {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.iphoneX {
+    background: #fff;
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.icon-caret-right:before {
+    content: "\e6d1"
+}
+
+.icon-horn-line:before {
+    content: "\e6b2"
+}
+
+.icon-arrow-right:before {
+    content: "\e6a8"
+}
+
+.icon-arrow-down:before {
+    content: "\e7b4"
+}
+
+.icon-arrow-up:before {
+    content: "\e6cf"
+}
+
+.icon-topping-line:before {
+    content: "\e6d9"
+}
+
+.icon-filter-line:before {
+    content: "\e6b4"
+}
+
+.icon-tick-line:before {
+    content: "\e6fc"
+}
+
+.icon-explain-line:before {
+    content: "\e6ee"
+}
+
+.icon-arrowhead-line:before {
+    content: "\e678"
+}
+
+.icon-round-trip:before {
+    content: "\e7c6"
+}
+
+.icon-tick:before {
+    content: "\e701"
+}
+
+.icon-information-line:before {
+    content: "\e7b8"
+}
+
+.icon-telephonedirectory:before {
+    content: "\e7c4"
+}
+
+.icon-railway:before {
+    content: "\e6cd"
+}
+
+.icon-fabulous:before {
+    content: "\e6db"
+}
+
+.icon-calendar-line:before {
+    content: "\e723"
+}
+
+.icon-close:before {
+    content: "\e6a3"
+}
+
+.icon-caret-up:before {
+    content: "\e6d0"
+}
+
+.icon-clear:before {
+    content: "\e733"
+}
+
+.icon-share-line:before {
+    content: "\e75d"
+}
+
+.icon-coupons:before {
+    content: "\e6ea"
+}
+
+.icon-food-line:before {
+    content: "\e6b1"
+}
+
+.icon-like-line:before {
+    content: "\e78c"
+}
+
+.icon-claim-line:before {
+    content: "\e72a"
+}
+
+.icon-fetch-line:before {
+    content: "\e78a"
+}
+
+.icon-money-line:before {
+    content: "\e78f"
+}
+
+.icon-coupons-line:before {
+    content: "\e6e6"
+}
+
+.icon-notice-line:before {
+    content: "\e794"
+}
+
+.icon-caret-down:before {
+    content: "\e6a0"
+}
+
+.icon-magnifier:before {
+    content: "\e747"
+}
+
+.icon-add-line:before {
+    content: "\e716"
+}
+
+.icon-delete-line:before {
+    content: "\e735"
+}
+
+.icon-box:before {
+    content: "\e70f"
+}
+
+.icon-plus:before {
+    content: "\e605"
+}
+
+.icon-tilt-line:before {
+    content: "\e714"
+}
+
+.icon-traveller-line:before {
+    content: "\e66d"
+}
+
+.icon-detailed-line:before {
+    content: "\e73e"
+}
+
+.icon-clear-line:before {
+    content: "\e7c2"
+}
+
+.icon-adult-line:before {
+    content: "\e76a"
+}
+
+.icon-child-line:before {
+    content: "\e76b"
+}
+
+.icon-kid-line:before {
+    content: "\e768"
+}
+
+.icon-explain:before {
+    content: "\e6ed"
+}
+
+.icon-none:before {
+    content: "\e7c3"
+}
+
+.icon-plus1:before {
+    content: "\e605"
+}
+
+.icon-local-line:before {
+    content: "\e7aa"
+}
+
+.icon-car-line:before {
+    content: "\e725"
+}
+
+.icon-clock-line:before {
+    content: "\e6ad"
+}
+
+.icon-upgrade::before {
+    content: "\e6e0"
+}
+
+.icon-discounts:before {
+    content: "\e6dd"
+}
+
+.icon-checked:before {
+    content: "\e7c1"
+}
+
+.icon-uncheck:before {
+    content: "\e7bf"
+}
+
+.icon-non-stop-flight:before {
+    content: "\e7da"
+}
+
+.icon-doubt-line:before {
+    content: "\e6ef"
+}
+
+.if-check-box-A {
+    align-items: center;
+    display: flex;
+    font-size: 40rpx;
+    height: 40rpx;
+    justify-content: center;
+    line-height: 40rpx;
+    overflow: hidden;
+    width: 40rpx
+}
+
+.if-check-box-A .unchecked {
+    color: #b2b2b2
+}
+
+.if-check-box-A .checked {
+    color: #06c584
+}
+
+.if-check-box {
+    align-items: center;
+    background-color: #fff;
+    border: 2rpx solid #b2b2b2;
+    border-radius: 50%;
+    display: flex;
+    font-size: 20rpx;
+    height: 36rpx;
+    justify-content: center;
+    line-height: 36rpx;
+    overflow: hidden;
+    width: 36rpx
+}
+
+.if-check-box wx-i.flag {
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.if-check-box.checked {
+    background-color: #19c580;
+    border: 2rpx solid #19c580
+}
+
+.if-check-box.disable,.if-check-box.noncancelable {
+    background-color: #e4e4e4;
+    border: 2rpx solid #d1d1d1
+}
+
+.if-check-box.disable-style {
+    background: #e6e6e6;
+    border: 2rpx solid #e6e6e6
+}
+
+.if-check-box.disable-style.unchecked {
+    background: #fff
+}
+
+.if-check-box.noncancelable {
+    border: 2rpx solid #e4e4e4
+}
+
+.if-check-box.noncancelable wx-i.flag {
+    color: #999
+}
+
+.hTheme-c {
+    background-color: #c08f57!important;
+    border: 2rpx solid #c08f57!important
+}
+
+.disable-style-checked {
+    background-color: #ccc!important;
+    border: 2rpx solid #ccc!important
+}

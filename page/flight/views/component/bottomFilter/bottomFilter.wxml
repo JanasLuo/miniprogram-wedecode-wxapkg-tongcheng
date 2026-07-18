@@ -1,0 +1,72 @@
+<view class="filter-layer-box {{careModeFlag?'care-mode':''}}">
+    <view class="filter-top border-bottom" slot="title">
+        <span catchtap="hideFilter" class="cancle-btn">取消</span>
+        <span catchtap="clearCompFilter" class="clear-btn {{!bottomFilter.checks.length?'gray':''}}" wx:if="{{isOneWay}}">清空筛选</span>
+        <span wx:else>{{bottomFilter.isback?'返程':'去程'}}筛选</span>
+        <span catchtap="showFilter" class="confirm-btn {{_filterNoResult?'disable':''}}">确定</span>
+    </view>
+    <view class="checked-wrap-region border-bottom" wx:if="{{bottomFilter.checks.length}}">
+        <scroll-view bindscroll="$viewScroll" class="checked-wrap" id="scroll-view35" scrollTop="{{scrollTop}}" scrollWithAnimation="true" scrollY="true" type="list">
+            <view class="box">
+                <view catchtap="delChecks" class="item" data-cur="{{item}}" data-index="{{index}}" wx:for="{{bottomFilter.checks}}" wx:key="index">
+                    <span>{{item.fd}}</span>
+                    <span class="cancel-img"></span>
+                </view>
+                <view catchtap="clearCompFilter" class="item fr-clear-btn" wx:if="{{!isOneWay}}">
+                    <span>清空筛选</span>
+                    <span class="cancel-img"></span>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="only-fly border-bottom" wx:if="{{isOneWay}}">
+        <view catchtap="chooseOnlyFly" class="{{justDirect?'checked':''}} align-center" data-type="directAction">
+            <i class="checkbox"></i>
+            <span>仅看直飞</span>
+        </view>
+        <view catchtap="chooseOnlyFly" class="align-center only-fly-flex {{noSharing?'checked':''}}" data-type="shareAction">
+            <i class="checkbox"></i>
+            <span>不看共享航班</span>
+        </view>
+    </view>
+    <view class="fitler-wrap">
+        <scroll-view bindscroll="$viewScroll" class="fitler-tab" id="scroll-view36" scrollY="true" type="list">
+            <view catchtap="clickTab" class="name-common {{item.type==bottomFilter.curIndex?'checked':''}} {{item.circle?'circle':''}}" data-index="{{item.type}}" wx:if="{{item.type!=1||item.type==1&&!bottomFilter.filterData.fsd.length}}" wx:for="{{bottomFilter.tabs}}" wx:key="index">{{item.name}}<view class="offer-label" wx:if="{{item.hasLabel}}">优惠</view>
+            </view>
+        </scroll-view>
+        <scroll-view bindscroll="$viewScroll" class="fitler-content" id="scroll-view37" scrollY="true" type="list">
+            <block wx:if="{{bottomFilter.curIndex==list.ft}}" wx:for="{{bottomFilter.list}}" wx:for-item="list" wx:key="index">
+                <block wx:if="{{list.ft==50}}">
+                    <block wx:if="{{airStation.fis&&airStation.fis.length}}" wx:for="{{list.newfs}}" wx:for-index="n_index" wx:for-item="airStation" wx:key="n_index">
+                        <view class="fly-title pb align-center" wx:if="{{airStation.ft==4||airStation.ft==9}}">{{filterWxs.showCity(airStation,searchParams,0)}}出发{{filterWxs.showStation(airStation)}}<text class="tips align-center" wx:if="{{airStation.ft==9||airStation.ft==10}}">针对空铁联运</text>
+                        </view>
+                        <view class="fly-title pb pt align-center" wx:if="{{airStation.ft==5||airStation.ft==10}}">{{filterWxs.showCity(airStation,searchParams,1)}}抵达{{filterWxs.showStation(airStation)}}<text class="tips align-center" wx:if="{{airStation.ft==9||airStation.ft==10}}">针对空铁联运</text>
+                        </view>
+                        <view catchtap="checkUnlimited" class="border-bottom {{!airStation.unChecked?'checked':''}}" data-list="{{airStation}}" data-nindex="{{n_index}}">
+                            <span class="f-name">不限</span>
+                            <i class="checkbox"></i>
+                        </view>
+                        <view catchtap="clickCheckbox" class="border-bottom {{item.checked?'checked':''}}" data-cur="{{item}}" data-fis="{{airStation.fis}}" data-ftype="{{airStation.ft}}" data-index="{{f_index}}" data-nindex="{{n_index}}" wx:for="{{airStation.fis}}" wx:for-index="f_index" wx:key="f_index">
+                            <span class="f-name">{{item.fd}}</span>
+                            <i class="checkbox"></i>
+                        </view>
+                    </block>
+                </block>
+                <block wx:else>
+                    <view catchtap="checkUnlimited" class="border-bottom {{!list.unChecked?'checked':''}}" data-list="{{list}}" data-nindex="{{-1}}" wx:if="{{list.ft!=3}}">
+                        <span class="f-name">不限</span>
+                        <i class="checkbox"></i>
+                    </view>
+                    <view catchtap="clickCheckbox" class="border-bottom {{item.checked?'checked':''}}" data-cur="{{item}}" data-fis="{{list.fis}}" data-ftype="{{list.ft}}" data-index="{{index}}" data-nindex="{{-1}}" wx:for="{{list.fis}}" wx:key="index">
+                        <i class="flightLB_32" style="background:url({{logoWxs.getAirLogo(0,item.fc,logoV)}}) center no-repeat;background-size: contain" wx:if="{{list.ft==2}}"></i>
+                        <span class="f-name">{{item.fd}}</span>
+                        <span class="offer-label" wx:if="{{item.fits&&item.fits.length}}">{{item.fits[0].td}}</span>
+                        <i class="checkbox"></i>
+                    </view>
+                </block>
+            </block>
+        </scroll-view>
+    </view>
+</view>
+
+<wxs module="filterWxs" src="../../page/flight/views/component/bottomFilter/bottomFilter.wxs"/>

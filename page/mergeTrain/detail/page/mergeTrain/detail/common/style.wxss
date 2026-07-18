@@ -1,0 +1,96 @@
+.site-info-tag {
+    height: 40rpx;
+    left: 0rpx;
+    position: absolute;
+    top: 0rpx;
+    width: 100%
+}
+
+.site-info-tag-wrap {
+    border-radius: 0 0 16rpx 0;
+    height: 100%;
+    overflow: hidden;
+    position: relative
+}
+
+.site-info-tag-container {
+    background-image: linear-gradient(90deg,#00c777,#0dd696);
+    border-radius: 0 0 16rpx 0;
+    left: -14rpx;
+    position: absolute;
+    top: 0;
+    transform: skewX(-14deg)
+}
+
+.site-info-tag-box {
+    color: #fff;
+    font-family: 500;
+    font-size: 22rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    padding: 0 52rpx 0 30rpx;
+    position: relative;
+    transform: skewX(14deg)
+}
+
+.site-info-tag-2 {
+    left: 12rpx;
+    top: 12rpx
+}
+
+.site-info-tag-2 .site-info-tag-wrap {
+    border-radius: 16rpx 0 0 0
+}
+
+.site-info-tag-i {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-i2.svg);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 100%;
+    position: absolute;
+    right: 16rpx;
+    top: 0rpx;
+    width: 24rpx
+}
+
+.transfer-tag {
+    height: 32rpx;
+    margin: 0 14rpx;
+    position: relative;
+    width: 32rpx
+}
+
+.transfer-tag .text {
+    background-color: #fff;
+    border-radius: 32rpx;
+    color: #666;
+    font-size: 20rpx;
+    height: 32rpx;
+    left: 0;
+    line-height: 32rpx;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 32rpx;
+    z-index: 2
+}
+
+.transfer-tag .text .text-box::before {
+    border-color: #e5e5e5;
+    border-radius: 64rpx
+}
+
+.transfer-tag::after {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-arrow2.svg);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    height: 32rpx;
+    left: -10rpx;
+    position: absolute;
+    top: -2rpx;
+    width: 52rpx;
+    z-index: 1
+}

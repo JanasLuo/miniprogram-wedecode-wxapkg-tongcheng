@@ -1,0 +1,29 @@
+<block wx:if="{{productInfo&&productInfo.length}}">
+    <view class="container" wx:for="{{productInfo}}" wx:key="{{item.productName}}">
+        <block wx:if="{{item.configTextList}}">
+            <image class="head-img" src="{{item.configTextList.bannerImgUrl}}"></image>
+            <view class="head">
+                <view class="title">
+                    <text>{{item.configTextList.explainTitle}}</text>
+                    <hxIcon bind:tap="showSameVanPopMask" class="information-icon" data-item="{{item}}" name="information-line" wx:if="{{item.configTextList.productServiceDes}}"></hxIcon>
+                </view>
+                <view class="subtitle">{{item.configTextList.subTitle}}</view>
+            </view>
+            <view bind:tap="choose" class="body {{item.checked&&'active'}} thin-border-all" data-index="{{index}}" wx:if="{{!disabled}}">
+                <view class="text">{{item.productName}}<view class="thin-border-all tag" wx:if="{{item.checked}}">{{item.configTextList.recommendPoint}}</view>
+                </view>
+                <view class="price">¥{{item.salePrice}}{{item.extendInfo.unit}}</view>
+            </view>
+            <view bind:tap="showTip" class="disabled-tip" wx:else>
+                <text>指定同/相邻车厢两段座席</text>
+                <text class="disabled-tip_right">当前服务不可选</text>
+            </view>
+            <view class="tip" wx:if="{{item.checked&&!disabled}}">*温馨提示：指定优先购买同/邻近车厢后，退改需至车站</view>
+        </block>
+    </view>
+</block>
+<popMask id="sameVanPopMask">
+    <view class="infomation-box">
+        <rich-text nodes="{{productServiceDes}}"></rich-text>
+    </view>
+</popMask>

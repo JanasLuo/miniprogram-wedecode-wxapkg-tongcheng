@@ -1,0 +1,85 @@
+.row {
+    background: #fafafa;
+    border-radius: 16rpx;
+    margin-bottom: 24rpx;
+    padding: 0 28rpx
+}
+
+.row:last-of-type {
+    margin-bottom: 0
+}
+
+.row .word {
+    color: #333;
+    font-size: 32rpx;
+    line-height: 32rpx
+}
+
+.compound .row {
+    padding: 26rpx 28rpx;
+    position: relative
+}
+
+.compound .row:last-child {
+    border-bottom: none
+}
+
+.compound .row .word {
+    display: inline-block;
+    width: 130rpx
+}
+
+.compound .row .spell {
+    display: inline-block
+}
+
+.row .iconx {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.polyphone .row {
+    display: flex
+}
+
+.polyphone .row .word {
+    align-items: center;
+    display: flex;
+    width: 72rpx
+}
+
+.polyphone .row .spells {
+    flex: 1
+}
+
+.polyphone .row .spells .spell {
+    border-bottom: 1rpx solid #f0f0f0;
+    color: #666;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    padding: 32rpx 0;
+    position: relative
+}
+
+.polyphone .row .spells .spell:last-child {
+    border-bottom: none
+}
+
+.edit {
+    color: #06c584;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    margin: 32rpx 0 0;
+    text-align: center
+}
+
+.edit .iconx,.edit .text {
+    display: inline-block;
+    vertical-align: middle
+}
+
+.edit .iconx {
+    margin-right: 8rpx
+}

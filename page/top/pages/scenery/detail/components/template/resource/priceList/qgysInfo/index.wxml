@@ -1,0 +1,21 @@
+<view class="countdown-row">
+    <view class="countdown-item" wx:if="{{qgInfo.isQg||isYS&&isShowTime}}">
+        <image class="icon-alarm-clock" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_countdown_v2.png"></image>
+        <view class="flex-center-start" wx:if="{{qgTime}}">
+            <block wx:if="{{nextQgTime}}">距下一场开始剩<text class="txt" wx:if="{{nextQgTime.dd>0}}">{{nextQgTime.dd}}天</text>
+                <text>{{nextQgTime.hh}}:{{nextQgTime.mm}}:{{nextQgTime.ss}}</text>
+            </block>
+            <block wx:else>{{isYS?'距开售':qgInfo.state==-1?'距活动开始还剩':'距离结束仅剩'}}<text class="txt" wx:if="{{qgTime.dd>0}}">{{qgTime.dd}}天</text>
+                <text>{{qgTime.hh}}:{{qgTime.mm}}:{{qgTime.ss}}</text>
+            </block>
+        </view>
+        <view wx:if="{{qgInfo.state===-1&&qgInfo.beginTxt&&!qgTime}}">
+            <text class="txt">{{qgInfo.beginTxt.txt}}</text>
+            <text class="txt">{{qgInfo.beginTxt.time}}</text>
+            <text class="txt">开抢</text>
+        </view>
+        <view wx:if="{{qgInfo.state===1}}">
+            <text class="txt">已结束</text>
+        </view>
+    </view>
+</view>

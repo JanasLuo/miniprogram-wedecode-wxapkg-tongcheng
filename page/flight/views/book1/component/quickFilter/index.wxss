@@ -1,0 +1,112 @@
+.care-mode .tab-item {
+    font-size: 28rpx
+}
+
+.fast-filter-wrap {
+    background: #fff;
+    display: flex;
+    flex-direction: row;
+    height: 92rpx
+}
+
+.fast-filter-scroll-view::before {
+    background-image: url("https://file.40017.cn/assets/miniApp/book1/quick-filter-divider.png");
+    background-position: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 5rpx;
+    z-index: 10
+}
+
+.fast-filter-scroll-view::after {
+    background: linear-gradient(270deg,#fff,hsla(0,0%,100%,0));
+    content: "";
+    height: 60rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16rpx;
+    z-index: 10
+}
+
+.fast-filter-scroll-view {
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap
+}
+
+.tab-item {
+    align-items: center;
+    background: #f8faf9;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #333;
+    display: inline-flex;
+    font-size: 22rpx;
+    height: 54rpx;
+    justify-content: center;
+    line-height: 1;
+    margin-right: 16rpx;
+    max-width: 248rpx;
+    padding: 0 24rpx;
+    position: relative;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.tab-item>wx-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.tab-item:nth-child(1) {
+    margin-left: 16rpx
+}
+
+.tab-item.disabled {
+    opacity: .5
+}
+
+.tab-item.checked {
+    color: #06c584;
+    position: relative
+}
+
+.tab-item.checked::before {
+    border: 2rpx solid #06c584;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5,.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.tab-item.checked::after {
+    background-image: url("https://file.40017.cn/assets/miniApp/book1/quick-filter-checked-n.png");
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    bottom: 0;
+    content: "";
+    height: 24rpx;
+    position: absolute;
+    right: 0;
+    width: 24rpx
+}

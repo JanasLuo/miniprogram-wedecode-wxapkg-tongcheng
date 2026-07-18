@@ -1,0 +1,61 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+.tab {
+    background-color: #fff;
+    color: #222;
+    font-size: 28rpx;
+    padding: 30rpx 0 20rpx;
+    position: relative;
+    z-index: 9999
+}
+
+.tab-line {
+    background-color: #e4e4e4;
+    bottom: -1rpx;
+    height: 2rpx;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: scale(.5)!important;
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.tab-main {
+    box-sizing: border-box;
+    margin-bottom: 5rpx;
+    min-height: 28rpx;
+    padding: 0 193rpx;
+    width: 100%
+}
+
+.tab-item {
+    line-height: 1;
+    min-width: 60rpx
+}
+
+.tab-item.bold {
+    font-weight: 500
+}
+
+.tab-pointer {
+    min-height: 6rpx;
+    width: 100%
+}
+
+.enable-transition {
+    transition: transform .2s ease-in-out
+}
+
+.disable-transition {
+    transition: none
+}
+
+.tab-pointer-line {
+    background-color: #00b075;
+    border-radius: 6rpx;
+    height: 6rpx;
+    width: 60rpx
+}

@@ -1,0 +1,18 @@
+var hadFlightTabWithLabel = (function(e) {
+  for (var a = 0; a < (e || []).length; a++) {
+    var r = e[((nt_0 = (a), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))];
+    if (2 == r.Type && r.Label) return (!0);
+  };
+  return (!1)
+});
+var getBusVoucherLabel = (function(e) {
+  for (var a = 0; a < (e || []).length; a++) {
+    var r = e[((nt_1 = (a), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))];
+    if (3 == r.Type) return (r.TopLabel || "");
+  };
+  return ("")
+});
+module.exports = ({
+  hadFlightTabWithLabel: hadFlightTabWithLabel,
+  getBusVoucherLabel: getBusVoucherLabel,
+});

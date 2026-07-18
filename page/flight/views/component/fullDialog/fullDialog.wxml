@@ -1,0 +1,6 @@
+<view catchtap="clickAction" wx:if="{{show}}">
+    <view class="full-overlay" style="{{zIndex?'z-index:'+zIndex+';':''}}"></view>
+    <view class="full-wrap" style="{{zIndex?'z-index:'+zIndex+increment+';':''}}">
+        <slot></slot>
+    </view>
+</view>

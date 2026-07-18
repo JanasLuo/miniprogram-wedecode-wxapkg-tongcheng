@@ -1,0 +1,49 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.hx-modal-container {
+    background-color: #fff;
+    border-radius: 20rpx;
+    position: relative;
+    width: 600rpx
+}
+
+.modal-btn-container {
+    color: #333;
+    font-size: 32rpx;
+    height: 110rpx;
+    position: relative
+}
+
+.multi-btn::after {
+    border-left: 2rpx solid #f0f0f0;
+    content: "";
+    height: 100%;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    transform: scaleX(.5);
+    width: 0
+}
+
+.modal-cancel-btn,.modal-confirm-btn {
+    height: 100%
+}
+
+.modal-confirm-btn {
+    color: #06c584;
+    font-weight: 500
+}
+
+.modal-cancel-btn {
+    color: #333;
+    font-weight: 400
+}
+
+.hx-modal-content {
+    max-height: calc(90vh - 110rpx);
+    overflow-y: auto
+}
+
+.flex1 {
+    flex: 1
+}

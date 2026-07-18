@@ -1,0 +1,28 @@
+function retrunDots(t) {
+  var e = 0;
+  if (t && t.length)
+    for (var r = 0; r < t.length; r++) t[((nt_0 = (r), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] && e++;;
+  return (e > 1)
+};
+
+function getFreeTickGroupTitle(t) {
+  if (!t || 0 === t.length) return ("");;
+  var e = [];
+  return (t.map((function(t) {
+    if (t && t.ticketGroupList) {
+      var r = t.ticketGroupList.map((function(t) {
+        return (t.ticketName)
+      }));
+      e = e.concat(r)
+    }
+  })), e.join("、"))
+};
+
+function sliceFn(t, e, r) {
+  return (t.slice(e, r))
+};
+module.exports = ({
+  retrunDots: retrunDots,
+  getFreeTickGroupTitle: getFreeTickGroupTitle,
+  sliceFn: sliceFn,
+});

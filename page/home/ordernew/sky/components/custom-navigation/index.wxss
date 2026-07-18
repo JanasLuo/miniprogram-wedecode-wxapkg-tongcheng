@@ -1,0 +1,66 @@
+.navigation-bar {
+    background-color: #f3f6f8
+}
+
+.navigation-bar .android {
+    height: 48px
+}
+
+.navigation-bar__inner {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    height: 44px
+}
+
+.navigation-bar__inner .container {
+    align-items: center;
+    display: flex;
+    flex: 1
+}
+
+.container .back-box {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    width: 67rpx
+}
+
+.container .back-box .back-icon {
+    height: 30rpx;
+    margin-left: 19rpx;
+    width: 17rpx
+}
+
+.container .search-box {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 33rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 65rpx;
+    padding: 0 25rpx;
+    width: 425rpx
+}
+
+.container .search-box .search-icon {
+    height: 30rpx;
+    margin-right: 15rpx;
+    width: 30rpx
+}
+
+.container .search-box .placeholder {
+    color: #7a7992;
+    font-family: PingFang SC;
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.container .filter-icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.navigation-bar__inner .navigation-bar__right {
+    padding-right: 16px
+}

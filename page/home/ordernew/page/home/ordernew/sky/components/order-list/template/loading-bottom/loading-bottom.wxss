@@ -1,0 +1,14 @@
+.loading-bottom {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: center;
+    padding: 28rpx 0 128rpx
+}
+
+.loading-bottom .loading-bottom-icon {
+    height: 40rpx;
+    margin-right: 16rpx;
+    width: 40rpx
+}

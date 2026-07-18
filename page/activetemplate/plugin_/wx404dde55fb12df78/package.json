@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "miniprogram-chaining-api-polyfill": "^0.1.4"
+  }
+}

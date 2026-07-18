@@ -1,0 +1,4 @@
+<dujiaHome pageOptions="{{pageOptions}}" wx:if="{{!optionsLoading}}"></dujiaHome>
+<author id="__PrivacyAuthorization"></author>
+<privateDomainChild id="private-domain-cid"></privateDomainChild>
+<privateDomainChildDJ id="private-domain-cid-dujia"></privateDomainChildDJ>

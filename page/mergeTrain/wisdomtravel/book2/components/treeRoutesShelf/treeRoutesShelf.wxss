@@ -1,0 +1,340 @@
+.shelf {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 16rpx 16rpx 0;
+    position: relative
+}
+
+.shelf-bg {
+    background: linear-gradient(180deg,#f7fffc,rgba(239,255,250,.993) 0,rgba(238,255,249,0) 97%);
+    border-radius: 12rpx;
+    height: 134rpx;
+    left: 4rpx
+}
+
+.shelf-bg,.shelf-bg::after {
+    position: absolute;
+    right: 4rpx;
+    top: 4rpx
+}
+
+.shelf-bg::after {
+    background: url(https://file.40017.cn/trainwechat/hx/hx-ts-2547-bg-logo.png) no-repeat;
+    background-position: 50%;
+    background-size: contain;
+    content: "";
+    height: 92rpx;
+    width: 166rpx
+}
+
+.shelf_content {
+    padding: 28rpx 16rpx 16rpx;
+    position: relative
+}
+
+.shelf-title {
+    background: url(https://file.40017.cn/trainwechat/hx/hx-ts-2547-title-bg.png) no-repeat;
+    background-position: 0;
+    background-size: 380rpx 52rpx;
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 52rpx;
+    line-height: 52rpx;
+    padding-left: 60rpx
+}
+
+.shelf-check_content {
+    background: #fafafa;
+    border-radius: 16rpx;
+    margin-top: 20rpx;
+    padding: 28rpx 36rpx 28rpx 25rpx
+}
+
+.shelf-check_title {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.shelf-check_title_left {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.information-line {
+    color: #b2b2b2;
+    font-size: 28rpx;
+    margin-left: 10rpx
+}
+
+.shelf-check_title_right {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    position: relative
+}
+
+.shelf-check-icon {
+    color: #b2b2b2;
+    font-size: 32rpx;
+    margin-left: 12rpx
+}
+
+.shelf-check-icon.checked {
+    color: #06c584
+}
+
+.shelf-price-tip {
+    background: #ff6a39;
+    border-radius: 4rpx;
+    bottom: -42rpx;
+    color: #fff;
+    font-size: 20rpx;
+    height: 28rpx;
+    line-height: 28rpx;
+    padding: 0 4rpx;
+    position: absolute;
+    right: 0;
+    white-space: nowrap
+}
+
+.shelf-price-tip>wx-text {
+    display: inline-block;
+    height: 1em;
+    line-height: 1em
+}
+
+.shelf-price-tip::after {
+    background: #ff6a39;
+    content: "";
+    height: 8rpx;
+    position: absolute;
+    right: 14rpx;
+    top: -4rpx;
+    transform: rotate(45deg);
+    width: 8rpx
+}
+
+.shelf-check_sellpoints {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 80%
+}
+
+.sellpoint {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-right: 16rpx;
+    margin-top: 20rpx
+}
+
+.sellpoint-s {
+    height: 24rpx;
+    margin-right: 4rpx;
+    width: 24rpx
+}
+
+.shelf-vs_content {
+    background: #fafafa;
+    border-radius: 16rpx;
+    display: flex;
+    margin-top: 20rpx
+}
+
+.shelf-vs_content_left {
+    flex: 1;
+    padding: 32rpx 0rpx 32rpx 24rpx
+}
+
+.shelf-vs_content_left_title {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx;
+    margin-bottom: 16rpx
+}
+
+.shelf-vs_content_left_title .sub {
+    color: #999;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    margin-left: 12rpx
+}
+
+.shelf-vs_content_left_line {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx;
+    margin-bottom: 16rpx
+}
+
+.shelf-vs_content_left_line:last-child {
+    margin-bottom: 0
+}
+
+.shelf-vs_c {
+    height: 24rpx;
+    margin-right: 8rpx;
+    width: 24rpx
+}
+
+.shelf-vs_content_right {
+    box-sizing: border-box;
+    padding: 32rpx 28rpx;
+    position: relative;
+    width: 430rpx
+}
+
+.shelf-vs_content_right_title {
+    align-items: center;
+    display: flex;
+    height: 28rpx;
+    justify-content: space-between
+}
+
+.shelf-vs_content_right_title_left {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.shelf-vs_content_right_title_right {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    position: relative;
+    text-align: right
+}
+
+.shelf-vs_content_right_title_icon {
+    color: #b2b2b2;
+    font-size: 26rpx;
+    margin-left: 10rpx
+}
+
+.shelf-vs-icon {
+    color: #b2b2b2;
+    font-size: 32rpx;
+    margin-left: 12rpx
+}
+
+.shelf-vs-icon.checked {
+    color: #06c584
+}
+
+.shelf-vs_content_right_bg {
+    bottom: -1rpx;
+    left: 0;
+    right: 0;
+    top: -1rpx
+}
+
+.shelf-vs_content_right_bg,.shelf-vs_content_right_bg::before {
+    background: linear-gradient(180deg,#68ddb5,#daf6ec);
+    border-radius: 16rpx;
+    position: absolute
+}
+
+.shelf-vs_content_right_bg::before {
+    bottom: 0;
+    content: "";
+    left: -24rpx;
+    top: 0;
+    transform: skewX(-8deg);
+    width: 60rpx
+}
+
+.shelf-vs_content_right_bg_cover {
+    background: #f8fffd;
+    border-radius: 16rpx;
+    bottom: 1px;
+    left: 1px;
+    position: absolute;
+    right: 1px;
+    top: 1px
+}
+
+.shelf-vs_content_right_bg_cover::after {
+    background: #f8fffd;
+    border-radius: 16rpx;
+    bottom: 0;
+    content: "";
+    left: -24rpx;
+    position: absolute;
+    top: 0;
+    transform: skewX(-8deg);
+    width: 60rpx
+}
+
+.shelf-vs_content_right_content {
+    position: relative;
+    z-index: 3
+}
+
+.shelf-vs_content_right_title {
+    margin-bottom: 20rpx
+}
+
+.shelf-vs_content_right_line {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-bottom: 16rpx
+}
+
+.shelf-vs_content_right_line:last-child {
+    margin-bottom: 0
+}
+
+.shelf-vs_s {
+    height: 24rpx;
+    margin-right: 12rpx;
+    width: 24rpx
+}
+
+.shelf-price {
+    align-items: flex-end;
+    display: flex
+}
+
+.price-line {
+    color: #ccc;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx;
+    margin-right: 4rpx;
+    text-decoration: line-through
+}
+
+.shelf-vs_center {
+    left: -48rpx;
+    margin-top: -24rpx;
+    position: absolute;
+    top: 50%;
+    z-index: 4
+}
+
+.shelf-vs_logo {
+    height: 48rpx;
+    width: 48rpx
+}

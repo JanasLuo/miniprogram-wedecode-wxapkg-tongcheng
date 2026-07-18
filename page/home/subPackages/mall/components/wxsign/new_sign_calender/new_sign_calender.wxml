@@ -1,0 +1,130 @@
+<view class="dkDate-sm">
+    <block wx:if="{{isBenefitsCenter&&tabHeights.length}}">
+        <view style="height: {{tabHeights[0]}}"></view>
+        <view style="height: {{tabHeights[1]}}"></view>
+    </block>
+    <block wx:else>
+        <view style="height: {{totalTopHeight}}px"></view>
+        <view style="height: 120rpx" wx:if="{{isShowTab}}"></view>
+    </block>
+    <view class="sign_bs_header">
+        <view bind:tap="jumpMileDetail" class="sign_bs_info">
+            <text>里程积分:</text>
+            <text class="sign_bs_coin">{{remainCoin}}</text>
+            <text class="sign_bs_price">价值{{headerTop.coinDeductionPrice||0}}元</text>
+        </view>
+        <view bindtap="changeCurrDay" class="sign_bs_title" data-contine="1" wx:if="{{signInfo.todaySigned&&signInfo.canSign}}">已连续签到<text>{{signInfo.periodContinuedSignDays}}</text>天</view>
+        <view bindtap="changeCurrDay" class="sign_bs_title" data-contine="1" wx:if="{{!signInfo.todaySigned&&signInfo.canSign}}">当日未签到</view>
+    </view>
+    <view class="row2" wx:if="{{signInfo.canSign}}">
+        <view bindtap="changeCurrDay" class="{{item.isToday&&!item.isSigned?'sign_cell shake':'sign_cell'}}" data-btn="sign" data-index="{{index}}" data-item="{{item}}" style="background: {{item.isToday?'#fff':'#fff6d3'}};width:{{item.isToday?'190rpx':''}};opacity: {{item.pass&&!item.isSigned?'0.5':''}}" wx:for="{{signWeekDate.dateInfo}}" wx:key="index">
+            <view class="sign_cell_middle">
+                <view class="sign_middle_bg" style="margin-bottom: {{item.isToday?'5rpx':''}}">
+                    <image class="sign_middle_coin" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/coin.png"></image>
+                    <view class="sign-coin-li" wx:if="{{item.isToday&&!item.isSigned}}" wx:for="{{signCoinList}}" wx:for-index="idx" wx:for-item="it" wx:key="index">
+                        <image class="{{'sign-coin'+idx}}" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/coin.png"></image>
+                    </view>
+                    <image class="sign_middle_tick" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/tick.png" wx:if="{{item.isSigned}}"></image>
+                </view>
+            </view>
+            <view class="sign_cell_title" style="color: {{item.isToday?'#F55720':''}}">
+                <view wx:if="{{item.isToday&&item.isSigned}}">
+                    <text class="smalladd">+</text>{{item.mileage}}</view>
+                <view style="color: #EBD7B7" wx:elif="{{item.pass&&!item.isSigned}}">
+                    <text class="smalladd">+</text>{{item.mileage}}</view>
+                <view wx:elif="{{item.activity.hasExtraMileage}}">宝箱</view>
+                <view wx:else>
+                    <text class="smalladd">+</text>{{item.mileage}}</view>
+            </view>
+            <view class="{{item.isToday?'sign_cell_btm today':'sign_cell_btm'}}">
+                <text wx:if="{{item.activity.activityName&&item.isToday}}">{{item.activity.activityName}}</text>
+                <text wx:elif="{{item.isToday}}">{{fissionInfo.isDisplay&&item.isToday&&!item.isSigned?'今日可翻倍':item.isSigned?'今日已签':'立即签到'}}</text>
+                <text wx:elif="{{item.activity.activityName&&item.pass}}">{{item.activity.activityName}}</text>
+                <text wx:elif="{{item.pass}}">{{!item.isSigned?'未签':'已签'}}</text>
+                <text wx:else>{{item.day}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="sign_tips" wx:if="{{swiperTaskList.length>0}}">
+        <swiper autoplay="{{swiperTaskList.length>1}}" bindchange="onSwiperChange" circular="{{swiperTaskList.length>1}}" class="sign_tips_swiper" duration="500" interval="3000" wx:if="{{swiperTaskList.length>1&&swiperShow}}">
+            <swiper-item wx:for="{{swiperTaskList}}" wx:key="index">
+                <view class="sign_tips_container">
+                    <view class="st-left-wrap">
+                        <view class="st-left">
+                            <image class="st-img" src="{{item.titleImg}}"></image>
+                        </view>
+                        <rich-text class="st-text" nodes="{{item.taskText}}"></rich-text>
+                    </view>
+                    <button bindtap="clickShareFission" class="st-btn" openType="share" wx:if="{{item.projectE=='share'}}">去分享</button>
+                    <button bindtap="trainTipsClick" class="st-btn" wx:else>{{trainTaskDetail.status==0||trainTaskDetail.status==1?'去搜索':trainTaskDetail.status==2?'领奖励':trainTaskDetail.status==3?'已完成':''}}</button>
+                </view>
+            </swiper-item>
+        </swiper>
+        <view class="sign_tips_swiper" wx:elif="{{swiperTaskList.length===1}}">
+            <view class="sign_tips_container">
+                <view class="st-left-wrap">
+                    <view class="st-left">
+                        <image class="st-img" src="{{swiperTaskList[0].titleImg}}"></image>
+                    </view>
+                    <rich-text class="st-text" nodes="{{swiperTaskList[0].taskText}}"></rich-text>
+                </view>
+                <button bindtap="clickShareFission" class="st-btn" openType="share" wx:if="{{swiperTaskList[0].projectE=='share'}}">去分享</button>
+                <button bindtap="trainTipsClick" class="st-btn" wx:else>{{trainTaskDetail.status==0||trainTaskDetail.status==1?'去搜索':trainTaskDetail.status==2?'领奖励':''}}</button>
+            </view>
+        </view>
+        <view class="custom-dots" wx:if="{{swiperTaskList.length>1}}">
+            <view class="dot {{dotIndex===currentIndex?'dot-active':''}}" wx:for="{{swiperTaskList}}" wx:for-index="dotIndex" wx:for-item="dotItem" wx:key="dotIndex"></view>
+        </view>
+    </view>
+    <view bind:tap="clickSign" class="sign_btn_o" wx:if="{{signInfo.canSign}}">
+        <image class="sign_btn_img" mode="heightFix" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/{{signInfo.todaySigned?'sign_btn':'ljqd'}}.png"></image>
+    </view>
+</view>
+<view class="{{isSignPop?'layer active':'layer'}}">
+    <view class="popSign" wx:if="{{isSignPop}}"></view>
+    <view class="pnBox">
+        <view bindtap="preDate" class="pre">
+            <image src="https://pic5.40017.cn/i/ori/1n3NSpkXw0U.png"></image>
+            <text wx:if="{{chooseMonth-1!=0}}">{{chooseMonth-1}}月</text>
+            <text wx:if="{{chooseMonth-1==0}}">12月</text>
+        </view>
+        <text>{{chooseYear}}年 {{chooseMonth}}月</text>
+        <view bindtap="nextDate" class="next">
+            <text wx:if="{{chooseMonth+1>12}}">1月</text>
+            <text wx:else>{{chooseMonth+1}}月</text>
+            <image src="https://pic5.40017.cn/i/ori/1n3NKEmeNX2.png"></image>
+        </view>
+        <view bindtap="goDateDK" class="week-day">
+            <view wx:for="{{row1}}" wx:for-index="row1Index" wx:for-item="row1" wx:key="row1Index">{{row1}}</view>
+        </view>
+    </view>
+    <view class="rowMonth">
+        <view bindtap="changeCurrDay" data-day="{{row2}}" data-item="{{row2}}" wx:for="{{row2}}" wx:for-index="row2Index" wx:for-item="row2" wx:key="row2Index">
+            <view class="{{row2.isToday&&row2.isSigned?'Month_cell active':'Month_cell'}}" wx:if="{{row2.days}}">
+                <view class="Month_cell_middle">
+                    <view style="opacity: 0.5" wx:if="{{row2.pass&&row2.isSigned&&row2.activity.hasExtraMileage}}">
+                        <image src="https://pic5.40017.cn/i/ori/1mSHfebPWqQ.png"></image>
+                    </view>
+                    <view style="color:#E94F27;font-size: 28rpx" wx:if="{{row2.isToday}}">
+                        <image src="https://pic5.40017.cn/i/ori/1mSHfebPWqQ.png" wx:if="{{row2.activity.hasExtraMileage}}"></image>
+                        <text wx:if="{{!row2.activity.hasExtraMileage}}">{{row2.isSigned?'已签':row2.mileage}}</text>
+                    </view>
+                    <view wx:elif="{{row2.pass}}">
+                        <image src="http://pic5.40017.cn/i/ori/1n48aiROUBG.png" style="width: 28rpx;height: 22rpx" wx:if="{{row2.isSigned&&!row2.activity.hasExtraMileage}}"></image>
+                        <image src="https://pic5.40017.cn/i/ori/1mSHfebPWqQ.png" style="opacity: 0.5" wx:if="{{!row2.isSigned&&row2.activity.hasExtraMileage}}"></image>
+                        <text wx:elif="{{!row2.isSigned}}">未签</text>
+                    </view>
+                    <view wx:elif="{{!row2.pass&&row2.activity.hasExtraMileage}}">
+                        <image src="https://pic5.40017.cn/i/ori/1mSHfebPWqQ.png"></image>
+                    </view>
+                    <view style="color:#333;font-size: 24rpx;font-weight: bold" wx:elif="{{!row2.pass}}">+{{row2.mileage}}</view>
+                </view>
+                <view class="Month_cell_btm" wx:if="{{row2.activity.redirectUrl}}">{{row2.activity.activityName}}</view>
+                <view class="Month_cell_btm" wx:elif="{{row2.isToday}}">今日</view>
+                <view class="Month_cell_btm" wx:elif="{{row2.activity.hasExtraMileage&&row2.pass}}">{{row2.isSigned?'已签':'未签'}}</view>
+                <view class="Month_cell_btm" wx:elif="{{row2.activity.hasExtraMileage&&!row2.pass}}">宝箱</view>
+                <view class="Month_cell_btm" wx:else>{{row2.days}}</view>
+            </view>
+        </view>
+    </view>
+</view>

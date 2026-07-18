@@ -1,0 +1,292 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/template/cabin/index.wxss";
+
+.label-2 {
+    margin-bottom: 16rpx;
+    padding-right: 17rpx;
+    position: relative
+}
+
+.label-2:last-child {
+    margin-bottom: 0
+}
+
+.icon-arrow-grey {
+    color: #b4b1b4
+}
+
+.label-tag {
+    align-items: center;
+    display: inline-flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 28rpx;
+    justify-content: center;
+    line-height: 28rpx;
+    margin: 0 8rpx 8rpx 0;
+    max-width: 240px;
+    padding: 0 4rpx;
+    vertical-align: middle
+}
+
+.label-tag .tag-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.label-tag .hx-arrow-right,.label-tag .tag-name {
+    height: 20rpx;
+    line-height: 1;
+    transform: translateY(1rpx)
+}
+
+.cash-show-list .in-b {
+    vertical-align: middle
+}
+
+.cabin-wrap .c1-cb {
+    flex-wrap: wrap;
+    width: 100%
+}
+
+.cabin-wrap .p-padding {
+    margin-bottom: 7rpx;
+    padding-right: 12rpx
+}
+
+.label-zx-tags {
+    color: #009be2!important
+}
+
+.label-zx-tags.border-all::before {
+    border: 1px solid #7fcdf0;
+    border-radius: 4px!important
+}
+
+.label-zx-tags .zx-arrow-color {
+    color: #009be2!important
+}
+
+.cabin-wrap .ff-c-box {
+    padding-top: 16rpx!important
+}
+
+.label-tag.no-padding-right {
+    padding-right: 0
+}
+
+.ft-seat {
+    padding: 32rpx 24rpx 28rpx
+}
+
+.ft-seat .c2 {
+    line-height: 32rpx;
+    padding: 4rpx 0 0
+}
+
+.ff-seat-left,.ft-seat-left {
+    flex: 0 0 80%;
+    min-width: 0
+}
+
+.ff-seat-right {
+    padding-left: 32rpx
+}
+
+.ft-seat .c3 {
+    display: flex;
+    margin: 16rpx 0 0;
+    overflow: hidden;
+    padding-bottom: 5rpx
+}
+
+.ft-seat .c3-i {
+    flex-shrink: 0;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    padding-right: 16rpx;
+    position: relative
+}
+
+.ft-seat .c3-i::after {
+    background: #e6e6e6;
+    content: "";
+    height: 16rpx;
+    position: absolute;
+    right: 7rpx;
+    top: 2rpx;
+    width: 1rpx
+}
+
+.ft-seat .c3-i.last::after {
+    display: none
+}
+
+.btn-xg-expand {
+    align-items: flex-start;
+    color: #06c584;
+    display: flex;
+    font-size: 22rpx;
+    height: 100%;
+    justify-content: center
+}
+
+.btn-xg-expand .v-icon-arrow {
+    border-color: #06c584;
+    border-style: solid;
+    border-width: 0 2rpx 2rpx 0;
+    display: inline-block;
+    height: 10rpx;
+    transform: rotate(-135deg);
+    transform-origin: center;
+    transition: all .3s ease;
+    width: 10rpx
+}
+
+.xg-expand-s {
+    margin-top: 20rpx
+}
+
+.xg-expand-s wx-text {
+    margin-right: 8rpx
+}
+
+.book-btn-wrap .arrow-right {
+    border-color: #fff;
+    border-style: solid;
+    border-width: 0 2rpx 2rpx 0;
+    bottom: 4rpx;
+    height: 8rpx;
+    position: absolute;
+    transform: matrix(.71,.71,-.71,.71,0,0);
+    transform: rotate(45deg);
+    transform-origin: center;
+    transition: all .3s ease;
+    width: 8rpx
+}
+
+.btn-xg-expand .arrow-right {
+    border-color: #19c580;
+    bottom: 2rpx;
+    transform: rotate(-135deg);
+    transition: all .3s ease
+}
+
+.xg-arrow {
+    bottom: 8rpx!important
+}
+
+.ft-seat-high {
+    padding-top: 48rpx
+}
+
+.ft-seat-left {
+    display: flex;
+    flex: auto;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 554rpx
+}
+
+.ft-seat-right {
+    padding-left: 18rpx
+}
+
+.ft-seat-wrap {
+    flex-wrap: nowrap!important;
+    overflow: hidden;
+    position: relative
+}
+
+.ft-seat-wrap-pirce {
+    align-items: flex-end;
+    display: flex
+}
+
+.ft-seat-wrap-pirce>.p-sign {
+    line-height: 20rpx
+}
+
+.ft-seat .c2 {
+    line-height: 1;
+    padding-top: 24rpx
+}
+
+.flex-end {
+    align-items: flex-end
+}
+
+.ft-seat .c2-1 {
+    display: flex;
+    flex-direction: column
+}
+
+.in-orange {
+    color: #ff6a39
+}
+
+.in-green {
+    color: #06c584
+}
+
+.c-gary {
+    color: #999
+}
+
+.in-b-line {
+    padding-left: 20rpx;
+    position: relative
+}
+
+.in-b-line::after {
+    background: #e6e6e6;
+    content: "";
+    height: 16rpx;
+    left: 8rpx;
+    position: absolute;
+    top: 2rpx;
+    width: 1rpx
+}
+
+.c1-5 {
+    padding-top: 16rpx
+}
+
+.c1-5 .discount-icon {
+    background: url("https://file.40017.cn/iflight/common/img/newminiapp/icon-discount-label.png") 0 0 no-repeat;
+    background-size: contain;
+    height: 22rpx;
+    margin-right: 4rpx;
+    width: 22rpx
+}
+
+.c1-5 .i-card-ys {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    gap: 0 8rpx;
+    line-height: 1
+}
+
+.c1-5 .i-card-ys .tag {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(255,106,57,.08),rgba(255,106,57,0));
+    border-radius: 6rpx;
+    color: #ff6a39;
+    display: flex;
+    font-size: 20rpx;
+    padding: 4rpx 6rpx 4rpx 0
+}
+
+.c1-5 .i-card-ys .tag-label {
+    border: 1px solid #7fcdf0;
+    border-radius: 4rpx;
+    color: #009be2;
+    font-size: 20rpx;
+    line-height: 1;
+    padding: 4rpx
+}

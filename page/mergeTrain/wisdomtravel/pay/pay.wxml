@@ -1,0 +1,2 @@
+<navBar title="订单支付"></navBar>
+<hxAlert bind:sure="handleClickPayPrompt" mainText="{{payPrompt.mainText}}" message="{{payPrompt.message}}" otherText="{{payPrompt.otherText}}" title="{{payPrompt.title}}" visible="{{isShowPayPrompt}}"></hxAlert>

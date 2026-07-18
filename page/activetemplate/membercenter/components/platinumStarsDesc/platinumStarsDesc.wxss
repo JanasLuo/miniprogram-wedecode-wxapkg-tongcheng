@@ -1,0 +1,42 @@
+.stars-mask {
+    height: 100vh;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    z-index: 998
+}
+
+.stars-box,.stars-mask {
+    background: rgba(0,0,0,.6);
+    position: fixed
+}
+
+.stars-box {
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 22rpx;
+    left: 74rpx;
+    padding: 20rpx;
+    top: 314rpx;
+    width: 400rpx;
+    z-index: 999
+}
+
+.stars-box .go {
+    align-items: center;
+    display: flex
+}
+
+.stars-box .arrow {
+    height: 10rpx;
+    left: 24rpx;
+    position: absolute;
+    top: -10rpx;
+    width: 20rpx
+}
+
+.stars-box .arr {
+    height: 14rpx;
+    width: 14rpx
+}

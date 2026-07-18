@@ -1,0 +1,24 @@
+<view bindtap="onClick" class="tourism-line">
+    <view class="image-cover relative overflow-hidden">
+        <image class="line-img" mode="aspectFill" src="{{info.image}}"></image>
+    </view>
+    <view class="content">
+        <view class="c-title-box ellipsis2">
+            <image class="diamond-img" mode="aspectFit" src="{{info.extra.diamondImgUrl}}" wx:if="{{info.extra.diamondImgUrl}}"></image>
+            <text class="c-title">{{info.mainTitle}}</text>
+        </view>
+        <view class="flex-vc flex-wrap product-label">
+            <image class="tag" mode="heightFix" src="{{item.icon}}" wx:if="{{item.icon}}" wx:for="{{info.extra.seasonTags}}" wx:key="id"></image>
+            <image class="tag" mode="heightFix" src="{{item.imgUrl}}" wx:if="{{item.imgUrl}}" wx:for="{{info.extra.brandTags}}" wx:key="id"></image>
+            <block wx:if="{{info.extra.commonTags&&info.extra.commonTags.length}}">
+                <view class="flex-center common tag thin-border-all" wx:for="{{info.extra.commonTags}}" wx:key="id">
+                    <text>{{item.name}}</text>
+                </view>
+            </block>
+        </view>
+        <view class="price-wrap">
+            <price lineData="{{info}}" locationCity="{{locationCity}}"></price>
+            <view class="sales" wx:if="{{info.totalSales>0}}">{{info.totalSales}}人已出游</view>
+        </view>
+    </view>
+</view>

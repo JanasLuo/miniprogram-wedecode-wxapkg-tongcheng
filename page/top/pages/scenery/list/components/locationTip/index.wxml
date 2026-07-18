@@ -1,0 +1,13 @@
+<view class="location-container" wx:if="{{visible&&locationInfo===null}}">
+    <eventTrack trackData="{{[100632]}}">
+        <view class="location-content">
+            <view class="location-flex">
+                <text class="location-title">开启定位，查看周边旅行资源</text>
+                <view bindtap="startLbs" class="location-btn" mark:trackId="100633">开启定位</view>
+            </view>
+            <view bindtap="close" class="close" mark:trackId="100633">
+                <mpImage myClass="close-img" src="https://file.40017.cn/img140017cnproduct/mpwl/list/icon_lbs_close.png"></mpImage>
+            </view>
+        </view>
+    </eventTrack>
+</view>

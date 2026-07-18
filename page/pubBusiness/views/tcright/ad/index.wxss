@@ -1,0 +1,96 @@
+@import "../../../page/pubBusiness/views/tcright/public/index.wxss";
+
+.ad-popup {
+    background-color: rgba(0,0,0,.7);
+    bottom: 0;
+    flex-direction: column;
+    justify-content: center;
+    left: 0;
+    right: 0;
+    top: 0;
+    transition: background-color .2s ease-in-out;
+    z-index: 11
+}
+
+.ad-popup--anim wx-van-icon {
+    opacity: 0
+}
+
+.ad-popup--anim {
+    background-color: transparent
+}
+
+.ad-popup__img {
+    border-radius: 10rpx;
+    height: 722rpx;
+    opacity: 0;
+    position: relative;
+    transform: scale(.8);
+    width: 540rpx
+}
+
+.ad-popup__img wx-text {
+    color: #9da5a0;
+    font-size: 20rpx;
+    position: absolute;
+    right: 10rpx;
+    top: -66rpx
+}
+
+.ad-popup__img wx-image {
+    height: 0;
+    left: 50%;
+    max-height: 100%;
+    max-width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 0
+}
+
+.ad-popup__close {
+    height: 56rpx;
+    margin-top: 60rpx;
+    opacity: .6;
+    transition: opacity .2s ease;
+    width: 56rpx
+}
+
+.ad-icon {
+    bottom: 100rpx;
+    height: 88rpx;
+    opacity: 0;
+    transform: scale(.6);
+    transition: all .1s ease-out!important;
+    width: 88rpx;
+    z-index: 10
+}
+
+.ad-icon,.ad-icon--show {
+    right: 30rpx
+}
+
+.ad-icon--hide {
+    opacity: .5;
+    right: -44rpx
+}
+
+.ad-icon::after {
+    border-radius: 50%;
+    box-shadow: 0 0 70rpx 34rpx #b0b0b0;
+    content: "";
+    display: block;
+    height: 0rpx;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 0rpx
+}
+
+.ad-icon wx-image {
+    height: 100%;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}

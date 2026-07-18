@@ -1,0 +1,8 @@
+<skeleton moduleName="outlet" wx:if="{{loading}}"></skeleton>
+<view bindtap="onClick" class="outlet-wrap" wx:elif="{{storeData.storeCount>0}}">
+    <view class="store-count">{{locationCity.cname}}有<text class="count cFE5102">{{storeData.storeCount}}</text>家同程门店</view>
+    <view class="distance c6A6A6A">
+        <view wx:if="{{storeData.nearestDistance>0}}">最近距离您{{storeData.nearestDistance}}km</view>
+        <image class="arrow-icon" src="https://pic5.40017.cn/i/ori/1DNxKAmMQo0.png"></image>
+    </view>
+</view>

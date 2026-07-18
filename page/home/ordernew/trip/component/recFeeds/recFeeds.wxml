@@ -1,0 +1,150 @@
+<view id="dcx_kty_guess" style="background: {{bkcolor}}" wx:if="{{recList.length}}">
+    <view class="tit-wrap">
+        <slot name="feedstit"></slot>
+    </view>
+    <view class="res">
+        <view class="res_ul" wx:for="{{recList}}" wx:for-index="i" wx:for-item="n">
+            <view class="res_li" data-item="{{m}}" id="dcx_kty_guess_{{m.xId}}" wx:for="{{n}}" wx:for-index="j" wx:for-item="m" wx:key="{{m}}">
+                <template is="ls-jingqu-item" data="{{w:m}}" wx:if="{{m.bizType==1}}"></template>
+                <template is="ls-jingqu-item" data="{{w:m}}" wx:if="{{m.bizType==5}}"></template>
+                <template is="ls-jihuo-list" data="{{w:m}}" wx:if="{{m.bizType==6}}"></template>
+                <template is="ls-jihuo-list" data="{{w:m}}" wx:if="{{m.bizType==7}}"></template>
+                <template is="ls-trip-item" data="{{w:m}}" wx:if="{{m.bizType==8}}"></template>
+                <template is="ls-guc-item" data="{{w:m}}" wx:if="{{m.bizType==9}}"></template>
+                <template is="ls-jingqu-item" data="{{w:m}}" wx:if="{{m.bizType==15}}"></template>
+                <template is="ls-video-item" data="{{w:m}}" wx:if="{{m.bizType=='video'}}"></template>
+            </view>
+        </view>
+    </view>
+    <view class="btm_line fac" wx:if="{{recList.length}}">
+        <view class="line"></view>
+        <view class="line-txt fs20 fc9">到底啦</view>
+        <view class="line"></view>
+    </view>
+</view>
+<template name="ls-jingqu-item">
+    <view catchtap="recJump" class="l5-cont flx fdc" data-val="{{w}}">
+        <view class="l5-img-wrap">
+            <image class="l5-img" mode="aspectFill" src="{{w.imgUrl}}"></image>
+            <view class="l5-img-info flc fs22">
+                <text class="l5-it-type no-shrink" wx:if="{{w.bizTypeDesc}}">{{w.bizTypeDesc}}</text>
+                <text class="l5-sp1" wx:if="{{w.bizTypeDesc&&w.districtDesc}}">|</text>
+                <view class="l5-ct-wp flc" wx:if="{{w.districtDesc}}">
+                    <image class="l5-ct-icon" src="https://pic5.40017.cn/i/ori/1vhv0a4nata.png"></image>
+                    <text class="l5-ct text-ellipsis" maxLines="1" overflow="ellipsis">{{w.districtDesc}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="l5-cont-info flx fdc">
+            <view class="l5-tit-wp flx" wx:if="{{w.name}}">
+                <text class="l5-tit fs28 fc0 fb {{w.bizType==1||w.bizType==15?'text-ellipsis-2':'text-ellipsis'}}" maxLines="{{w.bizType==1||w.bizType==15?2:1}}" overflow="ellipsis">{{w.name}}</text>
+                <text class="l5-star fs22 fc6 fb" wx:if="{{w.star}}">{{w.star}}</text>
+            </view>
+            <text class="l5-desc fs20 text-ellipsis" maxLines="1" overflow="ellipsis" wx:if="{{w.desc}}">{{w.desc}}</text>
+            <view class="l5-eval flc fs24 fc6" wx:if="{{w.score*1>=3||w.commentNum*1>=50}}">
+                <text class="l5-sco" wx:if="{{w.score*1>=3}}">{{w.score}}分</text>
+                <text class="l5-sp2" wx:if="{{w.score*1>=3&&w.commentNum*1>=50}}">|</text>
+                <text class="l5-cm" wx:if="{{w.commentNum*1>=50}}">{{w.commentNum}}点评</text>
+            </view>
+            <view class="l5-price fle fdr fs20 fc9 fb" wx:if="{{w.discountPrice*1>0}}">
+                <text class="l5-rmb fs24">¥</text>
+                <text class="l5-rmb fs36 lh1">{{w.discountPrice}}</text>起</view>
+            <view class="l5-price l5-rmb fs30 fb" wx:else>点击查价</view>
+        </view>
+    </view>
+</template>
+<template name="ls-jihuo-list">
+    <view catchtap="jumpMore" class="l-67-cont flx fdc {{w.bizType==6?'l-67-jp-bg':'l-67-hc-bg'}}" data-val="{{w}}">
+        <view class="l-67-tit fs32 fc0 fb">{{w.bizType==6?'特价机票':'热门火车票'}}</view>
+        <text class="l-67-tag fs22 {{w.bizType==6?'l-67-jp':'l-67-hc'}}">最近浏览</text>
+        <view catchtap="recJump" class="l-item l-67-its flx fdc" data-val="{{item}}" wx:for="{{w.recommendList}}" wx:key="{{index}}">
+            <view class="l-it-info flc">
+                <text class="l-67-it-s fs24 fc0 fb text-ellipsis" maxLines="1" overflow="ellipsis">{{item.startCityName}}</text>
+                <image class="l-67-arr no-shrink" src="https://pic5.40017.cn/i/ori/1DX0A4uKXpm.png"></image>
+                <text class="l-67-it-e fs24 fc0 fb text-ellipsis" maxLines="1" overflow="ellipsis">{{item.endCityName}}</text>
+            </view>
+            <view class="l-it-info flc">
+                <view class="l5-price l-67-prc fle fdr fs20 fc9" wx:if="{{item.discountPrice*1>0}}">
+                    <text class="l5-rmb fs18 fb">¥</text>
+                    <text class="l5-rmb fs26 fb lh1">{{item.discountPrice}}</text>起</view>
+                <view class="l5-price l-67-prc fs20 fc9" wx:else>点击查价</view>
+                <view class="l-67-discount fs18" wx:if="{{w.bizType==6&&item.discountPrice*1>0&&item.districtDesc}}">{{item.districtDesc}}</view>
+            </view>
+        </view>
+        <image class="l-67-img" src="{{w.bizType==6?'https://pic5.40017.cn/i/ori/1DX0AhhyCLC.png':'https://pic5.40017.cn/i/ori/1DX0Awzljhe.png'}}"></image>
+    </view>
+</template>
+<template name="ls-trip-item">
+    <view catchtap="recJump" class="l5-cont flx fdc" data-val="{{w}}">
+        <view class="l8-img-wrap">
+            <image class="l5-img" mode="aspectFill" src="{{w.imgUrl}}"></image>
+            <view class="l5-img-info flc fs22">
+                <text class="l5-it-type no-shrink" wx:if="{{w.bizTypeDesc}}">{{w.bizTypeDesc}}</text>
+                <text class="l5-sp1" wx:if="{{w.bizTypeDesc&&w.districtDesc}}">|</text>
+                <view class="l5-ct-wp flc" wx:if="{{w.districtDesc}}">
+                    <image class="l5-ct-icon" src="https://pic5.40017.cn/i/ori/1vhv0a4nata.png"></image>
+                    <text class="l5-ct text-ellipsis" maxLines="1" overflow="ellipsis">{{w.districtDesc}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="l5-cont-info flx fdc">
+            <view class="l5-tit-wp flx" wx:if="{{w.name}}">
+                <text class="l5-tit-2 fs28 fc0 fb text-ellipsis-2" maxLines="2" overflow="ellipsis">{{w.name}}</text>
+            </view>
+            <view class="l5-eval flc fs24 fc6" wx:if="{{w.favRate||w.commentNum*1>=30}}">
+                <text class="l5-sco" wx:if="{{w.favRate}}">{{w.favRate}}</text>
+                <text class="l5-sp2" wx:if="{{w.favRate&&w.commentNum*1>=30}}">|</text>
+                <text class="l5-cm" wx:if="{{w.commentNum*1>=30}}">{{w.commentNum}}点评</text>
+            </view>
+            <view class="l8-p-t flex-between">
+                <view class="fle fdr fs20 fc9 fb no-shrink" wx:if="{{w.discountPrice*1>0}}">
+                    <text class="l5-rmb fs24">¥</text>
+                    <text class="l5-rmb fs36 lh1">{{w.discountPrice}}</text>起</view>
+                <view class="l5-rmb fs30 fb no-shrink" wx:else>点击查价</view>
+                <text class="l8-trips fs20 fc6 text-ellipsis" maxLines="1" overflow="ellipsis" wx:if="{{w.touristNum*1>=30}}">{{w.touristNum}}人已出游</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ls-guc-item">
+    <view catchtap="recJump" class="l5-cont flx fdc" data-val="{{w}}">
+        <view class="l9-img-wrap">
+            <image class="l5-img" mode="aspectFill" src="{{w.imgUrl}}"></image>
+            <view class="l5-img-info flc fs22">
+                <text class="l5-it-type no-shrink" wx:if="{{w.bizTypeDesc}}">{{w.bizTypeDesc}}</text>
+                <text class="l5-sp1" wx:if="{{w.bizTypeDesc&&w.districtDesc}}">|</text>
+                <view class="l5-ct-wp flc" wx:if="{{w.districtDesc}}">
+                    <image class="l5-ct-icon" src="https://pic5.40017.cn/i/ori/1vhv0a4nata.png"></image>
+                    <text class="l5-ct text-ellipsis" maxLines="1" overflow="ellipsis">{{w.districtDesc}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="l5-cont-info flx fdc">
+            <view class="l5-tit-wp flx" wx:if="{{w.name}}">
+                <text class="l5-tit-2 fs28 fc0 fb text-ellipsis-2" maxLines="2" overflow="ellipsis">{{w.name}}</text>
+            </view>
+            <view class="l9-u-v flex-between">
+                <view class="l9-user flc">
+                    <image class="l9-photo" src="{{w.userPhotoUrl||'https://pic5.40017.cn/i/ori/1vkVM4qPqve.png'}}"></image>
+                    <text class="l9-u-name fs22 fc0 text-ellipsis" maxLines="1" overflow="ellipsis">{{w.nickName||'同程会员'}}</text>
+                </view>
+                <view class="l9-views flc no-shrink" wx:if="{{w.viewCount*1>0}}">
+                    <image class="l9-v-icon" src="https://pic5.40017.cn/i/ori/1vhv0ac2kYU.png"></image>
+                    <text class="l9-v-num fs20 fc6">{{w.viewCount}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ls-video-item">
+    <view bindtap="tapVideo" class="l5-cont flx fdc" data-val="{{w}}">
+        <view class="ls-vd-wrap flx">
+            <channel-video autoplay="{{false}}" class="rec-video {{w.videoType==1&&'rc-vd-1'}} {{w.videoType==2&&'rc-vd-2'}}" data-val="{{w}}" feedId="{{w.feedId}}" feedToken="{{w.feedToken}}" finderUserName="{{w.videoAccount}}" loop="{{false}}" muted="{{true}}" objectFit="cover"></channel-video>
+        </view>
+        <view class="l5-cont-info flx fdc" wx:if="{{w.videoDesc}}">
+            <view class="l5-tit-wp flx">
+                <text class="l5-tit-2 fs28 fc0 fb text-ellipsis-2" maxLines="2" overflow="ellipsis">{{w.videoDesc}}</text>
+            </view>
+        </view>
+    </view>
+</template>

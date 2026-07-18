@@ -1,0 +1,13 @@
+@font-face {
+    font-family: tc-currency-bold;
+    font-weight: 600;
+    src: url("https://file.40017.cn/css40017cnproduct/cn/s/2024/tongchengcurrency-bold.ttf") format("truetype")
+}
+
+@font-face {
+    font-family:tc-currency-bold;font-weight:500;src:url("https://file.40017.cn/css40017cnproduct/cn/s/2024/tongchengcurrency-medium.ttf") format("truetype")
+}
+
+.font-tc-currency-bold {
+    font-family: tc-currency-bold
+}

@@ -1,0 +1,262 @@
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+.redFacePacket_mask {
+    align-items: center;
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 9999
+}
+
+.redFacePacket {
+    align-items: center;
+    background: #fff4f4;
+    border-radius: 20rpx;
+    display: flex;
+    flex-direction: column;
+    padding: 40rpx 40rpx 36rpx;
+    position: relative;
+    width: 600rpx
+}
+
+.redFacePacket .bg {
+    height: 140rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 146rpx
+}
+
+.redFacePacket .title {
+    margin-bottom: 43rpx;
+    z-index: 10
+}
+
+.redFacePacket .title .top {
+    color: #111;
+    font-size: 42rpx;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+    text-align: center
+}
+
+.redFacePacket .title .bottom {
+    font-size: 30rpx;
+    text-align: center
+}
+
+.redFacePacket .coupon-box {
+    margin-bottom: 44rpx;
+    position: relative;
+    width: 100%
+}
+
+.redFacePacket .coupon-box .mask-layer {
+    background: linear-gradient(180deg,hsla(0,100%,98%,0),#fff4f4 98%);
+    bottom: 0;
+    height: 60rpx;
+    position: absolute;
+    width: 100%;
+    z-index: 13
+}
+
+.redFacePacket .coupon-box .coupon-list {
+    box-sizing: border-box;
+    width: 100%
+}
+
+.redFacePacket .coupon-list .coupon-item {
+    align-items: center;
+    background-color: #fff;
+    border: 2rpx solid #ff352e;
+    border-radius: 14rpx;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.redFacePacket .coupon-list .coupon-item:last-of-type {
+    margin-bottom: 0
+}
+
+.redFacePacket .coupon-list .coupon-item.more {
+    height: 120rpx
+}
+
+.redFacePacket .coupon-list .coupon-item.less {
+    height: 150rpx
+}
+
+.redFacePacket .coupon-list .coupon-item .coupon-count {
+    align-items: center;
+    background: linear-gradient(116deg,#ff5c1b 7%,#fa2f4a 94%);
+    border-radius: 14rpx 2rpx 14rpx 2rpx;
+    color: #fff;
+    display: flex;
+    font-size: 20rpx;
+    height: 29rpx;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 69rpx
+}
+
+.redFacePacket .coupon-list .coupon-item .count-text {
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 500
+}
+
+.redFacePacket .coupon-list .coupon-item .price-box-container {
+    height: 100%;
+    width: 146rpx
+}
+
+.redFacePacket .coupon-list .coupon-item .price {
+    color: #f30;
+    font-weight: 500;
+    transform: translateX(15rpx);
+    z-index: 12
+}
+
+.redFacePacket .price .amount {
+    font-size: 60rpx;
+    line-height: 60rpx
+}
+
+.redFacePacket .price .yang {
+    font-size: 30rpx;
+    line-height: 30rpx
+}
+
+.redFacePacket .coupon-list .coupon-item .line {
+    background-color: #fff;
+    border-radius: 50%;
+    bottom: 0;
+    height: 100%;
+    left: 118rpx;
+    position: absolute;
+    top: 0;
+    width: 59rpx;
+    z-index: 11
+}
+
+.redFacePacket .coupon-list .coupon-item .packet-box {
+    background: linear-gradient(270deg,#ff352e,#ff3251 70%,#ff4842 102%);
+    flex: 1;
+    height: 100%;
+    padding: 0 26rpx 0 50rpx;
+    position: relative;
+    width: 0;
+    z-index: 10
+}
+
+.redFacePacket .coupon-list .coupon-item .packet-box .toUse {
+    background-color: #fff;
+    border-radius: 6rpx;
+    color: #ff3535;
+    font-size: 24rpx;
+    height: 50rpx;
+    line-height: 24rpx;
+    width: 92rpx
+}
+
+.redFacePacket .coupon-list .coupon-item .packet-box .packet-desc {
+    flex: 1;
+    width: 0
+}
+
+.redFacePacket .packet-desc .packet-desc-name {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 36rpx;
+    margin-bottom: 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.redFacePacket .more .packet-desc .packet-desc-name {
+    font-size: 30rpx
+}
+
+.redFacePacket .packet-desc .packet-desc-validity {
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.redFacePacket .coupon-list .bottom-placeholder {
+    height: 10rpx;
+    width: 100%
+}
+
+.countdown .num-box {
+    background: linear-gradient(180deg,#ffd9da,#ffe6e7);
+    border-radius: 4rpx;
+    color: #ff3436;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 36rpx;
+    line-height: 26rpx;
+    width: 32rpx
+}
+
+.countdown .num-colon {
+    display: flex;
+    flex-direction: column;
+    height: 20rpx;
+    justify-content: space-between;
+    margin: 0 4rpx
+}
+
+.countdown .num-colon .circle {
+    background-color: #ffd6db;
+    border-radius: 50%;
+    height: 5rpx;
+    width: 5rpx
+}
+
+.countdown .countdown-desc {
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-left: 4rpx
+}
+
+.redFacePacket .receive {
+    align-items: center;
+    background: linear-gradient(270deg,#ff343d,#ff8133);
+    border-radius: 55.5rpx;
+    color: #fff;
+    display: flex;
+    font-size: 34rpx;
+    font-weight: 500;
+    height: 88rpx;
+    justify-content: center;
+    line-height: 34rpx;
+    width: 500rpx
+}
+
+.redFacePacket .close-btn {
+    height: 60rpx;
+    position: absolute;
+    right: 22rpx;
+    top: -90rpx;
+    width: 60rpx
+}

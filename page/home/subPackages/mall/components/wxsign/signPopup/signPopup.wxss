@@ -1,0 +1,270 @@
+.sign-popup {
+    z-index: 2000
+}
+
+.s-mask,.sign-popup {
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%
+}
+
+.s-mask {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.7);
+    opacity: 1;
+    z-index: 20
+}
+
+.s-container {
+    background: url("https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/sign_popup_bg.png") no-repeat;
+    background-size: 100% 100%;
+    height: 695rpx;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%,-50%);
+    width: 620rpx
+}
+
+.s-close,.s-container {
+    position: absolute;
+    z-index: 20
+}
+
+.s-close {
+    height: 60rpx;
+    right: 0;
+    top: -50rpx;
+    width: 60rpx
+}
+
+.s-title-wrap {
+    position: relative;
+    top: -20rpx
+}
+
+.s-title {
+    color: #fff;
+    font-size: 48rpx;
+    font-weight: 900;
+    margin-bottom: 25rpx;
+    position: relative
+}
+
+.s-mile,.s-title-y {
+    color: #f8e729
+}
+
+.s-mile {
+    font-size: 80rpx;
+    line-height: 80rpx
+}
+
+.s-wave {
+    bottom: -32rpx;
+    height: 31rpx;
+    left: 220rpx;
+    position: absolute;
+    width: 190rpx
+}
+
+.sp-list-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-top: 27rpx;
+    padding: 0 20rpx
+}
+
+.sp-list {
+    background: hsla(0,0%,100%,.8);
+    border: 1px solid #fecf9a;
+    border-radius: 24rpx;
+    height: 160rpx;
+    margin-top: 20rpx;
+    overflow: hidden;
+    position: relative;
+    width: 130rpx
+}
+
+.sp-list.last {
+    display: flex;
+    height: 160rpx;
+    width: 279rpx
+}
+
+.sp-cell.last {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 38rpx;
+    width: 279rpx
+}
+
+.sp-more-icon {
+    width: 97rpx
+}
+
+.sp-mile-wrap {
+    align-items: center;
+    display: flex;
+    padding-bottom: 35rpx
+}
+
+.sp-mile1 {
+    color: #ff4600;
+    font-size: 44rpx;
+    font-weight: 900;
+    text-align: center
+}
+
+.sp-sign-text1 {
+    background: #fff8c4;
+    bottom: 0;
+    color: #884200;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 40rpx;
+    left: 0;
+    line-height: 40rpx;
+    position: absolute;
+    text-align: center;
+    width: 279rpx
+}
+
+.sp-sign-text1.today {
+    background: #292047;
+    color: #fff
+}
+
+.s-sub-title {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 400;
+    padding-left: 50rpx
+}
+
+.s-sub-title>wx-text {
+    color: #f8e729
+}
+
+.sp-cell {
+    display: flex;
+    flex-direction: column;
+    height: 160rpx
+}
+
+.sp_middle_bg {
+    display: flex;
+    justify-content: center;
+    margin-top: 10rpx;
+    position: relative;
+    width: 100%
+}
+
+.sp_cell_middle wx-image {
+    height: 50rpx;
+    padding: 5rpx 0;
+    width: 50rpx
+}
+
+.sp_middle_coin {
+    height: 65rpx;
+    width: 64rpx
+}
+
+.sp_middle_tick {
+    bottom: 0;
+    height: 32rpx;
+    position: absolute;
+    right: 28rpx;
+    width: 32rpx
+}
+
+.sp-mile {
+    color: #ff4600;
+    font-size: 32rpx;
+    font-weight: 900;
+    line-height: 32rpx
+}
+
+.sp-mile,.sp-sign-text {
+    margin-top: 5rpx;
+    text-align: center
+}
+
+.sp-sign-text {
+    background: #fff8c4;
+    bottom: 0;
+    color: #884200;
+    font-size: 20rpx;
+    font-weight: 700;
+    height: 40rpx;
+    left: 0;
+    line-height: 40rpx;
+    position: absolute;
+    width: 100%
+}
+
+.sp-sign-text.today {
+    background: #292047;
+    color: #fff
+}
+
+.sp-btn {
+    background: #ff4600;
+    border-radius: 24rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 30rpx auto 0;
+    position: relative;
+    text-align: center;
+    width: 500rpx
+}
+
+.sp-btn.sign {
+    background: #ff9d3c
+}
+
+.sub-wrap {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 80rpx
+}
+
+.sub-text {
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 400;
+    text-align: center
+}
+
+.sub-text>wx-text {
+    color: #fee212
+}
+
+.sub-btn {
+    background: #fee212;
+    border-radius: 18rpx;
+    color: #000;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-left: 17rpx;
+    text-align: center;
+    width: 80rpx
+}
+
+.sub-btn.gary {
+    background: rgba(0,0,0,.4);
+    color: #fff;
+    width: 100rpx
+}

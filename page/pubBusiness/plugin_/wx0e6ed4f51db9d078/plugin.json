@@ -1,0 +1,6 @@
+{
+  "publicComponents": {
+    "pay": "components/pay/pay"
+  },
+  "main": "index.js"
+}

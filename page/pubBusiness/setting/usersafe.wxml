@@ -1,0 +1,23 @@
+<author id="__PrivacyAuthorization"></author>
+<view bindtap="changePhoneNum" class="info-li">
+    <view class="info-left info-red" wx:if="{{!Mobile}}">手机号码</view>
+    <view class="info-left" wx:if="{{Mobile}}">修改手机号</view>
+    <view class="info-right" wx:if="{{Mobile}}">
+        <text>{{Mobile?Mobile:'请绑定'}}</text>
+    </view>
+    <view bindtap="toBind1" class="info-right" data-gourlno="0" wx:if="{{!Mobile}}">
+        <text>{{Mobile?Mobile:'请绑定'}}</text>
+    </view>
+</view>
+<view bindtap="setName" class="info-li" data-kind="{{checkname.kind}}" data-link="{{checkname.link}}" wx:if="{{checkname.isShow}}">
+    <view class="info-left">实名制认证</view>
+    <view class="info-right"></view>
+</view>
+<view bindtap="goDysaudia" class="info-li" wx:if="{{checkname.dysaudia}}">
+    <view class="info-left">听力障碍认证</view>
+    <view class="info-right"></view>
+</view>
+<view bindtap="gologout" class="info-li">
+    <view class="info-left">账号注销</view>
+    <view class="info-right"></view>
+</view>

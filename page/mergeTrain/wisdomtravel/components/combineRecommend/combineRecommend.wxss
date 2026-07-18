@@ -1,0 +1,69 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.combine-recommend-container {
+    line-height: 1;
+    padding: 56rpx 40rpx;
+    position: relative;
+    text-align: center;
+    width: 100%
+}
+
+.combine-title {
+    color: #333;
+    font-size: 30rpx;
+    line-height: 44rpx
+}
+
+.mask-close {
+    color: #b2b2b2;
+    font-size: 28rpx;
+    position: absolute;
+    right: 25rpx;
+    top: 27rpx
+}
+
+.price-desc {
+    color: #333;
+    font-weight: 500;
+    margin: 32rpx 0
+}
+
+.price-unit {
+    font-size: 30rpx
+}
+
+.price {
+    font-size: 60rpx
+}
+
+.ticket-unit {
+    font-size: 32rpx
+}
+
+.prompt-content {
+    color: #999;
+    font-size: 26rpx
+}
+
+.prompt-content wx-text:first-child {
+    background: rgba(49,58,90,.4);
+    border-radius: 50%;
+    height: 8rpx;
+    margin-right: 16rpx;
+    width: 8rpx
+}
+
+.custom-btn {
+    font-weight: 400;
+    text-align: center
+}
+
+.custom-btn wx-view:last-child {
+    font-size: 22rpx;
+    font-weight: 400
+}
+
+.custom-btn-buy {
+    font-weight: 600;
+    text-align: center
+}

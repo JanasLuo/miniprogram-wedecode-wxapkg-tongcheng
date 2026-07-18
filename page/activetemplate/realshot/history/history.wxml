@@ -1,0 +1,29 @@
+<view class="history">
+    <view class="history-headerImg" wx:if="{{showHeaderImg}}">
+        <image mode="aspectFill" src="http://pic5.40017.cn/i/ori/1Moit7lEE80.png"></image>
+    </view>
+    <view class="history-list {{pageType=='rank'?'history-list-rank':''}}" wx:if="{{historyList.length>0}}">
+        <view bindtap="onTapItem" class="history-cell {{pageType=='rank'?'history-cell-rank':''}}" data-item="{{item}}" wx:for="{{historyList}}" wx:for-index="cellIndex" wx:key="dramaId">
+            <view class="history-rank-tag" data-rank="{{cellIndex+1}}" wx:if="{{pageType=='rank'&&cellIndex<10}}">{{cellIndex+1}}</view>
+            <image lazyLoad class="history-cover" mode="aspectFill" src="{{item.coverUrl}}"></image>
+            <view class="history-info">
+                <view class="history-name">{{item.dramaName}}</view>
+                <view class="history-desc" wx:if="{{pageType=='history'}}">观看至{{item.serialNo==0?1:item.serialNo}}集</view>
+                <view class="history-theme">{{item.theme}}</view>
+                <view class="history-continue-wrap">
+                    <view class="history-continue">{{pageType=='rank'?'去观看':'继续观看'}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="history-load-more">
+            <view class="loading-text" wx:if="{{loadingMore}}">加载中...</view>
+            <view class="no-more-text" wx:elif="{{noMoreData}}">没有更多数据了</view>
+        </view>
+    </view>
+    <view class="history-empty" wx:elif="{{!loading}}">
+        <image src="https://pic5.40017.cn/i/ori/1MkPna2k8kA.png"></image>
+        <view>暂无观看历史</view>
+        <text>快去看短剧赚里程吧~</text>
+    </view>
+    <view class="history-loading" wx:if="{{loading}}">加载中...</view>
+</view>

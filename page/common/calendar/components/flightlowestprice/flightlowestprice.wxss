@@ -1,0 +1,372 @@
+.flight-lowest-price {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: 100%
+}
+
+.flight-price-trend {
+    margin-top: 240rpx;
+    overflow: auto
+}
+
+.flight-price-trend,.flight-price-trend-sky {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    position: relative
+}
+
+.flight-price-trend-sky {
+    height: 100vh;
+    overflow-y: scroll;
+    z-index: 100000
+}
+
+.flight-price-content {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 200rpx;
+    position: relative
+}
+
+.top-bg {
+    background: linear-gradient(180deg,#eafaf1 0,#fff);
+    border-radius: 20rpx;
+    border-top: 2rpx solid #22ba66;
+    height: 100rpx;
+    left: 0;
+    position: sticky;
+    right: 0;
+    top: 0rpx;
+    z-index: 10000
+}
+
+.trend-content-item {
+    display: flex;
+    flex-direction: column;
+    margin-top: -100rpx
+}
+
+.bt1 {
+    border-top: 2rpx solid #22ba66;
+    border-top-left-radius: 20rpx;
+    border-top-right-radius: 20rpx;
+    height: 20rpx;
+    left: 0;
+    top: 110rpx
+}
+
+.bt1,.calendar-tag {
+    position: absolute;
+    right: 0;
+    z-index: 100001
+}
+
+.calendar-tag {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/calendar/illustration.png) no-repeat;
+    background-size: 100% 100%;
+    height: 100rpx;
+    top: 100rpx;
+    width: 210rpx
+}
+
+.calendar-tag .icon {
+    position: relative
+}
+
+.scroll-current {
+    border-radius: 20rpx;
+    border-top: 2rpx solid #22ba66;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 130rpx;
+    width: 100%;
+    z-index: 10000
+}
+
+.scroll-current-content {
+    background: linear-gradient(180deg,#eafaf1 0,#fff);
+    border-radius: 20rpx;
+    display: flex;
+    height: 90rpx;
+    position: relative
+}
+
+.scroll-current-title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 36rpx;
+    text-align: center;
+    width: 183rpx
+}
+
+.scroll-current-price {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/calendar/tipbg.png) no-repeat;
+    background-size: 100% 100%;
+    color: #22ba66;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 58rpx;
+    margin-top: 26rpx;
+    text-align: center;
+    width: 140rpx;
+    z-index: 1000
+}
+
+.trend-content-top {
+    display: flex;
+    height: 90rpx;
+    margin-bottom: 16rpx
+}
+
+.green {
+    background: linear-gradient(180deg,#eafaf1 0,#fff)
+}
+
+.trend-content-top-fixed {
+    display: flex;
+    height: 90rpx;
+    left: 0;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 100000
+}
+
+.trend-content-top .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 30rpx;
+    text-align: center;
+    width: 183rpx
+}
+
+.trend-content-top .price {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/calendar/tipbg.png) no-repeat;
+    background-size: 100% 100%;
+    color: #22ba66;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 58rpx;
+    margin-top: 26rpx;
+    text-align: center;
+    width: 140rpx
+}
+
+.date-info {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100rpx;
+    justify-content: center;
+    width: 153rpx
+}
+
+.date-info .date {
+    color: #000;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.date-info .date.active {
+    color: #22ba66
+}
+
+.trend-content-bottom {
+    align-items: center;
+    border-radius: 12rpx;
+    display: flex;
+    height: 100rpx;
+    margin: 0 30rpx;
+    position: relative
+}
+
+.trend-content-bottom.day-select {
+    background: linear-gradient(90deg,#eafaf1 0,#fff)
+}
+
+.progress-bar {
+    background-color: #eff5f2;
+    border-radius: 30rpx;
+    flex: 1;
+    width: 500rpx
+}
+
+.progress,.progress-bar {
+    align-items: center;
+    display: flex;
+    height: 60rpx;
+    position: relative
+}
+
+.progress {
+    background: linear-gradient(90deg,#35da7f 0,#22ba66);
+    border-radius: 26rpx;
+    color: #fff;
+    font-size: 24rpx;
+    justify-content: flex-end;
+    padding-left: 10rpx;
+    padding-right: 15rpx
+}
+
+.progress .price {
+    position: absolute;
+    right: 15rpx;
+    z-index: 2000
+}
+
+.lowest-price {
+    color: #22ba66;
+    font-size: 24rpx;
+    margin-left: 10rpx
+}
+
+.no-price {
+    color: #999;
+    font-size: 24rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin-left: 30rpx
+}
+
+.thumb-up {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/calendar/zan.png) no-repeat;
+    background-size: 100% 100%;
+    bottom: 0;
+    height: 76rpx;
+    left: 0;
+    position: absolute;
+    width: 68rpx;
+    z-index: 100
+}
+
+.bottom-list {
+    display: flex;
+    flex-direction: column;
+    position: relative
+}
+
+.line {
+    border: 2rpx dashed #22ba66;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 500
+}
+
+.flight-price-tips {
+    align-items: center;
+    border-left: 2rpx solid transparent;
+    border-radius: 2rpx solid transparent;
+    border-top: 2rpx solid #e6e6e6;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: center;
+    padding-top: 23rpx;
+    text-align: center
+}
+
+.safe {
+    padding-bottom: calc(10px + env(safe-area-inset-bottom))
+}
+
+.back-top-view {
+    background-color: initial;
+    display: flex;
+    justify-content: flex-end;
+    position: fixed;
+    right: 0;
+    width: 100%;
+    z-index: 10000
+}
+
+.back-top {
+    align-items: center;
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/calendar/bg_top.png) no-repeat;
+    background-size: 100% 100%;
+    color: #22ba66;
+    display: flex;
+    font-size: 24rpx;
+    height: 54rpx;
+    justify-content: center;
+    width: 200rpx
+}
+
+.back-top .arrow {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/calendar/arrow.png) no-repeat;
+    background-size: 100% 100%;
+    height: 12rpx;
+    margin-right: 10rpx;
+    width: 18rpx
+}
+
+.arrow.down {
+    transform: rotate(180deg);
+    transition: all .2s
+}
+
+.arrow.up {
+    transform: rotate(0);
+    transition: all .2s
+}
+
+.flight-price-tips .info {
+    height: 26rpx;
+    margin-right: 10rpx;
+    width: 26rpx
+}
+
+.trend-tab-list {
+    background: #fff;
+    height: 100rpx;
+    padding: 27rpx 0;
+    width: 100%
+}
+
+.trend-tab-item,.trend-tab-list {
+    display: flex;
+    justify-content: center
+}
+
+.trend-tab-item {
+    align-items: center;
+    background-color: #f6f6f6;
+    border-radius: 12rpx;
+    color: #666;
+    flex-direction: column;
+    font-size: 32rpx;
+    height: 80rpx;
+    margin-right: 16rpx;
+    width: 160rpx
+}
+
+.trend-tab-item:last-child {
+    margin-right: 0
+}
+
+.trend-tab-item .title {
+    color: #666;
+    font-size: 24rpx
+}
+
+.trend-tab-item .desc {
+    color: #000;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.trend-tab-item.active .desc {
+    color: #22ba66
+}
+
+.trend-content {
+    flex: 1;
+    position: relative
+}

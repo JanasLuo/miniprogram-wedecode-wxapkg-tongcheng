@@ -1,0 +1,5 @@
+.img {
+    border-radius: 16rpx;
+    margin: 16rpx 0;
+    width: 100%
+}

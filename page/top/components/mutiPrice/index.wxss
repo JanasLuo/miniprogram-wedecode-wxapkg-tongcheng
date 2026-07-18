@@ -1,0 +1,36 @@
+@import "../../page/top/styles/font.wxss";
+
+.mutiPrice {
+    align-items: flex-end;
+    color: #fc2e13;
+    display: flex
+}
+
+.pre {
+    font-size: 22rpx;
+    font-weight: 500;
+    margin-right: 2rpx
+}
+
+.amt-be {
+    font-size: 30rpx
+}
+
+.amt-af {
+    font-size: 22rpx
+}
+
+.tail {
+    font-size: 20rpx;
+    margin-left: 2rpx
+}
+
+.txt-before {
+    color: #fc2e13;
+    font-size: 21rpx
+}
+
+.txt-before,.txt-before-custom {
+    position: relative;
+    top: 2rpx
+}

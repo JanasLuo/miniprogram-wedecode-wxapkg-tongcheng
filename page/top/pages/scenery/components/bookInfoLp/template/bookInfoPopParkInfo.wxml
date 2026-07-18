@@ -1,0 +1,54 @@
+<template name="BookInfoPopParkInfo">
+    <view class="bmBlock" wx:if="{{bookingNotes.addressTimeVo&&bookingNotes.addressTimeVo.enterAddressList&&bookingNotes.addressTimeVo.enterAddressList.length||bookingNotes.addressTimeVo.changeAddressList&&bookingNotes.addressTimeVo.changeAddressList.length}}">
+        <view class="bmTitle {{bookingNotes.addressTimeVo.ifSameAddress==1?'mb6':''}}">入园{{bookingNotes.addressTimeVo.ifSameAddress==1?'/换票':''}}说明</view>
+        <view class="bm-text gray" wx:if="{{bookingNotes.addressTimeVo.ifSameAddress==1}}">*入园和换票的{{bookingNotes.addressTimeVo.hasChangeTime?'时间':''}}地址相同</view>
+        <view class="bn-table-box {{bookingNotes.addressTimeVo.ifSameAddress==1?'mt':''}}" wx:if="{{bookingNotes.addressTimeVo.changeAddressList&&bookingNotes.addressTimeVo.changeAddressList.length}}">
+            <view class="bn-table">
+                <view class="bn-thead">
+                    <view class="bn-th">
+                        <view>{{bookingNotes.addressTimeVo.ifSameAddress==1?'':'换票'}}时间</view>
+                    </view>
+                    <view class="bn-th flex">
+                        <view>{{bookingNotes.addressTimeVo.ifSameAddress==1?'':'换票'}}地址</view>
+                    </view>
+                </view>
+                <view class="bn-rows" wx:for="{{bookingNotes.addressTimeVo.changeAddressList}}" wx:key="index">
+                    <view class="bn-th">
+                        <block wx:if="{{item.timeList.length}}">
+                            <view class="bn-cols {{subIndex==item.timeList.length-1?'':'bb'}}" wx:for="{{item.timeList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">{{subItem.startEndTime}} {{subItem.desc?'('+subItem.desc+')':''}}</view>
+                        </block>
+                        <view class="bn-cols" wx:else>具体时间请咨询景区</view>
+                    </view>
+                    <view class="bn-th flex">
+                        <view class="bn-cols center" wx:if="{{item.address}}">{{item.address}}{{item.addressType?'('+item.addressType+')':''}}</view>
+                        <view class="bn-cols center" wx:else>{{item.addressType?item.addressType:''}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="bn-table-box {{bookingNotes.addressTimeVo.changeAddressList&&bookingNotes.addressTimeVo.changeAddressList.length?'mt':''}}" wx:if="{{bookingNotes.addressTimeVo.ifSameAddress!=1&&bookingNotes.addressTimeVo.enterAddressList&&bookingNotes.addressTimeVo.enterAddressList.length}}">
+            <view class="bn-table">
+                <view class="bn-thead">
+                    <view class="bn-th">
+                        <view>入园时间</view>
+                    </view>
+                    <view class="bn-th flex">
+                        <view>入园地址</view>
+                    </view>
+                </view>
+                <view class="bn-rows" wx:for="{{bookingNotes.addressTimeVo.enterAddressList}}" wx:key="index">
+                    <view class="bn-th">
+                        <block wx:if="{{item.timeList.length}}">
+                            <view class="bn-cols {{subIndex==item.timeList.length-1?'':'bb'}}" wx:for="{{item.timeList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">{{subItem.startEndTime}} {{subItem.desc?'('+subItem.desc+')':''}}</view>
+                        </block>
+                        <view class="bn-cols" wx:else>具体时间请咨询景区</view>
+                    </view>
+                    <view class="bn-th flex">
+                        <view class="bn-cols center" wx:if="{{item.address}}">{{item.address}}{{item.addressType?'('+item.addressType+')':''}}</view>
+                        <view class="bn-cols center" wx:else>{{item.addressType?item.addressType:''}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

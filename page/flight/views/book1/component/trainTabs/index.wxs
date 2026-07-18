@@ -1,0 +1,12 @@
+var getW = (function(t, e) {
+  var r = 750 / t - 36;
+  return (0 != e && t - 1 != e && (r -= 36), r)
+});
+var getL = (function(t, e) {
+  var r = 750 / t * e;
+  return (e > 0 && (r += 36), r)
+});
+module.exports = ({
+  getW: getW,
+  getL: getL,
+});

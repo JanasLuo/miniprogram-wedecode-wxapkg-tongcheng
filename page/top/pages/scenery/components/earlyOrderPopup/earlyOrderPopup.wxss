@@ -1,0 +1,77 @@
+.early-popup .early-popup-mask {
+    background: rgba(0,0,0,.7);
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.early-popup .early-popup-content {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 30rpx;
+    display: flex;
+    flex-direction: column;
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    width: 620rpx;
+    z-index: 201
+}
+
+.early-popup .early-popup-content .early-popup-content-bg-image {
+    height: 151rpx;
+    position: absolute;
+    right: 13rpx;
+    top: -6rpx;
+    width: 192rpx
+}
+
+.early-popup .early-popup-content .early-popup-content-title {
+    align-items: center;
+    background: linear-gradient(180deg,rgba(209,244,226,.9),rgba(217,247,232,0) 100%),#fff;
+    border-radius: 30rpx;
+    display: flex;
+    height: 111rpx;
+    justify-content: center;
+    width: 100%
+}
+
+.early-popup .early-popup-content .early-popup-content-title .title-text {
+    color: #00b075;
+    font-size: 36rpx;
+    font-weight: 500
+}
+
+.early-popup .early-popup-content .early-popup-content-title .early-popup-content-title-icon {
+    height: 36rpx;
+    margin-right: 4rpx;
+    width: 36rpx
+}
+
+.early-popup .early-popup-content .early-popup-content-description {
+    display: flex;
+    justify-content: center;
+    text-align: center
+}
+
+.early-popup .early-popup-content .early-popup-content-description .early-popup-content-description-text {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    width: 524rpx
+}
+
+.early-popup .early-popup-content .early-popup-content-btn {
+    align-items: center;
+    border-top: .5px solid #e5e5e5;
+    color: #00b075;
+    display: flex;
+    height: 100rpx;
+    justify-content: center;
+    margin-top: 50rpx;
+    width: 100%
+}

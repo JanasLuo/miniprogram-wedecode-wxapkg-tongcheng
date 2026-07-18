@@ -1,0 +1,36 @@
+<hxPopup closeOnClickOverlay="{{false}}" visible="{{visible}}">
+    <view class="rights-pop-box">
+        <view class="rights-pop-title" wx:if="{{rights&&rights._type=='coupon'}}">先别走，优惠券可<text>立省{{rights.price}}元</text>
+        </view>
+        <view class="rights-pop-title" wx:if="{{rights&&rights._type=='mile'}}">先别走，使用里程可<text>立省{{rights.maxDiscountMiles}}元</text>
+        </view>
+        <view class="coupon-wrap" wx:if="{{rights&&rights._type=='coupon'}}">
+            <view class="coupon-content">
+                <view class="coupon-amount">
+                    <text class="rmb">¥</text>
+                    <text>{{rights.price}}</text>
+                </view>
+                <view class="coupon-split"></view>
+                <view class="coupon-desc">
+                    <view class="coupon-title">{{rights.typeName}}</view>
+                    <view class="coupon-subtitle">满{{rights.minTicketPrice}}元立减{{rights.price}}元</view>
+                </view>
+            </view>
+            <view class="coupon-tips">有效期至{{rights.validityPeriod}}，<text>{{rights.validityDay}}天</text>后到期</view>
+        </view>
+        <view class="licheng-wrap" wx:if="{{rights&&rights._type=='mile'}}">
+            <view class="licheng-amount">
+                <text class="rmb">¥</text>
+                <text>{{rights.maxDiscountMiles}}</text>
+            </view>
+            <view class="licheng-desc">
+                <view class="licheng-title">{{rights.maxUseMileage}}里程</view>
+                <view class="licheng-subtitle">每{{rights.minMileageUnit}}里程可抵{{rights.proportionPrice}}元</view>
+            </view>
+        </view>
+        <view class="rights-pop-btn-wrap">
+            <view bindtap="doCancel" class="btn">放弃优惠</view>
+            <view bindtap="doUse" class="btn btn-r">立即使用</view>
+        </view>
+    </view>
+</hxPopup>

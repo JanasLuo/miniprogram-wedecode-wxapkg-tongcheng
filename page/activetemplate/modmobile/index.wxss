@@ -1,0 +1,269 @@
+page {
+    background-color: #fff
+}
+
+.main {
+    height: 100%;
+    overflow-x: hidden;
+    width: 100%
+}
+
+wx-input::-webkit-input-placeholder {
+    color: #999;
+    font-size: 15px;
+    outline: 0
+}
+
+.newphone,.sourcephone {
+    padding-left: 20px;
+    padding-top: 40px
+}
+
+.sourcephone .validtitle .title {
+    color: #333;
+    display: block;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.sourcephone .validtitle .subtitle {
+    color: #999;
+    display: block;
+    font-size: 14px;
+    margin-top: 5px
+}
+
+.sourcephone .validatepage {
+    color: #333;
+    font-size: 18px;
+    margin-top: 35px
+}
+
+.sourcephone .validatebody .mobilenumber {
+    border-bottom: 1px solid #e4e4e4;
+    height: 45px;
+    line-height: 45px;
+    width: calc(100% - 20px)
+}
+
+.sourcephone .validatebody .mobilenumber .input {
+    border: none;
+    color: #333;
+    font-size: 17px;
+    height: 20px;
+    line-height: 20px
+}
+
+.sourcephone .validatebody .validatecode {
+    border-bottom: 1px solid hsla(0,0%,89%,.6);
+    height: 45px;
+    line-height: 45px;
+    margin-top: 15px;
+    width: calc(100% - 20px)
+}
+
+.sourcephone .validatebody .validatecode wx-input {
+    border: none;
+    color: #333;
+    float: left;
+    font-size: 16px;
+    height: 18px;
+    line-height: 18px;
+    margin-top: 8px;
+    width: 160px
+}
+
+.sourcephone .validatebody .validatecode .getvalidatecode {
+    border: 1px solid #e4e4e4;
+    border-radius: 4px;
+    color: #666;
+    display: inline-block;
+    float: right;
+    font-size: 14px;
+    height: 30px;
+    line-height: 30px;
+    margin-top: 6px;
+    text-align: center;
+    width: 90px
+}
+
+.sourcephone .nextstep {
+    background-color: rgba(34,186,102,.4);
+    color: #fff;
+    margin-top: 25px
+}
+
+.nextmobile,.sourcephone .nextstep {
+    border-radius: 4px;
+    font-size: 36rpx;
+    height: 45px;
+    line-height: 45px;
+    text-align: center;
+    width: calc(100% - 20px)
+}
+
+.nextmobile {
+    background-color: #fff;
+    border: 2rpx solid #06c584;
+    color: #06c584;
+    margin-top: 20px
+}
+
+.nogetcode {
+    margin-top: 20px;
+    text-align: center
+}
+
+.nogetcode wx-text {
+    color: #999;
+    font-size: 14px
+}
+
+.nogetcode .tousu {
+    color: #00a0ff
+}
+
+.lianxikefu {
+    bottom: 30rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.changewx,.lianxikefu {
+    color: #00a0ff;
+    font-size: 15px
+}
+
+.changewx {
+    float: right;
+    margin-top: -1px
+}
+
+.newphone .validatebody .validatecode .getvalidatecode.ontimerting,.sourcephone .validatebody .validatecode .getvalidatecode.ontimerting {
+    color: #999;
+    font-size: 12px;
+    width: 110px
+}
+
+.newphone .validatebody .validatenow.cannext,.sourcephone .nextstep.cannext {
+    background-color: #22ba66
+}
+
+.newphone .validtitle .title {
+    color: #333;
+    display: block;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.newphone .validatepage {
+    color: #333;
+    font-size: 18px;
+    margin-top: 50px;
+    position: relative
+}
+
+.newphone .validatebody .mobilenumber {
+    border-bottom: 1px solid #e4e4e4;
+    height: 45px;
+    line-height: 45px;
+    position: relative;
+    width: calc(100% - 20px)
+}
+
+.newphone .validatebody .dt {
+    float: left;
+    font: 18px Arial;
+    height: 45px;
+    line-height: 45px;
+    position: relative;
+    z-index: 99
+}
+
+.newphone .validatebody .dd {
+    height: 45px;
+    line-height: 45px;
+    position: relative;
+    z-index: 1
+}
+
+.newphone .validatebody .dd wx-input {
+    background-color: initial;
+    border: none;
+    color: #333;
+    font: 18px Arial;
+    height: 19px;
+    left: 60px;
+    padding: 0;
+    position: absolute;
+    text-align: left;
+    top: 50%;
+    transform: translate(0,-50%);
+    width: 100%
+}
+
+.newphone .validatebody .dt::after {
+    background-image: url(https://file.40017.cn/touchweixinqq/weixin/pub/img/memberbind/icon_arrowdown.png);
+    background-size: 100% 100%;
+    content: "";
+    display: inline-block;
+    height: 3px;
+    margin-left: 2px;
+    margin-top: -2px;
+    vertical-align: middle;
+    width: 7px
+}
+
+.newphone .validatebody .dt.noarr::after {
+    display: none
+}
+
+.newphone .validatebody .validatecode {
+    border-bottom: 1px solid hsla(0,0%,89%,.6);
+    height: 45px;
+    line-height: 45px;
+    margin-top: 15px;
+    width: calc(100% - 20px)
+}
+
+.newphone .validatebody .validatecode wx-input {
+    border: none;
+    color: #333;
+    float: left;
+    font-size: 16px;
+    height: 18px;
+    line-height: 18px;
+    margin-top: 8px;
+    width: 160px
+}
+
+.newphone .validatebody .validatecode .getvalidatecode {
+    border: 1px solid #e4e4e4;
+    border-radius: 4px;
+    color: #666;
+    display: inline-block;
+    float: right;
+    font-size: 14px;
+    height: 30px;
+    line-height: 30px;
+    margin-top: 8px;
+    text-align: center;
+    width: 90px
+}
+
+.newphone .validatenow {
+    background-color: rgba(34,186,102,.4);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 18px;
+    height: 45px;
+    line-height: 45px;
+    margin-top: 25px;
+    text-align: center;
+    width: calc(100% - 20px)
+}
+
+#getuserphome {
+    display: inline
+}

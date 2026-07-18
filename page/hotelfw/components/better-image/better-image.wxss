@@ -1,0 +1,60 @@
+.image,.image-host {
+    height: 100%;
+    width: 100%
+}
+
+.image-host {
+    position: relative
+}
+
+.image {
+    left: 0;
+    position: absolute;
+    top: 0
+}
+
+.hideImg2 .type-2 {
+    opacity: 0
+}
+
+.more-pic-text {
+    color: rgba(48,51,49,.8);
+    right: -90rpx;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.more-pic-text .write-text-lr {
+    word-wrap: break-word;
+    flex-wrap: wrap;
+    white-space: normal;
+    width: 26rpx
+}
+
+.pa {
+    position: absolute
+}
+
+.df {
+    display: flex
+}
+
+.dfm {
+    align-items: center
+}
+
+.t24 {
+    font-size: 24rpx
+}
+
+.lh30 {
+    line-height: 30rpx
+}
+
+.ff-pfsc {
+    font-family: PingFang SC
+}
+
+.dfwp {
+    flex-wrap: wrap
+}

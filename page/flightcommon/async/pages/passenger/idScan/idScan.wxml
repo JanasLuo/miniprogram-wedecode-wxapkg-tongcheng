@@ -1,0 +1,27 @@
+<navbar background="#333;" isDarkBtn="{{false}}" path="page/flightcommon/async/pages/passenger/idScan/idScan" showHome="{{false}}"></navbar>
+<view class="main {{noticeShow?'':'main-bg'}}">
+    <view class="inlet" hidden="{{err}}">
+        <view class="shadow-bg"></view>
+        <view class="camera-wrap">
+            <view class="camera-text">请将身份证的人像面放入框内</view>
+            <camera binderror="cameraError" bindinitdone="cameraInitDone" bindstop="cameraStop" class="camera" devicePosition="back" flash="auto" frameSize="large">
+                <view class="card">
+                    <image src="https://file.40017.cn/flightnew/xcx/passenger/idscan/idcard_avartar.png"></image>
+                </view>
+            </camera>
+        </view>
+        <view class="console">
+            <view bindtap="takePhoto" class="takephoto"></view>
+        </view>
+    </view>
+    <view class="notice" hidden="{{!noticeShow}}">
+        <view class="notice-wrap">
+            <view class="title">注意事项</view>
+            <view class="item">1. 当前证件为有效证件（当前仅支持中国大陆身份证）</view>
+            <view class="item">2. 扫描角度正对证件，无倾斜、无抖动</view>
+            <view class="item">3. 证件无反光且清晰，若灯光过暗请打开闪光灯或至光线明亮的地方进行扫描</view>
+            <view class="item">4. 当前网络顺畅</view>
+            <view bindtap="noticeClick" class="copy-that">知道了</view>
+        </view>
+    </view>
+</view>

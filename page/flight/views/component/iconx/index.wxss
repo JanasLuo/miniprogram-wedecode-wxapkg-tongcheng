@@ -1,0 +1,224 @@
+@font-face {
+    font-family: iconx;
+    src: url("https://file.40017.cn/flightnew/icons/iconfont.woff2?t=2025102101") format("woff2"),url("https://file.40017.cn/flightnew/icons/iconfont.woff?t=2025102101") format("woff"),url("https://file.40017.cn/flightnew/icons/iconfont.ttf?t=2025102101") format("truetype")
+}
+
+.iconx {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: iconx!important;
+    font-size: 40rpx;
+    font-style: normal
+}
+
+.iconx-plane::before {
+    content: "\e6d6"
+}
+
+.iconx-tilt::before {
+    content: "\e6d8"
+}
+
+.iconx-sort::before {
+    content: "\e6d3"
+}
+
+.iconx-sort-line::before {
+    content: "\e6d4"
+}
+
+.iconx-clock::before {
+    content: "\e6a6"
+}
+
+.iconx-clock-line::before {
+    content: "\e6ad"
+}
+
+.iconx-plane-line::before {
+    content: "\e715"
+}
+
+.iconx-price::before {
+    content: "\e6bf"
+}
+
+.iconx-price-line::before {
+    content: "\e6c4"
+}
+
+.iconx-train::before {
+    content: "\e712"
+}
+
+.iconx-train-line::before {
+    content: "\e713"
+}
+
+.iconx-zhuan::before {
+    content: "\e704"
+}
+
+.iconx-lin::before {
+    content: "\e705"
+}
+
+.iconx-adjacent::before {
+    content: "\e706"
+}
+
+.iconx-tong::before {
+    content: "\e707"
+}
+
+.iconx-check::before {
+    content: "\e6e9"
+}
+
+.iconx-explain::before {
+    content: "\e6ed"
+}
+
+.iconx-hotel::before {
+    content: "\e6f1"
+}
+
+.iconx-arrow-up::before {
+    content: "\e6cf"
+}
+
+.iconx-close::before {
+    content: "\e6a3"
+}
+
+.iconx-filter::before {
+    content: "\e6aa"
+}
+
+.iconx-filter-line::before {
+    content: "\e6b4"
+}
+
+.iconx-lowprice::before {
+    content: "\e6b8"
+}
+
+.iconx-lowprice-line::before {
+    content: "\e6c5"
+}
+
+.iconx-stopwatch-line::before {
+    content: "\e6cb"
+}
+
+.iconx-railway::before {
+    content: "\e6cd"
+}
+
+.iconx-calendar-line::before {
+    content: "\e723"
+}
+
+.iconx-doubt-line::before {
+    content: "\e6ef"
+}
+
+.iconx-arrow-right::before {
+    content: "\e6a8"
+}
+
+.iconx-caret-right::before {
+    content: "\e6d1"
+}
+
+.iconx-horn-line::before {
+    content: "\e6b2"
+}
+
+.iconx-arrow-down::before {
+    content: "\e7b4"
+}
+
+.iconx-information-line::before {
+    content: "\e7b8"
+}
+
+.iconx-explain-line::before {
+    content: "\e6ee"
+}
+
+.iconx-share-line::before {
+    content: "\e75d"
+}
+
+.iconx-telephone-line::before {
+    content: "\e761"
+}
+
+.iconx-caret-up::before {
+    content: "\e6d0"
+}
+
+.iconx-caret-down::before {
+    content: "\e6a0"
+}
+
+.iconx-box-line::before {
+    content: "\e708"
+}
+
+.iconx-tick::before {
+    content: "\e701"
+}
+
+.iconx-copy-line::before {
+    content: "\e667"
+}
+
+.iconx-none::before {
+    content: "\e7c3"
+}
+
+.iconx-car-service::before {
+    content: "\e729"
+}
+
+.iconx-arrow-left::before {
+    content: "\e6d2"
+}
+
+.iconx-lounge::before {
+    content: "\e701"
+}
+
+.iconx-discounts::before {
+    content: "\e6dd"
+}
+
+.iconx-vip::before {
+    content: "\e61d"
+}
+
+.iconx-trunk-line::before {
+    content: "\e6c3"
+}
+
+.iconx-trunk::before {
+    content: "\e6c0"
+}
+
+.iconx-box::before {
+    content: "\e70f"
+}
+
+.iconx-local::before {
+    content: "\e7a9"
+}
+
+.iconx-checked::before {
+    content: "\e7c1"
+}
+
+.iconx-i12306::before {
+    content: "\e602"
+}

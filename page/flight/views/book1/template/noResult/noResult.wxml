@@ -1,0 +1,43 @@
+<template name="noResult">
+    <view class="flex-column no-result">
+        <view class="img"></view>
+        <view>{{text}}</view>
+        <view catchtap="{{type==0?'switchHome':'clearFilter'}}" class="flex-center option-btn">{{type==0?'返回首页':'清空筛选条件'}}</view>
+    </view>
+</template>
+<template name="noDirect">
+    <view class="no-direct2 align-center" wx:if="{{type===1}}">
+        <view class="img"></view>
+    </view>
+    <view class="flex-column no-direct" wx:else>
+        <p class="title">{{desc||''}}</p>
+        <p class="content">{{tips||''}}</p>
+    </view>
+</template>
+<template name="noResult1">
+    <view class="flex-column no-result" style="padding-bottom: 207rpx">
+        <view class="img"></view>
+        <view style="width: 350rpx; text-align: center">{{text}}</view>
+    </view>
+</template>
+<template name="No_Result">
+    <view class="no-wrap">
+        <view class="no_result_bg {{netWorkType=='none'?'nonet':''}}"></view>
+        <view class="no_result_text">
+            <view>居然没有您要的航班耶，别灰心</view>
+            <view>请点击以下按钮或致电</view>
+            <view catchtap="phoneCall" class="tel" data-phone="4007-995-222">4007-995-222</view>
+        </view>
+        <view catchtap="jumpCustomPage" class="flex-center no-btn customtrip border-all">行程定制</view>
+        <view catchtap="switchHome" class="flex-center no-btn research border-all">重新查询</view>
+    </view>
+</template>
+<template name="No_Result_KKFilter">
+    <view class="flex-ac-jc bg-fff pt60 pb60">
+        <view class="flex-column flex-ac">
+            <view class="cover bg-center" style="width: 245rpx; height: 147rpx; background-image: url('https://file.40017.cn/img140017cnproduct/fed/tcelxcx/bg-nokk.png?v=2025041801')"></view>
+            <view class="mt24 c-666 fs28">抱歉，暂无航班</view>
+            <view class="mt4 c-999 fs24">修改选项条件再试试吧</view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,47 @@
+.b--12 {
+    bottom: -12rpx
+}
+
+.b--2 {
+    bottom: -2rpx
+}
+
+.b-0 {
+    bottom: 0
+}
+
+.b-2 {
+    bottom: 2rpx
+}
+
+.b-4 {
+    bottom: 4rpx
+}
+
+.b-6 {
+    bottom: 6rpx
+}
+
+.b-8 {
+    bottom: 8rpx
+}
+
+.b-10 {
+    bottom: 10rpx
+}
+
+.b-12 {
+    bottom: 12rpx
+}
+
+.b-600 {
+    bottom: 600rpx
+}
+
+.b-50p {
+    bottom: 50%
+}
+
+.b-100p {
+    bottom: 100%
+}

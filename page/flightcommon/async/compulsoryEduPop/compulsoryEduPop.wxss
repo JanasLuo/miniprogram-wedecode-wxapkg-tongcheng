@@ -1,0 +1,16 @@
+.compulsory-edu {
+    min-height: 1370rpx
+}
+
+.compulsory-edu .exp {
+    width: 100%
+}
+
+.compulsory-edu .head {
+    margin-bottom: 16rpx;
+    width: 100%
+}
+
+.compulsory-edu.stretch {
+    margin: 0 -24rpx
+}

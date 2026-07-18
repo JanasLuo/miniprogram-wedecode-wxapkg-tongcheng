@@ -1,0 +1,48 @@
+<fd-actionsheet activeBar="{{intoViewId}}" bind:close="closeQuoteCeil" bind:tabChange="layerTabChange" confirmText="{{confirmButtonText}}" dragClose="{{dragClose}}" id="fd-ceiling-notice" show="{{show}}" title="{{name}}" titleList="{{titleList}}" zIndex="{{zIndex}}">
+    <block wx:for="{{tabList}}" wx:for-index="tabI" wx:for-item="tabItem" wx:key="tabI">
+        <view class="tabitem" slot="{{tabItem.id}}" wx:if="{{tabItem.id=='ns_question'}}">
+            <view class="part-title" wx:if="{{tabItem.partTitle&&tabList.length>1}}">{{tabItem.partTitle}}</view>
+            <view class="notice-box" wx:for="{{tabItem.nts}}" wx:for-index="qti" wx:for-item="qt">
+                <view class="ques">
+                    <i></i>{{qt.t}}</view>
+                <view class="ans">答：{{qt.c}}</view>
+            </view>
+        </view>
+        <view class="tabitem" slot="{{tabItem.id}}" wx:else>
+            <view class="part-title" wx:if="{{tabItem.partTitle&&tabList.length>1}}">{{tabItem.partTitle}}</view>
+            <view class="notice-box {{nt.pickUpState==='1'?'pickUp':''}}" id="{{'notice_'+tabI+'_'+nti}}" wx:for="{{tabItem.nts}}" wx:for-index="nti" wx:for-item="nt" wx:key="nti">
+                <view class="notice-cnt">
+                    <view class="notice-title-wrap">
+                        <view class="title font-bold">{{nt.t}}</view>
+                    </view>
+                    <view class="tag-wrap" wx:if="{{nt.nts&&nt.nts.length||nt.rl}}">
+                        <view class="tag-item {{'tagType_'+nt.rlc}}" wx:if="{{nt.rl}}">{{nt.rl}}</view>
+                        <block wx:if="{{nt.nts&&nt.nts.length}}" wx:for="{{nt.nts}}" wx:for-index="ntsIndex" wx:for-item="ntsItem" wx:key="ntsIndex">
+                            <view class="tag-item" wx:if="{{ntsItem==='1'||ntsItem==='2'}}">{{ntsItem==='1'?'需核酸证明':ntsItem==='2'?'有隔离政策':''}}</view>
+                        </block>
+                    </view>
+                    <view class="time" wx:if="{{nt.sut==1&&nt.ut}}">更新时间：{{nt.ut}}</view>
+                    <view catchtap="jumpPdfAction" class="content-wrap" data-url="{{nt.u}}">
+                        <rich-text class="content break-word break-spaces break-all {{nt.pickUpState=='1'?'content-wrap-limit':''}} {{nt.u?'url-style':''}}" nodes="{{nt.pickUpState==='1'?nt.r2:nt.r||nt.c}}"></rich-text>
+                    </view>
+                    <view class="links-wrap" wx:if="{{nt.links&&nt.links.length&&nt.pickUpState!=='1'}}">
+                        <view class="c-666 font26 mr10">具体信息请查看</view>
+                        <text catchtap="jumpLinkAction" class="mr10" data-url="{{link.linkUrl}}" wx:for="{{nt.links}}" wx:for-index="linkIdx" wx:for-item="link" wx:key="linkIdx">
+                            <text class="c-5680e9">{{link.linkName}}</text>
+                        </text>
+                    </view>
+                </view>
+                <view catchtap="showMoreNotice" class="showMoreBtn" data-index1="{{tabI}}" data-index2="{{nti}}" style="{{nt.cs&&nt.cs.length?'margin-bottom: 16rpx;':''}}" wx:if="{{nt.pickUpState}}">
+                    <view class="showMoreBtn-label">{{nt.pickUpState==='1'?'查看全部':'收起全部'}}</view>
+                    <iconx class="showMoreBtn-icon" extendStyle="font-size:24rpx;color:#999999;" name="arrow-up"></iconx>
+                </view>
+                <view catchtap="showTelList" class="align-center font26 border-top" data-cs="{{nt.cs}}" style="padding-top: 23rpx" wx:if="{{nt.cs&&nt.cs.length}}">
+                    <iconx extendStyle="color:#666;font-size:26rpx;margin-right:4rpx;" name="telephone-line"></iconx>
+                    <view>当地疫情防控咨询</view>
+                    <view style="color: #5680e9; margin-left: 8rpx">电话咨询</view>
+                    <iconx extendStyle="color:#5680E9;font-size:26rpx;" name="arrow-right"></iconx>
+                </view>
+            </view>
+        </view>
+    </block>
+</fd-actionsheet>

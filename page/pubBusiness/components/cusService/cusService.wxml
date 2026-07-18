@@ -1,0 +1,17 @@
+<view class="pops" hidden="{{!showService}}">
+    <view class="pops_wrap">
+        <view class="scroll_view_container regular">
+            <view class="s_list">
+                <view class="tit">{{serviceInfo.mainDesc}}</view>
+                <view class="txt">{{serviceInfo.subDescWx}}</view>
+                <view catchtap="clickImg" class="code">
+                    <image showMenuByLongpress="true" src="{{serviceInfo.codeImgWx}}"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="closePopUp" class="close">
+            <text class="icon"></text>
+        </view>
+    </view>
+    <view bindtap="closePopUp" class="pops_mask"></view>
+</view>

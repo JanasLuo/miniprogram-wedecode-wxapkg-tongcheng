@@ -1,0 +1,4 @@
+<member bind="{{bind}}" bind:gradeChange="onGradeChange" fromFlag="{{fromFlag}}" id="memberComp" inviteFlag="{{inviteFlag}}" refid="{{refid}}" wxrefid="{{wxrefid}}" wx:if="{{show}}"></member>
+<root-portal>
+    <privateDomainChild id="private-domain-cid"></privateDomainChild>
+</root-portal>

@@ -1,0 +1,79 @@
+page {
+    background: #fff
+}
+
+.main {
+    height: 100%;
+    position: relative;
+    width: 100%
+}
+
+.opcontent {
+    color: #333;
+    font-size: 32rpx;
+    height: 360rpx;
+    left: 50%;
+    position: absolute;
+    top: 90rpx;
+    transform: translate(-50%,0);
+    width: 535rpx
+}
+
+.rechargebtn {
+    background-color: #22ba66;
+    border-radius: 8rpx;
+    bottom: 0;
+    color: #fff;
+    font-size: 36rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.fixeddesc {
+    bottom: 40rpx;
+    color: #22ba66;
+    font-size: 24rpx;
+    left: 50%;
+    position: fixed;
+    transform: translate(-50%,0)
+}
+
+.opitem {
+    height: 116rpx;
+    line-height: 116rpx
+}
+
+.opitem .title {
+    display: inline-block;
+    text-align: left;
+    width: 120rpx
+}
+
+.opitem .content {
+    border: 1rpx solid #e4e4e4;
+    display: inline-block;
+    height: 80rpx;
+    width: 410rpx
+}
+
+.opitem .content wx-input {
+    padding-left: 20rpx;
+    padding-right: 10rpx;
+    position: relative;
+    top: 15rpx
+}
+
+.cardstyle {
+    left: 50%;
+    position: absolute;
+    top: 580rpx;
+    transform: translate(-50%,0)
+}
+
+.cardstyle,.cardstyle wx-image {
+    height: 260rpx;
+    width: 400rpx
+}

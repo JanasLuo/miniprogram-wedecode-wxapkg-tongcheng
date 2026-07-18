@@ -1,0 +1,93 @@
+.choose-same-box {
+    padding: 0 28rpx 32rpx
+}
+
+.route-title-container {
+    color: #333;
+    justify-content: space-between
+}
+
+.route-title-container,.route-title-info {
+    align-items: center;
+    display: flex;
+    font-size: 28rpx
+}
+
+.route-title-info {
+    line-height: 28rpx
+}
+
+.marL8,.title-tag {
+    margin-left: 8rpx
+}
+
+.title-tag {
+    border: 1rpx solid rgba(0,155,226,.4);
+    border-radius: 4rpx;
+    color: #009be2;
+    font-size: 20rpx;
+    height: 28rpx;
+    line-height: 28rpx;
+    padding: 0 4rpx
+}
+
+.choose-same-line {
+    align-items: center;
+    background: #fafafa;
+    border-radius: 12rpx;
+    display: flex;
+    line-height: 28rpx;
+    padding: 28rpx 32rpx
+}
+
+.choose-same-line .title {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 700;
+    line-height: 1
+}
+
+.choose-same-line .info-icon {
+    color: #999;
+    font-size: 28rpx;
+    margin-left: 4rpx
+}
+
+.choose-same-line .price {
+    color: #666;
+    flex: 1;
+    font-size: 22rpx;
+    line-height: 1;
+    margin-left: 20rpx
+}
+
+.agreement-icon {
+    color: #ccc;
+    display: inline-block;
+    font-size: 38rpx
+}
+
+.agreement-icon.checked {
+    color: #06c584
+}
+
+.choose-same-des {
+    background: linear-gradient(270deg,#fff,#f9f9f9);
+    border-radius: 12rpx;
+    color: #999;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 1.8;
+    margin-top: 20rpx;
+    padding: 24rpx 20rpx
+}
+
+.gray-box {
+    color: #999!important
+}
+
+.tips {
+    flex: auto;
+    font-size: 22rpx;
+    text-align: right
+}

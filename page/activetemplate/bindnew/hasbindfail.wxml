@@ -1,0 +1,17 @@
+<view class="bindfail">
+    <view class="header">
+        <image class="icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/icon_red.png"></image>
+        <view class="tt">
+            <view class="title">绑定失败</view>
+            <view class="suntitle">您的手机号{{mobileShow}}已经绑定其他微信</view>
+        </view>
+    </view>
+    <view class="sole">
+        <view class="stitle">您可尝试以下解决方案:</view>
+        <view bindtap="gotobangding" class="soleitem">更换其他手机号再次绑定<image class="arrow" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/myinfo_/arrow.png"></image>
+            <text class="suggest">推荐</text>
+        </view>
+        <view bindtap="gotojiebang" class="soleitem">将{{mobileShow}}绑定的微信账号进行解绑<image class="arrow" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/myinfo_/arrow.png"></image>
+        </view>
+    </view>
+</view>

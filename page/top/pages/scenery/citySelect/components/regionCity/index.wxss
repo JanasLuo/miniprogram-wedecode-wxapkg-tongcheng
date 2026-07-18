@@ -1,0 +1,120 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+.title {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 28rpx;
+    padding: 18rpx 0 20rpx
+}
+
+.location-city {
+    padding: 0
+}
+
+.location-city .icon-location {
+    height: 24rpx;
+    margin-right: 6rpx;
+    width: 24rpx
+}
+
+.city-item {
+    border-radius: 8rpx;
+    font-size: 26rpx;
+    height: 80rpx;
+    line-height: 26rpx;
+    margin-bottom: 12rpx;
+    margin-right: 9rpx;
+    padding: 0 15rpx;
+    position: relative;
+    width: 182rpx
+}
+
+.city-item.select-city {
+    background: #f3fcf7
+}
+
+.city-item.select-city .text {
+    color: #00b075;
+    font-weight: 600
+}
+
+.city-item.primary-city {
+    background: #f7f8fb;
+    color: #111
+}
+
+.city-item.select-city::after {
+    border-color: #47be96;
+    border-radius: 16rpx;
+    border-style: solid;
+    border-width: 3rpx!important;
+    box-sizing: border-box;
+    content: "";
+    height: 200%!important;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5)!important;
+    transform-origin: 0 0;
+    width: 200%!important
+}
+
+.city-item .text {
+    line-clamp: 2;
+    text-align: center
+}
+
+.city-item .tag {
+    background-color: #ff6b22;
+    border-radius: 15rpx 15rpx 15rpx 0;
+    color: #fff;
+    font-size: 18rpx;
+    line-height: 28rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    right: 0;
+    top: -6rpx;
+    z-index: 1
+}
+
+.image-city {
+    margin-right: 24rpx
+}
+
+.image-city-list {
+    border-radius: 10rpx;
+    height: 180rpx;
+    margin-bottom: 24rpx;
+    overflow: hidden;
+    position: relative;
+    width: 274rpx
+}
+
+.image-item {
+    background: linear-gradient(180deg,transparent,rgba(0,0,0,.8) 71%);
+    bottom: 0;
+    color: #fff;
+    height: 120rpx;
+    padding: 42rpx 17rpx 16rpx;
+    position: absolute;
+    width: 100%
+}
+
+.image-item .image-item-name {
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 26rpx;
+    padding-top: 4rpx;
+    width: 100%
+}
+
+.image-item .image-item-label {
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 9rpx;
+    width: 100%
+}

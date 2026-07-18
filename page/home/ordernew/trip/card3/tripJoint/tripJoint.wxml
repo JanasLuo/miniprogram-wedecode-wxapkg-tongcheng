@@ -1,0 +1,80 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<import src="./loadingView.wxss"></import>
+<view class="">
+    <view class="order-card-wrap card-shadow">
+        <view class="trip-tag flc" wx:if="{{order&&order.tags&&order.tags.length}}">
+            <text class="fs18" style="color: #FF5346">*</text>
+            <template is="card-tags2" data="{{tags:order.tags}}"></template>
+        </view>
+        <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1D9Rutajo9a.png" wx:if="{{!isJoint&&firstOrder.projectTag=='guoneijipiao'||firstOrder.projectTag=='jiaotongguoneijipiao'||firstOrder.projectTag=='jiaotongguojijipiao'}}"></image>
+        <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1D9BkPqnpLO.png" wx:else></image>
+        <view catchtap="cardStateClick" class="tik-main-info">
+            <view class="cd-header flex-between fc0">
+                <view class="joint-title flx fs26" wx:if="{{isJoint}}">
+                    <view class="cd-icons fac no-shrink">
+                        <image class="pj-ic" src="{{jointTrips[0]&&jointTrips[0].newProjectIcon||''}}"></image>
+                        <image class="tf-ic" src="https://pic5.40017.cn/i/ori/1DcR4gPQmDC.png"></image>
+                        <image class="pj-ic" src="{{jointTrips[1]&&jointTrips[1].newProjectIcon||''}}"></image>
+                    </view>
+                    <view class="cd-cinfo flc">
+                        <view class="trip-citys flc">
+                            <text class="t-city text-ellipsis">{{order.startCity.cityName}}</text>
+                            <view class="tc-arr"></view>
+                            <text class="t-city text-ellipsis">{{order.destinationCity.cityName}}</text>
+                        </view>
+                        <view catchtap="addCalendar" class="calendar flx no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                </view>
+                <block wx:else>
+                    <view class="flx fls" wx:if="{{firstOrder.projectTag=='guoneijipiao'||firstOrder.projectTag=='jiaotongguoneijipiao'||firstOrder.projectTag=='jiaotongguojijipiao'||firstOrder.isGzhb}}">
+                        <view class="flt_icon no-shrink" style="background: url({{firstOrder.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                        <view class="flt-title flx fdc jcc fill-grow">
+                            <view class="fs28 fc0">{{firstOrder.projectTag=='jiaotongguojijipiao'&&order.titleOne?order.titleOne:firstOrder.vehicle.vehicleCompanyName+firstOrder.vehicle.vehicleNo}}<view catchtap="addCalendar" class="calendar flx no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                                    <view class="calen-img"></view>
+                                    <text class="calen-txt fs20">添加日历</text>
+                                </view>
+                            </view>
+                            <view class="fs20 fc9 mar-top-9" wx:if="{{firstOrder.vehicle.realCompanyName}}">
+                                <image class="real-img" src="https://pic5.40017.cn/i/ori/1D9S0mNDrag.png"></image>实际承运 {{firstOrder.vehicle.realCompanyName+firstOrder.vehicle.realVehicleNo}}</view>
+                        </view>
+                    </view>
+                    <view class="flc" wx:if="{{firstOrder.projectTag=='huoche'||firstOrder.projectTag=='jiaotonghuoche'}}">
+                        <view class="flt_icon no-shrink" style="background: url({{firstOrder.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                        <view class="fill-grow fs28 fc0 flc">{{firstOrder.vehicle.vehicleNo}}<view catchtap="addCalendar" class="calendar flx no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                                <view class="calen-img"></view>
+                                <text class="calen-txt fs20">添加日历</text>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <view class="follow-tag fs18 no-shrink" wx:if="{{!isJoint&&firstOrder.isGzhb}}">{{firstOrder.journeyDesc}}</view>
+                <block wx:else>
+                    <view catchtap="cardStateClick" class="ticket-state flc no-shrink" data-type="text" wx:if="{{order.orderStatusDesc&&order.projectTag!='jihuajipiao'}}">
+                        <view class="fs24 fc9 no-shrink text-ellipsis">{{order.orderStatusDesc}}</view>
+                    </view>
+                </block>
+            </view>
+            <view class="flx fdc hx-trip">
+                <block wx:for="{{jointTrips}}" wx:key="index">
+                    <block wx:if="{{isJoint}}">
+                        <template is="flight-num" data="{{order:order,torder:item,isJoint:isJoint}}" wx:if="{{item.projectTag=='guoneijipiao'||item.projectTag=='jiaotongguoneijipiao'||item.projectTag=='jiaotongguojijipiao'}}"></template>
+                        <template is="train-num" data="{{torder:item,isJoint:isJoint}}" wx:if="{{item.projectTag=='huoche'||item.projectTag=='jiaotonghuoche'}}"></template>
+                    </block>
+                    <template is="flight-trip-time" data="{{order:order,torder:item,isJoint:isJoint}}" wx:if="{{item.projectTag=='guoneijipiao'||item.projectTag=='jiaotongguoneijipiao'||item.projectTag=='jiaotongguojijipiao'||item.isGzhb}}"></template>
+                    <template is="train-trip-time" data="{{torder:item,isJoint:isJoint}}" wx:if="{{item.projectTag=='huoche'||item.projectTag=='jiaotonghuoche'}}"></template>
+                    <template is="flight-vc" data="{{torder:item,isJoint:isJoint}}" wx:if="{{item.projectTag=='guoneijipiao'||item.projectTag=='jiaotongguoneijipiao'||item.projectTag=='jiaotongguojijipiao'||item.isGzhb}}"></template>
+                    <template is="train-vc" data="{{torder:item,idx:index,isJoint:isJoint,isPsgExpand1:isPsgExpand1,isPsgExpand2:isPsgExpand2}}" wx:if="{{item.projectTag=='huoche'||item.projectTag=='jiaotonghuoche'}}"></template>
+                    <view class="transfer fac" wx:if="{{isJoint&&index==0&&order.transferDesc}}">
+                        <image class="tf-icon" src="https://pic5.40017.cn/i/ori/1DcXYdz9yrC.png"></image>
+                        <view class="tf-info fs24 fc9">{{order.transferDesc}}</view>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <template is="card-btns2" data="{{btns:buttonList}}"></template>
+        <view class="state-btns-div" wx:if="{{!buttonList||!buttonList.length}}"></view>
+    </view>
+</view>

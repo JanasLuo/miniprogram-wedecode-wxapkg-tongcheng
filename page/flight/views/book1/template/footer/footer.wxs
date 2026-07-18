@@ -1,0 +1,73 @@
+var filterNum = (function(e) {
+  return ((e || []).filter((function(e) {
+    return (!(3 == e.ft && (1 == e.fc || 4 == e.fc)))
+  })).length)
+});
+module.exports = ({
+  filterList: (function(e, n, t, i, r, c) {
+    t = t || ({});
+    var l = filterNum(i);
+    var o = ({
+      name: "筛选",
+      type: "filter",
+      iconName: l > 0 ? "filter" : "filter-line",
+      check: l > 0,
+      bubbleText: t.filterBubbleText,
+      showBubbleAnimation: t.showFilterBubbleAnimation,
+      showBubble: t.showFilterBubble,
+      showFilterNum: l,
+    });
+    var a = ({
+      name: "智能",
+      type: "intelligence",
+      iconName: "",
+      check: !1,
+      showBubble: !1,
+    });
+    var u = ({
+      name: "价格",
+      type: "price",
+      iconName: "price-line",
+      check: !1,
+      showBubble: !1,
+    });
+    var b = ({
+      name: "时间",
+      type: "time",
+      iconName: "clock-line",
+      check: !1,
+      showBubble: !1,
+    });
+    "intelligence" === e.type ? (a.name = "智能排序", a.check = !0, a.iconName = "") : "price" === e.type ? (u.name = "价格" + ("asc" === e.order ? "低-高" : "高-低"), u.check = !0, u.iconName = "price") : "time" === e.type && (b.name = "时间" + ("asc" === e.order ? "早-晚" : "晚-早"), b.check = !0, b.iconName = "clock");
+    var m = null;
+    if (n && n.fromNear && r && (r.trainList && r.trainList.length || r.busList && r.busList.length)) m = ({
+      name: "火车信息",
+      type: "train",
+      iconName: "train",
+      check: !1,
+      showBubble: !1,
+    });
+    else {
+      var s = e.reserved ? "我的提醒" : "降价提醒";
+      m = ({
+        name: s,
+        type: "reserve",
+        iconName: e.reserved ? "lowprice" : "lowprice-line",
+        check: e.reserved,
+        showBubble: !1,
+      })
+    };
+    return (c ? [o, a, u, b, m] : [o, u, b, m])
+  }),
+  getOnlyDirect: (function(e) {
+    e = e || [];
+    var n = e.filter((function(e) {
+      return (7 == e.ft && 5 == e.fc)
+    }));
+    return (!!n.length)
+  }),
+  bubbleClass: (function(e) {
+    var n = e && e.length > 5;
+    return (n ? "long" : "")
+  }),
+});

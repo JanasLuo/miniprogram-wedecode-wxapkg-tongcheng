@@ -1,0 +1,442 @@
+@import "../../../page/home/ordernew/trip/card/template/general.wxss";
+
+.fls {
+    align-items: flex-start
+}
+
+.flx-1 {
+    flex: 1
+}
+
+.fs60 {
+    font-size: 60rpx
+}
+
+.fs52,.fs60 {
+    line-height: 1.2
+}
+
+.fs52 {
+    font-size: 52rpx
+}
+
+.prl {
+    position: relative
+}
+
+.fc01 {
+    color: #010101
+}
+
+.fcf-7 {
+    color: hsla(0,0%,100%,.7)
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.tik-main-info {
+    border-radius: 16rpx;
+    margin-top: -90rpx
+}
+
+.cd-header {
+    align-items: flex-start;
+    padding: 24rpx 28rpx 0
+}
+
+.cd-icons {
+    margin-top: -4rpx
+}
+
+.pj-ic {
+    height: 60rpx;
+    width: 60rpx
+}
+
+.tf-ic {
+    height: 16rpx;
+    margin: 0 10rpx;
+    width: 28rpx
+}
+
+.cd-cinfo {
+    flex-wrap: wrap;
+    margin-right: 10rpx;
+    margin-top: 6rpx
+}
+
+.cd-cinfo .calendar {
+    margin-top: 4rpx
+}
+
+.trip-citys {
+    margin-left: 16rpx;
+    min-height: 40rpx
+}
+
+.t-city {
+    max-width: 130rpx
+}
+
+.tc-arr {
+    background: #000;
+    height: 2rpx;
+    margin: 0 12rpx;
+    width: 16rpx
+}
+
+.trip-time {
+    margin-left: 16rpx;
+    text-align: center
+}
+
+.tp-time-info {
+    padding: 20rpx 0 30rpx;
+    position: relative
+}
+
+.tp-time-info2 {
+    padding-bottom: 0
+}
+
+.mr-top-8 {
+    margin-top: 8rpx
+}
+
+.hx-trip {
+    padding: 0 30rpx
+}
+
+.joint-title {
+    align-items: flex-start
+}
+
+.ticket-state {
+    margin-top: 12rpx
+}
+
+.ticket-arr,.ticket-dep {
+    flex-basis: 160rpx;
+    flex-shrink: 0;
+    width: 0
+}
+
+.ticket-arr {
+    text-align: right
+}
+
+.icon-a {
+    background: #d8d8d8;
+    height: 2rpx;
+    min-width: 90rpx;
+    position: relative;
+    width: 100%
+}
+
+.icon-a::after {
+    border-left: 16rpx solid #d8d8d8;
+    border-top: 10rpx solid transparent;
+    bottom: 0rpx;
+    content: "";
+    position: absolute;
+    right: -2rpx
+}
+
+.icn-mt {
+    margin-top: 26rpx
+}
+
+.mrb {
+    margin-bottom: 4rpx
+}
+
+.fly-center {
+    margin: 0 6rpx;
+    min-height: 42rpx
+}
+
+.status-label {
+    background: #fff;
+    margin: -26rpx 22rpx 16rpx;
+    z-index: 1
+}
+
+.tik-stas {
+    border-radius: 50rpx;
+    color: #666;
+    padding: 6rpx 20rpx;
+    text-align: center
+}
+
+.tik-stas::after {
+    border: 2rpx solid #ccc;
+    border-radius: 100rpx
+}
+
+.station-info {
+    border: 1px solid #ccc;
+    border-radius: 50rpx;
+    margin-top: 6rpx;
+    padding: 6rpx 16rpx;
+    position: relative
+}
+
+.station-info::before {
+    left: -20rpx
+}
+
+.station-info::after,.station-info::before {
+    background: #ccc;
+    content: "";
+    height: 2rpx;
+    position: absolute;
+    top: 50%;
+    width: 20rpx
+}
+
+.station-info::after {
+    right: -20rpx
+}
+
+.total-time {
+    margin-top: 10rpx
+}
+
+.ticket-center {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.sta-arr {
+    height: 12rpx;
+    margin-left: 4rpx;
+    width: 9rpx
+}
+
+.tp-num {
+    background: hsla(0,0%,100%,.2);
+    border-radius: 4rpx;
+    left: -58rpx;
+    letter-spacing: 4rpx;
+    line-height: 32rpx;
+    padding: 4rpx 0rpx 4rpx 5rpx;
+    position: absolute;
+    text-align: center;
+    top: 36rpx;
+    width: 32rpx
+}
+
+.transfer {
+    background: linear-gradient(90deg,hsla(0,0%,97%,0),#f6f6f6 49%,hsla(0,0%,97%,0));
+    margin-top: 30rpx
+}
+
+.tf-icon {
+    height: 24rpx;
+    width: 30rpx
+}
+
+.tf-info {
+    margin-left: 10rpx;
+    padding: 16rpx 0
+}
+
+.vcc {
+    background: #f8f8f8;
+    border-radius: 16rpx;
+    padding: 26rpx 20rpx
+}
+
+.flt-title {
+    margin-right: 10rpx;
+    margin-top: 12rpx
+}
+
+.flt_icon {
+    background: #fff;
+    height: 60rpx;
+    margin-right: 10rpx;
+    padding: 2rpx;
+    width: 60rpx
+}
+
+.mar-top-9 {
+    margin-top: 9rpx
+}
+
+.mar-top-12 {
+    margin-top: 12rpx
+}
+
+.real-img {
+    height: 10rpx;
+    margin-right: 10rpx;
+    width: 19rpx
+}
+
+.vcc-tit {
+    margin-bottom: 16rpx;
+    margin-top: 32rpx
+}
+
+.vc-num {
+    padding-top: 2rpx
+}
+
+.vc-checi {
+    margin-left: 10rpx
+}
+
+.vcit {
+    display: flex
+}
+
+.vcit:nth-child(1) {
+    width: 56%
+}
+
+.vcit:nth-child(2) {
+    width: 44%
+}
+
+.psg-vc {
+    margin-top: 10rpx;
+    width: 100%!important
+}
+
+.vcit-tit {
+    color: #999;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    white-space: nowrap
+}
+
+.psgtt {
+    padding-top: 20rpx
+}
+
+.psg-wrap {
+    flex-wrap: wrap
+}
+
+.ckin {
+    width: calc(100% - 136rpx)
+}
+
+.vcit-val {
+    margin-left: 30rpx
+}
+
+.vcit-arr {
+    background: url("https://file.40017.cn/travelassistant/weixin/hcpabcd/grayarrow.png") no-repeat 50%;
+    background-size: 12rpx 22rpx;
+    flex-shrink: 0;
+    height: 22rpx;
+    margin-left: 10rpx;
+    width: 12rpx
+}
+
+.fly-vc,.trn-vc {
+    background: #f8f8f8;
+    border-radius: 8rpx;
+    padding: 20rpx 10rpx
+}
+
+.psg {
+    display: flex;
+    margin-top: 16rpx
+}
+
+.tk-vc-tit {
+    white-space: nowrap;
+    width: 82rpx
+}
+
+.tk-vc-ck {
+    display: inline-flex;
+    width: 100%
+}
+
+.tk-vc-val {
+    display: inline-block;
+    margin-left: 20rpx;
+    max-width: 396rpx
+}
+
+.tk-vc-tip {
+    flex-shrink: 0;
+    line-height: 28rpx;
+    margin-left: 10rpx
+}
+
+.tk-vc-it-psg {
+    margin-left: 20rpx;
+    max-width: 518rpx
+}
+
+.psg-it {
+    padding-top: 20rpx
+}
+
+.mrl-16 {
+    margin-left: 16rpx
+}
+
+.psg-all {
+    padding: 22rpx 82rpx 0 0
+}
+
+.psg-all-arr {
+    height: 10rpx;
+    margin-left: 10rpx;
+    width: 18rpx
+}
+
+.follow-tag {
+    border: 2rpx solid rgba(190,153,83,.5);
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #a4751c;
+    height: 32rpx;
+    line-height: 28rpx;
+    margin: 16rpx 12rpx 0 10rpx;
+    padding: 0 6rpx;
+    text-align: center
+}
+
+.state-btns-div {
+    height: 30rpx;
+    width: 100%
+}
+
+.span-day {
+    margin-left: 6rpx
+}
+
+.psg-lf-1 {
+    max-width: 412rpx
+}
+
+.psg-lf-2 {
+    max-width: 518rpx
+}
+
+.ride-code {
+    margin-left: 20rpx;
+    padding: 2rpx 0
+}
+
+.rc-img {
+    height: 24rpx;
+    width: 24rpx
+}
+
+.rc-txt {
+    color: #45cc6d;
+    margin-left: 4rpx
+}

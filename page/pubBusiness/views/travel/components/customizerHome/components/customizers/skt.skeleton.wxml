@@ -1,0 +1,36 @@
+<template name="skeleton">
+    <view class="sk-container">
+        <view is="page/pubBusiness/views/travel/components/customizerHome/components/customizers/customizers">
+            <view class="customizers">
+                <swiper autoplay="{{false}}" class="swiper-wrap" current="1" easingFunction="easeOutCubic" nextMargin="154rpx" previousMargin="154rpx">
+                    <swiper-item class="swiper-item-wrap" wx:for="{{3}}" wx:key="index">
+                        <view class="swiper-item customizer skt-customizer pink_bg {{index==1&&'active'}}" data-customizer="[object Object]">
+                            <image class="skt-portrait" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1FKvILdBnXi.png"></image>
+                            <view class="customizer_title ellipsis1 sk-transparent sk-text-14-2857-657 sk-text">子仪</view>
+                            <view class="score-box">
+                                <view class="font-tc-num score sk-transparent sk-image sk-pseudo sk-pseudo-circle">4.8</view>
+                                <image class="gold_icon sk-image" mode="aspectFit"></image>
+                            </view>
+                            <view class="main_dest sk-transparent sk-text-15-0000-873 sk-text">主营法国</view>
+                            <view class="travel_num sk-transparent sk-text-15-0000-845 sk-text">2475人出游</view>
+                            <view class="blurb-box">
+                                <image class="quote-left sk-image"></image>
+                                <image class="quote-right sk-image"></image>
+                                <view class="blurb flex-v flex-center blurb-active h-120"></view>
+                            </view>
+                            <view class="flex-box tag-box">
+                                <view class="thin-border-all tag-item sk-transparent sk-text-20-4545-278 sk-text sk-pseudo sk-pseudo-circle" style="background-position-x: 50%">旅游达人</view>
+                                <view class="thin-border-all tag-item sk-transparent sk-text-20-4545-309 sk-text sk-pseudo sk-pseudo-circle" style="background-position-x: 50%">徒步行者</view>
+                                <view class="thin-border-all tag-item sk-transparent sk-text-20-4545-868 sk-text sk-pseudo sk-pseudo-circle" style="background-position-x: 50%">自由主义</view>
+                            </view>
+                            <view class="flex-vc-hb footer-box">
+                                <view class="sk-image skt-btn-left"></view>
+                                <view class="btn sk-transparent sk-image">选TA定制</view>
+                            </view>
+                        </view>
+                    </swiper-item>
+                </swiper>
+            </view>
+        </view>
+    </view>
+</template>

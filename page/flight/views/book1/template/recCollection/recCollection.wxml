@@ -1,0 +1,163 @@
+<import src="../transferFlight/transferFlight.wxml"></import>
+<template name="b1Rec">
+    <block wx:if="{{recList&&recList.length}}">
+        <template is="{{item.tName}}" data="{{rData:item,abModel:abModel,adTraceInfo:adTraceInfo,adReqParams:adReqParams,ad2Show:ad2Show}}" wx:for="{{recList}}" wx:key="index"></template>
+    </block>
+</template>
+<template name="b1RecB">
+    <template is="{{rData.tName}}" data="{{rData:rData,listModel:listModel,adTraceInfo:adTraceInfo,adReqParams:adReqParams,ad2Show:ad2Show,abModel:abModel}}" wx:if="{{rData}}"></template>
+</template>
+<template name="flightDynamic">
+    <view class="f-dynamic" wx:for="{{list}}" wx:key="index">
+        <view class="f-dynamic-wrap">
+            <view class="fd1 align-center lh-1">
+                <view class="font-bold color-3">{{item.an}}</view>
+                <view class="align-center status border-all">{{item.ast||'小面积延误'}}</view>
+                <view class="weather-img" style="background: url({{item.wu||'https://file.40017.cn/flight/image/xcx/book1/icon_weather_cloud.png'}}) no-repeat center;background-size: contain"></view>
+                <view class="weather">{{item.t||'多云'}}{{recWxs.temperatureHandler(item.temp)}}</view>
+            </view>
+            <view class="fd2 font22 align-center lh-1">航班延误<text class="ywnum">{{item.odt}}架</text>航班取消<text class="ywnum">{{item.oct}}架</text>
+            </view>
+            <view catchtap="jumpNearLine" class="near-wrap border-all" data-near="{{item.near}}" data-strategy-id="02" wx:if="{{index==0&&item.near}}">
+                <view class="flex">
+                    <view class="neat-t">从邻近城市出发</view>
+                </view>
+                <view class="near-citys align-center">
+                    <view class="{{comWxs.judgeNearCity('NO',item.near.ntp)}}">{{item.near.nf.dcn}}</view>
+                    <view class="near-line"></view>
+                    <view class="{{comWxs.judgeNearCity('ND',item.near.ntp)}}">{{item.near.nf.acn}}</view>
+                    <view class="near-right org-n">
+                        <text class="font20">¥</text>
+                        <text class="price font32">{{item.near.fp}}</text>
+                        <text class="font20">起</text>
+                    </view>
+                    <view class="arrow">
+                        <font-icon extendStyle="color: #FF6A39;font-size: 22rpx;" name="arrow"></font-icon>
+                    </view>
+                </view>
+                <view class="taketime">{{comWxs.nearFlightTrain(item.near)}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="b1_GNYX">
+    <view class="ad-wrap" hidden="{{!ad2Show}}" wx:if="{{adReqParams}}">
+        <n-ad adCode="WX_Flight_Single_YXZJ" bind:shown="ad2ShowFn" bind:willNotShow="ad2UnShowFn" tourInfo="{{adReqParams.tourInfo}}" traceInfo="{{adTraceInfo}}"></n-ad>
+    </view>
+</template>
+<template name="b1_GJTJ">
+    <recommendIFlight bizData="{{rData.data}}" customStyle="margin:16rpx;" refid="{{rData.data.refId}}"></recommendIFlight>
+</template>
+<template name="b1_ZHN">
+    <view class="rec-common-box-n com-rec-B font22" wx:if="{{rData.data.comList&&rData.data.comList.length>0}}">
+        <view class="com-title-wrap">
+            <view class="com-title green-n overflow font-bold">{{rData.data.subTitle}}</view>
+        </view>
+        <view class="com-wrap">
+            <view class="com-list {{rData.data.itemLens==2?'list-flex-1':''}} {{rData.data.itemLens==1?'list-one-item':''}}">
+                <block wx:for="{{rData.data.comList}}" wx:key="index">
+                    <block wx:if="{{item.type=='dw'}}">
+                        <view class="com-pro" wx:for="{{item.list}}" wx:for-index="dwIndex" wx:for-item="positionCity" wx:key="dwIndex">
+                            <view catchtap="jumpPositionRecommend" class="flex-column" data-pc="{{positionCity}}" data-strategy-id="01">
+                                <template is="MultipleRecPro" data="{{recTitle:'当前定位',recType:'dw',recDcn:positionCity.dcn,recAcn:positionCity.acn,recTags:positionCity.rtg,recPrice:positionCity.tp,itemLens:rData.data.itemLens}}" wx:if="{{rData.data.itemLens>1}}"></template>
+                                <template is="SingeRecPro" data="{{recTitle:'当前定位',recType:'dw',recDcn:positionCity.dcn,recAcn:positionCity.acn,recTags:positionCity.rtg,recPrice:positionCity.tp}}" wx:else></template>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:if="{{item.type=='lj'}}">
+                        <view class="com-pro" wx:for="{{item.list}}" wx:for-index="ljIndex" wx:for-item="near" wx:key="ljIndex">
+                            <view catchtap="jumpNearLine" class="flex-column" data-near="{{near}}" data-strategy-id="02" data-type="2">
+                                <template is="MultipleRecPro" data="{{recTitle:'邻近航线',recNtp:near.ntp,recType:'lj',recDcn:near.dcn||near.nf.dcn,recAcn:near.acn||near.nf.acn,recTags:near.rtg,recPrice:near.lp||near.fp,itemLens:rData.data.itemLens}}" wx:if="{{rData.data.itemLens>1}}"></template>
+                                <template is="SingeRecPro" data="{{recTitle:'邻近航线',recNtp:near.ntp,recType:'lj',recDcn:near.dcn||near.nf.dcn,recAcn:near.acn||near.nf.acn,recTags:near.rtg,recPrice:near.lp||near.fp}}" wx:else></template>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:elif="{{item.type=='zf'}}">
+                        <view class="com-pro" wx:for="{{item.list}}" wx:for-index="zfIndex" wx:for-item="straight" wx:key="zfIndex">
+                            <view catchtap="jumpRecentDir" class="flex-column" data-index="{{zfIndex}}" data-straight="{{straight}}" data-strategy-id="03" data-type="ZHN">
+                                <template is="MultipleRecPro" data="{{recTitle:'近期直飞',recType:'zf',recDate:straight.dd&&dateWxs.dateFormat(straight.dd,'MM-dd')||straight.sDate,recTags:straight.rtg,recPrice:straight.lp||straight.p,itemLens:rData.data.itemLens}}" wx:if="{{rData.data.itemLens>1}}"></template>
+                                <template is="SingeRecPro" data="{{recTitle:'近期直飞',recType:'zf',recDate:straight.dd&&dateWxs.dateFormat(straight.dd,'MM-dd')||straight.sDate,recTags:straight.rtg,recPrice:straight.lp||straight.p}}" wx:else></template>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:elif="{{item.type=='wf'}}">
+                        <view class="com-pro" wx:for="{{item.list}}" wx:for-index="wfIndex" wx:for-item="round" wx:key="wfIndex">
+                            <view catchtap="roundTripRecBook" class="flex-column" data-product="{{round}}" data-strategy-id="04">
+                                <template is="MultipleRecPro" data="{{recTitle:'往返特惠',recType:'wf',recDcn:round.dc,recAcn:round.ac,recTags:round.rtg,recPrice:round.price,itemLens:rData.data.itemLens}}" wx:if="{{rData.data.itemLens>1}}"></template>
+                                <template is="SingeRecPro" data="{{recTitle:'往返特惠',recType:'wf',recDcn:round.dc,recAcn:round.ac,recTags:round.rtg,recPrice:round.price}}" wx:else></template>
+                            </view>
+                        </view>
+                    </block>
+                </block>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ZHN_price">
+    <view class="green-n font26 font-bold align-center {{className||''}}" style="height: 37rpx">
+        <text>¥{{price}}</text>
+        <view style="margin-top: -6rpx">
+            <font-icon extendStyle="color:#DCDCDC;font-size: 18rpx;" name="arrow"></font-icon>
+        </view>
+    </view>
+</template>
+<template name="wfIcon">
+    <view class="align-center">
+        <span class="flex-center icon {{index==0?'go-icon':'back-icon'}}">{{index==0?'去':'返'}}</span>
+        <span class="date">{{date}}</span>
+    </view>
+</template>
+<template name="SingeRecPro">
+    <view class="pro-title-box">
+        <text class="pro-title">{{recTitle}}</text>
+    </view>
+    <view class="pro-content">
+        <view class="pro-title pro-wf align-center pro-tip font-bold">
+            <block wx:if="{{recType=='wf'}}">
+                <text>{{recDcn}}</text>
+                <view class="rec-muti-arrow"></view>
+                <text>{{recAcn}}</text>
+            </block>
+            <view class="align-center" wx:elif="{{recType=='lj'||recType=='dw'}}">
+                <text class="{{recNtp=='NO'||!recNtp?'green-n':''}}">{{recDcn}}</text>
+                <view class="rec-single-arrow"></view>
+                <text class="{{recNtp=='ND'?'green-n':''}}">{{recAcn}}</text>
+            </view>
+            <view class="pro-tip l-spacing" wx:else>{{recDate}} 出发</view>
+        </view>
+        <view class="pro-right-price green-n font24 flex-center">
+            <text class="pricec-tag border-all" wx:if="{{recTags}}">{{recTags}}</text>
+            <text class="rec-price">¥{{recPrice}}</text>
+            <text class="arrow-right-icon"></text>
+        </view>
+    </view>
+</template>
+<template name="MultipleRecPro">
+    <view class="mut-card">
+        <view class="mut-card-l">
+            <view class="date font24">
+                <block wx:if="{{recType=='wf'}}">{{recTitle}}</block>
+                <view class="align-center" wx:elif="{{recType=='lj'||recType=='dw'}}">
+                    <text class="dcn-acn overflow {{recNtp=='NO'||!recNtp?'green-n':''}} {{itemLens<=2?'limit':''}}">{{recDcn}}</text>
+                    <view class="rec-single-arrow"></view>
+                    <text class="dcn-acn overflow {{recNtp=='ND'?'green-n':''}} {{itemLens<=2?'limit':''}}">{{recAcn}}</text>
+                </view>
+                <view class="l-spacing" wx:else>
+                    <text class="green-n">{{recDate}}</text>
+                    <text>出发</text>
+                </view>
+            </view>
+            <view class="price align-center green-n">
+                <text>¥{{recPrice}}</text>
+                <text class="pricec-tag border-all" wx:if="{{recTags}}">{{recTags}}</text>
+                <iconx extendStyle="color:#999;font-size:16rpx;" name="arrow-right" style="display: flex; align-items: center; margin-left: 6rpx" wx:if="{{itemLens>2}}"></iconx>
+            </view>
+        </view>
+        <view class="mut-card-r" wx:if="{{itemLens===2}}">
+            <iconx extendStyle="color:#999;font-size:20rpx;" name="arrow-right" style="display: flex; align-items: center"></iconx>
+        </view>
+    </view>
+</template>
+
+<wxs module="recWxs" src="../../../page/flight/views/book1/template/recCollection/recCollection.wxs"/>
+<wxs module="comWxs" src="../../../page/flight/views/common/common.wxs"/>

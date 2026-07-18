@@ -1,0 +1,4 @@
+<view class="city-card-in-banner {{isDetail?'city-card-in-banner--detail':''}}">
+    <view class="city-card-in-banner__price font-tc-currency">¥{{amount}}</view>
+    <mpImage myClass="city-card-in-banner__img" src="{{type===1?'https://file.40017.cn/img140017cnproduct/mpwl/changyou/changyou_half.png':'https://file.40017.cn/img140017cnproduct/mpwl/changyou/chaosheng_half.png'}}"></mpImage>
+</view>

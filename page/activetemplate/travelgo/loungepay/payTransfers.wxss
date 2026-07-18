@@ -1,0 +1,22 @@
+.pop_wrap {
+    background: rgba(0,0,0,.8);
+    border-radius: 10rpx;
+    color: #fff;
+    height: auto;
+    left: 50%;
+    max-width: 800rpx;
+    position: absolute;
+    top: 50%;
+    transform: translate3d(-50%,-50%,0);
+    width: auto
+}
+
+.dialog {
+    padding: 40rpx;
+    position: relative
+}
+
+.tel-text {
+    display: block;
+    text-align: center
+}

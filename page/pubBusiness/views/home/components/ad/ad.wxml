@@ -1,0 +1,11 @@
+<view bindtap="close" class="wrap" wx:if="{{isShow}}">
+    <view class="content">
+        <view bindtap="jump" class="main">
+            <view class="tips">广告</view>
+            <image class="img" mode="widthFix" src="{{adInfo.img}}"></image>
+        </view>
+        <view catchtap="close" class="close-icon">
+            <image class="img" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/ad-close.png"></image>
+        </view>
+    </view>
+</view>

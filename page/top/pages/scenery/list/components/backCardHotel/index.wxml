@@ -1,0 +1,32 @@
+<view class="hotel-container" wx:if="{{title}}">
+    <view class="hotel-title-content">
+        <view class="recommend-text">酒店推荐</view>
+        <view class="title-flex">
+            <text class="side-text">看过「</text>
+            <text class="title-text">{{title}}</text>
+            <text class="side-text">」的用户在看这些酒店</text>
+        </view>
+    </view>
+    <view class="hotel-box">
+        <template is="hotel-item" data="{{item:item,listIndex:listIndex,hotelShow:hotelShow,index:index}}" wx:for="{{hotelList}}" wx:key="index"></template>
+    </view>
+</view>
+<template name="hotel-item">
+    <eventTrack trackData="{{[ 100626,{listIndex:listIndex,responseIndex:hotelShow,hotelId:item.resourceId,hotelName:item.resourceName,hotelIndex:index,hotelPrice:item.price} ]}}">
+        <view bindtap="navigateToHotelDetail" class="hotel-item" data-item="{{item}}" data-track="{{({listIndex:listIndex,responseIndex:hotelShow,hotelId:item.resourceId,hotelName:item.resourceName,hotelIndex:index,hotelPrice:item.price})}}" mark:trackId="100627">
+            <mpImage mode="aspectFill" myClass="hotel-img" src="{{item.imgUrl}}"></mpImage>
+            <view class="hotel-info">
+                <text class="hotel-name">{{item.resourceName}}</text>
+                <view class="hotel-distance" wx:if="{{item.distanceDesc}}">
+                    <mpImage myClass="distance-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/position_icon.png"></mpImage>
+                    <text class="distance-text">{{item.distanceDesc}}</text>
+                </view>
+                <view class="hotel-price" wx:if="{{item.price}}">
+                    <text class="text-yang">¥</text>
+                    <text class="text-price font-tc-currency-regular">{{item.price}}</text>
+                    <text class="text-qi">起</text>
+                </view>
+            </view>
+        </view>
+    </eventTrack>
+</template>

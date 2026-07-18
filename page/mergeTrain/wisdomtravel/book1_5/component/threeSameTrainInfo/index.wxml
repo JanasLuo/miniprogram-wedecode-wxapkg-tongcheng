@@ -1,0 +1,46 @@
+<view class="traffic-wrapper{{( date.showAddDay(day1,fs[0].fromDateTime)||date.showAddDay(day1,fs[2].toDateTime) )!=false?' less-padding-top':''}}">
+    <view class="flex across-day" wx:if="{{date.showAddDay(day1,fs[0].fromDateTime)||date.showAddDay(day1,fs[1].toDateTime)}}">
+        <view class="across-day-left">{{date.showAddDay(day1,fs[0].fromDateTime)?date.getMD(fs[0].fromDateTime)+' '+date.getWeek(fs[0].fromDateTime):''}}</view>
+        <view class="across-day-middle"></view>
+        <view class="across-day-left tr">{{date.showAddDay(day1,fs[1].toDateTime)?date.getMD(fs[1].toDateTime)+' '+date.getWeek(fs[1].toDateTime):''}}</view>
+    </view>
+    <view class="traffic-info flex">
+        <view class="station-info">
+            <view class="time">{{fs[0].fromTime}}</view>
+            <view class="station">{{fs[0].fromStation}}站</view>
+        </view>
+        <view class="stopover-info">
+            <view class="stopover-station-wrapper">
+                <view class="stopover-arrow"></view>
+                <view class="flex">
+                    <view class="flex station">
+                        <view class="add-time" wx:if="{{date.showAddDay(fs[0].fromDateTime,fs[0].toDateTime)}}">{{date.getMD(fs[0].toDateTime)}}{{date.getWeek(fs[0].toDateTime)}}</view>
+                        <view class="time">{{fs[0].toTime}}</view>
+                        <view catchtap="trainStopClick" class="stopover-station-tip" data-ss="{{fs[0]}}">
+                            <view class="stop-text">{{fs[0].toStation}}站换座</view>
+                        </view>
+                    </view>
+                    <view class="flex station">
+                        <view class="add-time" wx:if="{{date.showAddDay(fs[1].fromDateTime,fs[1].toDateTime)}}">{{date.getMD(fs[1].toDateTime)}}{{date.getWeek(fs[1].toDateTime)}}</view>
+                        <view class="time">{{fs[1].toTime}}</view>
+                        <view catchtap="trainStopClick" class="stopover-station-tip" data-ss="{{fs[1]}}">
+                            <view class="stop-text">{{fs[1].toStation}}站换座</view>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="showpullInByIdCard" class="train-no-wrapper">
+                    <view class="train-no">{{fs[0].trafficNo}}</view>
+                    <view class="id-card {{showpullInByIdCardFlag?'active':''}}"></view>
+                </view>
+            </view>
+        </view>
+        <view class="station-info tr">
+            <view class="add-time" wx:if="{{date.showAddDay(fs[2].fromDateTime,fs[2].toDateTime)}}">{{date.getMD(fs[2].toDateTime)}}{{date.getWeek(fs[2].toDateTime)}}</view>
+            <view class="time">{{fs[2].toTime}}</view>
+            <view class="station">{{fs[2].toStation}}站</view>
+        </view>
+    </view>
+</view>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/threeSameTrainInfo/index.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

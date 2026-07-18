@@ -1,0 +1,22 @@
+.rich-hotel-comment {
+    background: linear-gradient(90deg,#f3fcf7 59%,rgba(243,252,247,0));
+    height: 30rpx;
+    margin-bottom: 12rpx
+}
+
+.rich-hotel-comment .score {
+    background: #04bc7e;
+    border-radius: 14rpx 8rpx 0 14rpx;
+    color: #fff;
+    font-size: 24rpx;
+    height: 100%;
+    line-height: 24rpx;
+    margin-right: 10rpx;
+    width: 46rpx
+}
+
+.rich-hotel-comment .phrase {
+    color: #444;
+    font-size: 22rpx;
+    line-height: 22rpx
+}

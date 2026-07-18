@@ -1,0 +1,8 @@
+<view class="customizer-list">
+    <view class="list_left">
+        <charterItem binddetail="onDetail" class="charter-item-{{item.CaseNo}}" isTailorCase="{{true}}" line="{{item}}" wx:for="{{leftFeedList}}" wx:key="CaseNo"></charterItem>
+    </view>
+    <view class="list_right">
+        <charterItem binddetail="onDetail" class="charter-item-{{item.CaseNo}}" isTailorCase="{{true}}" line="{{item}}" wx:for="{{rightFeedList}}" wx:key="CaseNo"></charterItem>
+    </view>
+</view>

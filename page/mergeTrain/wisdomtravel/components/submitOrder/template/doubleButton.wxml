@@ -1,0 +1,64 @@
+<template name="doubleButton">
+    <view class="double-btn-container">
+        <view class="db-btn_guide border-top" wx:if="{{isPriceNormalization&&normaliedPriceDetail}}">
+            <view class="price-labels">
+                <block wx:if="{{priceNormalizeConf&&(priceNormalizeConf.type==1||priceNormalizeConf.type==2)}}">
+                    <view class="price-count">
+                        <text class="prefix">¥</text>
+                        <text class="num">{{normaliedPriceDetail.totalTicketPrice}}</text>
+                    </view>
+                    <view class="amout-count">
+                        <text wx:if="{{normaliedPriceDetail.plugingPrice}}">+¥{{normaliedPriceDetail.plugingPrice}}</text>
+                        <text style="margin-right: 6rpx" wx:if="{{normaliedPriceDetail.plugingPrice&&b2jiageAB==='C'}}">增值</text>
+                    </view>
+                    <view bindtap="showPriceDetail" class="guide-show-detail">
+                        <hxIcon class="gude-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}"></hxIcon>
+                    </view>
+                </block>
+                <view bindtap="showPriceDetail" class="price-count" wx:else>
+                    <text class="prefix">¥</text>
+                    <text class="num">{{hasSeniorPredictTip?displayTotalPrice:totalPrice}}</text>
+                    <hxIcon class="gude-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}" wx:if="{{priceNormalizeConf&&priceNormalizeConf.type==3}}"></hxIcon>
+                </view>
+            </view>
+            <view catchtap="guideToDiscout" class="amout-guide" wx:if="{{priceNormalizeConf&&(priceNormalizeConf.type==1||priceNormalizeConf.type==3)&&(normaliedPriceDetail.discount||guideDiscoutPlan&&guideDiscoutPlan.balanceOfDiscounts)}}">
+                <text class="amout-guide_label" wx:if="{{normaliedPriceDetail.discount}}">已优惠{{normaliedPriceDetail.discount}}元</text>
+                <text wx:if="{{normaliedPriceDetail.discount&&guideDiscoutPlan&&guideDiscoutPlan.balanceOfDiscounts}}">，</text>
+                <block wx:if="{{guideDiscoutPlan&&guideDiscoutPlan.balanceOfDiscounts}}">
+                    <text class="amout-guide_label">可再省{{guideDiscoutPlan.balanceOfDiscounts}}元</text>
+                    <hxIcon class="amout-guide_icon" name="arrow-right"></hxIcon>
+                </block>
+            </view>
+        </view>
+        <view class="align-center double-price-detail border-top" wx:else>
+            <text>总额{{hasPredictChdTip||hasSeniorPredictTip?'约':''}}</text>
+            <text>¥{{hasSeniorPredictTip?displayTotalPrice:totalPrice}}</text>
+            <text class="discount-info" wx:if="{{discountPrice}}">已优惠¥{{discountPrice}}</text>
+            <hxIcon bindtap="showPriceDetail" class="double-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}"></hxIcon>
+            <view class="discount-tips" wx:if="{{discountPrice&&isShowDiscountTips}}">
+                <view>已为您优惠¥{{discountPrice}}</view>
+            </view>
+        </view>
+        <view class="flex-center border-top">
+            <view bindtap="submit" class="double-btn flex-center" data-type="normal">
+                <view>
+                    <view class="double-btn-title">{{btnServiceData.configTextList.confirmLButton}}</view>
+                    <view class="double-btn-text">{{btnServiceData.configTextList.confirmPopSummary}}</view>
+                </view>
+            </view>
+            <view bindtap="submit" class="double-btn double-btn-main flex-center" data-type="fast-btn">
+                <view>
+                    <view class="double-btn-title">{{btnServiceData.productName}}</view>
+                    <view class="double-btn-text">
+                        <rich-text nodes="{{btnServiceData.configTextList.salePointSummary1}}" wx:if="{{btnServiceData.configTextList.salePointSummary1&&hasDBMonthCardFlag}}"></rich-text>
+                        <block wx:else>{{btnServiceData.configTextList.salePointSummary}}</block>
+                    </view>
+                </view>
+                <view class="double-btn-text-tag" wx:if="{{btnServiceData.configTextList.induceAry&&btnServiceData.configTextList.induceAry.length>1&&hasDBMonthCardFlag}}">
+                    <text class="dbtt-tag">{{btnServiceData.configTextList.induceAry[0]}}</text>
+                    <text class="dbtt-text">{{btnServiceData.configTextList.induceAry[1]}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

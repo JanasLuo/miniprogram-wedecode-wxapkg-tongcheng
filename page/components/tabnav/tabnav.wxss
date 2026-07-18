@@ -1,0 +1,102 @@
+.tab-bottom-item-flag {
+    height: 28rpx;
+    position: absolute;
+    right: -50rpx;
+    top: 0rpx;
+    width: 63rpx;
+    z-index: 1
+}
+
+.tab-bottom-item-point {
+    background: red;
+    border: 4rpx solid #fff;
+    border-radius: 50%;
+    height: 22rpx;
+    position: absolute;
+    right: -8rpx;
+    top: -4rpx;
+    width: 22rpx;
+    z-index: 1
+}
+
+.tab-bar {
+    background: #fff;
+    bottom: 0;
+    display: flex;
+    position: fixed;
+    width: 100%;
+    z-index: 500
+}
+
+.tab-bar-border {
+    background-color: rgba(0,0,0,.1);
+    height: 1rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scaleY(.5);
+    width: 100%
+}
+
+.weui-tabbar__item {
+    -webkit-tap-highlight-color: transparent;
+    align-items: center;
+    background: #fff;
+    color: rgba(0,0,0,.5);
+    display: block;
+    flex: 1;
+    font-size: 0;
+    padding: 12rpx 0 calc(5px + env(safe-area-inset-bottom));
+    text-align: center
+}
+
+.isIPhone .weui-tabbar__item {
+    padding: 4px 0 calc(5px + env(safe-area-inset-bottom))
+}
+
+.weui-tabbar__item:first-child {
+    padding-left: env(safe-area-inset-left)
+}
+
+.weui-tabbar__item:last-child {
+    padding-right: env(safe-area-inset-right)
+}
+
+.weui-tabbar__item.weui-bar__item_on .weui-tabbar__icon,.weui-tabbar__item.weui-bar__item_on .weui-tabbar__icon>wx-i,.weui-tabbar__item.weui-bar__item_on .weui-tabbar__label {
+    color: #af915a
+}
+
+.weui-tabbar__icon {
+    display: block;
+    height: 52rpx;
+    margin-bottom: 0 auto 2rpx;
+    width: 52rpx
+}
+
+.isIPhone .weui-tabbar__icon {
+    height: 25px;
+    width: 25px
+}
+
+.weui-tabbar__icon>wx-i,wx-i.weui-tabbar__icon {
+    color: rgba(0,0,0,.5);
+    font-size: 48rpx
+}
+
+.weui-tabbar__icon wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.weui-tabbar__label {
+    color: #606b72;
+    font-size: 22rpx;
+    font-weight: 450;
+    line-height: 1.4;
+    transform: scale(1.06,1)
+}
+
+.isIPhone .weui-tabbar__label {
+    font-size: 10px;
+    transform: scale(1)
+}

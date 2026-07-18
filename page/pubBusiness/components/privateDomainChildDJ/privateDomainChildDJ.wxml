@@ -1,0 +1,68 @@
+<view class="private-custom-child-wrap" wx:if="{{popShow}}">
+    <view bindtap="close" class="mask" style="opacity: {{isAnimate?'1':'0'}}"></view>
+    <view class="popup-wrap {{isAnimate?'show':''}}">
+        <view class="mini-private-popup weal-popup" wx:if="{{popupStyleType==='weal'}}">
+            <view bindtap="close" class="close-icon-wrap">
+                <image class="close-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1L5747OEu08_50x_02.png"></image>
+            </view>
+            <image class="linear-bg" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1L4W8VmLwrL_800x_02.png"></image>
+            <image class="guide-img up-level" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1L4YVteu1Pi_600x_02.png"></image>
+            <view class="popup-content up-level">
+                <view class="long-press">长按识别二维码 立即添加</view>
+                <view class="qr-code-wrap">
+                    <image showMenuByLongpress bind:longpress="longpress" class="qr-code" mode="aspectFit" src="{{info.qrCodeUrl}}"></image>
+                </view>
+                <view class="flex-vc">
+                    <view class="cut-line"></view>
+                    <view class="tips-text">
+                        <view>进官方社群</view>
+                        <view class="tips-text-red">享多重福利</view>
+                    </view>
+                    <view class="cut-line"></view>
+                </view>
+                <view class="weal-list">
+                    <view class="weal-list-item" wx:for="{{wealServiceText}}" wx:key="title">
+                        <view class="t16 fw5 c222222">{{item.title}}</view>
+                        <rich-text class="weal-list-desc" nodes="{{item.desc}}"></rich-text>
+                        <image class="weal-list-pic" mode="aspectFit" src="{{item.pic}}"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="mini-private-popup default-popup" wx:else>
+            <image class="hong-bao" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HuBhuyTIg8_300x_02.png"></image>
+            <image class="title-img up-level" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HuB1qIWVI4_500x_02.png"></image>
+            <view class="discount-wrap">
+                <view class="discount-text up-level">{{textInfo.discount.text}}</view>
+                <view class="discount-tip">{{textInfo.discount.tip}}</view>
+                <image class="underline" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HstPi1fR6w_300x_02.png"></image>
+            </view>
+            <view class="popup-content up-level">
+                <view class="long-press">长按识别二维码 立即添加</view>
+                <view class="qr-code-wrap">
+                    <image showMenuByLongpress bind:longpress="longpress" class="qr-code" mode="aspectFit" src="{{info.qrCodeUrl}}"></image>
+                </view>
+                <view class="security-text">{{textInfo.security.text1}}·{{textInfo.security.text2}}·<text class="cFE5102">{{textInfo.security.text3}}</text>
+                </view>
+                <view class="service-wrap">
+                    <view class="service-item" wx:for="{{textInfo.service}}" wx:key="text1">
+                        <image class="icon" mode="aspectFit" src="{{tool.getIcon(index)}}"></image>
+                        <view class="text1 ellipsis1 up-level">{{item.text1}}</view>
+                        <view class="text2 ellipsis1 up-level">{{item.text2}}</view>
+                        <view class="btn">{{item.text3}}<image class="bing-go" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HstRc1z3Ms_30x_02.png"></image>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="tool">
+function getIcon(index) {
+  return (['https://pic5.40017.cn/i/ori/1Hsu463YSvm_150x_02.png', 'https://pic5.40017.cn/i/ori/1Hsu5d6cyZi_150x_02.png', 'https://pic5.40017.cn/i/ori/1Hsu6HMNJjq_150x_02.png'][((nt_0 = (index), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+};
+module.exports = ({
+  getIcon: getIcon,
+});
+</wxs>

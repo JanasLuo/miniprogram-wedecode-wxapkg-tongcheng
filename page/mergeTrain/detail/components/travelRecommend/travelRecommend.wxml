@@ -1,0 +1,180 @@
+<view class="{{loveCare?'love-care-rec':'recommend-top-title new-ticketRecommend'}} {{revision4&&'recommend-top-title-gaiban'}}" wx:if="{{travelPlans&&travelPlans.length}}">
+    <block wx:if="{{!revision4}}">为您推荐其他出行方案：</block>
+    <block wx:if="{{revision4}}">其他有票出行方案</block>
+</view>
+<view class="recommend-box {{revision4&&'recommend-box-gaiban'}}" wx:if="{{travelPlans&&travelPlans.length}}">
+    <view class="{{loveCare?'love-care-voucher':''}} recommend-flight-voucher" wx:if="{{hxCouponPrice>0&&isHasTicket}}">
+        <image src="https://file.40017.cn/huochepiao/train_weapp/red_money_vouchers.png"></image>
+        <text>已为您发放</text>
+        <text class="money">{{hxCouponPrice}}元</text>
+        <text>机票代金券，下单立减</text>
+    </view>
+    <block wx:for="{{travelPlans}}">
+        <view class="bd-wrap" wx:if="{{item.isBd}}">
+            <bdpPlans bind:bdGrab="goTobdJump" data-index="{{index}}" data-type="0" id="bdpShowPlans" isBdPop="{{0}}" loveCare="{{loveCare}}" plan="{{item.curPlan}}" revision4="{{revision4}}" trainInfo="{{item.bdTrainInfo}}" wx:if="{{item._type=='train'}}"></bdpPlans>
+            <bdpOtherPlan bind:bdGrab="goTobdJump" data-index="{{index}}" data-type="0" grabTitle="{{grabTitle}}" id="bdpOtherPlan" isBdPop="{{0}}" loveCare="{{loveCare}}" plan="{{item}}" revision4="{{revision4}}" trainInfo="{{tdInfo}}" wx:else></bdpOtherPlan>
+        </view>
+        <view bindtap="goToSmart" class="hx-item {{loveCare?'love-care':''}} {{revision4&&'hx-item-gaiban'}}" data-type="{{item}}" wx:else>
+            <view class="hx-top-title">
+                <view class="hx-title-text">{{item.__render.title||'中转推荐'}}</view>
+                <block wx:if="{{item.__render.subTitle}}">
+                    <view class="hx-title-bar"></view>
+                    <view class="hx-title-tip">{{item.__render.subTitle}}</view>
+                </block>
+            </view>
+            <view class="hx-list">
+                <view class="hx-list-box" wx:if="{{item.__render.isLessBuy}}">
+                    <view class="hx-more-left hx-less-left">
+                        <view class="hx-more-date">
+                            <view class="hx-date">{{item.fromTime}}</view>
+                            <view class="hx-more-bar">
+                                <view></view>
+                            </view>
+                        </view>
+                        <view class="hx-more-name">
+                            <text class="hx-more-text">{{item.fromStation}}站</text>
+                            <text class="hx-more-icon thin-border-all">上车</text>
+                        </view>
+                    </view>
+                    <view class="hx-more-less">
+                        <view class="hx-more-date">
+                            <view>{{item.__render.time}}</view>
+                            <view class="hx-more-buyinfo">
+                                <view class="hx-more-buybar hx-more-bar-less"></view>
+                                <text>补票{{item.__render.diffSequence}}站</text>
+                            </view>
+                        </view>
+                        <view class="hx-more-buyname">{{item.__render.station}}站</view>
+                    </view>
+                    <view class="hx-more-next hx-more-next-less">
+                        <view class="hx-more-date">
+                            <view class="hx-date">{{item.toTime}}<text wx:if="{{item.__render.addDay>0}}">+{{item.__render.addDay}}</text>
+                            </view>
+                        </view>
+                        <view class="hx-more-name">
+                            <text class="hx-more-text">{{item.toStation}}站</text>
+                            <text class="hx-more-icon thin-border-all">下车</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="hx-list-box hx-list-box-more {{revision4&&'hx-list-box-more-gaiban'}}" wx:elif="{{item.__render.isOverBuy}}">
+                    <view class="hx-more-pre-new" wx:if="{{item.__render.flag==3||item.__render.flag==5}}">
+                        <view class="hx-more-time hx-more-time-start hx-more-time-gray">{{item.__render.startTime}}</view>
+                        <view class="hx-more-buynum">多买{{item.__render.sdiffSequence}}站</view>
+                        <view class="hx-more-station hx-more-station-start hx-more-station-gray">{{item.__render.sstation}}</view>
+                    </view>
+                    <view class="hx-more-start">上车<view class="hx-more-time {{item.__render.flag==2?'hx-more-time-start':''}}">{{item.fromTime}}</view>
+                        <view class="hx-more-station {{item.__render.flag==2?'hx-more-station-start':''}}">{{item.fromStation}}</view>
+                    </view>
+                    <view class="hx-more-line"></view>
+                    <view class="hx-more-end">下车<view class="hx-more-time {{item.__render.flag==3?'hx-more-time-end':''}}">{{item.toTime}}</view>
+                        <view class="hx-more-station {{item.__render.flag==3?'hx-more-station-end':''}}">{{item.toStation}}</view>
+                    </view>
+                    <view class="hx-more-next-new" wx:if="{{item.__render.flag==2||item.__render.flag==5}}">
+                        <view class="hx-more-time hx-more-time-end hx-more-time-gray">{{item.__render.endTime}}</view>
+                        <view class="hx-more-buynum">多买{{item.__render.ediffSequence}}站</view>
+                        <view class="hx-more-station hx-more-station-end hx-more-station-gray">{{item.__render.estation}}</view>
+                    </view>
+                </view>
+                <view class="hx-list-box" wx:else>
+                    <view class="hx-list-pre">
+                        <view class="hx-date">{{item.fromTime}}</view>
+                        <view class="hx-station">{{item.fromStation}}<text wx:if="{{item.__render.firstTrafficType=='T'}}">站</text>
+                        </view>
+                    </view>
+                    <view class="hx-list-info {{item.__render.isSame||item.__render.isFlightNonstop?'hx-list-same':''}}">
+                        <view class="hx-info-bar"></view>
+                        <view class="hx-transfer-tag thin-border-all" wx:if="{{item.__render.isTransfer&&!item.__render.isFlightNonstop}}">
+                            <view>{{item.__render.transferText}}</view>
+                        </view>
+                        <view class="hx-time-all">{{item.__render.totalTimeText}}</view>
+                        <view class="hx-time-interval" wx:if="{{!item.__render.isFlightNonstop}}">{{item.__render.waitTimeText}}</view>
+                    </view>
+                    <view class="hx-list-next">
+                        <view class="hx-date">{{item.toTime}}<text wx:if="{{item.__render.addDay>0}}">+{{item.__render.addDay}}</text>
+                        </view>
+                        <view class="hx-station">{{item.toStation}}<text wx:if="{{item.__render.secondTrafficType=='T'}}">站</text>
+                        </view>
+                    </view>
+                </view>
+                <block wx:if="{{!revision4}}">
+                    <view class="book-btn" wx:if="{{!loveCare}}">
+                        <view class="hx-booking book-mar">预订</view>
+                        <view class="cross-detail-block" wx:if="{{item.cuponPrice>0&&!isHasTicket}}">
+                            <text class="flight-lijian thin-border-all">{{item.cuponPrice}}元券可用</text>
+                        </view>
+                    </view>
+                    <view class="hx-booking" wx:elif="{{!loveCare}}">预订</view>
+                </block>
+            </view>
+            <view class="hx-route-info">
+                <view class="hx-more-route" wx:if="{{item.__render.isOverBuy||item.__render.isLessBuy}}">
+                    <view wx:for="{{item.__render.tickets}}" wx:for-item="ticketText">{{ticketText}}</view>
+                </view>
+                <view class="hx-route-item" wx:else>
+                    <view class="hx-route-first">
+                        <text class="hx-route-num thin-border-all" wx:if="{{!item.__render.isFlightNonstop}}">1程</text>
+                        <block wx:if="{{item.transferDtos[0]&&item.transferDtos[0].saleFlag==='2'}}">
+                            <text>{{item.transferDtos[0].trainNo}}{{item.transferDtos[0].ticket.seatName}}</text>
+                            <text style="color: #ff6540">(预约)</text>
+                        </block>
+                        <block wx:else>
+                            <image class="hx-air-icon" src="{{item.transferDtos[0].acLogoUrl}}" wx:if="{{item.transferDtos[0].acLogoUrl}}"></image>
+                            <text>{{item.__render.firstText}}</text>
+                            <block wx:if="{{item.__render.isFlightNonstop&&!loveCare}}">
+                                <text class="hx-route-bar">|</text>
+                                <text>{{item.transferDtos[0].aCPlaneType}}</text>
+                            </block>
+                        </block>
+                    </view>
+                    <view class="hx-route-second" wx:if="{{!item.__render.isFlightNonstop}}">
+                        <text class="hx-route-num thin-border-all">2程</text>
+                        <block wx:if="{{item.transferDtos[1]&&item.transferDtos[1].saleFlag==='2'}}">
+                            <text>{{item.transferDtos[1].trainNo}}{{item.transferDtos[1].ticket.seatName}}</text>
+                            <text style="color: #ff6540">(预约)</text>
+                        </block>
+                        <block wx:else>
+                            <image class="hx-air-icon" src="{{item.transferDtos[1].acLogoUrl}}" wx:if="{{item.transferDtos[1].acLogoUrl}}"></image>
+                            <text>{{item.__render.secondText}}</text>
+                        </block>
+                    </view>
+                </view>
+                <view class="flex1" wx:if="{{loveCare}}"></view>
+                <view class="hx-price_box">
+                    <view class="hx-price">¥<text>{{item.__render.isOverBuy||item.__render.isLessBuy?item.cheapestPrice||item.totalPrice:item.totalPrice}}</text>
+                    </view>
+                    <view catchtap="showDiscountGuide" class="thin-border-all discount-tag" data-type="{{item}}" wx:if="{{hxMixDiscountTags&&hxMixDiscountTags[item.transferPlanId]&&hxMixDiscountTags[item.transferPlanId].maxDiscountAmount}}">可优惠¥{{hxMixDiscountTags[item.transferPlanId].maxDiscountAmount}}</view>
+                </view>
+                <view class="hx-booking" wx:if="{{loveCare||revision4}}">预订</view>
+            </view>
+            <view class="cross-detail-block" wx:if="{{item.cuponPrice>0&&!isHasTicket&&loveCare}}">
+                <text class="flight-lijian thin-border-all">{{item.cuponPrice}}元券可用</text>
+            </view>
+        </view>
+    </block>
+</view>
+<popMask id="explainMask">
+    <view class="explain-list">
+        <view class="explain-item">什么是同车接续换乘：购买同一车次两个路段的两个座位，确保 <span>全程有票直达</span> 。</view>
+        <view class="explain-item">举例说明： <span>若北京-上海（D701 全程 二等座 无票）</span> 。</view>
+        <view class="explain-item">您可购买： <span>北京-南京（D701 二等座 01车01F），南京-上海(D701 二等座 03车02F)</span> 。</view>
+        <view class="explain-item">中途更换一次座席，全程有票。</view>
+        <view class="explain-item">如果不同车厢列车内无法通过，则需出列车换车厢。</view>
+    </view>
+</popMask>
+<hxPop grabPreRateConfig="{{grabPreRateConfig}}" grabTitle="{{grabTitle}}" heguiAbTest="{{heguiAbTest}}" id="noticketSolution"></hxPop>
+<popMask id="bdPop">
+    <bdpOtherPlan grabPreRateConfig="{{grabPreRateConfig}}" grabTitle="{{grabTitle}}" heguiAbTest="{{heguiAbTest}}" id="bdpOtherPlanPop" isBdPop="{{1}}">
+        <view class="pop-footer flex-box flex-sb" style="margin-top: 0">
+            <view bindtap="seatBtnTap" class="footer-btn thin-border-all {{freeLightSpeed&&'free-grab'}}" data-type="{{1}}">继续抢票</view>
+            <view bindtap="bdJump" class="footer-btn active" data-style="3">立即预订</view>
+        </view>
+    </bdpOtherPlan>
+    <bdpPlans grabPreRateConfig="{{grabPreRateConfig}}" grabTitle="{{grabTitle}}" heguiAbTest="{{heguiAbTest}}" id="bdpPlans" isBdPop="{{1}}">
+        <view class="pop-footer flex-box flex-sb" style="margin-top: 0">
+            <view bindtap="seatBtnTap" class="footer-btn thin-border-all {{freeLightSpeed&&'free-grab'}}" data-type="{{2}}">{{bdBtnConfig.leftBtn}}</view>
+            <view bindtap="bdJump" class="footer-btn active" data-style="3">{{bdBtnConfig.rightBtn}}</view>
+        </view>
+    </bdpPlans>
+</popMask>
+<hxGuideMarketingPop id="hxGuideMarketingPop" wx:if="{{hxMixDiscountTags}}"></hxGuideMarketingPop>

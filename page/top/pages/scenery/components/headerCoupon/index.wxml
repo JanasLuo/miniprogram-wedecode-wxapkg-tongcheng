@@ -1,0 +1,78 @@
+<view bindtap="hideWithAnimation" bindtouchend="onTouchEnd" bindtouchstart="onTouchStart" class="coupon-tip {{animationClass}} {{newCouponMode&&'new'}}" style="top: {{statusBarHeight}}px" wx:if="{{couponList&&couponList.length&&visible}}">
+    <block wx:if="{{newCouponMode}}">
+        <block wx:if="{{couponList.length===1}}">
+            <template is="headerCouponItem" data="{{type:'single',coupon:couponList[0],countdownData:countdownData,index:0,fromPage:fromPage}}"></template>
+            <template is="headerCouponMoreIcon" data wx:if="{{couponList[0].couponCountDesc}}"></template>
+        </block>
+        <view class="multiple-list flex" wx:else>
+            <template is="headerCouponItem" data="{{type:'multiple',coupon:item,countdownData:countdownData,index:index}}" wx:for="{{couponList}}" wx:key="index"></template>
+            <view class="circle-icon flex-center">
+                <mpImage myClass="cir-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_header_coupon_mul.png"></mpImage>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="coupon-info">
+            <view class="coupon-left">
+                <view class="coupon-discount">
+                    <view class="discount-value font-tc-currency">{{couponList[0].couponType==1?couponList[0].discount:couponList[0].amount}}</view>
+                    <view class="discount-unit">{{couponList[0].couponType==1?'折':'元'}}</view>
+                </view>
+                <view class="coupon-condition">{{couponList[0].useSill}}</view>
+            </view>
+            <view class="coupon-right">
+                <view class="coupon-message">
+                    <view class="message-view">您已获得<view class="highlight">{{couponList[0].couponType==1?couponList[0].discount+'折':couponList[0].amount+'元'}}</view>{{couponList[0].couponsType==1?'商家优惠':'专属优惠'}}</view>
+                </view>
+                <view class="coupon-validity">有效期{{couponList[0].endDate}}</view>
+            </view>
+        </view>
+        <image alt="Coupon" class="coupon-image" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3popcoupon.png"></image>
+        <view class="coupon-count" wx:if="{{couponList[0].couponCountDesc}}">
+            <view class="count-view">多张券</view>
+        </view>
+    </block>
+</view>
+<template name="headerCouponItem">
+    <view class="coupon flex {{type}}">
+        <view class="left flex-center">
+            <view class="price-content flex-baseline-center">
+                <TextFit customClass="price" defaultFontSize="{{type==='single'?60:44}}" maxLength="{{4}}" text="{{coupon.couponType==1?coupon.discount:coupon.amount}}"></TextFit>
+                <text class="yuan">{{coupon.couponType==1?'折':'元'}}</text>
+            </view>
+        </view>
+        <view class="right flex-1 flex-center-between">
+            <view class="desc">
+                <view class="title flex-center" wx:if="{{type==='single'}}">
+                    <text>已获得</text>
+                    <text class="highlight">{{coupon.couponType==1?coupon.discount+'折':coupon.amount+'元'}}</text>
+                    <text>{{coupon.showType}}红包</text>
+                </view>
+                <view class="title ellipsis" wx:else>{{coupon.couponNameLower}}</view>
+                <view class="countdown flex-center-start" wx:if="{{countdownData&&countdownData[index]}}">
+                    <view class="num-box font-tc-currency flex-center">{{countdownData[index].hh}}</view>
+                    <view class="num-colon">
+                        <view class="cir"></view>
+                        <view class="cir"></view>
+                    </view>
+                    <view class="num-box font-tc-currency flex-center">{{countdownData[index].mm}}</view>
+                    <view class="num-colon">
+                        <view class="cir"></view>
+                        <view class="cir"></view>
+                    </view>
+                    <view class="num-box font-tc-currency flex-center">{{countdownData[index].ss}}</view>
+                    <view class="countdown-desc">后失效</view>
+                </view>
+                <view class="time-desc ellipsis" wx:elif="{{coupon.timeDesc}}">{{coupon.timeDesc}}</view>
+            </view>
+            <view bindtap="useCoupon" class="button flex-center" wx:if="{{type==='single'}}">去{{fromPage===3?'使用':'下单'}}</view>
+        </view>
+        <view class="circle top"></view>
+        <view class="circle bottom"></view>
+        <view class="line"></view>
+        <template is="headerCouponMoreIcon" data wx:if="{{type==='multiple'&&coupon.couponCountDesc}}"></template>
+    </view>
+</template>
+<template name="headerCouponMoreIcon">
+    <mpImage myClass="more-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_header_more_coupon.png"></mpImage>
+</template>

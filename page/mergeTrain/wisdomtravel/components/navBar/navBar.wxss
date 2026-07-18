@@ -1,0 +1,159 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.hx-nav-bar {
+    background: #fff;
+    overflow: hidden;
+    position: fixed;
+    z-index: 20000
+}
+
+.hx-nav-bar,.hx-nav-bg {
+    left: 0;
+    top: 0;
+    width: 100%
+}
+
+.hx-nav-bg {
+    height: 100%;
+    position: absolute;
+    z-index: -1
+}
+
+.hx-back-btn {
+    position: relative;
+    width: 40px
+}
+
+.hx-home-icon {
+    color: #333;
+    display: block;
+    height: 60rpx;
+    margin: 0 20rpx;
+    width: 60rpx
+}
+
+.hx-back-icon {
+    color: #333;
+    display: block;
+    height: 18px;
+    margin: 0 auto;
+    width: 10px
+}
+
+.hx-bar-content {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600
+}
+
+.hx-nav-list {
+    flex: 1
+}
+
+.empty-w87px {
+    width: 102px
+}
+
+.hx-share-btn-wrap {
+    align-items: center;
+    background: transparent;
+    display: flex;
+    height: 58rpx;
+    justify-content: center;
+    margin-right: 12rpx;
+    position: relative;
+    width: 58rpx;
+    z-index: 1
+}
+
+.hx-share-btn-border {
+    border: 1rpx solid #ddd;
+    border-radius: 50%;
+    height: 58rpx;
+    left: 0;
+    opacity: .68;
+    position: absolute;
+    top: 0;
+    width: 58rpx;
+    z-index: 1
+}
+
+.hx-share-btn {
+    height: 46rpx;
+    left: 0;
+    position: relative;
+    top: 0;
+    width: 46rpx
+}
+
+.hx-share-btn2 {
+    height: 36rpx;
+    left: 12rpx;
+    position: absolute;
+    top: 12rpx;
+    width: 36rpx
+}
+
+@keyframes scale-animation1 {
+    0% {
+        transform: scale(1)
+    }
+
+    40% {
+        transform: scale(1)
+    }
+
+    45% {
+        transform: scale(0)
+    }
+
+    90% {
+        transform: scale(0)
+    }
+
+    95% {
+        transform: scale(1)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+@keyframes scale-animation2 {
+    0% {
+        transform: scale(0)
+    }
+
+    40% {
+        transform: scale(0)
+    }
+
+    45% {
+        transform: scale(0)
+    }
+
+    50% {
+        transform: scale(1)
+    }
+
+    85% {
+        transform: scale(1)
+    }
+
+    90% {
+        transform: scale(0)
+    }
+
+    100% {
+        transform: scale(0)
+    }
+}
+
+.hx-share-animate1 {
+    animation: scale-animation1 5s steps(10) infinite
+}
+
+.hx-share-animate2 {
+    animation: scale-animation2 5s steps(10) infinite
+}

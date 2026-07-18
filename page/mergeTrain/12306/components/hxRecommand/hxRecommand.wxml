@@ -1,0 +1,37 @@
+<view class="hx-rec" wx:if="{{recList&&recList.length}}">
+    <view class="hx-car-title">
+        <image class="hx-car_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/hxmix/hx-lg-rec-car-title-icon-251215.png"></image>
+        <view class="hx-car-title_label">选择顺风车出行方案·</view>
+        <view class="hx-car-title_label hl">免登录更省心</view>
+    </view>
+    <view class="hx-rec-list">
+        <view class="hx-rec-item" wx:for="{{recList}}">
+            <view class="hx-rec-item_left">
+                <view class="hx-rec-item_station">
+                    <view class="hx-rec-item_station_start">{{item.fromCityName}}</view>
+                    <image class="hx-rec-item_arrow" mode="widthFix" src="https://file.40017.cn/wisdomtravel/hxmix/hx-lg-rec-arrow-251216.png"></image>
+                    <view class="hx-rec-item_station_end">{{item.toCityName}}</view>
+                </view>
+                <view class="hx-rec-car_tips">
+                    <block wx:if="{{item.carOwnerNum}}">
+                        <text>约</text>
+                        <text class="hl">{{item.carOwnerNum}}位</text>
+                        <text>车主顺路·跨城直达</text>
+                    </block>
+                    <text wx:if="{{!item.carOwnerNum}}">跨城直达</text>
+                </view>
+                <view class="hx-rec-car_tags">
+                    <view class="thin-border-all car-tag" wx:for="{{item.tagList}}" wx:for-item="tag">{{tag}}</view>
+                </view>
+            </view>
+            <view class="hx-rec-item_right">
+                <view class="hx-rec-item_price">
+                    <text class="hx-rec-item_price_prefix">¥</text>
+                    <text class="hx-rec-item_price_num">{{item.price}}</text>
+                    <text class="hx-rec-item_price_subfix">起</text>
+                </view>
+                <view bindtap="goToRec" class="hx-rec-item_btn" data-item="{{item}}">去购票</view>
+            </view>
+        </view>
+    </view>
+</view>

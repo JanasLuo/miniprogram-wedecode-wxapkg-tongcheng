@@ -1,0 +1,145 @@
+@import "careMode.wxss";
+
+.footer-w {
+    background: #fff;
+    bottom: 0;
+    box-shadow: 0 -4rpx 24rpx 0 rgb(0 0 0/8%);
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    right: 0;
+    z-index: 105
+}
+
+.footer-w.scrolling {
+    bottom: -100%
+}
+
+.footer-w .tab-list {
+    background: #fff;
+    color: #333;
+    font-size: 20rpx;
+    height: 88rpx;
+    position: relative
+}
+
+.footer-w .tab-item {
+    flex: 1;
+    height: 88rpx;
+    position: relative
+}
+
+.footer-w .v-line {
+    background-color: #e6e6e6;
+    flex: 0 0 2rpx;
+    height: 20rpx;
+    transform: scaleX(.5);
+    transform-origin: 0 0
+}
+
+.footer-w .tabname {
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.footer-w .tabicon {
+    margin-right: 10rpx
+}
+
+.footer-w .filternum {
+    background: #ff6a39;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 26rpx;
+    position: absolute;
+    right: calc(50% - 68rpx);
+    top: 14rpx;
+    width: 26rpx
+}
+
+.footer-w .tabbubble {
+    flex-direction: column;
+    left: 50%;
+    position: absolute;
+    top: -40rpx;
+    transform: translateX(-50%);
+    white-space: nowrap
+}
+
+.footer-w .tabbubble.long {
+    left: auto;
+    right: 0;
+    transform: none
+}
+
+.footer-w .tabbubble .bubble-c {
+    background: rgba(0,0,0,.8);
+    border-radius: 8rpx;
+    box-shadow: 0 3px 15px 0 rgba(0,0,0,.2);
+    color: #fff;
+    font-size: 22rpx;
+    height: 56rpx;
+    overflow: hidden;
+    padding: 0 16rpx
+}
+
+.footer-w .bubble-tri {
+    border-color: rgba(0,0,0,.8) transparent transparent;
+    border-style: solid;
+    border-width: 10rpx 10rpx 0;
+    height: 0;
+    width: 0
+}
+
+.footer-w .bubble-tri.train-bubble-tri {
+    left: 50%;
+    position: absolute;
+    top: 16rpx;
+    transform: translateX(-50%)
+}
+
+.footer-w .tabbubble .checkbox {
+    background: url("https://file.40017.cn/img140017cnproduct/fed/tcelxcx/icon-newcheck.png") no-repeat 50%/contain;
+    height: 20rpx;
+    margin-right: 8rpx;
+    width: 20rpx
+}
+
+.footer-w .tabbubble .checkbox.checked {
+    background: url("https://file.40017.cn/img140017cnproduct/fed/tcelxcx/icon-newchecked.png") no-repeat 50%/contain
+}
+
+.footer-w .tabbubble .close-bubble {
+    align-items: flex-start;
+    display: flex;
+    height: 40rpx;
+    justify-content: flex-end;
+    position: absolute;
+    right: 4rpx;
+    top: -8rpx;
+    width: 40rpx
+}
+
+.footer-w .tabname-loading {
+    animation: footer-breathe 1.2s ease-out infinite;
+    background: #f0f0f0;
+    border-radius: 4rpx;
+    height: 36rpx;
+    width: 86rpx
+}
+
+@keyframes footer-breathe {
+    0% {
+        background: #fafafa
+    }
+
+    50% {
+        background: #f0f0f0
+    }
+
+    100% {
+        background: #fafafa
+    }
+}

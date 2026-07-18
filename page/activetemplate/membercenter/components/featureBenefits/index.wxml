@@ -1,0 +1,30 @@
+<view class="featureBenefits-1" wx:if="{{showList&&showList.length>0||welfareMultipleInfo}}">
+    <view class="Va">
+        <image class="ear" src="http://pic5.40017.cn/i/ori/1Mc8hR4NSo0.png"></image>
+        <span class="title">精选权益</span>
+        <image class="ear" src="http://pic5.40017.cn/i/ori/1Mc8ieSyw1O.png"></image>
+    </view>
+    <view class="box">
+        <view bindtap="goWelfareMultipleInfo" class="multiple {{showList.length?'ul'+showList.length:''}}" style="{{showList&&showList.length==2?'background: url('+welfareMultipleInfo.backgroundImageUrl+') no-repeat 0 0 / 100% 100% ':''}}" wx:if="{{welfareMultipleInfo}}">
+            <view class="title">
+                <image src="http://pic5.40017.cn/i/ori/1LPfCyydiGk.png" wx:if="{{showList.length==2}}"></image>
+                <span class="omission1">{{welfareMultipleInfo.mainTitle}}</span>
+                <image src="http://pic5.40017.cn/i/ori/1LPfCyydiGk.png" wx:if="{{showList.length==2}}"></image>
+                <view class="p triangle" wx:else></view>
+            </view>
+            <view class="p arr" wx:if="{{welfareMultipleInfo.personalityTag}}">{{welfareMultipleInfo.personalityTag}}<image src="http://pic5.40017.cn/i/ori/1LPfC1qxZDy.png" wx:if="{{showList.length==2}}"></image>
+            </view>
+            <view class="p sub omission1" wx:if="{{welfareMultipleInfo.pendingCount}}">您有{{welfareMultipleInfo.pendingCount}}次权益待领取</view>
+        </view>
+        <view class="ul {{'no'+showList.length}} {{welfareMultipleInfo?'hasN1':''}}" wx:if="{{showList&&showList.length}}">
+            <view bindtap="goEquityDetail" class="li" data-item="{{item}}" wx:for="{{showList}}" wx:key="index">
+                <view class="arr">{{item.belongProjectName}}</view>
+                <view class="title">
+                    <span class="omission1">{{item.list[0]}}</span>
+                    <view class="triangle"></view>
+                </view>
+                <view class="sub omission1">{{item.list[1]}}</view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,63 @@
+<template name="card">
+    <navigator bindtap="jump" class="res5_li" data-url="{{item.finalJumpUrl}}" data-val="{{item}}" hoverClass="none" url="{{item.finalJumpUrl}}">
+        <view class="res5_top res5_top_2" wx:if="{{item.isThemeResource==2}}">
+            <imgLazy imgclass="res5_img res5_img_2" mode="aspectFill" src="{{item.ImageUrl}}" transbg="{{true}}"></imgLazy>
+        </view>
+        <view class="res5_top res5_top_2" wx:elif="{{item.isThemeResource}}">
+            <imgLazy imgclass="res5_img res5_img_2" mode="aspectFill" src="{{item.ImageUrl}}" transbg="{{true}}"></imgLazy>
+            <view class="res5_2_b_1"></view>
+            <view class="res5_2_b_2"></view>
+            <view class="res5_2_box flex">
+                <view class="res5_2_p1 flex">
+                    <view class="res5_2_line"></view>
+                    <view class="res5_2_p1_txt ellipsis">
+                        <text overflow="ellipsis">{{item.Content}}</text>
+                    </view>
+                    <view class="res5_2_line"></view>
+                </view>
+                <view class="res5_2_p2 flex">
+                    <view class="res5_2_img"></view>
+                    <view class="res5_2_p2_txt">{{item.Title}}</view>
+                    <view class="res5_2_img res5_2_img_2"></view>
+                </view>
+                <view class="res_2_p3" wx:if="{{item.sceneryNum}}">共{{item.sceneryNum}}个景点</view>
+            </view>
+        </view>
+        <block wx:else>
+            <view class="res5_top">
+                <imgLazy imgclass="res5_img" mode="aspectFill" src="{{item.AbsoluteImgPath}}" transbg="{{true}}"></imgLazy>
+                <view class="res5_icon flex">
+                    <view class="res5_video" wx:if="{{item.VideoUrl}}">
+                        <image class="v_img" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/auyor/icon_video.png"></image>
+                    </view>
+                    <view class="res5_vr" wx:if="{{item.VRUrl}}">
+                        <image class="r5_img" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/auyor/icon_vr.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="res5_bottom">
+                <view class="res5_p1 ellipsis">
+                    <text overflow="ellipsis">{{item.SNAME}}</text>
+                </view>
+                <view class="res5_p2">
+                    <text class="res5_p2_txt ellipsis">
+                        <text overflow="ellipsis">{{item.Summary}}</text>
+                    </text>
+                </view>
+                <view class="res5_p3">
+                    <text class="res5_label res5_label_{{item.type}}" wx:for="{{item.labels}}" wx:key="label">{{item.label}}</text>
+                </view>
+                <view class="res5_p4" wx:if="{{item.priceStatusDes}}">
+                    <text class="res4_mianfei">{{item.priceStatusDes}}</text>
+                </view>
+                <view class="res5_p4 flex" wx:else>
+                    <text class="res4_qi" wx:if="{{item.pricePreDesc}}">{{item.pricePreDesc}}</text>
+                    <text class="res4_yen">￥</text>
+                    <text class="res4_price">{{item.showPrice||item.salePrice}}</text>
+                    <text class="res4_qi">起</text>
+                    <text class="res4_disc" wx:if="{{!item.pricePreDesc&&item.reduceAmount>0}}">已减{{item.reduceAmount}}元</text>
+                </view>
+            </view>
+        </block>
+    </navigator>
+</template>

@@ -1,0 +1,74 @@
+<template name="CapsuleLeftIcon">
+    <view style="height: 30rpx; padding-right: 10rpx; border-radius: 15rpx; overflow: hidden; display: flex; align-items: center; background-color: #FDEAE6;{{hideicon?'padding-left: 10rpx':'padding-left: 4rpx'}}">
+        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/youhui/icon_wenhao_red.png" style="width: 22rpx; height: 22rpx; margin-right: 4rpx" wx:if="{{!hideicon}}"></image>
+        <span style="font-size: 20rpx; line-height: 1; color: #FF6541">{{content}}</span>
+    </view>
+</template>
+<template name="Capsule">
+    <view style="height: 40rpx; padding-left: 18rpx; padding-right: 18rpx; border-radius: 20rpx; overflow: hidden; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(270deg, #ff6541 0%, #ff8133 100%)">
+        <span style="font-size: 24rpx; line-height: 1; color: #fff; font-weight: 500">{{content}}</span>
+        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/youhui/book4-youhui-arrow-white@2x.png" style="width: 16rpx; height: 16rpx; {{showDownIcon?'margin-bottom: 4rpx; transform: rotate(90deg);':'transform: rotate(0deg);'}}" wx:if="{{showLeftIcon}}"></image>
+    </view>
+</template>
+<template name="CapsuleTag">
+    <view style="height: 34rpx; box-sizing: border-box; font-size: 22rpx; color: #FF421C; line-height: 1; padding-right: 8rpx; padding-left: 8rpx; border-radius: 4rpx; display: flex; justify-content: space-between; align-items: center; background-color: #FDEAE6">
+        <span style="font-size: 22rpx; line-height: 1">{{content}}</span>
+        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_arr_orange.png" style="width: 18rpx; height: 18rpx; margin-top: 1rpx"></image>
+    </view>
+</template>
+<template name="promotions">
+    <view id="promotion-info">
+        <view class="promotion-title {{promotionInfo.promotionList.length?'promotion-bg1':'promotion-bg2'}}">
+            <image class="img_new" src="https://file.40017.cn/img140017cnproduct/mpwl/order/promotion_title1.png?v=1" wx:if="{{promotionInfo.memberType==1}}"></image>
+            <image class="img_old" src="https://file.40017.cn/img140017cnproduct/mpwl/order/promotion_title2.png?v=1" wx:else></image>
+            <view style="margin-right: 30rpx;{{promotionInfo.promotionList.length?'color: #FF3300; font-weight: 500;position: relative;bottom: 10rpx;':'color: #111; font-weight: normal;'}}">
+                <text style="font-size: 28rpx">{{promotionInfo.prefixDes}}</text>
+                <text class="font-tc-currency" style="font-weight: 700;font-size:34rpx;position: relative;top: 2rpx" wx:if="{{promotionInfo.prefixAmount}}">{{promotionInfo.prefixYang}}<text>{{promotionInfo.prefixAmount}}</text>
+                </text>
+            </view>
+        </view>
+        <view style="background-color: #fff; margin-left: 15rpx; margin-right: 15rpx; border-radius: 16rpx; overflow: hidden">
+            <view bind:tap="allItemClick" data-idx="{{idx}}" data-promotion="{{promotion}}" style="position: relative" wx:for="{{promotionInfo.promotionList}}" wx:for-index="idx" wx:for-item="promotion" wx:key="idx">
+                <view style="position: absolute; left: 30rpx; right: 30rpx; top: 0; height: 1rpx; background-color: #F0F0F0" wx:if="{{idx!==0}}"></view>
+                <view class="" style="height: 86rpx; display: flex; justify-content: space-between; align-items: center">
+                    <view bind:tap="leftItemClick" class="" data-idx="{{idx}}" data-promotion="{{promotion}}" style="margin-left: 30rpx; display: flex; align-items: center">
+                        <block wx:for="{{promotion.leftList}}" wx:key="index">
+                            <text class="{{item.class}}" style="{{item.style}}" wx:if="{{item.type==='span'}}">{{item.content}}</text>
+                            <image class="{{item.class}}" src="{{item.content}}" style="{{item.style}}" wx:elif="{{item.type==='img'}}"></image>
+                            <template is="CapsuleLeftIcon" data="{{content:item.content}}" wx:elif="{{item.type==='leftIconCapsule'}}"></template>
+                        </block>
+                    </view>
+                    <view bind:tap="rightItemClick" class="" data-idx="{{idx}}" data-promotion="{{promotion}}" style="margin-right: 30rpx; display: flex; justify-content: space-between; align-items: center">
+                        <block wx:for="{{promotion.rightList}}" wx:key="index">
+                            <text class="{{item.class}}" style="{{item.style}}" wx:if="{{item.type==='span'}}">{{item.content}}</text>
+                            <image catch:tap="cashBackClick" class="{{item.class}}" data-idx="{{idx}}" src="https://file.40017.cn/img140017cnproduct/mpwl/order/youhui/{{promotion.cashbackSelected?'icon_seled':'icon_unsel'}}.png" style="{{item.style}}" tip="现金返现点击事件" wx:elif="{{item.type==='img'&&item.onclickFunName==='cashBackClick'}}"></image>
+                            <image class="{{item.class}}" src="{{item.content}}" style="{{item.style}}; transform:rotate({{promotion.showDescInfo&&promotion.descAssetsInfo?90:0}}deg)" wx:elif="{{item.type==='img'&&item.onclickFunName!=='cashBackClick'}}"></image>
+                            <template is="Capsule" data="{{ content:item.content,showLeftIcon:item.showLeftIcon,showDownIcon:!!(promotion.showDescInfo&&promotion.descAssetsInfo) }}" wx:elif="{{item.type==='capsule'}}"></template>
+                            <template is="CapsuleTag" data="{{content:item.content}}" wx:elif="{{item.type==='capsuleTag'}}"></template>
+                            <view class="{{item.class}}" style="{{item.style}}" tip="tag" wx:elif="{{item.type==='tag'}}">{{item.content}}</view>
+                        </block>
+                    </view>
+                </view>
+                <view style="margin: 0 30rpx 30rpx 30rpx; padding: 15rpx 20rpx; background-color: #F7F8FB; border-radius: 16rpx; font-size: 24rpx; color: #3D3D3D; white-space: pre-wrap" wx:if="{{promotion.promotionType!=='allrights'&&promotion.showDescInfo&&promotion.descInfo}}">
+                    <rich-text nodes="{{promotion.descInfo}}"></rich-text>
+                </view>
+                <view class="" hidden="{{!(promotion.promotionType==='allrights'&&promotion.showDescInfo&&!!promotion.descAssetsInfo)}}" style="margin: 0 30rpx 30rpx 30rpx; padding: 24rpx 20rpx; background-color: #F7F8FB; border-radius: 16rpx; font-size: 26rpx; color: #3D3D3D; white-space: pre-wrap">
+                    <view catch:tap="allItemClick" data-asset-info="{{assetInfo}}" data-idx="{{idx}}" style="margin-top: {{pidx===0?0:24}}rpx; height: 36rpx; display: flex; justify-content: space-between; align-items: center" wx:for="{{promotion.descAssetsInfo}}" wx:for-index="pidx" wx:for-item="assetInfo" wx:key="pidx">
+                        <view style="display: flex; align-items: center">
+                            <block wx:for="{{assetInfo.leftList}}" wx:for-index="lidx" wx:for-item="left" wx:key="content">
+                                <text class="{{left.class||''}}" style="{{left.style}}" wx:if="{{left.type==='span'}}">{{left.content}}</text>
+                                <template is="CapsuleLeftIcon" data="{{content:left.content,hideicon:assetInfo.promotionType==='allrights-blackwhale'}}" wx:elif="{{left.type==='leftIconCapsule'}}"></template>
+                            </block>
+                        </view>
+                        <view style="display: flex; justify-content: space-between; align-items: center">
+                            <block wx:for="{{assetInfo.rightList}}" wx:for-index="ridx" wx:for-item="right" wx:key="content">
+                                <text class="{{right.class}}" style="{{right.style}}" wx:if="{{right.type==='span'}}">{{right.content}}</text>
+                                <image class="{{right.class}}" src="{{right.content}}" style="{{right.style}}" wx:elif="{{right.type==='img'&&right.onclickFunName!=='cashBackClick'}}"></image>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

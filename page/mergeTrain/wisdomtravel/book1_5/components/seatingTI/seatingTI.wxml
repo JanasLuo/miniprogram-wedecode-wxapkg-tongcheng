@@ -1,0 +1,105 @@
+<view class="cabin-wrap" wx:if="{{transferType==='IT'||transferType==='TI'}}" wx:for="{{combinationSeatsInfo}}" wx:key="index">
+    <view class="c-box c-box-first ft-seat flex">
+        <view class="ft-seat-left">
+            <view class="c1-i c1-cb font0 ft-seat-wrap align-center">
+                <view class="p-box p-padding ft-seat-wrap-pirce">
+                    <text class="p-sign">¥</text>
+                    <text class="p" wx:if="{{item.subsidy&&item.subsidy.amount&&item.subsidy.price}}">{{item.subsidy.price}}</text>
+                    <text class="p" wx:elif="{{item.reduceAmount}}">{{item.totalTicketPrice-item.reduceAmount}}</text>
+                    <text class="p" wx:else>{{item.totalTicketPrice}}</text>
+                    <text class="sub-p" wx:if="{{item.subsidy&&item.subsidy.amount&&item.subsidy.price}}">¥{{item.totalTicketPrice}}</text>
+                </view>
+                <view wx:if="f-gutter"></view>
+                <view class="f-tag-box align-center">
+                    <view class="cash-show-list">
+                        <block wx:if="{{item.productMZ&&item.productMZ.length>0}}">
+                            <view catchtap="initBaggageStatementUrl" class="label-tag border-all label-zx-tags ver-t" data-product="{{item}}" data-serviceinfo="{{it.tag}}" data-serviceinfotag="marketingTag" data-tag="{{it}}" data-type="ancillaryActivities" wx:for="{{item.productMZ}}" wx:for-item="it" wx:key="index">
+                                <view class="tag-name">{{it.name}}</view>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+            <view class="c1-5" wx:if="{{item.subsidy&&item.subsidy.amount&&item.subsidy.price}}">
+                <view class="i-card-ys">
+                    <view catchtap="showDisCountDetail" class="tag" data-index="{{index}}" data-item="{{item}}">
+                        <i class="discount-icon"></i>已省¥{{item.subsidy.amount}}</view>
+                    <view class="tag-label" wx:if="{{item.subsidy.label&&item.subsidy.label.name}}">{{item.subsidy.label.name}}</view>
+                </view>
+            </view>
+            <view class="c2">
+                <view class="c2-1">
+                    <view catchtap="initBaggageStatementUrl" class="label-2 in-b" data-product="{{item}}" data-type="baggageLabel">
+                        <view class="in-b" wx:if="{{item.baggageLabel&&item.baggageLabel.length}}">
+                            <block wx:for="{{item.baggageLabel}}" wx:for-item="label" wx:key="index">
+                                <text class="{{label.color&&'in-'+label.color}}">{{label.name}}</text>
+                                <text wx:if="{{!label.last}}">，</text>
+                            </block>
+                        </view>
+                        <view class="in-b" wx:else>
+                            <text class="in-orange">行李额以航司为准</text>
+                        </view>
+                        <view class="in-b">
+                            <hxIcon class="icon-arrow-grey" name="arrow-right"></hxIcon>
+                        </view>
+                    </view>
+                    <view catchtap="initBaggageStatementUrl" class="label-2 in-b" data-product="{{item}}" data-type="refund">
+                        <view class="in-b" wx:if="{{item.refundEndorse&&item.refundEndorse.length}}">
+                            <block wx:for="{{item.refundEndorse}}" wx:for-item="label" wx:key="index">
+                                <text class="{{label.color&&'in-'+label.color}}">{{label.name}}</text>
+                                <text wx:if="{{!label.last}}">，</text>
+                            </block>
+                        </view>
+                        <view class="in-b" wx:else>
+                            <text class="in-orange">退改规以航司为准</text>
+                        </view>
+                        <view class="in-b">
+                            <hxIcon class="icon-arrow-grey" name="arrow-right"></hxIcon>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="c2">
+                <view class="in-b c-gary" wx:for="{{item.seatInfo}}" wx:for-item="label" wx:key="index">{{label.name}}</view>
+                <view class="in-b c-gary in-b-line" wx:for="{{item.flightInfo}}" wx:for-item="label" wx:key="index">{{label.name}}</view>
+            </view>
+            <view class="c3" data-c="{{c}}" data-ci="{{ci}}" data-tab="0" wx:if="{{item.limitTags&&item.limitTags.length}}">
+                <view class="c3-i" wx:for="{{item.limitTags}}">{{item.name}}：{{item.desc}}</view>
+            </view>
+        </view>
+        <view catchtap="bookTI" class="ft-seat-right" data-flight="{{flightProducts[index]}}" data-item="{{item}}">
+            <template is="BOOKBTN_NORMAL" data="{{ item:item,actionName:'bookTI',ticketsNum:item.flightRest<9||item.trainRest<9?item.restMin:0,flight:flightProducts[index] }}"></template>
+        </view>
+    </view>
+</view>
+<template name="BOOKBTN_NORMAL">
+    <view class="book-btn-wrap">
+        <block wx:if="{{showLCShelf}}">
+            <view catchtap="{{actionName}}" class="btn-xg-expand" data-index="{{id}}" data-item="{{item}}" wx:if="{{showQJpick}}">
+                <view class="xg-expand-s">
+                    <text>收起</text>
+                    <i class="v-icon-arrow"></i>
+                </view>
+            </view>
+            <view catchtap="{{actionName}}" class="book-btn flex-center" data-index="{{id}}" data-item="{{item}}" wx:else>
+                <text class="font-bold font32">选购</text>
+                <i class="arrow-right xg-arrow"></i>
+            </view>
+            <block wx:if="{{ticketsNum&&ticketsNum!='A'&&!showQJpick}}">
+                <view class="ticket">余{{ticketsNum}}张</view>
+                <view class="ticket-tri"></view>
+            </block>
+        </block>
+        <block wx:else>
+            <view catchtap="{{actionName}}" class="flex-center book-btn" data-flight="{{flight}}" data-item="{{item}}">
+                <text class="font36 font-bold">订</text>
+            </view>
+            <block wx:if="{{ticketsNum&&ticketsNum!='A'}}">
+                <view class="ticket">余{{ticketsNum}}张</view>
+                <view class="ticket-tri"></view>
+            </block>
+        </block>
+    </view>
+</template>
+
+<wxs module="shelfBIndMarketingActivity" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/shelfBIndMarketingActivity.wxs"/>

@@ -1,0 +1,42 @@
+<view class="face-pop flex-center" wx:if="{{visible&&redFacePackageInfo}}">
+    <view bind:tap="onClose" class="face-pop-mask" data-type="关闭"></view>
+    <view class="face-pop-content">
+        <mpImage myClass="bg-img" src="https://file.40017.cn/img140017cnproduct/mpwl/list/face_coupon_bg.png"></mpImage>
+        <mpImage bind:tap="onClose" data-type="关闭" myClass="icon-close" src="https://file.40017.cn/img140017cnproduct/mpwl/list/redfacepop_icon_close.png"></mpImage>
+        <view class="main flex-center flex-col">
+            <mpImage myClass="icon-member-type" src="https://file.40017.cn/img140017cnproduct/mpwl/list/face_coupon_icon_{{redFacePackageInfo.memberType==1?'new':'platform'}}.png"></mpImage>
+            <view class="title-container flex-end-center">
+                <mpImage myClass="left" src="https://file.40017.cn/img140017cnproduct/mpwl/list/face_coupon_title_{{redFacePackageInfo.maxType===1?'coupon':'discount'}}.png"></mpImage>
+                <StrokeFont styleConfig="{{styleConfig}}" text="{{maxDiscountNumber}}"></StrokeFont>
+                <mpImage myClass="right" src="https://file.40017.cn/img140017cnproduct/mpwl/list/face_coupon_title_{{redFacePackageInfo.maxType===1?'zhe':'yuan'}}.png"></mpImage>
+            </view>
+            <view class="content-container {{hasMoreCoupon&&'h-420px'}}" wx:if="{{redFacePackageInfo.redPackageInfoList&&redFacePackageInfo.redPackageInfoList.length}}">
+                <view class="coupon-item flex-center {{index===redFacePackageInfo.redPackageInfoList.length-1?'last':''}}" wx:for="{{redFacePackageInfo.redPackageInfoList}}" wx:key="index">
+                    <view class="price flex-center flex-col">
+                        <view class="flex-baseline-center" style="color: #FF512E">
+                            <view class="price-num font-tc-currency">
+                                <TextFit defaultFontSize="{{60}}" maxLength="{{3}}" text="{{item.couponType==1?item.discount:item.amount}}"></TextFit>
+                            </view>
+                            <text class="price-suffix">{{item.couponType==1?'折':'元'}}</text>
+                        </view>
+                        <view class="price-tag flex-center" wx:if="{{item.couponType==5}}">最高减</view>
+                    </view>
+                    <mpImage myClass="line" src="https://file.40017.cn/img140017cnproduct/mpwl/list/face_coupon_item_line@2.png"></mpImage>
+                    <view class="right flex-1">
+                        <view class="new-tag flex-center" wx:if="{{item.memberType===1}}">新人专享</view>
+                        <view class="content flex-start-center flex-col">
+                            <view class="name ellipsis">{{item.couponName}}</view>
+                            <view class="desc">
+                                <text wx:if="{{item.todayExpire==0}}">有效期至{{item.periodDesc}}</text>
+                                <text style="color: #FF512E" wx:else>今日到期</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="line" wx:if="{{hasMoreCoupon}}"></view>
+            </view>
+            <view class="liner-mask" wx:if="{{hasMoreCoupon}}"></view>
+            <view bind:tap="onClose" class="face-pop-btn flex-center" data-type="点击">开心收下</view>
+        </view>
+    </view>
+</view>

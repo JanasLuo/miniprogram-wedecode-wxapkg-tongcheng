@@ -1,0 +1,9 @@
+<view class="notice" style="top: {{isOld?0+extendHeight:top+extendHeight}}px" wx:if="{{isShow}}">
+    <view class="notice-left">
+        <text catch:tap="toggleShow" class="iconfont icon-X" data-value="{{false}}"></text>
+    </view>
+    <view catch:tap="openLink" class="notice-content {{isOld?'big':''}}">{{notice}}</view>
+    <view class="notice-right">
+        <text class="iconfont icon-jinru" wx:if="{{linkUrl}}"></text>
+    </view>
+</view>

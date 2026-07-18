@@ -1,0 +1,125 @@
+<template name="flight-trip-time">
+    <view catchtap="cardStateClick" class="tp-time-info flc {{torder.isGzhbJS?'tp-time-info2':''}}" data-point="{{'机票^'+torder.journeyDesc+'^'}}">
+        <view class="flc flx-1 fc01">
+            <view class="ticket-dep fill-grow">
+                <view class="fs24 fc0" wx:if="{{torder.isGzhb}}">计划</view>
+                <view class="fs24 fc0" wx:else>{{torder.vehicle.depDate}}</view>
+                <view class="prl fs52 fc0 fb mr-top-8">{{torder.vehicle.depTime}}</view>
+                <view class="fs24 fc0 mr-top-8 text-ellipsis">{{torder.vehicle.depStation}}</view>
+            </view>
+            <view catchtap="btnClickForPanel" class="fly-center flc fdc jcc no-shrink" data-btn="{{torder.panel&&torder.panel.text||''}}" data-panel="{{torder.panel}}">
+                <view class="no-shrink mrb icon-a {{torder.projectTag==='jiaotongguojijipiao'&&torder.panel&&torder.panel.text&&'icn-mt'}}"></view>
+                <view class="status-label flc" wx:if="{{torder.projectTag==='jiaotongguojijipiao'&&torder.panel&&torder.panel.text}}">
+                    <view class="fs24 fc6 tik-stas general-border">{{torder.panel.text}}</view>
+                </view>
+            </view>
+            <view class="ticket-arr fill-grow">
+                <view class="fs24 fc0" wx:if="{{torder.isGzhb}}">计划</view>
+                <view class="fs24 fc0" wx:else>{{torder.vehicle.arrDate}}</view>
+                <view class="prl fs52 fc0 fb mr-top-8">{{torder.vehicle.arrTime}}<text class="span-day fs22" wx:if="{{torder.isGzhb&&torder.vehicle.durationDesc}}">{{torder.vehicle.durationDesc}}</text>
+                </view>
+                <view class="fs24 fc0 mr-top-8 text-ellipsis">{{torder.vehicle.arrStation}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="train-trip-time">
+    <view catchtap="cardStateClick" class="tp-time-info flc" data-point="{{'火车票^'+torder.journeyDesc+'^'}}">
+        <view class="flc flx-1 fc01">
+            <view class="ticket-dep fill-grow">
+                <view class="fs24 fc0">{{torder.vehicle.depDate}}</view>
+                <view class="prl fs52 fc0 fb mr-top-8">{{torder.vehicle.depTime}}</view>
+                <view class="fs24 fc0 mr-top-8 text-ellipsis">{{torder.vehicle.depStation}}</view>
+            </view>
+            <view class="no-shrink" wx:if="{{torder.panel}}">
+                <view class="total-time fs20 fc6 fac" wx:if="{{torder.panel.info}}">{{torder.panel.info}}</view>
+                <view catchtap="btnClickForPanel" class="station-info fs24 fc6 fac" data-btn="{{torder.panel.text}}" data-panel="{{torder.panel}}">时刻表<image class="sta-arr" src="https://pic5.40017.cn/i/ori/1DjU2eH4Mko.png"></image>
+                </view>
+            </view>
+            <view class="ticket-center no-shrink" wx:else></view>
+            <view class="ticket-arr fill-grow">
+                <view class="fs24 fc0">{{torder.vehicle.arrDate}}</view>
+                <view class="prl fs52 fc0 fb mr-top-8">{{torder.vehicle.arrTime}}</view>
+                <view class="fs24 fc0 mr-top-8 text-ellipsis">{{torder.vehicle.arrStation}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="flight-num">
+    <view class="vcc-tit flx fls" wx:if="{{isJoint}}">
+        <text class="vc-num fs32 fc0 fb no-shrink">{{torder.journeyDesc+' '+torder.vehicle.vehicleType}}</text>
+        <view class="flx mrl-16">
+            <view class="fill-grow">
+                <view class="fs24 fc0 mar-top-12 text-ellipsis">{{torder.vehicle.vehicleCompanyName+torder.vehicle.vehicleNo}}</view>
+                <view class="mar-top-9 fs20 fc9 text-ellipsis" wx:if="{{torder.vehicle.realCompanyName}}">
+                    <image class="real-img" src="https://pic5.40017.cn/i/ori/1D9S0mNDrag.png"></image>实际承运 {{torder.vehicle.realCompanyName+torder.vehicle.realVehicleNo}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="train-num">
+    <view class="vcc-tit fle" wx:if="{{isJoint}}">
+        <text class="vc-num fs32 fc0 fb no-shrink">{{torder.journeyDesc+' '+torder.vehicle.vehicleType}}</text>
+        <text class="vc-checi fs24 fc0">{{torder.vehicle.vehicleNo}}</text>
+    </view>
+</template>
+<template name="flight-vc">
+    <view class="fly-vc flx fdc" wx:if="{{torder.vcDta&&!torder.isGzhbJS}}">
+        <view class="flc">
+            <view catchtap="viceCardItemClick" class="vcit flc" data-vice="{{item}}" wx:if="{{item.type!=='psgSeat'}}" wx:for="{{torder.vcDta}}" wx:key="index">
+                <text class="vcit-tit">{{item.title}}</text>
+                <view class="ckin flc" wx:if="{{item.type=='checkInCounter'}}">
+                    <text class="vcit-val fs24 fc0 fb lh1 text-ellipsis">{{item.content2?item.content2:'--'}}</text>
+                    <view class="vcit-arr" wx:if="{{item.popShow}}"></view>
+                </view>
+                <view class="vcit-val fs24 fc0 fb lh1 text-ellipsis" wx:else>{{item.content||'--'}}</view>
+            </view>
+        </view>
+        <view class="vcit psg-vc" wx:if="{{item.type==='psgSeat'&&!torder.isGzhb}}" wx:for="{{torder.vcDta}}" wx:key="index">
+            <text class="vcit-tit psgtt">{{item.title}}</text>
+            <view class="psg-wrap flc">
+                <text class="vcit-val psg-it fs24 fc0 fb text-ellipsis" wx:if="{{item.content&&item.content.length}}" wx:for="{{item.content}}" wx:for-index="m" wx:for-item="n" wx:key="m">{{n&&n.name?n.name+(n.seatNo?'('+n.seatNo+')':''):''}}</text>
+                <text class="vcit-val fs24 fc0 fb text-ellipsis" wx:if="{{!item.content||!item.content.length}}">--</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="train-vc">
+    <view class="trn-vc flx fdc">
+        <view class="flc">
+            <view class="tk-vc-tit fs24 fc9 no-shrink">检票口</view>
+            <view class="tk-vc-ck">
+                <view class="tk-vc-val fs24 fc0 fb text-ellipsis">{{torder.vcDta.ticket||'--'}}</view>
+                <view class="tk-vc-tip fs20 fc9" wx:if="{{torder.vcDta.ticket!='以车站为准'}}">(以车站为准)</view>
+            </view>
+        </view>
+        <view class="psg">
+            <view class="tk-vc-tit psg-it fs24 fc9 no-shrink">乘车人</view>
+            <view class="flx fdc fs24 fc0 fb fill-grow" wx:if="{{torder.vcDta.psgList.length}}">
+                <block wx:if="{{torder.vcDta.psgList.length>2&&(isJoint&&idx==0&&!isPsgExpand1||isJoint&&idx==1&&!isPsgExpand2||!isJoint&&!isPsgExpand1)}}">
+                    <template is="psg-item-row" data="{{ psgLs:tools.sliceLs(torder.vcDta.psgList,0,2) }}"></template>
+                    <view catchtap="expandHxHcPsg" class="psg-all fac" data-idx="{{idx}}">
+                        <text class="fs24 fc6">查看全部</text>
+                        <image class="psg-all-arr" src="https://pic5.40017.cn/i/ori/1D9H0vWrRYY.png"></image>
+                    </view>
+                </block>
+                <template is="psg-item-row" data="{{psgLs:torder.vcDta.psgList}}" wx:else></template>
+            </view>
+            <view class="tk-vc-it-psg fs24 fc0 fb" wx:else>--</view>
+        </view>
+    </view>
+</template>
+<template name="psg-item-row">
+    <view class="flex-between-vc tk-vc-it-psg psg-it" wx:for="{{psgLs}}" wx:key="{{index}}">
+        <view class="flc {{item.qrcodeUrl?'psg-lf-1':'psg-lf-2'}}">
+            <text class="text-ellipsis">{{item.name?item.name:''}}</text>
+            <text class="no-shrink">{{item.name?item.seatNo?'('+item.seatNo+(item.seatType?item.seatType:'')+')':'':''}}</text>
+        </view>
+        <view catchtap="jumpRideCode" class="ride-code flc no-shrink" data-pj="huixing" data-psg="{{item}}" wx:if="{{item.qrcodeUrl}}">
+            <image class="rc-img" src="https://pic5.40017.cn/i/ori/1LVHGGAU7vy.png"></image>
+            <text class="rc-txt fs20">乘车码</text>
+        </view>
+    </view>
+</template>
+
+<wxs module="tools" src="../../../page/home/ordernew/trip/tools/tools.wxs"/>

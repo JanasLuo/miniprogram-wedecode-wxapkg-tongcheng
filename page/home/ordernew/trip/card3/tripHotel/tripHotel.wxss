@@ -1,0 +1,126 @@
+@import "../../../page/home/ordernew/trip/card/template/general.wxss";
+
+.hotel-card {
+    padding-bottom: 4rpx
+}
+
+.card-wrap {
+    border-radius: 16rpx
+}
+
+.cw2 {
+    padding-bottom: 16rpx
+}
+
+.ticket-info {
+    margin-top: -90rpx;
+    padding-bottom: 30rpx;
+    padding-top: 20rpx
+}
+
+.ticket-icon {
+    height: 60rpx;
+    margin-right: 10rpx;
+    width: 60rpx
+}
+
+.ticket-state {
+    align-self: stretch
+}
+
+.hotelTag {
+    line-height: 40rpx
+}
+
+.tagType {
+    background: #f3fff8;
+    border: 1rpx solid #9de2d5;
+    border-radius: 8rpx;
+    color: #13bb97;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 35rpx;
+    margin-left: 15rpx;
+    width: 90rpx
+}
+
+.hotels {
+    display: flex
+}
+
+.dec-left {
+    flex-grow: 1;
+    position: relative
+}
+
+.dec-right {
+    background: url("https://pic5.40017.cn/i/ori/1KaxUPxVIc0.jpg") 50% no-repeat;
+    background-size: 160rpx 160rpx;
+    border-radius: 16rpx;
+    height: 160rpx;
+    width: 160rpx
+}
+
+.desc-tip {
+    line-height: 36rpx;
+    margin-right: 30rpx;
+    margin-top: 12rpx
+}
+
+.taocan {
+    background: #ecfef2;
+    border-radius: 4rpx;
+    color: #45cc6d;
+    display: inline-block;
+    line-height: 32rpx;
+    margin-left: 10rpx;
+    padding: 0 10rpx;
+    text-align: center
+}
+
+.desc-link {
+    color: #22ba66;
+    font-size: 22rpx;
+    margin-left: 4rpx
+}
+
+.dec-title {
+    line-height: 46rpx;
+    margin: 0 30rpx 20rpx
+}
+
+.enName {
+    margin: -12rpx 30rpx 10rpx
+}
+
+.pt30 {
+    padding-top: 30rpx
+}
+
+.project-tag {
+    height: 60rpx;
+    width: 60rpx
+}
+
+.hotelImg {
+    align-self: flex-start;
+    border-radius: 16rpx;
+    height: 160rpx;
+    position: relative;
+    width: 160rpx
+}
+
+.nav_bg {
+    background: #fff;
+    border-radius: 0 0 8rpx 8rpx;
+    bottom: 0;
+    box-sizing: border-box;
+    color: #45cc6d;
+    height: 32rpx;
+    left: 0;
+    line-height: 32rpx;
+    opacity: .8;
+    position: absolute;
+    right: 0;
+    text-align: center
+}

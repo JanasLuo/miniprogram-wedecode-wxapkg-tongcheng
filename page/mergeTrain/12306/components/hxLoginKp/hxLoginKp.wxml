@@ -1,0 +1,93 @@
+<block wx:if="{{!isNewUI}}">
+    <view class="hxTicket {{useComponentName=='forgetpswd'?'hxTicket-forget':useComponentName=='forgetpswd2'?'hxTicket-forget-fail':''}}" wx:if="{{list&&list.length}}">
+        <view class="hxTicket-title" wx:if="{{useComponentName!='forgetpswd2'}}">不想登录{{bookType=='12306split'?'分开预订':'12306'}}？为您推荐</view>
+        <view>
+            <view class="no-login-ticket" wx:for="{{list}}" wx:key="index">
+                <view class="flex-box v-flex-center">
+                    <view class="flex1">
+                        <view class="title">{{item.TagText}}</view>
+                        <view class="sub-title-box">
+                            <view class="price flex1">
+                                <rich-text nodes="{{item.ExplainOne}}"></rich-text>
+                            </view>
+                            <view class="price price-text">
+                                <text>¥</text>
+                                <text class="num">{{item.SalePrice}}</text>
+                                <text>/张</text>
+                            </view>
+                        </view>
+                        <view class="label-box">
+                            <view class="label thin-border-all label-margin-right" wx:if="{{item.showTag}}" wx:for="{{item.showTag}}" wx:for-item="itemText">{{itemText.tagName}}</view>
+                            <view class="flex1"></view>
+                        </view>
+                    </view>
+                    <view bindtap="buyKp" class="btn-small" data-selectcurrentproduct="{{item}}">{{item.BtnText}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</block>
+<block wx:else>
+    <view class="hx-shelf" wx:if="{{list&&list.length}}">
+        <view class="hx-shelf_title">
+            <image class="hx-shelf_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/hxmix/hx-lg-rec-title-icon-251215.png"></image>
+            <view class="hx-shelf_title_label">不想登录？推荐以下方案</view>
+        </view>
+        <view>
+            <view class="hx-shelf-list" wx:for="{{list}}" wx:key="index">
+                <view class="hx-shelf-item">
+                    <view class="hx-shelf-item_left">
+                        <view class="hx-shelf-item_title">{{item.TagText}}</view>
+                        <view class="hx-shelf-item_tips" wx:if="{{item.ExplainOne}}">
+                            <rich-text nodes="{{item.ExplainOne}}"></rich-text>
+                        </view>
+                    </view>
+                    <view class="hx-shelf-item_right">
+                        <view class="hx-shelf-item_price">
+                            <text class="hx-shelf-item_price_prefix">¥</text>
+                            <text class="hx-shelf-item_price_num">{{item.SalePrice}}</text>
+                            <text class="hx-shelf-item_price_subfix">/张</text>
+                        </view>
+                        <view bindtap="buyKp" class="hx-shelf-item_btn" data-selectcurrentproduct="{{item}}">去购票</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</block>
+<confirmMsg catch:cancelEvent="doCancel" catch:confirmEvent="doBuy" confirmMsg="{{bjConfig}}" isShowConfirm="{{showBjPop}}">
+    <view class="cs-title" slot="customConfirm-slotTitle">{{bjItem.recommendPoint}}</view>
+    <view class="csi-box" slot="customConfirm-slotMsg">
+        <view class="csi-bold">¥<text>{{bjItem.SalePrice}}</text>/{{bjItem.unit||'张'}}</view>
+        <view class="cs-item">{{bjItem.proBriefDes}}</view>
+    </view>
+</confirmMsg>
+<confirmMsg catch:cancelEvent="doLoginCancel" catch:confirmEvent="doLoginBuy" confirmMsg="{{loginFailConfig}}" isShowConfirm="{{showLoginFailPop}}">
+    <view class="cs-title cs-title2" slot="customConfirm-slotTitle">{{failItem.proUseGuid}}</view>
+    <view class="csi-box csi-box2" slot="customConfirm-slotMsg">
+        <view class="csi-bold">{{failItem.TagText}}<text>¥{{failItem.SalePrice}}/{{failItem.unit||'张'}}</text>
+        </view>
+        <view class="cs-item2">
+            <view class="cs-item2-1">
+                <view class="cs-item2-img"></view>
+                <view class="cs-item2-text">{{failItem.salePointSummary}}</view>
+            </view>
+            <view class="cs-item2-1">
+                <view class="cs-item2-img cs-item2-img2"></view>
+                <view class="cs-item2-text">{{failItem.recommendPoint}}</view>
+            </view>
+            <view class="cs-item2-1">
+                <view class="cs-item2-img cs-item2-img3"></view>
+                <view class="cs-item2-text">{{failItem.salePointSummary1}}</view>
+            </view>
+        </view>
+    </view>
+</confirmMsg>
+<confirmMsg catch:cancelEvent="forgetCancel" catch:confirmEvent="forgetBuy" confirmMsg="{{forgetConfig}}" isShowConfirm="{{showForgetPop}}">
+    <view class="cs-title" slot="customConfirm-slotTitle">{{forgetItem.recommendPoint}}</view>
+    <view class="csi-box" slot="customConfirm-slotMsg">
+        <view class="csi-bold">¥<text>{{forgetItem.SalePrice}}</text>/{{forgetItem.unit||'张'}}</view>
+        <view class="cs-item">{{forgetItem.proBriefDes}}</view>
+    </view>
+</confirmMsg>
+<wxModal id="hxModal"></wxModal>

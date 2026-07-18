@@ -1,0 +1,36 @@
+<view class="train-list">
+    <view catchtap="jumpTrainDetail" class="train-item border-bottom" data-index="{{index}}" data-item="{{item}}" wx:for="{{list}}" wx:key="index">
+        <view class="train-info">
+            <view class="flex1 color-3">
+                <view class="time letter-sapcing">{{item.fmtime}}</view>
+                <view class="station overflow">{{showTrainAb==='A'?item.depStationName:item.fmcity}}</view>
+            </view>
+            <view class="flex1 text-center time-trainno">
+                <view class="used-time">{{item.UsedTimepsStr}}</view>
+                <image class="train-arrow" mode="widthFix" src="{{imgUrlBase}}train-arrow.png"></image>
+                <view class="train-no">{{item.trainno}}</view>
+            </view>
+            <view class="flex1 flex-right color-3">
+                <view class="time">
+                    <text class="letter-sapcing">{{item.totime}}</text>
+                    <text class="cross-date letter-sapcing" wx:if="{{item._crossText}}">{{item._crossText}}</text>
+                </view>
+                <view class="station overflow">{{showTrainAb==='A'?item.arrStationName:item.tocity}}</view>
+            </view>
+            <view class="price-wrap text-right org-n letter-sapcing">
+                <text class="rmb">¥</text>
+                <text class="price">{{item.price}}</text>
+                <text class="qi">起</text>
+            </view>
+        </view>
+        <view class="train-seats align-center">
+            <view class="seat-item align-center seat-item_{{subIndex}}" wx:for="{{item.TicketFilter}}" wx:for-index="subIndex" wx:for-item="subItem">
+                <view class="seat-cn">{{subItem.cn}}</view>
+                <view wx:if="{{subItem.seats==='21'}}">有</view>
+                <view wx:elif="{{subItem.seats!=='0'}}">{{subItem.seats}}</view>
+                <view class="org-n" wx:elif="{{subItem.QP}}">抢</view>
+                <view class="org-n" wx:elif="{{subItem.houBuSeatFlag==='1'}}">候补</view>
+            </view>
+        </view>
+    </view>
+</view>

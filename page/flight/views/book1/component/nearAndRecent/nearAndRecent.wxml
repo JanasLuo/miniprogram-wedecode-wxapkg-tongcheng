@@ -1,0 +1,122 @@
+<view class="near-box bg-fff" wx:if="{{recData.recentDirectFlight&&recData.recentDirectFlight.length}}">
+    <view class="relative">
+        <view class="flex-ac h88 pl28 c-333 fwb fs28 bg-fff relative">近期低价<view class="bc-f0f0f0 dbb"></view>
+        </view>
+        <view class="relative" wx:if="{{recData.recentDirectFlightTabs.length}}">
+            <view class="bc-f0f0f0 dbb"></view>
+            <template is="FILTER_LIST" data="{{list:recData.recentDirectFlightTabs,type:'recentDirectFlight',isSkyline:isSkyline,anchoringId:anchoringId,rpxR:rpxR}}"></template>
+            <block wx:for="{{recData.recentDirectFlightTabs}}" wx:for-item="each">
+                <template is="FLIGHT" data="{{flight:recData.recentDirectFlight[each.idx],each:each,logoV:logoV}}" wx:if="{{each.selected}}"></template>
+                <view bindtap="jumpRecentDir" class="flex-ac-jc c-333 fs24 w100p h80 relative" data-idx="{{each.idx}}" data-index="{{rdI}}" data-straight="{{recData.recentDirectFlight[each.idx]}}" data-strategy-id="03" wx:if="{{each.selected}}">
+                    <view class="bc-f0f0f0 dbt"></view>{{each.depDate}} {{each.depWeekDay}} 全部航班<iconx extendStyle="color:#B2B2B2;font-size:24rpx;margin-left:4rpx;" name="arrow-right"></iconx>
+                </view>
+            </block>
+        </view>
+    </view>
+</view>
+<view class="near-box bg-fff" wx:if="{{recData.nearFlight&&recData.nearFlight.length}}">
+    <view class="relative">
+        <view class="flex-ac h88 pl28 c-333 fwb fs28 bg-fff relative">邻近城市<view class="bc-f0f0f0 dbb"></view>
+        </view>
+        <view class="relative" wx:if="{{recData.nearFlightTabs.length}}">
+            <template is="FILTER_LIST" data="{{list:recData.nearFlightTabs,type:'nearFlight',isSkyline:isSkyline,anchoringId:anchoringId,rpxR:rpxR}}"></template>
+            <block wx:if="{{each.selected}}" wx:for="{{recData.nearFlightTabs}}" wx:for-item="each">
+                <template is="FLIGHT" data="{{flight:recData.nearFlight[each.idx],each:each,logoV:logoV}}"></template>
+                <view catchtap="jumpNearLine" class="flex-ac-jc c-333 fs24 w100p h80 relative" data-idx="{{each.idx}}" data-list="{{recData.nearFlight}}" data-near="{{recData.nearFlight[each.idx]}}" wx:if="{{each.selected}}">
+                    <view class="bc-f0f0f0 dbt"></view>{{each.airLine}} 全部航班<iconx extendStyle="color:#B2B2B2;font-size:24rpx;margin-left:4rpx;" name="arrow-right"></iconx>
+                </view>
+            </block>
+        </view>
+    </view>
+</view>
+<template name="FLIGHT">
+    <view class="fs22 c-333 flex-ac pl28 pr28 mb20 pb8 flex-wrap lh1" wx:if="{{flight.ntp}}">
+        <block wx:if="{{flight.ntp==='NO'}}">{{flight.fcn}}到<view class="c-ff6a39">{{flight.ncn}}</view>
+        </block>
+        <block wx:else>
+            <view class="c-ff6a39">{{flight.ncn}}</view>到{{flight.tcn}}</block>
+        <view>路程约{{flight.nd}}分钟，费用约{{flight.np}}元</view>
+    </view>
+    <view bindtap="goBook15" class="f-dir pb16 bg-fff relative" data-from="recommend" data-item="{{flight}}" data-recommend="{{true}}" data-rindex="{{each.idx}}" wx:if="{{flight.lp&&flight.selected&&each.selected}}">
+        <view class="dbb bc-f0f0f0"></view>
+        <view class="dbt bc-f0f0f0"></view>
+        <view class="ds-flex pt20 pl28 pr28 pb0">
+            <view class="flex1">
+                <view class="ds-flex items-center f2lt mb16 c-333">
+                    <view class="flex-0-0-124">
+                        <view class="fs38 lh1 fwb">{{flight.dst}}</view>
+                        <view class="h28 mt4 fs22 lh28" style="color:{{flight.start_name_color||''}}">{{wxs.lenDeal(flight.dasn,4,3)}}{{flight.dat||''}}</view>
+                    </view>
+                    <view class="ds-flex justify-center items-center line-b relative flex-0-0-166 h68">
+                        <view class="relative w102 h4 bg-e6e6e6">
+                            <view class="absolute r--6 b-0 w0 h0 bb8 bbc-e6e6e6 br12 brc-transparent"></view>
+                        </view>
+                        <view class="ds-flex justify-center items-center absolute t-0 r-0 b-0 l-0 flex-column" wx:if="{{flight.nos||flight.ps&&flight.ps.g5&&flight.ps.g5.g5sc||flight.g5&&flight.g5.sc}}">
+                            <view class="h20 mt4 c-919997 fs18 lh1">{{wxs.getStop(flight).time}}</view>
+                            <view class="relative ds-flex items-center h22 pt0 pb0 pl4 pr4 fs18 bg-fff">{{wxs.getStop(flight).key}}<view class="dba bc-dcdcdc rd-8"></view>
+                            </view>
+                            <view class="h18 mt4 fs18 lh1">{{wxs.getStop(flight).value}}</view>
+                        </view>
+                    </view>
+                    <view class="flex-0-0-124 relative tr">
+                        <view class="fs38 lh1 fwb">{{flight.ast}}</view>
+                        <view class="h28 mt4 fs22 lh28" style="color:{{flight.end_name_color||''}}">{{wxs.lenDeal(flight.aasn,4,3)}}{{flight.aat||''}}</view>
+                        <view class="absolute t--18 r-0 fs18 lh1 nowrap" wx:if="{{flight.crossDays}}">{{flight.crossDays}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="ds-flex flex-0-0-276 flex-column items-end">
+                <view class="c-ff6a39 lh1 relative">
+                    <text class="price-sign ml4 fwb fs20">¥</text>
+                    <text class="price-num fwb fs38">{{flight.lp}}</text>
+                </view>
+                <view class="lh1 h28 mt8 c-999 tr fs22" wx:if="{{flight.rd}}">{{flight.rd}}</view>
+            </view>
+        </view>
+        <view class="ds-flex pl28 pr28">
+            <view class="flex1">
+                <view class="ds-flex items-center flex-wrap c-888 fs22 lh28 justify-start">
+                    <block wx:if="{{flight.g5&&flight.g5.fftsd&&flight.g5.fftsd.ac&&flight.g5.sftsd&&flight.g5.sftsd.ac}}">
+                        <view class="inline-block w20 h20 mr8 mt8 mb8 lh1" style="background:url({{logoWxs.getAirLogo(0,flight.g5.fftsd.ac,logoV)}}) no-repeat center center / contain"></view>
+                        <view class="mt8 mb8 lh1">{{flight.g5.fftsd.asn}}</view>
+                        <view class="relative t-0 w2 h15 ml8 mr8 bg-e6e6e6 scalex-50 transform-origin-0-0"></view>
+                        <view class="inline-block w20 h20 mr8 mt8 mb8 lh1" style="background:url({{logoWxs.getAirLogo(0,flight.g5.sftsd.ac,logoV)}}) no-repeat center center / contain"></view>
+                        <view class="mt8 mb8 lh1">{{flight.g5.sftsd.asn}}</view>
+                        <view class="relative t-0 w2 h15 ml8 mr8 bg-e6e6e6 scalex-50 transform-origin-0-0"></view>
+                        <view class="mt8 mb8 lh1">总{{wxs.getHMText(flight.td)}}</view>
+                    </block>
+                    <block wx:else>
+                        <view class="inline-block w20 h20 mr8 mt8 mb8 lh1" style="background:url({{logoWxs.getAirLogo(0,flight.ac,logoV)}}) no-repeat center center / contain"></view>
+                        <view class="mt8 mb8 lh1">{{flight.asn}} {{flight.fn}}</view>
+                        <view class="ml4 c-313332 mt8 mb8 lh1" wx:if="{{flight.icsf}}">共享</view>
+                        <block wx:if="{{wxs.getAmn(flight)}}">
+                            <view class="relative t-0 w2 h15 ml8 mr8 bg-e6e6e6 scalex-50 transform-origin-0-0"></view>
+                            <view class="mt8 mb8 lh1" wx:if="{{wxs.getAmn(flight)}}">{{wxs.getAmn(flight)}}</view>
+                        </block>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <view class="ds-flex items-center pl28">
+            <view class="w-fit mt8 h28 ba bc-e6e6e6 rd-4" wx:if="{{flight.rtg&&flight.rtgt=='HzNearActivity'}}">
+                <view class="pl4 pr4 c-999 fs20">{{flight.rtg}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="FILTER_LIST">
+    <view class="ml28 relative">
+        <view class="absolute t-0 r-0 z-10 w28 h100p" style="background: linear-gradient(to left, #fff 0%, rgb(255 255 255 / 0%) 100%)"></view>
+        <scroll-view enablePassive scrollWithAnimation scrollX class="flex-ac shrink-0 relative h98 pb20 pt20 border-box" enhanced="{{true}}" scrollIntoView="{{anchoringId}}" scrollIntoViewAlignment="center" scrollIntoViewOffset="{{isSkyline?0:-220/rpxR}}" showScrollbar="{{false}}" type="list">
+            <view class="flex-ac">
+                <view bindtap="tabItemClick" class="nowrap shrink-0 bg-fafafa fs22 rd-8 pl24 pr24 h54 flex-ac-jc mr16 relative {{item.selected?'c-06c584 border-box':'c-333 '}}" data-index="{{index}}" data-item="{{item}}" data-type="{{type}}" id="FILTER_{{type}}_{{index}}" wx:for="{{list}}">{{item.depDate||item.airLine}} {{item.depWeekDay}} {{item.price?'¥'+item.price+'起':''}}<view class="dba ba2 rd-16 {{item.selected?'bc-06c584':'bc-transparent'}}"></view>
+                    <view class="w28 h28 cover bg-center no-repeat absolute r-0 b-0" style="background-image: url('https://file.40017.cn/img140017cnproduct/fed/tcelxcx/icon-tri.png')" wx:if="{{item.selected}}"></view>
+                </view>
+            </view>
+            <view class="shrink-0 w1 h1" wx:if="{{!isSkyline}}"></view>
+        </scroll-view>
+    </view>
+</template>
+
+<wxs module="cWxs" src="../../../page/flight/views/book1/book1.wxs"/>
+<wxs module="wxs" src="../../../page/flight/views/book1/template/flightList/flightList.wxs"/>

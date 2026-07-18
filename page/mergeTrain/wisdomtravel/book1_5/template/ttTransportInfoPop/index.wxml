@@ -1,0 +1,57 @@
+<template name="ttTransportInfoPop">
+    <popMask id="sameTrainGuidance">
+        <view class="stg-head" slot="head">
+            <view class="stg-header-title"></view>
+        </view>
+        <view class="stg-wrap">
+            <view class="stg-box stg-tips">中途到达换座站点时，您可在<text class="org">车厢步行前往新座位</text>，若车厢隔断无法从内部通过才需下车换座</view>
+            <view class="stg-box mb24">
+                <view class="stg-step">
+                    <view class="stg-step-tag"></view>
+                    <view class="stg-step-text">步骤一</view>
+                </view>
+                <view class="stg-step-content">
+                    <view class="stg-step-more-item" wx:if="{{fs[0].seating&&fs[0].seating.flag==3}}">
+                        <view class="stg-step-content-item">向前多买{{fs[0].seating.diffSequence}}站，仍在<text class="green">{{fs[0].fromStation}}站</text>上车</view>
+                        <view class="stg-step-more-tip"></view>
+                    </view>
+                    <view class="stg-step-content-item">在<text class="green">{{fs[0].fromStation}}站</text>上车</view>
+                    <view class="stg-step-img">
+                        <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/minip/book15/step/01.png"></image>
+                    </view>
+                </view>
+                <view class="stg-step">
+                    <view class="stg-step-tag"></view>
+                    <view class="stg-step-text">步骤二</view>
+                </view>
+                <view class="stg-step-content">
+                    <view class="stg-step-content-item bold">普通车型</view>
+                    <view class="stg-step-content-item">在列车经停<text class="green">{{fs[0].toStation}}站{{fs.length==3?'/'+fs[1].toStation+'站':''}}</text>时，您需要起身更换到同列车的另一座位</view>
+                    <view class="stg-step-img mb24">
+                        <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/minip/book15/step/02.png"></image>
+                    </view>
+                    <view class="stg-step-content-item bold">车头联挂车型</view>
+                    <view class="stg-step-content-item">若您的车位被分配在内部不连通的两节车厢，到<text class="green">{{fs[0].toStation}}站{{fs.length==3?'/'+fs[1].toStation+'站':''}}</text>时您需要下车前往新车厢</view>
+                    <view class="stg-step-img">
+                        <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/minip/book15/step/03.png"></image>
+                    </view>
+                </view>
+                <view class="stg-step">
+                    <view class="stg-step-tag"></view>
+                    <view class="stg-step-text">步骤三</view>
+                </view>
+                <view class="stg-step-content">
+                    <view class="stg-step-more-item" wx:if="{{fs[fs.length-1].seating&&fs[fs.length-1].seating.flag==2}}">
+                        <view class="stg-step-content-item">向后多买{{fs[fs.length-1].seating.diffSequence}}站，仍在<text class="green">{{fs[fs.length-1].toStation}}站</text>下车</view>
+                        <view class="stg-step-more-tip"></view>
+                    </view>
+                    <view class="stg-step-content-item">在<text class="green">{{fs[fs.length-1].toStation}}站</text>下车</view>
+                    <view class="stg-step-img">
+                        <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/minip/book15/step/04.png"></image>
+                    </view>
+                </view>
+                <view class="stg-disclaimer">*免责声明：实景引导适用于大部分车站，若与实际情况有出入，请下车后咨询车站相关工作人员</view>
+            </view>
+        </view>
+    </popMask>
+</template>

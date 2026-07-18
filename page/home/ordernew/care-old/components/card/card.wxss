@@ -1,0 +1,226 @@
+@import "../../../page/home/ordernew/care-old/components/card/templates/normalTitle.wxss";
+
+@import "../../../page/home/ordernew/care-old/components/card/templates/startEndTitle.wxss";
+
+@import "../../../page/home/ordernew/care-old/components/card/templates/subTitle.wxss";
+
+@import "../../../page/home/ordernew/care-old/components/card/templates/desc.wxss";
+
+@import "../../../page/home/ordernew/care-old/components/card/templates/title-label.wxss";
+
+.order-card {
+    box-sizing: border-box;
+    margin-bottom: 20rpx;
+    margin-top: 30rpx;
+    padding: 0 15rpx
+}
+
+.time-anchor {
+    background: #f8f8f8;
+    color: #000;
+    display: inline-block;
+    font-size: 30rpx;
+    font-weight: 400;
+    height: 70rpx;
+    line-height: 70rpx;
+    margin-bottom: 20rpx;
+    padding: 0 28rpx
+}
+
+.card,.time-anchor {
+    border-radius: 10rpx
+}
+
+.card {
+    background: #fff;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 22rpx 30rpx
+}
+
+.card .card__header {
+    display: flex;
+    margin-bottom: 25rpx
+}
+
+.card .card__header .item-icon {
+    flex-shrink: 0;
+    height: 74rpx;
+    margin-right: 20rpx;
+    width: 74rpx
+}
+
+.card .card__header .item-icon wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.card .card__header .item-name {
+    align-items: center;
+    color: #332;
+    display: flex;
+    font-size: 35rpx;
+    font-weight: 700
+}
+
+.card .card__content {
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 40rpx;
+    line-height: 1.01em;
+    margin-bottom: 20rpx
+}
+
+.card .card__content .title-box {
+    align-items: center;
+    display: flex
+}
+
+.card .card__content .content-line {
+    display: flex;
+    flex-direction: column;
+    gap: 25rpx;
+    margin-bottom: 20rpx
+}
+
+.card .card__content .content-line .label {
+    color: #333;
+    font-size: 48rpx;
+    font-weight: 700;
+    line-height: 1em
+}
+
+.card .card__content .content-line .description {
+    display: flex;
+    flex-direction: column;
+    gap: 15rpx
+}
+
+.card .count-container {
+    margin-bottom: 32rpx;
+    padding: 0 15rpx
+}
+
+.card .count-container .count-time {
+    align-items: center;
+    background-color: #f5f6fa;
+    color: #999;
+    display: flex;
+    font-size: 40rpx;
+    height: 100rpx;
+    padding: 0 10rpx
+}
+
+.icon-clock {
+    height: 50rpx;
+    width: 50rpx
+}
+
+.card .count-container .count-time .time {
+    color: #ff5346;
+    font-weight: 700
+}
+
+.card .card__footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.card .card__footer .price {
+    align-items: flex-end;
+    color: #ff5346;
+    display: flex;
+    font-size: 56rpx;
+    font-weight: 600;
+    position: relative
+}
+
+.card .card__footer .price wx-text {
+    line-height: .8em
+}
+
+.unit {
+    font-size: 44rpx
+}
+
+.card .card__footer .price .price_desc {
+    color: #666;
+    font-size: 20rpx;
+    left: 10rpx;
+    position: absolute;
+    top: 86%
+}
+
+.card .card__footer .card-actions .payBtn {
+    background: linear-gradient(#ff6957,#ff5649);
+    border-radius: 20rpx;
+    color: #fff;
+    font-size: 35rpx;
+    height: 90rpx;
+    width: 180rpx
+}
+
+.card .card__footer .card-actions .status {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-size: 40rpx;
+    height: 100%
+}
+
+.two-title-line {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start
+}
+
+.two-title-line .title {
+    width: fit-content
+}
+
+.two-title-line wx-text {
+    color: #333;
+    flex-shrink: 0;
+    font-weight: 700
+}
+
+.two-title-line .trip-tag {
+    background: #f1f1f1;
+    border-radius: 8rpx;
+    color: #666;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    font-weight: 600;
+    margin-right: 20rpx;
+    min-width: fit-content;
+    padding: 6rpx 12rpx
+}
+
+.multi-desc-wrapper {
+    background: linear-gradient(90deg,#f8f8f8,#fff);
+    margin-bottom: 20rpx
+}
+
+.tip-wrapper {
+    margin-bottom: 32rpx
+}
+
+.tip-wrapper .tip-item {
+    align-items: center;
+    display: flex;
+    font-size: 32rpx;
+    justify-content: flex-start
+}
+
+.tip-wrapper .tip-item.warning {
+    color: #ff5346
+}
+
+.tip-wrapper .tip-item .tip-icon {
+    flex-shrink: 0;
+    height: 32rpx;
+    margin-right: 5rpx;
+    width: 32rpx
+}

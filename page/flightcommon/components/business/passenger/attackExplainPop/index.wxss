@@ -1,0 +1,165 @@
+.atk-exp-hd {
+    border-radius: 20rpx 20rpx 0 0
+}
+
+.atk-exp-hd .close-icon {
+    background-image: url(https://file.40017.cn/assets/miniApp/common/attack/close-icon.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 30rpx;
+    position: absolute;
+    right: 24rpx;
+    width: 30rpx;
+    z-index: 1
+}
+
+.atk-hd-main {
+    padding-left: 56rpx
+}
+
+.atk-hd-title {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 1
+}
+
+.atk-hd-desc {
+    font-size: 0;
+    margin-top: 14rpx
+}
+
+.atk-hd-desc,.wtl-icon {
+    align-items: center;
+    display: flex;
+    height: 32rpx;
+    position: relative
+}
+
+.wtl-icon {
+    justify-content: center;
+    margin-right: 8rpx;
+    width: 86rpx;
+    z-index: 1
+}
+
+.wtl-icon::before {
+    background: linear-gradient(317deg,#ff3939,#ff6a39);
+    border-radius: 14rpx 4rpx 14rpx 4rpx;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: skew(-10deg,0deg);
+    width: 100%
+}
+
+.wtl-text {
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 1;
+    z-index: 2
+}
+
+.wtl-bg {
+    background: linear-gradient(90deg,rgba(255,199,185,.5) 0,rgba(255,242,206,0));
+    height: 32rpx;
+    left: 72rpx;
+    position: absolute;
+    top: 0;
+    width: 219rpx
+}
+
+.wtl-lxj {
+    color: #b0553f;
+    font-size: 22rpx;
+    line-height: 1;
+    position: relative;
+    z-index: 1
+}
+
+.exp-list {
+    background: #fff;
+    border-radius: 16rpx;
+    height: 1402rpx;
+    margin: 0 auto;
+    padding: 32rpx 24rpx;
+    width: 702rpx
+}
+
+.exp-item+.exp-item {
+    margin-top: 24rpx
+}
+
+.exp-item .index-icon,.exp-item .title-info {
+    align-items: center;
+    display: flex
+}
+
+.exp-item .index-icon {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 36rpx;
+    margin-right: 8rpx;
+    position: relative;
+    width: 47rpx;
+    z-index: 1
+}
+
+.exp-item .index-icon::before {
+    background-image: url(https://file.40017.cn/assets/miniApp/common/attack/attack-desc-index.png);
+    background-position: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    height: 28rpx;
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40rpx;
+    z-index: -1
+}
+
+.exp-item .title-info .title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 36rpx
+}
+
+.exp-item .desc-info {
+    padding-left: 55rpx
+}
+
+.exp-item .desc {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 32rpx;
+    margin-top: 8rpx
+}
+
+.exp-item .img {
+    margin-top: 13rpx;
+    width: 100%
+}
+
+.bs-card {
+    background-color: #fff;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    margin: 16rpx 24rpx 0;
+    padding: 32rpx 24rpx
+}
+
+.bs-card-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 16rpx
+}

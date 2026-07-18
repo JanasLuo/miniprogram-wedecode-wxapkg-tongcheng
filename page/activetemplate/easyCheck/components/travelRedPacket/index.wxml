@@ -1,0 +1,37 @@
+<view class="travel-red-packet {{!showExpandBar?'travel-red-packet-no-expand':''}}" wx:if="{{totalCount>0}}">
+    <view class="trp-header">
+        <text class="trp-title">出行红包</text>
+        <text class="trp-subtitle" wx:if="{{claimableCount>0}}">({{claimableCount}}个可领)</text>
+    </view>
+    <view class="trp-grid-wrap {{showExpandBar&&!expanded?'trp-grid-wrap-collapsed':''}}">
+        <view class="trp-grid">
+            <view class="trp-card-item" wx:for="{{cardList}}" wx:key="listKey">
+                <view bindtap="onCardTap" class="trp-card" data-index="{{index}}">
+                    <image class="trp-special-icon" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1NHoJEGSeeQ.png" wx:if="{{item.type=='special'}}"></image>
+                    <view class="trp-card-amount">
+                        <text class="trp-amount-symbol">¥</text>
+                        <text class="trp-amount-value">{{item.reduceCost}}</text>
+                    </view>
+                    <text class="trp-card-category">{{item.projectName||''}}</text>
+                    <text class="trp-card-desc" wx:if="{{item.useRule}}">{{item.useRule}}</text>
+                    <view class="trp-card-action {{item.status!=-1?'trp-card-action-receive':''}}">
+                        <text class="trp-card-action-text {{item.status!=-1?'trp-card-action-text-receive':''}}">{{item.buttonTitle}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="trp-expand-wrap {{!expanded?'trp-expand-wrap-float':''}}" wx:if="{{showExpandBar}}">
+            <view bindtap="onToggleExpand" class="trp-expand-bar">
+                <block wx:if="{{!expanded}}">
+                    <text class="trp-expand-label">全部红包<text class="trp-expand-label-count">({{totalCount}})</text>
+                    </text>
+                    <image class="trp-expand-arrow" mode="heightFix" src="https://pic5.40017.cn/i/ori/1NHoJ2ZDfK8.png"></image>
+                </block>
+                <block wx:else>
+                    <text class="trp-expand-label">收起全部</text>
+                    <image class="trp-expand-arrow" mode="heightFix" src="https://pic5.40017.cn/i/ori/1NHoJp4mQiA.png"></image>
+                </block>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,142 @@
+.p0 {
+    padding: 0!important
+}
+
+.p8 {
+    padding: 8rpx
+}
+
+.plr8 {
+    padding-left: 8rpx;
+    padding-right: 8rpx
+}
+
+.p16 {
+    padding: 16rpx
+}
+
+.p20 {
+    padding: 20rpx
+}
+
+.p24 {
+    padding: 24rpx
+}
+
+.p32 {
+    padding: 32rpx
+}
+
+.ptb24 {
+    padding: 24rpx 0
+}
+
+.plr20 {
+    padding-left: 20rpx;
+    padding-right: 20rpx
+}
+
+.plr24 {
+    padding-left: 24rpx;
+    padding-right: 24rpx
+}
+
+.pr28 {
+    padding-right: 28rpx
+}
+
+.pb28 {
+    padding-bottom: 28rpx
+}
+
+.pl28 {
+    padding-left: 28rpx
+}
+
+.pt28 {
+    padding-top: 28rpx
+}
+
+.pl42 {
+    padding-left: 42rpx
+}
+
+.pr42 {
+    padding-right: 42rpx
+}
+
+.pl48 {
+    padding-left: 48rpx
+}
+
+.pb48 {
+    padding-bottom: 48rpx
+}
+
+.pt48 {
+    padding-top: 48rpx
+}
+
+.pb64 {
+    padding-bottom: 64rpx
+}
+
+.pl80 {
+    padding-left: 80rpx
+}
+
+.pd152 {
+    padding-bottom: 152rpx
+}
+
+.mlr24 {
+    margin: 0 24rpx
+}
+
+.mlrtb24 {
+    margin: 24rpx
+}
+
+.ml4 {
+    margin-left: 4rpx
+}
+
+.mt28 {
+    margin-top: 28rpx
+}
+
+.mr28 {
+    margin-right: 28rpx
+}
+
+.mt48 {
+    margin-top: 48rpx
+}
+
+.mt52 {
+    margin-top: 52rpx
+}
+
+.mt56 {
+    margin-top: 56rpx
+}
+
+.mb56 {
+    margin-bottom: 56rpx
+}
+
+.mt68 {
+    margin-top: 68rpx
+}
+
+.mw1 {
+    min-width: 1%
+}
+
+.m0auto {
+    margin: 0 auto
+}
+
+.mb1 {
+    margin-bottom: 1rpx
+}

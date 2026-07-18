@@ -1,0 +1,22 @@
+<popupPageContainer bind:afterleave="tipsPopAfterleave" bind:close="closeTipsPop" visible="{{true}}">
+    <view class="orderstock_mask">
+        <view class="concent-bg" style="background-image: url({{tipsPop.bgUrl?tipsPop.bgUrl:defaultUrl}})">
+            <view class="title" style="color: {{tipsPop.title.color}}">{{tipsPop.title.text||'提示'}}</view>
+            <view class="sub-title" style="{{tipsPop.contentStyle}}">
+                <view class="rich-text" style="color: {{tipsPop.richText.color}}" wx:if="{{tipsPop.richText}}">
+                    <rich-text nodes="{{tipsPop.richText.text}}"></rich-text>
+                </view>
+                <block wx:elif="{{tipsPop.content&&tipsPop.content.length}}">
+                    <text class="sub-title-text" style="color: {{item.color}};font-weight:{{item.weight||normal}}" wx:for="{{tipsPop.content}}" wx:key="index">{{item.text}}</text>
+                </block>
+            </view>
+            <view catchtap="sureFn" class="btn-text" wx:if="{{tipsPop.btnType=='text'}}">
+                <view>知道了</view>
+            </view>
+            <view class="btn-warp" wx:else>
+                <view catchtap="cancelFn" class="btn">{{tipsPop.cancelButtom||'取消'}}</view>
+                <view catchtap="sureFn" class="btn" style="background: {{tipsPop.confirmColor?tipsPop.confirmColor:'#03C27F'}}">{{tipsPop.confirmButtom||'确定'}}</view>
+            </view>
+        </view>
+    </view>
+</popupPageContainer>

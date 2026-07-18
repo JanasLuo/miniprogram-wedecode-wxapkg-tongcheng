@@ -1,0 +1,45 @@
+<template name="POP-DIALOG">
+    <view class="error-model">
+        <view class="contents">
+            <view class="img-wrap">
+                <view class="img" style="{{'background-image:url('+em.ICON.url+')'}}" wx:if="{{em.ICON&&em.ICON.url}}"></view>
+            </view>
+            <view class="text-box">
+                <rich-text nodes="{{em.text}}" wx:if="{{em.text}}"></rich-text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="POP-DIALOG2">
+    <view class="error-model">
+        <view class="text-box">
+            <rich-text nodes="{{em.text}}" wx:if="{{em.text}}"></rich-text>
+        </view>
+    </view>
+</template>
+<template name="POP-ACTIONSHEET">
+    <view class="error-model as">
+        <view class="contents error-wrap">
+            <view class="error-box">
+                <view class="">
+                    <view class="img ac" style="{{'background-image:url('+em.ICON.url+')'}}" wx:if="{{em.ICON&&em.ICON.url}}"></view>
+                </view>
+                <view class="top-title overflow-lc2" wx:if="{{em.TOP_TITLE&&em.TOP_TITLE.text}}">{{em.TOP_TITLE.text}}</view>
+                <view class="top-text">
+                    <rich-text nodes="{{em.TOP_TEXT.text}}" wx:if="{{em.TOP_TEXT&&em.TOP_TEXT.text}}"></rich-text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="POP-ACTIONSHEET2">
+    <view class="error-model as2 without-pic">
+        <view class="contents">
+            <view class="top-title overflow-lc2" wx:if="{{em.TOP_TITLE&&em.TOP_TITLE.text}}">{{em.TOP_TITLE.text}}</view>
+            <view class="top-tip" wx:if="{{em.TOP_TIP&&em.TOP_TIP.text}}">{{em.TOP_TIP.text}}</view>
+            <view class="top-text">
+                <rich-text nodes="{{em.TOP_TEXT.text}}" wx:if="{{em.TOP_TEXT&&em.TOP_TEXT.text}}"></rich-text>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,5 @@
+<view class="book-container">
+    <image class="book-success-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1FXSaWJhwRy.png"></image>
+    <text class="book-success-text">预约提交成功</text>
+    <view bindtap="bindSubscribeClick" class="bottom-action-btn">返回</view>
+</view>

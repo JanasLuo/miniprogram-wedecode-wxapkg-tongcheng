@@ -1,0 +1,11 @@
+<view catchanimationend="aniEnd" class="poi-note-main flex flex-pack-center {{isShow?'show':'hidden'}} {{fromPage=='home'?'tab_hight':''}}" wx:if="{{showDom}}">
+    <view class="content flex flex-pack-justify flex-align-center">
+        <view class="left">
+            <view class="title">定位服务未开启</view>
+            <view class="tip" wx:if="{{noCityInfo}}">已为您默认定位<span>上海</span>，您可在设置中开启</view>
+            <div class="tip" wx:else>我们需要知道您的位置来提供更精准的资源</div>
+        </view>
+        <view catchtap="toOpen" class="btn">去开启</view>
+        <view catchtap="cancel" class="pops_wrap_close"></view>
+    </view>
+</view>

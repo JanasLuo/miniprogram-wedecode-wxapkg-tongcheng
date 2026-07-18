@@ -1,0 +1,118 @@
+.eliteIndex.sketons {
+    background: #000;
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: 999
+}
+
+.navigationbar-hide {
+    height: 64px
+}
+
+.elite-header-sketons {
+    background: hsla(0,0%,100%,.1);
+    border-radius: 20rpx;
+    height: 480rpx;
+    margin: 20rpx 30rpx;
+    padding: 20rpx;
+    position: relative
+}
+
+.elite-sketons-line {
+    animation: breathing 1.2s ease-out infinite;
+    height: 90rpx;
+    margin: 50rpx 0 20rpx;
+    width: 600rpx
+}
+
+.elite-sketons-line.small {
+    height: 40rpx;
+    margin: 0rpx 0 30rpx;
+    width: 200rpx
+}
+
+.elite-header-btm {
+    bottom: 30rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 100rpx;
+    left: 20rpx;
+    position: absolute
+}
+
+.elite-btm-item {
+    animation: breathing 1.2s ease-out infinite;
+    margin-right: 14rpx;
+    width: 120rpx
+}
+
+.elite-activity-sektons,.elite-friends-sektons,.elite-task-sektons {
+    background: hsla(0,0%,100%,.1);
+    border-radius: 20rpx;
+    height: 200rpx;
+    margin: 20rpx 30rpx;
+    padding: 20rpx;
+    position: relative
+}
+
+.elite-friends-sektons,.elite-task-sektons {
+    align-items: center;
+    display: flex
+}
+
+.elite-task-item {
+    animation: breathing 1.2s ease-out infinite;
+    height: 150rpx;
+    margin-right: 23rpx;
+    width: 140rpx
+}
+
+.elite-friends-sektons {
+    height: 220rpx
+}
+
+.elite-task-name {
+    margin-bottom: 10rpx;
+    top: 50rpx;
+    width: 600rpx
+}
+
+.elite-task-name,.elite-task-subtitle {
+    animation: breathing 1.2s ease-out infinite;
+    height: 50rpx;
+    left: 20rpx;
+    position: absolute
+}
+
+.elite-task-subtitle {
+    top: 120rpx;
+    width: 300rpx
+}
+
+.elite-activity-sektons {
+    height: 400rpx
+}
+
+.elite-friends-item {
+    animation: breathing 1.2s ease-out infinite;
+    height: 150rpx;
+    margin-right: 10rpx;
+    width: 48%
+}
+
+@keyframes breathing {
+    0% {
+        background: hsla(0,0%,100%,.2)
+    }
+
+    50% {
+        background: hsla(0,0%,96%,.3)
+    }
+
+    100% {
+        background: hsla(0,0%,100%,.2)
+    }
+}

@@ -1,0 +1,4 @@
+<navigator appId="{{appId}}" bindtap="jumpotherpage" hoverClass="none" path="{{apppath}}" style="width:400rpx;height:60rpx;position:fixed;left:0;right:0;top:0;bottom:0;margin:auto auto" target="miniProgram" version="release">
+    <image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/qiandao/hbzc/middlepage-loadding.gif" style="display:block;width:140rpx;height:140rpx;margin:-100rpx auto 70rpx"></image>
+    <view style="color:#ffffff;background:#5fc466;border-radius:40rpx;padding:20rpx 0;text-align:center;margin-top:0rpx;font-weight:bold;font-size:40rpx">点击光速跳转</view>
+</navigator>

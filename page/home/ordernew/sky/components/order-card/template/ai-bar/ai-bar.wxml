@@ -1,0 +1,12 @@
+<template name="AIBar">
+    <view hoverStopPropagation catch:tap="onAIBar" class="ai-bar" hoverClass="ai-bar-active" hoverStayTime="0">
+        <view class="ai-tip">
+            <image class="ai-tip__icon" mode="heightFix" src="{{CrossRecommend.Content.IconUrl}}"></image>
+            <text class="ai-tip__content">{{CrossRecommend.Content.Text}}</text>
+        </view>
+        <view class="ai-btn">
+            <text class="ai-btn__text">{{CrossRecommend.Content.ButtonName}}</text>
+            <image class="ai-btn__icon" mode="heightFix" src="https://file.40017.cn/saiooc/wx-sky/icon/ai_bar-right.png"></image>
+        </view>
+    </view>
+</template>

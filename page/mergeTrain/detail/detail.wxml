@@ -1,0 +1,153 @@
+<page-meta pageStyle="{{pageStyle}}"></page-meta>
+<import src="./revision2/revision2.wxml"></import>
+<import src="./revision3/goodsList.wxml"></import>
+<import src="./revision4/revision4.wxml"></import>
+<view class="{{revision4?'revision4':''}} {{revision4&&isIphoneX?'ipx':''}}">
+    <navbar background="{{navbar.background2}}" bind:navigateback="handleBack" color="{{navbar.color2}}" image="{{navbar.image2}}" isCustom="{{navbar.isCustom}}" size="{{navbar.size2}}" title="{{trainTopTitle}}">
+        <view class="flex-box share-navbar" wx:if="{{showShareBtn}}">
+            <view class="new-navbar">
+                <view class="navbar-title">{{trainTopTitle}}</view>
+            </view>
+            <view class="share-btn-box">
+                <button class="share-btn-wrap" data-sharetype="btn_share" openType="share">
+                    <image class="share-btn share-animate1" src="https://file.40017.cn/trainwechat/miniapp/share/detail-share-wechat.png"></image>
+                    <image class="share-btn2 share-animate2" src="https://file.40017.cn/trainwechat/miniapp/share/detail-share-icon.png"></image>
+                    <view class="share-btn-border"></view>
+                </button>
+                <view style="width: {{menuBtnWidth>0?menuBtnWidth+'px':'174rpx'}}"></view>
+            </view>
+        </view>
+        <view catchtap="showCalendar" class="new-navbar" wx:else>
+            <view class="navbar-title">{{trainTopTitle}}</view>
+            <view class="icon-pull"></view>
+        </view>
+    </navbar>
+    <view class="new-revision2 {{loveCare&&'love-care'}} {{revision3?'revision3':''}}">
+        <template is="{{templateVersion}}" data="{{preDuoMaiData:preDuoMaiData,templateList:templateList,tdInfo:tdInfo,seats:seats,revSeats:revSeats,revCurrSeatIdx:revCurrSeatIdx,revCurrSeat:revCurrSeat,sellSolutionConfig:sellSolutionConfig,isStopSale:isStopSale,isPreRob:isPreRob,isStu:isStu,isWork:isWork,preRobText:preRobText,noTicketSeatNum:noTicketSeatNum,topPsInfo:topPsInfo,isDuomaiSearch:isDuomaiSearch,duomaiItem:duomaiItem,revGrabTextCfg:revGrabTextCfg,revPreGrabTextCfg:revPreGrabTextCfg,revHoubuTextCfg:revHoubuTextCfg,trainWithHotel:trainWithHotel,stuTipConfig:stuTipConfig,showShelfConfig:showShelfConfig,showSeatsConfig:showSeatsConfig,showXiapu:showXiapu,isFitTime:isFitTime,trainData:trainData,h9slConfig:h9slConfig,countdown:countdown,nearStartTip:nearStartTip,countEnd:countEnd,trainHotelAd:trainHotelAd,loveCare:loveCare,newStudentPrice:newStudentPrice,isHKb:isHKb,nightListToDetail:nightListToDetail,nightObj:nightObj,urlOptions:urlOptions,grabChannelShelf:grabChannelShelf,travelChannelPlans:travelChannelPlans,isFitTrainType:isFitTrainType,crossCountryType:crossCountryType,hxCombinationPlans:hxCombinationPlans,trainX:trainX,traceInfo:traceInfo,isHkStation:isHkStation,isCollect:isCollect,isShowSalesReminder:isShowSalesReminder,isShowMyFavoritesTrain:isShowMyFavoritesTrain,resetScroll:resetScroll,queryDateF:queryDateF,train:train,xgSellData:xgSellData,sellOutData:sellOutData,hxPlanTabData:hxPlanTabData,preGrabCountdown:preGrabCountdown,preRateLv:preRateLv,yxConfig:yxConfig,hasPrebookSeat:hasPrebookSeat,preRobDate:preRobDate,grabFitRule:grabFitRule,ticketScene:ticketScene,noGrab:noGrab,showShopCart:showShopCart,b15DiscountMaxAb:b15DiscountMaxAb,b15DiscountMax:b15DiscountMax,qp_b15DiscountMaxAb:qp_b15DiscountMaxAb,qp_b15DiscountMax:qp_b15DiscountMax,wxstudentV2:wxstudentV2}}"></template>
+        <view hidden="{{isDuomaiSearch||!(showSeatsConfig&&showShelfConfig)||!isWork&&!nightListToDetail}}" wx:if="{{!revision4}}">
+            <travelRecommend bindduomaiSearch="duomaiSearch" bindjumpToBd="jumpToBd" bindtravelPlanCb="handleTravelPlan" fromMiniSource="3" id="travelRecommendNew" isStu="{{isStu}}" loveCare="{{loveCare}}" planInfo="{{hxCombinationPlans}}" queryDate="{{queryDateF}}" revCurrSeat="{{revCurrSeat}}" showSeatsConfig="{{showSeatsConfig}}" tdInfo="{{tdInfo}}" train="{{train}}"></travelRecommend>
+        </view>
+        <view class="ui-logo {{!(showSeatsConfig&&showShelfConfig||noResult)&&'no-data-ui'}}" wx:if="{{!revision4}}"></view>
+    </view>
+    <popMask id="pricePop">
+        <view class="price-detail">
+            <view class="price-detail-tag">卧铺价格仅供参考，实际以占座成功后为准</view>
+            <view class="price-detail-item thin-border-bottom flex-box" wx:if="{{seatPriceDetail.upPrice>0}}">
+                <view class="flex1">{{seatPriceDetail.cn}}上铺</view>
+                <view>¥{{seatPriceDetail.upPriceStu||seatPriceDetail.upPrice}}</view>
+            </view>
+            <view class="price-detail-item thin-border-bottom flex-box" wx:if="{{seatPriceDetail.midPrice>0}}">
+                <view class="flex1">{{seatPriceDetail.cn}}中铺</view>
+                <view>¥{{seatPriceDetail.midPriceStu||seatPriceDetail.midPrice}}</view>
+            </view>
+            <view class="price-detail-item flex-box" wx:if="{{seatPriceDetail.downPrice>0}}">
+                <view class="flex1">{{seatPriceDetail.cn}}下铺</view>
+                <view>¥{{seatPriceDetail.downPriceStu||seatPriceDetail.downPrice}}</view>
+            </view>
+        </view>
+        <view bindtap="revChooseSeat" class="flex1 rev-price-choose-item" data-hidepop="1" data-index="{{seatPriceDetail._index}}" data-revindex="{{seatPriceDetail._revIndex}}" wx:if="{{revCurrSeatIdx!=seatPriceDetail._revIndex&&!loveCare}}">选择{{seatPriceDetail.cn}}</view>
+    </popMask>
+    <view class="{{isIphoneX?'bottombar':''}}"></view>
+</view>
+<newStopOver id="newStopOver"></newStopOver>
+<newStopOverBuyMore bindduomaiSearch="duomaiSearch" buyMoreArr="{{buyMoreArr}}" id="newStopOverBuyMore"></newStopOverBuyMore>
+<shareMask bind:cardShow="handleCardShow" id="shareMask" isPreRob="{{isPreRob}}" preRobText="{{preRobText}}" tdInfo="{{tdInfo}}"></shareMask>
+<layerMask bgclose="true" custom="true" id="noVerifyTDLayer" type="B">
+    <view class="account-free-login">
+        <view class="acc-f-l-title">{{noVerifyTD.title}}</view>
+        <view class="acc-f-l-price">
+            <text>¥</text>{{noVerifyTD.price}}<text></text>
+        </view>
+        <view class="acc-f-l-content">{{noVerifyTD.subTitle}}</view>
+        <view class="acc-f-l-btns flex-box v-flex-center h-flex-center thin-border-top">
+            <view catchtap="cancelNoVerifyTD" class="flex1 thin-border-right">{{noVerifyTD.leftBtnText||'不需要'}}</view>
+            <view catchtap="acceptNoVerifyTD" class="flex1">{{noVerifyTD.rightBtnText||'继续购票'}}</view>
+        </view>
+    </view>
+</layerMask>
+<layerMask bgclose="true" custom="true" id="sleepDownPop" type="B">
+    <view class="account-free-login">
+        <view class="acc-f-l-title">{{topPsInfo.popTitle}}</view>
+        <view class="acc-f-l-price">
+            <text>¥</text>{{topPsInfo.sleepDownPrice}}<text></text>
+        </view>
+        <view class="acc-f-l-content" wx:if="{{topPsInfo.popSubTitle}}">{{topPsInfo.popSubTitle}}</view>
+        <view class="acc-f-l-btns flex-box v-flex-center h-flex-center thin-border-top">
+            <view catchtap="cancelSleepPop" class="flex1 thin-border-right">{{topPsInfo.LeftBtnText||'不需要'}}</view>
+            <view catchtap="acceptSleepPop" class="flex1">{{topPsInfo.RightBtnText||'继续购票'}}</view>
+        </view>
+    </view>
+</layerMask>
+<cancelMaxKp bindnoVerify12306Cancel="noVerify12306Cancel" bindnoVerify12306Close="noVerify12306Close" bindnoVerify12306Confirm="noVerify12306Confirm" id="cancelMaxKpTemp" noVerify12306="{{noVerify12306}}"></cancelMaxKp>
+<popMask id="exGoodsPop">
+    <template is="goodsList" data="{{exShelfs:exShelfs,revCurrSeat:revCurrSeat,isWork:isWork,nightListToDetail:nightListToDetail,nightObj:nightObj,countEnd:countEnd}}"></template>
+</popMask>
+<sellGood bind:showV3Explain="showV3Explain" id="sellGoodTemp" sellGood="{{sellGood}}"></sellGood>
+<skuDesc id="skuDesc"></skuDesc>
+<skuDescV3 bind:popOrderBook="popOrderBook" bind:sellGoodDetailPopShow="sellGoodDetailPopShow" bind:sellGoodOrderBook="sellGoodOrderBook" bind:showV3Explain="showV3Explain" ccxqiNew="{{ccxqiNew}}" id="skuDescV2" wx:if="{{ccxqiNew=='A'||ccxqiNew=='B'}}">
+    <view class="foot-goods-box thin-border-top {{ccxqiNew=='A'?'pop-new-version':''}}" slot="skuFoot" wx:if="{{revision3}}">
+        <view bindtap="popOrderBook" class="foot-goods-btn new-goods-btn-grab" wx:if="{{revCurrSeat._type=='rob'||revCurrSeat._type=='preRob'}}">{{revCurrSeat._type=='preRob'?'预约':'抢票'}}</view>
+        <view bindtap="popOrderBook" class="foot-goods-btn {{fns.disabledBtn(curOpt,countEnd,nightObj,isWork,nightListToDetail)}}" wx:else>{{countEnd?'停售':ccxqiNew=='A'?'立即预订':'预订'}}</view>
+    </view>
+</skuDescV3>
+<skuDescV2 bind:popOrderBook="popOrderBook" bind:sellGoodDetailPopShow="sellGoodDetailPopShow" bind:sellGoodOrderBook="sellGoodOrderBook" bind:showV3Explain="showV3Explain" id="skuDescV2" wx:else>
+    <view class="foot-goods-box thin-border-top" slot="skuFoot" wx:if="{{revision3}}">
+        <view bindtap="popOrderBook" class="foot-goods-btn new-goods-btn-grab" wx:if="{{revCurrSeat._type=='rob'||revCurrSeat._type=='preRob'}}">{{revCurrSeat._type=='preRob'?'预约':'抢票'}}</view>
+        <view bindtap="popOrderBook" class="foot-goods-btn {{fns.disabledBtn(curOpt,countEnd,nightObj,isWork,nightListToDetail)}}" wx:else>{{countEnd?'停售':'预订'}}</view>
+    </view>
+</skuDescV2>
+<fc-ad-pop imageUrl="{{trainHotelAd.adDetail.imageUrl}}" show="{{trainHotelAd.adDetail.show}}" titleUrl="{{trainHotelAd.adDetail.titleUrl}}"></fc-ad-pop>
+<view data-name="tbook15" id="page-appear"></view>
+<popMask id="buyLessPop">
+    <view class="buy-less-explain">
+        <view class="buy-less-title">上车补票规则说明</view>
+        <view>在客流高峰期，为维护正常运输秩序以及保证列车运行安全，请勿“买短乘长”。请上车后及时找列车员补票，如无法补票，请严格遵守相关政策并配合铁路工作人员的指示。通过“买短乘长”恶意逃票属于违法行为，情节严重者需要承担刑事责任。</view>
+    </view>
+</popMask>
+<collectBook id="collectBookPop"></collectBook>
+<orderBookPop id="orderBookPop"></orderBookPop>
+<wxModal id="followModal">
+    <view class="follow-content">
+        <view class="content" wx:if="{{isShowSalesReminder}}">该车次信息将在开售<text class="mark">前20分钟</text>以短信和小程序推送等方式提醒您，您可在<text class="mark">火车票首页</text>里的“<text class="mark">{{showShopCart?'购物车':'我的车次'}}</text>”中随时查看</view>
+        <view class="content" wx:elif="{{lowerPriceSeat.num>0}}">{{lowerPriceSeat.cn}}余票<text class="mark">不足20张</text>时，我们将以短信和小程序推送等方式提醒您，同时您也可在火车票首页里的“<text class="mark">{{showShopCart?'购物车':'我的车次'}}</text>”中随时查看</view>
+        <view class="content" wx:else>将持续为您关注{{lowerPriceSeat.cn}}余票情况！可在<text class="mark">火车票首页里</text>的“<text class="mark">{{showShopCart?'购物车':'我的车次'}}</text>”中随时查看，同时会以短信小程序推送等方式提醒您</view>
+        <view class="img {{showShopCart?'img-cart':''}}"></view>
+    </view>
+</wxModal>
+<bto-panel bind:close="trainXclose" bind:participate="trainXparticipate" channel="{{trainX.channel}}" odPair="{{trainX.odPair}}" pageSource="{{trainX.pageSource}}" projectSource="{{trainX.projectSource}}" show="{{trainX.show}}" subProjectSource="{{trainX.subProjectSource}}" traceInfo="{{trainX.traceInfo}}" wx:if="{{trainX.odPair.departureStationCode}}"></bto-panel>
+<skuDescV2 bind:sellGoodOrderBook="popOrderBook" id="skuDescV2Pop"></skuDescV2>
+<wxModal id="wxModal"></wxModal>
+<layerMask bgclose="true" custom="true" id="nightPop" type="B">
+    <view class="night-pop">
+        <view class="night-tip-icon"></view>
+        <view wx:if="{{nightObj.version=='A'}}">
+            <view class="night-title">
+                <view>当前车次发车时间过早</view>
+                <view>无法使用12306购票通道</view>
+            </view>
+            <view class="night-pop-content flex-box v-flex-center">
+                <view class="night-left">
+                    <view class="night-left-tip thin-border-all">发车时间</view>
+                    <view>{{trainData.fromTime}}</view>
+                    <view>已经发车</view>
+                </view>
+                <view class="night-right">
+                    <view class="night-right-tip thin-border-all">维护时间{{nightObj.start}}-{{nightObj.end}}</view>
+                    <view>{{nightObj.end}}</view>
+                    <view>开始出票</view>
+                </view>
+            </view>
+            <view class="night-red-tip">*<span>建议使用夜间购票通道，可立即出票</span>
+            </view>
+        </view>
+        <view wx:else>
+            <view class="night-title">12306夜间维护</view>
+            <view class="night-sub-title">当前为12306系统维护时段，12306购票暂停服务</view>
+        </view>
+        <view bindtap="nightPopClose" class="night-btn">知道了</view>
+    </view>
+</layerMask>
+<calendar bind:calendarAttach="initCalendar" bind:toggleCommonCalendar="hideCalendar" bind:toggleMyCalendar="chooseDate" calendarMode="{{calendarMode}}" hasRenderList="{{true}}" id="calendar" isCareMode="{{loveCare}}" isNewUI="{{true}}" isStuFromIndex="{{isStu}}" noGrab="{{noGrab}}" showHeader="{{false}}" totalTopHeight="{{totalTopHeight}}" zIndex="{{9000}}" wx:if="{{showCalendarCp}}"></calendar>
+
+<wxs module="wxsFilter" src="page/mergeTrain/detail/common/filter.wxs"/>
+<wxs module="fns" src="page/mergeTrain/detail/revision/fns.wxs"/>

@@ -1,0 +1,59 @@
+<view class="main">
+    <view class="state2" wx:if="{{pageState===2}}">
+        <view class="newphone">
+            <view class="validtitle">
+                <text class="title">{{newinputphonecaninput?'微信手机号校验':'填写新手机号码'}}</text>
+            </view>
+            <view class="validatebody">
+                <view class="mobilenumber">
+                    <view bindtap="selectquhao" class="dt selectquhao {{newinputphonecaninput&&'noarr'}}">+{{newquhao}}</view>
+                    <view class="dd">
+                        <input alwaysEmbed="true" bindinput="onnewphoneinput" disabled="{{newinputphonecaninput}}" placeholder="请输入新手机号码" placeholderStyle="color: #999;font-size: 15px;outline:0;" type="number" value="{{userinputnewphone}}"></input>
+                    </view>
+                </view>
+                <view class="validatecode">
+                    <input alwaysEmbed="true" bindinput="onnewcodeinput" maxlength="4" placeholder="请输入验证码" placeholderStyle="color:#999;font-size:15px;outline:0;" type="number" value="{{inputNewValidateCode}}"></input>
+                    <text bindtap="getnewcode" class="getvalidatecode {{getNewCodeLock?'ontimerting':''}}">{{getNewCodeText}}</text>
+                </view>
+                <view bindtap="updatemobile" class="validatenow {{locknewcheck?'':'cannext'}}">立即验证</view>
+            </view>
+            <view class="tip .nogetcode" wx:if="{{fromWx}}">
+                <text>无法验证？</text>
+                <text bindtap="gototousu" class="tousu">试试人工申诉</text>
+            </view>
+        </view>
+    </view>
+    <view class="state1" wx:if="{{pageState===1}}">
+        <view class="sourcephone">
+            <view class="validtitle">
+                <text class="title">原手机号校验</text>
+                <text class="subtitle">为确保账户安全，修改手机号前，需进行身份校验</text>
+            </view>
+            <view class="validatebody">
+                <view class="mobilenumber">
+                    <text class="input">{{sourceMobile}}</text>
+                    <button bindgetphonenumber="ongetuserphone" id="getuserphome" openType="getPhoneNumber" style="visibility: hidden"></button>
+                    <label class="changewx" for="getuserphome">
+                        <text>使用微信手机号验证</text>
+                    </label>
+                </view>
+                <view class="validatecode">
+                    <view>
+                        <input bindinput="oninputcode" maxlength="4" placeholder="请输入验证码" placeholderStyle=" color: #999;font-size: 15px;outline: 0;" type="number" value="{{inputValidateCode}}"></input>
+                        <view bindtap="sendvalidatecode" class="getvalidatecode {{getCodeLock?'ontimerting':''}}">{{getCodeText}}</view>
+                    </view>
+                </view>
+                <view bindtap="checkcannext" class="nextstep {{lockNextBtn?'':'cannext'}}">下一步，填写新手机号</view>
+                <view bindtap="logoutmobile" class="nextmobile">我的原手机号收不到验证码</view>
+            </view>
+            <view class="tip .nogetcode hide">
+                <text>无法验证？</text>
+                <text bindtap="gototousu" class="tousu">试试人工申诉</text>
+            </view>
+        </view>
+    </view>
+    <view class="lianxikefu">
+        <text bindtap="gotokefu">联系客服</text>
+    </view>
+</view>
+<author id="__PrivacyAuthorization"></author>

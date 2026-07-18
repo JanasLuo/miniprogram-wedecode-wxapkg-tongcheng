@@ -1,0 +1,25 @@
+<layerMask custom="true" id="noverify12306Model" type="B">
+    <view class="model-box">
+        <view class="model-top">
+            <view class="model-bg">
+                <view class="model-tip">
+                    <view class="tip-bold">当天无法12306购票</view>
+                    <view class="model-recommend">您已取消订单3次，根据铁路局规定今天已无法购票，推荐：</view>
+                </view>
+            </view>
+        </view>
+        <view class="model-main">
+            <view class="model-title">{{noVerify12306.mainTitle}}</view>
+            <view class="model-content">{{noVerify12306.subTitle}}</view>
+            <view class="lead-kp-guide-new flex-box">
+                <view class="lkgn-icon" style="background-image: url({{noVerify12306.tipsIcon}})"></view>
+                <view class="lkgn-tips">{{noVerify12306.tips}}</view>
+            </view>
+            <view class="model-btn">
+                <view bindtap="confirm" class="model-btn-confirm">{{noVerify12306.confirmBtn}}</view>
+                <view bindtap="cancel" class="model-btn-cancel">继续12306购票</view>
+            </view>
+            <image bindtap="close" class="modal-close" src="https://file.40017.cn/trainwechat/miniapp/icon/verify-close-icon.png"></image>
+        </view>
+    </view>
+</layerMask>

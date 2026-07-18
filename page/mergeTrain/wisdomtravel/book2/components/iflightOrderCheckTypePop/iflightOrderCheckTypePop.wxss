@@ -1,0 +1,127 @@
+@import "../../../page/traincommon/style/common.wxss";
+
+.tips {
+    padding: 0 30rpx
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 60rpx;
+    padding: 0 32rpx
+}
+
+.tips {
+    font-size: 26rpx;
+    margin-bottom: 40rpx
+}
+
+.person {
+    align-items: center;
+    display: flex;
+    margin-bottom: 20rpx
+}
+
+.person-type {
+    font-size: 26rpx;
+    padding-left: 60rpx;
+    position: relative
+}
+
+.person-type::before {
+    content: "";
+    height: 50rpx;
+    left: 0;
+    position: absolute;
+    top: -1rpx;
+    width: 50rpx
+}
+
+.iocn_adt::before {
+    background: url(https://file.40017.cn/trainwechat/hx/icon_type_adt.png) no-repeat;
+    background-position: 50%;
+    background-size: 24rpx auto
+}
+
+.iocn_chd::before {
+    background: url(https://file.40017.cn/trainwechat/hx/icon_type_chd.png) no-repeat;
+    background-position: 50%;
+    background-size: 30rpx auto
+}
+
+.person-tips {
+    color: #999;
+    font-size: 24rpx;
+    margin: 0 20rpx
+}
+
+.person-range {
+    align-items: center;
+    display: flex;
+    flex: auto;
+    font-size: 28rpx;
+    justify-content: flex-end
+}
+
+.ings-add,.ings-sub {
+    font-size: 40rpx;
+    position: relative
+}
+
+.perosn-num {
+    font-size: 40rpx;
+    font-weight: 500;
+    margin: 0 40rpx;
+    text-align: center;
+    width: 12rpx
+}
+
+.ings-add,.ings-sub {
+    color: #d6d8de
+}
+
+.ings-add.ings-enable,.ings-sub.ings-enable {
+    color: #06c584
+}
+
+.foot {
+    background: #fff;
+    padding: 20rpx;
+    position: relative
+}
+
+.foot .popup-btn {
+    background: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.foot .popup-btn wx-text {
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-left: 8rpx
+}
+
+.foot .popup-btn.first-btn {
+    background: #fff;
+    color: #999;
+    font-weight: 400
+}
+
+.foot .popup-btn.first-btn.thin-border-all::before {
+    border-color: #999;
+    content: ""
+}
+
+.foot .popup-btn:not(:first-child) {
+    margin-left: 20rpx
+}
+
+.thin-border-all::before {
+    border-radius: 90rpx
+}

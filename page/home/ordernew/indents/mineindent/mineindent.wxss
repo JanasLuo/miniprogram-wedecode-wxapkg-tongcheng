@@ -1,0 +1,291 @@
+.nav-header,.nav-header1 {
+    align-items: center;
+    display: flex;
+    font-size: 26rpx;
+    justify-content: flex-start
+}
+
+.nav-header1 {
+    left: 80rpx;
+    position: absolute;
+    right: 200rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(100% - 166px)
+}
+
+.nav-s,.nav-title {
+    display: inline-block;
+    margin-left: 24px;
+    width: calc(100% - 24px)
+}
+
+.s-area {
+    align-items: center;
+    background-color: #f3f5f8;
+    border: 0;
+    border-radius: 60rpx;
+    display: flex;
+    height: 60rpx;
+    justify-content: flex-start;
+    margin: 5rpx;
+    padding-left: 20rpx;
+    width: 100%
+}
+
+.s-icon,.s-txt {
+    display: inline-block
+}
+
+.s-txt {
+    font-size: 24rpx;
+    margin-left: 10rpx
+}
+
+.s-icon {
+    background-image: url(https://file.40017.cn/tcservice/wxapp/xcx/order/icon2020/search/search.png);
+    background-size: 100% 100%;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.hide {
+    display: none!important
+}
+
+.mine-indent {
+    box-sizing: border-box;
+    padding-top: 80rpx
+}
+
+.indent-tab {
+    background: #fff;
+    box-shadow: 0 5px 10px 0 rgba(54,56,72,.05);
+    height: 80rpx;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100
+}
+
+.status-tab,.tab-box,.tab-warp {
+    -webkit-box-align: center;
+    -webkit-box-pack: justify;
+    display: -webkit-box;
+    height: 80rpx;
+    position: relative;
+    width: 100%
+}
+
+.tab-box {
+    padding: 0 40rpx
+}
+
+.tab-title {
+    color: #333;
+    display: block;
+    font-size: 30rpx;
+    height: 76rpx;
+    line-height: 76rpx;
+    margin-right: 60rpx
+}
+
+.tab-title:last-child {
+    margin-right: 0
+}
+
+.tab-choose {
+    border-bottom: 4rpx solid #16ba63;
+    color: #16ba63;
+    font-weight: 700
+}
+
+.refline {
+    background: #16ba63;
+    bottom: 0;
+    height: 4rpx;
+    position: absolute;
+    -webkit-transform: translateX(-40rpx);
+    transform: translateX(-40rpx);
+    width: 60rpx
+}
+
+.reflineAnimation {
+    -webkit-transition: all .2s linear;
+    transition: all .2s linear
+}
+
+.tab-filter {
+    -webkit-box-align: center;
+    -webkit-box-pack: end;
+    display: -webkit-box;
+    height: 80rpx;
+    width: 80rpx
+}
+
+.filter-icon {
+    display: block;
+    height: 40rpx;
+    transform: translateY(-2rpx);
+    width: 40rpx
+}
+
+.mask {
+    background: rgba(0,0,0,.6);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 99
+}
+
+.filter-box {
+    background: #fff;
+    border-radius: 20rpx;
+    left: 50%;
+    padding: 0rpx 0 50rpx;
+    position: fixed;
+    top: 50%;
+    -webkit-transform: translate3d(-50%,-50%,0);
+    transform: translate3d(-50%,-50%,0);
+    z-index: 100
+}
+
+.filter-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    padding: 40rpx 0 64rpx;
+    position: relative;
+    text-align: center;
+    width: 100%
+}
+
+.filter-close {
+    height: 30rpx;
+    padding: 30rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 30rpx
+}
+
+.filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 20rpx;
+    width: 580rpx
+}
+
+.filter-item {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 45rpx
+}
+
+.filter-logo {
+    display: block;
+    height: 60rpx;
+    margin: 0 60rpx 8rpx;
+    width: 60rpx
+}
+
+.filter-theme {
+    color: #333;
+    font-size: 26rpx
+}
+
+.tab-disable {
+    color: #999!important;
+    font-size: 30rpx;
+    font-weight: 400!important
+}
+
+.line-disable {
+    display: none
+}
+
+.loading {
+    align-items: center;
+    background: #edf0f7;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 9
+}
+
+.loading_icon {
+    height: 80rpx;
+    margin-bottom: 30rpx;
+    width: 80rpx
+}
+
+.sortBoxPostion {
+    left: 0;
+    position: fixed;
+    right: 0;
+    z-index: 99
+}
+
+.undersort {
+    display: block;
+    height: 40px;
+    z-index: 0
+}
+
+@media screen and (min-width:767px) {
+    .nav-header,.nav-header1 {
+        font-size: 13px
+    }
+
+    .nav-header1 {
+        left: 40px;
+        right: 100px
+    }
+
+    .s-area {
+        border: 0;
+        border-radius: 30px;
+        height: 30px;
+        margin: 2.5px;
+        padding-left: 10px
+    }
+
+    .s-txt {
+        font-size: 12px;
+        margin-left: 5px
+    }
+
+    .s-icon {
+        height: 12px;
+        width: 12px
+    }
+
+    .mine-indent {
+        padding-top: 40px
+    }
+
+    .indent-tab,.status-tab,.tab-box,.tab-warp {
+        height: 40px
+    }
+
+    .tab-box {
+        padding: 0 20px
+    }
+
+    .tab-title {
+        font-size: 15px;
+        height: 38px;
+        line-height: 38px;
+        margin-right: 30px
+    }
+}

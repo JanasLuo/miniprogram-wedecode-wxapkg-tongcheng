@@ -1,0 +1,13 @@
+module.exports = ({
+  showStation: (function(t) {
+    return (4 == t.ft || 5 == t.ft ? "" : "车站")
+  }),
+  showCity: (function(t, n, r) {
+    if (4 == t.ft || 5 == t.ft) {
+      var o = "dcn";
+      return (r && (o = "acn"), n[((nt_0 = (o), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+    };
+    var o = "fromCity";
+    return (r && (o = "toCity"), n[((nt_1 = (o), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))])
+  }),
+});

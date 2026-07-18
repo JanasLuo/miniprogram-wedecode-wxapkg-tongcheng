@@ -1,0 +1,6530 @@
+@import "../../../page/top/styles/hairline.wxss";
+
+@import "../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/safeArea.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+@import "../../../page/top/styles/ellipsis.wxss";
+
+.top-box {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/top_img_bg@2x.png) 50% no-repeat;
+    background-size: 100% 100%;
+    height: 430rpx;
+    left: 0;
+    object-fit: cover;
+    overflow: hidden;
+    position: relative;
+    top: 0;
+    transform: translateZ(0);
+    transition: height .3s ease-in-out;
+    width: 100%
+}
+
+.top-box wx-swiper-item {
+    overflow: visible
+}
+
+.top-big-box {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/head_bg_big@1x.png) 50% no-repeat;
+    background-size: 100% 100%;
+    height: 680rpx
+}
+
+.hotel-map-box {
+    height: 628rpx
+}
+
+.top-box .img-box {
+    height: 100%;
+    position: relative;
+    width: 100%
+}
+
+.img-light-box {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1
+}
+
+.top-icon-box {
+    align-items: center;
+    display: flex;
+    position: fixed;
+    right: 100rpx;
+    top: 100rpx;
+    z-index: 4
+}
+
+.top-icon-box .sound-icon {
+    display: flex;
+    height: 40rpx;
+    width: 40rpx
+}
+
+.top-icon-box .share-button {
+    border: none;
+    display: flex
+}
+
+.top-icon-box .mr-28 {
+    margin-right: 28rpx
+}
+
+.top-box .img-box .img-item {
+    object-fit: contain;
+    transform: translateZ(0);
+    width: 100%
+}
+
+.img-item-shadow {
+    filter: blur(10rpx);
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0
+}
+
+.top-box .h-680 {
+    height: 680rpx
+}
+
+.top-box .h-430 {
+    height: 430rpx
+}
+
+.top-box .tab-box {
+    align-items: center;
+    backdrop-filter: blur(10rpx);
+    -webkit-backdrop-filter: blur(10rpx);
+    background-color: rgba(0,0,0,.6);
+    border-radius: 46rpx;
+    bottom: 44rpx;
+    box-sizing: border-box;
+    color: #fff;
+    display: flex;
+    font-size: 20rpx;
+    left: 24rpx;
+    padding: 3rpx;
+    position: absolute;
+    z-index: 2
+}
+
+.top-box .tab-box-pic {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 0 19rpx
+}
+
+.top-box .tab-box-pic .tab-img-pic {
+    height: 26rpx;
+    width: 26rpx
+}
+
+.top-box .tab-box-pic .tab-pic-num {
+    font-size: 20rpx;
+    margin-left: 10rpx
+}
+
+.top-box .tab-box-pic .tab-img-arrow {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.top-box .tab-box .tab-item {
+    align-items: center;
+    border-radius: 46rpx;
+    display: flex;
+    flex: none;
+    font-weight: 700;
+    height: 40rpx;
+    justify-content: center;
+    transition: color .3s ease-in-out;
+    transition: width .3s ease-in-out;
+    white-space: nowrap;
+    z-index: 2
+}
+
+.top-box .tab-box .actived {
+    color: #000
+}
+
+.top-box .tab-box .tab-actived {
+    background-color: #fff;
+    border-radius: 46rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    position: absolute;
+    transition: transform .3s ease-in-out
+}
+
+.top-box .tab-box .w-115 {
+    width: 115rpx
+}
+
+.top-box .tab-box .w-76 {
+    width: 76rpx
+}
+
+.top-box .tab-box .w-0 {
+    width: 0
+}
+
+.top-box .tab-box .tab-more-box {
+    align-items: center;
+    display: flex
+}
+
+.top-box .tab-box .tab-more-line {
+    border: 1rpx solid #fff;
+    height: 18rpx;
+    margin-right: 20rpx
+}
+
+.top-box .tab-box .tab-more-arrow {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.box-bg-shadow {
+    background: linear-gradient(180deg,rgba(0,0,0,.7) 1%,transparent);
+    height: 100%;
+    top: 0;
+    z-index: 1
+}
+
+.box-bg-shadow,.top-comment {
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.top-comment {
+    color: #111;
+    display: flex;
+    justify-content: center;
+    top: 100rpx;
+    z-index: 2
+}
+
+.top-comment .top-comment-box {
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding-top: 21rpx;
+    position: relative;
+    width: 702rpx
+}
+
+.top-comment .top-comment-box .shield {
+    height: 115rpx;
+    position: absolute;
+    right: -25rpx;
+    top: -25rpx;
+    width: 138rpx
+}
+
+.top-comment .top-comment-box .fav-comment-box {
+    align-items: center;
+    display: flex;
+    flex: none;
+    font-size: 24rpx;
+    margin: 0 30rpx
+}
+
+.top-comment .top-comment-box .fav-comment-box .reviews {
+    color: #b9901e
+}
+
+.top-comment .top-comment-box .fav-comment-box .comment-rate-box {
+    align-items: center;
+    color: #666;
+    display: flex;
+    margin-left: 17rpx
+}
+
+.top-comment .top-comment-box .fav-comment-box .comment-rate-box wx-image {
+    height: 19rpx;
+    width: 19rpx
+}
+
+.top-comment .top-comment-box .label-box {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    height: 50rpx;
+    margin-left: 30rpx;
+    margin-right: 138rpx;
+    overflow: hidden
+}
+
+.top-comment .top-comment-box .label-box .label-item {
+    flex: none;
+    margin: 7rpx 40rpx 20rpx 0
+}
+
+.top-comment .top-comment-box .label-box .label-item .label-item-name {
+    font-size: 28rpx;
+    font-weight: 500;
+    position: relative
+}
+
+.top-comment .top-comment-box .label-box .label-item .label-item-name .name {
+    position: relative;
+    z-index: 2
+}
+
+.top-comment .top-comment-box .label-box .label-item .label-item-name .line {
+    background-color: #e8fcf2;
+    bottom: 3rpx;
+    height: 10rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.top-comment .top-comment-box .user-ai-box {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box {
+    font-size: 24rpx;
+    margin: 0 30rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 18rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .user-item-left {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-right: 10rpx;
+    overflow: hidden
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .user-item-left .user-item-left-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .user-item-left .user-item-left-box .nickname {
+    align-items: center;
+    display: flex;
+    flex: none;
+    white-space: nowrap
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .user-item-left .user-item-left-box .nickname wx-image {
+    border-radius: 46rpx;
+    height: 46rpx;
+    margin-right: 14rpx;
+    width: 46rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .user-item-left .user-item-left-box .locationdesc {
+    color: #999;
+    flex: 1;
+    font-size: 24rpx;
+    margin-left: 40rpx;
+    margin-right: 15rpx;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .user-item-left .content {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    word-wrap: break-word;
+    display: -webkit-box;
+    line-height: 34rpx;
+    margin-top: 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .img-list {
+    align-items: center;
+    border-radius: 16rpx;
+    display: flex;
+    flex: none;
+    justify-content: flex-end;
+    position: relative;
+    width: 110rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .img-list .image1 {
+    border-radius: 10rpx;
+    height: 70rpx;
+    margin-right: -62rpx;
+    opacity: .5;
+    position: relative;
+    width: 70rpx;
+    z-index: 0
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .img-list .count-box {
+    border-radius: 16rpx;
+    height: 100rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .img-list .count-box .image0 {
+    border-radius: 16rpx;
+    height: 100rpx;
+    width: 100rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .user-box .user-item .img-list .count-box .count {
+    background-color: #000;
+    border-radius: 10px 0 0 0;
+    bottom: 0;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 700;
+    height: 30rpx;
+    line-height: 30rpx;
+    opacity: .8;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    width: 26rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .ai-box {
+    background-color: #f1fdf7;
+    border-radius: 0 0 14rpx 14rpx;
+    box-sizing: border-box;
+    font-size: 24rpx;
+    margin: 18rpx 6rpx 7rpx;
+    padding: 20rpx 24rpx 17rpx
+}
+
+.top-comment .top-comment-box .user-ai-box .ai-box .ai-item {
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    display: -webkit-box;
+    line-height: 34rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.top-comment .top-comment-box .user-ai-box .ai-box .ai-item wx-image {
+    height: 28rpx;
+    margin-bottom: -5rpx;
+    margin-right: 10rpx;
+    width: 80rpx
+}
+
+.img-box .more-box {
+    align-items: flex-end;
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    font-size: 28rpx;
+    height: 460rpx;
+    justify-content: center;
+    padding-left: 20rpx;
+    position: absolute;
+    right: -200rpx;
+    top: 0;
+    width: 200rpx;
+    writing-mode: vertical-rl
+}
+
+.img-box .more-box .arrow {
+    height: 36rpx;
+    margin-bottom: 10rpx;
+    width: 36rpx
+}
+
+.top-box .high-box {
+    bottom: 0;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    padding: 50rpx 0 104rpx;
+    position: absolute;
+    width: 100%;
+    z-index: 5
+}
+
+.top-box .high-box .high-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    margin: 0 24rpx
+}
+
+.top-box .high-box .high-content {
+    display: flex;
+    flex-direction: column;
+    font-size: 22rpx;
+    margin: 0 24rpx
+}
+
+.top-box .high-box-shadow {
+    background: linear-gradient(0deg,rgba(0,0,0,.54) 35%,transparent);
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: -1
+}
+
+.top-box .high-box .rank-single-title {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 24rpx
+}
+
+.top-box .high-box .rank-single-title .left {
+    align-items: center;
+    display: flex;
+    flex: 1
+}
+
+.top-box .high-box .rank-single-title .left .jinghao {
+    flex-shrink: 0;
+    height: 34rpx;
+    margin-right: 4rpx;
+    width: 32rpx
+}
+
+.top-box .high-box .rank-single-title .left .ellipsis {
+    color: #fff;
+    flex-shrink: 1;
+    font-size: 32rpx;
+    font-weight: 600
+}
+
+.top-box .high-box .rank-single-title .left .new {
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-left: 6rpx;
+    width: 52rpx
+}
+
+.top-box .high-box .rank-single-title .more {
+    flex-shrink: 0;
+    height: 24rpx;
+    margin-left: 8rpx;
+    width: 62rpx
+}
+
+.top-box .high-box .rank-single-detail {
+    color: #fff;
+    font-size: 22rpx;
+    margin-bottom: 18rpx;
+    margin-top: 12rpx;
+    padding: 0 24rpx
+}
+
+.top-box .high-box .rank-multi {
+    padding: 0 24rpx
+}
+
+.top-box .high-box .rank-multi .titleimg {
+    height: 32rpx;
+    width: 212rpx
+}
+
+.top-box .high-box .rank-multi .items {
+    margin-top: 8rpx
+}
+
+.top-box .high-box .rank-multi .items .item {
+    align-items: center;
+    display: flex;
+    margin-top: 2rpx
+}
+
+.top-box .high-box .rank-multi .items .item:first-child {
+    margin-top: 0
+}
+
+.top-box .high-box .rank-multi .items .item .ellipsis {
+    color: #fff;
+    font-size: 24rpx
+}
+
+.top-box .high-box .rank-multi .items .item .new {
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-left: 6rpx;
+    width: 52rpx
+}
+
+.top-box .high-box .rank-multi .items .item .jinghao {
+    flex-shrink: 0;
+    height: 34rpx;
+    margin-right: 6rpx;
+    width: 32rpx
+}
+
+.top-box .high-box .rank-multi .items .item .more {
+    flex-shrink: 0;
+    height: 24rpx;
+    margin-left: 6rpx;
+    width: 62rpx
+}
+
+.ai-travel {
+    align-items: center;
+    backdrop-filter: blur(10rpx);
+    -webkit-backdrop-filter: blur(10rpx);
+    background-color: rgba(0,0,0,.6);
+    border-radius: 46rpx;
+    bottom: 44rpx;
+    box-sizing: border-box;
+    display: flex;
+    overflow: hidden;
+    position: absolute;
+    right: 24rpx;
+    z-index: 2
+}
+
+.ai-travel .ai-icon {
+    background-color: #fff;
+    border-radius: 50%;
+    height: 40rpx;
+    margin: 3rpx 0 3rpx 4rpx;
+    width: 40rpx
+}
+
+.ai-travel .ai-icon wx-image {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.ai-travel .ai-title {
+    color: #fff;
+    flex: none;
+    font-size: 20rpx;
+    font-weight: 700;
+    height: 46rpx;
+    line-height: 20rpx;
+    white-space: nowrap;
+    width: 100rpx
+}
+
+.ai-travel .ai-title.hasAnimation {
+    animation: collapse .3s linear forwards;
+    animation-delay: 5s
+}
+
+.ai-travel .ai-title::after {
+    content: "";
+    display: block;
+    flex-shrink: 1;
+    height: 20rpx;
+    width: 8rpx
+}
+
+@keyframes collapse {
+    0% {
+        font-size: 20rpx;
+        width: 100rpx
+    }
+
+    100% {
+        font-size: 0;
+        width: 0
+    }
+}
+
+.new_detail .newtab {
+    align-items: center;
+    background-color: #fff;
+    box-shadow: none;
+    display: flex;
+    flex-direction: row;
+    height: 34px;
+    justify-content: space-around;
+    padding: 0 6rpx 7px;
+    position: fixed;
+    top: 64rpx;
+    width: 750rpx;
+    z-index: 99
+}
+
+.new_detail .border {
+    border-bottom: 1rpx solid #e4e4e4
+}
+
+.new_detail .newtab wx-view {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    width: 140rpx
+}
+
+.new_detail .newtab wx-view wx-text {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 400
+}
+
+.new_detail .newtab wx-view.active wx-text {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 700
+}
+
+.new_detail .newtab .tab-item-active {
+    bottom: 12rpx;
+    left: 0;
+    position: absolute;
+    transition: transform .3s ease-out
+}
+
+.new_detail .newtab .tab-item-active .activeTabThumb {
+    background: linear-gradient(270deg,#00c180,#1bc76e 99%);
+    border-radius: 3rpx;
+    height: 6rpx;
+    width: 60rpx
+}
+
+.top-tab {
+    background-color: #f6f8fa;
+    height: 76rpx;
+    position: fixed;
+    width: 750rpx;
+    z-index: 99
+}
+
+.top-tab .top-tab-item {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    position: relative;
+    z-index: 100
+}
+
+.top-tab .top-tab-item-active {
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transition: transform .3s ease-out
+}
+
+.top-tab .top-tab-real-item {
+    height: 100%;
+    position: absolute
+}
+
+.top-tab .top-tab-item-active .icon-top-tab-side {
+    height: 100%;
+    width: 29rpx
+}
+
+.top-tab .top-tab-item-active .icon-top-tab-wrap {
+    background-image: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/top_tab_active_content2.png");
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    height: 100%;
+    overflow: hidden
+}
+
+.top-tab .top-tab-item-active .icon-top-tab-center {
+    height: 100%;
+    width: 65rpx
+}
+
+.top-tab .top-tab-item-active .top-tab-item-icon {
+    bottom: 8rpx;
+    height: 28rpx;
+    left: 0;
+    margin: 0 auto;
+    position: absolute;
+    right: 0;
+    transform: translateX(64rpx);
+    width: 28rpx
+}
+
+.top-tab .top-tab-item.active {
+    color: #00b075;
+    font-size: 30rpx;
+    font-weight: 500
+}
+
+.top-tab .tab-item-active .activeTabThumb {
+    bottom: -12rpx
+}
+
+.new_detail .newplayGuide {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 0 14rpx 18rpx;
+    padding: 26rpx 0 22rpx
+}
+
+.new_detail .newplayGuide .playGuide-title {
+    align-items: center;
+    display: flex;
+    padding: 0 30rpx 24rpx
+}
+
+.new_detail .newplayGuide .playGuide-title .title {
+    color: #333;
+    flex: 1;
+    font-size: 42rpx;
+    font-weight: 700
+}
+
+.new_detail .sceintro {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-left: 14rpx;
+    padding: 26rpx 0 0rpx;
+    position: relative;
+    width: 722rpx
+}
+
+.new_detail .sceintro::after {
+    background-color: hsla(0,0%,84%,.4);
+    border: none;
+    bottom: 0;
+    content: "";
+    height: 1rpx;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.new_detail .sceintro .title {
+    align-items: center;
+    display: flex;
+    height: auto;
+    justify-content: space-between;
+    padding: 0 24rpx 20rpx;
+    width: 100%
+}
+
+.new_detail .sceintro .sceIntroList {
+    padding-bottom: 30rpx;
+    position: relative
+}
+
+.nono {
+    display: none
+}
+
+.new_detail .sceintro .sceIntroList .scetitle {
+    color: #111;
+    font-size: 26rpx;
+    font-weight: 500;
+    margin-bottom: 13rpx;
+    text-align: center
+}
+
+.new_detail .sceintro .sceIntroList .s-text {
+    color: #333;
+    display: -webkit-box;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin-left: 24rpx;
+    margin-right: 24rpx;
+    overflow: hidden;
+    text-align: left
+}
+
+.new_detail .sceintro .sceIntroList .s-text.clamp {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    text-overflow: ellipsis
+}
+
+.new_detail .sceintro .sceIntroList .imgbox {
+    border-radius: 8rpx;
+    display: block;
+    height: 228rpx;
+    width: 324rpx
+}
+
+.new_detail .sceintro .sceIntroList .playimgContent:first-of-type .imgbox {
+    border-radius: 20rpx 0 0 20rpx
+}
+
+.new_detail .sceintro .sceIntroList .playimgContent {
+    flex: 1
+}
+
+.new_detail .sceintro .sceIntroList .playimgContent:last-of-type .imgbox {
+    border-radius: 0 20rpx 20rpx 0
+}
+
+.detail_B .sceintro .sceIntroList .imgbox {
+    height: 220rpx;
+    object-fit: cover;
+    width: 346rpx
+}
+
+.new_detail .sceintro .sceIntroList .duimgbox {
+    border-radius: 20rpx;
+    display: block;
+    height: 300rpx;
+    margin-top: 16rpx;
+    object-fit: cover;
+    width: 702rpx
+}
+
+.new_detail .sceintro .sceIntroList .listbox {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10rpx;
+    margin-top: 20rpx;
+    padding: 0 24rpx
+}
+
+.new_detail .sceintro .title .left {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 500
+}
+
+.new_detail .sceintro .title .right {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 24rpx
+}
+
+.newplayGuide .playGuide-title .right {
+    font-size: 28rpx
+}
+
+.new_detail .sceintro .title .right wx-text {
+    color: #111;
+    font-size: 24rpx
+}
+
+.new_detail .sceintro .title .right wx-image {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.new_detail .newplayGuide .playGuide-title .all {
+    color: #666;
+    font-size: 28rpx
+}
+
+.new_detail .newplayGuide .playGuide-title wx-image {
+    height: 24rpx;
+    margin-left: 5rpx;
+    width: 24rpx
+}
+
+.new_detail .newplayGuide wx-swiper {
+    height: 276rpx;
+    padding-left: 28rpx
+}
+
+.new_detail .newplayGuide .img-box {
+    background: url("https://file.40017.cn/top/xcx/paly_loading.png") no-repeat 50%;
+    background-size: 250rpx 200rpx;
+    border-radius: 8rpx;
+    border-radius: 20rpx;
+    box-shadow: 0 4rpx 12rpx 0rpx rgba(0,0,0,.06);
+    height: 260rpx;
+    overflow: hidden;
+    position: relative;
+    width: 210rpx
+}
+
+.new_detail .newplayGuide .flexAutoList .img-box {
+    flex: 1;
+    width: 100%
+}
+
+.new_detail .newplayGuide .img-box wx-image {
+    display: block;
+    height: 100%;
+    width: 100%
+}
+
+.new_detail .newplayGuide .play-type-name {
+    background: hsla(0,0%,100%,.7);
+    border-radius: 4rpx;
+    color: #111;
+    font-size: 24rpx;
+    line-height: 1;
+    margin-top: 2rpx;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 5rpx 6rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: fit-content
+}
+
+.new_detail .newplayGuide .playName {
+    font-size: 26rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.new_detail .list-box .btm-filter {
+    backdrop-filter: blur(4rpx);
+    background-image: linear-gradient(0deg,rgba(0,0,0,.9),transparent);
+    bottom: 0;
+    box-sizing: border-box;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    height: 90rpx;
+    justify-content: center;
+    left: 0;
+    padding-bottom: 16rpx;
+    padding-left: 14rpx;
+    padding-right: 20rpx;
+    position: absolute;
+    width: 100%
+}
+
+.new_detail .playGuide-list-warp .list-box .playimg {
+    height: 260rpx;
+    object-fit: cover;
+    width: 100%
+}
+
+.new_detail .flexAutoList .playimg {
+    flex: 1;
+    width: 100%
+}
+
+.new_detail .flexAutoList {
+    display: flex;
+    flex-wrap: nowrap;
+    padding-right: 24rpx
+}
+
+.new_detail .flexAutoList .list-box {
+    display: flex;
+    flex: 1!important
+}
+
+.new_detail .playGuide-list-warp {
+    display: flex;
+    flex-wrap: nowrap
+}
+
+.new_detail .playGuide-list-warp .list-box {
+    margin-left: 14rpx;
+    position: relative
+}
+
+.new_detail .playGuide-list-warp .showall {
+    align-items: center;
+    background-color: #eef0f6;
+    border-radius: 9rpx;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 180rpx;
+    justify-content: center;
+    margin-left: 14rpx;
+    width: 64rpx
+}
+
+.new_detail .playGuide-list-warp .showall .showallText {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 26rpx;
+    width: 24rpx
+}
+
+.new_detail .playGuide-list-warp .showall .showallImg {
+    height: 16rpx;
+    margin-top: 9rpx;
+    width: 16rpx
+}
+
+.new_detail .playGuide-list-warp::after {
+    content: "";
+    flex: none;
+    width: 24rpx
+}
+
+.new_detail .newplayGuide.detail_B {
+    border-radius: 0;
+    margin: 0 0 14rpx
+}
+
+.detail_B .sceintro {
+    border-radius: 0rpx;
+    margin-left: 0;
+    width: 100%
+}
+
+.detail_B .newplayGuide .playGuide-title .right {
+    color: #111;
+    font-size: 24rpx
+}
+
+.detail_B .newplayGuide .playGuide-title {
+    align-items: center;
+    display: flex;
+    padding: 0 24rpx 20rpx
+}
+
+.detail_B .newplayGuide .playGuide-title .title {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 500
+}
+
+.detail_B .newplayGuide .playGuide-title wx-image {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.detail-comment {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 24rpx 24rpx 30rpx;
+    position: relative
+}
+
+.detail-comment::after {
+    background-color: hsla(0,0%,84%,.4);
+    border: none;
+    bottom: 0;
+    content: "";
+    height: 1rpx;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.comment-title {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    width: 100%
+}
+
+.comment-title .title {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 500;
+    line-height: 48rpx
+}
+
+.comment-sum {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start
+}
+
+.comment-sum .text {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 34rpx
+}
+
+.comment-sum .arrow {
+    height: 18rpx;
+    margin-left: 2rpx;
+    width: 18rpx
+}
+
+.ai-desc-bg {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_ai_desc_bg.png) no-repeat top/100% 100%;
+    border-radius: 20rpx;
+    margin-top: 20rpx;
+    overflow: hidden
+}
+
+.ai-desc-bg .ai-desc {
+    background: linear-gradient(180deg,hsla(0,0%,100%,0),#fff 56%);
+    border: 1rpx solid #f1f4eb;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    color: #111;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    padding: 24rpx;
+    width: 100%
+}
+
+.ai-desc .ai-icon {
+    display: inline-block;
+    height: 28rpx;
+    margin-right: 10rpx;
+    position: relative;
+    top: -2rpx;
+    vertical-align: middle;
+    width: 80rpx
+}
+
+.ai-tips {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20rpx
+}
+
+.ai-tips .tips-icon {
+    height: 26rpx;
+    margin-right: 10rpx;
+    width: 28rpx
+}
+
+.ai-tips .text {
+    color: #b9901e;
+    font-size: 24rpx;
+    line-height: 34rpx
+}
+
+.detail-comment .comment-item {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding-top: 30rpx
+}
+
+.detail-comment .comment-item-top {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start;
+    width: 100%
+}
+
+.detail-comment .avatar {
+    border-radius: 66rpx;
+    flex-shrink: 0;
+    height: 66rpx;
+    width: 66rpx
+}
+
+.detail-comment .comment-info {
+    flex-grow: 1;
+    margin-left: 24rpx
+}
+
+.comment-info .user-info {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start
+}
+
+.comment-info .user-info .user-name {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    max-width: 310rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.comment-info .user-info .user-rate {
+    height: 36rpx;
+    margin-left: 9rpx
+}
+
+.comment-info .comment-desc {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: flex-start;
+    line-height: 34rpx;
+    margin-top: 5rpx
+}
+
+.comment-info .comment-desc .divide {
+    background-color: #d8d8d8;
+    height: 20rpx;
+    margin: 0 12rpx;
+    width: 2rpx
+}
+
+.rate-info-content {
+    align-items: center;
+    background: #ffebed;
+    border-radius: 22rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    height: 44rpx;
+    padding-right: 16rpx
+}
+
+.rate-info-content .rate-icon {
+    height: 44rpx;
+    margin-right: 7rpx;
+    width: 44rpx
+}
+
+.rate-info-content .rate-text {
+    color: #ff7547;
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.score-label-content {
+    align-items: center;
+    background: linear-gradient(90deg,#fff,#f7f8fb 52%,#fff),linear-gradient(90deg,#ffebed,#fff 50%);
+    display: flex;
+    height: 40rpx;
+    margin-top: 18rpx;
+    padding-right: 100rpx;
+    width: fit-content
+}
+
+.score-label-item {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-right: 24rpx
+}
+
+.score-label-item:last-of-type {
+    margin-right: 0
+}
+
+.comment-content-box {
+    color: #111;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin-top: 18rpx;
+    max-height: 160rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.comment-content-box.collapsed {
+    max-height: unset;
+    padding-bottom: 40rpx
+}
+
+.comment-content-box .collapse-btn {
+    align-items: baseline;
+    background: linear-gradient(270deg,#fff,#fff 57%,hsla(0,0%,100%,0));
+    bottom: 0;
+    display: flex;
+    position: absolute;
+    right: 0
+}
+
+.comment-content-box .collapse-btn.bottom-4 {
+    bottom: 4rpx
+}
+
+.collapse-btn .text {
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    text-align: right;
+    width: 120rpx
+}
+
+.collapse-btn .arrow {
+    height: 18rpx;
+    margin-left: 5rpx;
+    position: relative;
+    top: -2rpx;
+    width: 18rpx
+}
+
+.collapse-btn .arrow.rotate-x {
+    top: 2rpx;
+    transform: rotateX(180deg)
+}
+
+.comment-img {
+    align-items: center;
+    display: flex;
+    margin-top: 18rpx;
+    width: 100%
+}
+
+.two-item-width {
+    width: calc((100vw - 48rpx - 9rpx)/ 2)
+}
+
+.three-item-width {
+    width: calc((100vw - 48rpx - 18rpx)/ 3)
+}
+
+.img-item {
+    background: #d8d8d8;
+    height: 206rpx;
+    overflow: hidden
+}
+
+.img-three:first-of-type,.img-two:first-of-type {
+    border-radius: 14rpx 0 0 14rpx
+}
+
+.img-three:last-of-type,.img-two:last-of-type {
+    border-radius: 0 14rpx 14rpx 0
+}
+
+.img-four:first-of-type {
+    border-radius: 14rpx 0 0 0
+}
+
+.img-four:last-of-type {
+    border-radius: 0 0 14rpx 0
+}
+
+.img-four:nth-of-type(2) {
+    border-radius: 0 14rpx 0 0
+}
+
+.img-four:nth-of-type(3) {
+    border-radius: 0 0 0 14rpx
+}
+
+.img-four:nth-of-type(n+3) {
+    margin-top: 9rpx
+}
+
+.comment-img .img-left {
+    background-color: #d8d8d8;
+    border-radius: 14rpx 0 0 14rpx;
+    height: 421rpx;
+    margin-right: 9rpx;
+    overflow: hidden
+}
+
+.img-five:last-of-type {
+    border-radius: 0 0 14rpx 0
+}
+
+.img-five:nth-of-type(2) {
+    border-radius: 0 14rpx 0 0
+}
+
+.img-five:nth-of-type(n+3) {
+    margin-top: 9rpx
+}
+
+.img-six:first-of-type {
+    border-radius: 14rpx 0 0 0
+}
+
+.img-six:nth-of-type(3) {
+    border-radius: 0 14rpx 0 0
+}
+
+.img-six:nth-of-type(4) {
+    border-radius: 0 0 0 14rpx
+}
+
+.img-six:last-of-type {
+    border-radius: 0 0 14rpx 0
+}
+
+.img-six:nth-of-type(n+4) {
+    margin-top: 9rpx
+}
+
+.img-six .more-img {
+    align-items: center;
+    background: rgba(0,0,0,.5);
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    height: 100%;
+    justify-content: center;
+    width: 100%
+}
+
+.flex-img,.flex-img-wrap {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    width: 100%
+}
+
+.flex-img-wrap {
+    flex-flow: row wrap
+}
+
+.ai-summary-box {
+    align-items: center;
+    display: flex;
+    height: 34rpx;
+    justify-content: space-between
+}
+
+.ai-summary {
+    height: 28rpx;
+    width: 80rpx
+}
+
+.tips-text {
+    color: #b9901e;
+    font-size: 24rpx;
+    height: 34rpx;
+    line-height: 34rpx
+}
+
+.mt-16 {
+    margin-top: 16rpx
+}
+
+.score-item-title {
+    align-items: flex-start;
+    display: inline-flex;
+    font-weight: 500;
+    height: 34rpx;
+    line-height: 34rpx
+}
+
+.score-count {
+    color: #666;
+    font-size: 16rpx;
+    height: 22rpx;
+    line-height: 22rpx;
+    margin-left: 2rpx
+}
+
+.score-content {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 34rpx
+}
+
+.image-line {
+    background-color: #f0f0f0;
+    height: 1rpx;
+    margin-bottom: 24rpx;
+    margin-top: 24rpx;
+    width: 100%
+}
+
+.ai-user {
+    height: 28rpx;
+    width: 134rpx
+}
+
+.image-box {
+    border-radius: 16rpx;
+    display: flex;
+    height: 142rpx;
+    justify-content: space-between;
+    margin-top: 16rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.image-item-3 {
+    height: 142rpx;
+    width: 215rpx
+}
+
+.image-item-4 {
+    height: 142rpx;
+    width: 159rpx
+}
+
+.max-height-199 {
+    max-height: 199rpx
+}
+
+.max-height-204 {
+    max-height: 204rpx
+}
+
+.max-height-1000 {
+    max-height: 1000rpx
+}
+
+.overflow-hidden {
+    overflow: hidden
+}
+
+.outer-summary-box {
+    position: relative;
+    transition: max-height .3s ease-in
+}
+
+.summary-box {
+    line-height: 34rpx
+}
+
+.summary-toggle {
+    align-items: center;
+    background: linear-gradient(270deg,#fdfdfd,#fff 57%,hsla(0,0%,100%,0));
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    height: 34rpx;
+    justify-content: flex-end;
+    position: absolute;
+    right: 0;
+    width: 144rpx
+}
+
+.b-6 {
+    bottom: 6rpx
+}
+
+.b-4 {
+    bottom: 4rpx
+}
+
+.summary-hide {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    height: 31rpx;
+    justify-content: flex-end
+}
+
+.arrow-expanded {
+    height: 18rpx;
+    margin-left: 8rpx;
+    transform: rotate(90deg);
+    width: 20rpx
+}
+
+.mt-06 {
+    margin-top: -6rpx
+}
+
+.mt-6 {
+    margin-top: 6rpx
+}
+
+.pb-31 {
+    padding-bottom: 31rpx
+}
+
+.rotate-270 {
+    transform: rotate(270deg)
+}
+
+.opacity-0 {
+    opacity: 0
+}
+
+.lh-34 {
+    line-height: 34rpx
+}
+
+.comment-policyName {
+    color: #999;
+    font-size: 24rpx;
+    margin-bottom: 18rpx;
+    margin-top: 18rpx
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column
+}
+
+.fs-24 {
+    font-size: 24rpx
+}
+
+.write-block {
+    background: #fff;
+    bottom: 0;
+    height: 6rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.imageItem:first-child {
+    border-radius: 16rpx 0 0 16rpx
+}
+
+.imageItem:last-child {
+    border-radius: 0 16rpx 16rpx 0
+}
+
+.new_detail .newask {
+    background: #fff;
+    border-radius: 0 0 20rpx 20rpx;
+    margin-bottom: 18rpx;
+    margin-left: 14rpx;
+    padding: 22rpx 24rpx 18rpx;
+    position: relative;
+    width: 722rpx
+}
+
+.new_detail .newask.detail_B {
+    border-radius: 0;
+    margin-left: 0;
+    width: 100%
+}
+
+.new_detail .newask::after {
+    background-color: #eef0f6;
+    content: " ";
+    height: .5px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 1rpx
+}
+
+.detail_B .newask {
+    border-radius: 0 0 16rpx 16rpx;
+    margin-bottom: 14rpx
+}
+
+.new_detail .no-comment {
+    border-radius: 20rpx
+}
+
+.new_detail .newask.no-comment::after {
+    content: none
+}
+
+.new_detail .newask .title {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+    width: 100%
+}
+
+.new_detail .newask .title .left {
+    color: #111;
+    flex: 1;
+    font-size: 34rpx;
+    font-weight: 500;
+    margin: 0 21rpx 0 0
+}
+
+.new_detail .newask .title .right {
+    color: #111;
+    font-size: 24rpx
+}
+
+.new_detail .newask .title .green {
+    color: #ff6b22
+}
+
+.new_detail .newask .title wx-image {
+    display: block;
+    height: 18rpx;
+    width: 18rpx
+}
+
+.new_detail .newask .ask-list:first-of-type {
+    margin-top: 0
+}
+
+.new_detail .newask .ask-list {
+    justify-content: space-between;
+    margin-top: 6rpx
+}
+
+.new_detail .newask .ask-list,.new_detail .newask .ask-list .left {
+    align-items: center;
+    display: flex
+}
+
+.new_detail .newask .ask-list .left wx-image {
+    display: block;
+    height: 30rpx;
+    margin-right: 16rpx;
+    width: 30rpx
+}
+
+.new_detail .newask .ask-list .left wx-text {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    color: #111;
+    display: -webkit-box;
+    font-size: 24rpx;
+    max-width: 480rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.new_detail .newask .ask-list .right {
+    color: #111;
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.new_detail .newask .no-ask-text {
+    color: #666;
+    flex: 1;
+    font-size: 32rpx
+}
+
+.new_detail .toask {
+    align-items: center;
+    display: flex
+}
+
+.new_detail .toask .right {
+    background-color: #ff6b22;
+    border-radius: 8rpx;
+    color: #fff;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 60rpx;
+    text-align: center;
+    width: 106rpx
+}
+
+.new_detail .priceexplain {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-left: 14rpx;
+    padding: 34rpx 30rpx 32rpx;
+    width: 722rpx
+}
+
+.new_detail .priceexplain.detail_B {
+    border-radius: 0;
+    margin-left: 0;
+    width: 100%
+}
+
+.new_detail .priceexplain .box {
+    box-sizing: border-box;
+    padding: 22rpx;
+    position: relative;
+    width: 694rpx
+}
+
+.new_detail .priceexplain .bg {
+    display: block;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.new_detail .priceexplain .content {
+    position: relative
+}
+
+.new_detail .priceexplain .tit {
+    color: #666;
+    font-size: 30rpx
+}
+
+.new_detail .priceexplain .txt {
+    color: #666;
+    font-size: 26rpx;
+    line-height: 1.5;
+    margin-bottom: 21rpx;
+    margin-top: 20rpx
+}
+
+.new_detail .priceexplain .arrow_b,.new_detail .priceexplain .arrowbox {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.new_detail .priceexplain .arrowbox {
+    background-color: #eef0f6;
+    border-radius: 28rpx;
+    height: 56rpx;
+    width: 200rpx
+}
+
+.new_detail .priceexplain .arrow_b .fold {
+    color: #666;
+    font-size: 24rpx
+}
+
+.new_detail .priceexplain .arrow_b .icon {
+    display: block;
+    flex-shrink: 0;
+    height: 14rpx;
+    margin-left: 9rpx;
+    transition: all .3s;
+    width: 20rpx
+}
+
+.new_detail .priceexplain .on .icon {
+    transform: rotate(-180deg)
+}
+
+.new_detail .card .popMask {
+    background: transparent;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.new_detail .card .cardConBox {
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 201
+}
+
+.new_detail .card .cardCon {
+    background: #fff;
+    border-radius: 30rpx;
+    height: 529rpx;
+    width: 580rpx
+}
+
+.new_detail .card .cardTitle {
+    align-items: center;
+    background: url("https://img1.40017.cn/cn/s/2021/txcx/detail_card_title.png") no-repeat;
+    background-size: 100% 100%;
+    display: flex;
+    height: 51rpx;
+    justify-content: center;
+    margin: 0 auto;
+    width: 394rpx
+}
+
+.new_detail .card .cardTitle wx-image {
+    height: 30rpx;
+    margin-right: 10rpx;
+    width: 37rpx
+}
+
+.new_detail .card .cardTitle wx-text {
+    color: #fff;
+    font-size: 24rpx
+}
+
+.new_detail .card .tip {
+    color: #333;
+    display: block;
+    font-size: 36rpx;
+    padding: 50rpx 0;
+    text-align: center
+}
+
+.new_detail .card .congratulations {
+    display: block;
+    padding-bottom: 10rpx
+}
+
+.new_detail .card .cardTxt,.new_detail .card .congratulations {
+    color: #333;
+    font-size: 32rpx;
+    text-align: center
+}
+
+.new_detail .card .cardTxt wx-text {
+    color: #ff7864
+}
+
+.new_detail .card .btn {
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 50rpx auto 0;
+    text-align: center;
+    width: 480rpx
+}
+
+.new_detail .card .cardCloseBtn {
+    height: 64rpx;
+    margin: 65rpx auto 0;
+    width: 64rpx
+}
+
+.new_detail .card .cardCloseBtn wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.new_detail .clear-view {
+    align-items: center;
+    display: flex
+}
+
+.new_detail .priceList {
+    margin-left: 14rpx;
+    width: 722rpx
+}
+
+.new_detail .labelitem {
+    background: #f5f6fa;
+    border: 1rpx solid #f5f6fa;
+    border-radius: 8rpx;
+    color: #333;
+    display: inline-block;
+    font-size: 24rpx;
+    height: 56rpx;
+    line-height: 56rpx;
+    margin-right: 16rpx;
+    padding: 0 24rpx;
+    position: relative;
+    text-align: center
+}
+
+.new_detail .labelitem.on {
+    background: #fff;
+    border: 1rpx solid #ff8a01;
+    color: #ff8a01
+}
+
+.new_detail .labelitem wx-image {
+    bottom: 0;
+    height: 20rpx;
+    position: absolute;
+    right: 0;
+    width: 20rpx
+}
+
+.new_detail .itemstyle {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 16rpx;
+    overflow: hidden
+}
+
+.new_detail .newitemstyle {
+    background: 0 0;
+    position: relative
+}
+
+.new_detail .tabstyle {
+    padding: 0 0 24rpx;
+    white-space: nowrap
+}
+
+.new_detail .newtabitemstyle {
+    background-color: #eff1f6;
+    border: none;
+    border-radius: 8rpx;
+    color: #333;
+    display: inline-block;
+    font-size: 26rpx;
+    height: 62rpx;
+    line-height: 62rpx;
+    margin-right: 10rpx;
+    min-width: 130rpx;
+    padding: 0rpx 30rpx;
+    text-align: center
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}
+
+.new_detail .newtabitemstyle.on {
+    background: #575fff;
+    color: #fff
+}
+
+.new_detail .pp-price {
+    align-items: flex-end;
+    display: flex;
+    margin-right: 12rpx
+}
+
+.new_detail .pp-price .free {
+    color: #ff4b0f;
+    font-size: 34rpx
+}
+
+.new_detail .pp-price .pre {
+    color: #ff4b0f;
+    font-size: 24rpx;
+    margin-bottom: 8rpx
+}
+
+.new_detail .pp-price .amt {
+    color: #ff4b0f;
+    font-size: 40rpx
+}
+
+.new_detail .pp-price .tail {
+    color: #999;
+    font-size: 24rpx;
+    margin-bottom: 8rpx
+}
+
+.new_detail .newticketname {
+    display: flex;
+    flex-direction: column;
+    padding: 30rpx;
+    position: relative
+}
+
+.new_detail .newticketname-b {
+    padding-bottom: 14rpx
+}
+
+.new_detail .newticketname-t {
+    padding-top: 14rpx
+}
+
+.ticket-t {
+    align-items: center;
+    display: flex
+}
+
+.new_detail .bi {
+    border: 0 solid #f2f3f8;
+    border-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAH0lEQVQIW2O8c+fOfwYsgBEkoaKiwogsBxKjtgQ2ywFMJyV5rQbuRgAAAABJRU5ErkJggg==) 2 2 stretch
+}
+
+.bb_line {
+    border-bottom-width: 1px;
+    bottom: 0;
+    height: 1rpx;
+    left: 30rpx;
+    position: absolute;
+    right: 30rpx
+}
+
+.new_detail .bt {
+    border-top-width: 1px
+}
+
+.new_detail .newticketname .descview {
+    display: flex;
+    flex: auto;
+    flex-direction: column
+}
+
+.new_detail .newticketname .name {
+    color: #333;
+    flex: none;
+    font-size: 34rpx
+}
+
+.new_detail .newticketname .arrow {
+    flex-shrink: 0;
+    height: 34rpx;
+    transition: all .3s;
+    width: 34rpx
+}
+
+.new_detail .newticketname.on .arrow {
+    transform: rotate(-180deg)
+}
+
+.new_detail .moreType_link {
+    padding-bottom: 20rpx
+}
+
+.new_detail .moreType_link wx-view {
+    align-items: center;
+    background: #f6f8fb;
+    border-radius: 10rpx;
+    display: flex;
+    height: 52rpx;
+    justify-content: center;
+    margin: 0 auto;
+    width: 220rpx
+}
+
+.new_detail .moreType_link wx-text {
+    color: #666;
+    font-size: 24rpx;
+    margin-right: 10rpx
+}
+
+.new_detail .moreType_link .arrow {
+    flex-shrink: 0;
+    height: 12rpx;
+    transition: all .3s;
+    width: 18rpx
+}
+
+.new_detail .moreType_link.on .arrow {
+    transform: rotate(-180deg)
+}
+
+.new_detail .blockContainList {
+    background: #fff;
+    margin-left: 14rpx;
+    padding: 20rpx 20rpx 0;
+    width: 722rpx
+}
+
+.new_detail .blockContainList.top {
+    border-radius: 20rpx 20rpx 0 0
+}
+
+.new_detail .blockContainList.bottom {
+    border-radius: 0 0 20rpx 20rpx;
+    margin-bottom: 16rpx
+}
+
+.new_detail .blockContainItem {
+    align-items: center;
+    border-bottom: 1rpx solid #f5f6fa;
+    display: flex;
+    justify-content: space-between;
+    padding: 20rpx 0
+}
+
+.new_detail .blockLeft {
+    display: flex;
+    flex-direction: column
+}
+
+.new_detail .blockCTitle {
+    background: #f5f6fa;
+    height: 40rpx;
+    width: 400rpx
+}
+
+.new_detail .blockCTip {
+    background: #f5f6fa;
+    height: 30rpx;
+    margin: 20rpx 0;
+    width: 200rpx
+}
+
+.new_detail .blockCLabels {
+    background: #f5f6fa;
+    height: 30rpx;
+    margin-bottom: 20rpx;
+    width: 300rpx
+}
+
+.new_detail .blockRight {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.new_detail .blockCBtn {
+    background: #f5f6fa;
+    border-radius: 25rpx;
+    height: 86rpx;
+    margin-left: 10rpx;
+    width: 76rpx
+}
+
+.new_detail .stitleinfo {
+    word-wrap: break-word;
+    flex: auto;
+    margin-right: 30rpx;
+    overflow: hidden;
+    position: relative;
+    word-break: break-all
+}
+
+.new_detail .stitleinfo wx-image {
+    height: 40rpx;
+    left: 0;
+    position: absolute;
+    top: 3rpx;
+    width: 139rpx
+}
+
+.new_detail .stitleinfo wx-text {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 400
+}
+
+.new_detail .stitlestyle {
+    align-items: center;
+    background: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    justify-content: space-between;
+    padding: 30rpx 32rpx
+}
+
+.new_detail .stitlestyle .arrow {
+    flex-shrink: 0;
+    flex: none;
+    height: 14rpx;
+    transition: all .3s;
+    width: 20rpx
+}
+
+.new_detail .stitlestyle.on {
+    border-radius: 20rpx 20rpx 0 0;
+    padding: 30rpx 32rpx 10rpx
+}
+
+.new_detail .stitlestyle.on .arrow {
+    transform: rotate(-180deg)
+}
+
+.new_detail .stitlestyle.mb {
+    margin-bottom: 16rpx
+}
+
+.new_detail .stitlestyle.mb .stitleinfo {
+    display: flex
+}
+
+.new_detail .stitlestyle.mb .stitleinfo wx-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.new_detail .filter-none {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    height: 250rpx;
+    justify-content: center;
+    margin-bottom: 16rpx;
+    margin-left: 14rpx;
+    margin-top: 1rpx;
+    width: 722rpx
+}
+
+.new_detail .filter-none wx-text {
+    color: #333;
+    font-size: 30rpx
+}
+
+.new_detail .ticketTensionTip .popMask {
+    background: transparent;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.new_detail .ticketTensionTip .bg {
+    background-color: #fff;
+    border-radius: 20rpx
+}
+
+.new_detail .ticketTensionTip .ticketTensionTipBox {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 620rpx;
+    z-index: 202
+}
+
+.new_detail .ticketTensionTip .ticketTensionTipTitle {
+    height: 342rpx;
+    position: relative;
+    width: 620rpx;
+    z-index: 1
+}
+
+.new_detail .ticketTensionTip .ticketTensionTipTitle wx-image {
+    height: 100%;
+    position: relative;
+    width: 620rpx;
+    z-index: 1
+}
+
+.new_detail .ticketTensionTipCon {
+    border-radius: 0 0 24rpx 24rpx;
+    padding-bottom: 28rpx;
+    position: relative;
+    top: -20rpx;
+    width: 100%;
+    z-index: 2
+}
+
+.new_detail .ticketTensionTipTxt {
+    color: #111;
+    font-size: 32rpx;
+    padding: 0 55rpx
+}
+
+.new_detail .ticketTensionTipSelect {
+    align-items: center;
+    display: flex;
+    margin: 43rpx 56rpx 26rpx
+}
+
+.new_detail .ticketTensionTipSelect wx-image {
+    height: 48rpx;
+    margin-right: 15rpx;
+    width: 48rpx
+}
+
+.new_detail .ticketTensionTipSelect wx-text {
+    color: #666;
+    font-size: 28rpx
+}
+
+.new_detail .ticketTensionTipBtn {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 42rpx
+}
+
+.new_detail .ticketTensionTipBtn .continue {
+    border: 2rpx solid #ccc;
+    border-radius: 45rpx;
+    box-sizing: border-box;
+    color: #666;
+    font-size: 32rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    width: 210rpx
+}
+
+.new_detail .ticketTensionTipBtn .stay {
+    background: #575fff;
+    border: 2rpx solid #575fff;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    width: 310rpx
+}
+
+.new_detail .ticketTensionTip .close-b {
+    height: 100rpx;
+    margin-top: 46rpx;
+    width: 100rpx
+}
+
+.detailcalendary .popMask {
+    background: transparent;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.detailcalendary .content {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 30rpx 30rpx 0 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    height: 900rpx;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    width: 100%;
+    z-index: 200
+}
+
+.detailcalendary .close {
+    height: 40rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 40rpx;
+    width: 40rpx
+}
+
+.detailcalendary .title {
+    border-radius: 30rpx 30rpx 0 0;
+    color: #333;
+    font-size: 40rpx;
+    height: 132rpx;
+    line-height: 133rpx;
+    text-align: center;
+    width: 100%
+}
+
+.detailcalendary .week-title {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    height: 56rpx;
+    justify-content: space-around;
+    width: 750rpx
+}
+
+.detailcalendary .mount-week-title {
+    font-weight: 700;
+    height: auto;
+    padding-bottom: 30rpx;
+    padding-top: 35rpx
+}
+
+.detailcalendary .week-title .weekday {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 56rpx
+}
+
+.detailcalendary .week-title .day-color {
+    color: #ff6b22
+}
+
+.detailcalendary .calendery {
+    display: flex;
+    flex: 1;
+    flex-direction: column
+}
+
+.mount-detailcalendary .calendery {
+    height: 100%
+}
+
+.detailcalendary .calendar-scroll {
+    display: flex;
+    flex-direction: column;
+    height: 711rpx
+}
+
+.detailcalendary .month-wrapper {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px
+}
+
+.detailcalendary .mount-month-wrapper {
+    margin-top: 3px
+}
+
+.detailcalendary .month-title {
+    background-color: #f5f5f5;
+    color: #111;
+    display: block;
+    font-size: 28rpx;
+    line-height: 60rpx;
+    text-align: center;
+    width: 100%
+}
+
+.detailcalendary .mount-month-title {
+    background-color: #f7f8fb;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.detailcalendary .month-container {
+    display: flex;
+    flex-direction: column
+}
+
+.detailcalendary .month-line {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    height: 134rpx;
+    justify-content: space-around
+}
+
+.detailcalendary .weekday {
+    color: #fff;
+    font-size: 28rpx;
+    line-height: 80px;
+    text-align: center;
+    width: 107px
+}
+
+.detailcalendary .day-item-box {
+    align-items: center;
+    border-radius: 8rpx;
+    display: flex;
+    flex-direction: column;
+    height: 126rpx;
+    width: 108rpx
+}
+
+.detailcalendary .day-item-box.justify {
+    justify-content: center
+}
+
+.detailcalendary .day-item {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500
+}
+
+.detailcalendary .day-top {
+    color: #39b767;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx
+}
+
+.detailcalendary .day-top.selected-btn-txt {
+    background: #00bf50;
+    border-radius: 10rpx;
+    padding: 0rpx 8rpx
+}
+
+.detailcalendary .day-bottomTxt {
+    color: #fff;
+    font-size: 20rpx;
+    height: 20rpx
+}
+
+.detailcalendary .selected-day {
+    background-color: #575fff
+}
+
+.detailcalendary .select-text {
+    color: #fff
+}
+
+.detailcalendary .disable-color {
+    color: #c9c9c9
+}
+
+.day-item-box-content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding-top: 18rpx
+}
+
+.mount-detailcalendary .mount-title {
+    box-sizing: border-box;
+    font-size: 34rpx;
+    font-weight: 700;
+    height: 132rpx;
+    line-height: normal;
+    margin-left: 60rpx;
+    padding-top: 38rpx;
+    text-align: left
+}
+
+.mount-detailcalendary .content {
+    height: 80%
+}
+
+.mount-detailcalendary .calendar-scroll {
+    height: calc(100% - 180rpx)
+}
+
+.mount-detailcalendary .week-title .day-color {
+    color: #39b767
+}
+
+.mount-detailcalendary .selected-day {
+    background-color: #ebfaf1;
+    border: 2rpx solid #00bf50;
+    border-radius: 20rpx;
+    color: #fff
+}
+
+.mount-detailcalendary .day-item-status {
+    color: #fc2e13;
+    font-size: 24rpx;
+    line-height: 22rpx
+}
+
+.mount-detailcalendary .day-item-status-gray {
+    color: #c9c9c9;
+    font-size: 24rpx;
+    line-height: 22rpx
+}
+
+.mount-detailcalendary .day-item-price {
+    color: #fc2e13;
+    font-size: 24rpx;
+    line-height: 22rpx
+}
+
+.mount-detailcalendary .day-item {
+    font-size: 30rpx
+}
+
+.detailcalendary .selected-txt {
+    color: #00bf50
+}
+
+.mount-detailcalendary .calendery-des {
+    background: #f7f8fb;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 24rpx;
+    margin: 30rpx auto 0;
+    padding: 15rpx 18rpx;
+    width: 690rpx
+}
+
+.mount-detailcalendary .calendery-des .calendery-des-icon {
+    background-color: #00bf50;
+    border-radius: 4rpx;
+    color: #fff;
+    display: inline-block;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 34rpx;
+    margin-right: 12rpx;
+    padding: 0rpx 13rpx
+}
+
+.selected-btn-txt .day-top-percast {
+    color: #fff
+}
+
+.mount-detailcalendary .disable {
+    border: none
+}
+
+.mount-detailcalendary .disable wx-text {
+    color: #c9c9c9
+}
+
+.hotelCouponTip .popMask {
+    background: transparent;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.hotelCouponTip .content {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 30px 30px 0 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    height: 661rpx;
+    left: 0;
+    position: fixed;
+    text-align: center;
+    width: 100%;
+    z-index: 201
+}
+
+.hotelCouponTip .title {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 40rpx;
+    margin-top: 52rpx
+}
+
+.hotelCouponTip .description {
+    color: #999;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 24rpx;
+    margin-top: 22rpx
+}
+
+.hotelCouponTip .bg_coupon {
+    align-items: center;
+    background-image: url("https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/bg_coupon@2x.png");
+    background-size: contain;
+    display: flex;
+    height: 220rpx;
+    justify-content: center;
+    margin-top: 76rpx;
+    padding-bottom: 24rpx;
+    width: 600rpx
+}
+
+.bg_coupon .left {
+    color: #f25124;
+    font-weight: 500
+}
+
+.bg_coupon .left .text1 {
+    font-size: 50rpx;
+    line-height: 50rpx
+}
+
+.bg_coupon .left .text2 {
+    font-size: 70rpx;
+    line-height: 70rpx
+}
+
+.bg_coupon .center {
+    background-image: url(https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/line_cross@2x.png);
+    background-size: cover;
+    flex-shrink: 0;
+    height: 79rpx;
+    margin: 0 30rpx;
+    width: 2rpx
+}
+
+.bg_coupon .right {
+    display: flex;
+    flex-direction: column;
+    height: 79rpx;
+    justify-content: space-between;
+    text-align: left
+}
+
+.bg_coupon .right .text1 {
+    color: #7b340a;
+    font-size: 34rpx;
+    font-weight: 700;
+    line-height: 34rpx
+}
+
+.bg_coupon .right .text2 {
+    color: #7b340a;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 28rpx
+}
+
+.hotelCouponTip .btn {
+    background: #ff6b22;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 34rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin-top: 56rpx;
+    width: 540rpx
+}
+
+.hotelCouponTip.newDetail .btn {
+    background-color: #39b767
+}
+
+.helpLabelTip .popMask {
+    background: transparent;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.helpLabelTip .content {
+    align-items: center;
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/bg_jb.png) top/100% #fff no-repeat;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    left: 50%;
+    padding: 50rpx 50rpx 60rpx;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 600rpx;
+    z-index: 201
+}
+
+.helpLabelTip .title {
+    height: 42rpx;
+    margin-bottom: 50rpx;
+    width: 232rpx
+}
+
+.helpLabelTip .desc {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 36rpx;
+    margin-bottom: 20rpx
+}
+
+.helpLabelTip .redDate {
+    color: #ff2b24;
+    word-break: break-all
+}
+
+.helpLabelTip .closeBtn {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/icon_close.png) top/100% no-repeat;
+    height: 100rpx;
+    left: 50%;
+    margin-top: 60rpx;
+    position: fixed;
+    top: 70%;
+    transform: translate(-50%,-50%);
+    width: 100rpx;
+    z-index: 201
+}
+
+.helpPricePop .popMask {
+    background: transparent;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 200
+}
+
+.helpPricePop .content {
+    align-items: center;
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/bg_jb.png) top/100% #fff no-repeat;
+    border-radius: 30rpx 30rpx 0 0;
+    bottom: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 470rpx;
+    left: 0;
+    padding: 50rpx 0 20rpx;
+    position: fixed;
+    width: 100%;
+    z-index: 201
+}
+
+.helpPricePop .title {
+    height: 42rpx;
+    margin-bottom: 26rpx;
+    width: 467rpx
+}
+
+.helpPricePop .desc {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 36rpx;
+    margin-bottom: 20rpx
+}
+
+.helpPricePop .closeBtn {
+    height: 40rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 50rpx;
+    width: 40rpx;
+    z-index: 201
+}
+
+.helpPricePop .btnbox {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 100rpx;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.helpPricePop .btnbox .btn {
+    border: 2rpx solid #e4e4e4;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 120rpx;
+    justify-content: center;
+    text-align: center;
+    width: 290rpx
+}
+
+.helpPricePop .btnText {
+    color: #333;
+    font-size: 34rpx;
+    line-height: 44rpx
+}
+
+.helpPricePop .btnHelp {
+    position: relative
+}
+
+.helpPricePop .btnHelp .btnText {
+    color: #fff;
+    font-weight: 700
+}
+
+.helpPricePop .btnHelp .dateDesc {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/s_pop.png?v=1) top/100% 100% no-repeat;
+    color: #612f14;
+    font-size: 30rpx;
+    font-style: italic;
+    font-weight: 700;
+    height: 52rpx;
+    left: 50%;
+    padding: 0 10rpx;
+    position: absolute;
+    top: -52rpx;
+    transform: translateX(-50%);
+    white-space: nowrap
+}
+
+.helpPricePop .btnHelp .btnDesc {
+    color: #fff;
+    font-size: 24rpx
+}
+
+.helpPricePop .btnbox .btnHelp {
+    align-content: normal;
+    background: #ff6b22;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 120rpx;
+    justify-content: center;
+    margin-left: 24rpx;
+    text-align: center
+}
+
+.helpPricePop .btnbox .btnHelp .btnText {
+    color: #fff
+}
+
+.helpPricePop .btnbox .btnHelp .bottom {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.new_detail .travelbox {
+    background: #fff;
+    border-radius: 30rpx 30rpx 0 0rpx;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    min-height: 150rpx;
+    position: relative;
+    width: 750rpx;
+    z-index: 201
+}
+
+.new_detail .travelbox .close {
+    height: 40rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 48rpx;
+    width: 40rpx;
+    z-index: 202
+}
+
+.new_detail .travelbox .titleline {
+    border-bottom: 1px solid #eaeaea;
+    color: #111;
+    font-size: 40rpx;
+    font-weight: 700;
+    margin: 40rpx 30rpx 0;
+    padding-bottom: 30rpx;
+    text-align: center
+}
+
+.new_detail .travelbox .srollinfo {
+    -webkit-overflow-scrolling: auto!important;
+    color: #111;
+    flex: auto;
+    font-size: 40rpx;
+    max-height: 800rpx;
+    overflow-y: scroll;
+    position: relative;
+    width: 100%
+}
+
+.new_detail .travelbox .srollinfo .infoitem {
+    color: #333;
+    font-size: 28rpx;
+    margin-top: 40rpx;
+    padding: 0 40rpx 50rpx
+}
+
+.new_detail .travelbox .srollinfo .label {
+    color: #111;
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-left: 1rpx
+}
+
+.new_detail .travelbox .srollinfo .detailinfo {
+    color: #333;
+    font-size: 28rpx;
+    margin-top: 32rpx
+}
+
+.new_detail .travelbox .blackmask {
+    background: linear-gradient(0deg,#d4d4d4,#fff);
+    height: 32rpx;
+    opacity: .3
+}
+
+.new_detail .travelbox .bottomprice {
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    padding: 0 31rpx 0 39rpx
+}
+
+.new_detail .travelbox .bottomprice .price {
+    align-items: flex-end;
+    color: #ff524e;
+    display: flex;
+    font-size: 50rpx;
+    font-weight: 500
+}
+
+.new_detail .travelbox .bottomprice .price .yen {
+    font-size: 44rpx;
+    line-height: 44rpx
+}
+
+.new_detail .travelbox .bottomprice .price .num {
+    font-size: 50rpx;
+    line-height: 50rpx
+}
+
+.new_detail .travelbox .bottomprice .price .qi {
+    font-size: 24rpx
+}
+
+.new_detail .travelbox .bottomprice .btn {
+    align-items: center;
+    background: linear-gradient(-90deg,#ff524e,#ff9c35);
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    height: 90rpx;
+    justify-content: center;
+    margin: 15rpx 0;
+    width: 240rpx
+}
+
+.iponex {
+    background: #fff;
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.new-coupon-tip {
+    padding-top: 24rpx
+}
+
+.header-content {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10rpx;
+    overflow: hidden;
+    padding: 26rpx 24rpx 0;
+    position: relative;
+    white-space: nowrap;
+    width: 750rpx
+}
+
+.header-content .coupon {
+    background: #fff9f7;
+    border: none;
+    border-radius: 5rpx;
+    border-radius: 6rpx;
+    color: #ff512e;
+    font-size: 22rpx;
+    margin-right: 10rpx;
+    padding: 6rpx 10rpx;
+    position: relative
+}
+
+.cash-back-amount::after,.coupon-circle::after,.header-content .coupon::after {
+    border: 2rpx solid #ffb2a8;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.cash-back-amount::after,.header-content .coupon::after {
+    border-radius: 12rpx
+}
+
+.coupon-circle::after {
+    border-radius: 50%
+}
+
+.header-content .coupon-content {
+    align-items: center;
+    border-radius: 5rpx;
+    color: #ff512e;
+    display: flex;
+    line-height: 1
+}
+
+.coupon-content-single .coupon-content.single {
+    height: 24rpx
+}
+
+.header-content .coupon-content wx-image {
+    height: 24rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.header-content .flex {
+    display: flex;
+    flex-wrap: nowrap
+}
+
+.header-content .text {
+    font-family: tc-currency-bold;
+    position: relative
+}
+
+.header-content .bold-500 {
+    font-weight: 500
+}
+
+.header-content .coupon-mask {
+    align-items: center;
+    background: linear-gradient(270deg,#fff,#fff 68%,hsla(0,0%,100%,.5) 85%,hsla(0,0%,100%,0));
+    display: flex;
+    height: 100%;
+    padding-top: 26rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 172rpx;
+    z-index: 51
+}
+
+.header-content .coupon-mask .get {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 36rpx;
+    margin-left: auto;
+    margin-right: 24rpx
+}
+
+.header-content .coupon-mask .get wx-image {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.coupon-line {
+    display: block;
+    height: 1rpx;
+    margin: 0 auto;
+    width: 700rpx
+}
+
+.overflow-hidden {
+    overflow: hidden
+}
+
+.coupon-content-single {
+    margin-right: 10rpx;
+    overflow: hidden
+}
+
+.cash-back-amount {
+    background: linear-gradient(270deg,#fff1ee,#fff 99%);
+    border: none;
+    border-radius: 6rpx;
+    box-sizing: border-box;
+    color: #ff512e;
+    line-height: 1;
+    padding: 6rpx 10rpx;
+    position: relative;
+    z-index: 10
+}
+
+.cash-amount,.cash-back-amount {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx
+}
+
+.cash-amount {
+    font-family: tc-currency-bold;
+    font-weight: 700
+}
+
+.currency-symbol {
+    position: relative
+}
+
+.divider {
+    height: 24rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.max-cashback-text {
+    font-size: 22rpx
+}
+
+.coupon-circle {
+    background: #fff;
+    border: none;
+    border-radius: 50%;
+    height: 12rpx;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12rpx;
+    z-index: 50
+}
+
+.coupon-circle-left {
+    left: -0.5rpx;
+    transform: translate(-50%,-50%)
+}
+
+.coupon-circle-right {
+    right: -0.5rpx;
+    transform: translate(50%,-50%)
+}
+
+.coupon-content {
+    display: flex
+}
+
+.detail_B .qgprice-box {
+    background-color: #fff;
+    border-radius: 24rpx;
+    margin-bottom: 10rpx;
+    overflow: hidden
+}
+
+.detail_B .qgprice-box:first-child {
+    border-radius: 0 24rpx 24rpx 24rpx
+}
+
+.detail_B .qgprice-box .tab-box {
+    align-items: flex-end;
+    display: flex;
+    height: 80rpx;
+    justify-content: flex-start;
+    position: relative
+}
+
+.gq-bg {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/qg_bg.png) 100%/auto 100% no-repeat
+}
+
+.tab-title-bg {
+    background-position: 100%;
+    background-repeat: no-repeat;
+    background-size: auto 100%;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%
+}
+
+.detail_B .qgprice-box .tab-box .txt {
+    align-items: baseline;
+    background-color: #fff;
+    display: flex;
+    height: 100%;
+    padding-top: 24rpx;
+    position: relative;
+    z-index: 1
+}
+
+.detail_B .qgprice-box .twoNoSidebar .txt {
+    padding-left: 14rpx
+}
+
+.detail_B .qgprice-box .tab-box .title {
+    color: #111;
+    font-size: 32rpx;
+    text-align: center;
+    width: 178rpx
+}
+
+.detail_B .qgprice-box .tab-box .on .title,.detail_B .qgprice-box .tab-box.oneTitle .title {
+    font-size: 34rpx;
+    font-weight: 700
+}
+
+.detail_B .qgprice-box .tab-box.oneTitle .title {
+    font-size: 36rpx;
+    width: auto
+}
+
+.detail_B .qgprice-box .tab-box.oneTitle .txt {
+    padding-left: 24rpx;
+    padding-top: 15rpx
+}
+
+.detail_B .qgprice-box .tab-box.oneNoSidebar .txt {
+    padding-left: 28rpx
+}
+
+.detail_B .qgprice-box .tab-box .on::after {
+    background: linear-gradient(90deg,#4b52f7,#9187fa);
+    border-radius: 3rpx;
+    bottom: 3px;
+    content: "";
+    height: 6rpx;
+    left: 50%;
+    margin-left: -30rpx;
+    position: absolute;
+    width: 60rpx
+}
+
+.detail_B .qgprice-box .tab-box .stitle {
+    color: #555;
+    font-size: 22rpx;
+    left: -15rpx;
+    position: relative;
+    width: 100rpx
+}
+
+.detail_B .qgprice-box .tab-box.one .title {
+    text-align: left;
+    width: 166rpx
+}
+
+.detail_B .qgprice-box .ticket-item {
+    background: #ffede8;
+    border-radius: 10rpx;
+    margin: 0 15rpx 15rpx
+}
+
+.detail_B .qgprice-box.hasBarStyle .ticket-item {
+    margin: 0 10rpx 15rpx
+}
+
+.qgprice-box+.detailPrice_B .newitemstyle,.qgprice-box+.detailPrice_B .priceListct.data-none {
+    border-radius: 24rpx!important
+}
+
+.qgprice-box+.detailPrice_B .itemspace:first-child .itemspace-title {
+    display: flex
+}
+
+.detailPrice_B {
+    margin-bottom: 10rpx;
+    position: relative
+}
+
+.detailPrice_B .itemspace-title {
+    align-items: center;
+    background-color: #f2f4f7;
+    color: #111;
+    display: flex;
+    font-size: 24rpx;
+    height: 52rpx;
+    left: 0;
+    margin-top: -10rpx;
+    padding: 0 24rpx;
+    position: sticky;
+    top: calc(var(--sticky-top) - 2rpx);
+    z-index: 2
+}
+
+.detailPrice_B .itemspace-title+.itemspace .newitemstyle:last-child {
+    margin-bottom: 0
+}
+
+.detailPrice_B .priceListct.white {
+    background-color: #fff;
+    padding-top: 20rpx
+}
+
+.detailPrice_B .priceListct.data-none {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 10rpx;
+    overflow: hidden
+}
+
+.detailPrice_B .priceListct.data-none .hint {
+    padding: 14rpx 0 24rpx 24rpx
+}
+
+.relationPriceBox {
+    margin: 0 14rpx
+}
+
+.relationPriceBox.hasBarStyle {
+    margin: 0
+}
+
+.detailPrice_B .ticketct {
+    overflow: hidden
+}
+
+.filterDate_B {
+    position: relative
+}
+
+.filterDate_B .filterBox {
+    background-color: #f2f4f7;
+    position: sticky;
+    top: 242rpx;
+    z-index: 88
+}
+
+.filterDate_B .noBarStyle .priceLabel {
+    background: 0 0
+}
+
+.filterDate_B .filterBoxBg {
+    background: linear-gradient(0deg,#f7f8fb,#f7f7f7 15%,#fff);
+    content: "";
+    height: 94rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: -1
+}
+
+.b-gradient {
+    height: 0;
+    left: 300rpx;
+    position: sticky;
+    top: 171px;
+    z-index: 89
+}
+
+.filterDate_B .filterBoxBaseLine {
+    background: transparent;
+    height: 1rpx;
+    left: 50%;
+    position: sticky;
+    top: 242rpx;
+    width: 100%
+}
+
+.filterDate_B .priceLabel {
+    align-items: center;
+    background: 0 0;
+    background: linear-gradient(180deg,#fff 70%,hsla(0,0%,100%,0) 106%);
+    display: flex;
+    height: 94rpx;
+    padding: 20rpx 22rpx 20rpx 15rpx;
+    transition: padding .3s
+}
+
+.relationPriceBox .count2 {
+    color: #555;
+    font-size: 22rpx;
+    margin-top: 8rpx;
+    padding: 0 10rpx 0 24rpx
+}
+
+.filterDate_B .filterBox.sticky.noBarStyle .priceLabel {
+    background: #fff;
+    padding-left: 35rpx
+}
+
+.filterDate_B .noBarStyle .priceLabel {
+    padding-left: 15rpx;
+    padding-right: 15rpx
+}
+
+.filterDate_B .priceLabel .dateTxt {
+    align-items: center;
+    background: #f2f4fa;
+    border-radius: 8rpx;
+    display: flex;
+    flex: 1;
+    flex: none;
+    height: 54rpx;
+    justify-content: center;
+    margin-right: 10rpx;
+    width: 140rpx
+}
+
+.filterDate_B .priceLabel .dateTxt.more {
+    width: 170rpx
+}
+
+.filterDate_B .priceLabel .label {
+    color: #111;
+    font-size: 24rpx
+}
+
+.filterDate_B .priceLabel .select.dateTxt {
+    background: #f4f2ff;
+    border: .6px solid #805ae9;
+    box-sizing: border-box
+}
+
+.filterDate_B .priceLabel .select.dateTxt .label {
+    color: #805ae9
+}
+
+.filterDate_B .priceLabel .dateTxt.ios {
+    border-width: 2rpx
+}
+
+.filterDate_B .priceLabel .label-view {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+    width: 170rpx
+}
+
+.filterDate_B .priceLabel .label-view .more {
+    color: #111;
+    font-size: 24rpx;
+    position: relative;
+    text-align: center
+}
+
+.filterDate_B .priceLabel .arrow {
+    background: url("https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_arr.png?radio=1.0") 50%/100% no-repeat;
+    height: 12rpx;
+    margin-left: 5rpx;
+    width: 16rpx
+}
+
+.filterDate_B .priceLabel .select .arrow {
+    background: url("https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_arr_blue.png?radio=1.0") 50%/100% no-repeat
+}
+
+.filterDate_B .stitlestyle .arrow {
+    flex-shrink: 0;
+    height: 34rpx;
+    transform: rotate(-180deg);
+    transition: all .3s;
+    width: 34rpx
+}
+
+.filterDate_B .clear-view {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: flex-end
+}
+
+.filterDate_B .clear-view .clear {
+    color: #805ae9;
+    font-size: 24rpx;
+    margin-left: 10rpx;
+    padding-right: 20rpx;
+    text-align: right
+}
+
+.detailPrice_B .newitemstyle {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 0 0 10rpx;
+    overflow: hidden
+}
+
+.detailPrice_B .newitemstyle .freeBox .freetitle {
+    color: #111;
+    font-size: 30rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.detailPrice_B .titleBox {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 22rpx;
+    padding: 24rpx 24rpx 0
+}
+
+.detailPrice_B .titleBox .early-book {
+    height: 36rpx;
+    margin-left: 8rpx;
+    position: relative;
+    width: 402rpx
+}
+
+.detailPrice_B .titleBox .early-book-content {
+    align-items: center;
+    background: linear-gradient(90deg,rgb(88,214,149,.25),rgba(14,182,95,0) 98%);
+    background-clip: content-box;
+    border-radius: 7rpx;
+    display: flex;
+    height: 36rpx;
+    position: absolute;
+    top: 0;
+    width: 402rpx
+}
+
+.detailPrice_B .titleBox .early-book .early-book-icon_arrow {
+    height: 19rpx;
+    margin-left: 4rpx;
+    width: 12rpx
+}
+
+.detailPrice_B .titleBox .early-book .early-book-icon {
+    height: 26rpx;
+    margin-left: 7rpx;
+    margin-right: 5rpx;
+    width: 26rpx
+}
+
+.detailPrice_B .titleBox .early-book .early-book-text {
+    color: #1a8440;
+    opacity: 1
+}
+
+.detailPrice_B .hint {
+    padding: 14rpx 0 30rpx 24rpx
+}
+
+.detailPrice_B .count {
+    color: #555;
+    font-size: 22rpx;
+    margin-top: 8rpx;
+    padding: 0 10rpx 0 24rpx
+}
+
+.relationPriceBox .count {
+    padding: 0 10rpx 0 0
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}
+
+.detailPrice_B .pp-price {
+    align-items: baseline;
+    display: flex;
+    height: 34rpx;
+    margin: -7rpx 0 0 12rpx
+}
+
+.detailPrice_B .pp-price .free {
+    color: #fc2e13;
+    font-size: 28rpx
+}
+
+.detailPrice_B .pp-price .pre {
+    color: #fc2e13;
+    font-size: 24rpx;
+    margin-bottom: 7rpx
+}
+
+.detailPrice_B .pp-price .amt {
+    color: #fc2e13;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 32rpx;
+    transform: translateY(3rpx)
+}
+
+.detailPrice_B .pp-price .tail {
+    color: #fc2e13;
+    font-size: 20rpx;
+    margin-bottom: 10rpx
+}
+
+.detailPrice_B .pp-price .tcPrice {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 26rpx;
+    margin-right: 8rpx;
+    text-decoration: line-through
+}
+
+.detailPrice_B .newticketname {
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 24rpx 20rpx 0 24rpx;
+    position: relative
+}
+
+.detailPrice_B .newticketname.nopadding_b {
+    padding-bottom: 0
+}
+
+.ticketlist {
+    overflow: hidden
+}
+
+.detailPrice_B .ticketlist {
+    border-top: 1rpx solid hsla(0,0%,84%,.4);
+    margin-top: 24rpx
+}
+
+.ticket-t {
+    align-items: center;
+    display: flex
+}
+
+.detailPrice_B .bb_line {
+    background-color: #e4e4e4;
+    border: none;
+    height: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.detailPrice_B .newticketname .descview {
+    display: flex;
+    flex: auto;
+    flex-direction: column
+}
+
+.detailPrice_B .newticketname .name {
+    color: #111;
+    flex: none;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-right: 80rpx
+}
+
+.detailPrice_B .newticketname .arrow {
+    flex-shrink: 0;
+    height: 34rpx;
+    transform: rotate(-180deg);
+    transition: all .3s;
+    width: 34rpx
+}
+
+.detailPrice_B .newticketname.on .arrow,.detailPrice_B .stitlestyle.on .arrow {
+    transform: rotate(0)
+}
+
+.detailPrice_B .newticketname .priceBox {
+    align-items: baseline;
+    display: none;
+    display: flex;
+    justify-content: space-between
+}
+
+.detailPrice_B .newticketname.on .priceBox {
+    display: flex
+}
+
+.detailPrice_B .priceFramePanel {
+    background-color: #f7f8fb;
+    border-color: #fff;
+    border-radius: 16rpx 16rpx 0 0;
+    border-style: solid;
+    border-width: 0 10rpx
+}
+
+.detailPrice_B .white-bg {
+    background-color: #fff
+}
+
+.detailPrice_B .newticketname .priceBox .left-label {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap
+}
+
+.detailPrice_B .moreType_link {
+    align-items: center;
+    background: #f7f8fb;
+    border-radius: 10rpx;
+    display: flex;
+    height: 60rpx;
+    justify-content: center;
+    margin: 0 auto 24rpx;
+    padding: 0;
+    width: 560rpx
+}
+
+.detailPrice_B .moreType_special {
+    background: #fff;
+    border-radius: 0;
+    border-top: 1rpx solid hsla(0,0%,84%,.4);
+    color: #666;
+    font-size: 24rpx;
+    height: 74rpx;
+    margin-bottom: 0
+}
+
+.detailPrice_B .moreType_link .txt {
+    color: #111;
+    font-size: 24rpx;
+    margin-right: 10rpx
+}
+
+.detailPrice_B .moreType_link .arrow {
+    flex-shrink: 0;
+    height: 22rpx;
+    transform: rotate(90deg);
+    transition: all .3s;
+    width: 14rpx
+}
+
+.detailPrice_B .moreType_link.on .arrow {
+    transform: rotate(-90deg)
+}
+
+.detailPrice_B .blockContainBox {
+    border-radius: 20rpx;
+    overflow: hidden
+}
+
+.hasBarStyle.blockContainBox {
+    border-radius: 0;
+    margin: 0 0 15rpx
+}
+
+.detailPrice_B .blockContain {
+    background: #fff;
+    box-sizing: border-box;
+    padding: 40rpx 20rpx 0 24rpx
+}
+
+.detailPrice_B .blockContainItem {
+    align-items: center;
+    border-bottom: 1rpx solid #f5f6fa;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 20rpx
+}
+
+.detailPrice_B .blockLeft {
+    display: flex;
+    flex-direction: column
+}
+
+.detailPrice_B .blockCTitle {
+    background: #f5f6fa;
+    border-radius: 8rpx;
+    display: block;
+    height: 40rpx;
+    width: 100%
+}
+
+.detailPrice_B .blockCTip {
+    background: #f5f6fa;
+    border-radius: 8rpx;
+    height: 30rpx;
+    margin: 20rpx 0;
+    width: 200rpx
+}
+
+.detailPrice_B .blockCLabels {
+    background: #f5f6fa;
+    border-radius: 8rpx;
+    height: 30rpx;
+    margin-bottom: 20rpx;
+    width: 300rpx
+}
+
+.detailPrice_B .blockRight {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.detailPrice_B .blockCBtn {
+    background: #d3ebdc;
+    border-radius: 12rpx;
+    height: 86rpx;
+    margin-left: 10rpx;
+    width: 88rpx
+}
+
+.detailPrice_B .titleBox .name {
+    font-size: 36rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.detailPrice_B .hint {
+    color: #555;
+    font-size: 24rpx;
+    padding: 14rpx 0 40rpx 24rpx
+}
+
+.detailPrice_B .hint .redText {
+    color: #fc2e13
+}
+
+.detailPrice_B .filter-none {
+    background-color: #fff;
+    border-radius: 20rpx;
+    height: 250rpx;
+    justify-content: center;
+    margin-left: 14rpx;
+    margin-top: 1rpx;
+    width: 722rpx
+}
+
+.detailPrice_B .filter-none,.plabel {
+    align-items: center;
+    display: flex;
+    margin-bottom: 16rpx
+}
+
+.plabel {
+    height: 22rpx;
+    line-height: 22rpx;
+    margin-right: 10rpx
+}
+
+.plabel::after {
+    border-right: 2rpx solid #d6d6d6;
+    content: "";
+    height: 20rpx;
+    margin-bottom: 2rpx;
+    width: 10rpx
+}
+
+.line-free {
+    margin-right: 10rpx;
+    position: relative;
+    top: 2rpx
+}
+
+.line-free,.line-free::after {
+    display: inline-block;
+    height: 20rpx;
+    width: 10rpx
+}
+
+.line-free::after {
+    border-right: 1px solid #d6d6d6;
+    content: ""
+}
+
+.plabel:last-child::after {
+    display: none
+}
+
+.plabel:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0
+}
+
+.plabel wx-text {
+    color: #555;
+    font-size: 22rpx
+}
+
+.plabel.blue wx-text {
+    color: #4247b3
+}
+
+.detailPrice_B .stitlestyle.on {
+    border-radius: 20rpx 20rpx 0 0;
+    padding: 30rpx 20rpx 10rpx 24rpx
+}
+
+.detailPrice_B .stitlestyle.mb {
+    margin-bottom: 16rpx
+}
+
+.detailPrice_B .stitlestyle.mb .stitleinfo {
+    display: flex
+}
+
+.detailPrice_B .stitlestyle.mb .stitleinfo wx-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.detailPrice_B .stitlestyle .stitleinfo wx-text {
+    font-size: 40rpx;
+    font-weight: 700
+}
+
+.detailPrice_B .stitlestyle+.newitemstyle {
+    border-radius: 0 0 14rpx 14rpx
+}
+
+.detailPrice_B .itemspace:first-child .itemspace-title+.newitemstyle,.detailPrice_B .itemspace:first-child .itemspace-title+.oneDayPriceList,.detailPrice_B .itemspace:first-child .newitemstyle:first-child,.detailPrice_B .itemspace:first-child .priceListct.data-none {
+    border-radius: 0 20rpx 20rpx 20rpx
+}
+
+.detailPrice_B .itemstyle {
+    border-radius: 20rpx;
+    margin-top: -2rpx
+}
+
+.hasBarStyle .itemstyle,.hasBarStyle .stitlestyle,.hasBarStyle .stitlestyle.on {
+    border-radius: 0
+}
+
+.detailPrice_B .hasBarStyle {
+    border-radius: 0;
+    padding: 0
+}
+
+.detailPrice_B .tabstyle {
+    box-sizing: border-box;
+    margin-top: 20rpx;
+    padding-left: 24rpx
+}
+
+.detailPrice_B .booklimit {
+    margin: 8rpx 0 -4rpx;
+    padding: 0 24rpx
+}
+
+.detailPrice_B .booklimit.nomarr_b {
+    margin-bottom: 0
+}
+
+.detailPrice_B .booklimit .txt {
+    color: #666;
+    font-size: 22rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.detailPrice_B .booklimit .icon-arr {
+    flex: none;
+    height: 18rpx;
+    margin-left: 6rpx;
+    width: 12rpx
+}
+
+.detailPrice_B .booklimit .click-area-book {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: flex-start;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100%
+}
+
+.priceTab {
+    box-sizing: border-box;
+    margin-top: 13rpx;
+    overflow: hidden;
+    padding: 0 10rpx 0 24rpx;
+    white-space: nowrap
+}
+
+.priceTab .tabItem {
+    background-color: #f2f4fa;
+    border: .6px solid #f2f4fa;
+    border-radius: 8rpx;
+    color: #111;
+    display: inline-block;
+    font-size: 24rpx;
+    height: 54rpx;
+    line-height: 54rpx;
+    margin-right: 10rpx;
+    min-width: 130rpx;
+    padding: 0 24rpx;
+    text-align: center;
+    vertical-align: middle
+}
+
+.priceTab .tabItem.on {
+    background: #f4f2ff;
+    border: .6px solid #805ae9;
+    color: #805ae9
+}
+
+.priceTab .tabItem.ios {
+    border-width: 2rpx;
+    line-height: 52rpx
+}
+
+.relationPriceBox .newitemstyle {
+    margin: 0 0 14rpx
+}
+
+.relationPriceBox.hasBarStyle .newitemstyle {
+    border-radius: 0
+}
+
+.detailPrice_B .nav-name {
+    background-color: #fff;
+    color: #ff5346;
+    padding-left: 30rpx;
+    width: 100%
+}
+
+.titleBg {
+    align-items: center;
+    background-repeat: no-repeat;
+    background-size: 616rpx 200rpx;
+    display: flex;
+    flex-direction: row;
+    font-size: 26rpx;
+    height: 148rpx;
+    padding-left: 24rpx;
+    position: relative;
+    width: 750rpx;
+    z-index: 2
+}
+
+.detailPrice_B .advance {
+    border-radius: 20rpx 20rpx 0 0;
+    height: 84rpx;
+    padding: 0 20rpx 0 24rpx;
+    position: relative
+}
+
+.detailPrice_B .advance-line:after {
+    border-bottom: 1rpx solid hsla(0,0%,84%,.4);
+    bottom: 0;
+    content: "";
+    display: block;
+    left: 24rpx;
+    position: absolute;
+    width: calc(100% - 44rpx)
+}
+
+.detailPrice_B .itemspace:first-child .advance {
+    border-radius: 0 20rpx 0 0
+}
+
+.promotion-section+.newitemstyle {
+    border-radius: 0 0 20rpx 20rpx
+}
+
+.promotion-section+.newitemstyle .ticketlist,.promotion-section+.ticketlist {
+    border: none;
+    margin: 0
+}
+
+.promotion-section+.data-none .titleBox,.promotion-section+.newitemstyle .titleBox {
+    display: none
+}
+
+.promotion-section+.data-none {
+    border-radius: 0 0 20rpx 20rpx!important
+}
+
+.detailPrice_B .itemspace:first-child .itemspace-title {
+    display: none
+}
+
+.detailPrice_B .itemspace:last-child .itemspace-title {
+    position: relative;
+    top: 0
+}
+
+.hasNoBar {
+    border-radius: 20rpx
+}
+
+.oneDayPriceList.priceList {
+    background-color: #fff;
+    border-radius: 24rpx;
+    margin: 0 0 10rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.oneDayPriceList.hasBarStyle .itemstyle {
+    margin: 0
+}
+
+.oneDayPriceList .titleBox {
+    border-bottom: 1rpx solid hsla(0,0%,84%,.4);
+    margin-bottom: 24rpx;
+    padding-bottom: 24rpx
+}
+
+.oneDayPriceList .titleBox .count {
+    color: #555;
+    font-size: 22rpx
+}
+
+.oneDayPriceList .ticketItem {
+    display: flex;
+    margin: 0 0 16rpx;
+    padding: 0 30rpx 16rpx 24rpx;
+    position: relative
+}
+
+.oneDayPriceList .ticketItem.last {
+    margin-bottom: 0
+}
+
+.oneDayPriceList .ticketItem .imgBox {
+    border-radius: 12rpx;
+    flex: none;
+    overflow: hidden;
+    position: relative;
+    width: 160rpx
+}
+
+.oneDayPriceList .ticketItem .imgBox .img {
+    height: 100%;
+    width: 100%
+}
+
+.oneDayPriceList .ticketItem .img-icon-pre {
+    height: 32rpx;
+    transform: translateY(4rpx);
+    width: 60rpx
+}
+
+.oneDayPriceList .ticketItem .title {
+    align-items: center;
+    color: #111;
+    display: flex
+}
+
+.oneDayPriceList .ticketItem .icon-choose {
+    background-color: #4247b3;
+    border-radius: 4rpx;
+    height: 30rpx;
+    width: 48rpx
+}
+
+.oneDayPriceList .ticketItem .classify-icon {
+    background-color: #f0f0f8;
+    border-radius: 4rpx;
+    color: #666;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin: auto auto auto 4rpx;
+    padding: 0 5rpx
+}
+
+.oneDayPriceList .txtBox .ellipsis-text {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.oneDayPriceList .title .title-text {
+    font-size: 34rpx;
+    font-weight: 700
+}
+
+.oneDayPriceList .txtBox .title-tag {
+    background-position: 50%;
+    background-size: cover;
+    color: #64646d;
+    color: #685f56;
+    display: inline-block;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-left: 7rpx;
+    margin-right: 3rpx;
+    transform: translateY(-5rpx)
+}
+
+.oneDayPriceList .txtBox .title-icon {
+    margin-left: 0
+}
+
+.oneDayPriceList .txtBox .title-tag .title-tag-t {
+    background: #eadccf;
+    border-radius: 4rpx 0 0 4rpx;
+    height: 30rpx;
+    margin: auto;
+    opacity: 1;
+    padding: 0 3rpx;
+    text-align: center;
+    width: 30rpx
+}
+
+.oneDayPriceList .txtBox .title-tag-te {
+    background-color: #f8f8f8;
+    border-radius: 0 4rpx 4rpx 0;
+    color: #64646d;
+    flex-shrink: 0;
+    padding-left: 6rpx;
+    padding-right: 5rpx
+}
+
+.oneDayPriceList .ticketItem .ios-icon {
+    margin-top: 8rpx
+}
+
+.oneDayPriceList .ticketItem .hotel-distance {
+    color: #64646d;
+    margin-top: 4rpx
+}
+
+.oneDayPriceList .ticketItem .comment-line,.oneDayPriceList .ticketItem .hotel-distance {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    display: -webkit-box;
+    font-size: 24rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.oneDayPriceList .ticketItem .comment-line {
+    color: #666;
+    margin-top: 8rpx
+}
+
+.oneDayPriceList .ticketItem .comment-line .score {
+    font-weight: 700;
+    margin-right: 10rpx
+}
+
+.oneDayTravelPriceList_C .ticketItem .comment-line .score {
+    color: #505398;
+    font-weight: 700;
+    margin-right: 10rpx
+}
+
+.labelBox .redlabel {
+    align-items: center;
+    background: linear-gradient(90deg,#fff5ef,#ffddd8);
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 30rpx;
+    margin-left: 8rpx;
+    margin-top: 7rpx;
+    overflow: hidden
+}
+
+.labelBox .redlabel .text1 {
+    color: #fc2e13;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    padding: 0 6rpx;
+    white-space: nowrap
+}
+
+.labelBox .redlabel .line {
+    background: #fe9f85;
+    height: 16rpx;
+    width: 1rpx
+}
+
+.labelBox .redlabel .text1:first-child {
+    border-left: none
+}
+
+.labelBox .redlabel .more {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    height: 30rpx;
+    padding: 0 6rpx
+}
+
+.labelBox .redlabel .text2 {
+    color: #fc2e13;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    white-space: nowrap
+}
+
+.labelBox .redlabel .ios {
+    transform: translateY(1rpx)
+}
+
+.labelBox .redlabel .arr {
+    height: 14rpx;
+    margin-left: 7rpx;
+    width: 8rpx
+}
+
+.labelBox {
+    align-items: center;
+    display: flex;
+    height: 30rpx;
+    justify-content: space-between;
+    margin-top: 6rpx
+}
+
+.oneDayPriceList .oneday-line {
+    background-color: #e4e4e4;
+    bottom: 1rpx;
+    height: .5px;
+    left: 192rpx;
+    position: absolute;
+    right: 30rpx
+}
+
+.oneDayPriceList .more-btn {
+    align-items: center;
+    background-color: #f7f8fb;
+    border-radius: 10rpx;
+    display: flex;
+    height: 60rpx;
+    justify-content: center;
+    margin: 0 auto 24rpx;
+    width: 560rpx
+}
+
+.oneDayPriceList .more-btn wx-text {
+    color: #111;
+    font-size: 24rpx
+}
+
+.oneDayPriceList .more-icon {
+    height: 13rpx;
+    margin-left: 8rpx;
+    width: 13rpx
+}
+
+.oneDayPriceList .more-icon.up {
+    transform: rotate(270deg)
+}
+
+.oneDayPriceList .ticketItem .txtBox {
+    flex: 1;
+    margin-left: 12rpx;
+    padding-top: 6rpx;
+    position: relative
+}
+
+.oneDayPriceList .ticketItem .ticketname {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    color: #111;
+    display: -webkit-box;
+    font-size: 30rpx;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.oneDayPriceList .tags-info {
+    display: flex;
+    flex-wrap: wrap;
+    height: 30rpx;
+    margin-top: 2rpx;
+    overflow: hidden
+}
+
+.oneDayPriceList .optags-info {
+    display: flex;
+    flex-wrap: wrap;
+    height: 34rpx;
+    margin-top: 11rpx;
+    overflow: hidden
+}
+
+.oneDayPriceList .optag {
+    align-items: center;
+    border: .5px solid #cecfea;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #505398;
+    display: flex;
+    font-size: 20rpx;
+    height: 30rpx;
+    justify-content: center;
+    margin-bottom: 12rpx;
+    margin-right: 8rpx;
+    padding: 0 5rpx;
+    transform: rotateZ(1turn);
+    white-space: nowrap
+}
+
+.oneDayPriceList .rentCarTags .optag {
+    font-size: 18rpx;
+    margin-bottom: 16rpx;
+    margin-right: 6rpx;
+    padding: 6rpx 8rpx
+}
+
+.oneDayPriceList .rentCarTags .tag {
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.oneDayPriceList .rentCarDesc wx-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 300rpx
+}
+
+.oneDayPriceList .btn-info wx-image {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.oneDayPriceList .tag {
+    align-items: center;
+    box-sizing: border-box;
+    color: #64646d;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: center;
+    line-height: 38rpx;
+    padding-left: 10rpx;
+    position: relative
+}
+
+.oneDayPriceList .tag::before {
+    border-left: 1rpx solid #b2b2b2;
+    content: " ";
+    height: 20rpx;
+    padding-left: 10rpx;
+    width: 0
+}
+
+.oneDayPriceList .tag:first-child {
+    margin-left: 0rpx;
+    padding-left: 0rpx
+}
+
+.oneDayPriceList .tag:first-child::before {
+    display: none;
+    width: 0
+}
+
+.oneDayPriceList .tag.blue {
+    color: #4247b3
+}
+
+.oneDayPriceList .new-version .tags-info {
+    display: flex;
+    flex-wrap: wrap;
+    height: 36rpx;
+    margin: 10rpx 0;
+    overflow: hidden
+}
+
+.oneDayPriceList .jonary-info {
+    align-items: center;
+    display: flex;
+    margin-bottom: 10rpx;
+    overflow: hidden;
+    padding-left: 3rpx
+}
+
+.oneDayPriceList .jonary-info .jonary-text {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    height: 32rpx;
+    justify-content: flex-start;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 350rpx
+}
+
+.oneDayPriceList .jonary-info .jonary-text wx-text:nth-of-type(2) {
+    display: inline-block;
+    font-size: 22rpx;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.oneDayPriceList .new-version .tags-info .optag {
+    border: .5px solid #cecfea;
+    border-radius: 4rpx;
+    color: #6264ab
+}
+
+.oneDayPriceList .new-version .tags-info .optag,.oneDayPriceList .self-sell {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    height: 34rpx;
+    justify-content: center;
+    margin-bottom: 12rpx;
+    margin-right: 8rpx;
+    padding: 6rpx 8rpx;
+    transform: rotateZ(1turn);
+    white-space: nowrap
+}
+
+.oneDayPriceList .self-sell {
+    background: #f7f4ff;
+    border: .5px solid #ccb3ff;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #805ae9
+}
+
+.oneDayPriceList .has-gift {
+    align-items: center;
+    background: #ffebe0;
+    border: .5px solid #e8ac97;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #ff6b22;
+    display: flex;
+    font-size: 22rpx;
+    height: 34rpx;
+    justify-content: center;
+    margin-bottom: 12rpx;
+    margin-right: 8rpx;
+    padding: 6rpx 8rpx;
+    transform: rotateZ(1turn);
+    white-space: nowrap
+}
+
+.oneDayPriceList .btn-block {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10rpx
+}
+
+.oneDayPriceList .btn-block-hotel {
+    align-items: flex-end
+}
+
+.oneDayPriceList .btn-block .btn-block-left {
+    align-items: flex-end;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.oneDayPriceList .btn-block .btn-block-left .origin {
+    color: #666;
+    display: flex;
+    font-size: 20rpx;
+    line-height: 27rpx;
+    text-decoration: line-through
+}
+
+.oneDayPriceList .btn-block .scoreBox {
+    align-items: center;
+    align-self: flex-start;
+    color: #64646d;
+    display: flex;
+    font-size: 22rpx
+}
+
+.oneDayPriceList .btn-block .scoreBox .sale {
+    font-size: 22rpx;
+    margin-right: 8rpx
+}
+
+.oneDayTravelPriceList_C .btn-block .scoreBox wx-text {
+    margin-right: 8rpx
+}
+
+.oneDayTravelPriceList_C .btn-block .scoreBox .sale {
+    color: #505398;
+    font-size: 22rpx;
+    font-weight: 700;
+    margin-right: 8rpx
+}
+
+.oneDayPriceList .priceFrameItem_right {
+    align-items: flex-end;
+    display: flex;
+    justify-content: flex-end;
+    margin-left: 7rpx;
+    min-width: 250rpx
+}
+
+.oneDayPriceList .price-info {
+    align-items: center;
+    display: flex;
+    height: 86rpx;
+    justify-content: center
+}
+
+.oneDayPriceList .coupou-tip {
+    background: #ffe5e7;
+    border-radius: 4px;
+    color: #fc2e13;
+    display: block;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-top: 5rpx;
+    padding: 5rpx 10rpx
+}
+
+.oneDayPriceList .price {
+    align-items: baseline;
+    display: flex
+}
+
+.oneDayPriceList .price .pre {
+    color: #fc2e13;
+    font-size: 24rpx
+}
+
+.oneDayPriceList .price .amt {
+    color: #fc2e13;
+    font-size: 34rpx;
+    font-weight: 700
+}
+
+.oneDayPriceList .price .tail {
+    bottom: 2rpx;
+    color: #fc2e13;
+    font-size: 22rpx;
+    position: relative
+}
+
+.oneDayPriceList .btn-info {
+    align-items: center;
+    background-color: #39b767;
+    border-radius: 12rpx;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 80rpx;
+    justify-content: center;
+    margin-left: 10rpx;
+    margin-top: auto;
+    text-align: center;
+    width: 80rpx
+}
+
+.oneDayPriceList .label-row {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap
+}
+
+.oneDayPriceList .plabel {
+    align-items: center;
+    border: none;
+    display: flex;
+    justify-content: flex-start;
+    line-height: 22rpx;
+    margin: 0 10rpx 16rpx 0;
+    padding: 0
+}
+
+.oneDayPriceList .plabel wx-text {
+    color: #555;
+    font-size: 22rpx
+}
+
+.oneDayPriceList .plabel.blue wx-text {
+    color: #4247b3
+}
+
+.oneDayPriceList .plabel::after {
+    border-right: 2rpx solid #d6d6d6;
+    content: "";
+    height: 20rpx;
+    margin-bottom: 2rpx;
+    width: 10rpx
+}
+
+.oneDayPriceList .plabel:last-child::after {
+    display: none
+}
+
+.oneDayPriceList .plabel:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0
+}
+
+.oneDayPriceList .plabel .icon-arr {
+    height: 18rpx;
+    margin-left: 10rpx;
+    width: 12rpx
+}
+
+.oneDayPriceList .blockContainBox {
+    border-radius: 20rpx;
+    overflow: hidden
+}
+
+.hasNoBarStyle {
+    border-radius: 20rpx!important
+}
+
+.hasBarStyle.blockContainBox {
+    border-radius: 0;
+    margin: 0 0 15rpx
+}
+
+.oneDayPriceList .blockContain {
+    background: #fff;
+    box-sizing: border-box;
+    padding: 40rpx 20rpx 0 24rpx
+}
+
+.oneDayPriceList .blockContainItem {
+    align-items: center;
+    border-bottom: 1rpx solid #f5f6fa;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 0 20rpx
+}
+
+.oneDayPriceList .blockLeft {
+    display: flex;
+    flex-direction: column
+}
+
+.oneDayPriceList .blockCTitle {
+    background: #f5f6fa;
+    border-radius: 8rpx;
+    display: block;
+    height: 40rpx;
+    width: 100%
+}
+
+.oneDayPriceList .blockCTip {
+    background: #f5f6fa;
+    border-radius: 8rpx;
+    height: 30rpx;
+    margin: 20rpx 0;
+    width: 200rpx
+}
+
+.oneDayPriceList .blockCLabels {
+    background: #f5f6fa;
+    border-radius: 8rpx;
+    height: 30rpx;
+    margin-bottom: 20rpx;
+    width: 300rpx
+}
+
+.oneDayPriceList .blockRight {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.oneDayPriceList .blockCBtn {
+    background: #d3ebdc;
+    border-radius: 12rpx;
+    height: 86rpx;
+    margin-left: 10rpx;
+    width: 88rpx
+}
+
+.oneDayPriceList .titleBox .name {
+    font-size: 36rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.oneDayPriceList .hasDateFilter .titleBox {
+    padding-top: 12rpx
+}
+
+.oneDayPriceList .hint {
+    color: #555;
+    font-size: 24rpx;
+    padding: 14rpx 0 40rpx 24rpx
+}
+
+.oneDayPriceList .hint .redText {
+    color: #fc2e13
+}
+
+.oneDayPriceList .filter-none {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    height: 250rpx;
+    justify-content: center;
+    margin-bottom: 16rpx;
+    margin-left: 14rpx;
+    margin-top: 1rpx;
+    width: 722rpx
+}
+
+.oneDayPriceList .btn-block.rentCarBtn {
+    margin-top: 8rpx
+}
+
+.sideBox {
+    position: relative;
+    width: 135rpx
+}
+
+.sideBarBox {
+    flex: none;
+    left: 0;
+    padding-bottom: 20rpx;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 10
+}
+
+.sideBarBox::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}
+
+.sideBarBox .barItem {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 84rpx;
+    justify-content: center;
+    position: relative;
+    text-align: center
+}
+
+.sideBarBox .barItem.t {
+    padding-top: 0
+}
+
+.sideBarBox .corner {
+    background-color: #fff;
+    height: 20rpx;
+    position: absolute;
+    right: 0;
+    width: 20rpx
+}
+
+.sideBarBox .b-radius {
+    bottom: 0
+}
+
+.sideBarBox .t-radius {
+    top: 0
+}
+
+.sideBarBox .b-radius::after {
+    border-radius: 0 0 20rpx 0
+}
+
+.sideBarBox .b-radius::after,.sideBarBox .t-radius::before {
+    background-color: #f7f8fb;
+    content: "";
+    height: 20rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 20rpx
+}
+
+.sideBarBox .t-radius::before {
+    border-radius: 0 20rpx 0 0
+}
+
+.sideBarBox .barItem .icon_bar {
+    display: flex;
+    position: absolute;
+    right: 7rpx;
+    top: 3rpx;
+    z-index: 99
+}
+
+.icon_bar_out {
+    position: absolute;
+    right: 0rpx;
+    top: 2rpx;
+    z-index: 99
+}
+
+.icon_bar_img {
+    height: 26rpx;
+    max-width: 199rpx;
+    width: 64rpx
+}
+
+.sideBarBox .barItem .title {
+    background-color: none;
+    border-radius: 0 8rpx 8rpx 0;
+    color: #111;
+    font-size: 24rpx;
+    height: 100%;
+    position: relative;
+    text-align: center;
+    width: 100%;
+    z-index: 1
+}
+
+.sideBarBox .barItem .title.on {
+    color: #00b075;
+    font-weight: 500
+}
+
+.sideBarBox .barItem .title.on.colorRed {
+    color: #ff170b
+}
+
+.sideBarBox .barItem .title wx-image {
+    height: 100%;
+    max-width: 199rpx;
+    position: relative;
+    width: 100%
+}
+
+.sideBarBox .barItem.on {
+    background: #fff;
+    border-radius: 16rpx 0 0 16rpx
+}
+
+.sideBarBox .barItem.on::before {
+    top: -18rpx;
+    transform: rotate(90deg)
+}
+
+.sideBarBox .barItem.on::after,.sideBarBox .barItem.on::before {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/sidebar_active_radius.png") 50%/cover;
+    content: "";
+    display: block;
+    height: 18rpx;
+    position: absolute;
+    right: 0;
+    width: 18rpx;
+    z-index: 1
+}
+
+.sideBarBox .barItem.on::after {
+    bottom: -18rpx
+}
+
+.sideBarBox .barItem:first-of-type.on::before {
+    display: none
+}
+
+.bottom-bar-bg {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 100
+}
+
+.btmBar {
+    background-color: #fff;
+    border-top: 1rpx solid hsla(0,0%,89%,.3);
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 20rpx 28rpx 0;
+    transition: all .3s linear;
+    width: 100%
+}
+
+.btmBar,.btmBar .hotel-box {
+    align-items: center;
+    display: flex
+}
+
+.btmBar .hotel-box {
+    flex-direction: column;
+    position: relative
+}
+
+.btmBar .icon {
+    height: 60rpx;
+    width: 60rpx
+}
+
+.btmBar .icon-new {
+    height: 60rpx;
+    width: 80rpx
+}
+
+.btmBar .title {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.btmBar .badge {
+    border-radius: 10px 8px 8px 0;
+    font-size: 18rpx;
+    font-weight: 500;
+    height: 26rpx;
+    padding: 0 5rpx;
+    position: absolute;
+    right: -19rpx;
+    top: -14rpx;
+    white-space: nowrap
+}
+
+.btmBar .badge,.btmBar .btn {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    justify-content: center
+}
+
+.btmBar .btn {
+    background: linear-gradient(270deg,#00c180,#1bc76e 99%),linear-gradient(278deg,#ff512e,#ff9a26);
+    border-radius: 43rpx;
+    font-size: 34rpx;
+    font-weight: 700;
+    height: 86rpx;
+    width: 558rpx
+}
+
+.btmBar .arr {
+    height: 34rpx;
+    margin-left: 8rpx;
+    position: relative;
+    transform: rotate(180deg);
+    width: 34rpx
+}
+
+.btmBar .hotel-icon {
+    height: 34rpx;
+    margin-right: 10rpx;
+    width: 34rpx
+}
+
+.super-save {
+    background-color: #fff
+}
+
+.super-save .super-save-filter {
+    background: #fff;
+    transform: translateY(-1px)
+}
+
+.super-save .super-save-title {
+    height: 84rpx;
+    width: 100%
+}
+
+.super-save .super-save-line {
+    background: hsla(0,0%,84%,.4);
+    height: 1rpx;
+    margin: 0 20rpx 0 24rpx
+}
+
+.super-save .super-save-tabs {
+    display: flex;
+    margin-left: 18rpx
+}
+
+.super-save .super-save-tabs:after {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 18rpx
+}
+
+.super-save .super-save-item {
+    align-items: center;
+    background: #f7f8fb;
+    border-radius: 27rpx;
+    color: #4f0000;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    height: 54rpx;
+    padding: 0 42rpx;
+    transition: all .3s
+}
+
+.super-save .super-save-item+.super-save-item {
+    margin-left: 14rpx
+}
+
+.super-save .super-save-item.active-tab {
+    background: #fff0e3;
+    color: #ca3e00
+}
+
+.cash-back {
+    display: flex;
+    height: 120rpx;
+    padding: 0 20rpx 0 24rpx
+}
+
+.cash-back .cash-back-desc {
+    border-bottom: 1rpx solid hsla(0,0%,84%,.4);
+    color: #111;
+    font-size: 26rpx;
+    padding: 70rpx 0 24rpx;
+    width: 100%
+}
+
+.cash-back .cash-back-desc wx-image {
+    height: 26rpx;
+    width: 26rpx
+}
+
+.cash-back .cash-back-desc wx-image:last-child {
+    height: 22rpx;
+    width: 28rpx
+}
+
+.detailPrice_B .free-ticket {
+    border-top: 1rpx solid hsla(0,0%,84%,.4);
+    margin: 0 20rpx 0 24rpx;
+    padding: 24rpx 0 30rpx
+}
+
+.detailPrice_B .free-ticket-left {
+    color: #111;
+    margin-right: 48rpx;
+    overflow: hidden
+}
+
+.detailPrice_B .free-ticket-title {
+    font-size: 30rpx;
+    font-weight: 500;
+    width: 100%
+}
+
+.detailPrice_B .free-ticket-desc {
+    margin-top: 8rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.detailPrice_B .free-ticket-desc .txt {
+    color: #666;
+    font-size: 24rpx
+}
+
+.detailPrice_B .free-ticket-desc .tip-icon {
+    height: 20rpx;
+    margin-left: 10rpx;
+    width: 20rpx
+}
+
+.detailPrice_B .free-ticket-right {
+    color: #ff512e;
+    font-size: 28rpx
+}
+
+@import "../../../page/top/pages/scenery/detail/components/template/resource/index.wxss";
+
+.sceneryInfoNewGjt {
+    height: 367rpx;
+    margin-top: -30rpx;
+    position: relative;
+    width: 100%
+}
+
+.announcementTip {
+    height: fit-content;
+    margin-bottom: 18rpx;
+    position: relative
+}
+
+.announcementTipContainer {
+    align-items: center;
+    background: linear-gradient(90deg,#fff7f1 44%,hsla(0,0%,100%,0));
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 60rpx;
+    opacity: 1;
+    padding-left: 15rpx;
+    width: 100%
+}
+
+.announcementTipIcon {
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-right: 10rpx;
+    width: 28rpx
+}
+
+.announcementTipText {
+    color: #ff6b22;
+    display: flex;
+    flex: 1;
+    font-size: 24rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.noticeTip {
+    flex: none;
+    font-weight: 600
+}
+
+.noticeTipBox {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    box-sizing: border-box;
+    display: -webkit-box;
+    flex: 1;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-all
+}
+
+.noticeTipContentBox {
+    align-items: center;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden
+}
+
+.noticeTipItem {
+    align-items: center;
+    display: flex;
+    white-space: nowrap
+}
+
+.noticeTipText {
+    padding: 15rpx 0
+}
+
+.noticeTipText:not(:last-child)::after {
+    border-right: 1rpx solid #ff6b22;
+    content: "";
+    display: inline-block;
+    height: 18rpx;
+    margin: 0 10rpx
+}
+
+.tipTextLine {
+    background: #ff6b22;
+    height: 18rpx;
+    margin: 0 10rpx;
+    width: 1rpx
+}
+
+.announcementTipArrowIcon {
+    flex-shrink: 0;
+    height: 18rpx;
+    width: 18rpx
+}
+
+.sceneryInfoNewBox {
+    background: linear-gradient(0deg,#f2f4f7 50%,hsla(0,0%,100%,0));
+    position: relative;
+    z-index: 2
+}
+
+.sceneryInfoNewBox .sceneryInfoNewBoxBg {
+    background: #fff;
+    border: 1rpx solid #fff;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    padding: 21rpx 0 24rpx
+}
+
+.sceneryInfoNewBox .sceneryInfoNewBoxBg .main {
+    padding-left: 24rpx;
+    padding-right: 24rpx
+}
+
+.sceneryNameBox {
+    align-items: center;
+    color: #111;
+    display: inline;
+    flex-wrap: wrap;
+    font-weight: 500;
+    margin: 0
+}
+
+.fs-40 {
+    font-size: 40rpx
+}
+
+.fs-42 {
+    font-size: 42rpx
+}
+
+.sceneryTitle {
+    margin-right: 15rpx
+}
+
+.sceneryGrade {
+    display: inline-block;
+    height: 38rpx;
+    position: relative;
+    top: 4rpx;
+    width: 54rpx
+}
+
+.commentAndList {
+    height: 38rpx;
+    margin-top: 11rpx;
+    max-width: 690rpx
+}
+
+.commentAndList,.commentBox {
+    align-items: center;
+    display: flex
+}
+
+.commentBox {
+    background: #f3fcf7;
+    border-radius: 18rpx 6rpx 6rpx 18rpx;
+    line-height: 1;
+    margin-right: 10rpx
+}
+
+.commentScore {
+    align-items: center;
+    background: linear-gradient(303deg,#00ad7c 1%,#0fbe64);
+    border-radius: 19rpx 6rpx 0 19rpx;
+    color: #fff;
+    font-size: 32rpx;
+    letter-spacing: -0.5rpx;
+    line-height: 38rpx;
+    opacity: 1;
+    padding: 0 8rpx
+}
+
+.commentCount,.commentScore {
+    box-sizing: border-box;
+    display: flex;
+    font-weight: 500;
+    height: 38rpx
+}
+
+.commentCount {
+    padding-left: 8rpx;
+    padding-right: 10rpx
+}
+
+.commentCount .txt {
+    color: #00b075;
+    font-size: 24rpx;
+    height: fit-content;
+    line-height: 1;
+    margin: auto 0
+}
+
+.commentCount .rightIcon {
+    height: 18rpx;
+    margin: auto 0;
+    width: 18rpx
+}
+
+.rankingList {
+    align-items: center;
+    display: flex;
+    flex: 1
+}
+
+.rankName {
+    height: 25.2rpx;
+    margin: auto;
+    width: 28rpx
+}
+
+.rankContent {
+    background: linear-gradient(134deg,#ffecda,#fccca4);
+    border-radius: 4rpx 0 0 4rpx;
+    width: 40rpx
+}
+
+.rankContent,.rankInfo {
+    display: flex;
+    height: 38rpx
+}
+
+.rankInfo {
+    background: linear-gradient(270deg,#fff2e8 20%,#fff6ef);
+    border-radius: 0 4rpx 4rpx 0;
+    box-sizing: border-box;
+    color: #985211;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 38rpx;
+    padding-left: 8rpx;
+    padding-right: 10rpx;
+    position: relative;
+    right: 1rpx
+}
+
+.rankLeftImg {
+    height: 22rpx;
+    margin-bottom: auto;
+    margin-right: 4rpx;
+    margin-top: auto;
+    width: 13rpx
+}
+
+.rankInfoText {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: nowrap;
+    height: fit-content;
+    line-height: 38rpx;
+    margin: auto 0
+}
+
+.rankCityName {
+    flex-shrink: 1;
+    line-height: 1;
+    max-width: 200rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.rankCityTop,.rankDesc {
+    flex-shrink: 0;
+    line-height: 1
+}
+
+.rankRightArrow {
+    height: 18rpx;
+    margin: auto 3rpx auto 2rpx;
+    width: 18rpx
+}
+
+.rankRightImg {
+    height: 22rpx;
+    margin: auto 0;
+    width: 13rpx
+}
+
+.onlyComment {
+    border-bottom-left-radius: 19rpx;
+    border-top-left-radius: 19rpx;
+    height: 38rpx;
+    margin-top: 11rpx;
+    max-width: 670rpx;
+    width: fit-content
+}
+
+.onlyComment,.onlyComment .commentBox {
+    align-items: center;
+    background: linear-gradient(90deg,#f3fcf7 59%,rgba(243,252,247,0));
+    display: flex
+}
+
+.onlyComment .commentBox {
+    border-radius: 18rpx 6rpx 6rpx 0;
+    border-bottom-left-radius: 19rpx;
+    border-top-left-radius: 19rpx;
+    color: #fff
+}
+
+.onlyComment .commentCount {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    font-weight: 500;
+    height: 38rpx;
+    padding-left: 7rpx;
+    padding-right: 10rpx
+}
+
+.onlyComment .commentCount .txt {
+    color: #00b075;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: fit-content;
+    line-height: 1;
+    margin: auto 0;
+    white-space: nowrap
+}
+
+.onlyComment .rightIcon {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.summary {
+    color: #111;
+    display: flex;
+    font-size: 24rpx;
+    height: 100%;
+    width: fit-content
+}
+
+.summary,.summaryText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.summaryText {
+    height: fit-content;
+    line-height: 1;
+    margin: auto 0
+}
+
+.noComment {
+    align-items: center;
+    display: flex;
+    height: 38rpx;
+    margin-top: 7rpx
+}
+
+.noComment .themeName {
+    align-items: center;
+    background: #eef1fa;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    height: 34rpx;
+    margin-right: 10rpx;
+    padding-left: 10rpx;
+    padding-right: 10rpx
+}
+
+.openTimeAndFacility {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24rpx
+}
+
+.openTimeAndStatus {
+    align-items: baseline;
+    display: flex;
+    font-size: 28rpx;
+    max-width: 550rpx
+}
+
+.sceneryOpenStatus {
+    flex-shrink: 0;
+    font-weight: 500;
+    margin-right: 7rpx;
+    white-space: nowrap
+}
+
+.sceneryOpenTimeBox {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    overflow: hidden
+}
+
+.businessTimeText {
+    color: #111;
+    flex-shrink: 1;
+    font-weight: 500;
+    margin-right: 10rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.businessTipText {
+    background: #fff8ef;
+    border-radius: 6rpx;
+    box-sizing: border-box;
+    color: #ff6b22;
+    line-height: 22rpx;
+    padding: 4rpx 8rpx
+}
+
+.businessTipText,.facility {
+    display: flex;
+    flex-shrink: 0;
+    font-size: 22rpx
+}
+
+.facility {
+    align-items: center;
+    color: #111;
+    height: 18rpx;
+    justify-content: right;
+    text-align: right
+}
+
+.facilityArrow {
+    height: 18rpx;
+    position: relative;
+    top: 1rpx;
+    width: 18rpx
+}
+
+.sceneryLabelContainer {
+    display: flex;
+    flex-wrap: wrap;
+    height: 42rpx;
+    margin-top: 5rpx;
+    overflow: hidden
+}
+
+.openTip {
+    align-items: center;
+    border: 1rpx solid #e4e4e4;
+    border-radius: 4rpx;
+    color: #666;
+    display: flex;
+    height: 34rpx;
+    margin-bottom: 10rpx;
+    margin-right: 8rpx;
+    padding: 0 8rpx
+}
+
+.sceneryLabelTab {
+    box-sizing: border-box;
+    display: flex
+}
+
+.icon-arr,.sceneryLabelTab {
+    font-size: 22rpx;
+    height: 34rpx;
+    line-height: 34rpx
+}
+
+.icon-arr {
+    color: #666;
+    display: inline-block;
+    position: relative
+}
+
+.icon-arr::before {
+    background: #d8d8d8;
+    height: 18rpx;
+    margin-right: 8rpx;
+    width: 1rpx
+}
+
+.icon-arr::after,.icon-arr::before {
+    content: "";
+    display: inline-block;
+    margin-left: 6rpx
+}
+
+.icon-arr::after {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_arr@2x.png) no-repeat 50%/100% 100%;
+    height: 17rpx;
+    width: 9rpx
+}
+
+.no-before::before {
+    display: none!important
+}
+
+.addressAndMapAndHotel {
+    align-items: center;
+    display: flex;
+    gap: 40rpx;
+    justify-content: space-between;
+    margin-top: 16rpx
+}
+
+.addressContainer {
+    align-items: center;
+    display: flex;
+    flex-shrink: 1;
+    max-width: 100%;
+    min-width: 0
+}
+
+.addressText {
+    color: #111;
+    font-size: 27rpx;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.copyIcon {
+    flex-shrink: 0;
+    height: 21rpx;
+    margin-left: 6rpx;
+    position: relative;
+    top: 1rpx;
+    width: 21rpx
+}
+
+.actionButtons {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0
+}
+
+.btnIcon {
+    height: 36rpx;
+    margin-right: 6rpx;
+    width: 36rpx
+}
+
+.btnText {
+    color: #111;
+    font-size: 22rpx
+}
+
+.btnBoxMap {
+    margin-right: 20rpx
+}
+
+.btnBoxHotel,.btnBoxMap {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0
+}
+
+.btnBoxHotel .tips {
+    background: #f30;
+    border-radius: 50%;
+    height: 12rpx;
+    margin-left: 4rpx;
+    width: 12rpx
+}
+
+.announcementContainer {
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    min-height: 50vh
+}
+
+.announcementContainer .titleBox {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 38rpx 30rpx 28rpx
+}
+
+.announcementContainer .titleText {
+    color: #111;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.announcementContainer .contentScroll {
+    box-sizing: border-box;
+    color: #111;
+    flex: 1;
+    font-size: 26rpx;
+    overflow: scroll;
+    padding: 0 30rpx;
+    white-space: pre-wrap
+}
+
+.announcementContainer .contentText {
+    padding-bottom: 190rpx
+}
+
+.bottomPlaceholder {
+    background: linear-gradient(0deg,#fff 56%,hsla(0,0%,100%,0));
+    height: 56rpx;
+    width: 100%
+}
+
+.resourceEnName {
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.detailOnlyTop {
+    align-items: center;
+    display: flex;
+    margin-top: 11rpx
+}
+
+@import "../../../page/top/pages/scenery/detail/styles/commonPop.wxss";
+
+@import "../../../page/top/pages/scenery/detail/template/discountInfoPop/index.wxss";
+
+@import "../../../page/top/pages/scenery/detail/template/hotsRankPop/index.wxss";
+
+@import "../../../page/top/pages/scenery/detail/template/peopleIntroPop/index.wxss";
+
+@import "../../../page/top/pages/scenery/detail/template/freeTicketPop/index.wxss";
+
+@import "../../../page/top/pages/scenery/detail/template/couponandtipsPop/index.wxss";
+
+.transport-card {
+    background-color: #f7f8fb;
+    border-radius: 14rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 9rpx 16rpx;
+    width: 100%
+}
+
+.transport-card-container {
+    width: 346rpx
+}
+
+.transport-container {
+    display: flex;
+    gap: 10rpx;
+    justify-content: space-between;
+    width: 100%
+}
+
+.transport-card__left {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    min-width: 0
+}
+
+.transport-card__route {
+    align-items: center;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    width: 100%
+}
+
+.transport-card__city {
+    color: #333;
+    flex-shrink: 1;
+    font-size: 24rpx;
+    min-width: 2em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.transport-card__icon {
+    flex-shrink: 0;
+    height: 30rpx;
+    margin-left: 8rpx;
+    margin-right: 8rpx;
+    width: 30rpx
+}
+
+.transport-card__arrow {
+    flex-shrink: 0;
+    height: 18rpx;
+    width: 18rpx
+}
+
+.transport-card__duration {
+    color: #999;
+    font-size: 20rpx;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.transport-card__right {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    justify-content: space-between;
+    margin-bottom: 0;
+    margin-top: auto
+}
+
+.transport-card__badge {
+    background: #fde6e6;
+    border-radius: 10rpx 8rpx 8rpx 0;
+    color: #f30;
+    flex-shrink: 0;
+    font-size: 18rpx;
+    height: fit-content;
+    line-height: 1;
+    margin-left: 20rpx;
+    padding: 4rpx 6rpx;
+    position: relative;
+    top: 4rpx;
+    white-space: nowrap;
+    width: fit-content
+}
+
+.transport-card__price {
+    flex-shrink: 0;
+    font-size: 26rpx;
+    font-weight: 400;
+    line-height: 1;
+    margin-left: 20rpx;
+    margin-top: 5rpx
+}
+
+.transport-card__price-prefix {
+    bottom: 2rpx;
+    color: #999;
+    font-size: 20rpx;
+    position: relative
+}
+
+.transport-card__price-value {
+    color: #ff421c;
+    font-family: tc-currency,sans-serif;
+    font-size: 26rpx
+}
+
+.traffic-card {
+    background-color: #f7f8fb;
+    border-radius: 14rpx;
+    min-height: 74rpx;
+    padding-left: 20rpx;
+    padding-right: 22rpx;
+    width: 100%
+}
+
+.traffic-card__inner {
+    align-items: center;
+    display: flex;
+    height: 74rpx;
+    justify-content: space-between
+}
+
+.traffic-card__route {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    padding-right: 10rpx
+}
+
+.traffic-card__city {
+    color: #111;
+    flex-shrink: 1;
+    font-size: 28rpx;
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.traffic-card__icon {
+    flex-shrink: 0;
+    height: 30rpx;
+    margin-left: 18rpx;
+    margin-right: 18rpx;
+    width: 30rpx
+}
+
+.traffic-card__time {
+    align-items: center;
+    color: #666;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    margin-left: 18rpx;
+    max-width: 100%;
+    min-width: 0
+}
+
+.traffic-card__time-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.traffic-card__arrow {
+    flex-shrink: 0;
+    height: 18rpx;
+    margin-top: 1rpx;
+    width: 18rpx
+}
+
+.traffic-card__price-info {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0
+}
+
+.traffic-card__badge {
+    background: #fde6e6;
+    border-radius: 10rpx 8rpx 8rpx 0;
+    color: #f30;
+    font-size: 18rpx;
+    height: fit-content;
+    line-height: 1;
+    margin-right: 8rpx;
+    padding: 4rpx 6rpx;
+    white-space: nowrap;
+    width: fit-content
+}
+
+.traffic-card__price {
+    font-size: 26rpx;
+    font-weight: 400
+}
+
+.traffic-card__price-prefix {
+    bottom: 1rpx;
+    color: #999;
+    font-size: 20rpx;
+    position: relative
+}
+
+.traffic-card__price-value {
+    color: #ff421c;
+    font-family: tc-currency,sans-serif;
+    font-size: 26rpx
+}
+
+.trafficRecommandContainer {
+    display: flex;
+    justify-content: space-between
+}
+
+.trafficRecommandContainer:first-child {
+    margin-right: 10rpx
+}
+
+@import "../../../page/top/pages/scenery/detail/template/priceExplanationPop/index.wxss";
+
+._render-checker {
+    animation: __check_anim 10ms forwards;
+    height: 1px;
+    pointer-events: none;
+    position: fixed;
+    width: 0
+}
+
+@keyframes __check_anim {
+    from {
+        width: 0
+    }
+
+    to {
+        width: 20px
+    }
+}
+
+.scroll-view {
+    height: 100vh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    width: 100vw
+}
+
+.NavBarBack {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    transition: opacity .2s linear;
+    width: 55px;
+    z-index: 4
+}
+
+.NavBarBack .homeBtn {
+    display: block;
+    height: 18px;
+    width: 18px
+}
+
+.NavBarBack .backBtn {
+    display: block;
+    height: 18px;
+    width: 55px
+}
+
+.top-background {
+    background-color: #fff;
+    position: absolute;
+    width: 100%;
+    z-index: 2
+}
+
+.agent-header {
+    align-items: center;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 0 100rpx
+}
+
+.agent-header .agent-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 38rpx
+}
+
+.detail_B {
+    background-color: #f7f8fb
+}
+
+.newmaring-top-box {
+    display: flex;
+    flex-direction: column
+}
+
+.detail_B .banner-tips {
+    display: flex;
+    height: 78rpx;
+    justify-content: center
+}
+
+.detail_B .banner-tips .banner-tips-img {
+    height: 64rpx;
+    width: 722rpx
+}
+
+.detail_B .newmaring-top-box {
+    position: relative;
+    z-index: 1
+}
+
+.newmaring-top-box-background {
+    background-color: #f7f8fb;
+    z-index: 89
+}
+
+.bottom-img {
+    display: block;
+    height: 264rpx;
+    padding-top: 8rpx;
+    width: 750rpx
+}
+
+.newbottom-img-box {
+    margin-bottom: env(safe-area-inset-bottom);
+    margin-top: 18rpx;
+    width: 100%
+}
+
+.blindbox {
+    bottom: 320rpx;
+    height: 150rpx;
+    position: fixed;
+    right: 30rpx;
+    width: 140rpx;
+    z-index: 100
+}
+
+@keyframes loopdown {
+    0% {
+        transform: translate(0,-5rpx)
+    }
+
+    50% {
+        transform: translate(0,5rpx)
+    }
+
+    100% {
+        transform: translate(0,-5rpx)
+    }
+}
+
+.hairline--top:after {
+    border-color: #e4e4e4
+}
+
+.bottom-btn-iphonex {
+    height: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    width: 100%
+}
+
+.Ticket-box-background {
+    background-color: #f7f8fb;
+    padding-bottom: 14rpx;
+    position: relative;
+    z-index: 89
+}
+
+.Ticket-box {
+    background: #fff;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22rpx 30rpx 20rpx
+}
+
+.Ticket-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700
+}
+
+.Ticket-content {
+    color: #111;
+    font-size: 26rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.onedayticketItem {
+    align-items: center;
+    background: #f5f6fa;
+    border-radius: 12rpx 12rpx 12rpx 12rpx;
+    display: flex;
+    padding: 16rpx 30rpx 16rpx 16rpx;
+    position: relative;
+    width: 690rpx
+}
+
+.onedayticketItem .imgBox {
+    border-radius: 8rpx 8rpx 8rpx 8rpx;
+    display: flex;
+    width: 190rpx
+}
+
+.onedayticketItem .txtBox {
+    margin-left: 21rpx
+}
+
+.onedayticketItem .ticketname {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    color: #333;
+    display: -webkit-box;
+    font-size: 32rpx;
+    overflow: hidden;
+    position: relative;
+    text-overflow: ellipsis;
+    width: 100%;
+    word-break: break-all
+}
+
+.onedayticketItem .line {
+    background-color: #bbb;
+    height: 20rpx;
+    margin: 0 9rpx;
+    width: 2rpx
+}
+
+.onedayticketItem .txtBox .rightbox {
+    align-items: flex-end;
+    bottom: 16rpx;
+    display: flex;
+    position: absolute;
+    right: 30rpx;
+    transform: translateY(-1rpx)
+}
+
+.onedayticketItem .txtBox .rightbox .pricebox {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-right: 10rpx
+}
+
+.onedayticketItem .txtBox .rightbox .pricebox .price {
+    align-items: flex-end;
+    color: #ff4b0f;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-top: -9rpx
+}
+
+.onedayticketItem .txtBox .rightbox .pricebox .price .pre {
+    margin-right: 4rpx
+}
+
+.onedayticketItem .txtBox .rightbox .pricebox .price .amt {
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 40rpx;
+    transform: translateY(2rpx)
+}
+
+.onedayticketItem .txtBox .rightbox .pricebox .price .qi {
+    color: #999;
+    margin-left: 3rpx
+}
+
+.onedayticketItem .txtBox .rightbox .button {
+    align-items: center;
+    background: #ff6b22;
+    border-radius: 8rpx 8rpx 8rpx 8rpx;
+    color: #fff;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 700;
+    height: 82rpx;
+    justify-content: center;
+    width: 90rpx
+}
+
+.allPriceListBox {
+    background: #f2f4f7;
+    display: flex;
+    position: relative
+}
+
+.allPriceListBox.no-sidebar .rightAllPriceListBox {
+    padding: 0 20rpx
+}
+
+.allPriceListBox.no-sidebar .rightAllPriceListBox .newitemstyle {
+    border-radius: 24rpx!important
+}
+
+.rightAllPriceListBox {
+    flex: 1;
+    padding-right: 10rpx;
+    width: 100%
+}
+
+.sideBarIntersectLine {
+    height: 1rpx;
+    left: 0;
+    opacity: 0;
+    position: fixed;
+    right: 0;
+    top: calc(var(--sticky-top) + 4rpx);
+    width: 100%
+}
+
+.to-top {
+    bottom: 10%;
+    height: 84rpx;
+    position: fixed;
+    right: 22rpx;
+    width: 84rpx;
+    z-index: 10
+}
+
+#oneDayBottom {
+    background: 0 0;
+    bottom: 20rpx;
+    height: 1rpx;
+    position: fixed;
+    width: 100vw;
+    z-index: -9
+}

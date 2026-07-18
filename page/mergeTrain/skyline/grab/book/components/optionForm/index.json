@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"grabTime":"../grabTime/index","dateListLayer":"../../layer/dateList/index","seatListPop":"../../layer/seatListPop/index","alternativeTrains":"../alternativeTrains/index","recPlanPop":"../recPlanPop/index"},"renderer":"skyline"}

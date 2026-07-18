@@ -1,0 +1,6 @@
+<view class="search-card">
+    <image class="sc-hot" src="https://pic5.40017.cn/i/ori/1KwfmZnmSxa.png"></image>
+    <view class="sc-title flex-vc">大家都在搜<image src="https://pic5.40017.cn/i/ori/1Kwa14qGYFi.png"></image>
+    </view>
+    <view bindtap="toList" class="sc-item flex-vc" data-index="{{index}}" data-item="{{item}}" wx:for="{{info.list}}" wx:key="resourceId">{{item.resource_name}}</view>
+</view>

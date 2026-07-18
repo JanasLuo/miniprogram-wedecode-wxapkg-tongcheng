@@ -1,0 +1,41 @@
+<view class="combo-box card-container" wx:if="{{advanceList&&advanceList.length}}">
+    <view class="card-content {{customStyleName}}">
+        <view class="combos">
+            <view class="flex-box v-flex-center">
+                <view class="combo-title">{{grabFitRule?'帮抢等级':'抢票速度'}}</view>
+                <view class="combo-tip thin-border-all">抢不到退</view>
+            </view>
+            <advanceSlider advanceList="{{advanceList}}" bind:submit="submitSliderEv" id="advanceSlider"></advanceSlider>
+            <view class="cur-combo {{advanceChecked.salePrice==0?'low-combo':''}}">
+                <view class="cur-combo-title flex-box v-flex-center">
+                    <block wx:if="{{monthCardData.cardName&&advanceChecked.useMonthCard&&monthCardData.useAble}}">{{monthCardData.cardName}} <span>已有权益</span>
+                    </block>
+                    <block wx:else>{{advanceChecked.configTextList&&advanceChecked.configTextList.subTitle}} <span wx:if="{{advanceChecked.configTextList&&advanceChecked.configTextList.recommendPoint}}">{{advanceChecked.configTextList.recommendPoint}}</span>
+                    </block>
+                </view>
+                <view class="cur-combo-tip" wx:if="{{grabMatchRule&&advanceChecked}}">{{advanceChecked.configTextList.saleTex}}</view>
+                <view class="cur-combo-tip" wx:elif="{{!advanceChecked.salePrice}}">抢票速度较低，需要排队</view>
+                <view class="cur-combo-tip" wx:elif="{{advanceChecked.useMonthCard&&monthCardData.useAble}}">专属通道，优先出票</view>
+                <view class="cur-combo-tip" wx:else>
+                    <span wx:if="{{advanceChecked.configTextList}}">¥{{advanceChecked.salePrice}}/份，{{advanceChecked.configTextList.salePointSummary}}</span>
+                    <block wx:if="{{advanceChecked.donateContent}}">
+                        <span style="margin: 0 10rpx">|</span>
+                        <span>{{advanceChecked.donateContent}}</span>
+                    </block>
+                </view>
+                <view bindtap="speedUpEv" class="speed-btn thin-border-all {{grabMatchRule&&advanceChecked&&advanceChecked.configTextList.specialOffer&&'special-speed-btn'}}" wx:if="{{!advanceBoxWxs.isAdvanceListCheck(advanceList)}}">{{grabFitRule?'提升':'加速'}}</view>
+                <view class="tag-list" wx:if="{{grabMatchRule&&advanceChecked&&advanceChecked.configTextList.specialOffer}}">
+                    <view class="tag-border"></view>
+                    <scroll-view scrollX class="tag-list-box" scrollLeft="{{scrollLeft}}">
+                        <view class="tag-list-text">
+                            <view class="tag-list-item" wx:for="{{advanceChecked.configTextList.specialOffer}}" wx:for-item="tagItem">{{tagItem.t}}</view>
+                        </view>
+                    </scroll-view>
+                    <view class="tag-bg-cover"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="advanceBoxWxs" src="../../page/mergeTrain/baodi/grabBaodiPlan/advanceBox/index.wxs"/>

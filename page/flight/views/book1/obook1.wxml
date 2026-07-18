@@ -1,0 +1,142 @@
+<import src="./template/priceCalendar/priceCalendar.wxml"></import>
+<import src="./template/flightList/flightList.wxml"></import>
+<import src="./template/transferFlight/transferFlight.wxml"></import>
+<import src="./template/footer/footer.wxml"></import>
+<import src="./template/recCollection/recCollection.wxml"></import>
+<import src="./template/noticeWarn/noticeWarn.wxml"></import>
+<import src="./template/layerCollection/layerCollection.wxml"></import>
+<import src="./template/noResult/noResult.wxml"></import>
+<import src="../template/marketPop/marketPop.wxml"></import>
+<import src="./template/moreTravel/moreTravel.wxml"></import>
+<import src="./template/trainRec/trainRec.wxml"></import>
+<import src="./template/avPriceTips/avPriceTips.wxml"></import>
+<import src="./template/hotAuraList/hotAuraList.wxml"></import>
+<import src="./template/passenger/passenger.wxml"></import>
+<import src="./modules/passenger/template/passenger-selector.wxml"></import>
+<import src="./modules/preferential/template/preferential.wxml"></import>
+<import src="./modules/transferPreferential/template/preferential.wxml"></import>
+<view capture-bind:tap="wkTap" capture-bind:touchend="wkTouchEnd" capture-bind:touchmove="book1TouchMove" capture-bind:touchstart="book1TouchStart" class="book1 {{careModeFlag?'care-mode':''}}">
+    <navbar background="url('https://file.40017.cn/assets/miniApp/book1/custom_header_bg.png?v=02') no-repeat center bottom / cover" bind:navigateback="navigateBack" color="#333333;" customBack="{{true}}" customTitle="{{shiftOdModel&&shiftOdModel.isShow}}" firstShowHome="{{b1Wxs.isFirstShowNavBarHome(searchParams)}}" isDarkBtn="{{true}}" path="{{pagePath}}" showHome="{{b1Wxs.isShowNavBarHome(pageData,searchParams)}}" title="{{pageData.title}}">
+        <view bindtap="toogleShiftOdPop" class="flex-center" slot="navtitle" style="justify-content:{{isIPhone?'center':'flex-start'}}" wx:if="{{shiftOdModel&&shiftOdModel.isShow}}">
+            <view class="shiftod-title overflow font32 font-bold color-3">{{shiftOdModel.popShow?'重新查询':pageData.title}}</view>
+            <view class="shiftod-icon">
+                <iconx extendStyle="display:block;font-size:16rpx;color:#333;" id="shiftOdIcon" name="caret-{{shiftOdModel.popShow?'up':'down'}}"></iconx>
+            </view>
+        </view>
+    </navbar>
+    <view class="shiftod-tip" style="top:{{shiftOdModel.tipPositionTop}}px;left:{{shiftOdModel.tipPositionLeft}}px" wx:if="{{shiftOdModel&&shiftOdModel.isShow&&shiftOdModel.tipShow}}">可修改城市</view>
+    <template is="priceCalendar" data="{{list:calendarList,date:searchParams.date,lp:priceModel.all,top:rpxR*pageData.navTop,showXzRecommendTips:showXzRecommendTips,abModel:abModel,filterHighCabin:filterHighCabin}}"></template>
+    <view class="slogan-text" style="top: {{rpxR*pageData.navTop}}px" wx:if="{{airLoadEnd&&(listModel.filterNum!=0||listModel.searchStatus.type!=-1)}}">同程订机票 省钱又省心</view>
+    <view class="fixed-tab {{moreTabs.fixedShow?'active':''}}" style="top:{{rpxR*pageData.navTop+112}}rpx" wx:if="{{!scrollConf.hasmore&&moreTabs.show}}">
+        <travel-tabs abModel="{{abModel}}" bind:kkNewFilterChange="kkNewFilterChange" bind:load-track="moreTabLoadTrack" bind:showtransferpexpain="showTransferInfoDialog" bind:switchTab="switchTravelTab" bind:transferFilterClick="transferFilterClick" isFixed="{{true}}" kkList="{{transferFlightArr}}" kkNewFilters="{{kkNewSerFilter.kkFilters}}" ktList="{{transferTrainArr}}" ljP="{{moreTabs.ljP}}" positionRecommend="{{positionRecommendClicked}}" rdP="{{moreTabs.rdP}}" showNearAndRecent="{{moreTabs.showNearAndRecent}}" tabKey="{{moreTabs.type}}" tabSeq="{{moreTabs.seq}}" trainTabPrice="{{tabprice}}" transferFilters="{{transferFilters}}"></travel-tabs>
+    </view>
+    <scroll-view scrollY bindscroll="scrollHandle" bindscrolltolower="loaderMore" class="{{adPopupShow?'flsz':''}} flex-column scroll-center {{!pageData.loading&&showBottom?'show-bottom':''}}" enhanced="{{true}}" id="bookListScrollView" lowerThreshold="1200" scrollIntoView="{{scrollConf.viewId}}" scrollTop="{{scrollConf.topNum}}">
+        <load-aircraft bind:animationEnd="airLoadEnd" bind:animationStart="airLoadStart" hidden="{{listModel.searchStatus.type==-1}}" id="loadAirCraft" loading="{{pageData.loading}}"></load-aircraft>
+        <loading loadProgress="{{false}}" skeletonLen="{{10}}" wx:if="{{pageData.loading}}"></loading>
+        <view class="scroll-center-block" wx:else>
+            <view class="flight_main {{airLoadEnd||listModel.searchStatus.type==-1?'':'has-top'}}">
+                <template is="Norice_Box" data="{{list:recModel.notice,pageName:'book1',noticeConfig:noticeConfig}}" wx:if="{{recModel.notice&&airLoadEnd}}"></template>
+                <view class="gap16 flex-column mt16" wx:if="{{airLoadEnd&&(addxParams.odPair&&addxParams.bannerShow&&flLen||listModel.searchStatus.type>0&&listModel.searchStatus.type!=2&&!isKkProcessing&&(!noDirectKkToDirect||noDirectKkToDirect&&!flightListArr.length)||trainCrossBannerShow&&adReqParams&&searchParams&&searchParams.date&&(!flLen||!addxParams.bannerShow)||listModel.searchStatus.type!==1&&b1Wxs.getAssignPos(recModel.posList,'A',recModel.hideRec,recModel.hideList).length||recModel.airportDelay||b1Wxs.getAssignPos(recModel.posList,'BTOP',recModel.hideRec,recModel.hideList,adTraceInfo,adReqParams,ad2Show).length)}}">
+                    <view class="pl16 pr16" wx:if="{{addxParams.odPair&&addxParams.bannerShow&&flLen}}">
+                        <bto-banner bind:click="addxClick" bind:show="addxBannerShow" odPair="{{addxParams.odPair}}" pageSource="{{addxParams.pageSource}}" projectSource="{{addxParams.projectSource}}" subProjectSource="{{addxParams.subProjectSource}}" traceInfo="{{adTraceInfo}}"></bto-banner>
+                    </view>
+                    <view class="no-direct-wrap pl16 pr16" wx:if="{{listModel.searchStatus.type>0&&listModel.searchStatus.type!=2&&!isKkProcessing&&(!noDirectKkToDirect||noDirectKkToDirect&&!flightListArr.length)}}">
+                        <template is="noDirect" data="{{desc:listModel.searchStatus.desc,tips:listModel.searchStatus.tips,type:listModel.searchStatus.type}}"></template>
+                    </view>
+                    <train-cross-banner adCode="WX_Flight_Single_B1Banner" arrCityCode="{{searchParams.tocitycode}}" arrCityName="{{searchParams.toCity}}" babyNum="{{searchParams.baby}}" bind:adShown="adShown" bind:showAdDetail="showAdDetail" bind:showAdSharePop="showAdSharePop" bind:willNotShow="trainCrossBannerWillNotShow" cabin="{{searchParams.cabin}}" childrenNum="{{searchParams.cn}}" depCityCode="{{searchParams.fromcitycode}}" depCityName="{{searchParams.fromCity}}" depDate="{{searchParams.date}}" extendStyle=";margin: 0 16rpx" shareTapped="{{adSharePopDetail.shareTapped}}" tourInfo="{{adReqParams.tourInfo}}" traceInfo="{{adTraceInfo}}" wx:if="{{trainCrossBannerShow&&adReqParams&&searchParams&&searchParams.date&&(!flLen||!addxParams.bannerShow)}}"></train-cross-banner>
+                    <view class="pl16 pr16" wx:if="{{listModel.searchStatus.type!==1&&b1Wxs.getAssignPos(recModel.posList,'A',recModel.hideRec,recModel.hideList).length}}">
+                        <template is="b1Rec" data="{{recList:b1Wxs.getAssignPos(recModel.posList,'A',recModel.hideRec,recModel.hideList),abModel:abModel,adTraceInfo:adTraceInfo,adReqParams:adReqParams,ad2Show:ad2Show}}"></template>
+                    </view>
+                    <view class="pl16 pr16" wx:if="{{recModel.airportDelay}}">
+                        <template is="flightDynamic" data="{{list:recModel.airportDelay,nearList:recModel.near,abModel:abModel}}"></template>
+                    </view>
+                    <view wx:if="{{b1Wxs.getAssignPos(recModel.posList,'BTOP',recModel.hideRec,recModel.hideList,adTraceInfo,adReqParams,ad2Show).length}}">
+                        <template is="b1Rec" data="{{ recList:b1Wxs.getAssignPos(recModel.posList,'BTOP',recModel.hideRec,recModel.hideList,adTraceInfo,adReqParams,ad2Show) }}"></template>
+                    </view>
+                </view>
+                <view class="mt16">
+                    <template is="B1_Hot_Aura_List" data="{{adv:conf.adv.YXZJNew,pad:pad}}" wx:if="{{flightNum.direct&&conf.adv&&conf.adv.YXZJNew}}"></template>
+                    <view class="align-center bg-white" wx:if="{{quickFilter.show&&flightListArr.length}}">
+                        <quick-filter bind:change="quickFilterChange" class="flex-1 o-y-s" list="{{quickFilter.list}}"></quick-filter>
+                    </view>
+                </view>
+                <block wx:for="{{flightListArr}}" wx:for-index="fIndex" wx:for-item="flightList" wx:key="fIndex">
+                    <block wx:for="{{flightList}}" wx:for-index="cIndex" wx:for-item="flight" wx:key="cIndex">
+                        <template is="b1RecB" data="{{rData:b1Wxs.getPosB(recModel.posList||[],recModel.hideRec,recModel.hideList,fIndex,cIndex,pageData.perPageNum),listModel:listModel,adTraceInfo:adTraceInfo,adReqParams:adReqParams,ad2Show:ad2Show,abModel:abModel}}"></template>
+                        <template is="Flight_Transfer" data="{{flight:flight,flightNum:flightNum,listModel:listModel,fIndex:fIndex,cIndex:cIndex,logoV:logoV,fromdirect:true,kkInsertCard:kkInsertStyle=='card',isShowBaggageInCard:isShowBaggageInCard,kkAbModel:kkAbModel,comboConfigs:comboConfigs,abModel:abModel}}" wx:if="{{flight.it==1||flight.it==3||flight.it==4}}"></template>
+                        <view class="fi" wx:elif="{{flight.isPck}}">
+                            <pck-flight abModel="{{abModel}}" b1RecPos="{{b1RecPos}}" bind:changePkgs="changePkgs" bind:reload="forceRefreshPage" bind:show-pck-as="checkYxDetail" bind:tapDirectBookAuxFlight="tapDirectBookAuxFlight" bind:trackHT="pckTrackHT" catch:preferentialTagClick="preferentialTagClick" class="pckFlight" f="{{flight}}" flightNum="{{flightNum}}" hasInsertFlight="{{hasInsertFlight}}" id="pckFlight" logoV="{{logoV}}" navTop="{{pageData.navTop}}" searchParams="{{searchParams}}"></pck-flight>
+                        </view>
+                        <template is="Flight_List_Direct" data="{{flight:flight,fIndex:fIndex,cIndex:cIndex,listModel:listModel,abModel:abModel,logoV:logoV,isShowBaggageInCard:isShowBaggageInCard,searchParams:searchParams,filterHighCabin:filterHighCabin,showCollectBase:showCollectBase}}" wx:else></template>
+                    </block>
+                </block>
+                <view class="flex-center more-travels" wx:if="{{moreTabs.show&&flightListArr.length&&listModel.searchStatus.type>0&&noDirectKkToDirect&&grabListArr.length==0}}">
+                    <view class="t-wrap">
+                        <view class="t"></view>
+                    </view>
+                </view>
+                <template is="b1Rec" data="{{ recList:b1Wxs.getAssignPos(recModel.posList,'C',recModel.hideRec,recModel.hideList,adTraceInfo,adReqParams,ad2Show) }}"></template>
+                <block wx:if="{{grabListArr.length}}">
+                    <block wx:for="{{grabListArr}}" wx:for-index="fIndex" wx:for-item="grabList" wx:key="fIndex">
+                        <template is="Flight_List_Direct" data="{{flight:flight,fIndex:fIndex,cIndex:cIndex,logoV:logoV,isGrab:true,isShowBaggageInCard:isShowBaggageInCard,abModel:abModel,filterHighCabin:filterHighCabin}}" wx:for="{{grabList}}" wx:for-index="cIndex" wx:for-item="flight" wx:key="cIndex"></template>
+                    </block>
+                </block>
+                <loading skeletonLen="{{1}}" wx:if="{{showSkeleton}}"></loading>
+                <view style="height: 1rpx"></view>
+            </view>
+            <template is="moreTravel" data="{{offsetTop:pageData.navTop+b1Wxs.parseInt(220/rpxR),moreTabs:moreTabs,transferFlightArr:transferFlightArr,transferTrainArr:transferTrainArr,listModel:listModel,flightNum:flightNum,labelConfig:labelConfig,recModel:recModel,searchStatus:listModel.searchStatus,logoV:logoV,grabListArr:grabListArr,book1Doc:book1Doc,kkFilters:kkSerFilter.kkFilters,kkNewFilters:kkNewSerFilter.kkFilters,positionRecommendClicked:positionRecommendClicked,posCityName:posCityName,validTabs:b1Wxs.validTabs(moreTabs,transferFlightArr.length,transferTrainArr.length,showMoreTravelTrains.length,showMoreTravelTransfers.length,abModel),searchParams:searchParams,isShowBaggageInCard:isShowBaggageInCard,trainTabPrice:tabprice,showMoreTravelTrains:showMoreTravelTrains,showMoreTravelTransfers:showMoreTravelTransfers,showTrainAb:showTrainAb,memberRightsData:memberRightsData,kkAbModel:kkAbModel,transferFilters:transferFilters,abModel:abModel,comboConfigs:comboConfigs}}" wx:if="{{!scrollConf.hasmore&&moreTabs.show}}"></template>
+            <template is="noResult" data="{{type:1,text:'航班信息被筛选过滤咯'}}" wx:if="{{listModel.filterNum==0&&sortParams.hasFilter&&showBottom}}"></template>
+            <view class="train-wrap" wx:elif="{{listModel.searchStatus.type==-1}}">
+                <view class="noResult-tips" wx:if="{{showTrains.length||showTransfers.length||isShowCarpool}}">
+                    <iconx class="noResult-tips-icon" extendStyle="color:#FF6A39;font-size:28rpx;" name="explain-line"></iconx>
+                    <text class="color-3 font26">当天已无直飞航班，为您推荐以下出行方案</text>
+                </view>
+                <carpool-box bind:loaded="carpoolLoaded" carpoolParams="{{carpoolParams}}"></carpool-box>
+                <template is="trainRec" data="{{trainTabList:trainTabList,activeTrainTab:activeTrainTab,trainTabFixedState:trainTabFixedState,scrollViewOffsetTop:scrollViewOffsetTop,trainTabList:trainTabList,trains:trains,showTrains:showTrains,showTransfers:showTransfers,showTrainAb:showTrainAb}}"></template>
+                <view wx:if="{{!showTrains.length&&!showTransfers.length&&!isShowCarpool}}">
+                    <template is="No_Result" data="{{netWorkType:netWorkType}}"></template>
+                </view>
+            </view>
+            <view class="tc-img"></view>
+            <view class="slogan-fix"></view>
+        </view>
+        <view class="full-screen"></view>
+    </scroll-view>
+    <morse-code wx:if="{{!pageData.loading}}"></morse-code>
+    <template is="footer" data="{{nearData:nearData,sortParams:sortParams,params:searchParams,bottomFilter:bottomFilter,footerExtra:footerExtra,abModel:abModel,loading:pageData.loading,scrolling:scrolling}}" wx:if="{{showBottom}}"></template>
+    <block wx:if="{{renderReady}}">
+        <view catchtap="jumpChallenge" class="new-challenge" data-code="{{recModel.limitChallenge.activiteCode}}" wx:if="{{recModel.limitChallenge}}"></view>
+        <book-phone css="z-index:11;bottom:calc(250rpx + constant(safe-area-inset-bottom));bottom:calc(250rpx + env(safe-area-inset-bottom));" from="2" show="2" wx:if="{{conf.spb&&!careModeFlag}}"></book-phone>
+        <collection bind:onClick="collectionOnClick" bind:onShow="collectionOnShow" id="collectionCom" pageFrom="b1" wx:if="{{showCollectBase&&!b1Wxs.showHightStyle(bottomFilter)}}"></collection>
+        <screen-share bind:closeScreen="closeScreen" shareScreen="{{shareScreen}}"></screen-share>
+        <fd-actionsheet bind:close="closeActionSheet" confirmStyle="{{actionSheet.confirmStyle||''}}" confirmText="{{actionSheet.confirmButtonText||''}}" contentStyle="{{actionSheet.contentStyle||''}}" dragClose="{{actionSheet.dragClose===undefined?true:actionSheet.dragClose}}" footerStyle="{{actionSheet.footerStyle||''}}" iconType="{{actionSheet.name==='slot'?'slot':'close'}}" id="actionSheet" offset="{{actionSheet.topDistance||0}}" overlayClose="{{actionSheet.overlayClose===undefined?true:actionSheet.overlayClose}}" show="{{actionSheet.show}}" subTitle="{{actionSheet.subTitle}}" title="{{actionSheet.name==='slot'?'':actionSheet.name}}" transitionStyle="{{actionSheet.transitionStyle||''}}" zIndex="{{actionSheet.zIndex||20000}}">
+            <template is="{{actionSheet.tName}}" data="{actionSheet.tData}" wx:if="{{actionSheet.tName}}"></template>
+        </fd-actionsheet>
+        <fd-actionsheet bind:close="closeActionSheet2" confirmStyle="{{actionSheet2.confirmStyle}}" confirmText="{{actionSheet2.confirmButtonText}}" contentStyle="{{actionSheet2.actionContentStyle}}" dragClose="{{actionSheet2.closeDrag?false:true}}" footerStyle="{{actionSheet2.footerStyle||''}}" iconType="{{actionSheet2.name==='slot'?'slot':'close'}}" id="actionSheet2" show="{{actionSheet2.show}}" title="{{actionSheet2.name==='slot'?'':actionSheet2.name}}" transitionStyle="{{actionSheet2.transitionStyle}}" zIndex="{{actionSheet2.zIndex||21000}}">
+            <template is="{{actionSheet2.tName}}" data="{actionSheet2.tData}" wx:if="{{actionSheet2.tName}}"></template>
+        </fd-actionsheet>
+        <fd-actionsheet actionContentStyle="{{actionSheet3.actionContentStyle}}" bind:close="closeActionSheet3" confirmText="{{actionSheet3.confirmButtonText}}" contentStyle="{{actionSheet3.contentStyle}}" dragClose="{{actionSheet3.dragClose}}" iconType="{{actionSheet3.name==='slot'?'slot':'close'}}" id="actionSheet3" show="{{actionSheet3.show}}" title="{{actionSheet3.name}}" transitionStyle="{{actionSheet3.transitionStyle}}" zIndex="27000">
+            <template is="{{actionSheet3.tName}}" data="{actionSheet3.tData}" wx:if="{{actionSheet3.tName}}"></template>
+        </fd-actionsheet>
+        <fd-dialog bind:cancel="cancelDialogAction" bind:close="closeDialogAction" bind:confirm="confirmDialogAction" cancelText="{{currentDialog.cancelText||''}}" confirmText="{{currentDialog.confirmText||''}}" overlayClose="{{false}}" show="{{currentDialog.show}}" title="{{currentDialog.title}}" zIndex="{{currentDialog.zIndex||20100}}">
+            <template is="{{currentDialog.tName}}" data="{currentDialog.tData}" wx:if="{{currentDialog.tName}}"></template>
+            <block wx:else>{{currentDialog.content||''}}</block>
+        </fd-dialog>
+        <template is="{{quotePop.templateName}}" data="{quotePop.templateData}" wx:if="{{quotePop&&quotePop.templateName}}"></template>
+        <flight-search-pop bind:close="closeShiftOdPop" flightData="{{shiftOdModel.flightData}}" needShow="{{shiftOdModel.popShow}}" zIndex="{{10500}}" wx:if="{{shiftOdModel&&shiftOdModel.isShow}}"></flight-search-pop>
+    </block>
+</view>
+<ad-pop-fc imageUrl="{{adDetail.imageUrl}}" show="{{adDetail.show}}" titleUrl="{{adDetail.titleUrl}}"></ad-pop-fc>
+<author id="__PrivacyAuthorization" isWeb="{{false}}"></author>
+<attack-explain-pop bind:close="closeAttackPop" bind:confirm="confirmAttackPop" show="{{backPopupShow}}"></attack-explain-pop>
+<compulsory-edu-pop bind:close="eduPopClose" show="{{eduPopShow}}" zIndex="{{25000}}"></compulsory-edu-pop>
+<train-pk-pop arrCityCode="{{searchParams.tocitycode}}" arrCityName="{{searchParams.toCity}}" babyNum="{{searchParams.baby}}" bind:close="closePkPop" bind:popResult="onPkPopResult" cabin="{{searchParams.cabin}}" childrenNum="{{searchParams.cn}}" depCityCode="{{searchParams.fromcitycode}}" depCityName="{{searchParams.fromCity}}" depDate="{{searchParams.date}}" needShow="{{pkPopData.show}}" wx:if="{{searchParams&&searchParams.date&&pkPopData}}"></train-pk-pop>
+<privateDomain actId="{{subscribeData.config.activityCode||''}}" bind:getInfo="getPrivateInfo" id="privateDomain" isCustom="{{true}}" wx:if="{{subscribeData.config&&subscribeData.config.activityCode}}"></privateDomain>
+<privateDomainChild bind:close="closePrivatePop" id="private-domain-cid"></privateDomainChild>
+<view wx:scope-data="{scopeData}">
+    <view></view>
+</view>
+<ad-share-pop bind:adShareTapped="adShareTapped" imageUrl="{{adSharePopDetail.imageUrl}}" shareInfo="{{adSharePopDetail.shareInfo}}" show="{{adSharePopDetail.showSharePop}}"></ad-share-pop>
+<bto-panel bind:canShow="addxForceShow" bind:close="addxPannelClose" bind:participate="addxParticipate" odPair="{{addxParams.odPair}}" pageSource="{{addxParams.pageSource}}" projectSource="{{addxParams.projectSource}}" show="{{addxParams.showPopup}}" subProjectSource="{{addxParams.subProjectSource}}" traceInfo="{{adTraceInfo}}" wx:if="{{addxParams.odPair&&addxParams.bannerShow&&flLen}}"></bto-panel>
+
+<wxs module="b1Wxs" src="../page/flight/views/book1/book1.wxs"/>

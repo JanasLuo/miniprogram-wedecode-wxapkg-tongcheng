@@ -1,0 +1,127 @@
+.cg-main {
+    background-color: #fff;
+    border: 1px solid #efefef;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 10px
+}
+
+.cg-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.card-title-image {
+    height: 2.8px;
+    margin-bottom: 2px;
+    vertical-align: middle;
+    width: 12px
+}
+
+.cg-card {
+    border: 1rpx solid #efeff3;
+    border-radius: 5px;
+    display: flex;
+    height: 70px;
+    justify-content: space-between;
+    margin-top: 10px;
+    overflow: hidden;
+    padding-right: 10px
+}
+
+.card-img .imgfull {
+    height: 70px;
+    margin: 0;
+    width: 70px
+}
+
+.card-img .imgicon {
+    height: 40px;
+    margin: 15px;
+    width: 40px
+}
+
+.card-content {
+    display: block;
+    height: 100%;
+    padding: 16rpx 0rpx 10rpx 11.5px;
+    position: relative;
+    width: calc(100% - 140px)
+}
+
+.card-content .card-title {
+    color: #333;
+    display: block;
+    font-family: SourceHanSansCN;
+    font-size: 16px;
+    font-weight: bolder;
+    height: 60rpx;
+    line-height: 60rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.card-content .card-desc {
+    color: #666;
+    display: block;
+    font-family: PingFang-SC-Medium;
+    font-size: 12px;
+    font-weight: Medium
+}
+
+.card-right {
+    display: block;
+    width: 70px
+}
+
+.card-price-out {
+    display: block;
+    height: 20px;
+    line-height: 20px;
+    margin-bottom: 3px;
+    margin-top: 5px;
+    text-align: center
+}
+
+.card-cuy {
+    font-size: 12px
+}
+
+.card-cuy,.card-price {
+    color: #ff5346;
+    font-weight: 700;
+    vertical-align: bottom
+}
+
+.card-price {
+    font-size: 15px;
+    overflow: hidden
+}
+
+.card-qi {
+    color: #999;
+    font-size: 11px;
+    vertical-align: bottom
+}
+
+.bookingbtn,.card-qi {
+    font-family: PingFang-SC-Medium;
+    font-weight: Medium
+}
+
+.bookingbtn {
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    background-color: #ec604f;
+    border-radius: 27px;
+    color: #fff;
+    display: -webkit-box;
+    font-size: 15px;
+    height: 27px;
+    line-height: 27px;
+    width: 70px
+}

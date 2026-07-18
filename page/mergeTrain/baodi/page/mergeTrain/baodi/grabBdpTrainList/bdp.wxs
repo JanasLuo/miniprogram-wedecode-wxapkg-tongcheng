@@ -1,0 +1,9 @@
+module.exports = ({
+  getRunTime: (function(e) {
+    if (e) {
+      var t = e.split(":");
+      if (t && t.length) return (t[(0)] > 0 ? t[(0)] + "时" + t[(1)] + "分" : t[(1)] + "分");
+    };
+    return (e)
+  }),
+});

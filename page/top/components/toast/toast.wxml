@@ -1,0 +1,5 @@
+<view class="toast-container">
+    <view class="toast-content {{show?'show':''}}">
+        <view class="toast-message">{{title}}</view>
+    </view>
+</view>

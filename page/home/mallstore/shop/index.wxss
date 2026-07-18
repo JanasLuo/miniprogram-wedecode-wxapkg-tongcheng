@@ -1,0 +1,9 @@
+@import "../page/home/mallstore/util/base.wxss";
+
+@import "../page/home/mallstore/template/secFloor/secFloor.wxss";
+
+@import "../page/home/mallstore/template/superCards/superCards.wxss";
+
+@import "../page/home/mallstore/template/cards/cards.wxss";
+
+@import "../page/home/mallstore/template/popup/popup.wxss";

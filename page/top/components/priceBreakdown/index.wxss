@@ -1,0 +1,179 @@
+.price-breakdown,.price-breakdown-content {
+    width: 100%
+}
+
+.price-breakdown-page {
+    padding-bottom: 20rpx;
+    width: 100%
+}
+
+.price-breakdown-body .category {
+    padding: 0 30rpx 14rpx
+}
+
+.price-breakdown-body .category.category-border-top {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 30rpx
+}
+
+.price-breakdown-body .category .category-row {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20rpx
+}
+
+.price-breakdown-body .category .category-title {
+    color: #111;
+    flex: 1;
+    font-size: 34rpx;
+    font-weight: 500;
+    line-height: 48rpx;
+    margin-right: 117rpx;
+    width: 0
+}
+
+.price-breakdown-body .category .category-total {
+    color: #111;
+    font-size: 34rpx;
+    line-height: 48rpx
+}
+
+.price-breakdown-body .category .category-subtotal {
+    align-items: flex-start;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 16rpx
+}
+
+.price-breakdown-body .category .category-subtotal-left {
+    color: #999;
+    flex: 1;
+    font-size: 26rpx;
+    line-height: 36rpx;
+    margin-right: 44rpx;
+    width: 0
+}
+
+.price-breakdown-body .category .category-subtotal-right {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 36rpx
+}
+
+.price-breakdown-body .category .category-subtotal-right .price-type {
+    margin-right: 10rpx
+}
+
+.price-breakdown-body .category .category-subtotal-right .price,.price-breakdown-body .category .category-subtotal-right .sign {
+    margin-right: 5rpx
+}
+
+.price-breakdown-body .discount {
+    border-top: 1px solid #f0f0f0;
+    padding: 30rpx 30rpx 33rpx
+}
+
+.price-breakdown-body .discount-header {
+    align-items: center;
+    display: flex;
+    height: 50rpx;
+    justify-content: space-between;
+    line-height: 50rpx;
+    margin-bottom: 20rpx
+}
+
+.price-breakdown-body .discount-title-text {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500
+}
+
+.price-breakdown-body .discount-total-price {
+    color: #f30;
+    font-size: 34rpx;
+    font-weight: 500
+}
+
+.price-breakdown-body .discount-item {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 26rpx;
+    justify-content: space-between;
+    margin-top: 20rpx
+}
+
+.price-breakdown-body .discount-item-left {
+    align-items: center;
+    display: flex
+}
+
+.price-breakdown-body .discount-item-left wx-span {
+    margin-right: 8rpx
+}
+
+.price-breakdown-body .discount-item-tag {
+    align-items: center;
+    background-color: #ffece8;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: red;
+    display: flex;
+    font-size: 22rpx;
+    height: 34rpx;
+    line-height: 22rpx;
+    padding: 0 8rpx
+}
+
+.price-breakdown-body .discount-item-right {
+    color: #999;
+    font-size: 26rpx
+}
+
+.price-breakdown-body .discount-sub-list {
+    background-color: #f7f8fb;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 18rpx;
+    padding: 20rpx;
+    position: relative
+}
+
+.price-breakdown-body .discount-sub-arrow {
+    height: 14rpx;
+    left: 36rpx;
+    position: absolute;
+    top: -13rpx;
+    width: 30rpx
+}
+
+.price-breakdown-body .discount-sub-item {
+    align-items: center;
+    display: flex;
+    height: 34rpx;
+    justify-content: space-between;
+    line-height: 34rpx
+}
+
+.price-breakdown-body .discount-sub-item:first-child {
+    margin-top: 0
+}
+
+.price-breakdown-body .discount-sub-item:not(:first-child) {
+    margin-top: 11rpx
+}
+
+.price-breakdown-body .discount-sub-item-left {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.price-breakdown-body .discount-sub-item-right {
+    margin-left: 20rpx
+}

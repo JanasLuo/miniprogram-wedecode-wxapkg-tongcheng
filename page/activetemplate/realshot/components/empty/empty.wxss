@@ -1,0 +1,37 @@
+.empty {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80vh
+}
+
+.empty-icon {
+    height: 200rpx;
+    margin-bottom: 30rpx;
+    width: 200rpx
+}
+
+.empty-title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    margin-bottom: 15rpx
+}
+
+.empty-desc {
+    color: #999;
+    font-size: 24rpx;
+    margin-bottom: 40rpx
+}
+
+.empty-btn {
+    background: linear-gradient(-90deg,#fba329,#ff6a23);
+    border-radius: 35rpx;
+    color: #fff;
+    font-size: 26rpx;
+    height: 70rpx;
+    line-height: 70rpx;
+    text-align: center;
+    width: 240rpx
+}

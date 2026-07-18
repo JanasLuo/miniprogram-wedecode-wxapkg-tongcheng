@@ -1,0 +1,51 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.tile-wrap {
+    display: flex;
+    margin-bottom: 16rpx
+}
+
+.tile-item {
+    background: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 168rpx;
+    justify-content: space-between;
+    padding: 12rpx 12rpx 12rpx 16rpx
+}
+
+.tile-item~.tile-item {
+    margin-left: 12rpx
+}
+
+.tile-item:nth-child(2) {
+    margin-left: 16rpx
+}
+
+.tile-item.private {
+    flex: none;
+    padding: 0;
+    width: calc(50% - 8rpx)
+}
+
+.private-content {
+    display: flex;
+    flex-direction: column;
+    height: 168rpx;
+    justify-content: space-between;
+    padding: 12rpx 12rpx 12rpx 16rpx
+}
+
+.main-title {
+    color: #222;
+    font-size: 28rpx;
+    font-weight: 600
+}
+
+.tile-pic {
+    height: 96rpx;
+    width: 148rpx
+}

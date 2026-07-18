@@ -1,0 +1,195 @@
+<import src="../book1_5/template/sameTrainDuomaiDetail/index.wxml"></import>
+<view class="{{transferType=='FF'?passengers.length==0?'wrap-page':'':'TT-wrap'}}">
+    <view class="book2-page">
+        <navBar bind:navigateBack="handlePageBack" customBack="{{true}}" title="{{navTitle}}">
+            <view class="split-nav-title" wx:if="{{!navTitle}}">
+                <view class="split-line {{routeIndex&&routeIndex+''===idx+1+''||isTTAndAllSameTrain&&routeIndex==3&&idx?'active':''}}" wx:for="{{isTTAndAllSameTrain?2:routes}}" wx:for-index="idx">
+                    <text>订第{{idx+1}}程</text>
+                    <view class="split-line-arrow" wx:if="{{isTTAndAllSameTrain?idx<1:idx<routes.length-1}}"></view>
+                </view>
+            </view>
+        </navBar>
+        <skeleton name="b2NoSeatPop" wx:if="{{b2NoSeatPop.visible}}"></skeleton>
+        <block wx:else>
+            <tripSummary TIData="{{TIData}}" allAddValue="{{allAddValue}}" ancillaryActivities="{{ancillaryActivities}}" avgTicketPrice="{{avgTicketPrice}}" beginSellTimeHour="{{beginSellTimeHour}}" bind:bookEnjoyTap="bookEnjoyTap" bind:expandBindingDesc="expandBindingDesc" bind:expandDesc="expandDesc" bind:expandProductDesc="expandProductDesc" bind:pushCommonEvent="pushCommonEvent" bind:show-tt-transport-info-pop="showTtTransportInfoPop" bind:stop-over-click-fun="stopOverClickFun" book15NewStyle="{{book15NewStyle}}" bookType="{{bookType}}" busServiceFee="{{busServiceFee}}" childBabyCount="{{childBabyCount}}" childTicketPrice="{{childTicketPrice}}" choosedFFShelf="{{choosedFFShelf}}" enjoyList="{{enjoyList}}" ffDeductInfo="{{ffDeductInfo}}" flightActiveList="{{flightActiveList}}" flightProducts="{{flightProducts}}" fourthTrainAB="{{fourthTrainAB}}" fromPassengerType="{{fromPassengerType}}" id="tripSummary" infantTicketPrice="{{infantTicketPrice}}" isCombineBook="{{isCombineBook}}" isCrossBorder="{{isCrossBorder}}" isDifferentStation="{{isDifferentStation}}" isLaosTrain="{{isLaosTrain}}" isNightOrder="{{isNightOrder}}" isTTAndAllSameTrain="{{isTTAndAllSameTrain}}" laosStations="{{laosStations}}" multiFlag="{{multiFlag}}" noBianjieEntranceYejianAB="{{noBianjieEntranceYejianAB}}" packageName="{{packageName}}" packageProductType="{{packageProductType}}" packageSalePrice="{{packageSalePrice}}" preferentialItems="{{preferentialItems}}" promotionsList="{{promotionsList}}" pushActivePoint="{{pushActivePoint}}" routeIndex="{{routeIndex}}" selectedPassengers="{{passengers}}" showBindingShelfs="{{showBindingShelfs}}" showDiscountStreng="{{showDiscountStreng}}" showFtYdxTitle="{{showFtYdxTitle}}" showYdxTitle="{{showYdxTitle}}" splitToMergeFalg="{{splitToMergeFalg}}" subType="{{options.subType}}" tempInfos="{{tempInfos}}" tfDeductInfo="{{tfDeductInfo}}" tfSeatingActivity="{{planInfo.tfSeatingActivity}}" tfTransferVip="{{tfTransferVip}}" tg_Type="{{tg_Type}}" threeSameTrain="{{threeSameTrain}}" threeTrainSplit="{{planInfo.threeTrainSplit}}" trafficInfos="{{planInfo}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}" urlOptions="{{options}}"></tripSummary>
+            <combineBook bind:change="combineBook" isTongche="{{isTongche}}" planInfo="{{planInfo}}" splitShelf="{{splitShelf}}" trafficInfos="{{trafficInfos}}" urlOptions="{{options}}" wx:if="{{!isTTAndAllSameTrain&&is12306Split&&routeIndex=='1'&&(options.planCode!='050002'&&splitShelf&&splitShelf.length>0||options.planCode=='050002'&&!splitToMerge)&&!isTongche&&!(isNewNightOrder&&bookType==='12306split')}}"></combineBook>
+            <kyfwLogin bind:toLogin="to12306Login" id="kyfwLogin" loginInfo="{{loginInfo}}" wx:if="{{transferType&&transferType!=='TT'&&transferType!=='TTT'&&transferType!=='FF'&&convenientABTest&&convenientABTest!=='C'}}"></kyfwLogin>
+            <passenger airMidendConfig="{{airMidendConfig}}" allAddValue="{{allAddValue}}" beancurdCubePassengers="{{beancurdCubePassengers}}" bianjiePassengerPVal="{{bianjiePassengerPVal}}" bind:addSelf="addSelf" bind:checkRealName="checkRealName" bind:handleToLogin="handleToLogin" bind:realnameSucceed="realnameSucceed" bind:registerNow="airMemeberRegisterNow" bind:setRegisterMembers="handleRegisterMembers" bind:setTempVale="setTempVale" bind:showConvenient="showConvenient" bind:unselectPassengerShare="handleUnselectPassengerShare" bind:updateBeancurdPassengers="handleUpdateBeancurdPassengers" bind:updatePassengers="handleUpdatePassengers" bind:verifyNow="airMemeberVerifyNow" book15NewStyle="{{book15NewStyle}}" bookType="{{bookType}}" canjunTypeConfig="{{canjunTypeConfig}}" choosedSeatShelf="{{choosedSeatShelf}}" combinationSeats="{{combinationSeats}}" convenientStatus="{{convenientStatus}}" curChannelShelf="{{curChannelShelf}}" filghtMemberTags="{{filghtMemberTags}}" foreHideBeancurd="{{foreHideBeancurd||fourthTrainAB==='A'&&isTTAndAllSameTrain}}" id="passenger" isBackLogin="{{isBackLogin}}" isCloseTogetherChild="{{isCloseTogetherChild}}" isCombineBook="{{isCombineBook}}" isLaosTrain="{{isLaosTrain}}" isMultiSameTrain="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}" isPassengerChange="{{isPassengerChange}}" isSaleBabyTicket="{{isSaleBabyTicket}}" email="{{email}}" mailError="{{mailError}}" phone="{{phone}}" multiFlag="{{multiFlag}}" multiPersonPurchaseConfig="{{multiPersonPurchaseConfig}}" noBianjieEntranceTTBoolean="{{noBianjieEntranceTTBoolean}}" passengerAdjustSwitch="{{passengerAdjustSwitch}}" passengerRule="{{passengerRule}}" passengers="{{passengers}}" planCode="{{planCode}}" planInfo="{{planInfo}}" refId="{{refId}}" routeIndex="{{routeIndex}}" routes="{{routes}}" shelfMultiOrder="{{shelfMultiOrder}}" showAddPassenger="{{showAddPassenger}}" showMailInput="{{showMailInput}}" startLoadPassengerCom="{{startLoadPassengerCom}}" studentAuthType="{{studentAuthType}}" tdName="{{tdName}}" tempInfos="{{tempInfos}}" tfCashBackInfo="{{tfCashBackInfo}}" tfDeductInfo="{{tfDeductInfo}}" transferType="{{transferType}}" trielementsPassengers="{{trielementsPassengers}}"></passenger>
+            <view class="coupon-bar" id="tt-coupon-bar-ab" wx:if="{{b2bendanyouhuiAB&&passengers.length>0}}">
+                <view class="sub-bar padding-bar" wx:if="{{loginPromition&&(transferType==='TT'||transferType==='TTT')&&loginPromition&&passengers.length&&!isTTAndAllSameTrain}}">
+                    <loginPromition bind:check="handleLoginProCheck" bind:update="handleLoginProUpdate" bookType="{{bookType}}" id="loginPromition" loginPromition="{{loginPromition}}" passengers="{{passengers}}" routeData="{{planInfo.trafficInfos}}" routeIndex="{{routeIndex}}" usedMiles="{{useTTMiles}}"></loginPromition>
+                </view>
+                <view class="sub-bar padding-bar" wx:if="{{(transferType==='TB'||transferType==='BT'||bookType==='prebook'||multiFlag||(transferType==='TT'||transferType==='TTT')&&noBianjieEntranceTTBoolean)&&passengers.length>0&&!(is12306Split&&!splitToMerge)}}">
+                    <tcDiscountBar bind:check="handleCheckTrainCoupon" enableCouponCount="{{enableCouponCount}}" showText="{{trainCouponText}}" trainCoupon="{{trainCoupon}}"></tcDiscountBar>
+                </view>
+                <view class="sub-bar" wx:elif="{{transferType&&transferType!=='TT'&&transferType!=='TTT'&&passengers.length>0}}">
+                    <coupons adultNum="{{adultNum}}" bind:check="handleCheckCoupon" bind:chooseCoupon="handleNewChooseCoupon" bind:getFlightMaxMiles="getFlightMaxMiles" bind:getFlightMaxVoucher="getFlightMaxVoucher" bind:setMileData="setMileData" configTCMile="{{configTCMile}}" enableCouponCount="{{enableCouponCount}}" ffDeductInfo="{{ffDeductInfo}}" ffDiscount="{{ffPackageYxPrice}}" flightCoupon="{{flightCoupon}}" flightCouponCount="{{flightCouponCount}}" flightCouponStatus="{{flightCouponStatus}}" flightDiscounts="{{flightDiscounts}}" flightProductSystem="{{flightProductSystem}}" flightShowText="{{flightCouponText}}" ftButieganzhiAB="{{ftButieganzhiAB}}" id="coupon" ifilightActiveList="{{ifilightActiveList}}" packageOrderForm="{{packageOrderForm}}" packageProductType="{{packageProductType}}" passengers="{{passengers}}" planInfo="{{planInfo}}" reduceAmount="{{reduceAmount}}" saleModel="{{saleModel}}" smartFlightReducePrice="{{smartFlightReducePrice}}" tfCashBackInfo="{{tfCashBackInfo}}" tfDeductInfo="{{tfDeductInfo}}" trainCoupon="{{trainCoupon}}" trainShowText="{{trainCouponText}}" transferType="{{transferType}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}"></coupons>
+                </view>
+                <view class="sub-bar padding-bar" wx:if="{{( (transferType==='TTT'||multiFlag)&&passengers.length&&priceData&&priceData.length&&!isTTAndAllSameTrain||(transferType==='TT'||transferType==='TTT')&&noBianjieEntranceTTBoolean&&passengers.length&&!isTTAndAllSameTrain )&&!(planInfo&&planInfo.isT_TG)}}">
+                    <hxMiles bind:add="onHandleAddTTMiles" bind:initCouponsToMiles="initCouponsToMiles" bind:inited="initedMiles" bind:remove="onHandleRemoveTTMiles" bind:showC2MModal="showC2MModal" bookType="{{bookType}}" coupon2MilesAB="{{coupon2MilesAB}}" couponToMilesExeced="{{couponToMilesExeced}}" couponToMilesRefreshed="{{couponToMilesRefreshed}}" couponsToMilesRules="{{couponsToMilesRules}}" defaultCheckMiles="{{defaultCheckMiles}}" fromSource="book2" id="hxMiles" isPassengerChange="{{isPassengerChange}}" passengers="{{passengers}}" priceData="{{priceData}}" ttMilesTrackParams="{{ttMilesTrackParams}}" useSteps="{{isPriceNormalization}}" usedMiles="{{useTTMiles}}"></hxMiles>
+                </view>
+            </view>
+            <sameVan bind:change="chooseSameVan" bind:showInfo="showSameVanInfo" bookType="{{bookType}}" disabled="{{!!isChoosedCustomizedCarriage}}" sameVanShelf="{{sameVanShelf}}" wx:if="{{transferType=='TT'&&!isTTAndAllSameTrain&&passengers.length>0&&sameVanShelf&&sameVanShelf.length}}"></sameVan>
+            <treeRoutesShelf bind:select="selectTRShelf" bind:show="showTRShelf" bind:showProductDesc="showTRShelfDesc" bind:track="handleTrackByTRShelf" curChannelShelf="{{curChannelShelf}}" isDoubleBtn="{{!!btnServiceData&&!!btnServiceData.productName}}" products="{{treeRoutesShelfProducts}}" wx:if="{{treeRoutesShelfProducts&&treeRoutesShelfProducts.length}}"></treeRoutesShelf>
+            <view class="sell-goods-info" wx:if="{{goods9532}}">
+                <view class="goods-title">{{goods9532.extendInfo.configTextList.productName}}</view>
+                <hxIcon bind:tap="showGood9532Desc" class="goods-info-icon" name="information-line"></hxIcon>
+                <view class="goods-info">{{goods9532.extendInfo.configTextList.salePointSummary}}</view>
+                <view class="goods-price">
+                    <text class="rmb">¥</text>{{goods9532.salePrice}}</view>
+            </view>
+            <chooseSeat bind:change="shelfETicketSeatTempChange" bind:pushShelfEvent="pushShelfEvent" bookType="{{bookType}}" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" channelCode="{{options&&options.channelCode?options.channelCode:''}}" choosedSeatShelf="{{choosedSeatShelf}}" fourthTrainAB="{{fourthTrainAB}}" id="shelfETicketSeat" isChoosedSameVan="{{!!isChoosedSameVan}}" isCombineBook="{{isCombineBook}}" isSeparateChannel="{{is12306Split}}" isTTAndAllSameTrain="{{isTTAndAllSameTrain}}" multiFlag="{{multiFlag}}" mzTips="{{mzTips}}" notShowSeatNum="{{multiPersonPurchaseConfig.notShowSeatNum}}" passengers="{{passengers}}" planInfo="{{planInfo}}" requestid="{{planInfo.requestid}}" routeIndex="{{routeIndex}}" routes="{{routes}}" shelfBook2TraceId="{{shelfBook2TraceId}}" shelfETicketSeat="{{shelfETicketSeat}}" showMZTips="{{showMZTips}}" showPayMZTips="{{showPayMZTips}}" total="{{passengers.length}}" trafficType="{{trafficType}}" transferType="{{transferType}}" wx:if="{{isQueryShelf&&passengers.length>0&&bookType!='prebook'}}"></chooseSeat>
+            <insurance bind:change="changeInsurance" bind:checkDesc="handleCheckDesc" bind:choose="choosedInsurance" id="insurance" insuranceShelfData="{{insuranceShelfData}}" passengers="{{passengers}}" tempSerialId="{{planInfo.tempSerialId}}" totalPrice="{{planInfo.totalPrice}}" transferType="{{transferType}}" wx:if="{{insuranceShelfData.length>0&&passengers.length>0}}"></insurance>
+            <topService bind:change="choosedIncrease" id="topService" increaseProducts="{{increaseProducts}}" passengers="{{passengers}}" routes="{{routes}}" tempSerialId="{{planInfo.tempSerialId}}" totalPrice="{{planInfo.totalPrice}}" transferType="{{transferType}}" wx:if="{{increaseProducts.length>0}}"></topService>
+            <view class="coupon-bar" id="tt-coupon-bar-no-ab" wx:if="{{!b2bendanyouhuiAB&&passengers.length>0&&!isCloseCoupon&&!isCloseMiles}}">
+                <view class="sub-bar padding-bar" wx:if="{{loginPromition&&(transferType==='TT'||transferType==='TTT')&&loginPromition&&passengers.length&&!isTTAndAllSameTrain}}">
+                    <loginPromition bind:check="handleLoginProCheck" bind:update="handleLoginProUpdate" bookType="{{bookType}}" id="loginPromition" loginPromition="{{loginPromition}}" passengers="{{passengers}}" routeData="{{planInfo.trafficInfos}}" routeIndex="{{routeIndex}}" usedMiles="{{useTTMiles}}"></loginPromition>
+                </view>
+                <view class="sub-bar padding-bar" wx:if="{{(transferType==='TB'||transferType==='BT'||bookType==='prebook'||multiFlag||(transferType==='TT'||transferType==='TTT')&&noBianjieEntranceTTBoolean)&&passengers.length>0&&!(is12306Split&&!splitToMerge)}}">
+                    <tcDiscountBar bind:check="handleCheckTrainCoupon" enableCouponCount="{{enableCouponCount}}" showText="{{trainCouponText}}" trainCoupon="{{trainCoupon}}"></tcDiscountBar>
+                </view>
+                <view class="sub-bar" wx:elif="{{transferType&&transferType!=='TT'&&transferType!=='TTT'&&passengers.length>0}}">
+                    <coupons adultNum="{{adultNum}}" bind:check="handleCheckCoupon" bind:chooseCoupon="handleNewChooseCoupon" bind:getFlightMaxMiles="getFlightMaxMiles" bind:getFlightMaxVoucher="getFlightMaxVoucher" bind:setMileData="setMileData" configTCMile="{{configTCMile}}" enableCouponCount="{{enableCouponCount}}" ffDeductInfo="{{ffDeductInfo}}" ffDiscount="{{ffPackageYxPrice}}" flightCoupon="{{flightCoupon}}" flightCouponCount="{{flightCouponCount}}" flightCouponStatus="{{flightCouponStatus}}" flightDiscounts="{{flightDiscounts}}" flightProductSystem="{{flightProductSystem}}" flightShowText="{{flightCouponText}}" ftButieganzhiAB="{{ftButieganzhiAB}}" id="coupon" ifilightActiveList="{{ifilightActiveList}}" packageOrderForm="{{packageOrderForm}}" packageProductType="{{packageProductType}}" passengers="{{passengers}}" planInfo="{{planInfo}}" reduceAmount="{{reduceAmount}}" saleModel="{{saleModel}}" smartFlightReducePrice="{{smartFlightReducePrice}}" tfCashBackInfo="{{tfCashBackInfo}}" tfDeductInfo="{{tfDeductInfo}}" trainCoupon="{{trainCoupon}}" trainShowText="{{trainCouponText}}" transferType="{{transferType}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}"></coupons>
+                </view>
+                <view class="sub-bar padding-bar" wx:if="{{( (transferType==='TTT'||multiFlag)&&passengers.length&&priceData&&priceData.length&&!isTTAndAllSameTrain||(transferType==='TT'||transferType==='TTT')&&noBianjieEntranceTTBoolean&&passengers.length&&!isTTAndAllSameTrain )&&!(planInfo&&planInfo.isT_TG)}}">
+                    <hxMiles bind:add="onHandleAddTTMiles" bind:initCouponsToMiles="initCouponsToMiles" bind:inited="initedMiles" bind:remove="onHandleRemoveTTMiles" bind:showC2MModal="showC2MModal" bookType="{{bookType}}" coupon2MilesAB="{{coupon2MilesAB}}" couponToMilesExeced="{{couponToMilesExeced}}" couponToMilesRefreshed="{{couponToMilesRefreshed}}" couponsToMilesRules="{{couponsToMilesRules}}" defaultCheckMiles="{{defaultCheckMiles}}" fromSource="book2" id="hxMiles" isPassengerChange="{{isPassengerChange}}" passengers="{{passengers}}" priceData="{{priceData}}" ttMilesTrackParams="{{ttMilesTrackParams}}" useSteps="{{isPriceNormalization}}" usedMiles="{{useTTMiles}}"></hxMiles>
+                </view>
+            </view>
+            <view class="coupon-bar" id="tt-coupon-bar-no-ab" wx:elif="{{!b2bendanyouhuiAB&&passengers.length>0}}">
+                <view class="sub-bar padding-bar" wx:if="{{(transferType==='TB'||transferType==='BT')&&passengers.length>0}}">
+                    <tcDiscountBar bind:check="handleCheckTrainCoupon" enableCouponCount="{{enableCouponCount}}" showText="{{trainCouponText}}" trainCoupon="{{trainCoupon}}"></tcDiscountBar>
+                </view>
+                <view class="sub-bar" wx:if="{{transferType&&transferType!=='TT'&&transferType!=='TTT'&&passengers.length>0}}">
+                    <coupons adultNum="{{adultNum}}" bind:check="handleCheckCoupon" bind:chooseCoupon="handleNewChooseCoupon" bind:getFlightMaxMiles="getFlightMaxMiles" bind:getFlightMaxVoucher="getFlightMaxVoucher" bind:setMileData="setMileData" configTCMile="{{configTCMile}}" enableCouponCount="{{enableCouponCount}}" ffDeductInfo="{{ffDeductInfo}}" ffDiscount="{{ffPackageYxPrice}}" flightCoupon="{{flightCoupon}}" flightCouponCount="{{flightCouponCount}}" flightCouponStatus="{{flightCouponStatus}}" flightDiscounts="{{flightDiscounts}}" flightProductSystem="{{flightProductSystem}}" flightShowText="{{flightCouponText}}" ftButieganzhiAB="{{ftButieganzhiAB}}" id="coupon" ifilightActiveList="{{ifilightActiveList}}" isCloseCoupon="{{true}}" packageOrderForm="{{packageOrderForm}}" packageProductType="{{packageProductType}}" passengers="{{passengers}}" planInfo="{{planInfo}}" reduceAmount="{{reduceAmount}}" saleModel="{{saleModel}}" smartFlightReducePrice="{{smartFlightReducePrice}}" tfCashBackInfo="{{tfCashBackInfo}}" tfDeductInfo="{{tfDeductInfo}}" trainCoupon="{{trainCoupon}}" trainShowText="{{trainCouponText}}" transferType="{{transferType}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}"></coupons>
+                </view>
+            </view>
+            <block wx:if="{{showPaymentWays}}">
+                <paymentWays bind:changeNoPassPayChecked="changeNoPassPayChecked" hXmianmiAB="{{hXmianmiAB}}"></paymentWays>
+                <payGuidePopup bind:cancel="handleNoPasswordPayGuidePopupCancel" bind:commit="handleNoPasswordPayGuidePopupCommit" id="payGuidePopup"></payGuidePopup>
+            </block>
+            <trainVoucher bind:chooseCoupon="handleChooseCoupon" bind:exec="onHandleC2M" bind:inited="computeGuideDiscounts" coupon="{{trainCoupon}}" defaultCheckTrainVoucher="{{defaultCheckTrainVoucher}}" id="trainCoupon" visible="{{isShowTrainCoupon}}"></trainVoucher>
+            <flightVoucher bind:chooseCoupon="handleChooseFlightCoupon" coupon="{{flightCoupon}}" id="flightCoupon" visible="{{flightCouponVisible}}" trafficInfos="{{planInfo}}" transferType="{{transferType}}"></flightVoucher>
+            <view class="coupon-bar addValue-change" wx:if="{{transferType=='TT'&&!multiFlag&&wxb2ChangeAB&&product9504&&product9504.categoryType&&addValueChangePopConfig}}">
+                <view bind:tap="showProduct9504Info" class="addValue-info flex">
+                    <view class="addValue-info-text">{{addValueChangePopConfig.title}}</view>
+                    <view class="addValue-info-price">{{product9504.productName}} ¥{{product9504.salePrice}}{{product9504.unitPrice||product9504.configTextList&&product9504.configTextList.unitPrice}}</view>
+                    <view class="flex flex-center addValue-info-op">{{addValueChangePopConfig.btnTxt}}<view class="info_icon"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="coupon-bar sub-bar padding-bar" wx:if="{{planInfo&&planInfo.isT_TG}}">
+                <view bind:tap="grabEndTimeClick" class="addValue-info flex">
+                    <view class="addValue-info-text">抢票截止</view>
+                    <view class="flex flex-center addValue-info-op grabtime-text">{{grabEndTime.label}}<view class="info_icon" wx:if="{{grabDeadlineSelectable}}"></view>
+                    </view>
+                </view>
+            </view>
+            <reimburse wx:if="{{bookWxs.isShowReimburse(transferType)&&passengers.length>0}}"></reimburse>
+            <agreementBar airRules="{{airRules}}" airlineCodeConfig="{{airlineCodeConfig}}" allAddValue="{{allAddValue}}" bind:agree="{{bookWxs.isShowNextStep(transferType,multiFlag,bookType,fourthTrainAB==='A'&&isTTAndAllSameTrain,planInfo&&planInfo.isT_TG,planInfo&&planInfo.isHxYuYue)?'handleNextStep':'agreementSubmit'}}" bind:newAgree="newAgreementSubmit" combinationSeats="{{combinationSeats}}" ffbook2OrderAB="{{ffbook2OrderAB}}" fromSource="book2" id="agreement" packageSalePrice="{{packageSalePrice}}" passengers="{{passengers}}" routeData="{{planInfo.trafficInfos}}" showIncreaseData="{{showIncreaseData}}" tempSerialId="{{tempSerialId}}" trafficType="{{transferType}}" transferType="{{transferType}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}" wXxieyi="{{wXxieyi}}" wXxieyiAB="{{wXxieyiAB}}" wx:if="{{(transferType=='TT'||transferType=='TTT')&&!wXxieyi}}"></agreementBar>
+            <bottomLogo HKKuajingchuanshuShowAB="{{HKKuajingchuanshuShowAB}}" isCrossBorder="{{isCrossBorder}}" showBottomLogo="{{passengers&&passengers.length}}" transferType="{{transferType}}"></bottomLogo>
+            <nextStep airRules="{{airMidendConfig?airMidendConfig.airRules:[]}}" allAddValue="{{allAddValue}}" bind:next="handleNextStep" id="nextStep" passengers="{{passengers}}" routeData="{{planInfo.trafficInfos}}" trafficType="{{planInfo.trafficType}}" transferType="{{transferType}}" wXxieyi="{{wXxieyi}}" wXxieyiAB="{{wXxieyiAB}}" wx:if="{{!isPriceNormalization&&bookWxs.isShowNextStep(transferType,multiFlag,bookType,fourthTrainAB==='A'&&isTTAndAllSameTrain,planInfo&&planInfo.isT_TG,planInfo&&planInfo.isHxYuYue)}}"></nextStep>
+            <submitOrder activityAdHeadUrl="{{activityAdHeadUrl}}" airRules="{{airMidendConfig?airMidendConfig.airRules:[]}}" airlineCodeConfig="{{airlineCodeConfig}}" allAddValue="{{allAddValue}}" avgTicketPrice="{{avgTicketPrice}}" b2jiageAB="{{b2jiageAB}}" bind:cancelChoose="handleCancelChoose" bind:checkDesc="handleCheckDesc" bind:checkTFdeductInfo="handlecheckTFdeductInfo" bind:flightMilesShow="flightMilesShow" bind:flightVoucherShow="flightVoucherShow" bind:guideToDiscout="guideToDiscout" bind:next="handleNextStep" bind:priceDetailShow="priceDetailShow" bind:recommand="handleRecommand" bind:scrollToCoupon="scrollToCoupon" bind:showTcMileage="showTcMileage" bind:submit="handleSubmit" bind:toggleChecked="toggleChecked" bookType="{{bookType}}" btnServiceData="{{btnServiceData}}" channelCode="{{channelCode}}" childBabyCount="{{childBabyCount}}" combinationSeats="{{combinationSeats}}" ffB2priceStyle="{{ffB2priceStyle}}" ffDeductInfo="{{ffDeductInfo}}" ffDiscount="{{ffPackageYxPrice}}" ffbook2OrderAB="{{ffbook2OrderAB}}" flightHeaderConfig="{{flightHeaderConfig}}" flightMilesData="{{flightMilesData}}" flightVoucherData="{{flightVoucherData}}" guideDiscoutPlan="{{guideDiscoutPlan}}" id="submitOrder" isHxYuYue="{{planInfo.isHxYuYue}}" isMultiSameTrain="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}" isPriceNormalization="{{isPriceNormalization}}" isT_TG="{{planInfo.isT_TG}}" isTikcetPirceEqual1="{{isTikcetPirceEqual1}}" multiFlag="{{multiFlag}}" numberOfTickets="{{numberOfTickets}}" packageOrderForm="{{packageOrderForm}}" packageProductType="{{packageProductType}}" passengers="{{passengers}}" priceNormalizeConf="{{priceNormalizeConf}}" reduceAmount="{{reduceAmount}}" restMin="{{restMin}}" routeData="{{planInfo.trafficInfos}}" routes="{{routes}}" showAgreement="{{true}}" showFFTotalPrice="{{planInfo.showFFTotalPrice}}" showIncreaseData="{{showIncreaseData}}" smartFlightReducePrice="{{smartFlightReducePrice}}" tempInfos="{{tempInfos}}" tempSerialId="{{tempSerialId}}" tfCashBackInfo="{{tfCashBackInfo}}" tfDeductInfo="{{tfDeductInfo}}" trafficType="{{trafficType}}" transferType="{{transferType}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}" wXxieyi="{{wXxieyi}}" wXxieyiAB="{{wXxieyiAB}}" wx:elif="{{transferType&&doubleBtnIsInit}}"></submitOrder>
+        </block>
+    </view>
+    <orderProgress is12306Split="{{is12306Split}}" isTI="{{isTI}}" isTTAndAllSameTrain="{{isTTAndAllSameTrain}}" visible="{{isShowProgress}}" orderInfo="{{orderProgress}}" routeIndex="{{routeIndex}}" routesLength="{{routes&&routes.length||0}}" transferType="{{transferType}}" useNoPassPay="{{useNoPassPay}}"></orderProgress>
+    <conflict bind:continueToOrder="continueToOrder" id="conflict" isDetailgaiban="{{isDetailgaiban}}" travelConflictFlag="{{isShowConflict}}"></conflict>
+    <popShelf bind:cancel="handleShelfCancel" bind:confirm="handleShelfConfirm" closeIconVisible="{{false}}" closeOnClickOverlay="{{false}}" data-type="prebook" popShelf="{{popServiceData}}" visible="{{popVisible}}" zIndex="{{100}}"></popShelf>
+    <convenient bind:pushCommonEvent="pushCommonEventMore" bind:skipConvenient="skipConvenient" bind:toBook="handleToBookByLogin" bind:toLogin="handleToLogin" bind:track="handleConvenientTrack" id="convenient" isNightOrder="{{isNightOrder}}" loginShelf="{{loginShelf}}" visible="{{isShowLogin}}"></convenient>
+    <hxAlert bind:sure="handleStudentPassenger" mainText="{{studentType==1?'修改坐席':'购买成人票'}}" message="{{studentMessage}}" otherText="{{studentType==1?'购买成人票':studentType==3?'修改坐席':'重新选择'}}" visible="{{isShowStudentPop}}"></hxAlert>
+    <hxAlert bind:sure="handleSpeAlertPassenger" mainText="{{'购买成人票'}}" message="{{alertSpeMessage}}" otherText="{{'重新选择'}}" visible="{{isShowSpeAlertPop}}"></hxAlert>
+    <setCertNo id="setCertNoPop"></setCertNo>
+    <descMask bind:cancel="descMaskCancel" bind:selectAdditional="selectAdditional" content="{{insMask.content}}" currentData="{{insMask.currentData}}" title="{{insMask.title}}" type="{{insMask.type}}" visible="{{insMask.visible}}"></descMask>
+    <wxModal id="wxModal"></wxModal>
+    <wxModal id="flightBoardingExpiredModal">
+        <view class="flight-expire-modal">
+            <image class="flight-expire-modal__image" mode="aspectFit" src="https://file.40017.cn/trainwechat/hx/hx_icon_outtime_ff.png"></image>
+            <view class="flight-expire-modal__title">下单失败</view>
+            <view class="flight-expire-modal__desc">当前选择的航班已过登机时间，请重新选择其他航班</view>
+        </view>
+    </wxModal>
+    <wxModal id="realNameModal">
+        <view class="realNameModal">购买本产品需包含实名认证的<text class="real-name" wx:if="{{airMidendConfig&&airMidendConfig.authoedMember&&airMidendConfig.authoedMember.name}}">"{{airMidendConfig.authoedMember.name}}"</text>乘客。您可以添加该乘客或更换产品预订</view>
+    </wxModal>
+    <wxModal id="wx3keyBanModal">
+        <view class="wx3keyBanoModal">购买本产品需包含实名认证的<text class="trielements-name" wx:if="{{trielementsPassengers&&trielementsPassengers.name}}">"{{trielementsPassengers.name}}"</text>乘客。您可以添加该乘客或更换产品预订</view>
+    </wxModal>
+    <passengerVerify id="passengerVerify"></passengerVerify>
+    <confirmMsg catch:cancelEvent="cancelFail" catch:confirmEvent="confirmFail" confirmMsg="{{failConfirmConfig}}" isShowConfirm="{{isShowFailConfirm}}">
+        <view slot="customConfirm-slotMsg">
+            <view class="fail-custom-slotMsg">{{failConfirmMsg}}</view>
+        </view>
+    </confirmMsg>
+    <filghtMemberRiskyTip airMidendConfig="{{airMidendConfig}}" id="filghtMemberRiskyTip" isFilghtMemberRisky="{{isFilghtMemberRisky}}" routes="{{routes}}" transferType="{{transferType}}"></filghtMemberRiskyTip>
+    <wxModal id="childTipModal">
+        <view class="child-desc-wrap padding-rm" slot="customConfirm-slotMsg">
+            <view class="child-image">
+                <image class="bg-image-img" src="https://file.40017.cn/trainwechat/hx/child-banner.png"></image>
+            </view>
+            <view class="child-title">当前乘机人中未添加婴童</view>
+            <view class="wx3keyBanoModal" wx:if="{{showChildTip&&showBabyTip}}">您在首页选择了携带婴童出行，当前已选的乘机人中未添加婴童，如需携带婴童请返回添加婴童乘机人</view>
+            <view class="wx3keyBanoModal" wx:elif="{{showChildTip}}">您在首页选择了携带儿童出行，当前乘机人不包含儿童，如需携带儿童请返回添加乘机人</view>
+            <view class="wx3keyBanoModal" wx:elif="{{showBabyTip}}">您在首页选择了携带婴儿出行，当前乘机人不包含婴儿，如需携带婴儿请返回添加乘机人</view>
+        </view>
+    </wxModal>
+    <recommandPopMask bind:handleCancel="handleCancelShelf" bind:handleSubmit="handleSubmitShelf" ffbook2OrderAB="{{ffbook2OrderAB}}" passengers="{{passengers}}" shelfInfo="{{recommandPopMask.shelfInfo}}" tempSerialId="{{tempSerialId}}" visible="{{recommandPopMask.visible}}"></recommandPopMask>
+    <limitConsumePopMask bind:changeTrainNo="changeTrainNo" bind:continueBook="continueBook" id="limitConsumePopMask"></limitConsumePopMask>
+    <ffMobileCheck bind:success="onMobileCOdeValidateSuccess" id="ffMobileCheck" mobile="{{phone}}" transferType="{{transferType}}"></ffMobileCheck>
+</view>
+<passLimitPopMask bind:cancel="handlePassLimitPopCancel" bind:submit="handlePassLimitPopSubmit" passLimitPopType="{{passLimitPopType}}" visible="{{passLimitPopShow}}"></passLimitPopMask>
+<wxModal id="wxTogetherConfirm">
+    <view>
+        <view class="together-confirm-slotTitle together-wxmodel-slotTitle">
+            <span>{{togetherOrderEndtime}}</span>后邀请失败</view>
+        <view class="together-confirm-content together-wxmodel-content">请通知好友加入，填写<span>预计耗时1分钟</span>，填写完成后，自动为您添加乘客信息，请耐心等待。</view>
+    </view>
+</wxModal>
+<confirmMsg catch:cancelEvent="cancelVerifyModal" catch:confirmEvent="confirmVerifyModal" confirmMsg="{{vserifyConfigMsg}}" isShowConfirm="{{!!isShowVerifyConfirm}}">
+    <view slot="customConfirm-slotTitle">
+        <view class="together-confirm-slotTitle">核验后好友才能加入</view>
+    </view>
+    <view slot="customConfirm-slotMsg">
+        <view class="together-confirm-content">当前帐号需人证核验，核验后【{{verifyPass.name}}】才能加入行程，<span>请尽快完成核验。</span>放弃核验【{{verifyPass.name}}】将无法加入</view>
+    </view>
+</confirmMsg>
+<author id="__PrivacyAuthorization"></author>
+<hxAlert bind:sure="handleClickPayPrompt" mainText="{{payPrompt.mainText}}" message="{{payPrompt.message}}" otherText="{{payPrompt.otherText}}" title="{{payPrompt.title}}" visible="{{isShowPayPrompt}}"></hxAlert>
+<flightConlictPop bind:ffConflictContinueBook="ffConflictContinueBook" id="flightConlictPop" planCode="{{planCode}}" refId="{{refId}}"></flightConlictPop>
+<ffChangePop bind:backFlightBook1="viewOtherPrice" bind:ffChangeToBaggage="ffChangeToBaggage" bind:selectPlan="selectKKsqPlan" ffsqNewSeat="{{ffSqSeatInfo}}" ffsqOriginSeat="{{ffsqOriginSeat}}" id="ffChangePop" kksqPassNum="{{kksqPassNum}}" urlOptions="{{options}}"></ffChangePop>
+<iflightOrderCheckTypePop TIData="{{TIData}}" id="iflightOrderCheckTypePop"></iflightOrderCheckTypePop>
+<rightsStopPop id="rightsStopPop"></rightsStopPop>
+<errorCode bind:buttonHandle="buttonHandle" bind:errorCodeShow="errorCodeShow" errorModel="{{errorFFModel}}" id="errorCode"></errorCode>
+<skuDescHx id="skuDescHx"></skuDescHx>
+<hxAlert autoClose="{{true}}" bind:sure="backToB1" message="{{b2NoSeatPop.message}}" visible="{{b2NoSeatPop.visible}}"></hxAlert>
+<hxAlert bind:sure="goto12306PassengerList" mainText="{{backLoginAlert.mainText}}" message="{{backLoginAlert.message}}" title="{{backLoginAlert.title}}" visible="{{backLoginAlert.visible}}"></hxAlert>
+<couponsToMiles bind:attached="initCouponsToMiles" bind:exec="onHandleC2M" coupon2MilesAB="{{coupon2MilesAB}}" couponsToMilesRules="{{couponsToMilesRules}}" hxTotalUserMiles="{{hxTotalUserMiles}}" id="couponsToMiles" limitExecMiles="{{limitExecMiles}}" limitExecMilesToDiscount="{{limitExecMilesToDiscount}}" voucherListForExec="{{voucherListForExec}}" wx:if="{{passengers&&passengers.length&&( (transferType==='TT'||transferType==='TTT')&&noBianjieEntranceTTBoolean||(transferType==='TTT'||multiFlag)&&priceData&&priceData.length&&!isTTAndAllSameTrain )&&milesInited}}"></couponsToMiles>
+<grabDeadlinePicker bind:confirm="confirmGrabDeadline" content="{{grabDeadlineContent}}" id="grabDeadlinePicker" options="{{grabDeadlineOptions}}" value="{{grabDeadlineValue}}" wx:if="{{planInfo&&planInfo.isT_TG&&grabDeadlineSelectable}}"></grabDeadlinePicker>
+<hxModal id="noAdultModal"></hxModal>
+<popMask id="richTextPopMask">
+    <view class="rich-text-content" wx:if="{{richTextContent}}">
+        <rich-text nodes="{{richTextContent}}"></rich-text>
+    </view>
+</popMask>
+<stopOver id="stopOver"></stopOver>
+<template is="sameTrainDuomaiDetail" data="{{ detailImages:book2SameTrainDuomaiConfig[segmentConfigKey] }}"></template>
+<popMask id="product9504InfoPop">
+    <view class="p-i-frame">
+        <view bind:tap="hideProduct9504Info" class="p-i-normal p-i-addValue">
+            <view class="p-i-header">{{product9504.productName}}</view>
+            <view class="p-i-price">¥{{product9504.salePrice}}{{product9504.unitPrice||product9504.configTextList&&product9504.configTextList.unitPrice}}</view>
+            <view class="p-i-point-item {{item.s}}" wx:for="{{product9504.sellingPoints||product9504.configTextList&&product9504.configTextList.sellingPoints}}" wx:key="index">
+                <hxIcon name="tick" style="font-size: 24rpx; color: #06C584; margin-right: 12rpx"></hxIcon>
+                <view>{{item.t}}</view>
+            </view>
+        </view>
+        <view bind:tap="handleProduct9504InfoBack" class="p-i-normal" wx:if="{{addValueChangePopConfig}}">
+            <view class="p-i-header">{{addValueChangePopConfig.skuName}}</view>
+            <view class="p-i-price">{{addValueChangePopConfig.skuPrice}}</view>
+            <view class="p-i-point-item" wx:for="{{addValueChangePopConfig.skuTip}}" wx:key="index">
+                <hxIcon name="none" style="font-size: 24rpx; color: #FF6A39; margin-right: 12rpx"></hxIcon>
+                <view>{{item}}</view>
+            </view>
+        </view>
+    </view>
+</popMask>
+
+<wxs module="bookWxs" src="../page/mergeTrain/wisdomtravel/book2/book2.wxs"/>

@@ -1,0 +1,178 @@
+.card {
+    background: #fff;
+    border-radius: 20rpx;
+    box-shadow: 0 8px 10px -5px rgba(49,69,89,.2);
+    margin: 20rpx 20rpx 0rpx;
+    padding: 10px 10px 3px
+}
+
+.card_title {
+    align-items: flex-end;
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 36rpx;
+    line-height: 36rpx;
+    padding-bottom: 30rpx
+}
+
+.rcm_flight_wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 10px
+}
+
+.rcm_flight_item {
+    border: 2rpx solid #efefef;
+    border-radius: 6rpx;
+    display: flex;
+    position: relative;
+    text-align: center
+}
+
+.rcm_flight_item::before {
+    border: 2rpx solid #efefef;
+    border-bottom-left-radius: 10rpx;
+    border-bottom-right-radius: 10rpx;
+    border-top: 0;
+    top: -2rpx
+}
+
+.rcm_flight_item::after,.rcm_flight_item::before {
+    background: #fff;
+    content: "";
+    height: 8rpx;
+    position: absolute;
+    right: 101rpx;
+    width: 16rpx
+}
+
+.rcm_flight_item::after {
+    border: 2rpx solid #efefef;
+    border-bottom: 0;
+    border-top-left-radius: 10rpx;
+    border-top-right-radius: 10rpx;
+    bottom: -2rpx
+}
+
+.rcm_flight_item_container {
+    overflow: hidden;
+    padding-bottom: 14rpx;
+    width: 50%
+}
+
+.rcm_flight_item_container:nth-child(odd) {
+    padding-right: 10rpx
+}
+
+.rcm_flight_item_container:nth-child(even) {
+    padding-left: 10rpx
+}
+
+.rcm_flight_item_left {
+    border-right: 2rpx dashed #efefef;
+    flex: 1;
+    flex-direction: column
+}
+
+.rcm_flight_item_left,.rcm_flight_item_right {
+    display: flex;
+    height: 110rpx;
+    justify-content: center
+}
+
+.rcm_flight_item_right {
+    background: #f9f9f9;
+    color: #ff5346;
+    flex-direction: column;
+    width: 110rpx
+}
+
+.rcm_flight_item_city {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 28rpx;
+    padding-bottom: 12rpx;
+    padding-left: 20rpx
+}
+
+.rcm_flight_item_cityname {
+    display: inline-block;
+    max-width: 90rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.rcm_flight_item_date {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    padding-left: 20rpx;
+    text-align: left
+}
+
+.rcm_flight_item_date_text {
+    margin-right: 20rpx
+}
+
+.rcm_flight_item_price {
+    line-height: 28rpx
+}
+
+.rcm_flight_item_yen {
+    font-size: 22rpx;
+    font-weight: 700
+}
+
+.rcm_flight_item_num {
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.rcm_flight_no_price {
+    color: #ff5346;
+    font-size: 26rpx;
+    font-weight: 700;
+    line-height: 26rpx;
+    text-align: center
+}
+
+.rcm_flight_item_discount {
+    font-size: 22rpx;
+    line-height: 22rpx;
+    padding-left: 4rpx;
+    padding-top: 12rpx
+}
+
+.hotitem_arrow {
+    background: url("https://file.40017.cn/touchweixinqq/weixin/home_tcyl/img/sflight/jiantou.png") no-repeat 50%;
+    background-size: 25rpx 10rpx;
+    height: 10rpx;
+    margin: 0 8rpx;
+    width: 25rpx
+}
+
+.rightadvert {
+    border-radius: 15px;
+    display: block;
+    float: right;
+    height: 30px;
+    margin-right: 5px;
+    width: 105px
+}
+
+@media screen and (min-width:767px) {
+    .card_title {
+        margin-bottom: 0
+    }
+
+    .rcm_flight_item_city {
+        font-size: 24px;
+        line-height: 24px
+    }
+}

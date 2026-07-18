@@ -1,0 +1,36 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.nav-bar {
+    background: #fff;
+    left: 0;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 20000
+}
+
+.back-btn {
+    min-width: 40px;
+    position: relative
+}
+
+.back-icon {
+    display: block;
+    height: 18px;
+    margin: 0 auto;
+    width: 10px
+}
+
+.bar-content {
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.love-care {
+    font-size: 44rpx
+}
+
+.right-part {
+    min-width: 40px
+}

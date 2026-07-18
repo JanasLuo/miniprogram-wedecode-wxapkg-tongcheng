@@ -1,0 +1,53 @@
+<template name="newdetailcalendary">
+    <popup-pageContainer bind:close="closeCalendary" visible="{{showCalendary}}">
+        <view class="detailcalendary mount-detailcalendary">
+            <view bindtap="closeCalendary" class="popMask"></view>
+            <view class="content">
+                <image bindtap="closeCalendary" class="close" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/icon_alert_close.png"></image>
+                <text class="title mount-title">请选择日期{{countryId===1?'':'(当地时间)'}}</text>
+                <view class="calendery">
+                    <view class="calendery-des" wx:if="{{calendarDes&&mountCalendarDate[selectMountDate]&&mountCalendarDate[selectMountDate].extra.precastType===1}}">
+                        <view class="calendery-des-icon">{{calendarDes.bookingBtnTxt}}</view>
+                        <text>{{calendarDes.bookingGrabbingTxt}}</text>
+                    </view>
+                    <view class="week-title mount-week-title">
+                        <text class="weekday day-color">日</text>
+                        <text class="weekday">一</text>
+                        <text class="weekday">二</text>
+                        <text class="weekday">三</text>
+                        <text class="weekday">四</text>
+                        <text class="weekday">五</text>
+                        <text class="weekday day-color">六</text>
+                    </view>
+                    <scroll-view class="calendar-scroll" scrollIntoView="{{toCalendayLocation}}" scrollWithAnimation="{{true}}" scrollY="true" wx:if="{{dates.length}}">
+                        <view class="month-wrapper mount-month-wrapper" wx:for="{{dates}}" wx:key="index">
+                            <text class="month-title mount-month-title">{{item.headDate}}</text>
+                            <view class="month-container">
+                                <view class="month-line" wx:for="{{item.month}}" wx:for-index="mindex" wx:for-item="months" wx:key="mindex">
+                                    <view bindtap="toSelectDate" class="days" data-date="{{day.date}}" data-datePriceInfo="{{day}}" data-desc="{{isMountCalendar&&mountCalendarDate&&mountCalendarDate[day.date]&&mountCalendarDate[day.date].extra&&mountCalendarDate[day.date].extra.disableDesc}}" data-disable="{{isMountCalendar&&mountCalendarDate&&(!mountCalendarDate[day.date]||mountCalendarDate[day.date].disable)||day.disable}}" id="{{day.dateId}}" wx:for="{{months}}" wx:for-index="dindex" wx:for-item="day" wx:key="dindex">
+                                        <view class="day-item-box day-item-box-content {{day.date&&day.date==selectMountDate?'selected-day':''}} {{mountCalendarDate[day.date].disable?'disable':''}}" wx:if="{{isMountCalendar}}">
+                                            <view style="height:30rpx">
+                                                <view class="day-top {{day.date&&day.date==selectMountDate&&mountCalendarDate[day.date]&&mountCalendarDate[day.date].extra.precastType===1&&calendarDes?'selected-btn-txt':'selected-txt'}}" wx:if="{{isMountCalendar&&mountCalendarDate[day.date]}}">
+                                                    <text class="day-top-percast" wx:if="{{calendarDes&&mountCalendarDate[day.date]&&mountCalendarDate[day.date].extra.precastType===1}}">{{calendarDes.bookingBtnTxt}}</text>
+                                                    <text class="day-item-status-gray" wx:elif="{{mountCalendarDate[day.date].disable}}">{{mountCalendarDate[day.date].extra.disableDesc||'已售馨'}}</text>
+                                                    <text class="day-item-status" wx:elif="{{mountCalendarDate[day.date].extra.priceStockDescShow>0}}">即将售罄</text>
+                                                    <text class="{{day.date==selectMountDate?'selected-text':''}}" wx:elif="{{day.date&&day.date==selectMountDate}}">已选</text>
+                                                </view>
+                                                <view class="day-top {{day.date&&day.date==selectMountDate?'selected-txt':''}}" wx:elif="{{!isMountCalendar}}">{{day.topTxt}}</view>
+                                            </view>
+                                            <text class="day-item {{day.disable||mountCalendarDate&&!mountCalendarDate[day.date]?'disable-color':''}} {{day.date==selectMountDate?'selected-txt':''}}">{{day.txt}}</text>
+                                            <text class="day-item-price {{mountCalendarDate[day.date].value!==''&&mountCalendarDate[day.date].value>=0&&!mountCalendarDate[day.date].disable?'':'hidden'}}">¥{{mountCalendarDate[day.date].value}}</text>
+                                        </view>
+                                        <view class="day-item-box {{day.date&&day.date==selectDate?'selected-day':''}} justify" wx:else>
+                                            <text class="day-item {{day.disable?'disable-color':''}} {{day.date==selectDate?'selected-txt':''}}" style="font-size: {{day.small?30:34}}rpx">{{day.txt}}</text>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </scroll-view>
+                </view>
+            </view>
+        </view>
+    </popup-pageContainer>
+</template>

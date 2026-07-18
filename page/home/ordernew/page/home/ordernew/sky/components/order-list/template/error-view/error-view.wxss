@@ -1,0 +1,35 @@
+.neterror {
+    align-items: center;
+    color: #9fa4b0;
+    display: flex;
+    flex-direction: column;
+    font-size: 28rpx;
+    font-weight: 500;
+    gap: 30rpx;
+    padding-bottom: 100rpx;
+    padding-top: 30rpx
+}
+
+.neterror .neterror-image {
+    height: 201rpx;
+    width: 200rpx
+}
+
+.neterror .neterror-label {
+    line-height: 28rpx;
+    margin-top: 10rpx
+}
+
+.neterror .reload-btn {
+    align-items: center;
+    background: #45cc6d;
+    border-radius: 8rpx;
+    color: #fff;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 400;
+    height: 79rpx;
+    justify-content: center;
+    margin-top: 20rpx;
+    width: 287rpx
+}

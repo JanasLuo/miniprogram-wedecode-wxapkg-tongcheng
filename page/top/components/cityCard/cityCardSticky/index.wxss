@@ -1,0 +1,107 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+.city-card-sticky {
+    align-items: center;
+    background: linear-gradient(270deg,#fdf4e4,#fdf9f1 65%),linear-gradient(270deg,#fcf1df 23%,#fcf6ea);
+    box-sizing: border-box;
+    display: flex;
+    height: 70rpx;
+    justify-content: space-between;
+    opacity: 0;
+    padding: 0 20rpx;
+    pointer-events: none;
+    transition: width .2s,height .2s,opacity .2s;
+    width: 100%
+}
+
+.city-card-sticky--list {
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 9
+}
+
+.city-card-sticky--detail-bar-visible {
+    height: 80rpx
+}
+
+.city-card-sticky--detail,.city-card-sticky--detail-bar-visible {
+    background: linear-gradient(270deg,#ffeccb,#fff6e5 79%),linear-gradient(270deg,#fcf1df,#fffaf1 79%),linear-gradient(270deg,#fcf1df 23%,#fcf6ea)
+}
+
+.city-card-sticky--detail {
+    border: 1.5rpx solid #f1e0c2;
+    border-radius: 16rpx;
+    box-shadow: 0 4px 16px 0 rgba(0,0,0,.14);
+    height: 90rpx;
+    margin: 0 auto;
+    width: calc(100% - 40rpx)
+}
+
+.city-card-sticky--visible {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.city-card-sticky__left {
+    align-items: center;
+    display: flex;
+    min-width: 0
+}
+
+.city-card-sticky__logo {
+    flex-shrink: 0;
+    height: 32rpx;
+    width: 62rpx
+}
+
+.city-card-sticky__price-wrap {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-weight: 500;
+    margin-left: 11rpx;
+    min-width: 0
+}
+
+.city-card-sticky__price {
+    color: #f30;
+    font-size: 30rpx
+}
+
+.city-card-sticky__unit {
+    color: #f30;
+    font-size: 26rpx
+}
+
+.city-card-sticky__name {
+    font-size: 26rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.city-card-sticky__btn {
+    align-items: center;
+    background: linear-gradient(90deg,#dba96c,#c8843b),linear-gradient(90deg,#d6ab77,#c1915e),linear-gradient(90deg,#ff8929,#ff3514);
+    border-radius: 30rpx;
+    color: #fff;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 42rpx;
+    justify-content: center;
+    margin-left: 12rpx;
+    padding: 0 14rpx
+}
+
+.city-card-sticky__btn--detail {
+    height: 54rpx
+}
+
+.city-card-sticky__btn-num {
+    font-size: 26rpx
+}

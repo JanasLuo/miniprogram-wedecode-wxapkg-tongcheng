@@ -1,0 +1,20 @@
+<view bindtap="close" class="mask" hidden="{{!isOpened}}"></view>
+<view animation="{{animationData}}" class="train-mask">
+    <view class="top-view">
+        <view class="top-box"></view>
+    </view>
+    <view class="item-wrap">
+        <view bindtap="selected" class="item {{selectedIndex==index&&clickSelect?'current-item':''}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{list}}" wx:key="{{item.CertNo}}">
+            <view class="pn-name">
+                <text class="name-text">{{item.LinkerName}}</text>
+            </view>
+            <view class="idcard weak">
+                <text class="left-text {{selectedIndex==index&&clickSelect?'selected':''}}">{{item.CertName}}</text>{{item.certNoHidden}}</view>
+            <view class="mobile weak">
+                <text class="left-text {{selectedIndex==index&&clickSelect?'selected':''}}">手机号</text>{{item.MobileHidden}}</view>
+            <view class="checked-icon" wx:if="{{selectedIndex==index}}"></view>
+            <view class="thin-border-bottom" wx:if="{{index<list.length-1}}"></view>
+        </view>
+    </view>
+    <view class="padder" wx:if="{{isIpx}}"></view>
+</view>

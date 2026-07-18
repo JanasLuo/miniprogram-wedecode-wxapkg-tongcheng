@@ -1,0 +1,9 @@
+<view class="product-label">
+    <view class="label anxinxuan" wx:if="{{brandConfig.isANXINXUAN}}"></view>
+    <view class="label tczy" wx:if="{{brandConfig.isTCZY}}"></view>
+    <view class="label tczx" wx:if="{{brandConfig.isTCZX}}">同程专线</view>
+    <view class="label tcff common" wx:if="{{brandConfig.isTCFF}}">同程非凡</view>
+    <view class="label tcyy common" wx:if="{{brandConfig.isTCYX}}">同程优选</view>
+    <view class="label sjt common" wx:if="{{brandConfig.isSJT}}">私家团</view>
+    <view class="label common {{item.isHL&&'label-hl'}}" wx:for="{{tags}}" wx:key="name">{{item.name}}</view>
+</view>

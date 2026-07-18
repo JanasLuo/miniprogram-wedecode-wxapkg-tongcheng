@@ -1,0 +1,3 @@
+<popup-base closeIcon safeArea scrollAuto titleBorder bind:close="close" destroyOnClose="{{false}}" heightFull="{{heightFull}}" id="popup-base" title="{{title}}" visible="{{visible}}">
+    <choice-list bind:select="select" formatter="{{formatter}}" id="choice-list" isCancel="{{isCancel}}" list="{{list}}" type="{{type}}" value="{{value}}"></choice-list>
+</popup-base>

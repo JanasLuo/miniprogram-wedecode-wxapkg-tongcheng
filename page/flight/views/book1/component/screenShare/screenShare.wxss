@@ -1,0 +1,49 @@
+@import "../../../page/flight/fcommon/styles/base.wxss";
+
+.screen-share {
+    background: rgba(0,0,0,.7);
+    border-radius: 8rpx;
+    bottom: 600rpx;
+    padding: 16rpx 12rpx;
+    position: fixed;
+    right: 16rpx;
+    z-index: 999999
+}
+
+.screen-share .close-btn {
+    background: url("https://file.40017.cn/assets/miniApp/book1/screen-close.png") no-repeat;
+    background-size: contain;
+    height: 48rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 48rpx
+}
+
+.screen-share .img {
+    border-radius: 8rpx;
+    height: 180rpx;
+    width: 180rpx
+}
+
+.screen-share .btn-con {
+    background: #666;
+    border-radius: 4rpx;
+    margin-top: 16rpx
+}
+
+.screen-share .btn-con.double {
+    padding: 16rpx 0
+}
+
+.screen-share .btn-con wx-button {
+    background: #999;
+    background: hsla(0,0%,60%,.49);
+    border-radius: 4rpx;
+    color: #fff;
+    font-size: 26rpx;
+    height: 53rpx;
+    justify-content: space-between;
+    padding: 0 16rpx;
+    width: 100%
+}

@@ -1,0 +1,249 @@
+.prize-page {
+    -webkit-box-orient: vertical;
+    box-sizing: border-box;
+    display: -webkit-box;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    padding-bottom: 160rpx;
+    position: relative
+}
+
+.top-content {
+    background: #fff;
+    display: -webkit-box;
+    padding-bottom: 10rpx;
+    padding-left: 36rpx;
+    padding-top: 10rpx
+}
+
+.top-notice {
+    -webkit-box-flex: 1;
+    color: #999;
+    font-size: 22rpx
+}
+
+.top-mileage {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    display: -webkit-box;
+    padding-right: 26rpx
+}
+
+.top-mileage>wx-view {
+    color: #666;
+    font-size: 26rpx;
+    font-weight: 700;
+    padding-right: 8rpx
+}
+
+.top-mileage>wx-image {
+    display: block;
+    height: 18rpx;
+    width: 12rpx
+}
+
+.top-cash {
+    color: #666;
+    font-size: 26rpx;
+    font-weight: 700;
+    padding-bottom: 10rpx;
+    padding-right: 26rpx;
+    padding-top: 30rpx
+}
+
+.prize-list {
+    background: #fff
+}
+
+.prize-item {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    border-bottom: 1rpx solid #e4e4e4;
+    display: -webkit-box;
+    height: 200rpx;
+    margin-left: 32rpx;
+    margin-right: 32rpx;
+    position: relative
+}
+
+.item-status {
+    height: 92rpx;
+    position: absolute;
+    right: -20rpx;
+    top: 0;
+    width: 116rpx;
+    z-index: 1
+}
+
+.item-status-txt {
+    color: #ff5d5d;
+    font-size: 28rpx;
+    height: 48rpx;
+    line-height: 48rpx;
+    text-align: center;
+    width: 128rpx
+}
+
+.prize-img {
+    display: block;
+    height: 140rpx;
+    object-fit: cover;
+    width: 194rpx
+}
+
+.prize-right {
+    -webkit-box-flex: 1;
+    height: 200rpx;
+    padding-left: 20rpx;
+    position: relative
+}
+
+.prize-tt {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    overflow: hidden;
+    padding-bottom: 12rpx;
+    padding-top: 42rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.prize-subtt {
+    padding-bottom: 8rpx;
+    width: 340rpx
+}
+
+.prize-subtt,.prize-time {
+    color: #666;
+    font-size: 22rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.prize-time {
+    bottom: 40rpx!important;
+    position: absolute;
+    width: 350rpx;
+    z-index: 1
+}
+
+.prize-btn {
+    background: linear-gradient(90deg,#d9be85,#e9d194);
+    border-radius: 24rpx;
+    color: #72573c;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 48rpx;
+    line-height: 48rpx;
+    text-align: center;
+    width: 128rpx
+}
+
+.prize-empty {
+    -webkit-box-orient: vertical;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    display: -webkit-box;
+    padding-top: 100rpx
+}
+
+.prize-empty-img {
+    display: block;
+    height: 220rpx;
+    width: 220rpx
+}
+
+.prize-empty-txt {
+    color: #666;
+    font-size: 30rpx;
+    text-align: center
+}
+
+.prize-empty-btn {
+    background: rgba(255,167,41,0);
+    border: 2rpx solid #c0a573;
+    border-radius: 16rpx;
+    color: #c0a573;
+    font-size: 30rpx;
+    font-weight: 700;
+    height: 70rpx;
+    line-height: 70rpx;
+    margin-top: 20rpx;
+    text-align: center;
+    width: 230rpx
+}
+
+.bottom-tab {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    background: #fff;
+    border: 1rpx solid #d6d6d6;
+    bottom: 0;
+    box-shadow: 0 -6rpx 16rpx 0rpx hsla(0,0%,5%,.06);
+    color: #22ba66;
+    display: -webkit-box;
+    font-size: 36rpx;
+    height: 120rpx;
+    position: fixed;
+    width: 750rpx;
+    z-index: 1
+}
+
+.bottom-tab-ix {
+    height: 140rpx;
+    padding-bottom: 20rpx
+}
+
+.bottom-tab>wx-image {
+    display: block;
+    height: 28rpx;
+    margin-right: 10rpx;
+    width: 28rpx
+}
+
+.dialog-tab {
+    background: rgba(0,0,0,.8);
+    padding-top: 88rpx;
+    top: 0;
+    z-index: 1000
+}
+
+.dialog-tab,.dialog-tab-list {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0
+}
+
+.dialog-tab-list {
+    background: #fff;
+    background-size: 100% auto;
+    padding-bottom: 140rpx;
+    padding-left: 40rpx;
+    padding-top: 40rpx;
+    z-index: 1001
+}
+
+.tab-item-light {
+    background: #f2fefa;
+    color: #06c584
+}
+
+.tab-item,.tab-item-light {
+    border-radius: 10rpx;
+    display: inline-block;
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin-bottom: 20rpx;
+    margin-right: 20rpx;
+    text-align: center;
+    width: 210rpx
+}
+
+.tab-item {
+    background: #f8f8f8;
+    color: #333
+}

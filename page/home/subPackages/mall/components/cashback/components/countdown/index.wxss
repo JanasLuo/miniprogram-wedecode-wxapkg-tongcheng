@@ -1,0 +1,21 @@
+@import "../../../../page/home/subPackages/mall/components/cashback/com.wxss";
+
+.countdown_box {
+    font-size: 20rpx;
+    line-height: 1;
+    position: absolute;
+    right: 30rpx;
+    text-align: center;
+    top: 36rpx
+}
+
+.countdown_num {
+    background: #ee4c01;
+    border-radius: 4rpx;
+    box-sizing: initial;
+    color: #fff;
+    flex: none;
+    margin: 0 6rpx;
+    min-width: 24rpx;
+    padding: 4rpx
+}

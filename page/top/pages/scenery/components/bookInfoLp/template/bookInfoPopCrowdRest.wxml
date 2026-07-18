@@ -1,0 +1,27 @@
+<template name="BookInfoPopCrowdRest">
+    <view class="bmBlock" wx:if="{{bookingNotes.crowdInfo&&bookingNotes.crowdInfo.crowdLimit&&bookingNotes.crowdInfo.crowdLimit.length}}">
+        <view class="bmTitle">人群限制</view>
+        <view class="bn-table-box">
+            <view class="bn-table">
+                <view class="bn-thead">
+                    <view class="bn-th">
+                        <view>人群<text wx:if="{{bookingNotes.crowdInfo.crowdLimit.length>1&&bookingNotes.crowdInfo.crowdNumType==1}}">(满足其一即可)</text>
+                        </view>
+                    </view>
+                    <view class="bn-th flex">
+                        <view>使用条件</view>
+                    </view>
+                </view>
+                <view class="bn-rows" wx:for="{{bookingNotes.crowdInfo.crowdLimit}}" wx:key="index">
+                    <view class="bn-th">
+                        <view class="bn-cols center">{{item.crowdTypeName}}<block wx:if="{{item.limitList.length>1}}">(满足其一即可)</block>
+                        </view>
+                    </view>
+                    <view class="bn-th flex" wx:if="{{item.limitList&&item.limitList.length}}">
+                        <view class="bn-cols {{subIndex==item.limitList.length-1?'':'bb'}}" wx:for="{{item.limitList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">{{subItem}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

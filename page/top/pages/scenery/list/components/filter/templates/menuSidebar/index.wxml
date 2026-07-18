@@ -1,0 +1,20 @@
+<template name="filter_menu_sidebar">
+    <scroll-view scrollY class="menu-sidebar" enhanced="{{true}}" showScrollbar="{{false}}" type="list">
+        <view class="menu-sidebar-content">
+            <view bind:tap="changeSectionIndex" class="sidebar-item {{(item.isAll&&!someSelected||!hideBadge&&item.selected)&&'sidebar-badge'}}" data-index="{{index}}" wx:for="{{list}}" wx:key="index">
+                <view class="sidebar-item-content flex-center-start">
+                    <view class="sidebar-item-name ellipsis {{index===activeIndex&&'sidebar-item-active'}}">{{item.name}}</view>
+                </view>
+            </view>
+            <view class="sidebar-virtual"></view>
+            <view class="sidebar-slider" style="transform: {{'translateY('+activeIndex*100+'%)'}}">
+                <view class="sidebar-slider-top">
+                    <view class="sidebar-slider-content"></view>
+                </view>
+                <view class="sidebar-slider-bottom">
+                    <view class="sidebar-slider-content"></view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</template>

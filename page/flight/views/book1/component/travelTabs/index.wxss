@@ -1,0 +1,115 @@
+@import "../../../page/flight/fcommon/styles/base.wxss";
+
+.care-mode .tab-item .name {
+    font-size: 32rpx
+}
+
+.care-mode .tab-item .price {
+    font-size: 24rpx
+}
+
+@import "../../../page/flight/views/book1/modules/kkfilter/template/kkfilter.wxss";
+
+.tabs_flow {
+    background: #fafafa;
+    height: 104rpx;
+    position: relative
+}
+
+.tabs_flow.top1 {
+    height: 188rpx
+}
+
+.tabs_flow.top2 {
+    height: 248rpx
+}
+
+.tabs {
+    background: 0 0;
+    bottom: 0;
+    color: #333;
+    height: 104rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 11
+}
+
+.tabs_flow.top1 .tabs {
+    height: 188rpx
+}
+
+.tabs_flow.top2 .tabs {
+    height: 248rpx
+}
+
+.tab-inner {
+    height: 104rpx
+}
+
+.tab-item {
+    flex: 1;
+    flex-direction: column;
+    font-size: 22rpx;
+    height: 100%;
+    position: relative
+}
+
+.tab-item.tab-check {
+    color: #06c584
+}
+
+.tab-item .name {
+    font-size: 26rpx;
+    font-weight: 600;
+    margin-bottom: 8rpx;
+    position: relative
+}
+
+.v-line {
+    background: linear-gradient(180deg,#efeff4,#d1d1d1,#efeff4);
+    height: 80rpx;
+    transform: scaleX(.5);
+    transform-origin: 0 0;
+    width: 2rpx
+}
+
+.tab-item .name .explain {
+    position: absolute;
+    right: -28rpx;
+    top: -2rpx
+}
+
+.item-bg {
+    background: #fff;
+    transition: left .3s ease-out;
+    z-index: -1
+}
+
+.item-bg,.item-bg::before {
+    bottom: 0;
+    position: absolute;
+    top: 0
+}
+
+.item-bg::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/tab-bg-left.png") no-repeat;
+    background-size: 72rpx 104rpx;
+    left: -72rpx
+}
+
+.item-bg::after,.item-bg::before {
+    content: " ";
+    width: 72rpx;
+    z-index: 10
+}
+
+.item-bg::after {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/tab-bg-right.png") no-repeat;
+    background-size: 72rpx 104rpx;
+    bottom: 0;
+    position: absolute;
+    right: -72rpx;
+    top: 0
+}

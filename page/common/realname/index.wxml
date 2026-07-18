@@ -1,0 +1,139 @@
+<author id="__PrivacyAuthorization"></author>
+<view class="main">
+    <view class="state0" wx:if="{{state==0}}">
+        <view class="header">
+            <image class="bticon" src="{{imgRoot}}realnaming.png"></image>
+            <text class="bindtip">一个身份证只能绑定一个同程账号</text>
+            <text class="bindinfo">我们将获取您的姓名、证件号用于认证，成功后您可快速完成酒店、火车票、机票预订，返现提取，企业认证等</text>
+        </view>
+        <view class="content">
+            <view class="idcard">
+                <input alwaysEmbed="{{true}}" bindinput="inputidcard" bindtap="clickidcard" class="idinput" disabled="{{lockidcardinput}}" maxlength="{{20}}" placeholder="请输入身份证号" placeholderStyle="color:#ccc;" type="idcard" value="{{idcardShow}}"></input>
+            </view>
+            <view class="realname">
+                <input alwaysEmbed="{{true}}" bindinput="inputralname" bindtap="clickuname" class="realnameiput" disabled="{{lockidcardinput}}" placeholder="请输入真实姓名" placeholderStyle="color:#ccc;" value="{{realName}}"></input>
+            </view>
+            <view class="servicetip {{shakeStatus?'service-debounce':''}}">
+                <label class="radio" for="checkif">
+                    <checkbox-group bindchange="checkchange">
+                        <checkbox id="checkif" value="agree"></checkbox>
+                    </checkbox-group>
+                    <text>同意</text>
+                    <text catchtap="gotoserviceProtocal" class="protocal">《实名授权协议》</text>
+                </label>
+            </view>
+            <button catchtap="gotorenzheng" class="renzheng {{isvalid&&'valid'}}" hoverClass="none" plain="{{true}}">
+                <text>认证</text>
+            </button>
+        </view>
+        <view class="gat-btn" wx:if="{{foreignAB}}">
+            <picker bindchange="bindNameChange" data-index="{{index}}" range="{{cerNameArr}}">
+                <label class="">港澳台及外籍人士认证</label>
+            </picker>
+        </view>
+    </view>
+    <view class="state1" wx:if="{{state==1}}">
+        <view class="state1-header">
+            <image class="state1-top-img" src="{{imgRoot}}icon_fail.png"></image>
+            <text class="state1-title">您当前输入的身份证信息已经与其他的微信号绑定，请上传您的身份证正面照片进行核验</text>
+        </view>
+        <text class="state1-notice">当前申请绑定的身份信息：</text>
+        <view class="statel-content">
+            <view class="state1-inputs" wx:if="{{!idcardShow2||!realname2}}">
+                <view class="idcard state1Id">
+                    <input alwaysEmbed="{{true}}" bindinput="inputidcard" bindtap="clickidcard" class="idinput" disabled="{{lockidcardinput}}" maxlength="{{20}}" placeholder="请输入身份证号" placeholderStyle="color:#ccc;" type="idcard" value="{{idcardShow}}"></input>
+                </view>
+                <view class="realname">
+                    <input alwaysEmbed="{{true}}" bindinput="inputralname" bindtap="clickuname" class="realnameiput" disabled="{{lockidcardinput}}" placeholder="请输入真实姓名" placeholderStyle="color:#ccc;" value="{{realName}}"></input>
+                </view>
+            </view>
+            <view class="state1-inputs" wx:if="{{idcardShow2&&realname2}}">
+                <view class="statel-idcard">
+                    <text class="statel-tt">身份证号</text>
+                    <text>{{idcardShow2}}</text>
+                </view>
+                <view class="statel-realname">
+                    <text class="statel-tt">姓名</text>
+                    <text>{{realname2}}</text>
+                </view>
+            </view>
+            <view class="servicetip">
+                <label for="checkif">
+                    <checkbox-group bindchange="checkchange">
+                        <checkbox id="checkif" value="agree"></checkbox>
+                    </checkbox-group>
+                    <text>同意</text>
+                    <text catchtap="gotoserviceProtocal" class="protocal">《同程旅行服务条款》</text>
+                </label>
+            </view>
+            <button catchtap="toTakePhoto" class="renzheng {{isvalid&&'valid'}}" hoverClass="none" plain="{{true}}">
+                <text>上传身份证</text>
+            </button>
+            <id-identify bindsuccess="onIdentifySuccess" show="{{show}}"></id-identify>
+        </view>
+    </view>
+    <view class="state2" wx:if="{{state==2}}">
+        <view class="header yheader">
+            <image class="bticon" src="{{imgRoot}}renzhengsuccess.png"></image>
+            <text class="bindtip mtitle">已认证</text>
+            <text class="bindtip" wx:if="{{realInfo.idType==1}}">一个身份证只能绑定一个同程账号，如需修改实名，您按照页面操作，若有问题可致电4007777777咨询（或选择“会员账户”在线客服咨询）</text>
+            <text class="bindtip" wx:else>使用您的姓名、证件号进行实名认证，您在平台上 可快速完成酒店、火车票、机票预订，返现提取等</text>
+        </view>
+        <view class="content" wx:if="{{realInfo.idType==1}}">
+            <view class="idcard uit">
+                <text class="tt">身份证号</text>
+                <text>{{realInfo.idNumber}}</text>
+            </view>
+            <view class="realname uit">
+                <text class="tt">姓名</text>
+                <text>{{realInfo.name}}</text>
+            </view>
+        </view>
+        <view class="content" wx:else>
+            <view class="idcard uit">
+                <text class="tt">认证姓名</text>
+                <text>{{realInfo.nameMing}} {{realInfo.nameXin}}</text>
+            </view>
+            <view class="realname uit">
+                <text class="tt">证件类型</text>
+                <text>{{realInfo.idName}}</text>
+            </view>
+            <view class="realname uit">
+                <text class="tt">证件号码</text>
+                <text>{{realInfo.idNumber}}</text>
+            </view>
+        </view>
+        <view bindtap="showDialog" class="bottom-relax">解除实名绑定</view>
+    </view>
+    <view class="state2 state3" wx:if="{{state==3}}">
+        <view class="header yheader">
+            <image class="bticon" src="{{imgRoot}}realnaming.png"></image>
+            <text class="bindtip mtitle">实名认证审核中</text>
+            <text class="bindtip">您的信息提交成功，我们会在3-7个工作日内审核完成，请耐心等待。</text>
+        </view>
+        <view class="content">
+            <view class="idcard uit">
+                <text class="tt">认证姓名</text>
+                <text>{{realInfo.nameMing}} {{realInfo.nameXin}}</text>
+            </view>
+            <view class="realname uit">
+                <text class="tt">证件类型</text>
+                <text>{{realInfo.idName}}</text>
+            </view>
+            <view class="realname uit">
+                <text class="tt">证件号码</text>
+                <text>{{realInfo.idNumber}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="dialog" wx:if="{{showRelase}}">
+        <view class="dialog-one">
+            <view class="dg-title">温馨提示</view>
+            <view class="dg-subTitle">实名认证后，可享受账户安全保障，您确定要解绑吗？</view>
+            <view class="dg-btns">
+                <view bindtap="cancel" class="dg-btn-left">取消</view>
+                <view bindtap="toRelase" class="dg-btn-right">确定解绑</view>
+            </view>
+        </view>
+    </view>
+</view>

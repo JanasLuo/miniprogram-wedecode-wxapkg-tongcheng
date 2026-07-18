@@ -1,0 +1,86 @@
+.entrance-wrap {
+    border-radius: 24rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 24rpx
+}
+
+.entrance-item {
+    align-items: center;
+    display: flex;
+    flex: 0 0 14.666%;
+    flex-direction: column;
+    justify-content: center;
+    position: relative
+}
+
+.icon-wrap {
+    height: 80rpx;
+    position: relative;
+    width: 80rpx
+}
+
+.icon-wrap .icon {
+    height: 100%;
+    width: 100%
+}
+
+.icon-wrap .tip {
+    flex: none;
+    position: absolute;
+    right: -20rpx;
+    top: -16rpx;
+    z-index: 1
+}
+
+.icon-wrap .tip.tip-1 {
+    right: -4rpx
+}
+
+.icon-wrap .tip.tip-1 .tip-text {
+    height: 28rpx;
+    min-width: auto;
+    padding: 0;
+    width: 28rpx
+}
+
+.tip-box {
+    display: flex;
+    position: relative
+}
+
+.tip-text {
+    align-items: center;
+    background: #fe5102;
+    border: 2rpx solid #fff;
+    border-radius: 20rpx;
+    color: #fff;
+    display: flex;
+    flex: none;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 30rpx;
+    justify-content: center;
+    min-width: 40rpx;
+    padding: 0 8rpx
+}
+
+.tip-icon {
+    bottom: -6rpx;
+    height: 8rpx;
+    position: absolute;
+    right: 32rpx;
+    width: 14rpx;
+    z-index: 1
+}
+
+.name {
+    color: #222;
+    font-size: 26rpx;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}

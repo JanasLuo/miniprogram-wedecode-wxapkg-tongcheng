@@ -1,0 +1,334 @@
+.iphone-placeholder {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.popup-mask {
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity .2s linear;
+    z-index: 100
+}
+
+.popup-tips {
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    -webkit-transform: translate3d(-50%,-50%,0);
+    transform: translate3d(-50%,-50%,0);
+    z-index: 101
+}
+
+.popup-mask-box {
+    backface-visibility: hidden;
+    background: #f1f4f9;
+    border-radius: 30rpx 30rpx 0 0;
+    left: 0;
+    max-height: 100%;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    z-index: 100
+}
+
+.before-slot {
+    background: 0 0;
+    border-radius: 0
+}
+
+.popup-mask-bottom {
+    bottom: 0;
+    -webkit-transform: translate3d(0,100%,0);
+    transform: translate3d(0,100%,0)
+}
+
+.popup-mask-center {
+    border-radius: 30rpx;
+    left: 50%;
+    right: inherit;
+    top: 50%;
+    -webkit-transform: translate3d(-50%,-50%,0);
+    transform: translate3d(-50%,-50%,0);
+    width: 200px
+}
+
+.popup-mask-box .content-box {
+    background: #f1f4f9;
+    border-radius: 30rpx 30rpx 0 0
+}
+
+.popup-mask-box .content-box,.popup-mask-box .popup-page {
+    height: 100%;
+    overflow: hidden;
+    position: relative
+}
+
+.popup-mask-box .popup-body.bg-fff {
+    background-color: #fff!important
+}
+
+.scroll-content {
+    height: 100%;
+    position: relative
+}
+
+.scroll-content .take-place {
+    margin-top: -1px;
+    padding-top: 1px
+}
+
+.scroll-content-box {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.popup-mask-box .popup-footer,.popup-mask-box .popup-footers {
+    background: #fff;
+    box-shadow: 0 0 58rpx 0 hsla(0,0%,61%,.18);
+    padding: 20rpx 35rpx;
+    position: relative
+}
+
+.popup-mask-box .popup-footers {
+    padding: 20rpx 40rpx
+}
+
+.popup-mask-box .popup-btn {
+    background: #0dd66c;
+    border-radius: 72rpx;
+    color: #fff;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 72rpx;
+    line-height: 72rpx;
+    margin-bottom: 20rpx;
+    text-align: center
+}
+
+.popup-mask-box .popup-btn.first-btn {
+    background: #fff;
+    color: #666;
+    font-weight: 400
+}
+
+.popup-mask-box .popup-btn:not(:first-child) {
+    margin-left: 50rpx
+}
+
+.thin-border-all:before {
+    border-radius: 84rpx
+}
+
+.close {
+    height: 98rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 88rpx;
+    z-index: 10
+}
+
+.icon-cross {
+    height: 28rpx;
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
+    width: 28rpx
+}
+
+.icon-cross,.icon-cross:before {
+    left: 50%;
+    position: absolute;
+    top: 50%
+}
+
+.icon-cross:before {
+    background: #d3d3d3;
+    border-radius: 2rpx;
+    content: "";
+    height: 40rpx;
+    -webkit-transform: translate(-50%,-50%) rotate(45deg);
+    transform: translate(-50%,-50%) rotate(45deg);
+    width: 4rpx
+}
+
+.icon-cross.white:before {
+    background: #fff
+}
+
+.icon-cross:after {
+    background: #d3d3d3;
+    border-radius: 2rpx;
+    content: "";
+    height: 40rpx;
+    position: absolute;
+    right: 50%;
+    top: 50%;
+    -webkit-transform: translate(50%,-50%) rotate(-45deg);
+    transform: translate(50%,-50%) rotate(-45deg);
+    width: 4rpx
+}
+
+.icon-cross.white:after {
+    background: #fff
+}
+
+.close2 {
+    position: absolute;
+    right: 20rpx;
+    top: -111rpx;
+    z-index: 10
+}
+
+.close2,.icon-cross2 {
+    height: 114rpx;
+    width: 80rpx
+}
+
+.icon-cross2 {
+    display: block
+}
+
+.header {
+    background: #fff;
+    color: #333;
+    font-size: 32rpx;
+    line-height: 1
+}
+
+.header .header-title {
+    padding: 35rpx 0 35rpx 30rpx
+}
+
+.blod {
+    font-weight: 700
+}
+
+.header .header-subtitle {
+    font-size: 28rpx;
+    padding-top: 20rpx
+}
+
+.tips {
+    background: #fefced;
+    color: #f76a23;
+    font-size: 24rpx
+}
+
+.agreement,.tips {
+    padding: 20rpx 30rpx
+}
+
+.agreement {
+    align-items: center;
+    background: #fff;
+    color: #bd5705;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: flex-start
+}
+
+.agreement .checkbox {
+    background-image: url("https://file.40017.cn/img140017cnproduct/cn/s/2022/0518/icon_checkbox_off.png");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    display: block;
+    height: 36rpx;
+    margin-right: 8rpx;
+    width: 36rpx
+}
+
+.agreement .checkbox.checked {
+    background-image: url("https://file.40017.cn/img140017cnproduct/cn/s/2022/0518/icon_checkbox_on.png")
+}
+
+.no-action {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 9999
+}
+
+.flex {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.flex-column {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 100%
+}
+
+.flex1 {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1
+}
+
+.thin-border-all,.thin-border-bottom {
+    position: relative
+}
+
+.thin-border-all:before,.thin-border-bottom:before {
+    border: 0 solid #eaeaea;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    content: "";
+    position: absolute;
+    z-index: 1
+}
+
+.thin-border-all:before {
+    left: 0;
+    top: 0;
+    -webkit-transform-origin: left top;
+    transform-origin: left top
+}
+
+.thin-border-bottom:before {
+    bottom: 0;
+    left: 0;
+    -webkit-transform-origin: left bottom;
+    transform-origin: left bottom
+}
+
+.thin-border-all:before {
+    height: 200%;
+    -webkit-transform: scale(.5);
+    transform: scale(.5);
+    width: 200%
+}
+
+.thin-border-bottom:before {
+    height: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    width: 100%
+}
+
+.thin-border-all:before {
+    border-width: 1px
+}
+
+.thin-border-bottom:before {
+    border-bottom-width: 1px
+}
+
+.thin-border-all {
+    position: relative;
+    z-index: 1
+}

@@ -1,0 +1,23 @@
+<view class="cert-list {{loveCare&&'love-care'}}" wx:if="{{addedCertList&&addedCertList.length>0}}">
+    <view class="cl-item" data-id="{{cert.id}}" wx:for="{{addedCertList}}" wx:for-index="cidx" wx:for-item="cert" wx:key="id">
+        <view class="{{(ipt.content.picker.show&&cert.isExpiredDate||certNoTips)&&'add-tips'}}" wx:if="{{cidx===0}}" wx:for="{{cert.cliIpt}}" wx:for-item="ipt" wx:key="index">
+            <div class="cli-ipt flex-y-center thin-border-top">
+                <view class="cli-label flex-y-center">{{ipt.lebel}}</view>
+                <view animation="{{ipt.content.input.show?backEditAni:''}}" class="cli-content flex1 flex-y-center">
+                    <block wx:if="{{ipt.content.input.show}}">
+                        <input alwaysEmbed="{{!0}}" bindblur="certNoBlur" bindfocus="certNoFocus" bindinput="certNoChange" class="{{cert.disabled&&'unabel-edit'}} input-val mar-t-4 card-input" data-id="{{cert.id}}" data-realId="{{cert.realId}}" disabled="{{cert.disabled}}" maxlength="{{cert.id==='1'?20:ipt.content.input.maxlength||-1}}" placeholder="{{selectedPassType.id==='2'?'身份证/户口本上的证件号':'与乘客证件号码一致'}}" placeholderClass="holder-style" type="{{cert.id==='1'?'idcard':'text'}}" value="{{cert.id==='1'?cert.formatCertNo:cert.newCerNo?cert.newCerNo:cert.certNo}}"></input>
+                        <view catch:tap="clearCertNo" class="clear-icon" data-realId="{{cert.realId}}" hidden="{{cert.hiddenClear}}"></view>
+                    </block>
+                    <view bindtap="opTcPickerVpDate" class="{{cert.disabled&&'unabel-edit'}} picker-val picker" data-disabled="{{cert.disabled}}" data-realId="{{cert.realId}}" data-tcpId="{{'tcpVpdate'+cert.realId}}" wx:elif="{{ipt.content.picker.show}}">
+                        <tc-picker bindchange="vpateChange" defaultDay="2" end="{{endDate}}" id="{{'tcpVpdate'+cert.realId}}" model="date" start="{{startDate}}" tips="{{tips}}" value="{{cert.vpdate}}" wx:if="{{refreshVisible}}"></tc-picker>
+                        <block wx:if="{{cert.vpdate}}">{{cert.vpdate}}</block>
+                        <text class="holder-style" wx:else>{{ipt.content.picker.holder}}</text>
+                    </view>
+                    <view class="arrow icon-1th icon-arrow-rigth" wx:if="{{ipt.content.showArrow}}"></view>
+                    <view class="tips" wx:if="{{ipt.content.picker.show&&cert.isExpiredDate}}">证件已过有效期，请更改</view>
+                    <view class="tips" wx:elif="{{ipt.content.input.show&&certNoTips}}">{{certNoTips}}</view>
+                </view>
+            </div>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,81 @@
+@import "../../../page/home/ordernew/trip/card/template/general.wxss";
+
+.other-card {
+    padding-bottom: 4rpx
+}
+
+.card-wrap {
+    border-radius: 16rpx
+}
+
+.ticket-info {
+    margin-top: -90rpx;
+    padding-bottom: 30rpx;
+    padding-top: 22rpx
+}
+
+.ticket-icon {
+    height: 60rpx;
+    margin-right: 10rpx;
+    width: 60rpx
+}
+
+.hotels {
+    align-items: center;
+    margin-top: 10rpx;
+    padding-bottom: 29rpx
+}
+
+.hotels,.part-padding {
+    display: flex
+}
+
+.dec-left {
+    flex-grow: 1;
+    width: 50%
+}
+
+.noFlex {
+    align-items: flex-start
+}
+
+.ticket-state {
+    align-self: stretch
+}
+
+.dec-right {
+    background: url("https://pic5.40017.cn/04/001/30/2a/rBTJU113bc2AOFTlAABdTZqSHjE463.png") 50% no-repeat;
+    background-size: 160rpx 160rpx;
+    border-radius: 16rpx;
+    height: 160rpx;
+    width: 160rpx
+}
+
+.yc-img {
+    background-size: 120rpx 160rpx;
+    width: 120rpx
+}
+
+.desc-tip {
+    line-height: 36rpx;
+    margin-right: 30rpx
+}
+
+.desc-tip+.desc-tip {
+    margin-top: 10rpx
+}
+
+.dec-title {
+    line-height: 48rpx;
+    margin: 0 30rpx 20rpx
+}
+
+.dec-title-yc {
+    line-height: 48rpx;
+    margin: 0 30rpx 20rpx 0
+}
+
+.project-tag {
+    height: 60rpx;
+    width: 60rpx
+}

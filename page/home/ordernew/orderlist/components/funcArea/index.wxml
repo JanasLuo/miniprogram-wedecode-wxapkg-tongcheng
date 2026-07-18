@@ -1,0 +1,87 @@
+<view class="entrance-warp flexDis safeMargin" style="bottom:{{bottomEnter}}rpx" wx:if="{{isShowEnter}}">
+    <view bindtap="openSortBox" class="entrance-left" style="position:relative">
+        <view class="ent-imgcon">
+            <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/last-order-on.png" wx:if="{{sortType=='order'}}"></image>
+            <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/last-travel-on.png" wx:if="{{sortType=='travel'}}"></image>
+        </view>
+        <view style="display:block">{{sortText}}<text class="sortDirect">{{sortDirect}}</text>
+        </view>
+    </view>
+    <view bindtap="openMore" class="entrance-right" style="position:relative">
+        <view class="ent-imgcon">
+            <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/more-func.png"></image>
+        </view>
+        <view class="{{showRedPoint?'redPoint':''}}" style="display:block">更多功能</view>
+    </view>
+</view>
+<view catchtouchmove="false" class="sortBox" wx:if="{{isShowSort}}">
+    <view catchtap="closeSortBox" class="sortBox-mask"></view>
+    <view class="sortBox-main safeMargin" style="bottom:{{bottomSort}}rpx">
+        <view class="sortBox-header">
+            <view class="sortBox-title">订单排序</view>
+            <view bindtap="closeSortBox" class="sqarea" style="width:45px">
+                <view class="sqtxt">收起</view>
+                <image class="arrow-down" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/arrow-down.png"></image>
+            </view>
+        </view>
+        <view class="sortBox-body">
+            <view bindtap="orderSort" class="sort-radius {{sortType=='order'?'sort-on':'sort-out'}}" data-sortType="order">
+                <view class="sqarea">
+                    <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/last-order-on.png" wx:if="{{sortType=='order'}}"></image>
+                    <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/last-order-out.png" wx:if="{{sortType=='travel'}}"></image>
+                </view>
+                <view>预订<text class="sortDirect">(近-远)</text>
+                </view>
+            </view>
+            <view bindtap="travelSort" class="sort-radius {{sortType=='travel'?'sort-on':'sort-out'}}" data-sortType="travel">
+                <view class="sqarea">
+                    <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/last-travel-on.png" wx:if="{{sortType=='travel'}}"></image>
+                    <image class="sort-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/last-travel-out.png" wx:if="{{sortType=='order'}}"></image>
+                </view>
+                <view>出发<text class="sortDirect">(晚-早)</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view catchtouchmove="false" class="sortBox" style="z-index:200" wx:if="{{isShowMore}}">
+    <view catchtap="closeMoreCatch" class="sortBox-mask"></view>
+    <view class="more-main safeMargin" style="bottom:{{bottomMore}}rpx">
+        <view class="sortBox-header">
+            <view class="sortBox-title">高级功能</view>
+            <view bindtap="closeMoreBtn" class="shouqi">
+                <view class="sqtxt">收起</view>
+                <image class="arrow-down" src="https://file.40017.cn/tcservice/wxapp/xcx/order/funcarea/arrow-down.png"></image>
+            </view>
+        </view>
+        <scroll-view scrollY catchscroll="stopScroll" class="scorllMore" id="scrollBox">
+            <view bindtap="addDesktop" class="addDesktop" wx:if="{{desktopShow}}">
+                <image src="{{showRedPoint?iconFirstUrl:iconSecondUrl}}"></image>
+            </view>
+            <view class="heightFunc">
+                <view bindtap="featureFn" class="heightItem" data-feature="{{item}}" wx:for="{{advanceFeatures}}" wx:key="id">
+                    <image class="sort-icon" src="{{item.iconUrl}}"></image>
+                    <text class="heighttxt">{{item.title}}</text>
+                </view>
+            </view>
+            <view class="sortBox-header">
+                <view class="sortBox-title">全部分类</view>
+                <view style="font-size:12px">上滑查看更多分类</view>
+            </view>
+            <view style="height:300px;  display:block">
+                <view class="ul">
+                    <view bindtap="filtrateFn" class="li" data-classify="{{item}}" wx:for="{{productIds}}" wx:key="ID">
+                        <view class="filter-left" style="width:45%">
+                            <image class="filter-icon" lazyLoad="true" src="{{'https:'+item.Icon}}"></image>
+                            <view class="filter-title">{{item.Name}}</view>
+                        </view>
+                        <view style="width:50%">
+                            <view class="filter-content" wx:if="{{!!item.Desc}}">{{item.Desc}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>
+<page-container bindbeforeleave="conLeave" overlayStyle="{{overlayStyle}}" show="{{isShowPgCon&&(isShowSort||isShowMore)}}" zIndex="{{88}}"></page-container>

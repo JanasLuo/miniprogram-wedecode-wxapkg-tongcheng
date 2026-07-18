@@ -1,0 +1,8 @@
+<view class="fd-in-a" style="{{autoHeight?'padding-top: 4rpx;':''}}{{inputStyle}}">
+    <textarea autoHeight="{{autoHeight}}" bind:blur="onBlur" bind:change="onChange" bind:focus="onFocus" bind:input="onInput" confirmType="{{confirmType}}" disabled="{{disabled}}" focus="{{focus}}" id="textarea" maxlength="{{maxlength}}" value="{{display}}" password="{{password}}" placeholder="{{placeholder}}" placeholderStyle="{{placeholderStyle}}" type="{{type}}" wx:if="{{autoHeight}}"></textarea>
+    <input bind:blur="onBlur" bind:change="onChange" bind:focus="onFocus" bind:input="onInput" confirmType="{{confirmType}}" disabled="{{disabled}}" focus="{{focus}}" id="input" maxlength="{{maxlength}}" value="{{display}}" password="{{password}}" placeholder="{{placeholder}}" placeholderStyle="{{placeholderStyle}}" type="{{type}}" wx:else></input>
+    <view bind:tap="onClear">
+        <fd-icon class="fd-in-b" extendStyle="font-size: 24rpx;color: #ccc;" name="clear" wx:if="{{clear&&value&&focus}}"></fd-icon>
+        <slot wx:elif="{{value&&focus}}"></slot>
+    </view>
+</view>

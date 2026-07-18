@@ -1,0 +1,76 @@
+@import "../../../../page/home/subPackages/mall/components/cashback/com.wxss";
+
+.layer {
+    background-color: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 100
+}
+
+.box,.layer {
+    position: fixed
+}
+
+.box {
+    left: 50%;
+    max-width: 750px;
+    overflow: hidden;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 100%;
+    z-index: 101
+}
+
+.hint_icon {
+    left: 0;
+    position: absolute;
+    top: 30rpx;
+    transform: translate3d(0,0,0);
+    transition: .5s;
+    width: 150rpx;
+    z-index: 5
+}
+
+.hint_icon_hide {
+    transform: translate3d(-160rpx,0,0)
+}
+
+.hint_bg {
+    display: block;
+    height: 316rpx;
+    position: relative;
+    transform: translate3d(0,0,0);
+    transition: .6s;
+    width: 100%
+}
+
+.hint_bg_hide {
+    transform: translate3d(101%,-60rpx,0)
+}
+
+.title {
+    bottom: 0;
+    left: 0;
+    opacity: 1;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate3d(0,0,0);
+    transition: 1s
+}
+
+.title_txt {
+    color: #fff;
+    font-size: 44rpx;
+    font-weight: 700;
+    padding-left: 40rpx;
+    transform: skewX(-10deg) rotate(-7deg);
+    transform-origin: center center
+}
+
+.title_hide {
+    opacity: 0
+}

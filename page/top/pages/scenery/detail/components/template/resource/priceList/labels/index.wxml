@@ -1,0 +1,13 @@
+<view class="priceListItemLabels" wx:if="{{labelList.length}}">
+    <view bindtap="openBookInfoPop" class="clabel" data-track="{{({resourceItem:resourceItem,productItem:productItem,policyIndex:policyIndex,resourceIndex:resourceIndex,policyInfo:policyInfo,clickType:'须知'})}}" mark:trackId="{{100148}}" wx:for="{{labelList}}" wx:key="index">
+        <eventTrack trackData="{{[ 100147,{resourceItem:resourceItem,productItem:productItem,policyIndex:policyIndex,resourceIndex:resourceIndex,policyInfo:policyInfo} ]}}" wx:if="{{item.label==='购买须知'}}">
+            <text class="clabel-text">{{item.label}}</text>
+        </eventTrack>
+        <block wx:else>
+            <image class="labels-icon" src="{{item.icon}}" wx:if="{{item.icon}}"></image>
+            <text class="clabel-text" style="{{item.hignLight&&'color: #4247b3;'}}" wx:else>{{item.label}}</text>
+        </block>
+        <view class="labels-line" style="margin-right:{{item.hasMr?'40rpx':'0'}}" wx:if="{{index!==labelList.length-1}}"></view>
+        <image class="labels-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_arrow_grey.png" wx:else></image>
+    </view>
+</view>

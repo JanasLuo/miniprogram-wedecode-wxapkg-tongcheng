@@ -1,0 +1,256 @@
+<view class="realshot">
+    <view class="page-loading" wx:if="{{loading}}">加载中...</view>
+    <realshot-empty bind:retry="onRetry" desc="{{'请稍后再来看看吧~'}}" title="{{'暂无数据'}}" wx:elif="{{showEmpty}}"></realshot-empty>
+    <view wx:else>
+        <view class="rs-header">
+            <view bindtap="onMileageClick" class="rs-value">
+                <text class="rs-name">里程积分：</text>
+                <text class="rs-count">{{mileageBalance}}</text>
+                <text class="rs-dis">（价值{{mileageBalanceAmount}}元）</text>
+            </view>
+            <view bindtap="onContact" class="contact" wx:if="{{showContact}}">查看规则</view>
+            <view class="btm-cell">
+                <image src="https://pic5.40017.cn/i/ori/1O2Mnirq1j2.png"></image>
+            </view>
+        </view>
+        <view class="rs-today">
+            <view class="rs-today-header">
+                <view class="rs-today-income">
+                    <text class="rs-income-label">累计收益：</text>
+                    <text class="rs-income-value">{{totalMileageIncome}}</text>
+                    <text class="rs-income-unit">里程</text>
+                    <text class="rs-income-hint">（今日预计可得{{todayEstimatedMileage}}里程）</text>
+                </view>
+                <view bindtap="onOpenHistory" class="rs-record">观看记录<image src="https://pic5.40017.cn/i/ori/1MeiLzYDDag.png"></image>
+                </view>
+            </view>
+            <view class="rs-today-body" wx:if="{{isShowSign}}">
+                <view class="rs-task-card rs-task-login">
+                    <view class="rs-task-title">每日登录短剧</view>
+                    <view class="rs-task-coins">
+                        <view class="rs-coin-icon">
+                            <image src="https://pic5.40017.cn/i/ori/1Ogsgr0TrzO.png"></image>
+                        </view>
+                        <text class="rs-coin-value">+{{visitMileageCount}}里程</text>
+                    </view>
+                    <view bindtap="getVisitReward" class="rs-task-btn {{RecVisitReward?'rs-task-btn-disabled':''}}">{{RecVisitReward?'已领取':'领取'}}</view>
+                </view>
+                <view class="rs-task-card rs-task-watch">
+                    <view class="rs-task-title expose">额外奖励</view>
+                    <view class="rs-task-desc-container">
+                        <text class="rs-task-desc" wx:if="{{visitCalendar&&visitCalendar.isTodayQualified===1}}">今日已完成</text>
+                        <swiper autoplay="{{true}}" bindchange="onDescSwiperChange" circular="{{true}}" class="rs-task-desc-swiper" duration="{{500}}" interval="{{2000}}" vertical="{{true}}" wx:elif="{{visitCalendar&&visitCalendar.todayWatchMinutes>0}}">
+                            <swiper-item>
+                                <text class="rs-task-desc">每天观看{{visitCalendar.dailyWatchMinutes}}分钟</text>
+                            </swiper-item>
+                            <swiper-item>
+                                <text class="rs-task-desc">已观看{{visitCalendar.todayWatchMinutes}}分钟</text>
+                            </swiper-item>
+                        </swiper>
+                        <text class="rs-task-desc" wx:else>每天观看{{visitCalendar.dailyWatchMinutes}}分钟</text>
+                    </view>
+                    <view class="rs-task-progress">
+                        <view class="rs-progress-row">
+                            <view class="rs-progress-bar">
+                                <view class="rs-progress-fill" style="width: {{upperProgress+'%'}}"></view>
+                            </view>
+                            <view class="rs-progress-items">
+                                <view class="rs-progress-item" wx:for="{{signDaysUpper}}" wx:key="day">
+                                    <view class="rs-dot {{item.isActive?'rs-dot-active':''}}"></view>
+                                    <text class="{{item.isActive?'rs-text-active':''}}">第{{item.day}}天</text>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="rs-progress-row">
+                            <view class="rs-progress-bar rs-progress-bar-bottom">
+                                <view class="rs-progress-fill" style="width: {{lowerProgress+'%'}}"></view>
+                            </view>
+                            <view class="rs-progress-items">
+                                <view class="rs-progress-item" wx:for="{{signDaysLower}}" wx:key="day">
+                                    <view class="rs-dot {{item.isActive?'rs-dot-active':''}}"></view>
+                                    <text class="{{item.isActive?'rs-text-active':''}}">第{{item.day}}天</text>
+                                </view>
+                                <view class="rs-progress-item rs-progress-item-reward">
+                                    <view bindtap="recConsecutiveSign" class="rs-task-reward {{visitCalendar&&visitCalendar.canClaim===1&&!visitCalendar.cycleClaimed?'rs-task-reward-active':''}} {{isSignRewardClaimed?'rs-task-reward-claimed':''}}">
+                                        <text wx:if="{{visitCalendar.cycleClaimed}}">已领取</text>
+                                        <text wx:elif="{{visitCalendar&&visitCalendar.canClaim===1&&!visitCalendar.cycleClaimed}}">立即领取</text>
+                                        <text wx:else>+{{visitCalendar?visitCalendar.rewardMileage:100}}</text>
+                                        <image src="https://pic5.40017.cn/i/ori/1O353S9boNa.png" wx:if="{{!visitCalendar.cycleClaimed&&!(visitCalendar&&visitCalendar.canClaim===1)}}"></image>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="rs-today-sign" wx:if="{{!isShowSign}}">
+                <view class="today-sign-cell">
+                    <view class="rs-coin-icon">
+                        <image src="https://pic5.40017.cn/i/ori/1O34MwROwrS.png"></image>
+                    </view>
+                    <view class="sign-cell-title">每日登录短剧+{{visitMileageCount}}里程</view>
+                    <view bindtap="getVisitReward" class="rs-task-btn {{RecVisitReward?'rs-task-btn-disabled':''}}">{{RecVisitReward?'已领取':'领取'}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="rs-rank" wx:if="{{abTestVersion!='A'}}">
+            <view class="rank-list-title">
+                <view class="rank-award">
+                    <image src="https://pic5.40017.cn/i/ori/1MoouOm4skU.png"></image>热播榜</view>
+                <view bindtap="onFullRank" class="rank-more">完整榜单<image src="https://pic5.40017.cn/i/ori/1MeiLzYDDag.png"></image>
+                </view>
+            </view>
+            <view class="rank-list">
+                <view bindtap="onRankImageTap" class="rank-left">
+                    <view class="rankbImage">
+                        <view class="rankb-tag-wrap">
+                            <view class="rankb-tag">{{rankImageIndex+1}}</view>
+                        </view>
+                        <image lazyLoad binderror="onRankImageError" data-index="{{rankImageIndex}}" src="{{currentRankImage}}"></image>
+                    </view>
+                </view>
+                <view class="rank-right">
+                    <view bindtap="onRankTap" bindtouchcancel="onRankTouchEnd" bindtouchend="onRankTouchEnd" bindtouchstart="onRankTouchStart" class="rank-body {{rankImageIndex==index?'rank-body-active':''}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{rankList1}}" wx:key="dramaId">
+                        <view class="rank-body-cell">
+                            <view class="rank-cell-left">
+                                <image lazyLoad binderror="onCoverError" data-index="{{index}}" src="{{item.coverUrl||defaultCover}}"></image>
+                                <view class="rank-tags">{{item.rank}}</view>
+                            </view>
+                            <view class="rank-cell-right">
+                                <view class="rank-cell-name">{{item.dramaName}}</view>
+                                <view class="rank-cell-subtitle">全{{item.mediaCount}}集 {{item.theme}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <hot-realshot bind:error="onSkitError" bind:exposeSkit="onExposeSkit" bind:loaded="onLoaded" bind:tapSkit="onTapSkit" id="hot-realshot" skitParams="{{skitParams}}" wxrefid="{{wxrefid}}" wx:if="{{abTestVersion!='A'}}"></hot-realshot>
+        <view class="rs-tab-section" wx:if="{{abTestVersion==='A'&&hotDramaSuccess}}">
+            <view class="rs-tab-header {{isTabFixed?'rs-tab-fixed':''}}">
+                <view bindtap="onTabChange" class="rs-tab-item {{currentTab==='hot'?'rs-tab-active':''}}" data-tab="hot">
+                    <image mode="heightFix" src="https://pic5.40017.cn/i/ori/1OepSNROjp6.png" wx:if="{{currentTab==='hot'}}"></image>
+                    <text wx:else>热门推荐</text>
+                </view>
+                <view bindtap="onTabChange" class="rs-tab-item {{currentTab==='rank'?'rs-tab-active':''}}" data-tab="rank">
+                    <image mode="heightFix" src="https://pic5.40017.cn/i/ori/1OepXk3SSZy.png" wx:if="{{currentTab==='rank'}}"></image>
+                    <text wx:else>大家都在看</text>
+                </view>
+            </view>
+            <view class="rs-waterfall">
+                <view class="rs-waterfall-column">
+                    <view class="rs-waterfall-skeleton" wx:if="{{!tabLoaded[currentTab]&&currentTab==='hot'&&hotDramaLoading||!tabLoaded[currentTab]&&currentTab==='rank'&&weekRankLoading}}">
+                        <view class="rs-skeleton-cover"></view>
+                        <view class="rs-skeleton-name"></view>
+                        <view class="rs-skeleton-type"></view>
+                    </view>
+                    <view bindtap="onWaterfallItemTap" class="rs-waterfall-item" data-item="{{item}}" wx:for="{{waterfallList.left}}" wx:key="id">
+                        <view class="rs-waterfall-cover">
+                            <image bindload="onImageLoad" data-item="{{item}}" mode="widthFix" src="{{item.coverUrl||defaultCover}}"></image>
+                            <view class="rs-waterfall-tag" wx:if="{{item.badge}}">
+                                <image mode="heightFix" src="{{item.badge}}"></image>
+                            </view>
+                            <view class="rs-waterfall-heat" wx:if="{{item.heat}}">
+                                <image src="https://pic5.40017.cn/i/ori/1O4JUD5RKkE.png"></image>{{item.heat}}热度</view>
+                            <view class="re-wf-mask">
+                                <image mode="widthFix" src="https://pic5.40017.cn/i/ori/1OgsiyZwgI8.png"></image>
+                            </view>
+                        </view>
+                        <view class="rs-waterfall-info">
+                            <text class="rs-waterfall-name">{{item.dramaName}}</text>
+                            <text class="rs-waterfall-type">{{item.theme||item.extStyle}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="rs-waterfall-column">
+                    <view class="rs-waterfall-skeleton" wx:if="{{!tabLoaded[currentTab]&&currentTab==='hot'&&hotDramaLoading||!tabLoaded[currentTab]&&currentTab==='rank'&&weekRankLoading}}">
+                        <view class="rs-skeleton-cover"></view>
+                        <view class="rs-skeleton-name"></view>
+                        <view class="rs-skeleton-type"></view>
+                    </view>
+                    <view bindtap="onWaterfallItemTap" class="rs-waterfall-item" data-item="{{item}}" data-type="1" wx:for="{{waterfallList.right}}" wx:key="id">
+                        <view class="rs-waterfall-history-card" wx:if="{{item.isHistory}}">
+                            <image class="rs-history-cover" mode="aspectFill" src="{{item.coverUrl||defaultCover}}"></image>
+                            <view class="rs-history-info">
+                                <text class="rs-history-name">{{item.dramaName}}</text>
+                                <text class="rs-history-episode">已看{{item.serialNo||'1'}}集</text>
+                            </view>
+                            <view class="rs-history-btn">继续观看<image class="btn-icon" src="https://pic5.40017.cn/i/ori/1NZFLfXSYYE.png"></image>
+                            </view>
+                        </view>
+                        <view wx:else>
+                            <view class="rs-waterfall-cover">
+                                <image bindload="onImageLoad" data-item="{{item}}" mode="widthFix" src="{{item.coverUrl||defaultCover}}"></image>
+                                <view class="rs-waterfall-tag" wx:if="{{item.badge}}">
+                                    <image mode="heightFix" src="{{item.badge}}"></image>
+                                </view>
+                                <view class="re-wf-mask">
+                                    <image mode="widthFix" src="https://pic5.40017.cn/i/ori/1OgsiyZwgI8.png"></image>
+                                </view>
+                                <view class="rs-waterfall-heat" wx:if="{{item.heat}}">
+                                    <image src="https://pic5.40017.cn/i/ori/1O4JUD5RKkE.png"></image>{{item.heat}}热度</view>
+                            </view>
+                            <view class="rs-waterfall-info">
+                                <text class="rs-waterfall-name">{{item.dramaName}}</text>
+                                <text class="rs-waterfall-type">{{item.theme||item.extStyle}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="rs-waterfall-loading" wx:if="{{hotDramaLoading&&currentTab==='hot'||weekRankLoading&&currentTab==='rank'}}">
+                <text>加载中...</text>
+            </view>
+            <view class="rs-waterfall-no-more" wx:if="{{!hotDramaHasMore&&currentTab==='hot'&&hotDramaList.length>0||!weekRankHasMore&&currentTab==='rank'&&weekRankList.length>0}}">
+                <text>- 已加载全部 -</text>
+            </view>
+        </view>
+    </view>
+</view>
+<realshot-notice bind:cancel="onNoticeCancel" bind:closeBtn="onNoticeCloseBtn" bind:confirm="onNoticeConfirm" show="{{isShowNotice}}"></realshot-notice>
+<view bindtap="closeRulePopup" catchtouchmove="preventTouchMove" class="rule-popup-mask {{showRulePopup?'show':''}}">
+    <view catchtap="stopPropagation" catchtouchmove="preventTouchMove" class="rule-popup">
+        <view class="rule-header">
+            <view class="rule-title">{{ruleTitle||'活动规则'}}</view>
+            <view bindtap="closeRulePopup" class="rule-close">
+                <image src="https://pic5.40017.cn/i/ori/18v4MufyHKg.png"></image>
+            </view>
+        </view>
+        <scroll-view scrollY catchtouchmove="preventTouchMove" class="rule-content">
+            <rich-text class="rule-desc" nodes="{{ruleDesc}}" wx:if="{{ruleDesc}}"></rich-text>
+        </scroll-view>
+    </view>
+</view>
+<view bindtap="closeDramaPopup" catchtouchmove="preventTouchMove" class="drama-popup-mask {{showDramaPopup?'show':''}}">
+    <view catchtap="stopPropagation" catchtouchmove="preventTouchMove" class="drama-popup {{dramaPopupList.length<=1?'drama-popup-single':''}}">
+        <image class="drama-popup-header" src="https://pic5.40017.cn/i/ori/1NZEJJoISPe.png"></image>
+        <swiper bindanimationfinish="onDramaAnimationFinish" bindchange="onDramaSwiperChange" circular="{{dramaPopupList.length>1}}" class="drama-carousel" current="{{dramaPopupIndex}}" duration="800" easingFunction="cubicInOut" indicatorDots="{{false}}" nextMargin="185rpx" previousMargin="185rpx">
+            <swiper-item wx:for="{{dramaPopupList}}" wx:key="id">
+                <view bindtap="onDramaItemTap" class="drama-item {{index===dramaPopupIndex?'drama-item-active':'drama-item-inactive'}}" data-index="{{index}}">
+                    <view class="drama-cover-wrap">
+                        <image class="drama-cover" mode="aspectFill" src="{{item.coverUrl}}"></image>
+                        <view class="drama-hot-tag" wx:if="{{item.badge}}">
+                            <image mode="heightFix" src="{{item.badge}}"></image>
+                        </view>
+                        <view class="drama-heat">
+                            <image src="https://pic5.40017.cn/i/ori/1O4JUD5RKkE.png"></image>{{item.heat}}热度</view>
+                        <view bindtap="onDramaWatchTap" class="play-overlay">
+                            <image class="play-btn" src="https://pic5.40017.cn/i/ori/1NZFOXZMyLC.png"></image>
+                        </view>
+                    </view>
+                    <view class="drama-info">
+                        <text class="drama-name">{{item.extDramaName}}</text>
+                        <text class="drama-type">{{item.extTheme}}</text>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+        <view bindtap="onDramaWatchTap" class="drama-btn">
+            <text class="btn-text">立即观看</text>
+            <image class="btn-icon-big" src="https://pic5.40017.cn/i/ori/1NZFLfXSYYE.png"></image>
+        </view>
+        <view bindtap="closeDramaPopup" class="drama-close">
+            <image src="https://pic5.40017.cn/i/ori/18v4MufyHKg.png"></image>
+        </view>
+    </view>
+</view>

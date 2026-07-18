@@ -1,0 +1,13 @@
+<view class="search-fixed {{fixedAni}}" hidden="{{!fixed}}" style="top:{{fixedTop}}px">
+    <view bindtap="toDest" class="search">
+        <view class="line"></view>
+        <view>目的地、景点</view>
+    </view>
+    <private bind:getInfo="getInfo" position="homeFixed" privateStrategy="{{privateStrategy}}">
+        <view class="private-searchFixed {{joined&&'joined'}} relative flex0 t13 fw6 r-full">
+            <view class="text ellipsis1">{{joined?nickname+' - 随时为您服务':'专属旅行顾问 帮您选品'}}</view>
+            <view class="hi"></view>
+            <image class="avatar" mode="widthFix" src="{{joined?avatar:'https://pic5.40017.cn/i/ori/1FFfADbtLMY.png'}}"></image>
+        </view>
+    </private>
+</view>

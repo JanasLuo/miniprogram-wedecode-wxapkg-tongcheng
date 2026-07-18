@@ -1,0 +1,279 @@
+@import "../../page/top/styles/font.wxss";
+
+.mini-card {
+    width: 270rpx
+}
+
+.medium-card {
+    width: 290rpx
+}
+
+.larger-card {
+    width: 320rpx
+}
+
+.largest-card {
+    width: 340rpx
+}
+
+.poster-content {
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 10rpx 10rpx 0 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.mini-card .poster-content {
+    height: 180rpx;
+    width: 270rpx
+}
+
+.medium-card .poster-content {
+    height: 180rpx;
+    width: 290rpx
+}
+
+.larger-card .poster-content {
+    height: 200rpx;
+    width: 320rpx
+}
+
+.largest-card .poster-content {
+    height: 240rpx;
+    width: 340rpx
+}
+
+.poster-content .label {
+    background: rgba(0,0,0,.6);
+    border-radius: 0 0 14rpx 0;
+    left: 0;
+    padding: 3rpx 16rpx;
+    position: absolute;
+    top: 0
+}
+
+.poster-content .label wx-view {
+    color: #fff;
+    font-size: 22rpx;
+    width: fit-content
+}
+
+.larger-card .hotel-title,.largest-card .hotel-title,.medium-card .hotel-title {
+    font-size: 30rpx;
+    line-height: 1.2
+}
+
+.mini-card .hotel-title {
+    font-size: 28rpx;
+    line-height: 1.2
+}
+
+.doubleHide {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    overflow: hidden;
+    position: relative;
+    white-space: normal
+}
+
+.larger-card .doubleHide,.largest-card .doubleHide,.medium-card .doubleHide {
+    max-height: 72rpx
+}
+
+.mini-card .doubleHide {
+    max-height: 68rpx
+}
+
+.card-content {
+    background: linear-gradient(180deg,hsla(0,0%,100%,.8),#fff 24%,hsla(0,0%,100%,.9));
+    border: 2rpx solid hsla(0,0%,100%,.5);
+    border-radius: 16rpx;
+    margin-top: -20rpx;
+    padding: 20rpx 14rpx 12rpx 18rpx;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}
+
+.card-content::before {
+    backdrop-filter: blur(10rpx);
+    -webkit-backdrop-filter: blur(10rpx);
+    border-radius: 16rpx 16rpx 0 0;
+    content: "";
+    height: 40rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: -1
+}
+
+.hotel-title {
+    color: #111;
+    font-weight: 500
+}
+
+.singeHide {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.flex {
+    display: flex
+}
+
+.aic {
+    align-items: center
+}
+
+.has-score {
+    background: linear-gradient(270deg,rgba(240,249,244,0),#f1faf5 60%,#f3fcf7);
+    border-bottom-left-radius: 15rpx;
+    border-top-left-radius: 15rpx;
+    height: 30rpx;
+    line-height: 1;
+    margin-top: 10rpx;
+    padding-left: 7rpx
+}
+
+.has-score .score {
+    color: #00b075;
+    flex: 0;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 1
+}
+
+.has-score .gun {
+    background: #d4dbd7;
+    height: 20rpx;
+    margin: 0 6rpx;
+    width: 1rpx
+}
+
+.has-score .text {
+    color: #444;
+    flex: 1;
+    font-size: 22rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.distance {
+    margin-top: 10rpx
+}
+
+.card-content .labelList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8rpx;
+    height: 34rpx;
+    margin-top: 10rpx;
+    overflow: hidden
+}
+
+.card-content .labelList .label {
+    border: 1px solid #e4e4e4;
+    border-radius: 4rpx;
+    color: #444;
+    font-size: 22rpx;
+    line-height: 1;
+    padding: 5rpx 8rpx;
+    width: fit-content
+}
+
+.price {
+    align-items: baseline;
+    color: #ff512e;
+    display: flex;
+    margin-top: 18rpx
+}
+
+.price-num {
+    font-size: 40rpx
+}
+
+.price-decimal {
+    font-size: 28rpx
+}
+
+.price .price-icon {
+    font-size: 24rpx
+}
+
+.price .price-text {
+    bottom: 2rpx;
+    font-size: 22rpx;
+    position: relative
+}
+
+.price-content {
+    align-items: baseline;
+    display: flex
+}
+
+.price-label {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx 4rpx 10rpx 4rpx;
+    bottom: 4rpx;
+    color: #ff512e;
+    display: flex;
+    font-size: 22rpx;
+    height: 30rpx;
+    margin-left: 6rpx;
+    padding: 4rpx 8rpx;
+    position: relative
+}
+
+.price wx-view,.price-label wx-view {
+    line-height: 1
+}
+
+.header-distance {
+    align-items: baseline;
+    color: #fff;
+    display: flex;
+    font-size: 22rpx;
+    left: 20rpx;
+    line-height: 1;
+    position: absolute;
+    top: -42rpx
+}
+
+.icon {
+    align-items: center;
+    height: 22rpx;
+    margin-right: 7rpx;
+    position: relative;
+    top: 4rpx;
+    width: 20rpx
+}
+
+.distance-text {
+    color: #444;
+    flex: 1;
+    font-size: 22rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.ml-10 {
+    margin-left: 10rpx
+}
+
+.free-text {
+    color: #444;
+    font-size: 25rpx
+}
+
+.free {
+    margin-top: 18rpx
+}

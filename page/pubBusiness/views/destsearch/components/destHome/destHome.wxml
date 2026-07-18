@@ -1,0 +1,7 @@
+<view class="navbar" style="height: {{toolbarHeight}}px; padding-top: {{statusBarHeight}}px" wx:if="{{!options.showAsPop}}">
+    <view bindtap="onBack" class="navbar-back" hidden="{{hideBack}}" style="height:{{navHeight}}px; top: {{statusBarHeight}}px"></view>
+    <view>目的地大全</view>
+</view>
+<search bind:destTrackShow="destTrackShow" bind:dispatch="dispatch" destAction="{{destAction}}" destExpose="{{destExpose}}" gpsCity="{{gpsCity}}" id="search" locationCity="{{locationCity}}" paddingBottom="{{paddingBottom}}" pageOptions="{{options}}" privateStrategy="{{privateStrategy}}" scenetype="{{scenetype}}" showAllResult="{{showAllResult}}" showDzEntrance="{{showDzEntrance}}" strategy="{{strategy.destMid}}"></search>
+<top bind:dispatch="dispatch" bind:setHeight="setHeight" bind:updateKeyword="updateKeyword" id="top-content" pageOptions="{{options}}" privateStrategy="{{privateStrategy}}" showAllResult="{{showAllResult}}" showEntrance="{{showDzEntrance}}"></top>
+<destList bind:dispatch="dispatch" id="dest-list" paddingBottom="{{paddingBottom}}" pageOptions="{{options}}" scenetype="{{scenetype}}" scrollBoxHeight="{{destListScrollBoxHeight}}"></destList>

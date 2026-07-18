@@ -1,0 +1,54 @@
+<popMask config="{{popMaskConfig}}" id="popMask">
+    <view class="cash-back-title">
+        <view class="bg-img"></view>
+        <image class="bg-image" src="https://file.40017.cn/trainwechat/hx/icon_flights.png"></image>
+        <view class="cash-back-title-h1 hidden">{{shelfInfoList.tcTitle}}</view>
+        <hxIcon bindtap="closePopMask" class="cash-back-close" name="close"></hxIcon>
+    </view>
+    <view class="cash-back-list">
+        <view class="transform-title">
+            <rich-text nodes="{{shelfInfoList.tcTitleContent}}"></rich-text>
+        </view>
+        <view class="transform-content">
+            <block wx:for="{{shelfInfoList.list}}">
+                <view class="left-content" wx:if="{{item.left}}">
+                    <view class="title hidden">{{item.title}}</view>
+                    <view class="center">
+                        <view class="content-box" wx:if="{{index<5}}" wx:for="{{item.prodDescList}}" wx:for-item="p">
+                            <view class="tip" wx:if="{{p.content}}">
+                                <image class="icon_image" src="{{p.icon}}"></image>
+                                <view class="hidden">{{p.content}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view catchtap="next" class="thin-border-all left-btn" data-type="1" wx:if="{{item.leftButton}}">{{item.leftButton}}</view>
+                </view>
+                <view class="right-box" wx:if="{{item.right}}">
+                    <view class="safe-icon" wx:if="{{item.labelContent}}">
+                        <text>{{item.labelContent}}</text>
+                        <image class="bg-image" src="https://file.40017.cn/trainwechat/hx/icon-recommend.png"></image>
+                    </view>
+                    <view class="right-content">
+                        <view class="title hidden">
+                            <text>{{item.title}}</text>
+                            <image catchtap="showExplain" class="explain" data-datas="{{item.datas}}" src="https://file.40017.cn/trainwechat/hx/icon-info.png"></image>
+                        </view>
+                        <view class="center">
+                            <view class="content-box" wx:if="{{index<5}}" wx:for="{{item.prodDescList}}" wx:for-item="p">
+                                <view class="tip" wx:if="{{p.content}}">
+                                    <image class="icon_image" src="{{p.icon}}"></image>
+                                    <view class="hidden">{{p.content}}<text class="light">{{p.light}}</text>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view catchtap="next" class="right-btn" data-type="2" wx:if="{{item.rightButton}}">
+                            <view class="price">¥{{item.salePrice}}/份</view>
+                            <view>{{item.rightButton}}</view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+</popMask>

@@ -1,0 +1,6 @@
+var getNewTransferItemIconSrc = (function(e) {
+  return ("https://file.40017.cn/trainwechat/hx/" + (e || "").replace(".png", "-v2.png"))
+});
+module.exports = ({
+  getNewTransferItemIconSrc: getNewTransferItemIconSrc,
+});

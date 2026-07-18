@@ -1,0 +1,9 @@
+<template name="hotTopic">
+    <eventTrack trackData="{{[ 100924,{hotTopic:scenery.hotTopic,poiid:scenery.resourceId} ]}}">
+        <view catch:tap="toDetailByHot" class="customer-flow mb-18" data-track="{{({hotTopic:scenery.hotTopic,poiid:scenery.resourceId})}}" mark:trackId="100925">
+            <image class="customer-flow-image" mode="heightFix" src="https://file.40017.cn/img140017cnproduct/mpwl/list/redian_new3x.png"></image>
+            <view class="customer-flow-text">{{scenery.hotTopic.title}}</view>
+            <image class="customer-flow-right" mode="heightFix" src="https://file.40017.cn/img140017cnproduct/mpwl/list/redian_right_new3x.png"></image>
+        </view>
+    </eventTrack>
+</template>

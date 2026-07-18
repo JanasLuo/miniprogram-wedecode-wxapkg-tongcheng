@@ -1,0 +1,128 @@
+<scroll-view bindscroll="handleScroll" bindtap="closeSearhView" class="auto_complete" hidden="{{!isSearch}}" scrollY="true" style="top: {{oldVersion?'150rpx':'56px'}}" type="list">
+    <view class="auto_complete_content">
+        <block wx:for="{{searchData}}" wx:for-item="n" wx:key="{{n}}">
+            <view class="city city_error_tips" wx:if="{{index==0&&n.handleType==1}}">你是否查询以下信息：</view>
+            <view class="city near_content" wx:if="{{n.nearContent}}">{{n.nearContent}}</view>
+            <block wx:if="{{n.searchType==0}}">
+                <view catchtap="toSelectCity" catchtouchend="a" class="search-panel-list" data-index="{{index}}" data-valuestr="{{n.valuestr}}" wx:if="{{n&&n.showName}}">
+                    <view class="city border_b right_100 {{n.clickable==0&&'disclick'}} {{n._mhCanClick?'right_20':''}}">
+                        <view class="{{s.type?'red':''}} {{s.last?'txt_last':''}}" wx:for="{{n.showName2}}" wx:for-item="s" wx:key="{{s}}">
+                            <text class="{{s.space==1?'space':''}}">{{s.txt}}</text>
+                        </view>
+                        <text class="txt_right" wx:if="{{n.parentName!='国家'&&n.parentName!='主题'}}">{{n.parentName}}</text>
+                        <block wx:if="{{n._mhCanClick}}">
+                            <image class="mh_bijia_gif" src="https://file.40017.cn/touchweixinqq/weixin/home_tcyl/img/mh_hand.gif"></image>
+                            <text class="mh_bijia">可进行多城市比价，点此试试</text>
+                        </block>
+                        <text class="special_tag" wx:elif="{{n.specialTag}}">{{n.specialTag}}</text>
+                    </view>
+                    <view class="stationtip Countrybg" wx:if="{{n.nameType==5}}">国家</view>
+                    <view class="stationtip citybg" wx:if="{{n.nameType==1||n.nameType==0}}">城市</view>
+                    <block wx:if="{{n.nameType==2||n.nameType==3}}">
+                        <view class="stationtip busbg" wx:if="{{n.subType==1}}">巴士</view>
+                        <view class="stationtip portbg" wx:elif="{{n.subType==2}}">港口</view>
+                        <view class="stationtip Airportbg" wx:else>机场</view>
+                    </block>
+                    <view class="stationtip Provincebg" wx:if="{{n.nameType==4||n.nameType==7}}">省份</view>
+                    <view class="stationtip themebg" wx:if="{{n.nameType==8}}">主题</view>
+                    <view class="stationtip routebg" wx:if="{{n.nameType==6}}">航线</view>
+                    <view class="stationtip Countrybg" wx:if="{{n.nameType==9}}">大洲</view>
+                </view>
+                <view class="search-panel-list" wx:if="{{n&&n.list&&n.list.length&&m.showName}}" wx:for="{{n.list}}" wx:for-index="idx" wx:for-item="m" wx:key="{{n}}">
+                    <view catchtap="toSelectCity" catchtouchend="a" class="city border_b second right_100 {{idx==n.list.length-1&&'second_last'}}" data-index="{{index}}" data-valuestr="{{m.valuestr}}">
+                        <text class="nearIcon" wx:if="{{m.near==1}}">邻近</text>
+                        <text class="nearIcon" wx:elif="{{(m.nameType==2||m.nameType==3)&&m.subType==1}}">巴士</text>
+                        <text class="nearIcon" wx:elif="{{(m.nameType==2||m.nameType==3)&&m.subType==2}}">港口</text>
+                        <text class="nearIcon" wx:elif="{{(m.nameType==2||m.nameType==3)&&m.subType==0}}">机场</text>
+                        <text class="gray9" wx:else>ㄴ</text>
+                        <view class="{{s.type&&'red'}}" wx:for="{{m.showName2}}" wx:for-item="s" wx:key="{{s}}">
+                            <text class="{{s.space==1?'space':''}}">{{s.txt}}</text>
+                        </view>
+                        <text class="txt_right">{{m.distance}}</text>
+                        <text class="txt_right" wx:if="{{m.nameType==0||m.nameType==1}}">城市</text>
+                    </view>
+                </view>
+                <view class="stationtip flightbg" wx:if="{{n&&n.list&&n.list.length&&m.showName}}">机场</view>
+            </block>
+            <view catchtap="toSelectCity" class="search-panel-list" data-index="{{index}}" data-valuestr="{{n.valuestr}}" wx:if="{{n.searchType==1||n.searchType==2||n.searchType==3}}">
+                <view class="stationtip Countrybg" wx:if="{{n.nameType==5}}">国家</view>
+                <view class="stationtip citybg" wx:if="{{n.nameType==1||n.nameType==0}}">城市</view>
+                <block wx:if="{{item.nameType==2||item.nameType==3}}">
+                    <view class="stationtip busbg" wx:if="{{item.subType==1}}">巴士</view>
+                    <view class="stationtip portbg" wx:elif="{{item.subType==2}}">港口</view>
+                    <view class="stationtip Airportbg" wx:else>机场</view>
+                </block>
+                <view class="stationtip Provincebg" wx:if="{{n.nameType==4||n.nameType==7}}">省份</view>
+                <view class="stationtip themebg" wx:if="{{n.nameType==8}}">主题</view>
+                <view class="stationtip routebg" wx:if="{{n.nameType==6}}">航线</view>
+                <view class="city border_b">
+                    <view class="{{s.type&&'red'}}" wx:for="{{n.showName2}}" wx:for-item="s" wx:key="{{s}}">
+                        <text class="{{s.space==1?'space':''}}">{{s.txt}}</text>
+                    </view>
+                </view>
+            </view>
+            <view catchtap="toSelectCity" catchtouchend="a" class="city border_b" data-index="{{index}}" wx:if="{{n.searchType==-1}}">{{n.txt}}</view>
+        </block>
+        <view class="start_p_box" wx:if="{{!oldVersion&&!searchValue&&from!==3&&(flightSearchHistoryNew&&flightSearchHistoryNew.length||odrecommendList.length)&&guessLikeLen>2}}">
+            <view class="start_p_title">猜你想去</view>
+            <view class="guess_search_ul {{rtodrecommend.departureCity?'mt30':''}}">
+                <view bindtap="toReturnRecommend" class="guess_search_li" wx:if="{{rtodrecommend.departureCity}}">
+                    <view class="guess_like_store">
+                        <text class="guess_search_name ellipsis" overflow="ellipsis">{{rtodrecommend.departureCity}}</text>
+                        <view class="rem_line_icon rem_line_go_icon"></view>
+                        <text class="guess_search_name ellipsis" overflow="ellipsis">{{rtodrecommend.arrivalCity}}</text>
+                    </view>
+                    <view class="guess_like_tag">
+                        <text class="guess_like_tag_text">返程推荐</text>
+                    </view>
+                </view>
+                <view bindtap="toHistoryCity" class="guess_search_li" data-index="{{index}}" data-item="{{item}}" wx:for="{{flightSearchHistoryNew}}" wx:key="index">
+                    <text class="guess_search_name ellipsis" overflow="ellipsis">{{item.startName}}</text>
+                    <view class="rem_line_icon rem_line_goback_icon" wx:if="{{item.data.flightActive==4}}"></view>
+                    <view class="rem_line_icon rem_line_go_icon" wx:else></view>
+                    <text class="guess_search_name ellipsis" overflow="ellipsis">{{item.endNmae}}</text>
+                </view>
+                <view bindtap="toGuessLikeCity" class="guess_search_li" data-index="{{index}}" data-item="{{item}}" wx:for="{{odrecommendList}}" wx:key="index">
+                    <text class="guess_search_name ellipsis" overflow="ellipsis">{{item.startCityName}}</text>
+                    <view class="rem_line_icon rem_line_go_icon"></view>
+                    <text class="guess_search_name ellipsis" overflow="ellipsis">{{item.endCityName}}</text>
+                </view>
+            </view>
+        </view>
+        <view catchtap="toSelectCity" catchtouchend="a" class="search-panel-list" data-index="{{index}}" data-valuestr="{{item.valuestr}}" wx:if="{{tagData.length}}" wx:for="{{tagData}}" wx:key="aa{{index}}">
+            <view class="stationtip Countrybg" wx:if="{{item.nameType==5}}">国家</view>
+            <view class="stationtip citybg" wx:if="{{item.nameType==1||item.nameType==0}}">城市</view>
+            <block wx:if="{{item.nameType==2||item.nameType==3}}">
+                <view class="stationtip busbg" wx:if="{{item.subType==1}}">巴士</view>
+                <view class="stationtip portbg" wx:elif="{{item.subType==2}}">港口</view>
+                <view class="stationtip Airportbg" wx:else>机场</view>
+            </block>
+            <view class="stationtip Provincebg" wx:if="{{item.nameType==4||item.nameType==7}}">省份</view>
+            <view class="stationtip themebg" wx:if="{{item.nameType==8}}">主题</view>
+            <view class="stationtip routebg" wx:if="{{item.nameType==6}}">航线</view>
+            <view class="city border_b t-ellipsis tuijian {{index==tagData.length-1?'second_last':''}}">
+                <text>{{item.showStr}}</text>
+                <text class="txt_right" wx:if="{{item.parentName!='国家'&&item.parentName!='主题推荐'}}">{{item.parentName}}</text>
+            </view>
+        </view>
+        <view class="rem_line" wx:if="{{!searchValue&&from!==3&&remLineData&&remLineData.length&&(type==1||type==2)}}">
+            <view class="rem_line_title">推荐航线</view>
+            <view class="rem_line_ul fx">
+                <view catchtap="selectRemLine" class="rem_line_li fx ellipsis" data-val="{{item}}" wx:for="{{remLineData}}">
+                    <text>{{item.departName}}</text>
+                    <text class="rem_line_icon {{item.type==1?'rem_line_go_icon':'rem_line_goback_icon'}}"></text>
+                    <view class="rem_line_city">
+                        <text>{{item.destName}}</text>
+                        <text class="rem_line_hot" wx:if="{{item.type==2}}">hot</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="start_p_box" wx:if="{{!searchValue&&from!==3&&startDropDownRec&&startDropDownRec.list&&startDropDownRec.list.length}}">
+            <view class="start_p_title">大家在搜</view>
+            <view class="start_p_ul flex">
+                <view catchtap="toSelectCity" catchtouchend="a" class="start_p_li ellipsis" data-index="{{index}}" data-valuestr="{{item.valuestr}}" wx:for="{{startDropDownRec.list}}" wx:key="aa{{index}}">{{item.CityName}}</view>
+            </view>
+        </view>
+    </view>
+</scroll-view>

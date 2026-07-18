@@ -1,0 +1,5 @@
+<view class="pop_wrap" hidden="{{!popState}}">
+    <view class="dialog">
+        <text class="tel-text">{{errorText}}</text>
+    </view>
+</view>

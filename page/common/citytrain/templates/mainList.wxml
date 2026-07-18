@@ -1,0 +1,76 @@
+<scroll-view bindscroll="contentScroll" bounces="{{false}}" class="city_content" hidden="{{isSearch}}" scrollIntoView="{{toView}}" scrollTop="{{scrollTop}}" scrollY="true" showScrollbar="{{false}}" type="custom">
+    <view class="city_title_top" id="train_location">
+        <text>定位城市</text>
+    </view>
+    <view class="loction_city li_box_new">
+        <view bindtap="location" class="li_error ellipsis location_flex" wx:if="{{locationType!=2}}">
+            <view class="location_icon"></view>
+            <text class="location_error2">{{locationType==3?'定位失败':'获取定位'}}</text>
+        </view>
+        <view bindtap="toSelectCity" class="li2 ellipsis {{!trainUseCar.openFlag?'li3':''}} li-new" data-type="当前城市" data-val="{{locationCity}}" wx:if="{{locationType==2}}">
+            <view class="loction_flex">
+                <text class="train_locaiton"></text>
+                <text class="ellipsis" overflow="ellipsis">{{locationCity.cityName}}</text>
+            </view>
+            <view class="gps gps-new" wx:if="{{!trainUseCar.openFlag}}">{{locationCity.tips}}</view>
+        </view>
+        <view catch:tap="selectPOI" class="poi_title" wx:if="{{trainUseCar.openFlag}}">
+            <view class="poi_dot"></view>
+            <view>输入详细地址{{trainUseCar.type==2?'到车站接我':'送我去车站'}}</view>
+        </view>
+        <view bindtap="toSelectCity" class="li4 {{selectCity.showName&&selectCity.showName==item.showName?'selected':''}} li-new" data-index="{{index}}" data-type="附近站点" data-val="{{item}}" wx:if="{{index<(trainUseCar.openFlag?oldVersion?5:6:oldVersion?7:8)}}" wx:for="{{nearbyStationList}}" wx:key="item">
+            <view class="nearby_name">
+                <text class="ellipsis" overflow="ellipsis">{{item.showName||item.jumpName}}</text>
+            </view>
+            <view class="nearby_distance nearby_distance_new" wx:if="{{item.distanceShow}}">
+                <text class="ellipsis" overflow="ellipsis">距离{{item.distanceShow}}</text>
+            </view>
+        </view>
+    </view>
+    <block wx:if="{{historyList[trainActive].length}}">
+        <view class="titleflex city_title_new" id="train_history">
+            <view>历史搜索</view>
+            <view bindtap="emptyHistory" class="clear">清除历史</view>
+        </view>
+        <view class="li_box_new">
+            <view bindtap="toSelectCity" class="{{selectCity.jumpName&&selectCity.jumpName==item.jumpName&&'selected'}} li-new" data-index="{{index}}" data-type="历史搜索" data-val="{{item}}" wx:for="{{historyList[trainActive]}}" wx:key="item">
+                <text class="ellipsis" overflow="ellipsis">{{item.showName||item.jumpName}}</text>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{hotCitys.length}}">
+        <view class="city_title_new" id="train_hot">{{hotName}}</view>
+        <view class="li_box_new">
+            <view bindtap="toSelectCity" class="{{selectCity.showName&&selectCity.showName==item.showName&&'selected'}} li-new" data-index="{{index}}" data-type="热门城市" data-val="{{item}}" wx:if="{{!oldVersion||oldVersion&&index<4}}" wx:for="{{hotCitys}}" wx:key="item">
+                <text class="ellipsis" overflow="ellipsis">{{item.showName}}</text>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{letters.length>0}}">
+        <view class="letter_list" id="letter_list" style="height:{{!oldVersion?'457rpx':'auto'}}">
+            <view class="city_title_new" id="city_letter_title">字母导航</view>
+            <view class="letter_li">
+                <view class="letter_li_box" wx:for="{{letters}}" wx:key="item">
+                    <view bindtap="selectLetter" class="letter2 {{letterCitys[type].selectLetter==item?'selected':'unselected'}}" data-letter="{{item}}" data-nav="letter" id="train_nav">{{item}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="li_box_new_2" wx:if="{{isLoadingLetter}}">
+            <view class="li-new-skeleton" wx:for="{{30}}" wx:for-item="m" wx:key="m">
+                <view class="ellipsis_2" style="height:33rpx"></view>
+            </view>
+        </view>
+        <view class="letter_box" wx:if="{{letters.length>0&&!isLoadingLetter}}">
+            <view hidden="{{letterCitys[type].selectLetter!=item}}" wx:for="{{letters}}" wx:key="item">
+                <view bindtap="selectLetter" class="letter_new" data-letter="{{item}}" id="train_{{item}}">{{item}}</view>
+                <view class="li_box_new_2" hidden="{{letterCitys[type].selectLetter!=item}}">
+                    <view bindtap="toSelectCity" class="li-new" data-index="{{index}}" data-type="更多城市" data-val="{{m}}" wx:for="{{letterCitys[type][item]}}" wx:for-item="m" wx:key="m">
+                        <view class="ellipsis_2">
+                            <text class="{{m.showName.length>6?'short':''}}" maxLines="2" overflow="ellipsis">{{m.showName}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+</scroll-view>

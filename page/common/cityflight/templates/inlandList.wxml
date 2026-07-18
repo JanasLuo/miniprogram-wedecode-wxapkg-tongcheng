@@ -1,0 +1,133 @@
+<scroll-view bindscroll="contentScroll" bounces="{{false}}" class="city_content {{renderer=='skyline'?'pdt30':'pdt'}}" hidden="{{isSearch}}" scrollIntoView="{{toView}}" scrollTop="{{scrollTop}}" scrollY="true" showScrollbar="{{false}}" type="custom">
+    <text class="city_title" id="flight_location">定位/邻近机场</text>
+    <view class="loc_recom li_box_new">
+        <view class="li_new_fail ellipsis" wx:if="{{locationType==1}}">
+            <text class="flight_reload2 flight_reload_ani2"></text>
+            <text class="location_error">正在定位</text>
+        </view>
+        <view bindtap="locationnew" class="li_new_fail li_error ellipsis" wx:if="{{locationType==0&&locationABTest=='A'}}">
+            <text class="flight_reload2"></text>
+            <text class="location_error2">获取定位</text>
+        </view>
+        <view bindtap="locationnew" class="li_new_fail ellipsis" wx:if="{{locationType==3}}">
+            <text class="flight_reload2"></text>
+            <text class="location_error">定位失败</text>
+        </view>
+        <view bindtap="toSelectCity" class="li_new_loc ellipsis {{item.clickable==0?'disable':''}} {{(item.CityCode&&item.CityCode==selectCity.CityCode||item.CityName==selectCity.CityName)&&selectCity.CityName&&!moreFlightCity&&'selected2'}}" data-from="location" data-valuestr="{{item.valuestr}}" wx:if="{{locationType==2&&index==0&&showLocCity}}" wx:for="{{locationCitys}}" wx:key="item">
+            <view class="location_txt ellipsis" style="{{item.hasAirPort=='0'&&!oldVersion?'margin-top: 6rpx;':''}}">
+                <view class="location_box flex">
+                    <text class="flight_locaiton"></text>
+                    <text class="ellipsis {{oldVersion?'near_t1':'near_title_i'}}" overflow="ellipsis">{{item.CityName||item.showName}}</text>
+                </view>
+                <view class="no_airport_txt" wx:if="{{item.hasAirPort=='0'}}">无机场</view>
+            </view>
+        </view>
+        <block wx:if="{{locationCitys&&locationCitys.length>1}}">
+            <view bindtap="toSelectCity" class="li_new {{item.clickable==0?'disable':''}}" data-from="near" data-valuestr="{{item.valuestr}}" wx:if="{{locationType==2&&index>0&&index<4}}" wx:for="{{locationCitys}}" wx:key="item">
+                <view class="li_new_con" wx:if="{{item.distance}}">
+                    <text class="{{oldVersion?'near_t1':'near_title'}} ellipsis" overflow="ellipsis">{{item.showName}}</text>
+                    <text class="distance">{{item.distance}}</text>
+                </view>
+                <view class="ellipsis_2 {{oldVersion?'near_t1':'near_title'}}" wx:else>
+                    <text maxLines="2" overflow="ellipsis">{{item.showName}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+    <block wx:if="{{historyCitys&&historyCitys.length>0}}">
+        <view class="city_title titleflex city_title_r" id="flight_history">
+            <text>历史搜索</text>
+            <view bindtap="emptyHistory" class="clear_history">清除历史</view>
+        </view>
+        <view class="history_list_con">
+            <view class="history_list">
+                <view bindtap="toSelectCity" class="li_his li_new_2 li_pd0 {{item.showName.length>=5&&'li_f_11'}}" data-cityname="{{item.CityName}}" data-come="历史" data-from="history" data-valuestr="{{item.valuestr}}" wx:if="{{index<8}}" wx:for="{{historyCitys}}" wx:key="item">
+                    <view class="ellipsis_2">
+                        <text maxLines="2" overflow="ellipsis">{{item.showName}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{collectList&&collectList.length>0&&!oldVersion&&collectAbTest=='A'}}">
+        <view class="city_title titleflex city_title_r flight_collect" id="flight_collect">
+            <text>收藏航班</text>
+            <view bindtap="toggleCollectMore" class="more_od flex" wx:if="{{showCollectMore}}">
+                <text>更多</text>
+                <image class="arrow_down" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/cityflight/arrow_gray.png"></image>
+            </view>
+        </view>
+        <view class="od_list_con">
+            <view class="od_list">
+                <view bindtap="toSelectCityOD" class="li_od" data-come="收藏" data-from="collect" data-item="{{item}}" wx:if="{{index<4&&showCollectMore||!showCollectMore}}" wx:for="{{collectList}}" wx:key="item">
+                    <block wx:if="{{item.departureCityName||item.arrivalCityName}}">
+                        <text class="od_title" overflow="ellipsis">{{item.departureCityName}}</text>
+                        <view class="rem_line_icon rem_line_go_icon"></view>
+                        <text class="od_title" overflow="ellipsis">{{item.arrivalCityName}}</text>
+                    </block>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{hotCitys[tabIndex].length}}">
+        <view class="city_title" id="flight_hot">热门城市</view>
+        <view class="li_box clear hot_box">
+            <view bindtap="toSelectCity" class="li_new_3" data-cityname="{{searchCityInfo.CityName}}" data-come="推荐" data-from="hot" data-index="0" data-valuestr="{{searchCityInfo.valuestr}}" wx:if="{{type==2&&searchCityInfo.CityName&&!oldVersion}}">
+                <image class="search_lowest" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/cityflight/icon_lowestprice.png"></image>
+                <text>搜索{{searchCityInfo.CityName}}</text>
+            </view>
+            <view bindtap="toSelectCity" class="li_new_3" data-cityname="免签/落地签" data-from="hot" data-index="1" data-valuestr="{{visaData}}" wx:if="{{type==2&&!oldVersion&&visaData&&moreFlightCity}}">
+                <image class="search_lowest" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/cityflight/icon_visa.png"></image>
+                <text>免签/落地签</text>
+            </view>
+            <view bindtap="toSelectCity" class="li_new {{item.CityName.length>=5&&'li_f_12'}} {{item.CityName.length>=10&&'li_row_2'}} {{(item.CityCode&&item.CityCode==selectCity.CityCode||item.CityName==selectCity.CityName)&&selectCity.CityName&&!moreFlightCity&&'selected2'}}" data-cityname="{{item.CityName}}" data-come="热门" data-from="hot" data-index="{{index}}" data-valuestr="{{item.valuestr}}" wx:if="{{item.CityName}}" wx:for="{{hotCitys[tabIndex]}}" wx:key="item">
+                <view class="ellipsis_2" wx:if="{{item.CityName}}">
+                    <text maxLines="2" overflow="ellipsis">{{item.CityName}}</text>
+                </view>
+                <text class="hot_city_label" wx:if="{{item._label}}">{{item._label}}</text>
+            </view>
+        </view>
+    </block>
+    <view class="city_title" id="flight_recom" wx:if="{{recomCity[tabIndex].length>0}}">旅行热榜</view>
+    <view class="li_box clear recom_box">
+        <view class="li_box_item li_box_item_{{index}}" wx:for="{{recomCity[tabIndex]}}" wx:key="item">
+            <view bindtap="toSelectCity" class="li li1_new ellipsis" data-cityname="{{item.CityName}}" data-come="推荐" data-from="recom2" data-index="{{index}}" data-valuestr="{{item.valuestr}}">
+                <view class="recom_pic">
+                    <text class="recom_txt_new ellipsis">{{item.CityName}}</text>
+                </view>
+                <image class="recom_img travel_hot" mode="widthFix" src="{{item.tagIcon}}"></image>
+            </view>
+            <view class="hot_city_container" wx:if="{{index<3}}">
+                <view bindtap="toSelectCity" class="hot_city_item" data-from="recom" data-index="{{idx}}" data-val="{{city}}" wx:for="{{item.list}}" wx:for-index="idx" wx:for-item="city" wx:key="cityName">
+                    <image class="hot_city_index" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/cityflight/serial{{index+1}}_{{idx+1}}.png"></image>
+                    <text class="hot_city_name">{{city.dcn}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="letter_list" id="letter_list">
+        <view class="city_title" id="city_title">字母导航</view>
+        <view class="letter_li">
+            <view class="letter_li_box {{(index+1)%8==0?'box0':''}}" wx:for="{{flightAZ}}" wx:key="item">
+                <view bindtap="selectLetter" class="letter2 {{flightLetter==item?'selected2':'unselected'}}" data-index="{{index}}" data-letter="{{item}}" data-nav="letter" id="flight_nav">{{item}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="li_box li_areas_a_box" wx:if="{{isLoadingLetter}}">
+        <view class="li_new_skeleton" wx:for="{{32}}" wx:for-item="m" wx:key="m">
+            <view class="ellipsis_2" style="height:33rpx"></view>
+        </view>
+    </view>
+    <view class="letter_box" wx:if="{{allLetterCitys[flightLetter].length>0&&!isLoadingLetter}}">
+        <block wx:for="{{flightAZ}}" wx:key="item">
+            <view bindtap="selectLetter" class="city_title" data-letter="{{item}}" id="flight_{{item}}">{{item}}</view>
+            <view class="li_box li_areas_a_box">
+                <view bindtap="toSelectCity" class="li_new" data-from="letter_list" data-index="{{index}}" data-type="更多城市" data-val="{{m}}" wx:for="{{allLetterCitys[item]}}" wx:for-item="m" wx:key="m">
+                    <view class="ellipsis_2">
+                        <text class="{{m.CityName.length>4?'short':''}}" maxLines="2" overflow="ellipsis">{{m.CityName}}</text>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+</scroll-view>

@@ -1,0 +1,19 @@
+<block wx:if="{{listData.length}}">
+    <view class="waterfall-list" wx:if="{{type=='waterfall'}}">
+        <view class="waterfall-col-box">
+            <view class="mb-26" wx:for="{{leftList}}" wx:key="id">
+                <sourceItem bind:jump="handleJump" class="exposure-item" data-index="{{index}}" data-item="{{item}}" index="{{index}}" item="{{item}}" size="largest"></sourceItem>
+            </view>
+        </view>
+        <view class="waterfall-col-box">
+            <view class="mb-26" wx:for="{{rightList}}" wx:key="id">
+                <sourceItem bind:jump="handleJump" class="exposure-item" data-index="{{index}}" data-item="{{item}}" index="{{index}}" item="{{item}}" size="largest"></sourceItem>
+            </view>
+        </view>
+    </view>
+    <scroll-view scrollX class="horizontal-list" scrollWithAnimation="{{true}}" wx:elif="{{type=='horizontal'}}">
+        <view class="horizontal-item" wx:for="{{listData}}" wx:key="id">
+            <sourceItem bind:jump="handleJump" class="exposure-item" data-index="{{index}}" data-item="{{item}}" hideType="1" index="{{index}}" item="{{item}}" size="{{size}}"></sourceItem>
+        </view>
+    </scroll-view>
+</block>

@@ -1,0 +1,79 @@
+.taskBox {
+    align-items: center;
+    bottom: 289rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    left: 5rpx;
+    position: fixed
+}
+
+.redsBox,.taskBox {
+    width: 174rpx;
+    z-index: 98
+}
+
+.redsBox {
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    height: 84rpx
+}
+
+.publicClass {
+    margin-top: 10rpx
+}
+
+.blackBox {
+    align-items: center;
+    background-color: rgba(0,0,0,.7);
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 16rpx 0rpx rgba(0,0,0,.3);
+    display: flex;
+    height: 89rpx;
+    justify-content: center;
+    margin-top: -17rpx;
+    width: 146rpx;
+    z-index: 97
+}
+
+.blackBox wx-text {
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.completeImg {
+    background: url("https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/list/greencomplete@3x.png") no-repeat;
+    background-size: 100% 100%;
+    height: 40rpx;
+    width: 40rpx
+}
+
+.completeImg,.progressBar {
+    position: absolute;
+    z-index: 99
+}
+
+.progressBar {
+    height: 20rpx;
+    margin-top: -1rpx;
+    width: 146rpx
+}
+
+.whiteClick {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 16rpx;
+    bottom: 50rpx;
+    display: flex;
+    height: 32rpx;
+    justify-content: center;
+    position: absolute;
+    width: 134rpx;
+    z-index: 99
+}
+
+.whiteClick wx-text {
+    color: #333;
+    font-size: 20rpx
+}

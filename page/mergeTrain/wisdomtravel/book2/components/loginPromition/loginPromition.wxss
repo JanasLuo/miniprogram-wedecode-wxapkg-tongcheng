@@ -1,0 +1,102 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.title {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 32rpx;
+    line-height: 32rpx
+}
+
+.title-tips {
+    color: #ff6a39;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    margin-left: 8rpx;
+    padding: 4rpx 6rpx
+}
+
+.title-tips::before {
+    border: 1rpx solid #ffc4b0!important;
+    border-radius: 4px
+}
+
+.info>wx-text {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.info .info_icon {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png) no-repeat 50%;
+    background-size: contain;
+    height: 22rpx;
+    margin-left: 8rpx;
+    width: 11rpx
+}
+
+.info-num {
+    color: #ff6a39
+}
+
+.icon-checked {
+    color: #06c584
+}
+
+.miles {
+    padding: 36rpx 0
+}
+
+.bottom-tip {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    margin: 20rpx 0 56rpx;
+    text-align: center
+}
+
+.indicator-class {
+    background: 0 0;
+    border: 0;
+    height: 92rpx
+}
+
+.indicator-class::after,.indicator-class::before {
+    display: none
+}
+
+.miles-check {
+    color: #b2b2b2;
+    font-size: 32rpx;
+    line-height: 32rpx;
+    margin-left: 8rpx
+}
+
+.miles-check.checked {
+    color: #06c584
+}
+
+.deductableInfo-content {
+    color: #666;
+    font-size: 26rpx;
+    font-style: normal;
+    line-height: 40rpx;
+    margin: 0 32rpx 60rpx;
+    text-align: left
+}
+
+.coupon-info_icon {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png) no-repeat 50%;
+    background-size: contain;
+    height: 22rpx;
+    margin-left: 8rpx;
+    width: 11rpx
+}
+
+.mask-container {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 42rpx;
+    padding: 0 24rpx 31rpx
+}

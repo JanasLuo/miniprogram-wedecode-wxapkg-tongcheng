@@ -1,0 +1,294 @@
+.book15-notice-box {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    background: linear-gradient(270deg,#1aaf93,#00ba73);
+    display: -webkit-box;
+    font-size: 24rpx;
+    height: 70rpx;
+    margin: 16rpx 0;
+    overflow: hidden;
+    padding: 0 20rpx 0 30rpx
+}
+
+.book15-notice-box.book2-notice-box {
+    margin: 0
+}
+
+.book15-notice-icon {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/notice_15_icon.png") no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 24rpx;
+    margin-right: 10rpx;
+    position: relative;
+    top: 2rpx;
+    width: 24rpx
+}
+
+.book15-notice-item {
+    -webkit-box-flex: 1;
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.book15-notice-title {
+    color: #feff8c;
+    font-size: 24rpx;
+    margin-right: 4rpx
+}
+
+.book15-notice-name {
+    margin-left: 14rpx
+}
+
+.book15-notice-dot,.book15-notice-name {
+    color: #fff;
+    font-size: 24rpx
+}
+
+.book15-arrow-box {
+    -webkit-box-flex: 0;
+    margin-left: 6rpx;
+    text-align: right;
+    width: 60rpx
+}
+
+.book15-highlight {
+    background-color: #ff6257;
+    border-radius: 50%;
+    display: inline-block;
+    height: 16rpx;
+    margin-right: 4rpx;
+    position: relative;
+    top: -4rpx;
+    width: 16rpx
+}
+
+.book15-notice-arrow {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/notice_15_jt.png") no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 26rpx;
+    position: relative;
+    top: 2rpx;
+    width: 26rpx
+}
+
+.remind-notice-box {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    display: flex;
+    margin-bottom: -16rpx;
+    margin-top: 24rpx;
+    padding: 18rpx 32rpx 10rpx;
+    position: relative
+}
+
+.remind-notice-box::after {
+    border-top: 2rpx dashed #dedede;
+    content: " ";
+    height: 2rpx;
+    left: 24rpx;
+    position: absolute;
+    right: 24rpx;
+    top: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    -webkit-transform-origin: 0 100%;
+    transform-origin: 0 100%
+}
+
+.remind-notice-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: #333;
+    display: -webkit-box;
+    font-size: 24rpx;
+    height: 3em;
+    overflow: hidden;
+    word-break: break-all
+}
+
+.remind-arrow-box {
+    -webkit-box-flex: 0
+}
+
+.remind-notice-content {
+    color: #333;
+    font-size: 24rpx
+}
+
+.remind-notice-content.mul-notice {
+    margin-left: 0rpx
+}
+
+.remind-notice-title .notice-t-name {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.remind-arrow-box {
+    align-items: center;
+    display: flex
+}
+
+.remind-notice-arrow {
+    border-left: 2rpx solid #999;
+    border-top: 2rpx solid #999;
+    display: inline-block;
+    height: 15rpx;
+    transform: rotate(135deg);
+    width: 15rpx
+}
+
+.learn-more-box {
+    display: inline-block;
+    line-height: 1
+}
+
+.learn-more {
+    align-items: center;
+    color: #5680e9;
+    display: flex;
+    margin-left: 8rpx
+}
+
+.highlight-right-arrow {
+    background: url("https://file.40017.cn/wisdomtravel/icon/wismini/flight-info-highlight-arrow-right.png") 50% no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 20rpx;
+    transform: translateY(-1rpx);
+    width: 20rpx
+}
+
+.u-candy {
+    align-items: center;
+    display: flex
+}
+
+.u-candy wx-image {
+    height: 53rpx;
+    margin-left: 32rpx;
+    margin-right: 10rpx;
+    width: 33rpx
+}
+
+.fr-notice-top {
+    margin: 24rpx 32rpx 0
+}
+
+.fr-notice-top::before {
+    border-top: 2rpx dashed #dedede
+}
+
+.notice-wrapper {
+    padding: 17rpx 32rpx 0
+}
+
+.ff-flex-col {
+    display: flex;
+    flex: 1;
+    flex-direction: column
+}
+
+.fr-notice-box {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    display: -webkit-box;
+    overflow: hidden;
+    position: relative
+}
+
+.notice-wrapper .fr-notice-box {
+    flex: 1
+}
+
+.notice-wrapper .icon-tips {
+    background: url(https://file.40017.cn/flightnew/xcx/vb15/b15_tips_icon.png) 0 0 no-repeat;
+    background-size: contain;
+    height: 48rpx;
+    margin-left: 46rpx;
+    margin-right: 10rpx;
+    width: 33rpx
+}
+
+.g5-n-b {
+    margin-top: 0;
+    padding-top: 19rpx
+}
+
+.g5-n-b .fr-notice-box {
+    -webkit-line-clamp: 2
+}
+
+.fr-notice-item {
+    line-height: 34rpx
+}
+
+.fr-notice-item.ov2 {
+    -webkit-line-clamp: 2
+}
+
+.fr-notice-item.ov1,.fr-notice-item.ov2 {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden
+}
+
+.fr-notice-item.ov1 {
+    -webkit-line-clamp: 1
+}
+
+.fr-notice-more {
+    background: #fcfcfd;
+    bottom: 0;
+    color: #5680e9;
+    font-size: 22rpx;
+    line-height: 34rpx;
+    padding-left: 8rpx;
+    position: absolute;
+    right: 0
+}
+
+.fr-notice-more::before {
+    background: linear-gradient(270deg,#fcfcfd 0,rgba(255,255,253,0));
+    content: "";
+    height: 34rpx;
+    left: -72rpx;
+    position: absolute;
+    top: 0;
+    width: 72rpx
+}
+
+.notice-wrapper-ff {
+    align-items: center;
+    background: #fcfcfd;
+    display: flex;
+    padding-bottom: 0
+}
+
+.tcduomai-learn-more {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    margin-top: 16rpx
+}
+
+.remind-notice-box.duomai {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.remind-notice-title.duomai {
+    font-size: 22rpx;
+    height: auto
+}
+
+.remind-notice-title.duomai .bloder {
+    font-weight: bolder
+}

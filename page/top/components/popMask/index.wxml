@@ -1,0 +1,78 @@
+<view bindtransitionend="_transitionEnd" catchtap="{{customs.bgClose?'_cancel':''}}" catchtouchmove="noAction" class="popup-mask" hidden="{{!showPop}}" style="{{maskBgStyle}}{{maskBgAnimate}}"></view>
+<view class="popup-tips" hidden="{{!showPop}}" style="{{tipsStyle}}{{tipsAnimate}}">
+    <slot name="tips"></slot>
+</view>
+<view bindtouchcancel="{{touch._onEnd}}" bindtouchend="{{touch._onEnd}}" bindtouchstart="{{touch._onStart}}" catchtap="noAction" catchtouchmove="{{touch._onMove}}" change:prop="{{touch.propObserver}}" class="popup-mask-box popup-mask-{{customs.position}} {{customs.position!='center'&&customs.isUseBeforeSlot?'before-slot':''}}" data-hidelength="{{hideLength}}" data-isanimating="{{isAnimating}}" hidden="{{!showPop}}" prop="{{boxAnimate}}" style="{{boxStyle}}{{boxAnimate}}" wx:if="{{canUseWxs}}">
+    <template is="slotBox" data="{{...{customs:customs},isBrace:isBrace,scrollTop:scrollTop,isAnimating:isAnimating,contentStyle:contentStyle,scrollHeight:scrollHeight,checked:checked}}"></template>
+</view>
+<view bindtouchcancel="_onEnd" bindtouchend="_onEnd" bindtouchstart="_onStart" catchtap="noAction" catchtouchmove="_onMove" class="popup-mask-box popup-mask-{{customs.position}} {{customs.position!='center'&&customs.isUseBeforeSlot?'before-slot':''}}" hidden="{{!showPop}}" style="{{boxStyle}}{{boxAnimate}}" wx:else>
+    <template is="slotBox" data="{{...{customs:customs},isBrace:isBrace,scrollTop:scrollTop,isAnimating:isAnimating,contentStyle:contentStyle,scrollHeight:scrollHeight,checked:checked}}"></template>
+</view>
+<template name="slotBox">
+    <view class="flex flex-column" wx:if="{{customs.isUseBeforeSlot}}">
+        <slot name="before"></slot>
+        <view class="content-box flex1" style="{{contentStyle}}">
+            <view class="scroll-content-box">
+                <template is="maskBox" data="{{...{customs:customs},isBrace:isBrace,scrollTop:scrollTop,isAnimating:isAnimating,scrollHeight:scrollHeight,checked:checked}}"></template>
+            </view>
+        </view>
+    </view>
+    <template is="maskBox" data="{{...{customs:customs},isBrace:isBrace,scrollTop:scrollTop,isAnimating:isAnimating,scrollHeight:scrollHeight,checked:checked}}" wx:else></template>
+</template>
+<template name="maskBox">
+    <block wx:if="{{customs.showBtn}}">
+        <view catchtap="_cancel" class="close" wx:if="{{customs.showCloseBtn}}">
+            <view class="icon-cross {{customs.showCloseColor}}"></view>
+        </view>
+        <view catchtap="_cancel" class="close2" wx:if="{{customs.showCloseBtn2}}">
+            <image class="icon-cross2" src="https://file.40017.cn/top/minapp/scenery/close3.png"></image>
+        </view>
+        <view class="flex flex-column">
+            <view class="header" style="{{customs.headStyle}}">
+                <view class="header-title {{customs.isExplain&&!customs.tips?'thin-border-bottom':''}}" wx:if="{{customs.title}}">
+                    <view class="blod">{{customs.title}}</view>
+                    <view class="header-subtitle" wx:if="{{customs.subTitle}}">
+                        <text>{{customs.subTitle}}</text>
+                    </view>
+                </view>
+                <view class="tips" wx:if="{{customs.tips}}">
+                    <text>{{customs.tips}}</text>
+                </view>
+            </view>
+            <view class="popup-body flex1 {{customs.isExplain?'bg-fff':''}}" wx:if="{{!customs.scrollToView}}">
+                <scroll-view class="scroll-view" scrollTop="{{scrollTop}}" scrollY="true" style="height: {{scrollHeight}}">
+                    <view class="scroll-content">
+                        <view class="take-place"></view>
+                        <slot></slot>
+                        <view class="take-place"></view>
+                    </view>
+                    <view style="height: 1px" wx:if="{{isBrace}}"></view>
+                </scroll-view>
+                <view catchtap="noAction" class="no-action" hidden="{{!isAnimating}}"></view>
+            </view>
+            <view class="popup-body flex1" wx:else>
+                <slot></slot>
+                <view catchtap="noAction" class="no-action" hidden="{{!isAnimating}}"></view>
+            </view>
+            <view class="tips" wx:if="{{customs.bottomTips}}">
+                <text>{{customs.bottomTips}}</text>
+            </view>
+            <view bindtap="_onChecked" class="agreement" wx:if="{{customs.bottomAgreement}}">
+                <text class="checkbox {{checked?'checked':''}}"></text>
+                <text>{{customs.bottomAgreement}}</text>
+            </view>
+            <view class="popup-footer flex" style="{{customs.isDealIphoneX?'padding-bottom: env(safe-area-inset-bottom);':''}}{{customs.buttonStyle}}" wx:if="{{customs.buttons.length==1}}">
+                <view bindtap="btnClick" class="popup-btn flex1" data-index="0" style="{{customs.buttons[0].bgColor?'background-color:'+customs.buttons[0].bgColor+';':''}}{{customs.buttons[0].color?'color:'+customs.buttons[0].color+';':''}}">{{customs.buttons[0].txt}}</view>
+            </view>
+            <view class="popup-footers flex" style="{{customs.isDealIphoneX?'padding-bottom: env(safe-area-inset-bottom);':''}}{{customs.buttonStyle}}" wx:elif="{{customs.buttons.length==2}}">
+                <view bindtap="btnClick" class="popup-btn flex1 {{index==0?'first-btn thin-border-all':''}}" data-index="{{index}}" style="{{item.bgColor?'background-color:'+item.bgColor+';':''}}{{item.color?'color:'+item.color+';':''}} {{item.shadowStyle?'box-shadow:'+item.shadowStyle+';':''}} {{item.borderStyle?' border:'+item.borderStyle+';':''}}" wx:if="{{item.txt}}" wx:for="{{customs.buttons}}" wx:key="key">{{item.txt}}</view>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <slot></slot>
+        <view catchtap="noAction" class="no-action" hidden="{{!isAnimating}}"></view>
+    </block>
+</template>
+
+<wxs module="touch" src="../../page/top/components/popMask/index.wxs"/>

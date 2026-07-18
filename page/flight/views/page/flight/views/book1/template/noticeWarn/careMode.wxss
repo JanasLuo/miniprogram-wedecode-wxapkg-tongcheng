@@ -1,0 +1,3 @@
+.care-mode .notice-wrap .c-1,.care-mode .notice-wrap .notice-num {
+    font-size: 28rpx
+}

@@ -1,0 +1,3 @@
+<template name="titleLabel">
+    <view class="title-label" style="background: {{backgroundColor}};color: {{fontColor}}">{{text}}</view>
+</template>

@@ -1,0 +1,83 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+.search {
+    background-color: #fff;
+    border-radius: 80rpx;
+    box-sizing: border-box;
+    margin: 0 20rpx;
+    padding: 0 26rpx
+}
+
+.search-bg-sticky {
+    background-color: #f7f8fb
+}
+
+.search-city {
+    max-width: 146rpx
+}
+
+.search-city-icon {
+    flex-shrink: 0;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.search-city-text {
+    color: #111;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    font-weight: 500;
+    margin-left: 6rpx;
+    max-width: 126rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.search-line {
+    background-color: #d8d8d8;
+    height: 24rpx;
+    margin: 0 24rpx;
+    width: 2rpx
+}
+
+.search-input {
+    height: 66rpx;
+    line-height: 66rpx
+}
+
+.search-input-keywords {
+    flex: 1;
+    font-size: 24rpx;
+    height: 100%
+}
+
+.search-input-clear-icon {
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-left: 20rpx;
+    width: 28rpx
+}
+
+.search-input-hot {
+    height: 100%;
+    width: 100%
+}
+
+.search-input-hot-item {
+    color: #999;
+    font-size: 24rpx
+}
+
+.search-input-hot-icon {
+    height: 24rpx;
+    margin-left: 6rpx;
+    width: auto
+}
+
+.search-input-default {
+    color: #666;
+    font-size: 24rpx
+}

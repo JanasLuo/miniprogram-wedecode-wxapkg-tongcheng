@@ -1,0 +1,31 @@
+<template name="newdetailAsk">
+    <view class="newask detail_B {{commentsCount==0?'no-comment':''}}" data-flag="newask" data-name="新问大家" id="newask">
+        <eventTrack trackData="100206">
+            <view bind:tap="jumpAskFn" class="title" data-type="1" wx:if="{{askCount!=0}}">
+                <view class="left">
+                    <text>问大家</text>
+                </view>
+                <text class="right" mark:trackId="100207">查看全部{{askCount}}条问答</text>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></image>
+            </view>
+            <view class="title" data-type="1" wx:else>
+                <view class="left">
+                    <text>问大家</text>
+                </view>
+            </view>
+            <block wx:if="{{askCount!=0}}">
+                <view bind:tap="jumpAskFn" class="ask-list" data-dpid="{{item.dpId}}" data-pid="{{item.dpItemId}}" data-type="2" mark:trackId="100207" wx:for="{{askList}}" wx:key="index">
+                    <view class="left">
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/greenaskicon.png"></image>
+                        <text>{{item.dpContent}}</text>
+                    </view>
+                    <text class="right">{{item.replyCount}}条回答</text>
+                </view>
+            </block>
+            <view bind:tap="jumpAsk" class="toask" wx:else>
+                <view bind:tap="jumpAsk" class="no-ask-text">暂无提问，问问预订过的人吧</view>
+                <text class="right">去提问</text>
+            </view>
+        </eventTrack>
+    </view>
+</template>

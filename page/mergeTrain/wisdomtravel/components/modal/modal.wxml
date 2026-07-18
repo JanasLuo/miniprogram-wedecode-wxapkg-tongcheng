@@ -1,0 +1,19 @@
+<hxPopup bindclose="handleClose" closeOnClickOverlay="{{closeOnClickOverlay}}" visible="{{visible}}" zIndex="{{zIndex}}">
+    <view catchtap="preventStop" class="hx-modal-container" style="{{extendConfig&&extendConfig.containerStyle?extendConfig.containerStyle:''}}">
+        <scroll-view class="hx-modal-content" scrollY="true">
+            <slot></slot>
+        </scroll-view>
+        <view class="modal-btn-container flex-center {{extendConfig&&extendConfig.noborder?'':'border-top'}} {{btnCount>1&&!(extendConfig&&extendConfig.noborder)?'multi-btn':''}}" style="{{extendConfig&&extendConfig.btnContainerStyle?extendConfig.btnContainerStyle:''}}">
+            <view bindtap="handleCancel" class="modal-cancel-btn {{extendConfig&&extendConfig.fixedLeft?'':'flex1'}} flex-center" style="{{mwxs.handleColor(cancelColor)}}" wx:if="{{btnCount>1}}">
+                <block wx:if="{{cancelText}}">{{cancelText}}</block>
+                <slot name="cancel" wx:else></slot>
+            </view>
+            <view bindtap="handleConfirm" class="modal-confirm-btn flex1 flex-center" style="{{mwxs.handleColor(confirmColor)}}">
+                <block wx:if="{{confirmText}}">{{confirmText}}</block>
+                <slot name="confirm" wx:else></slot>
+            </view>
+        </view>
+    </view>
+</hxPopup>
+
+<wxs module="mwxs" src="../../page/mergeTrain/wisdomtravel/components/modal/modal.wxs"/>

@@ -1,0 +1,8 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopOtherInfo.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopParkInfo.wxml"></import>
+<view :class="" class="rank flex {{!loading&&'content'}}">
+    <template is="sug_rank_skeleton" data wx:if="{{loading}}"></template>
+    <block wx:elif="{{rankList.length}}">
+        <template is="search_rank_list" data="{{list:item.records,listInfo:item.listInfo,type:item.type}}" wx:for="{{rankList}}" wx:key="index"></template>
+    </block>
+</view>

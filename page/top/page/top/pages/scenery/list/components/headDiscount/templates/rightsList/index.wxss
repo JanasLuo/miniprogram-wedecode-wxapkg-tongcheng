@@ -1,0 +1,47 @@
+.rightsItem {
+    align-items: center;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 22rpx;
+    width: 134rpx
+}
+
+.rightsIcon {
+    border-radius: 50%;
+    height: 70rpx;
+    opacity: .7;
+    width: 70rpx
+}
+
+.rightsInfo {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 17rpx;
+    width: 100%
+}
+
+.rightsTitle {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 1
+}
+
+.rightsSubTitle,.rightsTitle {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    word-break: break-all
+}
+
+.rightsSubTitle {
+    color: #666;
+    font-size: 20rpx;
+    line-height: 21rpx;
+    margin-top: 8rpx
+}

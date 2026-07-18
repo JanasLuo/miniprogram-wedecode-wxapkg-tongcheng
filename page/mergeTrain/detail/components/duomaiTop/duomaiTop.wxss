@@ -1,0 +1,332 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.new-more-buy-box {
+    align-items: center;
+    justify-content: space-between
+}
+
+.new-left {
+    width: 45%
+}
+
+.new-left,.new-same-center {
+    align-items: center;
+    display: flex
+}
+
+.new-same-center {
+    width: 100%
+}
+
+.new-up {
+    border: 2rpx solid #000;
+    border-radius: 30rpx;
+    font-size: 24rpx;
+    padding: 8rpx;
+    text-align: center;
+    width: 80rpx
+}
+
+.solid-class {
+    border-bottom: 2rpx solid #bbb;
+    flex: 1;
+    opacity: .4
+}
+
+.c-right {
+    align-items: center;
+    display: flex;
+    flex: 1
+}
+
+.empty-class {
+    border-bottom: 2rpx dashed #bbb;
+    flex: 1;
+    opacity: .4
+}
+
+.new-more-centet {
+    margin: 12rpx 0
+}
+
+.new-last-dot {
+    border: 2rpx dashed red;
+    border-radius: 50%
+}
+
+.new-buy-more {
+    background: #8fa9ca;
+    color: #fff;
+    font-weight: 400;
+    line-height: 20rpx;
+    padding: 7rpx 10rpx
+}
+
+.more-station-sc,.new-buy-more {
+    border-radius: 17rpx;
+    font-size: 20rpx
+}
+
+.more-station-sc {
+    border: thin solid #8fa9ca;
+    color: #5779a9;
+    font-weight: 500;
+    height: 34rpx;
+    text-align: center;
+    width: 58rpx
+}
+
+.new-last-dot {
+    border: 2rpx solid #dbdde0;
+    height: 16rpx;
+    width: 16rpx
+}
+
+.new-station-time {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 32rpx;
+    width: 33.3%
+}
+
+.hx-station-name {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 28rpx;
+    width: 33.3%
+}
+
+.hx-station-time {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 500;
+    line-height: 40rpx;
+    width: 33.3%
+}
+
+.new-station-name {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    width: 33.3%
+}
+
+.text-grey {
+    color: #bbb
+}
+
+.new-right {
+    text-align: right
+}
+
+.new-center {
+    text-align: center
+}
+
+.crossDay {
+    display: inline-block;
+    font-size: 18rpx;
+    font-weight: 400;
+    position: absolute;
+    top: 60rpx
+}
+
+.new-day {
+    font-size: 20rpx
+}
+
+.hx-crossDay {
+    display: inline-block;
+    font-size: 18rpx;
+    font-weight: 400;
+    position: absolute;
+    top: 10rpx
+}
+
+.love .hx-station-time {
+    font-size: 52rpx
+}
+
+.love .more-station-sc {
+    height: auto;
+    width: auto
+}
+
+.love .more-station-sc,.love .new-buy-more {
+    border-radius: 20rpx;
+    font-size: 28rpx;
+    line-height: 1;
+    padding: 6rpx 12rpx
+}
+
+.love .hx-station-name {
+    font-size: 32rpx
+}
+
+.love .new-more-centet {
+    margin: 16rpx 0
+}
+
+.love .new-day {
+    font-size: 28rpx;
+    font-weight: 700
+}
+
+.hx-station-grey-time {
+    color: #bbb
+}
+
+.buy-more-box {
+    font-size: 24rpx;
+    height: 126rpx;
+    padding-top: 47rpx
+}
+
+.buy-more-box .s-station {
+    max-width: 142rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.buy-more-box .ring {
+    border: 2rpx solid #d6d6d6;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 16rpx;
+    width: 16rpx
+}
+
+.buy-more-box .tag {
+    background: #f5f6f9;
+    color: #5779a9;
+    font-size: 20rpx;
+    font-weight: 700;
+    height: 34rpx;
+    line-height: 34rpx;
+    position: relative;
+    text-align: center;
+    width: 58rpx
+}
+
+.buy-more-box .tag::before {
+    border-color: #8fa9ca;
+    border-radius: 32rpx
+}
+
+.buy-more-box .tag-more {
+    background: #8fa9ca;
+    border-radius: 16rpx;
+    color: #fff;
+    font-size: 20rpx;
+    height: 34rpx;
+    line-height: 34rpx;
+    margin-left: 42rpx;
+    padding: 0 6rpx
+}
+
+.buy-more-box .progress {
+    align-items: center;
+    display: flex;
+    height: 34rpx
+}
+
+.buy-more-box .green-line {
+    border-top: 2rpx solid #bbb;
+    flex: 1
+}
+
+.buy-more-box .more-station {
+    align-items: center;
+    color: #999;
+    display: flex;
+    flex: 1;
+    padding-right: 42rpx;
+    position: relative;
+    z-index: 0;
+    z-index: 1
+}
+
+.buy-more-box .more-station::before {
+    border-top: 2rpx dashed #dbdde0;
+    content: "";
+    left: 16rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: -1
+}
+
+.buy-more-box .more-station.last {
+    padding-left: 42rpx;
+    padding-right: 0
+}
+
+.buy-more-box .more-station.last::before {
+    left: 0;
+    right: 16rpx
+}
+
+.buy-more-box .more-station.last .tag-more {
+    margin-left: 0;
+    margin-right: 42rpx
+}
+
+.buy-more-box .s-station,.buy-more-box .s-time {
+    color: #bbb;
+    font-size: 24rpx;
+    left: 0;
+    line-height: 1;
+    position: absolute;
+    top: 46rpx
+}
+
+.buy-more-box .s-station {
+    font-size: 28rpx;
+    font-weight: 400
+}
+
+.buy-more-box .s-time {
+    font-size: 40rpx;
+    font-weight: 700;
+    top: -12rpx;
+    transform: translateY(-100%)
+}
+
+.buy-more-box .tag .s-station,.buy-more-box .tag .s-time {
+    color: #333;
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+.buy-more-box .tag .s-time {
+    transform: translate(-50%,-100%)
+}
+
+.buy-more-box .first .s-station,.buy-more-box .first .s-time {
+    left: 0;
+    transform: none
+}
+
+.buy-more-box .last .s-station,.buy-more-box .last .s-time {
+    left: auto;
+    right: 0;
+    transform: none
+}
+
+.buy-more-box .first .s-time,.buy-more-box .last .s-time {
+    transform: translateY(-100%)
+}
+
+.buy-more-box .s-time .s-cross-day {
+    font-size: 18rpx;
+    font-weight: 400;
+    position: absolute;
+    right: 0;
+    top: -4rpx;
+    transform: translateX(100%)
+}

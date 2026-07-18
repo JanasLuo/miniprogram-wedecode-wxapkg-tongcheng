@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"iconx":"../../common/iconx/index","emptyPlaceholder":"../../common/empty/index","auth-family":"../authFamily/index","cash-back-box":"../cashBackBox/index","ddfx-box":"../ddfxBox/index","all-cash-box":"../allCashBox/index"},"componentPlaceholder":{"auth-family":"view","cash-back-box":"view","ddfx-box":"view","all-cash-box":"view"}}

@@ -1,0 +1,49 @@
+<template name="multi-trip">
+    <view class="multi-trip" wx:for="{{Contents}}" wx:for-index="idx" wx:for-item="items" wx:key="idx">
+        <view class="titles" wx:if="{{!items.TitleType}}">
+            <view class="trip" wx:if="{{items.Titles&&items.Titles.length}}">
+                <block wx:if="{{items.Titles.length===1}}">
+                    <text class="title single-title" wx:if="{{items.Titles[0]}}">{{items.Titles[0].Title}}</text>
+                </block>
+                <block wx:else>
+                    <view class="multi-desc" wx:if="{{items.TitleTip}}">{{items.TitleTip}}</view>
+                    <text class="title {{items.Titles[1]&&items.Titles[1].Title?'':'single-title'}}" wx:if="{{items.Titles[0]}}">{{items.Titles[0].Title}}</text>
+                    <view class="multi" wx:if="{{items.Titles[1]&&items.Titles[1].Title}}">
+                        <view class="line">—</view>
+                    </view>
+                    <text class="title" wx:if="{{items.Titles[1]}}">{{items.Titles[1].Title}}</text>
+                </block>
+            </view>
+            <view class="right" wx:if="{{idx==0}}">
+                <view class="price {{IsPayBtnShow==1?'price-pay':''}}" vIf="{{OrderAmount}}">
+                    <text class="price-symbol" wx:if="{{OrderAmount.Currency&&OrderAmount.CostAmount>0}}">{{OrderAmount.Currency}}</text>
+                    <text class="price-num" wx:if="{{OrderAmount.CostAmount>0}}">{{OrderAmount.CostAmount}}</text>
+                    <view class="price-member" wx:if="{{OrderAmount.Desc}}">{{OrderAmount.Desc}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="startend" style="--color-primary: {{LightStatus==='zhihui'?'#cccccc':'#18b86e'}}" wx:elif="{{items.TitleType==='startend'}}">
+            <view class="multi-desc" wx:if="{{items.Titles.length>1&&items.TitleTip}}">{{items.TitleTip}}</view>
+            <view class="left-content">
+                <view class="startend-title">
+                    <text class="circle first"></text>
+                    <text class="title">{{items.Titles[0].Title}}</text>
+                </view>
+                <view class="startend-title">
+                    <text class="circle"></text>
+                    <text class="title">{{items.Titles[1].Title}}</text>
+                </view>
+            </view>
+            <view class="right right-price" wx:if="{{idx==0}}">
+                <view class="price {{IsPayBtnShow==1?'price-pay':''}}" vIf="{{OrderAmount}}">
+                    <text class="price-symbol" wx:if="{{OrderAmount.Currency&&OrderAmount.CostAmount>0}}">{{OrderAmount.Currency}}</text>
+                    <text class="price-num" wx:if="{{OrderAmount.CostAmount>0}}">{{OrderAmount.CostAmount}}</text>
+                    <view class="price-member" wx:if="{{OrderAmount.Desc}}">{{OrderAmount.Desc}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="descBox" wx:if="{{items.Descriptions&&items.Descriptions.length}}">
+            <view class="desc" wx:if="{{item.Desc}}" wx:for="{{items.Descriptions}}" wx:key="index">{{item.Desc}}</view>
+        </view>
+    </view>
+</template>

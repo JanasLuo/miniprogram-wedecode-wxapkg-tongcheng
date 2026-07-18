@@ -1,0 +1,17 @@
+.invoice-des {
+    color: #999;
+    font-size: 24rpx;
+    margin: 24rpx 45rpx 0
+}
+
+.invoice-des wx-text {
+    line-height: 38rpx
+}
+
+.invoice-des .blue {
+    color: #505398
+}
+
+.invoice-des .mt16 {
+    margin-top: 16rpx
+}

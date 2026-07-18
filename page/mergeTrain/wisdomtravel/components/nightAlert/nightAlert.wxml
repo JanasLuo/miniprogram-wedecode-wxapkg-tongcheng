@@ -1,0 +1,21 @@
+<hxModal bindcancel="" bindclose="" bindconfirm="" cancelText="" closeOnClickOverlay="{{false}}" confirmText="" extendConfig="{{nightAlertExtendConfig}}" visible="{{visible}}">
+    <view class="night-alert-bg">
+        <image class="night-alert_icon" src="https://file.40017.cn/wisdomtravel/hx-bk15-night-alert-icon-251122.png"></image>
+        <view class="night-alert_title">当前车次发车时间过早 无法使用12306购票通道</view>
+        <view class="night-alert_content">
+            <view class="night-alert_left">
+                <view class="night-alert_time">{{nightAlertData.fromDateTime}}</view>
+                <view>已经发车</view>
+                <view class="thin-border night-alert_tip night-alert_left_tip">发车时间</view>
+            </view>
+            <view class="night-alert_right">
+                <view class="night-alert_time">{{nightAlertData.beginSellTime}}</view>
+                <view>开始出票</view>
+                <view class="thin-border night-alert_tip night-alert_right_tip">维护时间{{nightAlertData.restTime}}</view>
+            </view>
+        </view>
+        <view catchtap="onCloseNightAlert" class="night-alert_btn">
+            <text>知道了</text>
+        </view>
+    </view>
+</hxModal>

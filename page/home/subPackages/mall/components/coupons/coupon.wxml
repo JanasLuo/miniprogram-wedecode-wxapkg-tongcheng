@@ -1,0 +1,39 @@
+<view class="coupons-cell" wx:if="{{isShow}}">
+    <view class="coupons-cell-bg">
+        <view bind:tap="checkRule" class="coupons-rule-area"></view>
+    </view>
+    <scroll-view enableFlex scrollWithAnimation scrollX class="tt-coupons" scrollIntoView="{{scrollIntoView}}" showScrollbar="{{false}}" type="list" wx:if="{{tabs.length>0}}">
+        <view bind:tap="onProjectTab" class="c-title {{index==tabActive?'active':''}}" data-index="{{index}}" id="cur_{{index}}" wx:for="{{tabs}}" wx:key="index">
+            <view class="ct_name">{{item.title}}</view>
+        </view>
+    </scroll-view>
+    <scroll-view enableFlex scrollWithAnimation scrollX class="coupons-list" enhanced="{{true}}" showScrollbar="{{false}}" type="list" wx:if="{{resList.length>0}}">
+        <view class="coupons-detail" wx:for="{{resList}}" wx:key="index">
+            <view class="price">
+                <text class="small">￥</text>{{item.dynamicDto.reduceCost}}</view>
+            <view class="name omission1">{{item.staticDto.title}}</view>
+            <view class="sub-title omission1" wx:if="{{item.staticDto.subtitle}}">{{item.staticDto.subtitle}}</view>
+            <view bindtap="onBtnClick" class="c-btn" data-action="toUse" data-item="{{item}}" wx:if="{{item.dynamicDto.isReceived||item.dynamicDto.isOtherReceived||item.dynamicDto.isQSReceived}}">去使用</view>
+            <view bindtap="onBtnClick" class="c-btn" data-action="btnTrack" data-item="{{item}}" wx:elif="{{item.dynamicDto.status==0||item.dynamicDto.status==1}}">未开始</view>
+            <view bindtap="onBtnClick" class="c-btn" data-action="onReceive" data-item="{{item}}" wx:elif="{{item.dynamicDto.status==2}}">{{item.staticDto.payMode==999?'立即领取':'里程兑换'}}</view>
+            <view bindtap="onBtnClick" class="c-btn" data-action="btnTrack" data-item="{{item}}" wx:elif="{{item.dynamicDto.status==3}}">待支付</view>
+            <view bindtap="onBtnClick" class="c-btn" data-action="btnTrack" data-item="{{item}}" wx:elif="{{item.dynamicDto.status==4}}">已抢完</view>
+            <view bindtap="onBtnClick" class="c-btn" data-action="btnTrack" data-item="{{item}}" wx:elif="{{item.dynamicDto.status==5}}">已结束</view>
+        </view>
+        <view class="coupons-detail" style="width: 20rpx;background: inherit"></view>
+    </scroll-view>
+    <view class="coupons-list empty" wx:elif="{{!resList.length&&resListInit===0}}">
+        <image class="empty" src="https://pic5.40017.cn/i/ori/1JTrhQLTntC.png"></image>
+        <text>券码已经抢完了</text>
+    </view>
+    <root-portal>
+        <view bind:tap="closed" catch:touchmove="true" class="mask" wx:if="{{isShowRule}}"></view>
+        <view class="act-rule" wx:if="{{isShowRule&&rule.ruleDesc}}">
+            <view class="act-rule-title">活动规则</view>
+            <scroll-view class="act-rule-content" scrollY="true">
+                <rich-text nodes="{{rule.ruleDesc}}" space="nbsp"></rich-text>
+            </scroll-view>
+            <view bind:tap="closed" class="act-rule-btn">我知道了</view>
+        </view>
+    </root-portal>
+</view>

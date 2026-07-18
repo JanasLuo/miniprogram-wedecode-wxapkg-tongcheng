@@ -1,0 +1,21 @@
+<import src="./resourceLoading.wxml"></import>
+<import src="./hotHotelFilterModule/hotHotelFilterModule.wxml"></import>
+<template name="hotelItem">
+    <template is="hotHotelFilterModule" data="{{...hotHotelData,productItem:productItem,showHotelFilterTips:showHotelFilterTips,hotelFilterTips:hotelFilterTips}}" wx:if="{{hotHotelData.filterInfo&&(hotHotelData.filterInfo.sortFilter||hotHotelData.filterInfo.priceStars||hotHotelData.filterInfo.regions)}}"></template>
+    <view class="filter-no-data" wx:if="{{hotHotelData&&hotHotelData.isSelectFilter&&!hotHotelData.loading&&!(productItem&&productItem.product&&productItem.product.crossOutResourceData&&productItem.product.crossOutResourceData.htmlList&&productItem.product.crossOutResourceData.htmlList.length)}}">抱歉，不符合您筛选的结果，您可以更换筛选条件</view>
+    <block wx:else>
+        <view class="hotelPanel" style="padding-top: {{productItem.product.crossOutResourceData.htmlList[0].useVibes?'0':'24rpx'}}" wx:if="{{!hotHotelData.loading&&productItem&&productItem.product&&productItem.product.crossOutResourceData&&productItem.product.crossOutResourceData.htmlList&&productItem.product.crossOutResourceData.htmlList.length}}">
+            <eventTrack selector="{{'.hotelPanel >>> .hotelItemPanel'}}" trackData="100142">
+                <view bindtap="goHotelPage" class="hotelItemPanel" data-track="{{({resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,btnName:'订',productId:item.hotelId,productName:item.hotelName,policyIndex:index,_key:index,hotHotelData:hotHotelData,policyInfo:item})}}" data-url="{{item.jumpUrl}}" mark:trackId="100144" style="{{item.useVibes?'':'padding-left: 24rpx;padding-right: 20rpx;'}}" wx:for="{{productItem.product.crossOutResourceData.htmlList}}" wx:key="index">
+                    <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,resourceIndex:resourceIndex,productItem:productItem,productId:item.hotelId,productName:item.hotelName,policyIndex:index,hotHotelData:hotHotelData,btnName:'订',policyInfo:item} ]}}" wx:if="{{item.type==='hotel'}}">
+                        <rich-text nodes="{{item.html}}"></rich-text>
+                    </eventTrack>
+                    <rich-text nodes="{{item.html}}" wx:else></rich-text>
+                </view>
+            </eventTrack>
+        </view>
+        <block wx:elif="{{!resourceItem.outNavigationBarNoData}}">
+            <template is="resourceLoading" data wx:for="{{3}}" wx:key="index"></template>
+        </block>
+    </block>
+</template>

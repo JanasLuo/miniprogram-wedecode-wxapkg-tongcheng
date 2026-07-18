@@ -1,0 +1,10 @@
+<root-portal>
+    <view bindtap="nextStep" catchtouchmove="a" class="newbie" wx:if="{{showNewbieGuide}}">
+        <view class="ultra" style="{{showInfo.ultraStyle}}"></view>
+        <view class="ultra-t" style="{{showInfo.ultraTitleStyle}}">
+            <view class="title">{{showInfo.title}}</view>
+            <view class="sub">{{showInfo.subTitle}}</view>
+            <image class="btn" src="{{showInfo.btn}}"></image>
+        </view>
+    </view>
+</root-portal>

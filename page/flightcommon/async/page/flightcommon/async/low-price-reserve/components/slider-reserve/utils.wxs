@@ -1,0 +1,106 @@
+function updateShow(t, e) {
+  var i = "";
+  var a = "";
+  var r = left - TipDiff;
+  var o = 0;
+  var l = 0;
+  stop1 > left ? (i = Color.Low, a = Txt.Low) : stop2 > left ? (i = Color.Mid, a = Txt.Mid) : (i = vipStyle ? Color.HighVip : Color.High, a = Txt.High), TipLeftMin > r ? (o = r / TipDiff * TriaLeftDefault, l = Math.ceil(TriaLeftDefault + o), r = TipLeftMin, TriaLeftMin > l && (l = TriaLeftMin)) : r > TipLeftMax ? (o = (left - TipLeftMax) / TipWidthRatio * (TriaLeftMax - TriaLeftDefault), l = Math.ceil(TriaLeftDefault + o), r = TipLeftMax, l > TriaLeftMax && (l = TriaLeftMax)) : (l > TriaLeftDefault || TriaLeftDefault > l) && (l = TriaLeftDefault), btnCom.setStyle(({
+    left: left + "%",
+  })), tipCom.setStyle(({
+    left: r + "%",
+  })), tipRectCom.setStyle(({
+    color: i,
+    "border-color": i,
+  })), triaCom.setStyle(({
+    left: l + "rpx",
+    "border-right-color": i,
+    "border-bottom-color": i,
+  })), t.callMethod("updateTipTxt", a), tipTxt = a, e || t.triggerEvent("change", ({
+    value: getValue(),
+  }))
+};
+
+function handlePosition(t, e) {
+  var i = t - startX;
+  var a = Math.ceil(i / rectWidth * 100);
+  var r = startLeft + a;
+  MinLeft > r && (r = MinLeft), r > MaxLeft && (r = MaxLeft), r !== left && (left = r, updateShow(e))
+};
+
+function getValue() {
+  var t = 0;
+  return (t = stop1 >= left ? min + (left - MinLeft) / (stop1 - MinLeft) * (mid - min) : stop2 >= left ? mid + (left - stop1) / (stop2 - stop1) * (rec - mid) : rec + (left - stop2) / (MaxLeft - stop2) * (max - rec), Math.ceil(t))
+};
+
+function getX() {
+  return (left * rectWidth / 100 + minX)
+};
+var startX = 0;
+var rectWidth = 0;
+var minX = 0;
+var Txt = ({
+  Low: "成功率低",
+  Mid: "成功率中",
+  High: "成功率高",
+});
+var Color = ({
+  Low: "#FF6A39",
+  Mid: "#FAC200",
+  High: "#06C584",
+  HighVip: "#C08F57",
+});
+var disabled = !1;
+var stop1 = 26;
+var stop2 = 70;
+var MinLeft = 3.2;
+var MaxLeft = 96.6;
+var min = 0;
+var mid = 0;
+var rec = 0;
+var left = 0;
+var max = 0;
+var startLeft = 0;
+var tipCom = null;
+var triaCom = null;
+var barCom = null;
+var btnCom = null;
+var tipRectCom = null;
+var dragging = !1;
+var TriaLeftMin = 18;
+var TriaLeftMax = 82;
+var TriaWidth = 12;
+var TipDiff = 7;
+var TipWidth = 104;
+var TipWidthRatio = 16;
+var TipLeftMin = 0;
+var TipLeftMax = 100 - TipWidthRatio;
+var TriaLeftDefault = (TipWidth - TriaWidth) / 2;
+var tipTxt = "";
+var vipStyle = !1;
+module.exports = ({
+  start: (function(t) {
+    if (!disabled && (startX = t.changedTouches[(0)] && t.changedTouches[(0)].clientX || 0, barCom && tipCom && triaCom)) {
+      var e = barCom.getBoundingClientRect();
+      rectWidth = e.width, minX = e.left, dragging = !0, startLeft = left
+    }
+  }),
+  move: (function(t, e) {
+    !disabled && dragging && handlePosition(t.changedTouches[(0)].clientX, e)
+  }),
+  end: (function(t, e) {
+    disabled || (startX = 0, dragging = !1, e.triggerEvent("afterchange", ({
+      value: getValue(),
+    })))
+  }),
+  settingsObserver: (function(t, e, i, a) {
+    t && i && i.selectComponent && (min = t.min, mid = t.mid, rec = t.rec, left = t.left, max = t.max, disabled = t.disabled, startLeft = t.startLeft, vipStyle = t.vipStyle, barCom = i.selectComponent("#slider-bar"), tipCom = i.selectComponent(".slider-tip"), triaCom = i.selectComponent(".slider-tip-tria"), btnCom = i.selectComponent(".slider-btn"), tipRectCom = i.selectComponent(".slider-tip-rect"), updateShow(i, !0))
+  }),
+  click: (function(t, e) {
+    if (e && e.triggerEvent && e.callMethod && !disabled && barCom && tipCom && triaCom && t.target && t.target.id === t.currentTarget.id) {
+      var i = barCom.getBoundingClientRect();
+      rectWidth = i.width, minX = i.left, startX = getX(), startLeft = left, handlePosition(t.changedTouches[(0)].clientX, e), e.triggerEvent("tapchange", ({
+        value: getValue(),
+      }))
+    }
+  }),
+});

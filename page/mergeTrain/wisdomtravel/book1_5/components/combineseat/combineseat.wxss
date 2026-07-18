@@ -1,0 +1,829 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/template/cabin/index.wxss";
+
+@import "../../../page/traincommon/style/common.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/template/sameTrainDuomaiDetail/index.wxss";
+
+.c-5680E9 {
+    color: #5680e9
+}
+
+.tab-wrap {
+    position: relative
+}
+
+.tab-wrap,.tab-wrap-TT {
+    padding-top: 16rpx
+}
+
+.tab-wrap.tab-wrap-night {
+    background-image: linear-gradient(180deg,#fff,#fff 40%,#f5f5f5 59%);
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100% 254rpx;
+    border-radius: 32rpx;
+    margin-top: 16rpx;
+    padding-top: 0
+}
+
+.night-title {
+    background-color: #fff;
+    background-image: url(https://file.40017.cn/wisdomtravel/hx-bk15-night-bg-251121.png);
+    background-position: 0rpx 2rpx;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 32rpx 32rpx 0 0;
+    padding: 30rpx 30rpx 28rpx
+}
+
+.night-title_tip {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 24rpx;
+    margin-bottom: 12rpx
+}
+
+.night-title_label {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 32rpx
+}
+
+.share-text {
+    align-items: center;
+    background: rgba(255,102,51,.08);
+    color: #ff6a39;
+    display: flex;
+    font-size: 24rpx;
+    height: 48rpx;
+    padding-left: 24rpx
+}
+
+.cabin-tabs-ft {
+    background: url("https://file.40017.cn/wisdomtravel/hxmix/train-combin-seat-gradient.png") repeat-x;
+    background-size: auto 100%;
+    border-radius: 16rpx 16rpx 0 0;
+    height: 142rpx;
+    position: relative
+}
+
+.cabin-tabs {
+    height: 108rpx;
+    position: relative
+}
+
+.cabin-tabs-box {
+    border-radius: 16rpx 16rpx 0 0;
+    display: flex
+}
+
+.cabin-tabs-pos {
+    background: #fff;
+    position: relative
+}
+
+.cabin-tab {
+    padding: 30rpx 0 8rpx 40rpx
+}
+
+.cabin-tab:nth-child(1) {
+    box-sizing: border-box;
+    width: 284rpx
+}
+
+.cabin-tab .name-label {
+    align-items: baseline;
+    color: #333;
+    display: flex;
+    font-size: 32rpx;
+    height: 45rpx
+}
+
+.cabin-tab .name {
+    font-size: 30rpx;
+    font-weight: 700;
+    position: relative
+}
+
+.cabin-tab .price {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 1;
+    padding-left: 10rpx
+}
+
+.cabin-tab.active .name-label,.cabin-tab.active .price {
+    color: #06c584
+}
+
+.tab-line {
+    flex: 0 0 2rpx;
+    height: 60rpx;
+    margin-top: 19rpx;
+    position: relative;
+    width: 1rpx
+}
+
+.tab-line::after {
+    background: linear-gradient(180deg,#fff,#dedede 50%,#fff);
+    bottom: 0;
+    content: " ";
+    left: 0;
+    position: absolute;
+    top: 0;
+    -webkit-transform: scaleX(.5);
+    transform: scaleX(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    width: 2rpx
+}
+
+.active-slide {
+    background: linear-gradient(270deg,rgba(6,197,132,.07),#06c584);
+    border-radius: 6rpx;
+    bottom: 0;
+    height: 8rpx;
+    left: 142rpx;
+    position: absolute;
+    transform: translateX(-50%);
+    transition: all .3s linear;
+    width: 204rpx
+}
+
+.active-slide.right {
+    left: 426rpx
+}
+
+.ft-tab {
+    line-height: 30rpx;
+    padding: 32rpx 47rpx 0 40rpx;
+    width: 100%
+}
+
+.ft-tab-l {
+    font-size: 30rpx;
+    font-weight: 600
+}
+
+.ft-tab-r {
+    font-size: 24rpx;
+    text-align: right
+}
+
+.giftBag-head {
+    background: url("https://file.40017.cn/wisdomtravel/icon/wismini/giftBag.png") no-repeat 50%;
+    background-size: auto 40rpx;
+    height: 100rpx
+}
+
+.giftBag-head-new {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(25,197,128,.06),rgba(25,197,128,.1));
+    display: flex;
+    height: 112rpx;
+    padding: 30rpx;
+    position: relative
+}
+
+.giftBag-new-img {
+    background-image: url("https://file.40017.cn/trainwechat/icon/giftBag-new.png");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: auto 36rpx;
+    height: 48rpx;
+    width: 177rpx
+}
+
+.giftBag-new-close {
+    color: #19c580;
+    font-size: 28rpx;
+    height: 40rpx;
+    position: absolute;
+    right: 22rpx;
+    text-align: center;
+    top: 24rpx;
+    width: 40rpx
+}
+
+.giftBag-content {
+    padding: 0 30rpx 30rpx
+}
+
+.giftBag-tit {
+    color: #333;
+    font-weight: 600
+}
+
+.giftBag-tips {
+    color: #666;
+    padding-top: 14rpx
+}
+
+.giftBag-btn {
+    background: #fff;
+    box-shadow: 0 -1rpx 0 0 #dedede;
+    margin-top: 1rpx;
+    padding: 20rpx 30rpx
+}
+
+.giftBag-book {
+    background: #06c584;
+    border-radius: 55px;
+    color: #fff;
+    display: inline-block;
+    font-size: 40rpx;
+    font-weight: 600;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    width: 250rpx
+}
+
+.u-giftBag-price {
+    align-self: center
+}
+
+.u-giftBag-price wx-text {
+    vertical-align: middle
+}
+
+.giftBag-price {
+    display: inline;
+    font-size: 40rpx;
+    font-weight: 700;
+    padding-right: 15rpx
+}
+
+.cabin-fixed {
+    display: none;
+    left: 0;
+    position: fixed;
+    right: 0;
+    width: 100%;
+    z-index: 99
+}
+
+.ft-recommend-wrapper {
+    margin-top: -58rpx
+}
+
+.cabin-fixed .cabin-tabs-pos {
+    border-radius: 0!important
+}
+
+.shelf-header {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    justify-content: space-evenly;
+    line-height: 42rpx;
+    padding: 64rpx 0 24rpx;
+    position: relative
+}
+
+.shelf-content {
+    background: #fafafa;
+    border-radius: 20rpx;
+    color: #666;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin: 16rpx 32rpx 42rpx;
+    padding: 32rpx 28rpx
+}
+
+.shelf-content .content {
+    margin: 16rpx 0
+}
+
+.shelf-header-box {
+    color: #666;
+    font-weight: 400;
+    position: relative
+}
+
+.shelf-header .tab-line {
+    background: #06c584;
+    border-radius: 4px;
+    height: 8rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 80rpx;
+    z-index: 99
+}
+
+.shelf-content .desc {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 32rpx
+}
+
+.url-content {
+    color: #5680e9;
+    display: inline
+}
+
+.warn-shelf {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    margin: 24rpx 30rpx
+}
+
+.warn-shelf .title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 42rpx;
+    margin-bottom: 20rpx
+}
+
+.warn-shelf .content,.warn-shelf wx-image {
+    margin-bottom: 40rpx
+}
+
+.warn-shelf .image1 {
+    height: 230rpx;
+    width: 100%
+}
+
+.warn-shelf .image2 {
+    height: 170rpx;
+    width: 100%
+}
+
+.giftBag-content-new {
+    margin-bottom: 40rpx;
+    padding: 32rpx 30rpx
+}
+
+.scroll-view-tab {
+    height: 222rpx;
+    margin-top: 16rpx;
+    padding-bottom: 16rpx;
+    white-space: nowrap
+}
+
+.gift-bag-tab {
+    background: linear-gradient(90deg,#e8f9f2,#f8fcf1);
+    border-radius: 16rpx;
+    display: inline-block;
+    height: 204rpx;
+    margin-right: 16rpx;
+    min-width: 210rpx;
+    padding: 24rpx 24rpx 20rpx;
+    position: relative;
+    vertical-align: middle
+}
+
+.gift-bag-tab.active {
+    border: 2rpx solid #19c580
+}
+
+.gift-bag-tab.active::after {
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon-tab-down.png);
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 40rpx 100%;
+    bottom: -13rpx;
+    content: "";
+    height: 13rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.gift-bag-tab-item {
+    position: relative;
+    z-index: 1
+}
+
+.gift-bag-tab-bg {
+    background-image: url(https://file.40017.cn/trainwechat/hx/gift-bg.png);
+    background-size: contain;
+    bottom: 0;
+    height: 98rpx;
+    position: absolute;
+    right: 0;
+    width: 123rpx;
+    z-index: 0
+}
+
+.giftBag-content-new-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 45rpx;
+    line-height: 45rpx
+}
+
+.gift-bag-tab-title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 400;
+    font-weight: 700;
+    line-height: 40rpx
+}
+
+.gift-bag-tab-content {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 32rpx;
+    margin-top: 16rpx
+}
+
+.gift-bag-new-desc {
+    background: #f9f9f9;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 40rpx;
+    margin-top: -11rpx;
+    padding: 24rpx
+}
+
+.gift-bag-new-desc .content {
+    margin: 16rpx 0
+}
+
+.link-text-btn {
+    color: #2f4b66
+}
+
+.tabActive {
+    color: #333;
+    font-weight: 600
+}
+
+.transfer-body .transfer-title {
+    margin: 48rpx 0;
+    text-align: center
+}
+
+.transfer-body .transfer-title .image {
+    background: url("https://file.40017.cn/trainwechat/product/img/free-refund-big.png") 50%/contain no-repeat;
+    height: 40rpx;
+    margin: 0 auto;
+    width: 237rpx
+}
+
+.transfer-body .transfer-title .text {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 40rpx
+}
+
+.transfer-body .transfer-content {
+    background-color: #fafafa;
+    border-radius: 20rpx;
+    color: #666;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin: 0 32rpx 61rpx;
+    padding: 30rpx 28rpx
+}
+
+.gift-bag-change-title {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 600;
+    line-height: 34rpx;
+    padding: 56rpx 0 54rpx;
+    text-align: center
+}
+
+.giftBag-change-close {
+    color: #999;
+    font-size: 36rpx;
+    height: 44rpx;
+    position: absolute;
+    right: 22rpx;
+    text-align: center;
+    top: 26rpx;
+    width: 44rpx
+}
+
+.gift-bag-change-list {
+    height: 100%
+}
+
+.gift-transform-pop {
+    color: #19c580;
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-size: 42rpx;
+    font-weight: 600;
+    line-height: 59rpx
+}
+
+.discount-tag {
+    color: #ff6a39;
+    display: inline-block;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 20rpx;
+    font-weight: 400;
+    padding: 2rpx 4rpx;
+    top: -8rpx
+}
+
+.discount-tag.thin-border-all::before {
+    border: 1px solid #ffd2c3;
+    border-radius: 4px!important
+}
+
+.u-giftBag-price .avg-tag {
+    vertical-align: initial!important
+}
+
+.avg-tag {
+    color: #333;
+    display: inline;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx
+}
+
+.u-giftBag-price .avg-color {
+    color: #ff6a39
+}
+
+.tab-wrap-FF {
+    padding-top: 0!important
+}
+
+.btmPriceTips {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 42rpx;
+    padding: 0 24rpx 31rpx
+}
+
+.detail-wrap {
+    background-image: url(https://file.40017.cn/wisdomtravel/wisdom/minip/book15/discount-pop-title-bg.png);
+    background-position: 0 -184rpx;
+    padding: 0 24rpx
+}
+
+.dcd-header,.detail-wrap {
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    position: relative
+}
+
+.dcd-header {
+    background-image: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/discount-pop-title-bg.png");
+    background-position: top;
+    height: 184rpx;
+    width: 750rpx
+}
+
+.dcd-header .tr-icon {
+    background: url("https://file.40017.cn/iflight/common/img/newminiapp/chs-bag-icon.png") 50% no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    height: 188rpx;
+    position: absolute;
+    right: 0;
+    top: -33rpx;
+    width: 271rpx
+}
+
+.detail-box {
+    background: #fff;
+    border-radius: 16rpx;
+    margin-bottom: 24rpx;
+    padding: 24rpx
+}
+
+.detail-total-price {
+    align-items: center;
+    color: #ff6a39;
+    display: flex;
+    flex-direction: column;
+    font-size: 60rpx;
+    font-weight: 600;
+    justify-content: center;
+    line-height: 48rpx;
+    margin-bottom: 24rpx;
+    padding-top: 14rpx
+}
+
+.detail-total-price .dtp {
+    line-height: 1
+}
+
+.detail-total-price .rmb {
+    font-size: 32rpx
+}
+
+.detail-total-price-tip {
+    color: #ff6a39;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 1
+}
+
+.detail-content {
+    background: linear-gradient(180deg,#fff8f6,#fff);
+    border-radius: 16rpx;
+    padding: 24rpx 24rpx 0;
+    position: relative
+}
+
+.detail-content-arrow {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/ti-csh-pop-arrow.png") 50% no-repeat;
+    background-size: 100% 100%;
+    height: 13rpx;
+    left: 50%;
+    position: absolute;
+    top: -13rpx;
+    transform: translateX(-50%);
+    width: 50rpx
+}
+
+.price-detail {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24rpx
+}
+
+.pd-item {
+    text-align: center
+}
+
+.pd-i-price {
+    color: #ff6a39;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 32rpx;
+    margin-bottom: 8rpx
+}
+
+.pd-i-tip {
+    color: #f68e6c;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx
+}
+
+.pd-i-jian {
+    color: #ff6a39;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin: 0 80rpx
+}
+
+.price-desc {
+    border-top: 1rpx dashed #ffdfd4;
+    padding-top: 24rpx
+}
+
+.price-desc-item {
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: space-between;
+    line-height: 1;
+    margin-bottom: 16rpx
+}
+
+.price-desc-item.all {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.price-desc-tip {
+    background: #fafafa;
+    border-radius: 8rpx;
+    color: #666;
+    font-size: 20rpx;
+    padding: 20rpx 24rpx
+}
+
+.price-desc-tip-highlight {
+    color: #ff6a39
+}
+
+.detail-tips {
+    color: #999;
+    font-size: 22rpx;
+    padding: 0 24rpx 60rpx
+}
+
+.show-desc-btn {
+    align-items: center;
+    color: #999;
+    display: flex;
+    flex-direction: row;
+    font-size: 22rpx;
+    justify-content: center;
+    padding-top: 24rpx
+}
+
+.show-desc-btn .arrow-down {
+    color: #999;
+    font-size: 22rpx;
+    margin-left: 6rpx
+}
+
+.no-seat-guide-content {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/stop/bg.png") top no-repeat;
+    background-size: 750rpx 384rpx;
+    height: 100%;
+    padding-top: 198rpx;
+    width: 100%
+}
+
+.no-seat-guide-inner {
+    padding: 0 20rpx
+}
+
+.w100p {
+    width: 100%
+}
+
+.mb16 {
+    margin-bottom: 16rpx
+}
+
+.mb64 {
+    margin-bottom: 64rpx
+}
+
+.yh-icon-wrap {
+    align-items: center;
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/b15-yh-icon.png") 8rpx no-repeat;
+    background-size: 22rpx 22rpx;
+    display: inline-block;
+    padding-left: 34rpx;
+    position: relative;
+    top: -4rpx
+}
+
+.yh-icon {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(255,106,57,.12),rgba(255,106,57,0));
+    border-radius: 6rpx;
+    color: #ff6a39;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 600;
+    margin-left: -18rpx;
+    padding-left: 18rpx;
+    padding-right: 6rpx
+}
+
+.ml-11 {
+    margin-left: -11rpx
+}
+
+.yh-icon-wrap-new {
+    position: relative
+}
+
+.gift-bag-change_v2-title {
+    background: url(https://file.40017.cn/wisdomtravel/wisdom/minip/gift-bag-change-title-bg-260320.png);
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 184rpx;
+    padding-left: 42rpx;
+    padding-top: 48rpx;
+    position: relative;
+    width: 100%
+}
+
+.gift-bag-change_v2-close {
+    color: #b2b2b2;
+    font-size: 24rpx;
+    position: absolute;
+    right: 32rpx;
+    top: 32rpx
+}
+
+.gift-bag-change_v2-title wx-image {
+    display: block;
+    height: 40.41px;
+    width: 260.78rpx
+}
+
+.gift-bag-change_v2-title .labels {
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    letter-spacing: 1rpx;
+    line-height: 24rpx;
+    margin-top: 16rpx
+}
+
+.gift-bag-change_v2-title .labels .highlight {
+    color: #ff6a39
+}

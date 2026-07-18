@@ -1,0 +1,46 @@
+<import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+<template is="loadding" data="{{loadingShow:loadingShow}}"></template>
+<view hidden="{{loadingShow}}" style="height: 100%">
+    <view class="page" wx:if="{{netSuccess}}">
+        <view class="time-wrap" wx:if="{{orderInfo.IsCountDown}}">
+            <view class="time-txt">支付剩余时间</view>
+            <view class="time-box">
+                <view class="val-wrap">{{countdown[0]}}</view>
+                <view class="val-wrap mr">{{countdown[1]}}</view>
+                <view class="point">：</view>
+                <view class="val-wrap">{{countdown[2]}}</view>
+                <view class="val-wrap mr">{{countdown[3]}}</view>
+                <view class="point">：</view>
+                <view class="val-wrap">{{countdown[4]}}</view>
+                <view class="val-wrap mr">{{countdown[5]}}</view>
+            </view>
+        </view>
+        <view class="amount-wrap">
+            <view class="amount-txt">实付金额</view>
+            <view class="amount-num">
+                <text class="amount-icon">￥</text>
+                <text class="amount-val">{{orderInfo.TotalFee}}</text>
+            </view>
+        </view>
+        <view class="pro-info">
+            <view class="pro-dt">
+                <view class="info-dl" wx:for="{{orderInfo.Detail}}" wx:for-item="info">
+                    <view class="dl-left">{{info.Name}}</view>
+                    <view class="dl-right">{{info.Desc}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="btn-wrap">
+            <view bindtap="{{timeDown?'':'wxapppay'}}" class="btn-pay {{timeDown?'btn-gray':''}}">
+                <view>微信支付</view>
+                <view class="tiptext" wx:if="{{tiptext.show}}">{{tiptext.tiptext}}</view>
+            </view>
+            <view class="pay-tip" wx:if="{{orderInfo.WarmPrompt}}">{{orderInfo.WarmPrompt}}</view>
+        </view>
+    </view>
+    <view class="netfail" wx:if="{{!netSuccess}}">
+        <image class="failImg" src="https://file.40017.cn/touchweixinqq/wxapp/img/checkstand/icon_network_rest.png"></image>
+        <view class="failtxt">{{errMsg}}</view>
+        <view bindtap="returnOrder" class="return">查看我的订单</view>
+    </view>
+</view>

@@ -1,0 +1,121 @@
+<view class="loading" wx:if="{{isLoading}}">
+    <image src="https://file.40017.cn/touchweixinqq/weixin/public/img/loading.svg"></image>
+</view>
+<view class="container" style="background-color: {{bgColor}}" wx:else>
+    <image class="top-bg" mode="" src="{{taskDetail.img}}"></image>
+    <view bind:tap="goRule" class="rule" wx:if="{{!isEmpty}}">规则</view>
+    <view class="empty-wrap" wx:if="{{isEmpty}}">
+        <image class="e-image" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/empty.png"></image>
+        <text class="e-text">{{emptyText}}</text>
+    </view>
+    <view class="wrap" wx:else>
+        <view class="empower">
+            <view class="e-title">
+                <view class="e-main">Hi，请确保头像昵称是否最新</view>
+                <view class="e-sub">保障您奖励顺利到账</view>
+            </view>
+            <view class="e-wrap">
+                <view class="e-left">
+                    <view class="e-head-portrait">
+                        <image class="e-empty" src="{{userProfile.avatarUrl||'https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/head_portrait1.png'}}"></image>
+                    </view>
+                    <view class="weui-input">{{userProfile.nickName||'暂无用户信息'}}</view>
+                </view>
+                <view bind:tap="showImpowerPopup" class="e-right">授权更新 ></view>
+            </view>
+        </view>
+        <view class="f-task" wx:if="{{taskStatus==0}}">
+            <image class="f-title" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/title_3.1.png"></image>
+            <view class="f-sub">{{taskDetail.title}}</view>
+            <image alt="" bind:tap="goFollow" class="f-img" src="{{taskInfo.img}}"></image>
+            <view bind:tap="goFollow" class="f-btn">去关注</view>
+        </view>
+        <view class="p-task" wx:if="{{taskStatus==1}}">
+            <image class="f-title" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/title_1.1.png"></image>
+            <view class="f-sub">{{taskDetail.title}}</view>
+            <view class="video-wrap">
+                <image bind:tap="openVideo" class="l-img" data-item="{{it}}" mode="" src="{{it.img}}" wx:for="{{videoList}}" wx:for-item="it" wx:key="index"></image>
+            </view>
+            <view bind:tap="goFollow" class="u-check">查看更多视频 ></view>
+        </view>
+        <view class="upload-wrap">
+            <image class="f-title" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/title_2.png"></image>
+            <view class="f-sub">{{taskDetail.subTitle}}</view>
+            <view bind:tap="receiveTaskBtn" class="{{(taskDetail.status==1||taskDetail.status==3||taskDetail.status==6||taskDetail.status==2)&&!isGray?'f-btn upload':'f-btn upload gray'}}">{{btnText}}</view>
+            <view bind:tap="closeExamplePopup" class="u-check">查看截图样式 ></view>
+        </view>
+    </view>
+    <image class="logo" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/logo.png"></image>
+    <view class="upload-img" wx:if="{{showUpload}}">
+        <view bind:tap="openUpload" class="mask"></view>
+        <view class="u-popup">
+            <view class="u-content">
+                <view class="u-title">提交审核</view>
+                <view class="u-tips">*上传截图</view>
+                <view class="u-upload-wrap">
+                    <view class="uu-wrap" wx:if="{{tempFilePaths[idx]}}" wx:for="{{taskDetail.itemTarget}}" wx:for-index="idx" wx:key="index">
+                        <image class="u-upload" mode="" src="{{tempFilePaths[idx]}}"></image>
+                        <view bind:tap="deleteImg" class="u-delete-wrap" wx:if="{{idx+1==tempFilePaths.length}}">
+                            <image class="u-delete" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/delete.png"></image>
+                        </view>
+                    </view>
+                    <view bind:tap="chooseImg" class="u-upload" wx:if="{{tempFilePaths.length<taskDetail.itemTarget}}">
+                        <image class="u-add" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/add.png"></image>
+                        <text class="a-text">上传截图</text>
+                    </view>
+                </view>
+            </view>
+            <view class="u-btn">
+                <view bind:tap="openUpload" class="u-lbtn">取消</view>
+                <view bind:tap="confirmSub" class="u-rbtn">确认提交</view>
+            </view>
+        </view>
+    </view>
+    <view class="impower-popup" wx:if="{{isImpowerPopup}}">
+        <view bind:tap="showImpowerPopup" class="mask"></view>
+        <view class="i-content">
+            <view class="i-title">
+                <view class="i-main">
+                    <image mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/c-logo.png"></image>
+                    <text>同程旅行订酒店机票火车拼车门票 申请</text>
+                </view>
+                <text class="i-sub">获取你的昵称头像</text>
+            </view>
+            <view class="i-profile-photo">
+                <view class="ip-wrap">
+                    <view class="ip-title">头像</view>
+                    <image class="ip-photo" src="{{userProfile.avatarUrl||'https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/head_portrait1.png'}}"></image>
+                </view>
+                <button bind:chooseavatar="onChooseAvatar" class="ip-btn" openType="chooseAvatar">请用微信头像</button>
+            </view>
+            <view class="i-nickname">
+                <view class="ip-title">昵称</view>
+                <input bindblur="refreshNickName" class="in-input" placeholder="请输入昵称" type="nickname" value="{{userProfile.nickName||''}}"></input>
+            </view>
+            <view class="i-btn">
+                <view bind:tap="showImpowerPopup" class="ib left">跳过</view>
+                <view bind:tap="updateMsg" class="ib right">确定</view>
+            </view>
+        </view>
+    </view>
+    <view class="go-impower" wx:if="{{isShowGoImpower}}">
+        <view bind:tap="closeGoImpower" class="mask"></view>
+        <view class="g-content">
+            <view class="gt-title">
+                <text class="gt-main">提示</text>
+                <text class="gt-sub">请先完成头像昵称授权</text>
+            </view>
+            <view class="gt-btn">
+                <view bind:tap="closeGoImpower" class="gt-left">取消</view>
+                <view bind:tap="openImpower" class="gt-right">去授权</view>
+            </view>
+        </view>
+    </view>
+    <view class="example-popup" wx:if="{{isShowExample}}">
+        <view bind:tap="closeExamplePopup" class="mask"></view>
+        <view class="e-content">
+            <image class="e-img" mode="widthFix" src="{{taskStatus==0?'https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/example_1.png':'https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/example_2.png'}}"></image>
+            <image bind:tap="closeExamplePopup" class="e-close" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/videonum/e_close.png"></image>
+        </view>
+    </view>
+</view>

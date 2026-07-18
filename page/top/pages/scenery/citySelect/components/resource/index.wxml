@@ -1,0 +1,15 @@
+<scroll-view enhanced scrollY class="resource" scrollIntoView="{{resourceIntoView}}" scrollTop="{{resourceScrollTop}}" showScrollbar="{{false}}">
+    <view class="resource-content safe-padding-bottom">
+        <view class="city-history select-city-box" id="city-history">
+            <region-city showLocation bind:refreshLocation="refreshLocation" bind:selectCity="selectCity" cityId="{{cityId}}" cityList="{{regionCitiesData.historyList}}" locationCity="{{locationCity}}" regionName="定位/最近访问" tabIndex="{{tabIndex}}" tabs="{{tabs}}"></region-city>
+            <region-city showImageCity bind:selectCity="selectCity" cityId="{{cityId}}" cityList="{{regionCitiesData.popularCityList}}" locationCity="{{locationCity}}" regionName="热门城市" tabIndex="{{tabIndex}}" tabs="{{tabs}}"></region-city>
+        </view>
+        <view class="city-region-{{index}} select-city-box" id="city-region-{{index}}" wx:for="{{regionCitiesData.regionList}}" wx:key="index">
+            <region-city bind:selectCity="selectCity" cityId="{{cityId}}" cityList="{{regionItem.cityList}}" locationCity="{{locationCity}}" regionName="{{regionItem.name}}" sideBarName="{{item.regionName}}" tabIndex="{{tabIndex}}" tabs="{{tabs}}" wx:for="{{item.nextList}}" wx:for-index="regionIndex" wx:for-item="regionItem" wx:key="regionIndex"></region-city>
+        </view>
+        <view class="city-letter-{{index}} select-city-box" id="city-letter-{{index}}" style="padding: 0" wx:for="{{regionCitiesData.letterList}}" wx:key="index">
+            <view class="letter-title">{{item.letter}}</view>
+            <letter-city bind:selectCity="selectCity" cityId="{{cityId}}" cityList="{{item.cityList}}" letterName="{{item.letter}}" locationCity="{{locationCity}}" tabIndex="{{tabIndex}}" tabs="{{tabs}}"></letter-city>
+        </view>
+    </view>
+</scroll-view>

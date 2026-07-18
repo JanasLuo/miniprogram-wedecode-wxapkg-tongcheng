@@ -1,0 +1,15 @@
+.care-mode .f_dir .f2lt .time,.care-mode .price-num {
+    font-size: 42rpx
+}
+
+.care-mode .leave-num {
+    font-size: 24rpx
+}
+
+.care-mode .f_dir .a-t-p .cross,.care-mode .f_dir .line-b .stop-t {
+    font-size: 20rpx
+}
+
+.care-mode .price-sign {
+    font-size: 24rpx
+}

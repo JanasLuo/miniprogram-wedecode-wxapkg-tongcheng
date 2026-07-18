@@ -1,0 +1,198 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<block wx:if="{{!inviteOk}}">
+    <import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+    <view class="contacts-add-page">
+        <view class="share_tips" wx:if="{{shareId}}">
+            <view class="tip_red">*</view>
+            <view>请填写真实可用信息，平台将保证您的信息安全。保存后，出行人信息将保存在您好友的同程旅行小程序账户中。</view>
+        </view>
+        <view class="contact-form" wx:if="{{tipsHidden=='hide'?true:false}}">
+            <view class="card-style toast">
+                <view class="toast__title">旅客姓名<span catchtap="toggleTips" class="toast__icon"></span>
+                </view>
+                <view class="line" hidden="{{allFieldsStatus.name}}">
+                    <label>中文姓名</label>
+                    <input alwaysEmbed="true" bindinput="inputChange" class="input" id="linkerName" maxlength="25" placeholder="{{namePlaceholder}}" placeholderClass="placeholder" type="text" value="{{saveUserData.linkerName}}"></input>
+                </view>
+                <view class="line border-top {{allFieldsStatus.mobile}}">
+                    <label>手机号码</label>
+                    <input alwaysEmbed="true" bindfocus="inputFocus" bindinput="inputChange" class="input" id="mobile" maxlength="11" placeholder="填写手机号码(选填)" placeholderClass="placeholder" type="number" value="{{saveUserData.mobile}}"></input>
+                </view>
+                <view class="line border-top {{allFieldsStatus.eFmailyName}}">
+                    <label>英文姓</label>
+                    <input alwaysEmbed="true" bindinput="inputChange" class="input" id="englishXin" maxlength="60" placeholder="姓(如\"ZHANG\")" placeholderClass="placeholder" type="text" value="{{saveUserData.englishXin}}"></input>
+                </view>
+                <view class="line border-top {{allFieldsStatus.eName}}">
+                    <label>英文名</label>
+                    <input alwaysEmbed="true" bindinput="inputChange" class="input" id="englishMing" maxlength="60" onkeyup="this.value=this.value.toUpperCase()" placeholder="名(如\"SAN\")" placeholderClass="placeholder" type="text" value="{{saveUserData.englishMing}}"></input>
+                </view>
+                <view class="line border-top {{allFieldsStatus.nationality}}">
+                    <label>国籍/地区</label>
+                    <input alwaysEmbed="true" bindtap="chooseCountry" class="input iconright country" disabled="true" placeholder="请选择国籍" placeholderClass="placeholder" type="text" value="{{countryName}}"></input>
+                    <view class="country_tips" wx:if="{{has13&&!countryName}}">*使用外国人永久居留身份证时，国籍必填</view>
+                </view>
+                <view class="line border-top {{allFieldsStatus.gender}}">
+                    <label>性别</label>
+                    <radio-group bindchange="inputChange" class="radio-group" id="sex">
+                        <radio checked="{{male}}" value="1"></radio>男<radio checked="{{famale}}" class="radio2" value="0"></radio>女</radio-group>
+                </view>
+                <view class="line border-top {{allFieldsStatus.birth}}">
+                    <label>出生日期</label>
+                    <picker bindchange="inputChange" class="add-picker" id="birthday" mode="date" value="{{date?date:modeDate}}">
+                        <input alwaysEmbed="true" class="input iconright" disabled="true" placeholder="请选择出生日期" placeholderClass="placeholder" type="text" value="{{date}}"></input>
+                    </picker>
+                </view>
+            </view>
+            <view class="card-style toast">
+                <view class="toast__title">证件信息</view>
+                <block wx:for="{{selectedIdCards}}" wx:key="index">
+                    <block wx:if="{{index===0}}">
+                        <view class="line">
+                            <picker bindchange="bindIdTypeChange" class="contacts-add-idtypes" data-index="{{index}}" data-type="1" data-value="{{item.name}}" range="{{idTypes}}" value="{{item.idTypeIndex}}">
+                                <label class="icon cert_label">
+                                    <text class="cert_txt cert_txt_{{item.name.length}}">{{item.name}}</text>
+                                    <image src="https://img1.40017.cn/touch/hb/c/wxapp/image/common/arrow_list_common_right.png"></image>
+                                </label>
+                            </picker>
+                            <input adjustPosition="true" alwaysEmbed="true" bindchange="inputBlurHandler" bindfocus="inputFocus" bindinput="inputBlurHandler" class="input icon" data-index="{{index}}" id="{{item.certid}}" maxlength="{{item.certid=='1'||item.certid=='17'||item.certid=='18'?18:100}}" placeholder="与证件保持一致" placeholderClass="placeholder" type="text" value="{{item.value}}"></input>
+                            <view bindtap="deleteItem" class="delete" data-index="{{index}}" data-name="{{item.name}}" wx:if="{{selectedIdCards.length>1}}"></view>
+                        </view>
+                        <view class="line cardTime border-top">
+                            <label>
+                                <text class="line__expire">证件有效期</text>
+                            </label>
+                            <picker bindchange="inputChange" class="add-picker" data-index="{{index}}" id="certActiveTime" mode="date" value="{{item.certActiveTime}}">
+                                <input alwaysEmbed="true" class="input iconright" disabled="true" placeholder="如证件长期有效，无须填写" placeholderClass="placeholder" type="text" value="{{item.certActiveTime}}"></input>
+                            </picker>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="line border-top">
+                            <picker bindchange="bindIdTypeChange" bindtap="capickValue" class="idtypes contacts-add-idtypes" data-index="{{index}}" data-type="1" data-value="{{item.name}}" range="{{idTypes}}" value="{{item.idTypeIndex}}">
+                                <label class="icon cert_label">
+                                    <text class="cert_txt cert_txt_{{item.name.length}}">{{item.name}}</text>
+                                    <image src="https://img1.40017.cn/touch/hb/c/wxapp/image/common/arrow_list_common_right.png"></image>
+                                </label>
+                            </picker>
+                            <input adjustPosition="true" alwaysEmbed="true" bindfocus="inputFocus" bindinput="inputBlurHandler" class="input icon" data-index="{{index}}" id="{{item.certid}}" maxlength="{{item.certid=='1'||item.certid=='17'||item.certid=='18'?18:100}}" placeholder="与证件保持一致" placeholderClass="placeholder" type="text" value="{{item.value}}"></input>
+                            <view bindtap="deleteItem" class="delete" data-index="{{index}}" data-name="{{item.name}}" wx:if="{{selectedIdCards.length>1}}"></view>
+                        </view>
+                        <view class="line cardTime border-top">
+                            <label>
+                                <text class="line__expire">证件有效期</text>
+                            </label>
+                            <picker bindchange="inputChange" class="add-picker" data-index="{{index}}" id="certActiveTime" mode="date" value="{{item.certActiveTime}}">
+                                <input alwaysEmbed="true" class="input iconright" disabled="true" placeholder="如证件长期有效，无须填写" placeholderClass="placeholder" type="text" value="{{item.certActiveTime}}"></input>
+                            </picker>
+                        </view>
+                    </block>
+                </block>
+                <picker bindchange="bindIdTypeChange" class="line border-top add-idtype" data-type="2" range="{{idTypes}}" value="{{pickValue}}">
+                    <view>
+                        <span></span>添加证件</view>
+                </picker>
+            </view>
+            <view class="card-style toast" wx:if="{{!shareId}}">
+                <view class="line toast__myself" wx:if="{{!(saveUserData.familyRelation>0)}}">
+                    <label>是否本人</label>
+                    <switch bindchange="onSwitchChange" checked="{{saveUserData.personal}}" color="#0DD66C"></switch>
+                </view>
+                <view class="line toast__myself {{!(saveUserData.familyRelation>0)?'border-top':''}}" wx:if="{{!saveUserData.personal}}">
+                    <label>旅客关系</label>
+                    <picker bindchange="bindRelationChange" class="add-picker" range="{{relationArr}}" rangeKey="name" value="{{familyValue[saveUserData.familyRelation]}}">
+                        <label class="relation iconright {{!familyArr[saveUserData.familyRelation]?'relation_d':''}}">{{familyArr[saveUserData.familyRelation]||'请选择旅客关系'}}</label>
+                    </picker>
+                </view>
+                <view bindtap="removeContacts" class="line toast__myself border-top" wx:if="{{ischange}}">
+                    <label class="toast__delete">删除该联系人</label>
+                </view>
+            </view>
+            <view bindtap="save" class="save">保存</view>
+            <view class="agree-group,{{shakeStatus?'agree-shake':''}}">
+                <checkbox-group bindchange="checkchange">
+                    <checkbox id="checkif" value="agree"></checkbox>
+                </checkbox-group>
+                <text class="agree">我已阅读并同意授权以上信息用于产品预订及相关信息通知</text>
+            </view>
+        </view>
+        <view class="full-tips" wx:if="{{tipsHidden=='hide'?false:true}}">
+            <view class="tips-title border-bottom">中英文名填写规则</view>
+            <scroll-view class="content" scrollY="true">
+                <view class="tip-tip">*所填的中文、英文姓名须与所持证件一致</view>
+                <view class="tips-item">中文姓名填写规则</view>
+                <view class="info-item">1、若持护照登机，必须确认护照上有中文姓名；无中文姓名则在中文姓名栏填写英文姓名；</view>
+                <view class="info-item">2、中文姓名不得超过25个字符；</view>
+                <view class="info-item">3、中文姓名栏填写内容为英文姓名时：</view>
+                <view class="tips-demo">
+                    <view class="demo-wrap">
+                        <view class="demo-tip-tip">3-1、英文姓名不得超过24个字符，如姓名过长请使用缩写，姓氏不能缩写，名可以缩写。</view>
+                        <view class="demo-title">如Mathilda Davenport Robinson，则填写为：</view>
+                        <view class="demo-content">
+                            <label class="demo-name">中文姓名</label>
+                            <span class="demo-text">MD/Robinson</span>
+                        </view>
+                    </view>
+                    <view class="demo-wrap border-bottom">
+                        <view class="demo-tip-tip">3-2、请按照证件上的姓名顺序填写，姓与名中间加”/ ”</view>
+                        <view class="demo-title">如Smith Black，不区分大小写，则填写为：</view>
+                        <view class="demo-content">
+                            <label class="demo-name">中文姓名</label>
+                            <span class="demo-text">Smith/Black</span>
+                        </view>
+                    </view>
+                </view>
+                <view class="tips-item">英文姓名填写规则</view>
+                <view class="tips-demo">
+                    <view class="">
+                        <view class="info-item">1、中文姓名为“李三三”，则填写为：</view>
+                        <view class="demo-content-en demo-content-entop">
+                            <label class="demo-name">英文姓</label>
+                            <span class="demo-text">LI</span>
+                        </view>
+                        <view class="demo-content-en demo-content-enbot">
+                            <label class="demo-name">英文名</label>
+                            <span class="demo-text">SANSAN</span>
+                        </view>
+                    </view>
+                    <view class="">
+                        <view class="info-item">2、如乘客姓名包含特殊符号时，在姓中不可输入，名中用空格代替。</view>
+                        <view class="demo-content-en demo-content-entop">
+                            <label class="demo-name">英文姓</label>
+                            <span class="demo-text">STPAUL</span>
+                        </view>
+                        <view class="demo-content-en demo-content-enbot">
+                            <label class="demo-name">英文名</label>
+                            <span class="demo-text">LOISE SMITH</span>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view catchtap="toggleTips" class="tips-btm border-top"></view>
+        </view>
+        <template is="loadding" data="{{loadingShow:loadingShow}}"></template>
+    </view>
+</block>
+<view class="ok_box" wx:else>
+    <icon class="success_icon" size="200rpx" type="success"></icon>
+    <view class="ok_p1">提交成功</view>
+    <view class="ok_p2">信息已上传给了您的朋友，可以联系他查收哦～</view>
+    <view class="ok_block">
+        <view class="ok_tips">已提交</view>
+        <view class="ok_b_title">
+            <view class="ok_b_name" wx:if="{{inviteObj.name}}">{{inviteObj.name}}</view>
+            <view class="ok_b_name" wx:elif="{{inviteObj.eName}}">{{inviteObj.eName}}</view>
+        </view>
+        <view class="ok_b_li" wx:for="{{inviteObj.listNos}}">
+            <view class="ok_li_left">{{item.cerName}}</view>
+            <view class="ok_li_right">{{item.certNo}}</view>
+        </view>
+    </view>
+    <view class="ok_bottom ok_bottom_{{index}}" wx:for="{{2}}">
+        <view bindtap="toHome" class="to_home">
+            <view>去首页看看</view>
+            <view class="to_home_jian"></view>
+        </view>
+        <view bindtap="againAdd" class="btn_again">继续添加</view>
+        <view class="safe_temp"></view>
+    </view>
+</view>

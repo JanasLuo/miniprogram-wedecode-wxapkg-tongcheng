@@ -1,0 +1,11 @@
+.iphone-placeholder {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.overflow-hidden {
+    overflow: hidden
+}
+
+.overflow-auto {
+    overflow: auto
+}

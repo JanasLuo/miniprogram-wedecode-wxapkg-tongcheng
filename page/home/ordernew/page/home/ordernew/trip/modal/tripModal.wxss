@@ -1,0 +1,385 @@
+@import "../card/template/general.wxss";
+
+.info-popup,.info-popup-motion {
+    background-color: #fff;
+    border-radius: 24rpx;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    padding-bottom: 160rpx;
+    padding-left: 37rpx;
+    position: fixed;
+    right: 0;
+    transform: translateY(100%);
+    transition: transform .2s linear;
+    z-index: 999
+}
+
+.ipctaner {
+    max-height: 383rpx;
+    overflow-y: scroll
+}
+
+.ipc-scrl {
+    position: relative
+}
+
+.ipc-scrl::after {
+    background: linear-gradient(0deg,#fff,#ffffff00);
+    bottom: 0rpx;
+    content: "";
+    display: block;
+    height: 30rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.info-popup-motion {
+    transform: translateY(0)
+}
+
+.iptitle {
+    margin-bottom: 38rpx;
+    margin-top: 37rpx
+}
+
+.ip-shadow {
+    background: rgba(0,0,0,.8);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 999
+}
+
+.ip-clos-btn {
+    background: url("https://file.40017.cn/travelassistant/weixin/hcpabcd/closebtn.png") no-repeat;
+    background-size: 100%;
+    display: inline-block;
+    height: 50rpx;
+    margin-right: 30rpx;
+    width: 50rpx
+}
+
+.ipcotent {
+    display: flex;
+    margin-bottom: 20rpx
+}
+
+.ipcotent:last-child {
+    margin-bottom: 30rpx
+}
+
+.left-info {
+    flex: 36%
+}
+
+.rigt-info {
+    flex: 64%
+}
+
+.psg-name,.psg-seat {
+    font-size: 32rpx
+}
+
+.mrg-0 {
+    margin-right: 0
+}
+
+.clos-btn {
+    background-image: url("https://file.40017.cn/travelassistant/weixin/hcpabcd/icon_close_btn_3x.png")
+}
+
+.mar-20 {
+    margin-right: 20rpx
+}
+
+.po-pdb {
+    padding-bottom: 140rpx!important
+}
+
+.po-scl {
+    max-height: 403rpx;
+    padding-bottom: 20rpx
+}
+
+.pop-wdt {
+    width: calc(100% - 37rpx)
+}
+
+.dib {
+    display: inline-block
+}
+
+.disclaimer {
+    color: rgba(0,0,0,.47);
+    font-size: 28rpx;
+    font-weight: 300;
+    line-height: 40rpx;
+    margin-bottom: 36rpx;
+    margin-top: -30rpx
+}
+
+.share-guide {
+    background: rgba(0,0,0,.6);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 10001
+}
+
+.preview {
+    border-radius: 10rpx;
+    overflow: hidden
+}
+
+.pre-wrap {
+    border-radius: 20rpx;
+    height: 390rpx;
+    overflow: hidden
+}
+
+.pre-img,.prv-def {
+    height: 480rpx
+}
+
+.pre-img {
+    width: 600rpx
+}
+
+.share-panels {
+    background: #fff;
+    border-radius: 30rpx 30rpx 0 0;
+    bottom: 0;
+    height: 400rpx;
+    left: 0;
+    position: fixed;
+    right: 0
+}
+
+.share-clos {
+    filter: contrast(10%);
+    height: 26rpx;
+    padding: 12rpx;
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    width: 26rpx
+}
+
+.share-info {
+    margin-top: 56rpx;
+    position: relative
+}
+
+.share-info wx-button {
+    background: transparent;
+    height: 80rpx
+}
+
+.share-info .sh-btn-img {
+    height: 80rpx;
+    width: 500rpx
+}
+
+.sh-mark {
+    height: 34rpx;
+    position: absolute;
+    right: 0rpx;
+    top: -16rpx;
+    width: 150rpx
+}
+
+.check-passenger {
+    height: 44rpx;
+    margin-top: 30rpx
+}
+
+.psg-check {
+    height: 30rpx;
+    width: 30rpx
+}
+
+.psg-inf {
+    margin-left: 16rpx
+}
+
+.share-pan-clos {
+    height: 68rpx;
+    margin-top: 110rpx;
+    width: 68rpx
+}
+
+.st-wrap {
+    background: #fff;
+    border-radius: 20rpx;
+    height: 810rpx;
+    left: 0;
+    margin-left: calc((100% - 600rpx)/ 2);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    -webkit-transform: translateY(-50%);
+    width: 600rpx;
+    z-index: 10001
+}
+
+.st-wrap-only {
+    height: 454rpx
+}
+
+.st-close {
+    height: 68rpx;
+    left: calc(50% - 34rpx);
+    position: fixed;
+    top: calc(50% + 460rpx);
+    width: 68rpx;
+    z-index: 10001
+}
+
+.st-clos-only {
+    top: calc(50% + 282rpx)
+}
+
+.st-header {
+    padding: 42rpx 32rpx 50rpx
+}
+
+.st-t-lf {
+    max-width: 224rpx;
+    text-align: end
+}
+
+.st-t-md {
+    padding: 0 10rpx
+}
+
+.st-t-rt {
+    max-width: 224rpx
+}
+
+.st-info {
+    margin-top: 20rpx
+}
+
+.st-inf-img {
+    height: 20rpx;
+    margin-right: 10rpx;
+    width: 20rpx
+}
+
+.st-content {
+    height: 586rpx;
+    overflow-y: scroll;
+    overscroll-behavior: contain;
+    padding: 0 50rpx 50rpx 32rpx;
+    width: 100%
+}
+
+.st-cont-only {
+    height: 230rpx
+}
+
+.btm-shadow {
+    background: url("https://pic5.40017.cn/i/ori/1zY726IFecE.png") no-repeat 50%;
+    bottom: 36rpx;
+    height: 50rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    width: 100%
+}
+
+.st-slice {
+    min-height: 120rpx;
+    width: 100%
+}
+
+.st-sle-time {
+    align-items: flex-end;
+    height: 100%;
+    width: 76rpx
+}
+
+.st-tm {
+    position: relative
+}
+
+.st-dr {
+    text-align: end;
+    width: 100%
+}
+
+.st-dt {
+    color: #e03a00;
+    position: absolute;
+    right: 0;
+    top: -16rpx
+}
+
+.st-sle-line {
+    background: #e4e4e4;
+    border-radius: 4rpx;
+    height: 100%;
+    margin: 8rpx 16rpx;
+    min-height: 94rpx;
+    width: 8rpx
+}
+
+.st-sle-airport {
+    max-width: 402rpx
+}
+
+.st-s-main {
+    min-height: 42rpx;
+    padding-bottom: 10rpx
+}
+
+.st-air,.st-stop {
+    padding: 10rpx 0
+}
+
+.st-stop {
+    color: #e03a00
+}
+
+.st-e-main {
+    min-height: 42rpx;
+    padding-top: 10rpx
+}
+
+.st-sle-dott-line {
+    border: 4rpx dashed #e4e4e4;
+    height: 100%;
+    margin: 0 16rpx;
+    position: relative;
+    width: 8rpx
+}
+
+.circle {
+    background: #fff;
+    border: 4rpx solid #e4e4e4;
+    border-radius: 50%;
+    height: 20rpx;
+    left: -10rpx;
+    position: absolute;
+    top: calc(50% - 10rpx);
+    width: 20rpx
+}
+
+.st-sle-tranf {
+    background: linear-gradient(90deg,#ecfff8,#fff);
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    padding: 10rpx 12rpx;
+    width: 402rpx
+}

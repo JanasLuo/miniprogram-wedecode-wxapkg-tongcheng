@@ -1,0 +1,7 @@
+module.exports = ({
+  trainChecked: (function(e) {
+    return (e.filter((function(e) {
+      return (e.checked)
+    })))
+  }),
+});

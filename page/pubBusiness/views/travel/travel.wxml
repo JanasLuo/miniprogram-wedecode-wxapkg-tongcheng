@@ -1,0 +1,6 @@
+<view style="position:fixed;bottom:0;width:100%;left:0;right:0;z-index:100000" wx:if="{{!hidetabbar}}">
+    <tabbar current="4" id="tabbar"></tabbar>
+</view>
+<commonIndex id="tourIndex" pageOptions="{{pageOptions}}" wx:if="{{!optionsLoading}}"></commonIndex>
+<privateDomainChild id="private-domain-cid"></privateDomainChild>
+<privateDomainChildDJ id="private-domain-cid-dujia"></privateDomainChildDJ>

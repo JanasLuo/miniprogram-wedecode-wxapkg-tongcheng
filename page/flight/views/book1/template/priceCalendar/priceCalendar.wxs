@@ -1,0 +1,22 @@
+module.exports = ({
+  calListHandler: (function(r, e) {
+    var n = [];
+    if (e) return (r);;
+    for (var t = 0; 15 > t; t++) n.push(t);
+    return (n)
+  }),
+  judgeSearchDay: (function(r, e) {
+    return (r ? r == e : !1)
+  }),
+  figureScrollLeft: (function(r, e) {
+    var n = 0;
+    return (e && r.forEach((function(r, t) {
+      r.date == e && (n = t)
+    })), (3 > n ? 0 : 62 + 114 * (n - 3)) + "rpx")
+  }),
+  priceHandler: (function(r, e, n, t, u) {
+    var a = r.price;
+    var c = r.hlp;
+    return (u.hcpl ? t && (a = c) : r.date == e && n && n != a && (a = n), a ? "¥" + a : "查价")
+  }),
+});

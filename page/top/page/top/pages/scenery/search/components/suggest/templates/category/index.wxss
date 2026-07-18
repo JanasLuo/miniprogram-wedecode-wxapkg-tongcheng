@@ -1,0 +1,16 @@
+.search-suggest-category {
+    display: grid;
+    font-size: 24rpx;
+    gap: 10rpx;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    margin-top: 28rpx
+}
+
+.search-suggest-category .category-item {
+    background-color: #f7f8fb;
+    border-radius: 10rpx;
+    color: #111;
+    height: 66rpx;
+    padding: 0 18rpx;
+    width: 204rpx
+}

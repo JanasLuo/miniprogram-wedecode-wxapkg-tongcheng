@@ -1,0 +1,21 @@
+<view class="logout" wx:if="{{!isfail}}">
+    <view class="logotip">
+        <image class="logoimg" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/icon_yellow.png"></image>
+    </view>
+    <view class="title1">同程旅行将对以下信息进行审核</view>
+    <view class="content">
+        <view>1、已完成订单达90天以上</view>
+        <view>2、90天内无账号注销行为</view>
+        <view>3、已完成所有金融服务注销或者关闭</view>
+    </view>
+    <view class="tip">注：若存在同程旅游网站及APP、及艺龙旅行网站及APP关联账户，关联账户也将进行上述信息的审核</view>
+    <view bindtap="nexttap" class="nextbtn">下一步</view>
+</view>
+<view class="logout" wx:if="{{isfail}}">
+    <view class="logotip">
+        <image class="logoimg" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/icon_red.png"></image>
+    </view>
+    <view class="title1">账号注销失败</view>
+    <view class="content">{{failmsg}}</view>
+    <view bindtap="returnbtn" class="nextbtn">返回</view>
+</view>

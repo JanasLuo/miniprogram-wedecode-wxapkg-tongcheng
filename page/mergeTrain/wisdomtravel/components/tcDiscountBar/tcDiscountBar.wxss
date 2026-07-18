@@ -1,0 +1,37 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.coupon-bar {
+    background-color: #fff;
+    border-radius: 20rpx;
+    padding: 36rpx 0
+}
+
+.coupon-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 1em
+}
+
+.coupon-info {
+    font-size: 28rpx;
+    line-height: 1
+}
+
+.coupon-info wx-i {
+    color: #b2b2b2;
+    font-size: 22rpx;
+    margin-left: 7rpx
+}
+
+.no-coupon-text {
+    color: #999
+}
+
+.info_icon {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png) no-repeat 50%;
+    background-size: contain;
+    height: 22rpx;
+    margin-left: 12rpx;
+    width: 11rpx
+}

@@ -1,0 +1,407 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.ml4 {
+    margin-left: 8rpx
+}
+
+.mb8 {
+    margin-bottom: 16rpx
+}
+
+.ml8 {
+    margin-left: 16rpx
+}
+
+.mb4 {
+    margin-bottom: 8rpx
+}
+
+.gray {
+    background-color: #f6f8fb
+}
+
+.header {
+    background-color: #fff;
+    padding-left: 16rpx;
+    position: relative
+}
+
+.navbar {
+    height: 32px
+}
+
+.navbar .nav-item {
+    background: #f6f8fb;
+    border-radius: 16rpx;
+    height: 48rpx;
+    margin-right: 14rpx;
+    width: 80rpx
+}
+
+.nav-wrap__left {
+    background: #fff;
+    box-sizing: border-box;
+    height: 48rpx;
+    margin-right: 8rpx;
+    padding: 0 12rpx;
+    position: relative
+}
+
+.nav-wrap__left::before {
+    border-color: rgba(0,0,0,.08);
+    border-radius: 48rpx
+}
+
+.nav-wrap__left .left-icon {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.nav-wrap__left .msg-icon {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.nav-wrap__left .space-line {
+    background: hsla(0,0%,80%,.4);
+    height: 24rpx;
+    margin: 0 8rpx 0 6rpx;
+    width: 1rpx
+}
+
+.body-wrap {
+    padding-left: 16rpx;
+    padding-right: 16rpx;
+    padding-top: 12rpx;
+    position: relative;
+    z-index: 1
+}
+
+.body-wrap .bg {
+    background-size: 100%;
+    background: linear-gradient(180deg,#fff 58%,#edf1f7 81%);
+    bottom: 0;
+    height: calc(140px + 9.1vw);
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1
+}
+
+.search {
+    background: #f6f8fb;
+    border-radius: 24rpx;
+    height: 76rpx;
+    margin-bottom: 32rpx;
+    margin-left: 8rpx;
+    margin-right: 8rpx;
+    padding: 0 8rpx 0 24rpx
+}
+
+.search .input {
+    background: #e3e9f2;
+    border-radius: 8rpx;
+    height: 32rpx
+}
+
+.search .input-1 {
+    width: 128rpx
+}
+
+.search .input-2 {
+    width: 32rpx
+}
+
+.search .input-3 {
+    width: 192rpx
+}
+
+.search .line-v {
+    background: #e3e9f2;
+    border-radius: 2rpx;
+    height: 32rpx;
+    width: 2rpx
+}
+
+.search .btn {
+    background: #e3e9f2;
+    border-radius: 20rpx;
+    height: 60rpx;
+    width: 120rpx
+}
+
+.entrance {
+    border-radius: 24rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 32rpx
+}
+
+.entrance-item {
+    align-items: center;
+    display: flex;
+    flex: 0 0 16.666%;
+    flex-direction: column;
+    justify-content: center;
+    position: relative
+}
+
+.entrance-item .icon {
+    border-radius: 9.1vw;
+    height: 9.1vw;
+    width: 9.1vw
+}
+
+.entrance-item .name {
+    height: 26rpx;
+    margin-top: 8rpx;
+    width: 9.1vw
+}
+
+.entrance-item .idx-1,.entrance-item .idx-6 {
+    background: #ffeceb
+}
+
+.entrance-item .idx-2 {
+    background: #e8e9ff
+}
+
+.entrance-item .idx-3 {
+    background: #e0f7df
+}
+
+.entrance-item .idx-4 {
+    background: #fff2dc
+}
+
+.entrance-item .idx-5 {
+    background: #e2eeff
+}
+
+.marketing {
+    background: #fff;
+    padding: 16rpx 12rpx 12rpx
+}
+
+.marketing .roll {
+    height: 28rpx;
+    margin-bottom: 16rpx;
+    margin-left: 4rpx;
+    width: 386rpx
+}
+
+.marketing .marketing-item {
+    flex: 1;
+    height: 96rpx
+}
+
+.marketing-item~.marketing-item {
+    margin-left: 8rpx
+}
+
+.label {
+    box-sizing: border-box;
+    height: 60rpx;
+    overflow: hidden;
+    width: calc(100% + 16rpx)
+}
+
+.label .label-item {
+    background-color: #fff;
+    border-radius: 30rpx;
+    height: 60rpx;
+    margin: 0 8rpx 0 0;
+    width: 190rpx
+}
+
+.outlet {
+    background-color: #fff;
+    border-radius: 24rpx;
+    box-sizing: border-box;
+    height: 80rpx;
+    padding: 0 24rpx 0 16rpx
+}
+
+.outlet .count {
+    height: 40rpx;
+    width: 258rpx
+}
+
+.outlet .distance {
+    height: 34rpx;
+    width: 178rpx
+}
+
+.dest-module {
+    background: linear-gradient(180deg,#fff,#ffffff00 59%,#ffffff00);
+    border-radius: 24rpx 24rpx 0 0;
+    flex: 1
+}
+
+.dest-module~.dest-module {
+    margin-left: 16rpx
+}
+
+.dest-module .module-name {
+    height: 64rpx
+}
+
+.dest-list {
+    display: flex;
+    flex-wrap: wrap
+}
+
+.dest-list.top .dest-item {
+    height: 136rpx
+}
+
+.dest-list.top .dest-item:first-child {
+    border-top-left-radius: 8rpx
+}
+
+.dest-list.top .dest-item:nth-child(2) {
+    border-top-right-radius: 8rpx
+}
+
+.dest-list.top .dest-item:nth-last-child(2) {
+    border-bottom-left-radius: 8rpx
+}
+
+.dest-list.top .dest-item:last-child {
+    border-bottom-right-radius: 8rpx
+}
+
+.dest-list .dest-item {
+    background-color: #fff;
+    margin-top: 8rpx;
+    width: calc(50% - 2px)
+}
+
+.dest-list .dest-item:nth-of-type(2n+1) {
+    margin-right: 4px
+}
+
+.private {
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 220rpx;
+    justify-content: space-between;
+    padding: 24rpx 12rpx 12rpx
+}
+
+.private .avatar {
+    height: 80rpx;
+    margin-right: 22rpx;
+    width: 80rpx
+}
+
+.private .btn {
+    border-radius: 104rpx;
+    height: 56rpx;
+    width: 104rpx
+}
+
+.private .name {
+    height: 32rpx;
+    width: 372rpx
+}
+
+.private .desc {
+    height: 32rpx;
+    margin-top: 8rpx;
+    width: 398rpx
+}
+
+.private .discount {
+    height: 72rpx;
+    margin-top: 16rpx
+}
+
+.local .tab-list {
+    height: 56rpx;
+    margin-bottom: 16rpx
+}
+
+.local .tab-list .tab-item {
+    height: 40rpx;
+    margin-left: 16rpx;
+    width: 72rpx
+}
+
+.local .line-list {
+    height: 380rpx;
+    overflow: hidden
+}
+
+.local .line-list .line-item {
+    background: linear-gradient(180deg,#edf1f7 88px,#fff);
+    border-radius: 16rpx;
+    display: flex;
+    flex-direction: column;
+    height: 360rpx;
+    margin-left: 16rpx;
+    overflow: hidden;
+    position: relative;
+    width: 280rpx
+}
+
+.local .line-list .line-item .line-top {
+    height: 200rpx
+}
+
+.waterfall {
+    margin-top: 16rpx
+}
+
+.waterfall .line-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between
+}
+
+.waterfall .line-list-item {
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 400rpx;
+    margin-bottom: 16rpx;
+    padding: 16rpx;
+    width: calc(50% - 8rpx)
+}
+
+.waterfall .img-left {
+    height: 36rpx;
+    margin-bottom: 176rpx;
+    width: 130rpx
+}
+
+.waterfall .label {
+    height: 28rpx;
+    width: 90rpx
+}
+
+.waterfall .label1 {
+    height: 28rpx;
+    width: 60rpx
+}
+
+.waterfall .main-title {
+    height: 36rpx;
+    width: 232rpx
+}
+
+.waterfall .sub-title {
+    height: 36rpx;
+    width: 136rpx
+}
+
+.waterfall .price {
+    height: 36rpx;
+    width: 80rpx
+}

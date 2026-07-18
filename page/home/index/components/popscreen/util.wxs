@@ -1,0 +1,6 @@
+function match(t, c) {
+  return ((t || "").indexOf(c) >= 0)
+};
+module.exports = ({
+  match: match,
+});

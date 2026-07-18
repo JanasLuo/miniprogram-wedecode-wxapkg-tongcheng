@@ -1,0 +1,111 @@
+<view class="reserve-frame">
+    <view class="reserve-content">
+        <image alt="" class="reserve-frame-img" src="https://file.40017.cn/trainwechat/hx/ydx_s.png"></image>
+        <view class="reserve-frame-text overflow">
+            <view wx:if="{{!passengersLength}}">添加乘机人后查看权益</view>
+            <view wx:elif="{{passengersLength&&(showFtYdxTitle||enjoyListName)}}">
+                <view catchtap="handleInfo" class="reserve-frame-line" wx:if="{{showFtYdxTitle}}">
+                    <view>{{showFtYdxTitle}}</view>
+                    <hxIcon class="reserve-frame-info" extendStyle="font-size:26rpx !important; color:#06C584;" name="arrow-right" wx:if="{{transferType!='TI'&&transferType!='IT'&&passengersLength&&products.length}}"></hxIcon>
+                </view>
+                <view catchtap="handleInfo" class="reserve-frame-line" wx:if="{{tfTransferVip&&enjoyListName}}">
+                    <view>{{enjoyListName}}</view>
+                    <hxIcon class="reserve-frame-info" extendStyle="font-size:26rpx !important; color:#06C584;" name="arrow-right" wx:if="{{transferType!='TI'&&transferType!='IT'&&passengersLength&&enjoyListName}}"></hxIcon>
+                </view>
+            </view>
+            <view wx:else>恭喜你，当前航班已十分优惠！</view>
+        </view>
+    </view>
+    <popMask id="flightProductMask">
+        <view class="ydx_top" slot="head">
+            <image class="ydx_bg" mode="" src="https://file.40017.cn/trainwechat/hx/ydx_bg.png"></image>
+            <view class="ydx_title">
+                <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_s.png"></image>
+                <view class="ydx_sub">预订当前航班，享优惠豪礼</view>
+            </view>
+        </view>
+        <view class="mask-container">
+            <block wx:if="{{tfTransferVip&&enjoyList&&enjoyList.length}}">
+                <view class="ydx_body" wx:for="{{enjoyList}}" wx:for-index="serviceId" wx:for-item="product" wx:key="serviceId">
+                    <view class="inner">
+                        <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_gift.png"></image>
+                        <view class="content">
+                            <view>{{product.serviceName}}</view>
+                        </view>
+                    </view>
+                    <view bindtap="expandProductDesc" data-index="{{index}}" data-serviceId="{{product.serviceId}}" wx:if="{{product.serviceDesc&&product.serviceDesc.length}}">
+                        <view class="desc">
+                            <view class="describe">活动说明</view>
+                            <view class="expand">{{product.showQi?'收起':'查看'}}<hxIcon class="expand-icon" name="{{product.showQi?'arrow-up':'arrow-down'}}"></hxIcon>
+                            </view>
+                        </view>
+                        <view class="common">
+                            <view class="{{product.showQi?'showAllTip':'tip'}}" style="height: {{product.showQi?'auto;':'36rpx;'}}">
+                                <view wx:for="{{product.serviceDesc}}">{{item}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:if="{{item.products&&item.products.length}}" wx:for="{{showBindingShelfs}}" wx:key="index">
+                <view class="ydx_body" wx:for="{{item.products}}" wx:for-index="id" wx:for-item="goods" wx:key="id">
+                    <view class="inner">
+                        <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_gift.png"></image>
+                        <view class="content">
+                            <view>{{goods.productName}}</view>
+                            <view>数量：{{goods.rulesValidPassengers.length}}</view>
+                        </view>
+                    </view>
+                    <view bindtap="expandBindingDesc" data-id="{{goods.data}}" data-index="{{index}}">
+                        <view class="desc">
+                            <view class="describe">活动说明</view>
+                            <view class="expand">{{goods.showQi?'收起':'查看'}}<hxIcon class="expand-icon" name="{{goods.showQi?'arrow-up':'arrow-down'}}"></hxIcon>
+                            </view>
+                        </view>
+                        <view class="common">
+                            <rich-text nodes="<div class='{{goods.showQi?'showAllTip':'tip'}}'>{{goods.showQi?goods.ancillaryProductDetail&&goods.ancillaryProductDetail.serviceDescription:goods.ancillaryProductDetail&&goods.ancillaryProductDetail.useIntroduction}}</div>"></rich-text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <block wx:if="{{item.goodsInfos&&item.goodsInfos.length}}" wx:for="{{products}}" wx:key="index">
+                <view class="ydx_body {{promotionsList.length==1&&item.goodsInfos.length==1&&'ydx_bottom'}}" wx:for="{{item.goodsInfos}}" wx:for-index="id" wx:for-item="goods" wx:key="id">
+                    <view class="inner">
+                        <image mode="" src="https://file.40017.cn/trainwechat/hx/ydx_gift.png"></image>
+                        <view class="content">
+                            <view>{{goods.awardName}}</view>
+                            <view>数量：{{goods.count}}</view>
+                        </view>
+                        <view>
+                            <hxIcon bindtap="bookEnjoyTap" class="agreement-icon {{item.checked?'checked':''}}" data-id="{{index}}" name="{{item.checked?'enjoy':'uncheck'}}" wx:if="{{item.flightActive}}"></hxIcon>
+                            <text class="use-way" wx:else>出行后发放</text>
+                        </view>
+                    </view>
+                    <view bindtap="expandDesc" data-id="{{id}}" data-index="{{index}}">
+                        <view class="desc">
+                            <view class="describe">活动说明</view>
+                            <view class="expand">{{goods.showQi?'收起':'查看'}}<hxIcon class="expand-icon" name="{{goods.showQi?'arrow-up':'arrow-down'}}"></hxIcon>
+                            </view>
+                        </view>
+                        <view class="common">
+                            <rich-text nodes="<div class='{{goods.showQi?'showAllTip':'tip'}}'>{{goods.showQi?goods.newGoodsDesc||goods.goodsDesc:goods.contentText}}</div>"></rich-text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </popMask>
+</view>
+
+<wxs module="wxs">
+module.exports = ({
+  descFormat: (function(desc) {
+    var results = "";
+    if (!desc || !desc.length) return (results);
+    (desc || []).forEach((function(str) {
+      results = results + "\x3cview\x3e" + str + "\x3c/view\x3e"
+    }));
+    return (results)
+  }),
+});
+</wxs>

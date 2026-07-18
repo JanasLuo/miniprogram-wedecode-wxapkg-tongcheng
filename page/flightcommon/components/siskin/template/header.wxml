@@ -1,0 +1,20 @@
+<template name="header">
+    <view slot="overlay">
+        <slot name="outside"></slot>
+    </view>
+    <view style="height: {{HH}}px"></view>
+    <view class="{{HH?name=='AS'?'fd-as-f':'fd-dl-i':''}}" id="HD" style="{{name=='AS'?'border-radius: 32rpx 32rpx 0 0;':'border-radius: 24rpx 24rpx 0 0;'}}{{headerStyle}}">
+        <slot name="icon" wx:if="{{iconType=='slot'}}"></slot>
+        <view class="{{name=='AS'?'fd-as-a':'fd-dl-e'}}" wx:elif="{{iconType=='close'||iconType=='back'}}">
+            <fd-icon bind:tap="iconClose" class="{{name=='AS'?'fd-as-b':'fd-dl-d'}} {{iconType=='back'?name=='AS'?' fd-as_b':'fd-dl_d':''}}" extendStyle="font-size: 32rpx;color: #B2B2B2;{{CI}}{{closeIcon}}" name="{{iconType=='back'?'arrow-left':iconType}}"></fd-icon>
+        </view>
+        <view class="{{name=='AS'?'fd-as-a':'fd-dl-e'}}" wx:else></view>
+        <view class="{{name=='AS'?'fd-as-c':'fd-dl-a'}}" style="{{titleList.length>1&&name=='AS'?'padding-bottom: 16rpx;':''}}{{titleStyle}}" wx:if="{{title&&title!=='slot'||titleList.length==1&&!titleList[0].titleSlot}}">
+            <rich-text nodes="{{title!=='slot'&&title||titleList[0].title}}"></rich-text>
+            <view class="{{name=='AS'?'fd-as_c':'fd-dl_a'}}" style="{{subTitleStyle}}" wx:if="{{subTitle||titleList.length==1&&titleList[0].subTitle}}">
+                <rich-text nodes="{{subTitle||titleList[0].subTitle}}"></rich-text>
+            </view>
+        </view>
+        <slot name="title" wx:else></slot>
+    </view>
+</template>

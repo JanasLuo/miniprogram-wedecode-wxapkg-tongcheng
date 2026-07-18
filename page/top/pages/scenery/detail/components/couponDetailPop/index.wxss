@@ -1,0 +1,390 @@
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../page/top/pages/scenery/list/components/headDiscount/templates/rightsList/index.wxss";
+
+.cardListBox {
+    height: 100%;
+    width: 100%
+}
+
+.cardListBox .content {
+    background: #fff;
+    border-radius: 30rpx 30rpx 0 0;
+    width: 100%
+}
+
+.cardListTitle {
+    align-items: flex-end;
+    background: #fff;
+    color: #333;
+    display: flex;
+    flex: none;
+    font-size: 38rpx;
+    font-weight: 700;
+    height: 90rpx;
+    justify-content: space-between;
+    margin: 0 auto;
+    padding-left: 30rpx;
+    position: relative;
+    width: 100%
+}
+
+.cardListTitle .title {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500
+}
+
+.cardListTitle .closeBtn {
+    background: url(https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png) 50% no-repeat;
+    background-size: 40rpx 40rpx;
+    height: 80rpx;
+    position: absolute;
+    right: 10rpx;
+    top: 22rpx;
+    width: 80rpx
+}
+
+.coupon-item-container {
+    box-sizing: border-box;
+    margin-bottom: 30rpx;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.coupon-item {
+    background-color: #fffaf9;
+    border: 1rpx solid rgba(255,104,81,.3);
+    border-radius: 20rpx;
+    display: flex;
+    flex-direction: column;
+    min-height: 150rpx;
+    position: relative
+}
+
+.coupon-pop-content {
+    display: flex;
+    justify-content: space-between;
+    padding-right: 30rpx;
+    padding-top: 15rpx
+}
+
+.coupon-left {
+    display: flex
+}
+
+.coupon-amount {
+    align-items: center;
+    color: #ff512e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 170rpx
+}
+
+.amount-text {
+    align-items: baseline;
+    display: flex;
+    line-height: 1
+}
+
+.discount-text {
+    font-size: 60rpx;
+    font-weight: 500;
+    position: relative;
+    top: 2rpx
+}
+
+.small-amount-text {
+    font-size: 46rpx
+}
+
+.large-amount-text {
+    font-size: 60rpx
+}
+
+.unit-text {
+    font-size: 30rpx;
+    font-weight: 600
+}
+
+.max-discount {
+    align-items: center;
+    background-color: #ffe5df;
+    border-radius: 13rpx;
+    color: #f17153;
+    display: flex;
+    font-size: 20rpx;
+    height: 26rpx;
+    justify-content: center;
+    width: 88rpx
+}
+
+.dash-line {
+    height: 120rpx;
+    margin: auto;
+    width: 2rpx
+}
+
+.coupon-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: auto;
+    padding-left: 30rpx
+}
+
+.coupon-detail {
+    color: #666;
+    font-size: 20rpx;
+    line-height: 30rpx;
+    overflow: hidden;
+    transition: height .3s ease-in-out
+}
+
+.coupon-title {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-bottom: 3rpx
+}
+
+.coupon-validity {
+    color: #666;
+    font-size: 22rpx;
+    margin-bottom: 2rpx
+}
+
+.coupon-usage {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx
+}
+
+.usage-icon {
+    height: 10rpx;
+    margin-left: 8rpx;
+    position: relative;
+    width: 19rpx
+}
+
+.coupon-action {
+    align-items: center;
+    display: flex
+}
+
+.get-coupon {
+    background: linear-gradient(270deg,#ff5526,#ff8133);
+    border-radius: 38.5rpx;
+    display: flex;
+    height: 70rpx;
+    width: 152rpx
+}
+
+.get-coupon-text {
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 600;
+    margin: auto
+}
+
+.accepted-icon {
+    height: 80rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 104rpx
+}
+
+.cardListBox .priceAmount {
+    font-size: 60rpx;
+    position: relative;
+    top: 2rpx
+}
+
+.singe-batch {
+    display: flex;
+    flex-direction: column;
+    height: 43vh;
+    margin-top: 13rpx;
+    padding: 0 30rpx
+}
+
+.batch-detail {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    white-space: pre-wrap
+}
+
+.detail-scroll {
+    height: 30vh
+}
+
+.rights-content {
+    display: flex;
+    width: fit-content
+}
+
+.rights-content .rights-content-item {
+    padding-bottom: 25rpx;
+    position: relative
+}
+
+.rights-content .rights-arrow {
+    bottom: 0;
+    height: 18rpx;
+    position: absolute;
+    right: 50%;
+    transform: translateX(50%);
+    width: 40rpx;
+    z-index: 100
+}
+
+.rightsItem {
+    margin-right: 0!important;
+    width: 190rpx!important
+}
+
+.active .rightsItem .rightsIcon {
+    opacity: 1
+}
+
+.active .rightsItem .rightsTitle {
+    font-weight: 500
+}
+
+.rights-content-desc {
+    background: #f7f8fb;
+    border-radius: 20rpx;
+    margin: 0 30rpx;
+    order: 1rpx solid rgba(255,104,81,.3);
+    padding: 20rpx 20rpx 26rpx;
+    position: relative
+}
+
+.rights-content-desc .desc-title {
+    color: #111;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 36rpx;
+    margin-bottom: 3rpx
+}
+
+.rights-content-desc .desc-line {
+    background: #edeff1;
+    height: 1rpx;
+    margin: 16rpx 0 22rpx;
+    width: 100%
+}
+
+.rights-content-desc .desc-detail {
+    color: #111;
+    font-size: 26rpx;
+    line-height: 36rpx
+}
+
+.rights-content-desc .desc-mask {
+    background-color: #fff;
+    height: 20rpx;
+    position: absolute;
+    top: -20rpx;
+    width: 50rpx
+}
+
+.rights-content-desc .desc-mask.left {
+    left: -30rpx
+}
+
+.rights-content-desc .desc-mask.right {
+    right: -30rpx
+}
+
+.mileage-card {
+    background-color: #fffaf9;
+    border: 1rpx solid rgba(255,104,81,.3);
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    height: 110rpx;
+    margin: 20rpx 30rpx 0;
+    padding: 0 60rpx 0 30rpx;
+    width: 690rpx
+}
+
+.mileage-card,.mileage-content {
+    align-items: center;
+    display: flex
+}
+
+.mileage-content {
+    flex: 1
+}
+
+.mileage-icon {
+    height: 39rpx;
+    margin-right: 9rpx;
+    width: 39rpx
+}
+
+.mileage-text {
+    height: 29rpx;
+    width: 150rpx
+}
+
+.mileage-divider {
+    background-color: #e4e4e4;
+    height: 38rpx;
+    margin: 0 20rpx;
+    width: 2rpx
+}
+
+.mileage-desc {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden
+}
+
+.mileage-desc-text {
+    color: #592b24;
+    font-size: 24rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.mileage-highlight {
+    color: #ff5838
+}
+
+.mileage-currency {
+    font-family: TC Currency,PingFang SC,Helvetica Neue,Arial
+}
+
+.mileTitle {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 600;
+    margin-bottom: 30rpx;
+    padding: 0 30rpx
+}
+
+.rights-title {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 50rpx;
+    margin: 40rpx 0 20rpx 30rpx
+}
+
+.rights-sub-title {
+    color: #666;
+    font-size: 24rpx;
+    margin-left: 14rpx
+}

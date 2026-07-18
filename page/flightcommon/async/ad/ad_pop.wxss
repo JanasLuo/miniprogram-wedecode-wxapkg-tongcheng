@@ -1,0 +1,18 @@
+.close {
+    position: absolute;
+    right: 32rpx;
+    top: 16rpx;
+    z-index: 100
+}
+
+.ad-button {
+    align-items: center;
+    background-color: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 32rpx;
+    height: 80rpx;
+    justify-content: center;
+    margin: 20rpx 28rpx 0
+}

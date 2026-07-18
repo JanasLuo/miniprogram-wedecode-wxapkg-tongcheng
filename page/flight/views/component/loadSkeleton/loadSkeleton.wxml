@@ -1,0 +1,24 @@
+<view class="skeleton-screen" wx:if="{{loadIcon==0}}">
+    <view class="skeleton-progress" wx:if="{{loadProgress}}"></view>
+    <view class="skeleton-list {{index!=0?'border-top':''}}" wx:for="{{skeletonLen}}" wx:key="index">
+        <view class="skeleton-main">
+            <view class="skeleton-left">
+                <view class="bg-1"></view>
+                <view class="bg-2"></view>
+            </view>
+            <view class="skeleton-line"></view>
+            <view class="skeleton-mid">
+                <view class="bg-1"></view>
+                <view class="bg-2"></view>
+            </view>
+            <view class="skeleton-right">
+                <view class="bg-1"></view>
+                <view class="bg-3"></view>
+            </view>
+        </view>
+        <view class="skeleton-bottom"></view>
+    </view>
+</view>
+<view class="circle-load" wx:elif="{{loadIcon==1}}">
+    <image class="load-img" lazyLoad="true" mode="aspectFill"></image>
+</view>

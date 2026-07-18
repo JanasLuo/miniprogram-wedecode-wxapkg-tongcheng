@@ -1,0 +1,78 @@
+<author id="__PrivacyAuthorization"></author>
+<view class="head head1">
+    <image src="{{prizeData.belongBgImage}}"></image>
+</view>
+<view class="content">
+    <view class="card1 flex" wx:if="{{!(prizeData.prizeType==106&&prizeData.state==2)}}">
+        <view class="card-img">
+            <image mode="aspectFit" src="{{prizeData.prizeImage}}"></image>
+        </view>
+        <view class="card-info">
+            <view class="info-title ellipsis_2">{{prizeData.prizeTitle}}</view>
+            <view class="info-date flex">
+                <view class="time-icon"></view>
+                <view>{{prizeData.stateDesc}}</view>
+            </view>
+            <appjump appid="{{prizeData.appid}}" path="{{prizeData.redirectUrl}}" wx:if="{{prizeData.appid&&btnObj.btnTxt}}">
+                <view class="{{btnObj.btnStatus!=2?'card-btn':'send-btn'}} flex">{{btnObj.btnTxt}}</view>
+            </appjump>
+            <view bindtap="sendPrize" class="{{btnObj.btnStatus!=2?'card-btn':'send-btn'}} flex" data-name="{{btnObj.btnTxt}}" wx:if="{{!prizeData.appid&&btnObj.btnTxt}}">{{btnObj.btnTxt}}</view>
+        </view>
+    </view>
+    <view class="card1 flex" wx:if="{{prizeData.prizeType==106&&prizeData.state==2}}">
+        <view class="card-img">
+            <image mode="aspectFit" src="{{prizeData.prizeImage}}"></image>
+        </view>
+        <view class="code-detail">
+            <view class="c-detail-title ellipsis">{{prizeData.prizeTitle}}</view>
+            <view class="c-detail-code">
+                <view>兑换码：<text>{{prizeData.batchNo}}</text>
+                </view>
+            </view>
+        </view>
+        <view bindtap="copy" class="copy-btn c-detail-btn" data-num="{{prizeData.batchNo}}">复制</view>
+    </view>
+    <view class="card2" wx:if="{{prizeData.prizeType==103&&prizeData.state==1}}">
+        <view class="send-code">
+            <view bindtap="chooseAddr" class="code-info">
+                <view class="code-title ellipsis" wx:if="{{!prizeData.contact}}">添加收货地址</view>
+                <block wx:else>
+                    <view class="code-title ellipsis">{{prizeData.contact}} {{prizeData.mobile}}</view>
+                    <view class="code-num ellipsis">{{prizeData.address}}</view>
+                </block>
+                <view class="code-tip">
+                    <text>注：</text>请注意，奖励领取后不支持退改操作</view>
+                <view class="arrow"></view>
+            </view>
+        </view>
+    </view>
+    <view class="card2" wx:if="{{prizeData.prizeType==103&&prizeData.expressNo}}">
+        <view class="send-code">
+            <view class="code-info" wx:if="{{prizeData.expressCompany&&prizeData.expressNo}}">
+                <view class="code-title ellipsis wd">承运公司：{{prizeData.expressCompany}}</view>
+                <view class="code-num ellipsis wd">运单编号：{{prizeData.expressNo}}</view>
+                <view bindtap="copy" class="copy-btn" data-num="{{prizeData.expressNo}}">复制</view>
+            </view>
+            <view class="code-info">
+                <view class="code-title ellipsis">{{prizeData.contact}} {{prizeData.mobile}}</view>
+                <view class="code-num ellipsis">{{prizeData.address}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="rule" wx:if="{{prizeData.prizeType==102&&prizeData.state==1}}">
+        <view class="phone">
+            <view class="phone-title">充值手机号</view>
+            <input bindinput="getPhone" class="input-wrap" placeholder="请输入手机号" placeholderClass="p-hold" type="number"></input>
+        </view>
+        <view class="code-tip">
+            <text>注：</text>请注意，奖励领取后不支持退改操作</view>
+    </view>
+    <view class="rule" wx:if="{{prizeData.remark}}">
+        <view class="rule-title">使用说明</view>
+        <view class="rule-txt">
+            <rich-text nodes="{{prizeData.remark}}"></rich-text>
+        </view>
+    </view>
+</view>
+<view bindtap="goFrom" class="come-btn" data-burl="{{prizeData.belongUrl}}">查看奖励来源</view>
+<opensetting bindmyevent="setCallBack" content="开启后可填写收货地址" id="setting-id" showsetting="{{showSetting}}" title="开启查看地址权限"></opensetting>

@@ -1,0 +1,16 @@
+function getHeight(t, e, g) {
+  return (t && g && g.length ? e && e.length ? "top2" : "top1" : "")
+};
+var getW = (function(t, e) {
+  var g = 750 / t - 36;
+  return (0 != e && t - 1 != e && (g -= 36), g)
+});
+var getL = (function(t, e) {
+  var g = 750 / t * e;
+  return (e > 0 && (g += 36), g)
+});
+module.exports = ({
+  getW: getW,
+  getL: getL,
+  getHeight: getHeight,
+});

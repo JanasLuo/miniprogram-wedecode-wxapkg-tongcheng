@@ -1,0 +1,25 @@
+<view class="vip-miles-popup">
+    <view class="center-box" wx:if="{{visible}}">
+        <view bindtap="onClose" class="popup-mask"></view>
+        <view class="popup-container">
+            <view class="popup-content">
+                <view class="popup-header">
+                    <image class="emot" mode="aspectFit" src="https://file.40017.cn/trainwechat/miniapp/marketing/vip-miles-emot.png"></image>
+                    <text>免费赠{{vipMileage.mileageAmount}}里程(价值¥{{vipMileage.amount}})</text>
+                    <image class="slogan" mode="aspectFit" src="https://file.40017.cn/trainwechat/miniapp/marketing/vip-miles-slogan-1.png"></image>
+                </view>
+                <view class="popup-body">
+                    <view class="discount-amount">
+                        <text class="currency">￥</text>
+                        <text class="amount">{{vipMileage.amount}}</text>
+                    </view>
+                    <text class="discount-desc">里程赠送: 购火车票本单立减</text>
+                </view>
+                <view class="popup-footer">
+                    <button bindtap="onClose" class="discount-btn">优惠预订</button>
+                </view>
+                <image bindtap="onClose" class="close-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/miniapp/marketing/vip-miles-icon-close-circle.png"></image>
+            </view>
+        </view>
+    </view>
+</view>

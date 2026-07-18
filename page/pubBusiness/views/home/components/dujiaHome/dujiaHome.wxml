@@ -1,0 +1,42 @@
+<scroll-view enablePassive enhanced scrollWithAnimation scrollY bindscroll="onScroll" bindscrolltolower="onScrollToLower" catchtap="closeAllPop" class="home-wrap" lowerThreshold="{{1200}}" scrollIntoView="{{yToView}}" showScrollbar="{{false}}">
+    <view id="top"></view>
+    <skeleton isTabbarPage="{{isTabbarPage}}" moduleName="header" wx:if="{{headerLoading}}"></skeleton>
+    <block wx:else>
+        <navBar fixed="{{headFixed}}" id="navbar" isTabbarPage="{{isTabbarPage}}" locationCity="{{locationCity}}" navList="{{navList}}" navTheme="{{navTheme}}" popList="{{navpopList}}" unRead="{{unRead}}"></navBar>
+        <searchFixed fixed="{{headFixed}}" privateStrategy="{{privateStrategy}}" top="{{navbarHeight}}"></searchFixed>
+    </block>
+    <skeleton wx:if="{{mainLoading}}"></skeleton>
+    <view class="body-wrap" hidden="{{mainLoading}}">
+        <view class="bg"></view>
+        <search locationCity="{{locationCity}}" locationType="{{locationType}}" swiperAuto="{{swiperAuto}}"></search>
+        <entrance entranceList="{{entranceList}}"></entrance>
+        <block wx:if="{{isShowTailorCard}}">
+            <bookingCard bind:openDestPop="openDestPop" destCity="{{tailorDestCity}}" isAgent="{{isAgent}}" locationCity="{{locationCity}}" locationType="{{locationType}}" privateStrategy="{{privateStrategy}}" tabList="{{bookingCardTab}}"></bookingCard>
+            <tileTask privateStrategy="{{privateStrategy}}"></tileTask>
+        </block>
+        <tile config="{{tileConfig}}" wx:elif="{{tileConfig.isShow}}"></tile>
+        <block wx:if="{{!isShowTailorCard}}">
+            <labelList labelList="{{labelList}}" labelMore="{{labelMore}}"></labelList>
+            <outlet locationCity="{{locationCity}}"></outlet>
+        </block>
+        <local gpsCity="{{gpsCity}}" locationCity="{{locationCity}}" theme="{{localTheme}}" wx:if="{{localTheme.img}}"></local>
+        <dest destList="{{destList}}"></dest>
+        <view id="privateMiddle" style="position: relative; top: -{{statusBarHeight+100}}px"></view>
+        <privateMiddle config="{{privateConfig}}" fixed="{{privateMiddleExpand}}" isNewer="{{isNewer}}" privateStrategy="{{privateStrategy}}" wx:if="{{!mainLoading}}"></privateMiddle>
+        <outlet locationCity="{{locationCity}}" wx:if="{{isShowTailorCard}}"></outlet>
+        <waterfall gpsCity="{{gpsCity}}" locationCity="{{locationCity}}" lowerTime="{{lowerTime}}" privateStrategy="{{privateStrategy}}"></waterfall>
+        <privateBottom privateStrategy="{{privateStrategy}}"></privateBottom>
+        <view class="footer"></view>
+    </view>
+    <view bindtap="backTop" class="back-top-wrap" wx:if="{{isTabbarPage&&headFixed}}">
+        <image class="back-top-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1K5CRK5t5RK.png"></image>
+        <view>置顶</view>
+    </view>
+    <tab backIconData="{{backIconData}}" bind:backTo="backTo" pageFrom="home" unRead="{{unRead}}" wx:if="{{!isTabbarPage}}"></tab>
+    <ad adInfo="{{adInfo}}" wx:if="{{adInfo.img}}"></ad>
+    <activityPop id="activityPop" wx:if="{{isShowActivityPop}}"></activityPop>
+    <operation isScrolling="{{isScrolling}}" operationData="{{operationData}}" page="{{isTabbarPage?'dest':'home'}}" wx:if="{{!bottomLoading}}"></operation>
+</scroll-view>
+<poiDialog bindchangecity="changeCurCity" curCity="{{gpsCity}}" isShow="{{showPoiDialog}}"></poiDialog>
+<poiNote bind:startGeo="startGeo" fromPage="home" isShow="{{showPoiNote}}" noCityInfo="{{noCityInfo}}"></poiNote>
+<destPop bind:selectDest="onSelectDest" destPopOptions="{{destPopOptions}}" isShow="{{isShowDestPop}}"></destPop>

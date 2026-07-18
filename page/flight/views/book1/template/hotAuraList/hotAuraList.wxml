@@ -1,0 +1,9 @@
+<template name="B1_Hot_Aura_List">
+    <view bindtap="handleAdvJump" class="h68 rd-tl16 rd-tr16 no-repeat cover flex-ac pl28 pr28" data-adv="{{adv}}" style="background-image:url({{adv.image}})" wx:if="{{adv.image}}">
+        <image class="h24 mr16 flex-shrink-0" mode="heightFix" src="{{adv.titleImg}}" wx:if="{{adv.titleImg}}"></image>
+        <view class="h30 flex-ac flex-jc rd-4 bg-fff pl6 pr6 relative c-ff6a39 overflow-hidden" wx:if="{{pad&&pad.tpt===adv.promotionName&&pad.tpt&&pad.bpa}}">
+            <view class="dba bc-ffd2c3 rd-8"></view>
+            <view class="overflow fs22 lh22 fwb">{{pad.tpt}}¥{{pad.bpa}}</view>
+        </view>
+    </view>
+</template>

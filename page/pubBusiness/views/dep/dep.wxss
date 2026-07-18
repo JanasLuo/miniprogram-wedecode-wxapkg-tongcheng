@@ -1,0 +1,268 @@
+.border_t {
+    border: 0 solid #e4e4e4;
+    border-image: none
+}
+
+@media (-webkit-min-device-pixel-ratio:2) {
+    .border_t {
+        border-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAH0lEQVQIW2O8c+fOfwYsgBEkoaKiwogsBxKjtgQ2ywFMJyV5rQbuRgAAAABJRU5ErkJggg==) 2 2 stretch;
+        border-width: 0
+    }
+}
+
+.border_t {
+    border-top-width: 1px
+}
+
+.selected {
+    color: #06c584
+}
+
+.regular {
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-weight: 400
+}
+
+.semibold {
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-weight: 600
+}
+
+.common {
+    background-color: #f4f5f7;
+    border-radius: 8rpx;
+    float: left;
+    height: 72rpx;
+    line-height: 72rpx;
+    margin-bottom: 20rpx;
+    overflow: hidden;
+    text-align: center
+}
+
+page {
+    background-color: #fff;
+    color: #333;
+    font-size: 28rpx
+}
+
+.search_box {
+    margin: 24rpx 24rpx 40rpx
+}
+
+.search_box,.search_content {
+    align-items: center;
+    height: 64rpx
+}
+
+.search_content {
+    background: #f5f7fb;
+    border-radius: 36rpx
+}
+
+.search_icon {
+    background-image: url("https://file.40017.cn/touchweixinqq/wxapp/img/home/icon_search.png");
+    background-size: 100% 100%;
+    height: 32rpx;
+    margin: 0 10rpx 0 28rpx;
+    width: 32rpx
+}
+
+.search_input_mod {
+    position: relative
+}
+
+.search_city_input {
+    background: 0 0;
+    border: 0;
+    line-height: 40rpx;
+    margin-right: 68rpx;
+    outline: 0;
+    width: calc(100% - 68rpx)
+}
+
+.search_city_input_placeholder {
+    color: #999
+}
+
+.clear_icon_box {
+    height: 70rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 70rpx;
+    z-index: 99
+}
+
+.clear_icon {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%)
+}
+
+.city_main {
+    bottom: 0;
+    left: 0;
+    overflow-x: hidden;
+    position: absolute;
+    right: 0;
+    top: 128rpx;
+    width: 100%
+}
+
+.city_col {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0 94rpx 0 24rpx
+}
+
+.side_letter {
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    right: 0;
+    top: 128rpx;
+    z-index: 2
+}
+
+.side_letter_item {
+    color: #999;
+    display: block;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    padding: 4rpx 20rpx;
+    text-align: center
+}
+
+.list_tittle {
+    font-size: 24rpx;
+    line-height: 34rpx;
+    padding-bottom: 24rpx
+}
+
+.city_list_box,.loction_city {
+    overflow: hidden
+}
+
+.loction_city .curr_box {
+    box-sizing: border-box;
+    padding: 0 14px
+}
+
+.icon_location {
+    background-image: url("https://file.40017.cn/vacation_feresource/icon_location1.svg");
+    background-size: 100% 100%;
+    height: 32rpx;
+    width: 32rpx
+}
+
+.city_list_box .li>wx-view {
+    margin-left: 16rpx;
+    width: 23%
+}
+
+.nearby_list .li>wx-view {
+    width: calc(46% + 16rpx)
+}
+
+.nearby_list .li .item_box {
+    display: flex;
+    padding: 0 16rpx
+}
+
+.nearby_list .li .distance {
+    color: #999;
+    flex: 1
+}
+
+.city_list_box .li:nth-child(4n-3)>wx-view,.nearby_list .li:nth-child(4n-1)>wx-view {
+    margin-left: 0
+}
+
+.city_list_box .item_box>wx-view {
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 0 5%;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.city_list+.city_list,.dest_list {
+    margin-top: 10px
+}
+
+.dest_list .list_letter {
+    background: #f7f8fa;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin-left: -24rpx;
+    margin-right: -94px;
+    padding-left: 20rpx
+}
+
+.dest_list .li {
+    padding: 23rpx 0
+}
+
+.dest_list .li:nth-child(1),.result_content .li:nth-child(1) {
+    border-top-width: 0
+}
+
+.result_content {
+    margin-top: -20px
+}
+
+.result_content .li {
+    margin-left: 24rpx;
+    padding: 23rpx 0
+}
+
+.result_content .search_text {
+    color: #06c584
+}
+
+.result_content .tips {
+    color: #999;
+    line-height: 40rpx;
+    margin-top: 280rpx;
+    text-align: center
+}
+
+.swipe_letter {
+    background: rgba(51,51,51,.8);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 17px;
+    height: 50px;
+    left: 50%;
+    line-height: 50px;
+    margin: -25px 0 0 -25px;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    width: 50px;
+    z-index: 11
+}
+
+.side_letter_item.selected {
+    color: #06c584
+}
+
+.senium {
+    font-size: 42rpx
+}
+
+.senium .side_letter_item {
+    font-size: 32rpx;
+    line-height: 42rpx
+}
+
+.senium .list_tittle {
+    font-size: 32rpx;
+    line-height: 45rpx
+}
+
+.senium .swipe_letter {
+    font-size: 38rpx
+}

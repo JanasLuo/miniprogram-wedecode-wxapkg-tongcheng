@@ -1,0 +1,26 @@
+<view catch:touchmove="true" class="tab_box {{tabIndex===1&&eliteCrileCompinent?'tab_box_2':''}}" style="{{tabBgs.box}}">
+    <view style="height: {{menuBtnObj.top}}px"></view>
+    <view class="tab_title" style="width: {{menuBtnObj.left}}px; height: {{menuBtnObj.height}}px">福利中心</view>
+    <view class="tab_ul" style="{{tabBgs.ul}}">
+        <view bindtap="clickTab" class="tab_li {{tabIndex===index?'select':''}}" data-index="{{index}}" style="{{tabIndex===index?tabBgs.li:''}}" wx:for="{{tabList}}">
+            <text>{{item.title}}</text>
+        </view>
+    </view>
+</view>
+<mallIndex bind:pageScroll="mallPageScroll" isCombine="{{true}}" menuBtnObj="{{menuBtnObj}}" showTabbar="1" tabHeights="{{tabHeights}}" tabIndex="{{tabIndex}}" wxrefid="{{wxrefid}}" wx:if="{{!!tabInitHash[0]}}"></mallIndex>
+<view hidden="{{tabIndex!=1}}" wx:if="{{!!tabInitHash[1]}}">
+    <eliteCrileIndex bind:onScroll="eliteCriclePageScroll" fromFlag="2" id="eliteCrileIndex" tabHeights="{{tabHeights}}" tabIndex="{{tabIndex}}" wxrefid="{{wxrefid}}" wx:if="{{eliteCrileCompinent}}"></eliteCrileIndex>
+    <member-gather tabHeights="{{tabHeights}}" tabIndex="{{tabIndex}}" wxrefid="2000227163" wx:elif="{{showMemberGather}}"></member-gather>
+    <memberUpFreq bind:initResult="memberUpFreqInitResult" tabIndex="{{tabIndex}}" wxrefid="{{wxrefid}}" wx:elif="{{showMemberUpFreq}}"></memberUpFreq>
+    <member fromFlag="2" id="memberComp" tabHeights="{{tabHeights}}" tabIndex="{{tabIndex}}" wxrefid="2000641968" wx:else></member>
+</view>
+<view hidden="{{tabIndex!=2}}" wx:if="{{!!tabInitHash[2]}}">
+    <msindex class="msindex-cop" id="msindexComp" isBenefitsCenter="{{true}}" pageTabIndex="{{tabIndex}}" tabHeights="{{tabHeights}}"></msindex>
+</view>
+<view style="position:fixed;bottom:0;width:100%;left:0;right:0;z-index:100000">
+    <tabbar current="1" id="tabbar"></tabbar>
+</view>
+<root-portal>
+    <privateDomainChild id="private-domain-cid"></privateDomainChild>
+</root-portal>
+<inviteForGiftChild id="invite-for-gift-cid"></inviteForGiftChild>

@@ -1,0 +1,38 @@
+<template name="socketbridge">
+    <block wx:if="{{bridge_shareList.length>0}}">
+        <cover-view style="{{item.shareStyle}}" wx:if="{{item.show}}" wx:for="{{bridge_shareList}}" wx:key="index">
+            <button class="btn-hide" data-type="{{item.type}}" openType="share">
+                <cover-image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/alucky/line.png?v=4" style="{{item.btnStyle}}"></cover-image>
+            </button>
+        </cover-view>
+    </block>
+    <block wx:if="{{bridge_appList.length>0}}">
+        <cover-view style="{{item.appStyle}}" wx:if="{{item.show}}" wx:for="{{bridge_appList}}" wx:key="index">
+            <cover-image bindtap="bridgeSendApp" class="btn-hide" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/alucky/line.png?v=4" style="{{item.btnStyle}}" wx:if="{{item.type==1}}"></cover-image>
+            <navigator appId="{{item.appId}}" bindfail="bridgeNavigateFail" bindsuccess="bridgeNavigateSuccess" class="btn-hide" extraData="{{item.extradataJson}}" openType="navigate" path="{{item.path}}" target="miniProgram" version="release" wx:else>
+                <cover-image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/alucky/line.png?v=4" style="{{item.btnStyle}}"></cover-image>
+            </navigator>
+        </cover-view>
+    </block>
+    <block wx:if="{{bridge_contactList.length>0}}">
+        <cover-view style="{{item.contactStyle}}" wx:if="{{item.show}}" wx:for="{{bridge_contactList}}" wx:key="index">
+            <button class="btn-hide" openType="contact" sendMessageImg="{{item.img}}" sendMessagePath="{{item.path}}" sendMessageTitle="{{item.title}}" sessionFrom="{{item.from}}" showMessageCard="{{item.card}}">
+                <cover-image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/alucky/line.png?v=4" style="{{item.btnStyle}}"></cover-image>
+            </button>
+        </cover-view>
+    </block>
+    <cover-view style="{{bridge_phoneInfo.phoneStyle}}" wx:if="{{bridge_phoneInfo.show}}">
+        <button bindgetphonenumber="bridgeGetPhoneNumber" class="btn-hide" openType="getPhoneNumber">
+            <cover-image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/alucky/line.png?v=4" style="{{bridge_phoneInfo.btnStyle}}"></cover-image>
+        </button>
+    </cover-view>
+    <cover-view style="{{bridge_bannerInfo.bannerStyle}}" wx:if="{{bridge_bannerInfo.show&&!bridge_isShowAd}}">
+        <ad bindclose="bridgeAdError" binderror="bridgeAdError" bindload="bridgeAdLoad" class="unit-ad" unitId="{{bridge_bannerInfo.adUnitId}}"></ad>
+    </cover-view>
+    <cover-view style="{{bridge_subscribeInfo.subscribeStyle}}" wx:if="{{bridge_subscribeInfo.show}}">
+        <button bindtap="bridgeOpenSubscription" class="btn-hide">
+            <cover-image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/alucky/line.png?v=4" style="{{bridge_subscribeInfo.btnStyle}}"></cover-image>
+        </button>
+    </cover-view>
+    <author id="__PrivacyAuthorization"></author>
+</template>

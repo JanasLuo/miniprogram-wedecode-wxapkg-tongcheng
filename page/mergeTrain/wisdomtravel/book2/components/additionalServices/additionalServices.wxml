@@ -1,0 +1,83 @@
+<import src="../book1_5/template/sameTrainDuomaiDetail/index.wxml"></import>
+<popMask id="additionalServices">
+    <view wx:if="{{name=='9000'}}">
+        <template is="ADDITIONAL_SERVICES_VIP_HEAD" data="{{switchVipNavIndex:switchVipNavIndex,products:products}}" wx:if="{{isShowTab}}"></template>
+        <view class="baggageInfo-content{{isShowTab?' padding':''}}">
+            <scroll-view scrollY scrollAnchoring="{{true}}">
+                <template is="ADDITIONAL_SERVICES_VIP_BANNER" data="{{productDetail:productDetail,unit:currentData.unit,passengerNum:passengersLength}}"></template>
+                <template is="ADDITIONAL_SERVICES_PRODUCT_DETAILS" data="{{productDetail:productDetail}}"></template>
+                <template is="ADDITIONAL_SERVICE_FLOW" data="{{name:'使用流程',serviceFlow:productDetail.serviceFlow}}"></template>
+                <template is="ADDITIONAL_SERVICES_CHARACTERISTIC" data="{{productServiceTags:productDetail.productServiceTags}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'服务说明',detail:productDetail.serviceDescription}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退改说明',detail:productDetail.otherServiceTerms}}"></template>
+            </scroll-view>
+        </view>
+        <template is="ADDITIONAL_SERVICES_FOOT" data="{{switchVipNavIndex:switchVipNavIndex,currentData:currentData,position:position,showBtn:showBtn}}"></template>
+    </view>
+    <view wx:if="{{name=='9007'}}">
+        <view class="baggageInfo-content">
+            <template is="ADDITIONAL_BAGGAGE_HEAD" data></template>
+            <template is="ADDITIONAL_BAGGAGE_CONTENT" data></template>
+            <template is="ADDITIONAL_SERVICE_FLOW" data="{{list:list,name:'服务流程'}}"></template>
+            <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退订说明'}}"></template>
+        </view>
+        <template is="ADDITIONAL_SERVICE_BTN" data></template>
+    </view>
+    <view wx:if="{{name=='9032'||name=='9033'}}">
+        <view class="baggageInfo-content">
+            <scroll-view scrollY scrollAnchoring="{{true}}">
+                <template is="ADDITIONAL_SERVICE_TOP" data="{{title:productDetail.categoryName,price:productDetail.marketPrice,salePrice:productDetail.salePrice,backgroundImg:productDetail.productDetails&&productDetail.productDetails[0].url||'',unit:currentData.unit,salePointSummary:productDetail.salePointSummary}}"></template>
+                <template is="ADDITIONAL_SERVICE_FLOW" data="{{name:'使用流程',serviceFlow:productDetail.serviceFlow}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'使用说明',detail:productDetail.useIntroduction}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退订说明',detail:productDetail.otherServiceTerms}}"></template>
+            </scroll-view>
+        </view>
+        <template is="ADDITIONAL_SERVICES_FOOT" data="{{currentData:currentData,position:position,showBtn:showBtn}}"></template>
+    </view>
+    <view wx:if="{{name=='9003'}}">
+        <template is="ADDITIONAL_SERVICES_VIP_HEAD" data="{{switchVipNavIndex:switchVipNavIndex,products:products}}" wx:if="{{isShowTab}}"></template>
+        <view class="baggageInfo-content{{isShowTab?' padding':''}}">
+            <template is="ADDITIONAL_SERVICE_TOP" data="{{title:productDetail.categoryName,price:productDetail.marketPrice,salePrice:productDetail.salePrice,backgroundImg:productDetail.productDetails&&productDetail.productDetails[0].url||'',unit:currentData.unit,salePointSummary:productDetail.salePointSummary}}"></template>
+            <template is="ADDITIONAL_SERVICE_FLOW" data="{{name:'使用流程',serviceFlow:productDetail.serviceFlow}}"></template>
+            <template is="ADDITIONAL_SERVICE_FOOD" data="{{currentResurantList:currentResurantList,toggleInfo:toggleInfo,showDetail:showDetail,resurantList:resurantList}}"></template>
+            <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'使用说明',detail:productDetail.useIntroduction}}"></template>
+            <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退订说明',detail:productDetail.otherServiceTerms}}"></template>
+        </view>
+        <template is="ADDITIONAL_SERVICES_FOOT" data="{{switchVipNavIndex:switchVipNavIndex,currentData:currentData,position:position,showBtn:showBtn}}"></template>
+    </view>
+    <view wx:if="{{name=='9004'}}">
+        <block wx:if="{{shelfCode=='HX-WECHAT-CX-HX-DDTX-P15'&&(transferType=='FT'||transferType=='TF')}}">
+            <template is="ADDITIONAL_SERVICES_VIP_HEAD" data="{{switchVipNavIndex:switchVipNavIndex,products:products}}" wx:if="{{isShowTab}}"></template>
+            <view class="baggageInfo-content{{isShowTab?' padding':''}}">
+                <template is="ADDITIONAL_TF_SERVICES_VIP_BANNER" data="{{productDetail:productDetail,currentData:currentData,configTextList:productDetail.configTextList}}"></template>
+                <template is="ADDITIONAL_SERVICE_FLOW" data="{{name:'服务流程',serviceFlow:productDetail.serviceFlow,transferType:'FT'}}"></template>
+                <template is="ADDITIONAL_TF_SERVICES_PRODUCT_DETAILS" data="{{productDetail:productDetail}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退改说明',detail:productDetail.serviceDescription}}"></template>
+            </view>
+            <template is="ADDITIONAL_SERVICES_FOOT" data="{{switchVipNavIndex:switchVipNavIndex,currentData:currentData,position:position,showBtn:showBtn}}"></template>
+        </block>
+        <block wx:else>
+            <template is="ADDITIONAL_SERVICES_VIP_HEAD" data="{{switchVipNavIndex:switchVipNavIndex,products:products}}" wx:if="{{isShowTab}}"></template>
+            <view class="baggageInfo-content{{isShowTab?' padding':''}}">
+                <template is="ADDITIONAL_SERVICES_VIP_BANNER" data="{{productDetail:productDetail,unit:currentData.unit,passengerNum:passengersLength}}"></template>
+                <template is="ADDITIONAL_SERVICES_PRODUCT_DETAILS" data="{{productDetail:productDetail}}"></template>
+                <template is="ADDITIONAL_SERVICE_FLOW" data="{{name:'服务流程',serviceFlow:productDetail.serviceFlow}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'服务说明',detail:productDetail.useIntroduction}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退订说明'}}"></template>
+            </view>
+            <template is="ADDITIONAL_SERVICES_FOOT" data="{{switchVipNavIndex:switchVipNavIndex,currentData:currentData,position:position,showBtn:showBtn}}"></template>
+        </block>
+    </view>
+    <view wx:if="{{name=='9024'}}">
+        <block wx:if="{{shelfCode=='HX-WECHAT-CX-HX-DDTX-P15'&&(transferType=='FT'||transferType=='TF')}}">
+            <template is="ADDITIONAL_SERVICES_VIP_HEAD" data="{{switchVipNavIndex:switchVipNavIndex,products:products}}" wx:if="{{isShowTab}}"></template>
+            <view class="baggageInfo-content{{isShowTab?' padding':''}}">
+                <template is="ADDITIONAL_TF_SERVICES_VIP_BANNER" data="{{productDetail:productDetail,configTextList:productDetail.imageText,categoryType:productDetail.categoryType}}"></template>
+                <template is="ADDITIONAL_SERVICE_FLOW" data="{{name:'服务流程',serviceFlow:productDetail.imageText.serviceFlow}}"></template>
+                <template is="ADDITIONAL_TF_SERVICES_PRODUCT_DETAILS" data="{{productDetail:productDetail.imageText,shopInfo:productDetail.shopInfo,categoryType:productDetail.categoryType}}"></template>
+                <template is="ADDITIONAL_SERVICE_REFUNDDESC" data="{{name:'退改说明',detail:productDetail.imageText.refundChangeIntroduction}}"></template>
+            </view>
+            <template is="ADDITIONAL_SERVICES_FOOT" data="{{switchVipNavIndex:switchVipNavIndex,currentData:currentData,position:position,showBtn:showBtn}}"></template>
+        </block>
+    </view>
+</popMask>

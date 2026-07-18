@@ -1,0 +1,5 @@
+.gap16 {
+    display: flex;
+    -webkit-gap: 16rpx;
+    gap: 16rpx
+}

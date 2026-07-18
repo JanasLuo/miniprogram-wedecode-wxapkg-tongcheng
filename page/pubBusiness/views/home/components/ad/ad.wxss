@@ -1,0 +1,48 @@
+.wrap {
+    align-items: center;
+    background-color: rgba(0,0,0,.7);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 101
+}
+
+.content {
+    width: 600rpx
+}
+
+.main {
+    max-height: 900rpx;
+    overflow: auto;
+    position: relative
+}
+
+.main .tips {
+    background: rgba(0,0,0,.2);
+    border-radius: 4rpx;
+    color: #fff;
+    font-size: 20rpx;
+    line-height: 26rpx;
+    padding: 0 4rpx;
+    position: absolute;
+    right: 12rpx;
+    top: 12rpx
+}
+
+.main .img {
+    width: 100%
+}
+
+.close-icon {
+    margin-top: 48rpx;
+    text-align: center
+}
+
+.close-icon .img {
+    height: 80rpx;
+    width: 80rpx
+}

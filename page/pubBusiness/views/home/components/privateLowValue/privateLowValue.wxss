@@ -1,0 +1,67 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.private-card {
+    margin-top: 16rpx
+}
+
+.private-card .main {
+    background-color: #f6f8fb;
+    border-radius: 24rpx;
+    padding: 18rpx 12rpx 24rpx
+}
+
+.private-card .main .top .top-pic {
+    border-radius: 50%;
+    height: 52rpx;
+    width: 52rpx
+}
+
+.private-card .main .top .top-title {
+    color: #222;
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-left: 16rpx;
+    text-align: left
+}
+
+.private-card .main .top .top-title .top-title__name {
+    color: #6554e0
+}
+
+.private-card .main .mid {
+    margin: 20rpx 48rpx 0rpx
+}
+
+.private-card .main .mid .mid-title {
+    color: #222;
+    margin-top: 8rpx
+}
+
+.private-card .main .mid .mid-desc,.private-card .main .mid .mid-title {
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 34rpx;
+    line-height: 34rpx;
+    text-align: center
+}
+
+.private-card .main .mid .mid-desc {
+    color: #6a6a6a
+}
+
+.private-card .main .mid .service-icon {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.private-card .submit {
+    background: #f37742;
+    border-radius: 96rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 96rpx;
+    line-height: 96rpx;
+    margin-top: 24rpx;
+    text-align: center
+}

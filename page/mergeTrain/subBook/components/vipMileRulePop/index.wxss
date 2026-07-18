@@ -1,0 +1,5 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.vip-mile-rule-page {
+    padding: 24rpx
+}

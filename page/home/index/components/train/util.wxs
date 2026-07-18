@@ -1,0 +1,31 @@
+function getCss(t, e, n, a) {
+  var r = [];
+  var s = e.showName || e.jumpName || "";
+  var o = n.showName || n.jumpName || "";
+  var g = s.length >= 7 || o.length >= 7 ? "city_sm_2" : s.length > 5 || o.length > 5 ? "city_sm_1" : "";
+  return (g && r.push(g), a && r.push(0 === t ? "left_move" : "right_move"), (0 === t && !s || 1 === t && !o) && r.push("city_gray"), r.join(" "))
+};
+
+function getName(t) {
+  return (t = t || ({}), t.showName || t.jumpName || "")
+};
+
+function setRotate(t) {
+  return ("transform: translate3d(0,0,0) rotate(" + t + "deg); -webkit-transform: translate3d(0,0,0) rotate(" + t + "deg);")
+};
+
+function clip(t) {
+  return (t && t.length > 11 ? t.substring(0, 11) + "…" : t)
+};
+
+function getParentTabType(t, e) {
+  var n = e + "";
+  return (t[((nt_0 = (n), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] ? t[((nt_1 = (n), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))].childType : -1)
+};
+module.exports = ({
+  getCss: getCss,
+  getName: getName,
+  setRotate: setRotate,
+  clip: clip,
+  getPt: getParentTabType,
+});

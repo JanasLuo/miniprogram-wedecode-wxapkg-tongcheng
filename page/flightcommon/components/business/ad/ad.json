@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"empty":"/page/flightcommon/components/empty/index","natto-ad":"/page/flightcommon/async/ad/ad"},"componentPlaceholder":{"natto-ad":"empty"},"renderer":"skyline"}

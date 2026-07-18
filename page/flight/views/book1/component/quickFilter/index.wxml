@@ -1,0 +1,7 @@
+<view class="fast-filter-wrap {{careModeFlag?'care-mode':''}}">
+    <scroll-view bindscroll="$viewScroll" class="fast-filter-scroll-view" id="scroll-view32" scrollX="true">
+        <view :key="index" catchtap="clickTab" class="tab-item {{item.disabled?'disabled':item.checked?'checked':''}}" data-index="{{index}}" data-item="{{item}}" hidden="{{item.hide}}" wx:for="{{list}}">
+            <text>{{item.fd}}</text>
+        </view>
+    </scroll-view>
+</view>

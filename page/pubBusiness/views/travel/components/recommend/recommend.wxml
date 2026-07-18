@@ -1,0 +1,17 @@
+<view class="recommend-container">
+    <swiper autoplay="{{autoplay}}" bindchange="onSwiperChange" circular="{{dataList.length>1}}" class="swiper-container" current="{{activeIndex}}">
+        <swiper-item bindtap="onClickItem" class="recommend-item swiper-item-{{index}}" wx:for="{{dataList}}" wx:key="index">
+            <image class="recommend-image-cover" mode="widthFix" src="{{item.img}}"></image>
+            <view class="recommend-content">
+                <view class="recommend-title ellipsis1">{{item.mainTitle}}</view>
+                <view class="recommend-text ellipsis1">{{item.subTitle}}</view>
+            </view>
+        </swiper-item>
+    </swiper>
+    <view class="recommend-indicator" hidden="{{dataList.length<=1}}">
+        <view bindtap="onClickInd" class="recommend-indicator-item" data-index="{{index}}" wx:for="{{dataList}}" wx:key="index">
+            <image class="indicator-image-cover" src="{{item.smallImg}}"></image>
+            <view class="indicator-item-active" wx:if="{{activeIndex===index}}"></view>
+        </view>
+    </view>
+</view>

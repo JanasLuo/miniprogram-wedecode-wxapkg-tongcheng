@@ -1,0 +1,12 @@
+<view class="countdown_box flex">
+    <view class="countdown_num">{{util.setNum(countDownObj.day)}}</view>
+    <view>天</view>
+    <view class="countdown_num">{{util.setNum(countDownObj.hour)}}</view>
+    <view>时</view>
+    <view class="countdown_num">{{util.setNum(countDownObj.minute)}}</view>
+    <view>分</view>
+    <view class="countdown_num">{{util.setNum(countDownObj.second)}}</view>
+    <view>秒</view>
+</view>
+
+<wxs module="util" src="../../../../page/home/subPackages/mall/components/cashback/util.wxs"/>

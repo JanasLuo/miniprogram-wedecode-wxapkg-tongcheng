@@ -1,0 +1,50 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/safeArea.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+.city-page {
+    height: 100vh;
+    overflow: hidden
+}
+
+.city-body,.search {
+    background-color: #fff
+}
+
+.search {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 2
+}
+
+.search .search-main {
+    padding: 0 30rpx
+}
+
+.search .search-main .search-header,.search-suggest {
+    width: 100%
+}
+
+.city-select-main {
+    padding-top: 74rpx
+}
+
+.city-select-main.invisible {
+    pointer-events: none;
+    visibility: hidden
+}
+
+.select-resource,.select-sidebar {
+    height: 100%
+}
+
+::-webkit-scrollbar {
+    -webkit-appearance: none;
+    background: 0 0;
+    display: none;
+    height: 0!important;
+    width: 0!important
+}

@@ -1,0 +1,182 @@
+.reserve-wrap {
+    color: #333;
+    font-size: 26rpx
+}
+
+.reserve-con {
+    background: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 204rpx;
+    padding: 18rpx 24rpx 24rpx
+}
+
+.top {
+    justify-content: space-between
+}
+
+.top,.top .txt {
+    align-items: center;
+    display: flex
+}
+
+.top .price {
+    font-size: 13px
+}
+
+.add-btn {
+    align-items: center;
+    background: #06c584!important;
+    border-radius: 8rpx;
+    color: #fff!important;
+    display: flex;
+    font-size: 26rpx;
+    height: 44rpx;
+    justify-content: center;
+    line-height: 44rpx;
+    margin-left: auto;
+    padding: 0;
+    text-align: center;
+    width: 100rpx
+}
+
+.add-btn,.add-btn::after {
+    border: none
+}
+
+.mood-vip .add-btn {
+    background: bisque!important;
+    color: #8b500d!important
+}
+
+.reserve__complete {
+    background: #fff;
+    border-radius: 16rpx;
+    height: 136rpx;
+    line-height: 1;
+    padding: 32rpx 24rpx
+}
+
+.reserve__complete,.reserve__left {
+    display: flex;
+    justify-content: space-between
+}
+
+.reserve__left {
+    flex-direction: column
+}
+
+.reserve__title {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 26rpx
+}
+
+.reserve__title-sub {
+    color: #999;
+    font-size: 22rpx
+}
+
+.reserve__right {
+    align-items: center;
+    color: #06c584;
+    display: flex
+}
+
+.mood-vip .reserve__right {
+    color: #c08f57
+}
+
+.reserve-pop {
+    align-self: stretch;
+    background: url("https://file.40017.cn/flightnew/xcx/reservation/pop_bg_whole.png") no-repeat top/contain;
+    display: flex;
+    flex-direction: column;
+    height: 616rpx;
+    padding: 56rpx 32rpx 48rpx;
+    position: relative;
+    width: 600rpx
+}
+
+.reserve-pop__title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 48rpx;
+    line-height: 48rpx;
+    text-align: center
+}
+
+.reserve-pop__content {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 28rpx;
+    justify-content: center;
+    line-height: 42rpx;
+    margin: 24rpx auto 28rpx;
+    text-align: center
+}
+
+.price {
+    color: #ff6a39;
+    font-weight: 700
+}
+
+.reserve-pop__img {
+    background: url("https://file.40017.cn/flightnew/xcx/reservation/pop_bg.png") no-repeat 50%/contain;
+    height: 242rpx
+}
+
+.reserve-pop__bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto
+}
+
+.reserve-pop__btn {
+    align-items: center;
+    border-radius: 45rpx;
+    display: flex;
+    font-size: 32rpx;
+    height: 80rpx;
+    justify-content: center;
+    width: 252rpx
+}
+
+.reserve-pop__btn_cancel {
+    border: 1rpx solid #b2b2b2;
+    color: #666
+}
+
+.reserve-pop__btn_confirm {
+    background: #06c584!important;
+    border: none;
+    color: #fff!important;
+    font-weight: 700
+}
+
+.reserve-pop__btn_confirm::after {
+    border: none
+}
+
+.reserve-pop__close {
+    background: url("https://file.40017.cn/flightnew/xcx/reservation/close.png") no-repeat 50%/cover;
+    height: 32rpx;
+    position: absolute;
+    right: 24rpx;
+    top: 24rpx;
+    width: 32rpx
+}
+
+.sub-btn {
+    align-items: center;
+    border-top: 1rpx solid #f0f0f0;
+    color: #06c584;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 100rpx;
+    justify-content: center
+}

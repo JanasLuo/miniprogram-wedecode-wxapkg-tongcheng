@@ -1,0 +1,9 @@
+<view class="wrap" wx:if="{{list&&list.length>0}}">
+    <view class="q-item" wx:for="{{list}}" wx:key="index">
+        <view class="ask">
+            <view class="icon-q"></view>
+            <view>{{item.t}}?</view>
+        </view>
+        <view class="answer">答：{{item.c}}</view>
+    </view>
+</view>

@@ -1,0 +1,128 @@
+@import "../../../../page/traincommon/style/common.wxss";
+
+.layer {
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 999
+}
+
+.pop {
+    background-image: url(https://file.40017.cn/trainwechat/product/img/20200521/banner.png?v=1);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    border-radius: 20rpx;
+    left: 50%;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 600rpx
+}
+
+.top {
+    height: 198rpx;
+    padding-top: 56rpx
+}
+
+.t-title {
+    color: #333;
+    font-size: 42rpx;
+    font-weight: 700;
+    line-height: 50rpx;
+    margin-left: 40rpx
+}
+
+.t-sub-title {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    margin: 12rpx 0 0 40rpx
+}
+
+.main {
+    background-color: #fff;
+    border-radius: 20rpx 20rpx 0 0;
+    margin: 0 20rpx;
+    padding: 32rpx 16rpx 48rpx 32rpx
+}
+
+.m-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 34rpx
+}
+
+.m-sub-title {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    margin: 8rpx 0 0;
+    padding-bottom: 8rpx
+}
+
+.item {
+    margin-top: 24rpx
+}
+
+.i-icon,.left {
+    height: 38rpx;
+    width: 38rpx
+}
+
+.left {
+    align-self: center;
+    min-height: 38rpx;
+    min-width: 38rpx
+}
+
+.right {
+    margin-left: 22rpx
+}
+
+.l-title {
+    color: #333;
+    font-size: 24rpx;
+    line-height: 38rpx
+}
+
+.l-sub-title {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 36rpx
+}
+
+.l-tips {
+    color: #ff6d50;
+    font-size: 20rpx;
+    line-height: 34rpx
+}
+
+.btns {
+    background-color: #fff;
+    padding: 0 40rpx 52rpx
+}
+
+.btn {
+    color: #00c777;
+    font-size: 36rpx;
+    line-height: 50rpx;
+    padding: 20rpx 30rpx
+}
+
+.btn.thin-border-all::before {
+    border-color: #00c777;
+    border-radius: 90rpx
+}
+
+.stu-name {
+    color: #ff7864;
+    margin-right: 8rpx
+}

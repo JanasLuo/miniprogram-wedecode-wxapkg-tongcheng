@@ -1,0 +1,15 @@
+.filter-skeleton {
+    display: flex;
+    height: 81rpx;
+    justify-content: space-between;
+    margin-bottom: 18rpx;
+    padding: 0 20rpx
+}
+
+.filter-skeleton .filter-tag-skeleton {
+    background: #fff;
+    border-radius: 20rpx;
+    height: 81rpx;
+    margin-top: 0;
+    width: 229rpx
+}

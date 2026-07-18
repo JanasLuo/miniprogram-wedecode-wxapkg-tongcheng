@@ -1,0 +1,27 @@
+.logo-bar {
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100000
+}
+
+.logo-bar-content {
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    justify-content: center
+}
+
+.center {
+    align-items: center
+}
+
+.top {
+    align-items: flex-start
+}
+
+.logo-bar-content .logo {
+    max-height: 58rpx;
+    width: 240rpx
+}

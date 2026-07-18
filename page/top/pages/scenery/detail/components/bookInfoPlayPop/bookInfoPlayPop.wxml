@@ -1,0 +1,174 @@
+<popup-base footerSlot heightFull safeArea titleBorder titleSlot bind:close="closeBookInfoPlayPop" contentStyle="display: flex; flex-direction: column;" maxHeight="80vh" minHeight="50vh" visible="{{true}}">
+    <block wx:if="{{!bookInfoPlayPopLoading}}">
+        <view slot="title">
+            <view class="bTicket">
+                <view class="btMiddle title">购买须知</view>
+                <view bindtap="closeBookInfoPlayPop" class="btRight"></view>
+            </view>
+        </view>
+        <scroll-view scrollWithAnimation scrollY class="bookPop" scrollIntoView="{{scrollViewId}}" scrollIntoViewOffset="1">
+            <journeyInfo journeyInfo="{{travelJourney}}" productCode="{{productCode}}" productName="{{productName}}" wx:if="{{travelJourney}}"></journeyInfo>
+            <template is="costInfo" data="{{travelJourney:travelJourney,costTabSelectIndex:costTabSelectIndex,tabs:tabs,actionIds:actionIds}}"></template>
+            <template is="refundRules" data="{{refundModifyRules:refundModifyRules,tabs:tabs,actionIds:actionIds}}"></template>
+            <baseSelectInfo actionId="{{actionIds.useMethods}}" bind:toggleTab="handleToggleTab" id="useMethods" itemId="useMethods" playIncludeTab="{{tabs.useMethods}}" title="使用方法" wx:if="{{travelJourney&&travelJourney.useMethods&&travelJourney.useMethods.length}}">
+                <view class="useMethodsBox">
+                    <view class="useMethodsItem" wx:for="{{travelJourney.useMethods}}" wx:key="index">
+                        <view class="useMethodsTypeName">{{item.typeName}}</view>
+                        <view wx:for="{{item.useDetail}}" wx:for-index="dindex" wx:for-item="ditem" wx:key="dindex">{{ditem}}</view>
+                    </view>
+                </view>
+            </baseSelectInfo>
+            <template is="otherInfo" data="{{otherInstructionsData:otherInstructionsData,showDetailContentPop:showDetailContentPop,safeNoticeInfo:safeNoticeInfo,tabs:tabs,actionIds:actionIds}}"></template>
+        </scroll-view>
+        <view slot="footer">
+            <view class="playBottomBar">
+                <view bindtap="closeBookInfoPlayPop" class="playBottomBarBtn">返回预订</view>
+            </view>
+        </view>
+    </block>
+    <template is="skeleton" data wx:else></template>
+</popup-base>
+<template name="costInfo">
+    <baseSelectInfo actionId="{{actionIds.costInfo}}" bind:toggleTab="handleToggleTab" id="costInfo" itemId="costInfo" playIncludeTab="{{tabs.costInfo}}" title="费用包含" wx:if="{{travelJourney&&travelJourney.costIncludes&&travelJourney.costIncludes.length}}">
+        <view>
+            <scroll-view scrollWithAnimation scrollX class="costTabBox" scrollIntoView="item{{costTabSelectIndex}}">
+                <view bind:tap="selectCostIndex" class="costTabItemBox" data-index="{{index}}" id="item{{index}}" wx:for="{{travelJourney.costIncludes}}" wx:key="index">
+                    <view class="costTabItem {{costTabSelectIndex===index?'costTabItemActive':''}}" wx:if="{{item.name}}">{{item.name}}</view>
+                </view>
+            </scroll-view>
+            <view class="personDetail" wx:for="{{travelJourney.costIncludes}}" wx:key="index">
+                <block wx:if="{{index===costTabSelectIndex}}">
+                    <view class="personDesc">{{item.desc}}</view>
+                    <view class="costIncludes" wx:if="{{item.details&&item.details.length}}">
+                        <view class="costItems" wx:for="{{item.details}}" wx:for-index="dindex" wx:for-item="ditem" wx:key="dindex">
+                            <view class="costItemsTypeName" wx:if="{{ditem.typeName}}">{{ditem.typeName}}</view>
+                            <block wx:if="{{ditem.inclusionDescription&&ditem.inclusionDescription.length}}">
+                                <view class="costItemsBox" wx:for="{{ditem.inclusionDescription}}" wx:for-index="sindex" wx:for-item="sitem" wx:key="sindex">
+                                    <view class="costItemName {{sindex==ditem.inclusionDescription.length-1?'costItemNameLast':''}}">
+                                        <text class="costItemText">{{sitem.clauseName}}</text>
+                                    </view>
+                                    <view class="costItemDesc {{sindex==ditem.inclusionDescription.length-1?'costItemDescLast':''}}">
+                                        <text class="costItemText">{{sitem.clauseDesc}}</text>
+                                    </view>
+                                </view>
+                            </block>
+                        </view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </baseSelectInfo>
+</template>
+<template name="refundRules">
+    <baseSelectInfo actionId="{{actionIds.refundRules}}" bind:toggleTab="handleToggleTab" id="refundRules" itemId="refundRules" playIncludeTab="{{tabs.refundRules}}" title="退改规则" wx:if="{{refundModifyRules&&refundModifyRules.detail&&refundModifyRules.detail.length}}">
+        <view class="refundRuleBox">
+            <span wx:if="{{refundModifyRules.ruleDesc}}">{{refundModifyRules.ruleDesc}}</span>
+            <view>
+                <text>用户取消</text>
+                <view class="cancelTime">
+                    <view class="titleList">
+                        <text class="titleTime">取消时间</text>
+                        <text class="titleMoney">损失费用</text>
+                    </view>
+                    <view wx:for="{{refundModifyRules.detail}}" wx:key="index">
+                        <view class="cancelItemBox">
+                            <view class="cancelName {{index===refundModifyRules.detail.length-1?'cancelNameLast':''}}">
+                                <text>{{item.name}}</text>
+                            </view>
+                            <view class="cancelFee {{index===refundModifyRules.detail.length-1?'cancelFeeLast':''}}">
+                                <text>{{item.fee}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <text class="refundMoreTextTop">*如需改期，请申请退订后重新预订</text>
+            <text class="refundMoreTextBottom">*订单不支持部分退</text>
+        </view>
+    </baseSelectInfo>
+</template>
+<template name="otherInfo">
+    <block wx:if="{{otherInstructionsData&&otherInstructionsData.length}}">
+        <baseSelectInfo actionId="{{actionIds[item.id]}}" bind:toggleTab="handleToggleTab" id="{{item.id}}" itemId="{{item.id}}" playIncludeTab="{{tabs[item.id]}}" title="{{item.title}}" wx:for="{{otherInstructionsData}}" wx:key="index">
+            <view class="otherInfoBox">
+                <view class="otherItemContent" wx:for="{{item.contentList}}" wx:for-index="cindex" wx:for-item="citem" wx:key="cindex">
+                    <view class="otherItemTitle" wx:if="{{citem.title}}">{{citem.title}}</view>
+                    <block wx:if="{{citem&&citem.items&&citem.items.length}}">
+                        <view class="otherItemBox" wx:for="{{citem.items}}" wx:for-item="ditem" wx:key="dindex">
+                            <block wx:if="{{ditem&&ditem.subItems&&ditem.subItems.length}}">
+                                <text bind:tap="goPdfUrl" class="{{sitem.type==1||sitem.type==2?'otherLinkUrl':''}}" data-type="{{sitem.type}}" data-url="{{sitem.url}}" wx:if="{{sitem.text}}" wx:for="{{ditem.subItems}}" wx:for-item="sitem" wx:key="sindex">{{sitem.text}}</text>
+                                <view class="companyBox" wx:for="{{ditem.subItems}}" wx:for-item="sitem" wx:key="sindex">
+                                    <block wx:if="{{sitem&&sitem.type==3}}">
+                                        <mpImage myClass="companyImg" src="{{sitem.url}}" wx:if="{{sitem.url}}"></mpImage>
+                                        <view class="companyText">
+                                            <view>本件仅用于展示 以证明公司资质事宜</view>
+                                        </view>
+                                    </block>
+                                </view>
+                            </block>
+                        </view>
+                    </block>
+                </view>
+            </view>
+            <template is="detailContentPop" data="{{safeNoticeInfo:safeNoticeInfo}}" wx:if="{{showDetailContentPop&&safeNoticeInfo}}"></template>
+        </baseSelectInfo>
+    </block>
+</template>
+<template name="detailContentPop">
+    <popup-base closeIcon footerSlot safeArea bind:close="closePlayDetailContentPop" contentStyle="display: flex; flex-direction: column;" maxHeight="80vh" minHeight="50vh" title="安全指南及警示" visible="{{true}}">
+        <view class="bookPop">
+            <view class="safeTabContent">
+                <block wx:if="{{safeNoticeInfo&&safeNoticeInfo.contentList&&safeNoticeInfo.contentList.length}}">
+                    <view class="safeItemContent" wx:for="{{safeNoticeInfo.contentList}}" wx:for-item="citem" wx:key="cindex">
+                        <view class="safeItemTitle" wx:if="{{citem.title}}">{{citem.title}}</view>
+                        <block wx:if="{{citem&&citem.items&&citem.items.length}}">
+                            <view wx:for="{{citem.items}}" wx:for-item="ditem" wx:key="dindex">
+                                <block wx:if="{{ditem&&ditem.subItems&&ditem.subItems.length}}">
+                                    <text bind:tap="goPdfUrl" class="{{sitem.type==1||sitem.type==2?'otherLinkUrl safeLink':''}}" data-ispdf="true" data-title="{{sitem.text}}" data-type="{{sitem.type}}" data-url="{{sitem.url}}" wx:if="{{sitem.text}}" wx:for="{{ditem.subItems}}" wx:for-item="sitem" wx:key="sindex">{{sitem.text}}</text>
+                                </block>
+                            </view>
+                        </block>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view slot="footer">
+            <view class="playBottomBar">
+                <view bindtap="closePlayDetailContentPop" class="playBottomBarBtn">返回</view>
+            </view>
+        </view>
+    </popup-base>
+</template>
+<template name="skeleton">
+    <view slot="title">
+        <view class="bTicket">
+            <view class="btMiddle skeletonCommon skeletonTitle"></view>
+            <view bindtap="closeBookInfoPlayPop" class="btRight"></view>
+        </view>
+    </view>
+    <view class="skeletonContent">
+        <view class="skeletonCommon"></view>
+        <view class="skeletonTrip">
+            <view class="skeletonCommon skeletonIcon"></view>
+            <view>
+                <view class="skeletonCommon skeletonDetail"></view>
+                <view class="skeletonCommon skeletonDetailTwo"></view>
+            </view>
+        </view>
+        <view class="skeletonTripTwo">
+            <view class="skeletonCommon skeletonIcon"></view>
+            <view>
+                <view class="skeletonCommon skeletonDetail"></view>
+                <view class="skeletonCommon skeletonDetailTwo"></view>
+                <view class="skeletonCommon skeletonDetailThird"></view>
+                <view class="skeletonMask">
+                    <view class="skeletonCommon skeletonBtn"></view>
+                </view>
+            </view>
+        </view>
+        <view class="skeletonTab" wx:for="{{[1,2,3,4,5]}}" wx:key="index">
+            <view class="skeletonCommon"></view>
+            <view class="skeletonTabIcon"></view>
+        </view>
+    </view>
+</template>

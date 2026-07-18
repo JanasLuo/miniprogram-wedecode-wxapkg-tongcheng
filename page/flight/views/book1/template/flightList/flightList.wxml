@@ -1,0 +1,245 @@
+<template name="Flight_List_Direct">
+    <view bindtap="{{isPriceTrend?'buyFlight':'goBook15'}}" class="fi f_dir border-bottom {{listModel.checkFlightKey==flight.dst+flight.ast+flight.fn&&!isPriceTrend?'active':''}}" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-item="{{flight}}" wx:if="{{flight.atp}}">
+        <view class="f-1">
+            <view class="f-1-c remain-ticket" wx:if="{{fwxs.showHighCabinsTipsOrRemainTicketsTag(flight,filterHighCabin)}}">
+                <view class="rts-label">{{fwxs.showHighCabinsTipsOrRemainTicketsTag(flight,filterHighCabin)}}</view>
+            </view>
+            <view class="f-1-c" wx:if="{{fwxs.showRts(flight.newLps.rts)}}">
+                <view class="rts-label">{{fwxs.showRts(flight.newLps.rts)}}</view>
+            </view>
+            <view class="f-1-e" wx:else></view>
+        </view>
+        <block wx:if="{{showCollectBase&&!fwxs.isG5(flight)&&flight.newLps&&flight.newLps.ccid!=2&&!isGrab}}">
+            <view catchtap="toggleFavorite" class="collect-btn absolute t-0 r-16 z-1" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-flight="{{flight}}">
+                <image class="block w28 h28" mode="heightFix" src="https://file.40017.cn/assets/miniApp/common/collection/{{flight.isCollected?'collectioned':'collection'}}-icon.png"></image>
+            </view>
+            <view class="h18" wx:if="{{!( fwxs.showHighCabinsTipsOrRemainTicketsTag(flight,filterHighCabin)||fwxs.showRts(flight.newLps.rts) )&&flight.newLps.ltt&&flight.newLps.ltt.td}}"></view>
+        </block>
+        <view class="f-2">
+            <view class="f-2-l">
+                <view class="align-center f2lt">
+                    <view class="t-p">
+                        <view class="time font-bold">{{flight.dst}}</view>
+                        <view class="port" style="color:{{flight.start_name_color||''}}">{{fwxs.lenDeal(flight.dasn,4,3)}}{{flight.dat||''}}</view>
+                    </view>
+                    <view class="flex-center line-b">
+                        <view class="arrow-line"></view>
+                        <view class="flex-center stop-w" wx:if="{{flight.nos||flight.ps&&flight.ps.g5&&flight.ps.g5.g5sc}}">
+                            <view class="stop-t {{fwxs.checkG5Class(flight)?'org':''}}">{{fwxs.getStop(flight).time}}</view>
+                            <view class="stop-k border-all">{{fwxs.getStop(flight).key}}</view>
+                            <view class="stop-n">{{fwxs.getStop(flight).value}}</view>
+                        </view>
+                    </view>
+                    <view class="t-p a-t-p">
+                        <view class="time font-bold">{{flight.ast}}</view>
+                        <view class="port" style="color:{{flight.end_name_color||''}}">{{fwxs.lenDeal(flight.aasn,4,3)}}{{flight.aat||''}}</view>
+                        <view class="cross" wx:if="{{flight.ad}}">{{dateWxs.dateFormat(flight.at,'M月d日 w')}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="f-2-r">
+                <block wx:if="{{isGrab}}">
+                    <view class="grab-price">
+                        <text class="grab-flag">需抢票</text>
+                        <text class="price-sign grab-sign">¥</text>
+                        <text class="price-num grab-pn">{{flight.atp}}</text>
+                    </view>
+                    <view class="leabl-t2s grab-cabin" wx:if="{{flight.ps&&flight.ps.gt&&fwxs.robYCabinInfo(flight.ps.gt).atp}}">
+                        <view class="leabl-t2">{{fwxs.robYCabinInfo(flight.ps.gt).cd}}</view>
+                    </view>
+                </block>
+                <block wx:elif="{{flight.newLps.atpd||flight.newLps.atbpd||flight.newLps.atppd}}">
+                    <view class="org-n lh-1 font18 flight-price">
+                        <text class="org-n limit-label" wx:if="{{flight.newLps.ltt&&flight.newLps.ltt.td}}">{{flight.newLps.ltt.td}}</text>
+                        <text class="color-9" wx:elif="{{flight.newLps.atpd}}">{{flight.newLps.atpd}}</text>
+                        <text class="price-sign npsign font20 font-bold">¥</text>
+                        <text class="price-num font-bold font38">{{flight.atp}}</text>
+                    </view>
+                    <view class="n-label" wx:if="{{flight.newLps.atbpd}}">{{flight.newLps.atbpd}}</view>
+                    <view class="n-label" wx:if="{{flight.newLps.atppd}}">{{flight.newLps.atppd}}</view>
+                </block>
+                <block wx:else>
+                    <view class="org-n lh-1 flight-price">
+                        <text class="org-n limit-label" wx:if="{{flight.newLps.ltt&&flight.newLps.ltt.td}}">{{flight.newLps.ltt.td}}</text>
+                        <text class="hxj c-999 font20" wx:if="{{flight.newLps.dps&&flight.newLps.dps.bdp}}">¥{{flight.newLps.dps.bdp}}</text>
+                        <text class="price-sign psign font22 average" wx:if="{{flight&&(flight.newLps.dps&&flight.newLps.dps.iap||flight.newLps&&flight.newLps.app)}}">人均</text>
+                        <text class="price-sign psign font-bold font20">¥</text>
+                        <text class="price-num font-bold font38">{{flight.newLps.dps&&flight.newLps.dps.mdp||flight.newLps&&flight.newLps.app||flight.atp}}</text>
+                    </view>
+                    <block wx:if="{{flight.newLps.mts&&flight.newLps.mts.length}}">
+                        <view catch:tap="preferentialTagClick" class="leabl-t1s green-n {{flight.newLps.mts.length===2&&flight.newLps.mts.length-1===mti?'hasmt':''}}" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-flight="{{flight}}" data-item="{{mt}}" wx:for="{{flight.newLps.mts}}" wx:for-index="mti" wx:for-item="mt" wx:key="mti">
+                            <view class="ws-nowrap max-w276 relative yhh-ns {{mt.tpi?'ai-flex-end':'ai-baseline'}}" wx:if="{{abModel&&abModel.yhhTagAB&&(mt.tt==11||mt.tt==1)&&!(flight.newLps.dps&&flight.newLps.dps.bdp)}}">
+                                <view class="bg-size100 no-repeat w142 h30 t-10 r--6 absolute yyh-n-bg"></view>
+                                <view class="flex-td-e">
+                                    <image class="w100p inline-block h20 vertical-middle" mode="heightFix" src="{{mt.tpi}}" wx:if="{{mt.tpi}}"></image>
+                                    <view class="overflow flex-1 display-unset" wx:elif="{{mt.tpt}}">{{mt.tpt}}</view>
+                                    <view class="mg0-5 w1 h14 bg1" wx:if="{{mt.tpt||mt.tpi}}"></view>
+                                </view>
+                                <view class="flex-td-e shrink-0 {{mt.tpi||mt.tpt?'flex-1':'max-w200'}}">
+                                    <text class="overflow w-fit display-unset shrink-0 {{mt.tpi||mt.tpt?'flex-1':'max-w200'}}">{{fwxs.splitYhhText(mt.td).text}}<text class="font24">{{fwxs.splitYhhText(mt.td).price}}</text>
+                                    </text>
+                                    <iconx class="align-center" extendStyle="color:#FF6A39;font-size:12rpx;" name="caret-right" wx:if="{{fwxs.showPreferential(mt,flight,abModel)}}"></iconx>
+                                </view>
+                            </view>
+                            <view class="relative leabl-t1 align-center ws-nowrap max-w276" wx:else>
+                                <view class="dba bc-ff6a394d rd-8"></view>
+                                <image class="w100p inline-block h24 vertical-middle" mode="heightFix" src="{{mt.tpi}}" wx:if="{{mt.tpi}}"></image>
+                                <view class="overflow flex-1 display-unset" wx:elif="{{mt.tpt}}">{{mt.tpt}}</view>
+                                <view class="mg0-5 w1 h14 bg1" wx:if="{{mt.tpt||mt.tpi}}"></view>
+                                <view class="overflow w-fit display-unset shrink-0 {{mt.tpi?'flex-1':'max-w200'}}">{{mt.td}}</view>
+                                <iconx class="align-center" extendStyle="color:#FF6A39;font-size:12rpx;" name="caret-right" wx:if="{{fwxs.showPreferential(mt,flight,abModel)}}"></iconx>
+                            </view>
+                        </view>
+                    </block>
+                    <view class="leabl-t2s" wx:if="{{fwxs.processPts(flight.newLps,'2').length}}">
+                        <view class="leabl-t2" wx:for="{{fwxs.processPts(flight.newLps,'2')}}" wx:for-index="pti" wx:for-item="pt" wx:key="pti">{{pt.td}}</view>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view class="ds-flex pd0-28">
+            <view class="flex-1">
+                <view class="align-center f2lb">
+                    <block wx:if="{{fwxs.isG5(flight)}}">
+                        <block wx:if="{{fwxs.hasG5Icon(flight)}}">
+                            <view class="logo" style="background:url({{logoWxs.getAirLogo(0,flight.ps.g5.fftsd.ac,logoV)}}) no-repeat center center / contain"></view>
+                            <view>{{flight.ps.g5.fftsd.asn}}</view>
+                            <view class="v-line"></view>
+                            <view class="logo" style="background:url({{logoWxs.getAirLogo(0,flight.ps.g5.sftsd.ac,logoV)}}) no-repeat center center / contain"></view>
+                            <view>{{flight.ps.g5.sftsd.asn}}</view>
+                        </block>
+                        <block wx:else>
+                            <view class="logo" style="background:url({{logoWxs.getAirLogo(0,flight.ac,logoV)}}) no-repeat center center / contain"></view>
+                            <view>{{flight.asn}} {{flight.fn}}</view>
+                        </block>
+                        <view class="share-t" wx:if="{{flight.icsf}}">共享</view>
+                        <block wx:if="{{flight.td}}">
+                            <view class="v-line"></view>
+                            <view class="mg-r8">总{{fwxs.getHMText(flight.td)}}</view>
+                        </block>
+                    </block>
+                    <block wx:else>
+                        <view class="logo" style="background:url({{logoWxs.getAirLogo(0,flight.ac,logoV)}}) no-repeat center center / contain"></view>
+                        <view>{{flight.asn}} {{flight.fn}}</view>
+                        <view class="share-t" wx:if="{{flight.icsf}}">共享</view>
+                        <view class="v-line"></view>
+                        <view wx:if="{{fwxs.getAmn(flight)}}">{{fwxs.getAmn(flight)}}</view>
+                        <block wx:if="{{(fwxs.hasChildOrBaby(searchParams)||filterHighCabin)&&flight.newLps&&flight.newLps.clct&&flight.newLps.clct.length&&flight.newLps.clct[0]&&flight.newLps.clct[0].td}}">
+                            <view class="v-line"></view>
+                            <view class="yt-tag mg-r8">{{flight.newLps.clct[0].td}}</view>
+                        </block>
+                    </block>
+                    <template is="BETTER_TAGS" data="{{data:fwxs.betterTag(flight),isSingle:true,cIndex:cIndex}}" wx:if="{{fwxs.showTagsSingle(abModel,flight)}}"></template>
+                </view>
+                <view class="f-baggage" style="margin-top: 8rpx" wx:if="{{flight.newLps&&flight.newLps.brs&&flight.newLps.brs.length&&isShowBaggageInCard}}">
+                    <template is="Baggage_Info" data="{{flight:flight}}"></template>
+                </view>
+            </view>
+            <view class="{{fwxs.getTtListByTt(flight.newLps.pts,4).length?'max-w418':'flex-0-0-200'}} {{fwxs.processPts(flight.newLps,'2').length>1?'t--10':''}} pd-t4">
+                <block wx:if="{{isGrab}}"></block>
+                <block wx:elif="{{flight.newLps.atpd||flight.newLps.atbpd||flight.newLps.atppd}}">
+                    <block wx:if="{{flight.lps&&flight.lps.length&&flight.newLps.pts&&flight.newLps.pts.length}}">
+                        <view class="n-label align-center" wx:for="{{flight.newLps.pts}}" wx:for-index="pti" wx:for-item="pt" wx:key="pti">{{pt.td}}</view>
+                    </block>
+                </block>
+                <view class="leabl-t2s" wx:else>
+                    <block wx:if="{{flight.lps&&flight.lps.length&&fwxs.processPts(flight.newLps).length}}">
+                        <view class="leabl-t2 {{pt.tt==4?'items-baseline':'items-center'}}" wx:for="{{fwxs.processPts(flight.newLps)}}" wx:for-index="pti" wx:for-item="pt" wx:key="pti">
+                            <view class="center no-repeat cover min-w24 w24 h24 relative t-4 mr2" style="background-image:url({{pt.tpi}})" wx:if="{{pt.tpi}}"></view>
+                            <view>{{pt.td}}</view>
+                        </view>
+                    </block>
+                    <view class="leabl-t2" wx:elif="{{flight.ps&&flight.ps.gt&&fwxs.robYCabinInfo(flight.ps.gt).atp}}">{{fwxs.robYCabinInfo(flight.ps.gt).cd}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="tag-wrap {{flight.ssl?'zk':''}}" wx:if="{{fwxs.showTagsNewLine(abModel,flight)}}">
+            <view class="tag-box align-center" wx:if="{{flight.sls&&flight.sls.length||flight.newLps.bts&&flight.newLps.bts.length||fwxs.hasG5Sts(flight)}}">
+                <view class="bts-wrap" wx:if="{{flight.newLps.bts&&flight.newLps.bts.length&&!fwxs.hasG5Sts(flight)}}">
+                    <template is="BETTER_TAGS" data="{{data:d,cIndex:cIndex}}" wx:for="{{flight.newLps.bts}}" wx:for-item="d"></template>
+                    <template is="HAS_SHARE" data="{{flight:flight,fIndex:fIndex,cIndex:cIndex,item:item,logoV:logoV}}" wx:if="{{flight.sls&&flight.sls.length}}"></template>
+                </view>
+                <scroll-view enablePassive class="h40 w100p overflow-hidden" enhanced="{{true}}" scrollX="true" showScrollbar="{{false}}" wx:if="{{fwxs.hasG5Sts(flight)}}">
+                    <view class="bts-wrap {{fwxs.hasG5Sts(flight)?'g5style':''}}">
+                        <block wx:if="{{flight.newLps.bts&&flight.newLps.bts.length}}">
+                            <template is="BETTER_TAGS" data="{{data:d,cIndex:cIndex}}" wx:for="{{flight.newLps.bts}}" wx:for-item="d"></template>
+                        </block>
+                        <template is="BETTER_TAGS" data="{{data:fwxs.g5MutilData(flight),cIndex:cIndex}}" wx:if="{{fwxs.hasG5Sts(flight)}}"></template>
+                    </view>
+                </scroll-view>
+                <view catchtap="showShareFlight" class="info-box {{flight.newLps.bts&&flight.newLps.bts.length>1||fwxs.hasG5Sts(flight)?'bts':''}}" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" wx:if="{{flight.sls&&flight.sls.length}}">
+                    <view class="share-wrap align-center">
+                        <template is="HAS_SHARE" data="{{flight:flight,fIndex:fIndex,cIndex:cIndex,item:item,logoV:logoV}}" wx:if="{{!(flight.newLps.bts&&flight.newLps.bts.length)||fwxs.hasG5Sts(flight)}}"></template>
+                        <block wx:if="{{flight.ssl}}">
+                            <view class="sf-wrap" wx:if="{{flight.sls&&flight.sls.length}}">
+                                <view catchtap="shareGoBook15" class="sf-item border-all" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-item="{{sf}}" wx:for="{{flight.sls}}" wx:for-item="sf">
+                                    <view class="lg" style="background:url({{logoWxs.getAirLogo(0,sf.ac,logoV)}}) no-repeat center center / contain"></view>
+                                    <view class="an">{{sf.asn}}</view>
+                                    <view class="price align-center">
+                                        <text class="org-n font20">¥{{sf.newLps&&(sf.newLps.dps&&sf.newLps.dps.mdp||sf.newLps.app)||sf.atp}}</text>
+                                    </view>
+                                    <iconx extendStyle="color:rgba(255, 106, 57, 1);font-size:18rpx;line-height:1;" name="arrow-right"></iconx>
+                                </view>
+                            </view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+            <view class="sf-extra align-center font20 color-9;" wx:if="{{flight.sls&&flight.sls.length&&flight.ssl}}">
+                <iconx extendStyle="color:rgba(6, 197, 132, 1);margin-right:9rpx;font-size:24rpx;" name="explain-line"></iconx>{{fwxs.getLabelText(flight)}}</view>
+        </view>
+        <view catch:tap="clickUpgrade" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-item="{{flight}}">
+            <template is="UPGRADE_CABIN" data="{{flight:flight}}" wx:if="{{flight.newLps.buc&&flight.newLps.buc.ucn}}"></template>
+        </view>
+    </view>
+</template>
+<template name="Baggage_Info">
+    <iconx extendStyle="color:#999;font-size:{{isShare?22:20}}rpx;margin-right:{{isShare?4:8}}rpx;" name="box-line"></iconx>
+    <text>成人：</text>
+    <block wx:for="{{flight.newLps.brs}}" wx:for-item="brsT">
+        <text>{{brsT.cn==-1?'不限件数':'限'+brsT.cn+'件'}}</text>
+        <text>·{{brsT.al}}KG</text>
+    </block>
+</template>
+<template name="HAS_SHARE">
+    <view catchtap="showShareFlight" class="has-share align-center" data-cindex="{{cIndex}}" data-findex="{{fIndex}}">
+        <view class="logo-list border-all" wx:if="{{!flight.ssl&&flight.sls&&flight.sls.length}}">
+            <view class="lg-wrap align-center" wx:for="{{flight.sls}}" wx:for-index="sIdx">
+                <view class="lg" style="background:url({{logoWxs.getAirLogo(0,item.ac,logoV)}}) no-repeat center center / contain"></view>
+            </view>
+            <view class="share-text">{{!flight.ssl?'含共享':''}}</view>
+        </view>
+        <iconx extendStyle="font-size:24rpx;color:#B2B2B2;margin-left:8rpx;margin-right:8rpx;" name="arrow-down" style="line-height:1;{{flight.ssl?'transform: rotate(-180deg);':''}}" wx:if="{{(flight.newLps.bts&&flight.newLps.bts.length||0)!==0||(flight.newLps.bts&&flight.newLps.bts.length||0)===0&&!flight.ssl}}"></iconx>
+    </view>
+</template>
+<template name="BETTER_TAGS">
+    <view catchtap="openBtsPop" class="b1-btag-item {{'tag'+(data.tt||'')}} border-all align-center {{isSingle?'single':''}}" data-c-index="{{cIndex}}" data-ms="{{data.ms}}" data-td="{{data.td}}" data-tt="{{data.tt}}">
+        <iconx extendStyle="font-size:20rpx;color:#06c584;" name="checked" newTag="true" wx:if="{{data.type=='g5'}}"></iconx>
+        <view class="lb-icon w85 h28 contain bg-center no-repeat" style="background-image: url('https://file.40017.cn/img140017cnproduct/fed/tcelxcx/icon-book-together.png')" wx:elif="{{data.tt=='29'}}"></view>
+        <view class="lb-icon" wx:elif="{{data.tt=='21'}}"></view>
+        <image class="drlj-icon" mode="heightFix" src="{{data.tpi}}" wx:elif="{{data.tt=='28'&&data.tpi}}"></image>
+        <view>{{data.td}}</view>
+        <iconx extendStyle="color:${{data.tt=='21'?'#FF6A39':'#B2B2B2'}};font-size:18rpx;" name="arrow-right" wx:if="{{data.tt=='21'||data.tt=='28'}}"></iconx>
+    </view>
+</template>
+<template name="UPGRADE_CABIN">
+    <view class="upgrade-cabin-box pd16-28">
+        <view class="border-outer">
+            <view class="border-inner upgrade-cabin align-center">
+                <view class="c-c08f57 font22 font-bold">{{flight.newLps.buc.ucn}}：</view>
+                <view class="sale-point align-center flex-1 mg-r10" wx:if="{{flight.newLps.buc.points&&flight.newLps.buc.points.length}}">
+                    <view class="align-center {{index!=0?'mg-l24':''}}" wx:for="{{flight.newLps.buc.points}}">
+                        <view class="icon-upgrade w24 h22 mg-r4"></view>
+                        <view class="c-888 font22">{{item}}</view>
+                    </view>
+                </view>
+                <view class="font22 c-ff6a39 font-bold align-center mg-r16 price-desc" wx:if="{{flight.newLps.buc.priceDesc}}">
+                    <view>{{flight.newLps.buc.priceDesc}}</view>
+                    <iconx class="align-center" extendStyle="color:#FF6A39;font-size:12rpx;line-height:1;" name="caret-right"></iconx>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="fwxs" src="../../../page/flight/views/book1/template/flightList/flightList.wxs"/>

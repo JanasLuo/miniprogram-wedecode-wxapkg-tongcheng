@@ -1,0 +1,45 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.vip-mile-subsidy {
+    box-sizing: border-box;
+    font-size: 26rpx;
+    line-height: 1;
+    padding-bottom: 35rpx
+}
+
+.vip-mile-subsidy .mile-des {
+    padding-right: 12rpx;
+    text-align: right
+}
+
+.vip-mile-subsidy .mile-icon-radio {
+    margin-left: 12rpx
+}
+
+.mile-tag {
+    border-radius: 4rpx;
+    color: #ff6a39;
+    font-size: 20rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-left: 8rpx;
+    padding: 4rpx 6rpx
+}
+
+.mile-tag.thin-border-all::before {
+    border-color: #ffc4b0;
+    border-radius: 8rpx
+}
+
+.flex1 {
+    flex: 1
+}
+
+.mile-train-radio.train-radio {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.red-color {
+    color: #ff6a39
+}

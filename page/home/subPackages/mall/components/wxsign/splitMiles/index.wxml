@@ -1,0 +1,62 @@
+<view class="split-miles" wx:if="{{mileInfo&&activityInfo&&isShowActivity&&activityInfo.payMileageAmount&&activityInfo.valid}}">
+    <view class="split-miles-container">
+        <view class="sms-record">
+            <text bind:tap="closeRecordPopup">记录</text>
+            <image class="sms-arrow" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/arrow_brown.png"></image>
+        </view>
+        <view class="sms-container">
+            <view class="smc-title">今日奖池<text>（报名人数：{{mileInfo.participateCount}}，预计最高分到1000里程）</text>
+            </view>
+            <view class="smc-miles">
+                <view class="miles-list-wrap">
+                    <view class="miles-list" wx:for="{{milesNumList}}" wx:key="index">{{item}}</view>
+                </view>
+                <view class="smc-btn-wrap">
+                    <view bind:tap="signUpActivity" class="smc-btn" style="background:{{isJoined?'#F7998A':''}}">{{isJoined?'已报名成功':'报名参与'}}</view>
+                    <text class="smc-text">使用{{activityInfo.payMileageAmount}}里程积分</text>
+                </view>
+            </view>
+            <text class="sms-tips">今日报名 - 明日{{activityInfo.lastestSignTime}}点前打卡 - {{activityInfo.sendMileageTime}}点瓜分里程积分</text>
+        </view>
+    </view>
+</view>
+<view class="task-popup" wx:if="{{isShowTaskPopup}}">
+    <view bind:tap="closeTPopup" catchtouchmove="a" class="mask"></view>
+    <view class="{{isTaskCom?'taskcom':'tp-cointaner'}}">
+        <image catchtouchmove="a" class="tp-top" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/split_mile_popup.png"></image>
+        <image class="tp-title" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/bmcg.png"></image>
+        <view class="tp-text">记得明天<text>{{activityInfo.lastestSignTime}}点前</text>完成打卡哦~</view>
+        <button catchtap="clickShareTask" class="tp-btn" openType="share">
+            <text>喊好友也来玩</text>
+        </button>
+    </view>
+</view>
+<view class="sms-record-container" wx:if="{{isShowRecord}}">
+    <view bind:tap="closeRecordPopup" catchtouchmove="a" class="sms-mask"></view>
+    <view catchtouchmove="a" class="sms-detail-wrap">
+        <image catchtouchmove="a" class="smd-top" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/split_mile_top.png"></image>
+        <scroll-view scrollY catchtouchmove="a" class="sms-wrap">
+            <view class="sms-detail">
+                <view class="smd-record">
+                    <view class="smr-title-list">
+                        <text class="smr-title" wx:for="{{sTitleList}}" wx:key="index">{{item}}</text>
+                    </view>
+                    <scroll-view scrollY catchtouchmove="a" class="smd">
+                        <view class="smd-record-list" wx:for="{{joinList}}" wx:key="index">
+                            <view class="smd-li">
+                                <text>{{item.createTime}}</text>
+                                <text>{{item.finishStatus==-1?'-':item.finishStatus==1?'打卡成功':'打卡失败'}}</text>
+                                <text>-<text wx:if="{{item.payMileageAmount}}">{{item.payMileageAmount}}</text>
+                                </text>
+                                <text>{{item.sendMileageStatus==1?item.getMileageAmount:item.sendMileageStatus==0&&item.finishStatus!=0?'待瓜分':'-'}}</text>
+                            </view>
+                        </view>
+                    </scroll-view>
+                </view>
+            </view>
+            <rich-text class="sms-rule" nodes="{{activityInfo.rule}}"></rich-text>
+            <view style="height: 120px"></view>
+        </scroll-view>
+        <image bind:tap="closeRecordPopup" class="sms-close" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/x.png"></image>
+    </view>
+</view>

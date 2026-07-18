@@ -1,0 +1,121 @@
+<import src="./page/mergeTrain/wisdomtravel/book2/components/chooseHardSeat/chooseHardSeat.wxml"></import>
+<view style="{{isSetData?'':'visibility:hidden'}}">
+    <navBar bind:navigateBack="handlePageBack" customBack="{{true}}" title="{{navTitle}}"></navBar>
+    <view wx:if="{{transferType!='FF'}}">
+        <view class="main-add-value" wx:if="{{!isInit}}">
+            <skeleton name="main"></skeleton>
+        </view>
+        <template is="train-package" data="{{shelfMain:shelfMain}}" wx:elif="{{shelfMain.products}}"></template>
+        <view class="flex-center more-title">
+            <view class="more-line more-first-line"></view>
+            <view>更多出行服务</view>
+            <view class="more-line"></view>
+        </view>
+        <view class="ins-value-box" wx:if="{{!isInit}}">
+            <skeleton name="sub"></skeleton>
+        </view>
+        <block wx:else>
+            <view class="ins-value-box {{item.isSpecial?'ins-special':''}}" wx:for="{{serviceList}}" wx:key="index">
+                <view class="align-center">
+                    <image class="add-value-icon" src="{{transferType=='TT'||transferType=='TTT'?item.configTextList.bannerImgUrl:item.configTextList.packHeadImgUrl}}"></image>
+                    <text class="add-value-title">{{item.productName}}</text>
+                    <hxIcon bindtap="checkInsDesc" class="tip-icon" data-item="{{item}}" name="information-line" wx:if="{{item.configTextList.productServiceDescription}}"></hxIcon>
+                    <hxIcon bindtap="checkInsDesc" class="tip-icon" data-item="{{item}}" name="information-line" wx:elif="{{item.configTextList.productServiceDes}}"></hxIcon>
+                    <text class="add-value-tag" wx:if="{{item.configTextList.recommendTag}}">{{item.configTextList.recommendTag}}</text>
+                </view>
+                <view class="ins-value-tip">{{item.configTextList.salePointSummary}}</view>
+                <view class="flex-center-between">
+                    <view class="ins-value-msg">{{item.configTextList.priceText}}</view>
+                    <view bindtap="handleSelectIns" class="ins-select-btn border-all flex-center font-bold {{item.selected?'active':''}}" data-index="{{index}}">
+                        <block wx:if="{{item.selected}}">已选择</block>
+                        <block wx:else>
+                            <view class="add-icon"></view>
+                            <view>选择</view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{!supportBook2UserRights&&!bookParams.isCloseMiles&&!bookParams.isCloseCoupon}}">
+            <view class="coupon-bar" wx:if="{{!initCoupon}}">
+                <view class="sub-bar" style="padding: 32rpx 0">
+                    <skeleton name="coupon"></skeleton>
+                </view>
+                <view class="sub-bar" style="padding: 32rpx 0">
+                    <skeleton name="coupon"></skeleton>
+                </view>
+            </view>
+            <view class="coupon-bar" wx:else>
+                <view bindtap="checkCoupon" class="flex-center-between discount-bar {{hasHxMiles&&'sub-bar'}}">
+                    <view class="coupon-title">同程优惠</view>
+                    <view class="align-center coupon-info">
+                        <text class="colorGrey" wx:if="{{!enableCouponCount.length}}">无可用优惠券</text>
+                        <text wx:elif="{{enableCouponCount.length&&voucherText==='暂不使用优惠券'}}">{{voucherText}}</text>
+                        <block wx:elif="{{enableCouponCount.length&&!coupon}}">
+                            <text>有</text>
+                            <text class="highlight">{{enableCouponCount.length}}张</text>
+                            <text>可用优惠券</text>
+                        </block>
+                        <text wx:else>{{voucherText}}</text>
+                        <text class="exec-btn" wx:if="{{coupon2MilesAB==='A'&&transferType==='TT'&&initCoupon&&milesInited&&voucherCanShowExec}}">兑换里程可抵¥{{limitExecMilesToDiscount}}</text>
+                        <view class="coupon-info_icon"></view>
+                    </view>
+                </view>
+                <view class="sub-bar" wx:if="{{transferType==='TT'&&priceData&&priceData.length&&!isMultiSameTrain}}">
+                    <hxMiles bind:add="onHandleAddTTMiles" bind:inited="initedMiles" bind:remove="onHandleRemoveTTMiles" bind:showC2MModal="showC2MModal" bookType="{{bookType}}" coupon2MilesAB="{{coupon2MilesAB}}" couponToMilesExeced="{{couponToMilesExeced}}" couponToMilesRefreshed="{{couponToMilesRefreshed}}" couponsToMilesRules="{{couponsToMilesRules}}" defaultCheckMiles="{{defaultCheckMiles}}" id="hxMiles" passengers="{{passengers}}" priceData="{{priceData}}" ttMilesTrackParams="{{ttMilesTrackParams}}" useSteps="{{isPriceNormalization}}" usedMiles="{{useTTMiles}}"></hxMiles>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{showPaymentWays}}">
+            <paymentWays bind:changeNoPassPayChecked="changeNoPassPayChecked" hXmianmiAB="{{hXmianmiAB}}"></paymentWays>
+            <payGuidePopup bind:cancel="handleNoPasswordPayGuidePopupCancel" bind:commit="handleNoPasswordPayGuidePopupCommit" id="payGuidePopup"></payGuidePopup>
+        </block>
+        <trainVoucher bind:chooseCoupon="handleChooseCoupon" bind:exec="onHandleC2M" bind:inited="handleInitedTrainVoucher" coupon="{{coupon}}" defaultCheckTrainVoucher="{{defaultCheckTrainVoucher}}" id="trainCoupon" visible="{{isShowVoucher}}"></trainVoucher>
+        <view class="ins-tip align-center">
+            <text class="safeguard-icon"></text>
+            <text>本页面保险内容由同程保险代理有限公司提供</text>
+        </view>
+        <bottomLogo transferType="{{transferType}}"></bottomLogo>
+    </view>
+    <block wx:else>
+        <import src="./page/mergeTrain/wisdomtravel/book2/components/choosePu/choosePu.wxml"></import>
+        <view class="ff-p">
+            <template is="flight-package" data="{{shelfMain:shelfMain,serviceList:serviceList,passengers:passengers,isInit:isInit}}"></template>
+            <view class="main-add-value" wx:if="{{!isInit}}">
+                <skeleton name="ffmain"></skeleton>
+            </view>
+            <view class="ins-value-box" style="margin-top:16rpx" wx:if="{{!isInit}}">
+                <skeleton name="ffsub"></skeleton>
+            </view>
+            <view class="ins-value-box" style="margin-top:16rpx" wx:if="{{!isInit}}">
+                <skeleton name="ffsub"></skeleton>
+            </view>
+            <view class="ins-value-box" style="margin-top:16rpx" wx:if="{{!isInit}}">
+                <skeleton name="ffsub"></skeleton>
+            </view>
+            <view class="ins-tip align-center ins-tip-ff">
+                <hxIcon class="icon-ease" name="ease"></hxIcon>
+                <text>保险产品与服务由同程保险代理公司提供</text>
+            </view>
+            <confirmMsg catch:cancelEvent="cancelFail" catch:confirmEvent="confirmFail" confirmMsg="{{failConfirmConfig}}" isShowConfirm="{{isShowFailConfirm}}">
+                <view slot="customConfirm-slotMsg">
+                    <view class="fail-custom-slotMsg">{{failConfirmMsg}}</view>
+                </view>
+            </confirmMsg>
+            <additionalServices bind:cancel="handleCancel" bind:change="selectAdditional" bind:confirm="handleConfirm" id="additionalServices"></additionalServices>
+        </view>
+    </block>
+    <submitOrder b2jiageAB="{{b2jiageAB}}" bind:cancelChoose="handleCancelChoose" bind:checkDesc="handleCheckDesc" bind:guideToDiscout="guideToDiscout" bind:priceDetailShow="priceDetailShow" bind:submit="handleSubmit" bookType="{{bookType}}" btnServiceData="{{btnServiceData}}" channelCode="{{channelCode}}" ffDiscount="{{ffPackageYxPrice}}" guideDiscoutPlan="{{guideDiscoutPlan}}" hasDBMonthCardFlag="{{hasDBMonthCardFlag}}" id="submitOrder" isMultiSameTrain="{{isMultiSameTrain}}" isPriceNormalization="{{isPriceNormalization}}" packageOrderForm="{{packageOrderForm}}" page="{{'book2_5'}}" passengers="{{passengers}}" priceNormalizeConf="{{priceNormalizeConf}}" priceTips="{{priceTips}}" routes="{{routes}}" showAgreement="{{false}}" trafficType="{{planInfo.trafficType}}" transferType="{{transferType}}" wx:if="{{isInit}}"></submitOrder>
+    <orderProgress is12306Split="{{is12306Split}}" visible="{{isShowProgress}}" orderInfo="{{orderProgress}}" routeIndex="{{routeIndex}}" routesLength="{{routes&&routes.length||0}}" transferType="{{transferType}}" useNoPassPay="{{useNoPassPay}}"></orderProgress>
+    <conflict bind:continueToOrder="continueToOrder" id="conflict" isDetailgaiban="{{isDetailgaiban}}" isNoEnoughTime="{{isNoEnoughTime}}" visible="{{isShowConflict}}" travelConflictFlag="{{isShowConflict}}"></conflict>
+    <descMask bind:cancel="handleCancel" bind:confirm="handleConfirm" bind:selectAdditional="selectInsitional" content="{{insMask.content}}" currentData="{{insMask.currentData}}" title="{{insMask.title}}" type="{{insMask.type}}" visible="{{insMask.visible}}"></descMask>
+    <setCertNo id="setCertNoPop"></setCertNo>
+    <popShelf bind:cancel="handleCancel" bind:clickTipIcon="clickTipIcon" bind:confirm="handleConfirm" cancelColor="#999" closeIconVisible="{{false}}" closeOnClickOverlay="{{false}}" data-scene="0" popShelf="{{popServiceData}}" tipIconVisible="{{tipIconVisible}}" transferType="{{transferType}}" visible="{{popVisible}}" zIndex="{{zIndex}}"></popShelf>
+    <passengerVerify id="passengerVerify"></passengerVerify>
+    <yqbzPop id="yqbzPop"></yqbzPop>
+    <hxModal id="noAdultModal"></hxModal>
+    <hxAlert bind:sure="handleClickPayPrompt" mainText="{{payPrompt.mainText}}" message="{{payPrompt.message}}" otherText="{{payPrompt.otherText}}" title="{{payPrompt.title}}" visible="{{isShowPayPrompt}}"></hxAlert>
+    <rightsStopPop id="rightsStopPop"></rightsStopPop>
+    <couponsToMiles bind:attached="initCouponsToMiles" bind:exec="onHandleC2M" coupon2MilesAB="{{coupon2MilesAB}}" couponsToMilesRules="{{couponsToMilesRules}}" hxTotalUserMiles="{{hxTotalUserMiles}}" id="couponsToMiles" limitExecMiles="{{limitExecMiles}}" limitExecMilesToDiscount="{{limitExecMilesToDiscount}}" voucherListForExec="{{voucherListForExec}}" wx:if="{{transferType==='TT'&&initCoupon&&milesInited}}"></couponsToMiles>
+</view>
+<skuDescHx id="skuDescHx"></skuDescHx>

@@ -1,0 +1,3 @@
+<template name="search_suggest_star">
+    <view class="search-suggest-star" wx:if="{{resource.star===4||resource.star===5}}">{{resource.star}}A</view>
+</template>

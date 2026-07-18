@@ -1,0 +1,204 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<view>
+    <view class="trip-train">
+        <view class="order-card-wrap card-shadow car-card">
+            <view class="trip-tag flc" wx:if="{{order.tags&&order.tags.length}}">
+                <text class="fs18" style="color: #FF5346">*</text>
+                <template is="card-tags2" data="{{tags:order.tags}}"></template>
+            </view>
+            <view bindtap="cardStateClick" class="card-wrap">
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1Dbk8qrbxyE.png" wx:if="{{order.projectTag=='qiche'||order.projectTag=='xianluche'}}"></image>
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1D9Rutajo9a.png" wx:elif="{{order.projectTag=='chuanpiao'}}"></image>
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1Dbkfaxc2bu.png" wx:else></image>
+                <view class="order-card-pad ticket-info flx fc6 fs30">
+                    <view class="ticket-icon">
+                        <view class="project-tag" style="background: url({{order.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                    </view>
+                    <view class="hotelTag fill-grow" wx:if="{{order.projectTag!=='xianluche'&&order.projectTag!=='chengjiyongche'}}">{{order.actureProjectTag==='yongche'||order.actureProjectTag==='guojiyongche'||order.actureProjectTag==='jiaotongyongche'||order.actureProjectTag==='jiaotongzuche'||order.actureProjectTag==='jiaotongbaoche'?order.projectName:order.projectTypeName}} {{exd.dptDateTime&&order.actureProjectTag==='chuanpiao'?exd._RexstartTime[0]+'出发':''}} {{order.actureProjectTag==='qiche'||order.actureProjectTag==='guoneizuche'?exd.carInfo:''}}<view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                    <view class="hotelTag fill-grow" style="font-size: 28rpx;font-weight: normal" wx:elif="{{order.projectTag==='chengjiyongche'}}">{{order.projectName}}<view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                    <view class="hotelTag fill-grow" wx:else>{{exd.orderTypeName}}<text class="coach-type">{{exd.coachType}}</text>
+                        <view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                    <view catchtap="cardStateClick" class="ticket-state flc no-shrink" data-type="text" wx:if="{{order.orderText||(order.projectTag=='zuche'||order.projectTag==='jiaotongzuche'||order.projectTag==='jiaotongyongche'||order.projectTag==='jiaotongbaoche')&&order.orderStatusDesc}}">
+                        <view class="state-doc no-shrink text-ellipsis fs24 fc9" wx:if="{{order.projectTag=='zuche'||order.projectTag==='jiaotongzuche'||order.projectTag==='jiaotongyongche'||order.projectTag==='jiaotongbaoche'}}">{{order.orderStatusDesc}}</view>
+                        <view class="state-doc no-shrink text-ellipsis fs24 fc9" wx:else>{{order.orderText}}</view>
+                    </view>
+                </view>
+                <view style="padding: 0 30rpx 10rpx">
+                    <template is="card-tips2" data="{order.reminderInfo}"></template>
+                </view>
+                <view class="order-card-pad carInfo" wx:if="{{exd.plateNumber}}">
+                    <view class="carNum">
+                        <text class="carNumPre">{{tools.carNumSplit(exd.plateNumber)[0]}}·</text>
+                        <text class="carNumPost">{{tools.carNumSplit(exd.plateNumber)[1]}}</text>
+                        <image class="vip-guidance" mode="widthFix" src="{{exd.carUseGuideIcon}}" wx:if="{{exd.carUseGuideIcon}}"></image>
+                    </view>
+                    <view class="carName" wx:if="{{exd.carColor||exd.carBrand}}">
+                        <text class="car-color" wx:if="{{exd.carColor}}">{{exd.carColor}}{{exd.carBrand?'·':''}}</text>
+                        <text class="car-brand">{{exd.carBrand}}</text>
+                    </view>
+                </view>
+                <view class="order-card-pad carInfo" wx:if="{{order.projectTag==='jiaotongyongche'||order.projectTag==='jiaotongbaoche'}}">
+                    <view class="carNum" wx:if="{{order.titleOne}}">
+                        <block wx:if="{{order.projectTag==='jiaotongyongche'}}">
+                            <text class="carNumPre no-shrink">{{tools.carNumSplit(order.titleOne)[0]}}·</text>
+                            <text class="carNumPost text-ellipsis">{{tools.carNumSplit(order.titleOne)[1]}}</text>
+                        </block>
+                        <text class="carNumPre" wx:if="{{order.projectTag==='jiaotongbaoche'}}">{{order.titleOne}}</text>
+                    </view>
+                    <view class="carName" wx:if="{{order.labelList&&order.labelList.length}}">
+                        <text class="car-n-it" wx:for="{{order.labelList}}" wx:key="{{index}}">{{item.label}}</text>
+                    </view>
+                </view>
+                <view class="order-card-pad part-padding" wx:if="{{order.projectTag==='yongche'||order.projectTag==='chengjiyongche'}}">
+                    <view class="address-wrapper {{order.imageUrl?'hasmapimg':''}}">
+                        <view class="car-address-box">
+                            <view class="flc dis-relative">
+                                <view class="roll roll-green"></view>
+                                <view class="dotted-line"></view>
+                                <view class="addr-text-box">
+                                    <view class="car-addr text-ellipsis-2" style="{{order.projectTag==='chengjiyongche'?'font-size: 24rpx;-webkit-line-clamp: 1;color: #666;':''}}">
+                                        <text class="fs28 fb" style="color: #333" wx:if="{{order.projectTag==='chengjiyongche'&&order.startCity.cityName}}">{{order.startCity.cityName+' '}}</text>{{exd.departure}}</view>
+                                    <view class="best-addr text-ellipsis-2" wx:if="{{exd.departureDetil}}">最佳上车点：{{exd.departureDetil}}</view>
+                                </view>
+                            </view>
+                            <view class="flc car-dtop">
+                                <view class="roll roll-orange"></view>
+                                <view class="addr-text-box">
+                                    <view class="car-addr text-ellipsis-2" style="{{order.projectTag==='chengjiyongche'?'font-size: 24rpx;-webkit-line-clamp: 1;color: #666;':''}}">
+                                        <text class="fs28 fb" style="color: #333" wx:if="{{order.projectTag==='chengjiyongche'&&order.destinationCity.cityName}}">{{order.destinationCity.cityName+' '}}</text>{{exd.destination}}</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view catchtap="openNav" class="best-addr-navimg" style="{{order.projectTag==='chengjiyongche'?'margin-top: -12rpx;':''}}" wx:if="{{order.imageUrl}}">
+                            <image class="car-navimg" lazyLoad="true" src="{{order.imageUrl}}"></image>
+                            <image class="best-icon" src="https://file.40017.cn/travelassistant/radiant/img/best-marker.png" wx:if="{{order.projectTag!=='chengjiyongche'}}"></image>
+                        </view>
+                    </view>
+                    <view class="car-time-box" wx:if="{{exd.carUseTime||exd.dptDateTime||exd.carUnTimed}}">
+                        <text class="fs24 fc9">时间</text>
+                        <view class="timeDesc" style="{{order.projectTag==='chengjiyongche'?'font-size: 24rpx;':''}}">{{exd._RexstartTime[0]}}</view>
+                    </view>
+                </view>
+                <view class="order-card-pad part-padding" wx:if="{{order.projectTag==='jiaotongyongche'||order.projectTag==='jiaotongbaoche'}}">
+                    <view class="address-wrapper {{order.imageUrl?'hasmapimg':''}}">
+                        <view class="car-address-box">
+                            <view class="flc dis-relative">
+                                <view class="roll roll-green"></view>
+                                <view class="dotted-line" wx:if="{{order.projectTag!=='jiaotongbaoche'}}"></view>
+                                <view class="addr-text-box">
+                                    <view class="car-addr text-ellipsis-2" wx:if="{{order.projectTag==='jiaotongyongche'}}">{{order.startCity&&order.startCity.locationName||''}}</view>
+                                    <view class="car-addr text-ellipsis-2" wx:if="{{order.projectTag==='jiaotongbaoche'}}">{{order.titleTwo}}</view>
+                                </view>
+                            </view>
+                            <view class="flc car-dtop" wx:if="{{order.projectTag!=='jiaotongbaoche'}}">
+                                <view class="roll roll-orange"></view>
+                                <view class="addr-text-box">
+                                    <view class="car-addr text-ellipsis-2">{{order.destinationCity&&order.destinationCity.locationName||''}}</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view catchtap="openNav" class="best-addr-navimg" wx:if="{{order.imageUrl&&order.projectTag!=='jiaotongbaoche'}}">
+                            <image class="car-navimg" lazyLoad="true" src="{{order.imageUrl}}"></image>
+                            <image class="best-icon" src="https://file.40017.cn/travelassistant/radiant/img/best-marker.png"></image>
+                        </view>
+                    </view>
+                    <view class="car-time-box" wx:if="{{order.startCity.datetimeDesc&&order.projectTag!=='jiaotongbaoche'}}">
+                        <text class="fs24 fc9">时间</text>
+                        <view class="timeDesc">{{order.startCity.datetimeDesc}}</view>
+                    </view>
+                </view>
+                <view class="order-card-pad part-padding" wx:if="{{order.projectTag==='qiche'||order.projectTag==='guojiyongche'||order.projectTag==='guoneizuche'}}">
+                    <view class="flc">
+                        <view class="roll"></view>
+                        <view class="addr text-ellipsis">{{exd.dptStation}}</view>
+                    </view>
+                    <view class="box"></view>
+                    <view class="flc dtop">
+                        <view class="roll"></view>
+                        <view class="addr text-ellipsis">{{exd.arrStation}}</view>
+                    </view>
+                    <view class="flc dbtm" wx:if="{{exd.carUseTime||exd.dptDateTime||exd.carUnTimed}}">
+                        <view class="flc">
+                            <text class="fs24 fc9">时间</text>
+                            <view class="timeDesc">{{exd._RexstartTime[0]}}</view>
+                        </view>
+                        <view class="startDesc">{{order.projectTag==='qiche'?'('+exd._RexstartTime[1]+')':order.projectTag==='guojiyongche'?'(当地时间)':''}}</view>
+                    </view>
+                </view>
+                <view class="order-card-pad part-padding" wx:if="{{order.projectTag==='chuanpiao'}}">
+                    <view class="flc">
+                        <view class="roll"></view>
+                        <view class="addr text-ellipsis">{{exd.departure}}</view>
+                        <view class="boatSta">{{exd.dptStation}}</view>
+                    </view>
+                    <view class="box"></view>
+                    <view class="flc dtop">
+                        <view class="roll"></view>
+                        <view class="addr text-ellipsis">{{exd.destination}}</view>
+                        <view class="boatSta">{{exd.arrStation}}</view>
+                    </view>
+                </view>
+                <view class="order-card-pad part-padding" wx:if="{{order.projectTag==='xianluche'}}">
+                    <view class="flc flc2">
+                        <view class="bustime trip-order-time {{!exd.depTime?'bustime2':''}}">{{exd.depTime||'--:--'}}</view>
+                        <view class="roll roll2">
+                            <view class="bus-line-div"></view>
+                        </view>
+                        <view class="addr" wx:if="{{order.startCity.cityName}}">{{order.startCity.cityName}}</view>
+                        <view class="boatSta text-ellipsis">{{exd.dptStation}}</view>
+                    </view>
+                    <view class="flc">
+                        <view class="bustime trip-order-time {{!exd.arrTime?'bustime2':''}}">{{exd.arrTime||'--:--'}}</view>
+                        <view class="roll roll2"></view>
+                        <view class="addr" wx:if="{{order.destinationCity.cityName}}">{{order.destinationCity.cityName}}</view>
+                        <view class="boatSta text-ellipsis">{{exd.arrStation}}</view>
+                    </view>
+                </view>
+                <view class="order-card-pad part-padding" wx:if="{{order.projectTag==='zuche'||order.projectTag==='jiaotongzuche'}}">
+                    <view class="flx" wx:if="{{order.startCity&&order.startCity.datetimeDesc}}">
+                        <text class="lab qu">取车</text>
+                        <view class="flx fdc zc-ml zc-lw">
+                            <text class="zc-tit zc-tit-mw text-ellipsis">{{order.startCity.datetimeDesc+' '+(order.startCity.locationName||'')}}</text>
+                            <text class="fs20 fc9 zc-mrt4 text-ellipsis" wx:if="{{order.startCity.desc}}">{{order.startCity.desc}}</text>
+                        </view>
+                    </view>
+                    <view class="flx zc-mrt20" wx:if="{{order.destinationCity&&order.destinationCity.datetimeDesc}}">
+                        <text class="lab huan">还车</text>
+                        <view class="flx fdc zc-ml zc-lw">
+                            <text class="zc-tit zc-tit-mw text-ellipsis">{{order.destinationCity.datetimeDesc+' '+(order.destinationCity.locationName||'')}}</text>
+                            <text class="fs20 fc9 zc-mrt4 text-ellipsis" wx:if="{{order.destinationCity.desc}}">{{order.destinationCity.desc}}</text>
+                        </view>
+                    </view>
+                    <view class="flc zc-mrt20" wx:if="{{order.labelList&&order.labelList.length}}">
+                        <text class="lab">车型</text>
+                        <view class="flc zc-ml zc-lw">
+                            <block wx:for="{{order.labelList}}" wx:key="index">
+                                <text class="zc-tit text-ellipsis" wx:if="{{item.sort==1}}">{{item.label}}</text>
+                                <text class="fs20 fc9 no-shrink zc-mrl8" wx:if="{{item.sort==2}}">{{item.label}}</text>
+                                <view style="flex: 1" wx:if="{{item.sort==3}}"></view>
+                                <text class="fs24 fc9 no-shrink zc-mrl28" wx:if="{{item.sort==3}}">{{item.label}}</text>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <template is="card-btns2" data="{{btns:buttonList}}"></template>
+            <view class="state-btns-div" wx:if="{{!buttonList||!buttonList.length}}"></view>
+        </view>
+        <template is="card-progress2" data="{{pack:packProgress,crossList:crossList,city:order.destinationCity.cityName}}"></template>
+    </view>
+</view>
+
+<wxs module="tools" src="../../../page/home/ordernew/trip/tools/tools.wxs"/>

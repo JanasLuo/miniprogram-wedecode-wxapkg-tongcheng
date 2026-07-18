@@ -1,0 +1,109 @@
+<view class="local-wrap" style="background: #ffffff url({{theme.img}}) no-repeat top center/100% auto">
+    <view class="flex-vc-hb title-box box-border">
+        <view class="flex-vc">
+            <image class="title-img flex0" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1E3YWMTZ0VG.png"></image>
+            <view class="rec-box">
+                <view bindtap="changeCity" class="rec-city t14 c222222 {{cityActiveIndex===index&&'fw6'}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{cityList}}" wx:key="cityId">{{tool.cutName(item.cityName,cityList.length)}}<image class="active-icon" hidden="{{cityActiveIndex!==index}}" mode="aspectFit" src="{{theme.icon}}"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toDest" class="more-dest c6A6A6A flex-vc" wx:if="{{!loading||recommend}}">更多<image class="arrow-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1DNxKAmMQo0.png"></image>
+        </view>
+    </view>
+    <skeleton moduleName="local" wx:if="{{loading||changing}}"></skeleton>
+    <block wx:else>
+        <scroll-view enableFlex enablePassive enhanced scrollWithAnimation scrollX class="tab-list flex-box scrollbar__hidden" scrollIntoView="tab-{{activeIndex-1}}" showScrollbar="{{false}}" wx:if="{{localList.length>1}}">
+            <view bindtap="changeTab" class="tab-item flex0 flex-vc {{activeIndex===index&&'fw6'}}" data-index="{{index}}" id="tab-{{index}}" style="background-color:{{activeIndex===index&&theme.iconBottom}}" wx:for="{{localList}}" wx:key="name">{{item.name}}</view>
+        </scroll-view>
+        <view class="empty-wrap flex-vc flex-v" wx:elif="{{!localList.length}}">
+            <image class="img" mode="widthFix" src="https://pic5.40017.cn/i/ori/1A9IzdpaIF2.png"></image>
+            <view class="tips flex-vc r-full">
+                <view class="t12 fw6 c333333">非常抱歉，此目的地暂无产品推荐</view>
+                <view bindtap="toDest" class="change-dest flex-vc t10 fw6 cFFFFFF r-full">更换目的地</view>
+            </view>
+        </view>
+        <view class="line-list flex-box scrollbar__hidden" wx:if="{{localList.length&&currTab.list&&currTab.list.length}}">
+            <view bindtap="goDetail" class="line-item line-{{index}} flex0 relative {{currTab.type}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{currTab.list}}" wx:key="id">
+                <block wx:if="{{currTab.type==='dz'}}">
+                    <view class="line-top">
+                        <view class="tag relative ellipsis1">
+                            <view class="t13 fw6 ellipsis1" wx:if="{{item.tag}}">{{item.tag}}</view>
+                            <view class="t10 ellipsis1" wx:if="{{item.specialTag}}">{{item.specialTag}}</view>
+                        </view>
+                        <image class="head" mode="widthFix" src="{{item.imgUrl}}"></image>
+                    </view>
+                    <view class="dz-bottom c222222">
+                        <view class="t14 fw5 flex-vc">{{item.name}}<view class="gold" wx:if="{{item.goldFlag}}"></view>
+                        </view>
+                        <view class="score-wrap flex-vc ellipsis1 c333333">
+                            <view class="score relative flex-vc" wx:if="{{item.score>0}}">
+                                <view class="font-tc-num t14 fw7 relative z-1">{{item.score}}</view>
+                                <view class="t11 fw6 relative z-1">分</view>
+                                <image class="icon" mode="widthFix" src="https://pic5.40017.cn/i/ori/1wpmWJCA7Is.png"></image>
+                            </view>
+                            <view class="t12 ellipsis1">{{item.mainDest}}</view>
+                        </view>
+                        <view class="t12 c6A6A6A" wx:if="{{item.count>0}}">已为{{item.count}}人出游</view>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="line-top relative overflow-hidden r8 cFFFFFF {{item.commentScore>0&&'has-bcy-score'}}">
+                        <view class="label r4 t10 fw6" wx:if="{{item.trips>0||item.saleCount>0}}">{{item.trips||item.saleCount}}人已出游</view>
+                        <image class="line-img" mode="aspectFill" src="{{item.imgUrl}}"></image>
+                        <view class="shadow flex-vc t10 fw6" wx:if="{{item.bottomText&&item.bottomText.length&&currTab.type!=='bcy'}}">
+                            <view class="shadow-text flex-vc ellipsis1 h-full">
+                                <view class="text {{bIdx===1&&'ellipsis1'}}" wx:for="{{tool.slice(item.bottomText,0,2)}}" wx:for-index="bIdx" wx:for-item="bottom" wx:key="bottom">{{bIdx>0?'·':''}}{{bottom}}</view>
+                            </view>
+                            <image class="shadow-img" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1D9fIOjrZXG.png"></image>
+                        </view>
+                    </view>
+                    <view class="line-bottom bcy" wx:if="{{currTab.type==='bcy'}}">
+                        <view class="bcy-score {{item.commentScore>0&&'bg'}}">
+                            <view class="score-wrap flex-vc c333333">
+                                <view class="score {{item.commentScore=='5.0'&&'super'}}" wx:if="{{item.commentScore>0}}">
+                                    <view class="t14 fw7 font-tc-num relative z-1">{{item.commentScore}}</view>
+                                    <view class="t11 fw6 relative z-1">{{item.commentScore=='5.0'?'超棒':'分'}}</view>
+                                </view>
+                                <image class="super-icon" src="https://pic5.40017.cn/i/ori/1CUAdZZvJsc.png" wx:if="{{item.commentScore=='5.0'}}"></image>
+                            </view>
+                        </view>
+                        <view class="line-title px6 flex0 t13 fw5 c222222 ellipsis2">{{item.title}}</view>
+                        <view class="price-wrap px6 line-price cFE5102">
+                            <text class="font-tc-num">{{item.bpPrice}}</text>
+                        </view>
+                    </view>
+                    <view class="line-bottom other" wx:else>
+                        <view class="line-title flex0 t13 fw5 c222222 ellipsis2">{{item.title}}</view>
+                        <view class="score-wrap flex-vc c333333">
+                            <view class="score" wx:if="{{item.comScore>0}}">
+                                <view class="t14 fw7 font-tc-num relative z-1">{{item.comScore}}</view>
+                                <view class="t11 fw6 relative z-1">分</view>
+                            </view>
+                            <view class="c6A6A6A ellipsis1 t11" wx:if="{{item.comDesc}}">{{item.comDesc}}</view>
+                        </view>
+                        <view class="price-wrap flex-vc">
+                            <price lineData="{{item}}" locationCity="{{locationCity}}" showDiscount="{{true}}"></price>
+                        </view>
+                    </view>
+                </block>
+            </view>
+            <view bindtap="toMore" class="more flex-center r8">
+                <view class="t12 fw6 c333333">查看更多</view>
+                <image class="arrow" src="https://pic5.40017.cn/i/ori/1A6PVzEjBK0.png"></image>
+            </view>
+        </view>
+    </block>
+</view>
+
+<wxs module="tool">
+function cutName(name, len) {
+  var str = name;
+  if (len > 2 && name.length > 3) {
+    str = name.slice(0, 3) + '...'
+  };
+  return (str)
+};
+module.exports = ({
+  cutName: cutName,
+});
+</wxs>

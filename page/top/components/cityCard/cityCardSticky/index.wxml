@@ -1,0 +1,20 @@
+<view bind:tap="openActivityPage" class="city-card-sticky {{isList?'city-card-sticky--list':''}} {{stickyVisible?'city-card-sticky--visible':''}} {{isDetail?detailBottomBarVisible?'city-card-sticky--detail-bar-visible':'city-card-sticky--detail':''}}" data-type="other">
+    <view class="city-card-sticky__left">
+        <mpImage myClass="city-card-sticky__logo" src="{{cityCard.cardType===1?'https://file.40017.cn/img140017cnproduct/mpwl/changyou/changyou_v2.png':'https://file.40017.cn/img140017cnproduct/mpwl/changyou/chaosheng_v2.png'}}"></mpImage>
+        <view class="city-card-sticky__price-wrap">
+            <text class="city-card-sticky__price font-tc-currency">{{cityCard.activityTitleAmount}}</text>
+            <text class="city-card-sticky__unit">{{cityCard.activityTitlePrefix}}</text>
+            <text class="city-card-sticky__name" wx:if="{{isList}}">{{cityCard.activityTitleSuffix}}</text>
+            <block wx:else>
+                <text class="city-card-sticky__name">开通{{cityCard.activityName}}，最高可减</text>
+                <text class="city-card-sticky__price font-tc-currency">{{cityCard.maxReduceAmount}}</text>
+                <text class="city-card-sticky__unit">元</text>
+            </block>
+        </view>
+    </view>
+    <view catch:tap="openActivityPage" class="city-card-sticky__btn {{isDetail?'city-card-sticky__btn--detail':''}}" data-type="button">
+        <text>{{cityCard.activitySubTitlePrefix}}</text>
+        <text class="city-card-sticky__btn-num font-tc-currency">{{cityCard.activitySubTitleAmount}}</text>
+        <text>{{cityCard.activitySubTitleSuffix}}</text>
+    </view>
+</view>

@@ -1,0 +1,11 @@
+@import "../../../../../../../page/top/pages/scenery/list/components/card/index.wxss";
+
+@import "../../../../../../../page/top/pages/scenery/detail/components/recommendNearby/components/hotelPackage/index.wxss";
+
+.h-23 {
+    height: 23rpx
+}
+
+.relative {
+    position: relative
+}

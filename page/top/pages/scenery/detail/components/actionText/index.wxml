@@ -1,0 +1,14 @@
+<view class="action-text-wrapper" style="--font-size: {{fontSize}}; --line-height: {{lineHeight}}; --text-color: {{textColor}}; --btn-color: {{btnColor}}; --bg-color: {{bgColor}}">
+    <view class="measure-line">A</view>
+    <view class="measure-layer">
+        <text>{{measureText}}</text>
+        <view class="action-btn inline-btn span-compat" wx:if="{{hotel}}">{{btnText}}</view>
+    </view>
+    <view class="display-layer {{isCalculating?'is-calculating':''}}">
+        <text>{{isCalculating?text:finalText}}</text>
+        <view catchtap="handleTap" class="action-btn inline-btn span-compat" wx:if="{{!isCalculating&&hotel&&!isTruncated}}">{{btnText}}<view class="action-line"></view>
+        </view>
+        <view catchtap="handleTap" class="action-btn absolute-btn span-compat" wx:if="{{!isCalculating&&hotel&&isTruncated}}">{{btnText}}<view class="action-line"></view>
+        </view>
+    </view>
+</view>

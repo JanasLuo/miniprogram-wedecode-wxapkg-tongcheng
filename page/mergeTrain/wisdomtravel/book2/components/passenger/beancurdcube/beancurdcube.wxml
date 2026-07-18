@@ -1,0 +1,22 @@
+<view class="box {{showTips?' box-tips':''}} {{showList&&!showTips?' box-list':''}}" hidden="{{!passengers||passengers&&!passengers.length}}">
+    <scroll-view class="scroll {{passengerAdjustSwitch?'scroll-56':''}}" enhanced="true" scrollX="true" showScrollbar="false">
+        <view catchtap="chooseItem" class="item {{item.checked?'checked':''}}" data-idx="{{item.idx}}" data-index="{{index}}" wx:for="{{passengers}}">{{item.name}}</view>
+    </scroll-view>
+</view>
+<confirmMsg catch:cancelEvent="cancelStu" catch:confirmEvent="confirmStu" confirmMsg="{{stuConfirmMsg}}" isShowConfirm="{{isShowStuConfirm}}">
+    <view slot="customConfirm-slotMsg">
+        <view class="comfirm-title">温馨提示</view>
+        <view class="stu-custom-slotMsg-only-new">
+            <label wx:for="{{studentList}}" wx:key="name">{{index>0?'、':''}}{{item.name}}</label>为学生，学生票暂不支持购买便捷购票，若需继续购买，建议转为成人票全价购票</view>
+    </view>
+</confirmMsg>
+<wxModal id="childModal">
+    <view class="child-desc-wrap padding-rm" slot="customConfirm-slotMsg">
+        <view>
+            <view class="bg-image">
+                <image class="bg-image-img" src="https://file.40017.cn/trainwechat/product/miniapp/child-version-0720.png"></image>
+            </view>
+        </view>
+    </view>
+</wxModal>
+<stuConfirmPop id="stuConfirmPop"></stuConfirmPop>

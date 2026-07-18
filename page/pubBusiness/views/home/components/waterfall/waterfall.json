@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"skeleton":"../skeleton/skeleton","ad":"./components/ad/ad","tourismLine":"./components/tourismLine/tourismLine","note":"./components/note/note","customizer":"./components/customizer/customizer","searchCard":"./components/searchCard/searchCard","privateBox":"./components/privateBox/privateBox"}}

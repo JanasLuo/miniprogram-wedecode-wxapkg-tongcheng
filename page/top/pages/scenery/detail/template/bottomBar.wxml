@@ -1,0 +1,24 @@
+<template name="bottomBar">
+    <view class="safe-padding-bottom bottom-bar-bg" style="background: {{tabIndex>0||fromtype=='13803'||noticeBottomBtnVisible||!!hotelJumpInfo?'#fff':cityCardVisible?'linear-gradient(0deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%)':'transparent'}}">
+        <city-card stickyVisible bind:refreshData="refreshData" bind:visibleChange="updateCityCardVisible" cityId="{{cityId}}" detailBottomBarVisible="{{tabIndex>0||fromtype=='13803'||noticeBottomBtnVisible||!!hotelJumpInfo}}" isSticky="{{true}}" pageType="detail" pageVisible="{{pageVisible}}" sceneryId="{{sceneryId}}" track="{{({click:100965,show:100964})}}" unionId="{{unionId}}" wx:if="{{!fromAgent&&cityId&&unionId&&!noticeBottomBtnVisible}}"></city-card>
+        <view class="btmBar" style="{{tabIndex>0||fromtype=='13803'||noticeBottomBtnVisible||!!hotelJumpInfo?'height: 106rpx;opacity: 1;padding-top: 20rpx;':'height: 0;opacity: 0;padding-top: 0;'}}">
+            <eventTrack trackData="{{[hotelTrackParam[0],btmBarController]}}" wx:if="{{!fromAgent&&btmBarController.links&&(!hotelJumpInfo||fromtype=='13803')}}">
+                <view bindtap="iconTohotel" class="hotel-box" data-track="{{btmBarController}}" mark:trackId="{{hotelTrackParam[1]}}">
+                    <view class="badge" style="background:{{btmBarController.iconBgColor}}" wx:if="{{btmBarController.iconName}}">{{btmBarController.iconName}}</view>
+                    <image class="icon-new" mode="" src="{{btmBarController.newImgUrl}}" wx:if="{{btmBarController.newImgUrl&&(tabIndex>0||fromtype=='13803'||noticeBottomBtnVisible)}}"></image>
+                    <image class="icon" mode="" src="{{btmBarController.imgUrl}}" wx:elif="{{btmBarController.imgUrl}}"></image>
+                    <text class="title" wx:if="{{btmBarController.title}}">{{btmBarController.title}}</text>
+                </view>
+            </eventTrack>
+            <view bindtap="scrollToTicket" class="btn" data-popname="{{isPopName}}" data-track="{{({name:hotelJumpInfo&&hotelJumpInfo.jumpText||''})}}" mark:trackId="{{hotelJumpInfo?'101097':sceneryTrackParam[1]}}" style="{{!fromAgent&&btmBarController.links&&(!hotelJumpInfo||fromtype=='13803')?'width: 558rpx':'flex: 1;'}}">
+                <eventTrack trackData="{{hotelJumpInfo?[ [101096],{name:hotelJumpInfo.jumpText} ]:sceneryTrackParam[0]}}">
+                    <view class="flex-center">
+                        <image class="hotel-icon" src="{{hotelJumpInfo.iconUrl}}" wx:if="{{hotelJumpInfo}}"></image>
+                        <text>{{hotelJumpInfo?hotelJumpInfo.jumpText:btmBarController.text}}</text>
+                        <image class="arr" src="https://file.40017.cn/img140017cnproduct/iconarr.png" wx:if="{{fromtype!=='13803'&&!hotelJumpInfo}}"></image>
+                    </view>
+                </eventTrack>
+            </view>
+        </view>
+    </view>
+</template>

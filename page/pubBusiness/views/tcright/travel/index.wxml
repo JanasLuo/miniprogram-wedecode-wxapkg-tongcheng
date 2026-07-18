@@ -1,0 +1,31 @@
+<view class="trl">
+    <view class="trl-t fw6 df">出行权益<view bind:tap="showMore" class="trl-t-more dfc fw4" data-item="{{item}}" data-title="出行权益点击查看更多" data-type="travelmore" wx:if="{{travelIsShowMore}}">全部<text>{{data.length||0}}</text>张券，点击查看</view>
+    </view>
+    <view class="trl-list df">
+        <view bind:tap="click" class="trl-item pr tac" data-index="{{index}}" data-item="{{item}}" data-title="出行权益" data-type="travelinterest" wx:for="{{data}}">
+            <text class="trl-name fw6">{{item.skuTitle}}</text>
+            <view class="trl-price fw6">¥<text class="trl-price__num">{{item.skuPrice}}</text>
+            </view>
+            <text class="trl-desc fw4">{{item.skuDescription}}</text>
+            <button class="trl-btn fw6">点击领取</button>
+        </view>
+    </view>
+</view>
+<view bind:tap="onPopClick" class="pf trl-p{{showPopupAnim?' trl-p--anim':''}}" wx:if="{{showPopup}}">
+    <view animation="{{animationData}}" catch:tap="pclick" class="trl-p-main pa df">
+        <text class="trl-p-title cbox fw6">您有{{data.length||0}}张优惠券</text>
+        <image bind:tap="onCloseClick" class="trl-p-close pa" src="https://file.40017.cn/huochepiao/dnfile/assets/close@1663754606377.png"></image>
+        <view class="trl-p-list">
+            <view bind:tap="click" class="trl-p-item dfc pr" data-index="{{index}}" data-item="{{item}}" data-title="底部抽屉弹窗出行权益" data-type="travelinterestmore" wx:for="{{data}}">
+                <view class="trl-p-left dfc">
+                    <view class="trl-p-price fw5">¥<text>{{item.skuPrice}}</text>
+                    </view>
+                    <text>{{item.skuDescription}}</text>
+                </view>
+                <view class="trl-p-name fw5">{{item.skuTitle}}</view>
+                <button class="trl-p-btn fw5">点击领取</button>
+                <view class="trl-p-line"></view>
+            </view>
+        </view>
+    </view>
+</view>

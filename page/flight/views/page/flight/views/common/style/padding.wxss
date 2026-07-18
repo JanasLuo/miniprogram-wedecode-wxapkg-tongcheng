@@ -1,0 +1,51 @@
+.pd16 {
+    padding: 16rpx
+}
+
+.pr0 {
+    padding-right: 0
+}
+
+.pd-t4 {
+    padding-top: 4rpx
+}
+
+.pt16 {
+    padding-top: 16rpx
+}
+
+.pr16 {
+    padding-right: 16rpx
+}
+
+.pl6 {
+    padding-left: 6rpx
+}
+
+.pl16 {
+    padding-left: 16rpx
+}
+
+.pl28 {
+    padding-left: 28rpx
+}
+
+.pr6 {
+    padding-right: 6rpx
+}
+
+.pr28 {
+    padding-right: 28rpx
+}
+
+.pd0-28 {
+    padding: 0 28rpx
+}
+
+.pd16-28 {
+    padding: 16rpx 28rpx
+}
+
+.pd24-16 {
+    padding: 24rpx 16rpx
+}

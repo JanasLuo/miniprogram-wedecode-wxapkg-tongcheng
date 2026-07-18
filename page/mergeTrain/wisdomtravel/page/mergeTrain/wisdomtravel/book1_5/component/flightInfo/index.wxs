@@ -1,0 +1,13 @@
+var assignProperty = (function(r, e) {
+  return ((e || []).indexOf(r) > -1)
+});
+var handleCrossTerminal = (function(r) {
+  var e = "";
+  return (r && r.stopAirports && r.stopAirports.length > 0 && r.stopAirports.map((function(r) {
+    r.departureAirportTerminal && r.arrivalAirportTerminal && r.departureAirportTerminal != r.arrivalAirportTerminal && (e = "需换航站楼")
+  })), e)
+});
+module.exports = ({
+  assignProperty: assignProperty,
+  handleCrossTerminal: handleCrossTerminal,
+});

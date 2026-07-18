@@ -1,0 +1,158 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+.tab {
+    overflow: hidden;
+    width: 100%
+}
+
+.tab,.tab-main {
+    box-sizing: border-box;
+    position: relative
+}
+
+.tab-main {
+    overflow-y: hidden;
+    padding: 0 20rpx
+}
+
+.tab-main-more {
+    overflow-x: auto
+}
+
+.tab-main-less {
+    display: flex
+}
+
+.tab-main-stick {
+    padding-top: 0
+}
+
+.tab-main-top {
+    padding-bottom: 20rpx
+}
+
+.tab-item {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    margin-left: 14rpx;
+    overflow: hidden
+}
+
+.tab-item:first-child {
+    margin-left: 0
+}
+
+.tab-item-more {
+    margin-left: 14rpx;
+    max-width: 208rpx;
+    min-width: 184rpx
+}
+
+.tab-item-more:first-child {
+    margin-left: 0
+}
+
+.tab-item-more {
+    margin-left: 0;
+    width: 100%
+}
+
+.tab-content {
+    background-color: #fff;
+    border: 1.5rpx solid #fff;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 12rpx 20rpx;
+    width: 100%
+}
+
+.tab-content.selected {
+    background: linear-gradient(180deg,#f3fcf7,#fff),#fff;
+    border-color: #47be96
+}
+
+.tab-content.default {
+    border-color: #fff
+}
+
+.tab-content-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 29rpx;
+    text-align: center;
+    transition: color .2s linear;
+    width: 100%
+}
+
+.tab-content-title.selected {
+    color: #00b075
+}
+
+.tab-content-title.default {
+    color: #111
+}
+
+.tab-content-subtitle {
+    font-size: 20rpx;
+    height: 20rpx;
+    line-height: 20rpx;
+    margin-top: 6rpx;
+    overflow: hidden;
+    text-align: center;
+    transition: height .15s linear;
+    width: 100%
+}
+
+.tab-content-subtitle.selected {
+    color: #00b075
+}
+
+.tab-content-subtitle.default {
+    color: #666
+}
+
+.tab-content-subtitle.hidden {
+    height: 0
+}
+
+.tab-pointer {
+    bottom: 2rpx;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    z-index: 10
+}
+
+.tab-pointer.enable-transition {
+    transition: transform .2s linear
+}
+
+.tab-pointer.disable-transition {
+    transition: none
+}
+
+.tab-pointer.stick {
+    bottom: 8rpx
+}
+
+.tab-pointer-stick {
+    backdrop-filter: blur(10rpx);
+    -webkit-backdrop-filter: blur(10rpx);
+    background-color: hsla(0,0%,100%,.6);
+    border: 2rpx solid #fff;
+    border-radius: 8rpx;
+    height: 36rpx;
+    transform: translateY(21rpx) rotate(-45deg) skew(6deg,6deg);
+    width: 36rpx
+}
+
+.tab-pointer-line {
+    background-color: #00b075;
+    border-radius: 3rpx;
+    height: 6rpx;
+    width: 60rpx
+}

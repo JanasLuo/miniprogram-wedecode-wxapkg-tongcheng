@@ -1,0 +1,162 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.combo-box {
+    margin-top: 28rpx;
+    padding: 0!important
+}
+
+.combo-box .card-content {
+    padding: 0
+}
+
+.combo-box .combos {
+    padding: 28rpx 0 0
+}
+
+.combo-box .combo-title {
+    font-size: 30rpx;
+    font-weight: 700;
+    padding-left: 8rpx
+}
+
+.combo-box .combo-tip {
+    color: #ff7864;
+    font-size: 20rpx;
+    line-height: 1;
+    margin-left: 15rpx;
+    padding: 6rpx 9rpx
+}
+
+.combo-box .combo-tip.thin-border-all:before {
+    border-color: #ff7864;
+    border-radius: 12rpx;
+    opacity: .5
+}
+
+.combo-box .cur-combo {
+    background-color: #fcfcfc;
+    border-radius: 20rpx;
+    position: relative
+}
+
+.combo-box .cur-combo.low-combo {
+    background-color: #fff7f7
+}
+
+.combo-box .cur-combo.thin-border-top:before {
+    border-color: #f3f3f3;
+    border-style: dashed
+}
+
+.combo-box .cur-combo-title {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 1;
+    padding: 24rpx 0 16rpx 24rpx
+}
+
+.combo-box .cur-combo-title wx-span {
+    background-color: #fcedea;
+    border-radius: 4px;
+    color: #ff6d50;
+    font-size: 20rpx;
+    margin-left: 10rpx;
+    padding: 7rpx 8rpx
+}
+
+.combo-box .cur-combo-tip {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    padding: 0 0 24rpx 24rpx
+}
+
+.combo-box .speed-btn {
+    color: #fb5454;
+    font-size: 24rpx;
+    height: 56rpx;
+    line-height: 56rpx;
+    margin-top: -28rpx;
+    position: absolute;
+    right: 30rpx;
+    text-align: center;
+    top: 50%;
+    width: 110rpx
+}
+
+.combo-box .speed-btn.thin-border-all:before {
+    border-color: #fb5454;
+    border-radius: 56rpx
+}
+
+.combo-box .speedPacketPopContent {
+    background: #fff;
+    border-radius: 20rpx;
+    overflow: hidden
+}
+
+.combo-box .speedPacketPopContent .combos {
+    padding: 16rpx 48rpx 60rpx
+}
+
+.tag-list {
+    background: #fcfcfc;
+    border-radius: 0 0 20rpx 20rpx;
+    color: #666;
+    font-size: 22rpx;
+    margin-top: -8rpx;
+    padding: 0 24rpx;
+    position: relative
+}
+
+.tag-list,.tag-list-box {
+    width: 100%
+}
+
+.tag-border {
+    background: url(https://file.40017.cn/trainwechat/miniapp/special-line.png) no-repeat 0 0;
+    background-size: 100% 100%;
+    height: 10rpx;
+    padding-bottom: 10rpx;
+    width: 100%
+}
+
+.tag-list-text {
+    align-items: center;
+    display: flex;
+    padding: 10rpx 0 20rpx;
+    white-space: nowrap
+}
+
+.tag-list-item {
+    padding: 0 12rpx 0 32rpx;
+    position: relative
+}
+
+.tag-list-item:last-child {
+    padding-right: 0
+}
+
+.tag-list-item::before {
+    background: url(https://file.40017.cn/trainwechat/miniapp/tip-select-icon.png) no-repeat 0 0;
+    background-size: 100%;
+    content: "";
+    height: 24rpx;
+    left: 4rpx;
+    position: absolute;
+    top: 4rpx;
+    width: 24rpx
+}
+
+.tag-bg-cover {
+    background: linear-gradient(90deg,hsla(0,0%,98%,0),hsla(0,0%,98%,.7) 38%,#fafafa 67%,#fafafa);
+    height: 36rpx;
+    position: absolute;
+    right: 0;
+    top: 16rpx;
+    width: 64rpx
+}
+
+.combo-box .special-speed-btn {
+    top: 34%
+}

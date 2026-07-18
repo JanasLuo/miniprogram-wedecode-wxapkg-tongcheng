@@ -1,0 +1,39 @@
+<sis-action-sheet bind:close="closeActionSheet" bounces="{{false}}" compatiblePosition="fixed" confirmText="知道了" iconType="slot" id="jointActPop" show="{{show}}" title="slot" transitionStyle=";background: url('https://file.40017.cn/flightnew/flightcommon/jointAct/pop-bg.png') no-repeat left 0 top 190rpx / contain, linear-gradient(180deg, transparent, transparent 60px, #EFF1F4 60px, #EFF1F4)" zIndex="30000">
+    <view class="joint-act-pop-title" slot="title"></view>
+    <view class="close" slot="icon">
+        <sis-icon bindtap="closeActionSheet" data-type="1" name="close"></sis-icon>
+    </view>
+    <view class="content">
+        <view class="joint-act-pop-content" wx:if="{{actInfo}}">
+            <view class="main-content">
+                <view class="prize"></view>
+                <view class="process-wrap">
+                    <view class="process-title">
+                        <view class="process-title-remain" wx:if="{{actInfo.targetAmount>actInfo.paymentAmount+(orderFee||0)}}">再消费<view class="red">¥{{actInfo.targetAmount-actInfo.paymentAmount+(orderFee||0)}}</view>可享</view>
+                        <view wx:else>待出行</view>
+                        <view class="day-left" wx:if="{{actInfo.remainDays&&actInfo.remainDays>0}}">仅剩<view class="num">{{actInfo.remainDays}}</view>天</view>
+                    </view>
+                    <view class="joint-act-process">
+                        <view class="joint-act-process-inner" style="width: {{barWidth}}px"></view>
+                        <view class="joint-act-process-inner-text" style="left: {{barWidth+5}}px">{{barText}}</view>
+                        <view class="target" wx:if="{{actInfo.paymentAmount+(orderFee||0)<actInfo.targetAmount}}">¥{{actInfo.targetAmount}}</view>
+                    </view>
+                </view>
+                <view class="desc">💡 订<view class="icon flight"></view>
+                    <view class="split-item">机票</view>
+                    <view class="icon hotel"></view>
+                    <view class="split-item">酒店</view>
+                    <view class="icon train"></view>
+                    <view class="split-item">火车</view>
+                    <view class="icon car"></view>
+                    <view class="split-item">用车</view>等都可累计哦</view>
+            </view>
+            <view class="rule">
+                <view class="rule-title">活动规则</view>
+                <view class="rule-content">
+                    <rich-text nodes="{{actInfo.actRule}}"></rich-text>
+                </view>
+            </view>
+        </view>
+    </view>
+</sis-action-sheet>

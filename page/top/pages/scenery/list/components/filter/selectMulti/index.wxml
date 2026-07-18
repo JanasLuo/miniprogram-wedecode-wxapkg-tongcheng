@@ -1,0 +1,20 @@
+<import src="./page/top/pages/scenery/detail/components/template/resource/filter/index.wxml"></import>
+<view class="select-multi">
+    <view class="flex-center-between">
+        <view class="select-multi-title flex-1 ellipsis">{{section.name}}</view>
+        <view bind:tap="toggleExpand" class="select-multi-expand flex-center" wx:if="{{section.children.length>expandMax}}">
+            <text>{{expand?'收起':'展开'}}</text>
+            <mpImage myClass="arrow-icon {{expand&&'arrow-icon-expand'}}" src="https://file.40017.cn/img140017cnproduct/mpwl/list/icon_arrow_down_active.png"></mpImage>
+        </view>
+    </view>
+    <eventTrack selector=".list-page >>> .select-multi-item" trackData="100647">
+        <view class="select-multi-list">
+            <view bind:tap="selectItem" class="select-multi-item" data-index="{{index}}" data-track="{{({_key:item.name+item.value,filterTitle:filterTitle,menuTitle:'全部',label:'全部'})}}" mark:trackId="100648" wx:if="{{section.isAll}}">
+                <template is="filter_tag" data="{{title:'全部',selected:allChecked,isTag:true}}"></template>
+            </view>
+            <view bind:tap="selectItem" class="select-multi-item" data-index="{{index}}" data-track="{{({_key:item.name+item.value,filterTitle:filterTitle,menuTitle:section.name,label:item.name})}}" hidden="{{!expand&&index>=expandMax}}" mark:trackId="100648" wx:for="{{section.children}}" wx:key="index">
+                <template is="filter_tag" data="{{title:item.name,selected:!!item.selected,isTag:true}}"></template>
+            </view>
+        </view>
+    </eventTrack>
+</view>

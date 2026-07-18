@@ -1,0 +1,69 @@
+<block wx:if="{{isShowEliteIndex==1}}">
+    <view class="NavBar {{showNav?'showNav':''}}" style="height: {{totalNavHeightNew}}px"></view>
+    <view class="container">
+        <header allCategoryWelfares="{{Welfares}}" allUrlObj="{{allUrlObj}}" authInfo="{{popContent}}" bind:indexChange="indexChange" id="header" isStyleV2="{{isStyleV2}}" memberInfo="{{mInfo}}" mixMember="{{mixMember}}" recordCount="{{recordCount}}" wx:if="{{mInfo&&mInfo.businessCarriers}}"></header>
+        <view class="bet featureBenefits">
+            <featureBenefits currentCuratedWelfares="{{Welfares[curGrade-1].curatedWelfares}}" resourceInfoUrl="{{resourceInfoUrl}}" welfareMultipleInfo="{{!Welfares[curGrade-1].experience?Welfares[curGrade-1].welfareMultipleInfo:null}}"></featureBenefits>
+        </view>
+        <limitedCardReleaseRightsTask bind:refreshTaskEvent="refresh"></limitedCardReleaseRightsTask>
+        <view class="bet promoteTask" wx:if="{{!isShowList&&mInfo.grade!='5'}}">
+            <promoteTask></promoteTask>
+        </view>
+        <eliteTask bind:refreshTaskEvent="refreshTask" pageName="等级会员中心" wxrefid="{{refid}}" wx:if="{{mInfo.grade}}"></eliteTask>
+        <view class="bet">
+            <task bind:qIndex="changeQuestionIndex"></task>
+        </view>
+        <view class="com-body">
+            <comembers adlist="{{lianming}}" refid="{{refid}}" wx:if="{{lianming&&lianming.length}}"></comembers>
+        </view>
+        <view class="body">
+            <walklight tabIndex="{{tabIndex}}"></walklight>
+            <block wx:if="{{!isShowList}}">
+                <upLevel bind:refreshEvent="refresh" pageName="会员中心首页" refid="{{wxrefid}}" wx:if="{{showUpLevel}}"></upLevel>
+            </block>
+            <view class="operation flex m-32" wx:if="{{JointInterest.length&&curGrade!=5}}">
+                <image bindtap="goOperation" data-from="腰部活动入口" data-index="{{index}}" data-item="{{item}}" mode="" src="{{item.lightImgUrl}}" wx:for="{{JointInterest}}" wx:key="guid"></image>
+            </view>
+            <swiper autoplay="{{centerbanner.length>1}}" circular="{{centerbanner.length>1}}" class="banner m-32" duration="300" indicatorActiveColor="#ffe548" indicatorColor="#ffffff" indicatorDots="{{centerbanner.length>1}}" wx:if="{{centerbanner.length&&curGrade!=5}}">
+                <swiper-item wx:for="{{centerbanner}}" wx:key="guid">
+                    <image bindtap="goOperation" data-from="腰部banner运营位" data-index="{{index}}" data-item="{{item}}" mode="" src="{{item.lightImgUrl}}"></image>
+                </swiper-item>
+            </swiper>
+            <goods cCode="memberCenter" load="{{pullUp}}" mileage="{{mInfo.mileageInfo.balance}}" refid="1937367739" zoneId="{{3}}"></goods>
+        </view>
+        <view bindtap="goQuestion" class="question {{showGoTop?'up':''}}" wx:if="{{showQuestion}}">
+            <view class="dot" wx:if="{{questionHasDot}}"></view>
+        </view>
+        <view bindtap="goTop" class="goTop {{showGoTop?'fadein':''}}"></view>
+    </view>
+    <tabs operTitle="会员中心" wx:if="{{!isStyleV2}}"></tabs>
+    <root-portal>
+        <view catch:tap="dialogMask" catchtouchmove="true" class="dialog-mask" wx:if="{{showDialog}}"></view>
+        <view class="dialog-view" wx:if="{{showDialog}}">
+            <view class="dialog-title">{{dialog.title}}</view>
+            <view class="dialog-content">
+                <rich-text nodes="{{dialog.content}}"></rich-text>
+            </view>
+            <view class="dialog-btns">
+                <view catch:tap="dialogCancel" class="dialog-close">{{dialog.cancelText}}</view>
+                <view class="dialog-line"></view>
+                <view catch:tap="dialogConfirm" class="dialog-confirm">{{dialog.confirmText}}</view>
+            </view>
+        </view>
+    </root-portal>
+    <root-portal>
+        <popmember pageName="会员中心首页" pageTag="membercenter_homePage" wxrefid="{{refid}}"></popmember>
+    </root-portal>
+    <view bindanimationend="_viewReadyHandle" class="view-check"></view>
+    <root-portal>
+        <eliteInvite bind:refreshEvent="refresh" pageName="Page1等级会员中心首页" popContent="{{popContent}}" wxrefid="{{refid}}" wx:if="{{popContent}}"></eliteInvite>
+    </root-portal>
+    <root-portal>
+        <newbieGuide domQueryFun="{{domQueryFun}}" list="{{needGuideIdList}}"></newbieGuide>
+    </root-portal>
+</block>
+<block wx:if="{{isShowEliteIndex==2}}">
+    <eliteIndex id="eliteCrileIndex" refid="{{refid}}" wxrefid="{{refid}}"></eliteIndex>
+    <tabs operTitle="会员中心" wx:if="{{!isStyleV2}}"></tabs>
+</block>
+<navbar background="rgba(0,0,0,0)" color="#000" isDarkBtn="{{isShowEliteIndex==2?false:true}}" path="page/activetemplate/membercenter/home/index" title="{{HeaderBarTitle}}" transparent="{{true}}" wx:if="{{!isStyleV2}}"></navbar>

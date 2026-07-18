@@ -1,0 +1,64 @@
+<view class="policy-item {{isMain?'':'bt pt'}}">
+    <view class="flex-center-between">
+        <text class="policy-name mr {{policy.productExtendName.length>18?'fz-28':''}}">{{policy.productExtendName}}</text>
+        <view class="flex-center-start flex-none">
+            <view class="policy-price" wx:if="{{selectDate}}">
+                <text class="fz-28" wx:if="{{policy.isFree==1}}">免费</text>
+                <mutiPrice customTxtBe="券后" customTxtBeStyle="color:#FF512E;font-size:20rpx;margin-right:2rpx;top: 4rpx;font-weight: normal" price="{{policy.salePrice}}" showTxtAfter="{{showTxtAfter}}" styleConfig="{{detailPriceStyle}}" wx:elif="{{policy.salePrice}}"></mutiPrice>
+                <mutiPrice price="{{policy.price}}" showTxtAfter="{{showTxtAfter}}" styleConfig="{{detailPriceStyle}}" wx:else></mutiPrice>
+            </view>
+            <view class="policy-disabled" wx:if="{{policy.btnText}}">
+                <text>{{policy.btnText}}</text>
+            </view>
+            <eventTrack trackData="{{isMain?100427:100543}}" wx:else>
+                <view class="flex-center-start">
+                    <view catchtap="changeTicketNumFn" class="num-icon" data-delta="-1">
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/num_sub_dis.png" wx:if="{{policy.minNum>=inputNum}}"></image>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/num_sub.png" wx:else></image>
+                    </view>
+                    <view class="input-view">
+                        <input bindblur="numBlurFn" class="num-input" maxlength="3" type="number" value="{{inputNum||0}}"></input>
+                        <view bindtap="changeTicketNumFn" class="input-bg" wx:if="{{!selectDate}}"></view>
+                    </view>
+                    <view catchtap="changeTicketNumFn" class="num-icon" data-delta="1">
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/num_add_dis.png" wx:if="{{inputNum>=policy.maxNum}}"></image>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/num_add.png" wx:else></image>
+                    </view>
+                </view>
+            </eventTrack>
+        </view>
+    </view>
+    <view catchtap="showBookInfoPop" class="flex-center-between mt-15">
+        <view class="flex-1 flex-center-start policy-labels">
+            <view wx:for="{{policy.policyShowLabelList}}" wx:key="index">
+                <text style="color:{{item.labelColor}}">{{item.labelName}}</text>
+                <text class="policy-line"></text>
+            </view>
+            <view>
+                <text>购买须知</text>
+                <image class="arrow-left" src="https://file.40017.cn/img140017cnproduct/mpwl/order/right_arr@2x.png"></image>
+            </view>
+        </view>
+        <view class="flex-none policy-stock" wx:if="{{selectDate&&policy.leftStock>0&&inputNum>0&&(policy.needShowAllStock==1||policy.priceStockDescShow==1)}}">
+            <text>{{policy.needShowAllStock==1?'余票':'仅剩'}}{{policy.leftStock}}份</text>
+        </view>
+    </view>
+    <eventTrack trackData="{{[ 100982,{txt:isMain?'主政策':'购物车政策'} ]}}" wx:if="{{policy.orderLimitInfo.limitDesc&&inputNum>0}}">
+        <view catchtap="showBookInfoPop" class="policy-limit" data-id="otherLimitId">
+            <image class="icon-limit" src="https://file.40017.cn/img140017cnproduct/mpwl/order/youhui/icon_wenhao.png" wx:if="{{policy.orderLimitInfo.ifMultiGroupLimit==1}}"></image>
+            <text wx:if="{{policy.orderLimitInfo.limitDesc}}">{{policy.orderLimitInfo.limitDesc}}</text>
+        </view>
+    </eventTrack>
+    <eventTrack trackData="{{[ 100982,{txt:isMain?'主政策':'购物车政策'} ]}}" wx:elif="{{policy.orderLimitInfo.limitDescList.length&&inputNum>0}}">
+        <view catchtap="showBookInfoPop" class="policy-limit" data-id="otherLimitId">
+            <image class="icon-limit" src="https://file.40017.cn/img140017cnproduct/mpwl/order/youhui/icon_wenhao.png" wx:if="{{policy.orderLimitInfo.limitDescList.length>1}}"></image>
+            <text>{{policy.orderLimitInfo.limitDescList[0]}}</text>
+            <text wx:if="{{policy.orderLimitInfo.limitDescList.length>1}}">...</text>
+        </view>
+    </eventTrack>
+    <view class="policy-countdown" wx:if="{{timeShow&&timeMinutes}}">
+        <image class="icon-time" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_time@2x.png"></image>
+        <text>剩{{timeMinutes}}分钟可预订今日门票</text>
+    </view>
+</view>
+<toast id="toast"></toast>

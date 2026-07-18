@@ -1,0 +1,36 @@
+.pay-method-content {
+    padding-left: 38rpx;
+    padding-right: 41rpx
+}
+
+.pay-method-content wx-image {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.pay-method-item {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 29rpx;
+    padding-top: 30rpx
+}
+
+.pay-method-item-title {
+    color: #111;
+    font-size: 28rpx;
+    margin-bottom: 8rpx
+}
+
+.pay-method-item-desc {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    color: #666;
+    display: -webkit-box;
+    font-size: 24rpx;
+    height: 34rpx;
+    line-height: 34rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}

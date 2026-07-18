@@ -1,0 +1,21 @@
+<view class="main">
+    <view class="opcontent">
+        <view class="opitem">
+            <text class="title">卡号：</text>
+            <view class="content">
+                <input alwaysEmbed="{{true}}" bindinput="inputid" type="text"></input>
+            </view>
+        </view>
+        <view class="opitem">
+            <text class="title">密码：</text>
+            <view class="content">
+                <input alwaysEmbed="{{true}}" bindinput="inputcode" type="text"></input>
+            </view>
+        </view>
+        <view bindtap="gotocharge" class="rechargebtn">充值</view>
+    </view>
+    <view class="cardstyle">
+        <image src="https://file.40017.cn/touchweixinqq/wxapp/img/home/lpkguid.png"></image>
+    </view>
+    <view bindtap="gotozhangcheng" class="fixeddesc">礼品卡规则说明</view>
+</view>

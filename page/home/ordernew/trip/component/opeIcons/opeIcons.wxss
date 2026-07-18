@@ -1,0 +1,44 @@
+@import "../../../page/home/ordernew/trip/style/common.wxss";
+
+.icons-entry {
+    flex-wrap: wrap;
+    padding: 20rpx 30rpx;
+    width: 100%
+}
+
+.ie-item {
+    margin-bottom: 24rpx;
+    position: relative;
+    width: 20%
+}
+
+.ie-img {
+    height: 70rpx;
+    width: 70rpx
+}
+
+.ie-tit {
+    font-weight: 500;
+    margin-top: 12rpx;
+    text-align: center;
+    width: 100%
+}
+
+.mark_red {
+    background: #ff3600;
+    border-radius: 50%;
+    height: 12rpx;
+    left: 50%;
+    margin-left: 25rpx;
+    position: absolute;
+    top: -5rpx;
+    width: 12rpx
+}
+
+.mark_img {
+    height: 29rpx;
+    left: 62%;
+    position: absolute;
+    top: -10rpx;
+    width: 54rpx
+}

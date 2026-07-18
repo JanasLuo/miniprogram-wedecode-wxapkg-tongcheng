@@ -1,0 +1,68 @@
+<template name="new_layer">
+    <view class="sign_public_dg" wx:if="{{IsShowSignPop}}">
+        <view class="signL_popoup">
+            <view class="signL_P_T">
+                <view class="signL_Header">
+                    <image mode="widthFix" src="http://pic5.40017.cn/i/ori/1gu1o3FXBvi.png" style="display: none"></image>
+                    <image src="http://pic5.40017.cn/i/ori/1gu1tp5cRYk.png" style="display: block"></image>
+                </view>
+                <view class="layer_middle">
+                    <view class="middle-topinfo" data-type="1">
+                        <view class="middle_title">已连续签到<span>{{signInfo.continuedSignDays}}</span>天</view>
+                        <view class="middle_subtitle" wx:if="{{signInfo.isSignOnToday}}">明日桌面签到可得{{signInfo.tomorrowMileage}}里程积分</view>
+                        <view class="middle_subtitle" wx:if="{{!signInfo.isSignOnToday}}">今日签到可得{{signInfo.todayMileage}}里程积分</view>
+                    </view>
+                    <view class="middle-body1">
+                        <view class="progress-item middle_item" wx:for="{{signInfo.signPerionds}}" wx:key="index">
+                            <view class="progress-item-top">
+                                <image class="progress-item-img" src="{{iconRoot}}icon_signed.png" wx:if="{{item.isSign}}"></image>
+                                <image class="progress-item-img" src="{{iconRoot}}icon_signno.png" wx:if="{{!item.isSign&&!item.isHaveGiftBag}}"></image>
+                                <image bindtap="showGift" class="progress-item-img" src="{{item.giftBagImage}}" wx:if="{{!item.isSign&&item.isHaveGiftBag}}"></image>
+                            </view>
+                            <view class="{{item.isSign?'progress-item-num-light':'progress-item-num'}}" wx:if="{{!item.isHaveGiftBag}}">+{{item.mileage}}</view>
+                            <view class="progress-item-txt" wx:if="{{item.isHaveGiftBag}}">惊喜</view>
+                            <view class="line-hight" wx:if="{{index<6}}"></view>
+                        </view>
+                    </view>
+                    <view>
+                        <view bindtap="closeDialog" class="sign-btn">{{signInfo.isSignOnToday?'明日再来':'去签到'}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view catchtouchmove="a" class="sign_public_dg" wx:if="{{IsShowIncome}}">
+        <view class="signL_popoup new">
+            <view class="signL_P_T">
+                <view class="signL_Header" style="height: 200rpx"></view>
+                <view class="new_layer_middle">
+                    <view class="middle-body1 mileaga_center" style="padding: 50rpx 0 60rpx">
+                        <image class="middle_top" mode="" src="{{isFinishSign?'https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/sign_task_success.png':'https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/sign_popop_top.png'}}"></image>
+                        <image class="new_middle_title" mode="heightFix" src="{{isFinishSign?'https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/dkwcrw.png':'https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/qdcg.png'}}"></image>
+                        <view class="middle_mileaga1" style="margin-top: 30px" wx:if="{{isFinishSign}}">里程待瓜分，今日{{sendMileageTime}}点到账</view>
+                        <view class="middle_mileaga1" wx:elif="{{!signPop.todaySigned}}">
+                            <text>+{{Income}}</text>里程积分</view>
+                        <view class="middle_mileaga1" wx:elif="{{signPop.todaySigned&&signPop.extraMileage}}">
+                            <text>+{{signPop.signMileage}}</text>里程积分，社群<text>+{{signPop.extraMileage}}</text>里程积分</view>
+                        <view class="middle_mileaga1" wx:elif="{{signPop.todaySigned}}">
+                            <text>+{{signPop.signMileage}}</text>里程积分</view>
+                        <view class="middle_mileaga1" wx:else>
+                            <text>+{{Income}}</text>里程积分</view>
+                    </view>
+                    <view>
+                        <view class="signF-btn1" wx:if="{{fissionInfo.isDisplay&&!isFinishSign}}">
+                            <view bindtap="closeDialog" class="signF-left1">知道了</view>
+                            <view class="signF-right-wrap1">
+                                <view class="signF-tips1">分享再得{{signPop.signMileage}}里程积分</view>
+                                <button bindtap="clickShareFission" class="signF-right1" openType="share">继续领里程积分</button>
+                            </view>
+                        </view>
+                        <view bindtap="closeDialog" class="new-sign-btn" wx:else>我知道啦</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="tools" src="../../../page/home/subPackages/mall/components/wxsign/mixin.wxs"/>

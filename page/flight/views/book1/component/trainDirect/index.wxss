@@ -1,0 +1,129 @@
+@import "../../../page/flight/fcommon/styles/base.wxss";
+
+.letter-sapcing {
+    letter-spacing: 1rpx
+}
+
+.train-item {
+    background-color: #fff;
+    padding: 28rpx
+}
+
+.train-info {
+    display: flex
+}
+
+.flex1 {
+    flex: 1
+}
+
+.text-center {
+    text-align: center
+}
+
+.flex-right {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+.flex-right,.text-right {
+    text-align: right
+}
+
+.time {
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 36rpx;
+    position: relative;
+    width: 140rpx
+}
+
+.cross-date {
+    color: #333;
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translateY(-100%)
+}
+
+.station {
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 8rpx;
+    max-width: 140rpx
+}
+
+.time-trainno {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-items: center
+}
+
+.train-no,.used-time {
+    color: #777;
+    font-size: 20rpx;
+    line-height: 20rpx
+}
+
+.train-arrow {
+    height: 6rpx;
+    margin: 4rpx 0 6rpx;
+    width: 118rpx
+}
+
+.rmb {
+    font-size: 20rpx;
+    height: 20rpx;
+    line-height: 20rpx
+}
+
+.price,.rmb {
+    font-weight: 700
+}
+
+.price {
+    font-size: 36rpx;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.qi {
+    font-size: 18rpx;
+    font-weight: 700;
+    height: 18rpx;
+    line-height: 18rpx
+}
+
+.train-seats {
+    color: #666;
+    flex-wrap: wrap;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 28rpx
+}
+
+.seat-item {
+    line-height: 1;
+    width: 25%
+}
+
+.seat-item_1 {
+    justify-content: center
+}
+
+.seat-item_2,.seat-item_3 {
+    justify-content: flex-end
+}
+
+.seat-cn {
+    margin-right: 8rpx
+}
+
+.price-wrap {
+    width: 176rpx
+}

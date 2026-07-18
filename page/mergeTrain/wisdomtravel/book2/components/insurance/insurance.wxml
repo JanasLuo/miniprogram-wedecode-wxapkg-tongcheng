@@ -1,0 +1,57 @@
+<view class="insurance-container" hidden="{{passengersLength<1&&(transferType=='FF'||transferType=='TF'||transferType=='FT')}}">
+    <view class="{{choosedNum>0?'title-active-bg':'title-bg'}}"></view>
+    <view>
+        <view class="insurance-cont" wx:for="{{showList}}" wx:for-index="key" wx:key="key">
+            <view class="insurance-box">
+                <view class="insurance-info">
+                    <view class="icon-huizhang{{key>2?' huizhang1':''}}"></view>
+                    <view class="insurance-desc">
+                        <view class="insurance-tit">
+                            <span class="title">{{item.productName}}</span>
+                            <hxIcon catchtap="checkInsDesc" class="info-icon" data-item="{{item}}" name="information-line" wx:if="{{item.extendInfo&&item.extendInfo.insuranceIntroduce}}"></hxIcon>
+                            <view class="tit-recom" wx:if="{{key===0}}">推荐</view>
+                        </view>
+                        <view class="info-txt" wx:if="{{transferType=='FF'&&item.subTitleInfo.length}}">
+                            <block wx:for="{{item.subTitleInfo}}" wx:for-item="el" wx:key="index">
+                                <span>
+                                    <rich-text nodes="{{el}}"></rich-text>
+                                </span>
+                                <span class="padding" wx:if="{{index!=item.subTitleInfo.length-1}}">I</span>
+                            </block>
+                            <view wx:if="{{item.salePointSummaryFFSubTitle}}">
+                                <rich-text nodes="{{item.salePointSummaryFFSubTitle}}"></rich-text>
+                            </view>
+                        </view>
+                        <view class="info-txt" wx:if="{{transferType=='FF'&&item.salePointSummaryV1}}">
+                            <rich-text nodes="{{item.salePointSummaryV1}}"></rich-text>
+                        </view>
+                        <view class="info-txt" wx:if="{{transferType!='FF'&&(item.customSalePointSummary||item.configTextList.salePointSummary)}}">
+                            <span wx:if="{{!item.customSalePointSummary}}">{{item.configTextList.salePointSummary}}</span>
+                            <block wx:else>
+                                <span>{{item.customSalePointSummary.before}}</span>
+                                <span style="color:#009BE2">{{item.customSalePointSummary.after}}</span>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="selectInsurance" class="price-cont" id="{{key}}">
+                    <text class="price-txt">
+                        <text class="price-txt-highlight">¥{{item.saleInfo[item.checked?item.selectedInsTypeId:0].salePrice}}</text>/{{item.saleInfo[item.checked?item.selectedInsTypeId:0].unit}}</text>
+                    <hxIcon class="price-icon {{item.checked?'checked':''}}" name="{{item.checked?'enjoy':'uncheck'}}"></hxIcon>
+                </view>
+            </view>
+            <view class="insurance-subtime" wx:if="{{item.show&&item.saleInfo.length>1}}">
+                <scroll-view scrollX scrollAnchoring="{{true}}">
+                    <view class="sub-item{{key==item.selectedInsTypeId?' current':''}}" wx:for="{{item.saleInfo}}" wx:for-index="key" wx:for-item="itemText" wx:key="key">
+                        <view bindtap="selectInsType" class="sub-inner" data-index="{{item.spuCode}}" id="{{key}}">
+                            <view hidden="{{item.emptyDay}}">{{itemText.minDay}}-{{itemText.maxDay}}天</view>
+                            <view>¥{{itemText.salePrice}}</view>
+                            <view class="{{key==item.selectedInsTypeId&&'check-item'}}"></view>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+    </view>
+    <view class="deals-info" wx:if="{{choosedNum>0}}">保险说明：本货架为保险投保页面，保险产品与服务由同程保险代理公司提供，为确保您的投保信息可回溯，您的投保将被记录</view>
+</view>

@@ -1,0 +1,82 @@
+.mask-layer {
+    background: rgba(0,0,0,.6);
+    right: 0;
+    top: 0;
+    z-index: 3000
+}
+
+.mask-layer,.notice-content {
+    bottom: 0;
+    left: 0;
+    position: fixed
+}
+
+.notice-content {
+    background: #fff;
+    border-radius: 20rpx 20rpx 0 0;
+    box-sizing: border-box;
+    height: 636rpx;
+    padding: 0 67rpx;
+    text-align: center;
+    width: 100%;
+    z-index: 9999
+}
+
+.notice-close {
+    color: #999;
+    font-size: 48rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    position: absolute;
+    right: 40rpx;
+    text-align: center;
+    top: 30rpx;
+    width: 60rpx
+}
+
+.notice-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    padding: 70rpx 0 54rpx;
+    text-align: center
+}
+
+.notice-cell {
+    color: #000;
+    display: grid;
+    font-size: 28rpx;
+    line-height: 1.5;
+    text-align: justify
+}
+
+.notice-btns {
+    bottom: 10%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    left: 0;
+    padding: 0 39rpx;
+    position: absolute;
+    width: 100%
+}
+
+.notice-btn {
+    background: linear-gradient(90deg,#00c47c,#01c45f);
+    color: #fff
+}
+
+.notice-btn,.notice-btn-cancel {
+    border-radius: 45rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    width: 310rpx
+}
+
+.notice-btn-cancel {
+    border: 1rpx solid #ddd;
+    color: #999;
+    font-size: 36rpx
+}

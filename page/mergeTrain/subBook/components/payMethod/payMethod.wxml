@@ -1,0 +1,15 @@
+<view class="pay-method" wx:if="{{isShow}}">
+    <text class="pay-method-title">支付方式</text>
+    <view class="pay-method-body">
+        <block wx:for="{{options}}" wx:for-item="opt" wx:key="type">
+            <view class="pay-method-divider" wx:if="{{index>0}}"></view>
+            <view bindtap="onSelect" class="pay-method-item" data-type="{{opt.type}}">
+                <text class="pay-method-label">{{opt.label}}</text>
+                <view class="pay-method-item-right">
+                    <text class="pay-method-hint">{{opt.hint}}</text>
+                    <view class="pay-method-radio train-radio {{payType==opt.type?'checked':''}}"></view>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>

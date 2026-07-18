@@ -1,0 +1,11 @@
+<template name="bookNavbar">
+    <view catch:tap="goBookOrderPage" class="book-navbar">
+        <image class="book-navbar__icon" mode="scaleToFill" src="https://file.40017.cn/saiooc/wx-sky/icon/book-icon.png"></image>
+        <view class="book-navbar__content">
+            <text class="content-label">待预约·预售订单</text>
+        </view>
+        <view class="book-navbar__aside">
+            <image class="detail-icon" mode="scaleToFill" src="https://file.40017.cn/saiooc/wx-sky/icon/book-right-arrow.png"></image>
+        </view>
+    </view>
+</template>

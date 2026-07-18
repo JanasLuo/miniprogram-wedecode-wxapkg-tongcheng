@@ -1,0 +1,5 @@
+@import "../../../page/home/ordernew/trip/style/common.wxss";
+
+@import "../../../page/home/ordernew/trip/modal/tripModal.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-list/template/loading-view/loading-view.wxss";

@@ -1,0 +1,1 @@
+exports.__esModule = !0, require("./base-page.js"), require("./base-common.js"), require("./base-component.js"), require("./ai-preload.js"), require("./global-video.js"), wx.tcfw.registerAsyncPlugin("$hotel.recorder", "/page/hotel/asyncmod/plugins/recorder.js"), wx.tcfw.registerAsyncPlugin("$hotel.stay", "/page/hotel/asyncmod/plugins/stay.js");

@@ -1,0 +1,38 @@
+<view class="container">
+    <view class="title">{{orderInfo.title||'定制游'}}</view>
+    <view class="detail">
+        <view class="item-box">
+            <view class="main-txt">{{orderInfo.startDate||'未知'}}</view>
+            <view class="item-txt sub-txt">{{orderInfo.startDay||''}}出发</view>
+        </view>
+        <view class="middle">
+            <view class="item-txt">{{orderInfo.traveller||'成人'}}</view>
+            <view class="line"></view>
+            <view class="item-txt">{{orderInfo.startCity||''}}出发</view>
+        </view>
+        <view class="item-box right">
+            <view class="main-txt">{{orderInfo.endDate||'未知'}}</view>
+            <view class="item-txt sub-txt">{{orderInfo.endDay||''}}返回</view>
+        </view>
+    </view>
+    <view class="line1"></view>
+    <view class="order-info">
+        <view class="info-item">
+            <text class="label">第{{orderInfo.payIndex||'0'}}笔支付金额:</text>
+            <text class="value price">￥{{orderInfo.amount||'0'}}</text>
+        </view>
+        <view class="info-item">
+            <text class="label">发起人:</text>
+            <text class="value">{{orderInfo.requirePerson||'定制师'}}</text>
+        </view>
+        <view class="info-item">
+            <text class="label">发起时间:</text>
+            <text class="value">{{orderInfo.createDate||'以订单为准'}}</text>
+        </view>
+        <view class="info-item">
+            <text class="label">最晚付款时间:</text>
+            <text class="value">{{orderInfo.lastPayDate||'以订单为准'}}</text>
+        </view>
+    </view>
+    <pay payClass="btn-class" paysettings="{{paysettings}}" wx:if="{{isShowBtn}}">确认支付</pay>
+</view>

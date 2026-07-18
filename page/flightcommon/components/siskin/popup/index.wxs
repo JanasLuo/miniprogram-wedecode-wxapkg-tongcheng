@@ -1,0 +1,188 @@
+function toBoolean(t) {
+  return (t === !0 || "true" === t)
+};
+
+function toNumber(t, e) {
+  var s = 1 * t;
+  return (s > 0 ? s : e)
+};
+
+function toDuration(t, e) {
+  var s = 1 * t;
+  return (s >= 0 ? s : e)
+};
+
+function resetGesture() {
+  state.phase = "", state.direction = "", state.pullX = 0, state.pullY = 0, state.transition = null, state.touchId = null, state.hasTouchId = !1, state.transitionLocked = !1
+};
+
+function getTranslate(t, e) {
+  return ("translate3d(" + t + "px, " + e + "px, 0)")
+};
+
+function hasIdentifier(t) {
+  return (t && void(0 !== t.identifier && null !== t.identifier))
+};
+
+function toPoint(t) {
+  return (t ? ({
+    x: t.clientX,
+    y: t.clientY,
+    id: hasIdentifier(t) ? t.identifier : null,
+    hasId: hasIdentifier(t),
+  }) : null)
+};
+
+function findTouchById(t, e) {
+  if (!t) return (null);;
+  for (var s = 0; s < t.length; s++)
+    if (t[((nt_0 = (s), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].identifier === e) return (t[((nt_1 = (s), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))]);;
+  return (null)
+};
+
+function getStartPoint(t) {
+  if (!t) return (null);;
+  var e = null;
+  if (t.touches && t.touches.length > 0) {
+    if (t.touches.length > 1) return (null);;
+    e = t.touches[(0)]
+  } else t.changedTouches && t.changedTouches.length > 0 && (e = t.changedTouches[(0)]);
+  return (toPoint(e))
+};
+
+function getPoint(t) {
+  if (!t) return (null);;
+  var e = null;
+  if (state.hasTouchId) e = findTouchById(t.touches, state.touchId) || findTouchById(t.changedTouches, state.touchId);
+  else {
+    if (t.touches && t.touches.length > 1) return (null);;
+    e = t.changedTouches && t.changedTouches[(0)] || t.touches && t.touches[(0)]
+  };
+  return (toPoint(e))
+};
+
+function isActiveTouchEnd(t) {
+  return (state.hasTouchId ? !!findTouchById(t && t.changedTouches, state.touchId) : !0)
+};
+
+function restoreTransition() {
+  state.transition && "move" === state.phase && state.transition.setStyle(({
+    transition: "transform 0.2s ease",
+    transform: getTranslate(0, 0),
+  }))
+};
+
+function cancelGesture() {
+  restoreTransition(), resetGesture()
+};
+
+function handleEnd(t, e) {
+  if (isActiveTouchEnd(t)) {
+    if ("move" !== state.phase) return (void(resetGesture()));;
+    if (!state.transition) return (void(resetGesture()));;
+    var s = t.timeStamp - state.startTime;
+    var n = !1;
+    if ("horizontal" === state.direction) {
+      var a = s > 0 ? state.pullX / s : 0;
+      (state.pullX > state.screenWidth * X_CLOSE_RATIO || a > FAST_SWIPE_VELOCITY && state.pullX > MIN_FAST_SWIPE_DISTANCE) && e && (state.transition.setStyle(({
+        transition: state.duration > 0 ? "transform " + state.duration + "ms ease-out" : "none",
+        transform: getTranslate(state.screenWidth, 0),
+      })), state.transitionLocked = !1, e.callMethod("close", "swipe-right"), n = !0)
+    } else {
+      var i = state.pullY < 0 ? -state.pullY : state.pullY;
+      var o = s > 0 ? i / s : 0;
+      var r = i > Y_CLOSE_MIN;
+      var u = o > FAST_SWIPE_VELOCITY && i > MIN_FAST_SWIPE_DISTANCE;
+      ("bottom" === state.position && state.pullY > 0 && (r || u) || "top" === state.position && state.pullY < 0 && (r || u)) && e && (e.callMethod("close", "dragclose"), n = !0)
+    };
+    n || (state.transition.setStyle(({
+      transition: "transform 0.2s ease",
+      transform: getTranslate(0, 0),
+    })), state.transitionLocked = !1), resetGesture()
+  }
+};
+var DIRECTION_LOCK_THRESHOLD = 10;
+var DECIMAL_BASE = 10;
+var Y_DAMPING = 5 / DECIMAL_BASE;
+var X_DAMPING = 5 / DECIMAL_BASE;
+var Y_CLOSE_MIN = 80;
+var X_CLOSE_RATIO = 3 / DECIMAL_BASE;
+var FAST_SWIPE_VELOCITY = 3 / DECIMAL_BASE;
+var MIN_FAST_SWIPE_DISTANCE = 30;
+var state = ({
+  phase: "",
+  startX: 0,
+  startY: 0,
+  startTime: 0,
+  pullX: 0,
+  pullY: 0,
+  direction: "",
+  transition: null,
+  position: "",
+  dragClose: !1,
+  swipeRightClose: !1,
+  screenWidth: 375,
+  duration: 300,
+  touchId: null,
+  hasTouchId: !1,
+  transitionLocked: !1,
+});
+module.exports = ({
+  start: (function(t, e) {
+    if ("start" !== state.phase && "move" !== state.phase) {
+      if (!e) return (void(resetGesture()));;
+      var s = e.selectComponent(".fd-ts-a");
+      if (!s) return (void(resetGesture()));;
+      var n = s.getDataset();
+      var a = toBoolean(n.dragClose) || toBoolean(n.dragclose);
+      var i = toBoolean(n.swipeRightClose) || toBoolean(n.swiperightclose);
+      if ("center" == n.position) return (void(resetGesture()));;
+      if (!a && !i) return (void(resetGesture()));;
+      var o = getStartPoint(t);
+      if (!o) return (void(resetGesture()));;
+      state.transition = s, state.position = n.position, state.dragClose = a, state.swipeRightClose = i, state.screenWidth = toNumber(n.windowWidth || n.windowwidth, 375), state.duration = toDuration(n.duration, 300), state.touchId = o.id, state.hasTouchId = o.hasId, state.startX = o.x, state.startY = o.y, state.startTime = t.timeStamp, state.pullX = 0, state.pullY = 0, state.direction = "", state.phase = "start", state.transitionLocked = !1
+    }
+  }),
+  move: (function(t, e) {
+    if (("start" === state.phase || "move" === state.phase) && state.transition) {
+      var s = getPoint(t);
+      if (!s) return (restoreTransition(), void(resetGesture()));;
+      var n = s.x - state.startX;
+      var a = s.y - state.startY;
+      if ("" === state.direction) {
+        var i = 0 > n ? -n : n;
+        var o = 0 > a ? -a : a;
+        if (DIRECTION_LOCK_THRESHOLD > i && DIRECTION_LOCK_THRESHOLD > o) return;;
+        state.direction = i > o ? "horizontal" : "vertical"
+      };
+      if ("horizontal" === state.direction) {
+        if (!state.swipeRightClose || "bottom" !== state.position) return;;
+        if (0 >= n) state.pullX = 0;
+        else {
+          var r = n * X_DAMPING;
+          r > state.screenWidth && (r = state.screenWidth), state.pullX = r
+        };
+        state.transitionLocked || (state.transition.setStyle(({
+          transition: "none",
+        })), state.transitionLocked = !0), state.transition.setStyle(({
+          transform: getTranslate(state.pullX, 0),
+        }))
+      } else {
+        if (!state.dragClose) return;;
+        var u = a * Y_DAMPING;
+        u >= 0 && "top" === state.position || 0 >= u && "bottom" === state.position ? state.pullY = 0 : state.pullY = u, state.transitionLocked || (state.transition.setStyle(({
+          transition: "none",
+        })), state.transitionLocked = !0), state.transition.setStyle(({
+          transform: getTranslate(0, state.pullY),
+        }))
+      };
+      state.phase = "move"
+    }
+  }),
+  end: (function(t, e) {
+    handleEnd(t, e)
+  }),
+  cancel: (function(t, e) {
+    isActiveTouchEnd(t) && cancelGesture()
+  }),
+});

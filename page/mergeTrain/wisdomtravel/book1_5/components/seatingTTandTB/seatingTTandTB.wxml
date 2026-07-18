@@ -1,0 +1,12 @@
+<block wx:if="{{transferType=='TT'||transferType=='TTT'}}">
+    <view hidden="{{!(combinationSeats&&combinationSeats.length)}}">
+        <combineseatTTList bind:chooseTTSameTrain="chooseTTSameTrain" bind:showDetail="showDetail" bind:showNoSeatGuide="showNoSeatGuide" bind:syncTTSeatNew="syncTTSeatNew" boo15SameTrainDuomaiConfig="{{boo15SameTrainDuomaiConfig}}" book15NewStyle="{{book15NewStyle}}" combinationSeats="{{combinationSeats}}" directTrain="{{directTrain}}" fourthTrainAB="{{fourthTrainAB}}" hxB15TTGrab="{{hxB15TTGrab}}" planCode="{{planCode}}" supportNearLine="{{supportNearLine}}" trafficInfos="{{trafficInfos}}" transferType="{{transferType}}" ttSeatEventData="{{ttSeatEventData}}"></combineseatTTList>
+    </view>
+    <view hidden="{{ttSeatNew}}">
+        <view hidden="{{combinationSeats&&combinationSeats.length}}">
+            <skeleton isTtTrafficLoaded="{{isTtTrafficLoaded}}" name="TTSeat"></skeleton>
+        </view>
+        <skeleton hidden="{{ttSeatNew}}" isSeatLoad="{{combinationSeats&&combinationSeats.length}}" name="TTChannel"></skeleton>
+    </view>
+    <seatingPassage BackLoginConfig="{{BackLoginConfig}}" HkTrain12306Switch="{{HkTrain12306Switch}}" addValPopShelf="{{addValPopShelf}}" bind:onClickAddValueChangePop="onClickAddValueChangePop" bind:onClickAddValueChangePopWithNewStyle="onClickAddValueChangePopWithNewStyle" discountTagsLoaded="{{discountTagsLoaded}}" fourthTrainAB="{{fourthTrainAB}}" grabSegmentIndex="{{grabSegmentIndex}}" hxB15TTGrab="{{hxB15TTGrab}}" hxGrabDeskAB="{{hxGrabDeskAB}}" hxMixDiscountTags="{{hxMixDiscountTags}}" id="seatingPassageTT" isSingleChannel="{{isSingleChannel}}" isTTAndAllSameTrain="{{isTTAndAllSameTrain}}" isWorkTime="{{isWorkTime}}" noBianjieEntranceAB="{{noBianjieEntranceAB}}" noBianjieEntranceYejianAB="{{noBianjieEntranceYejianAB}}" originSeatData="{{originSeatData}}" outRefid="{{outRefid}}" planCode="{{planCode}}" refId="{{refId}}" restTime="{{restTime}}" saleFlag="{{yuyueCount}}" seating="{{ttSeatDataNew}}" showGuidePopAfter="{{showGuidePopAfter}}" showTicktGuidePop="{{showTicktGuidePop}}" spanTime="{{spanTime}}" threeTrain12306="{{threeTrain12306}}" trafficInfos="{{trafficInfos}}" transferType="{{transferType}}" workTimeMsg="{{workTimeMsg}}" youhuiPriceComplianceAB="{{youhuiPriceComplianceAB}}" youhuiPriceLayerAB="{{youhuiPriceLayerAB}}" youhuiPriceUIAB="{{youhuiPriceUIAB}}" wx:if="{{ttSeatNew&&!hideChannel}}"></seatingPassage>
+</block>

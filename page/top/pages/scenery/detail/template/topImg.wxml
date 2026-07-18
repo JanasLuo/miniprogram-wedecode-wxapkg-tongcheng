@@ -1,0 +1,192 @@
+<template name="detailTopImg">
+    <template is="topNavButton" data="{{statusBarHeight:statusBarHeight,menuWidth:menuWidth,currentTab:currentTab,isMuted:isMuted,headIconOpacity:headIconOpacity,favouriteId:favouriteId,titleBarHeight:titleBarHeight,showHotelMap:showHotelMap,hotelMapLoaded:hotelMapLoaded}}" wx:if="{{!fromAgent&&statusBarHeight!=0}}"></template>
+    <view class="top-box {{currentTab===4||currentTab===5?'top-big-box':''}} {{showHotelMap&&hotelMapLoaded?'hotel-map-box':''}}">
+        <mapHotel bind:mapLoadError="onMapLoadError" bind:scrollToHotel="scrollToHotel" mapHeight="{{628*rpx2px}}" mapHotelList="{{mapHotelList}}" newHotelMemberInfo="{{newHotelMemberInfo}}" scenicLat="{{newSceneryInfo.lat}}" scenicLng="{{newSceneryInfo.lon}}" wx:if="{{showHotelMap&&hotelMapLoaded}}"></mapHotel>
+        <block wx:else>
+            <template is="imgSwiper" data="{{fromAgent:fromAgent,currentIndex:currentIndex,currentTab:currentTab,imgLastIndex:imgLastIndex,headIconOpacity:headIconOpacity,topImgList:topImgList,isMuted:isMuted,hasComment:hasComment,headCommentInfo:headCommentInfo,titleBarHeight:titleBarHeight,statusBarHeight:statusBarHeight,newSceneryInfo:newSceneryInfo,topImgHeight:topImgHeight,isUserClick:isUserClick,swiperIndex:swiperIndex}}"></template>
+            <template is="imgTabBox" data="{{fromAgent:fromAgent,topImgTabList:topImgTabList,currentTab:currentTab,tabTranslateX:tabTranslateX,hasComment:hasComment,topImgList:topImgList,currentIndex:currentIndex,hasRendered:hasRendered,newSceneryInfo:newSceneryInfo}}" wx:if="{{topImgTabList&&(topImgTabList.length>2||topImgTabList.length===2&&(hasComment?topImgList.length>=2:topImgList.length>2)&&topImgList[0].code===3)}}"></template>
+            <template is="AITravel" data="{{topImgTabList:topImgTabList}}" wx:if="{{!fromAgent&&newSceneryInfo.hasIntelligentTravel}}"></template>
+        </block>
+    </view>
+</template>
+<template name="topNavButton">
+    <view class="box-bg-shadow" style="height: {{statusBarHeight+titleBarHeight}}px"></view>
+    <view class="top-icon-box" style="top: {{statusBarHeight+10}}px; right: {{menuWidth+15}}px;opacity: {{headIconOpacity}}">
+        <eventTrack trackData="100009" wx:if="{{!(showHotelMap&&hotelMapLoaded)&&currentTab===1}}">
+            <image bindtap="setMuted" class="sound-icon mr-28" mark:trackId="100010" src="{{isMuted?'https://file.40017.cn/img140017cnproduct/cn/s/2025/0226/sound_null_icon.png':'https://file.40017.cn/img140017cnproduct/cn/s/2025/0226/sound_icon.png'}}"></image>
+        </eventTrack>
+        <eventTrack trackData="100005">
+            <image bindtap="addCancelFavorite" class="sound-icon mr-28" mark:trackId="100006" src="{{favouriteId?'https://file.40017.cn/img140017cnproduct/cn/s/2025/0226/bookmark_red_icon.png':'https://file.40017.cn/img140017cnproduct/cn/s/2025/0226/bookmark_white_icon.png'}}"></image>
+        </eventTrack>
+        <eventTrack trackData="100007">
+            <button class="sound-icon share-button" data-id="shareBtn" openType="share" plain="true">
+                <image class="sound-icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2025/0226/share_white_icon.png"></image>
+            </button>
+        </eventTrack>
+    </view>
+</template>
+<template name="imgSwiper">
+    <swiper autoplay="{{currentTab===3&&currentIndex<imgLastIndex&&headIconOpacity?true:false}}" bindanimationfinish="animationFinish" bindchange="swiperChange" bindtouchend="touchendChange" bindtransition="transitionChange" class="img-box" current="{{swiperIndex}}" duration="{{isUserClick?0:500}}" scrollWithAnimation="{{false}}">
+        <eventTrack trackData="100015">
+            <block wx:if="{{item.code!==5||item.code===5&&hasComment}}" wx:for="{{topImgList}}" wx:key="index">
+                <swiper-item wx:if="{{item.code===1&&item.videoUrl}}">
+                    <eventTrack trackData="100011">
+                        <view class="img-light-box" style="height: 100%">
+                            <pVideo autoPlay="true" autoPlaySecond="1000" bind:onPaused="videoEvent" bind:onPlay="videoEvent" id="videoComponent" initHidden="{{true}}" isLoop="{{true}}" isNeedInfo="{{false}}" muted="{{isMuted}}" playTranslate="{{true}}" poster="{{item.imageUrl}}" pt="h5-hotel-detail" showControls="{{false}}" src="{{item.videoUrl}}" style="height: 430rpx;object-fit: cover"></pVideo>
+                        </view>
+                        <mpImage index="{{index}}" lazyLoad="{{true}}" myClass="img-item-shadow" src="{{item.imageUrl}}"></mpImage>
+                    </eventTrack>
+                </swiper-item>
+                <swiper-item bind:tap="goToAlbum" data-code="{{item.code}}" data-current="{{index}}" data-track="{{({loc:index})}}" mark:trackId="{{item.code===3||item.code===1?100014:item.code===4?100315:''}}" wx:else>
+                    <eventTrack trackData="{{item.code===3||item.code===1?100013:item.code===4?10031:''}}">
+                        <view class="img-light-box" style="{{currentTab===4||currentTab===5?'':'height: 100%;'}}">
+                            <mpImage bind:load="getBaseImgColor" data-index="{{index}}" data-item="{{item}}" id="imagebox{{index}}" index="{{index}}" lazyLoad="{{true}}" mode="aspectFill" myClass="img-item" site="头部轮播" src="{{item.imageUrl}}" style="height: {{topImgHeight}}rpx"></mpImage>
+                            <canvas canvasId="topimgCanvas" id="topimgCanvas" style="display: none" type="2d"></canvas>
+                        </view>
+                        <mpImage index="{{index}}" lazyLoad="{{true}}" myClass="img-item-shadow" site="头部轮播" src="{{item.imageUrl}}"></mpImage>
+                    </eventTrack>
+                    <template is="moreBox" data="{{topImgHeight:topImgHeight,topImgList:topImgList,currentIndex:currentIndex,newSceneryInfo:newSceneryInfo}}" wx:if="{{!fromAgent&&topImgList&&topImgList.length>1&&index===(hasComment?topImgList.length-1:topImgList.length-2)&&newSceneryInfo&&newSceneryInfo.isMore}}"></template>
+                    <template is="highLight" data="{{newSceneryInfo:newSceneryInfo,item:item}}" wx:if="{{item.code===2&&newSceneryInfo&&newSceneryInfo.highLights&&newSceneryInfo.highLights.contentList&&newSceneryInfo.highLights.contentList.length}}"></template>
+                    <template is="topRanks" data="{{topHots:newSceneryInfo.rankContentResourceInfo,item:item}}" wx:if="{{item.code===20&&newSceneryInfo&&newSceneryInfo.rankContentResourceInfo&&newSceneryInfo.rankContentResourceInfo.itemList&&newSceneryInfo.rankContentResourceInfo.status==1}}"></template>
+                    <template is="commentInfo" data="{{fromAgent:fromAgent,headCommentInfo:headCommentInfo,titleBarHeight:titleBarHeight,statusBarHeight:statusBarHeight}}" wx:if="{{item.code===5&&hasComment}}"></template>
+                </swiper-item>
+            </block>
+        </eventTrack>
+    </swiper>
+</template>
+<template name="imgTabBox">
+    <view class="tab-box">
+        <view class="tab-box-pic" wx:if="{{topImgTabList&&topImgTabList.length===2&&!hasComment}}">
+            <image class="tab-img-pic" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/white_icon_pic@2x.png"></image>
+            <view class="tab-pic-num">{{currentIndex+1}}/{{topImgList.length}}</view>
+            <image class="tab-img-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/right_arrow_white@2x.png"></image>
+        </view>
+        <block wx:elif="{{topImgTabList&&topImgTabList.length}}">
+            <view class="tab-actived {{currentTab===4?'w-115':'w-76'}}" style="transform: translateX({{tabTranslateX}}px)"></view>
+            <view bind:tap="clickTopImgTab" class="tab-item {{currentTab===item.code?'actived':''}} {{item.code===4||item.code===6?'w-115':item.code===5&&!hasRendered?'w-0':'w-76'}}" data-code="{{item.code}}" data-index="{{index}}" data-track="{{({newSceneryInfo:newSceneryInfo})}}" id="tab-{{index}}" mark:trackId="{{item.code===6?100024:''}}" wx:if="{{!(item.code==6&&fromAgent)}}" wx:for="{{topImgTabList}}" wx:key="index">
+                <eventTrack trackData="{{[ item.code===6?100023:'',{newSceneryInfo:newSceneryInfo} ]}}" wx:if="{{item.code===5&&hasRendered&&hasComment||item.code!=5}}">
+                    <view class="tab-more-box">
+                        <view class="tab-more-line" wx:if="{{item.code===6}}"></view>
+                        <text style="{{currentTab===20&&currentTab===item.code?'color: #BC7100;':''}}" wx:if="{{item.code!==20}}">{{item.name}}</text>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/hots_icon__{{currentTab===item.code?'':'un'}}sel_2x.png" style="width:43rpx; height: 26rpx" wx:else></image>
+                        <image class="tab-more-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/right_arrow_white@2x.png" wx:if="{{item.code===6}}"></image>
+                    </view>
+                </eventTrack>
+            </view>
+        </block>
+    </view>
+</template>
+<template name="commentInfo">
+    <view bindtap="jumpComment" class="top-comment" data-track="{{({ isAi:!!(headCommentInfo&&headCommentInfo.aiCommentInfoList&&headCommentInfo.aiCommentInfoList.length) })}}" mark:trackId="100021" style="top: {{titleBarHeight+statusBarHeight}}px">
+        <eventTrack trackData="{{[ [100020,100022],{ isAi:!!(headCommentInfo&&headCommentInfo.aiCommentInfoList&&headCommentInfo.aiCommentInfoList.length) } ]}}">
+            <view class="top-comment-box">
+                <image class="shield" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_shield@2x.png"></image>
+                <view class="fav-comment-box">
+                    <view class="reviews" wx:if="{{headCommentInfo&&headCommentInfo.consecutivePositiveReviews}}">累计{{headCommentInfo.consecutivePositiveReviews}}位游客好评</view>
+                    <view class="comment-rate-box" wx:if="{{headCommentInfo&&headCommentInfo.commentRate}}">
+                        <view>好评率{{headCommentInfo.commentRate}}</view>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/dp_right_arrow@2x.png" wx:if="{{!fromAgent}}"></image>
+                    </view>
+                </view>
+                <view class="label-box" wx:if="{{headCommentInfo&&headCommentInfo.labelInfoList&&headCommentInfo.labelInfoList.length}}">
+                    <view class="label-item" wx:for="{{headCommentInfo.labelInfoList}}" wx:key="index">
+                        <view class="label-item-name" wx:if="{{item.labelName}}">
+                            <text class="name">{{item.labelName}}</text>
+                            <view class="line"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="user-ai-box">
+                    <view class="user-box" wx:if="{{headCommentInfo&&headCommentInfo.userCommentInfoList&&headCommentInfo.userCommentInfoList.length}}">
+                        <view class="user-item" wx:for="{{headCommentInfo.userCommentInfoList}}" wx:key="index">
+                            <view class="user-item-left">
+                                <view class="user-item-left-box">
+                                    <view class="nickname">
+                                        <image src="{{item.avatar}}"></image>
+                                        <text>{{item.nickName}}</text>
+                                    </view>
+                                    <view class="locationdesc" wx:if="{{item.locationDesc}}">{{item.locationDesc}}</view>
+                                    <view class="locationdesc" wx:elif="{{item.commentDate}}">{{item.commentDate}}</view>
+                                </view>
+                                <rich-text class="content" nodes="{{item.content}}"></rich-text>
+                            </view>
+                            <view class="img-list" wx:if="{{item.imageList&&item.imageList.length}}">
+                                <image class="image1" src="{{item.imageList[1]}}" wx:if="{{item.imageList.length>1}}"></image>
+                                <view class="count-box">
+                                    <image class="image0" src="{{item.imageList[0]}}"></image>
+                                    <view class="count">{{item.imageCount}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ai-box" wx:if="{{headCommentInfo&&headCommentInfo.aiCommentInfoList&&headCommentInfo.aiCommentInfoList.length}}">
+                        <view class="ai-item" wx:for="{{headCommentInfo.aiCommentInfoList}}" wx:key="index">
+                            <view>
+                                <image src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/icon_ai@2x.png"></image>{{item.commentContent}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </eventTrack>
+    </view>
+</template>
+<template name="moreBox">
+    <view class="more-box" style="height: {{topImgHeight}}rpx">
+        <image class="arrow" src="https://img1.40017.cn/cn/s/2019/miniprogram/tcyl/detail/icon_arrow_left@2x.png"></image>
+        <view>释放进相册</view>
+    </view>
+</template>
+<template name="highLight">
+    <view class="high-box" style="background: {{item.bgColor}}">
+        <eventTrack trackData="100016">
+            <view class="high-title" wx:if="{{newSceneryInfo.highLights.title}}">{{newSceneryInfo.highLights.title}}</view>
+            <view class="high-content" wx:for="{{newSceneryInfo.highLights.contentList}}" wx:key="index">
+                <rich-text nodes="{{item}}"></rich-text>
+            </view>
+            <view class="high-box-shadow"></view>
+        </eventTrack>
+    </view>
+</template>
+<template name="topRanks">
+    <view catch:tap="onHotsClick" class="high-box" data-track="{{({topHots:topHots})}}" mark:trackId="100928" style="padding-bottom: 100rpx; background: {{item.bgColor}}">
+        <block wx:if="{{topHots.itemList.length==1}}">
+            <view class="rank-single-title">
+                <eventTrack trackData="{{[ 100927,{ hotItem:topHots.itemList[0] } ]}}"></eventTrack>
+                <view class="left ellipsis">
+                    <image class="jinghao" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_jinghao2x_new.png"></image>
+                    <text class="ellipsis">{{topHots.itemList[0].title}}</text>
+                    <image class="new" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_new@2x.png" wx:if="{{topHots.itemList[0].newOnline==1}}"></image>
+                </view>
+                <image class="more" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_more2x.png"></image>
+            </view>
+            <view class="rank-single-detail" wx:if="{{!!topHots.itemList[0].content}}">
+                <text class="line-clamp-2">{{topHots.itemList[0].content}}</text>
+            </view>
+        </block>
+        <view class="rank-multi" wx:elif="{{topHots.itemList.length==2||topHots.itemList.length==3}}">
+            <view style="font-size: 0">
+                <image class="titleimg" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_hot_title2x_new.png"></image>
+            </view>
+            <view class="items">
+                <view class="item ellipsis" wx:for="{{topHots.itemList}}" wx:key="index">
+                    <eventTrack trackData="{{[ 100927,{hotItem:item} ]}}"></eventTrack>
+                    <image class="jinghao" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_jinghao2x_new.png"></image>
+                    <text class="ellipsis">{{item.title}}</text>
+                    <image class="new" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_new@2x.png" wx:if="{{item.newOnline==1}}"></image>
+                    <image class="more" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_more2x.png" wx:if="{{index===topHots.itemList.length-1}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="high-box-shadow"></view>
+    </view>
+</template>
+<template name="AITravel">
+    <view bind:tap="gotoIntelligentTravel" class="ai-travel" mark:trackId="100612">
+        <eventTrack trackData="100611">
+            <view class="ai-icon flex-center">
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_ai_travel@2x.png"></image>
+            </view>
+        </eventTrack>
+        <view class="ai-title flex-center {{topImgTabList.length>5?'hasAnimation':''}}">智能导览</view>
+    </view>
+</template>

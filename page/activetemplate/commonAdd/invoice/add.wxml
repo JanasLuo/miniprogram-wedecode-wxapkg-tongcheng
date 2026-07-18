@@ -1,0 +1,62 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+<view bindtap="closeSelect" class="invoice-add-body" data-id="page">
+    <view class="toast">
+        <view class="invoice-type">
+            <text>类型</text>
+            <radio-group bindchange="radioChange" class="invoice-company">
+                <label class="company-radio" wx:for="{{radioTypes}}" wx:key="{{item.type + item.name + index}}">
+                    <radio checked="{{item.checked}}" color="#0DD66C" value="{{item.type}}">{{item.name}}</radio>
+                </label>
+            </radio-group>
+        </view>
+        <view class="invoice-info border-top">
+            <text>发票抬头</text>
+            <input autoFocus alwaysEmbed="true" bindinput="bindTitleInput" placeholder="请填写发票抬头" placeholderClass="invoice-input" value="{{invoiceTitle}}"></input>
+            <view bindtap="deletTxt" class="image-delete" wx:if="{{invoiceTitle}}">
+                <image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/nail/invoice/icon_close_cruise_order_rest.png"></image>
+            </view>
+            <scroll-view scrollY class="invoice-title-list" wx:if="{{isShowLink&&linkList}}">
+                <view class="invoice-title-item" wx:for="{{linkList}}">
+                    <text bindtap="selectTitle" data-taxpayernum="{{item.ci_tyshxydm}}" data-title="{{item.ci_name}}" data-type="2">{{item.ci_name}}</text>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="invoice-info-identno border-top" wx:if="{{invoiceType!=1}}">
+            <text>纳税人识别号</text>
+            <input alwaysEmbed="true" bindfocus="bindIdentFocus" bindinput="bindIdentInput" placeholder="{{invoiceType==2?'税务登记证上编号，至少15位':'选填，单位有则必须填写'}}" placeholderClass="invoice-input" value="{{taxpayerNum}}"></input>
+        </view>
+    </view>
+    <view class="invoice-more">
+        <view bindtap="changeInvoice" class="invoice-title-info">
+            <text class="invoice-title">更多发票信息(选填)</text>
+            <view class="icon-arrow {{hasMoreInfo?'icon-arrow-down':'icon-arrow-up'}}"></view>
+        </view>
+        <view class="invoice-content" wx:if="{{hasMoreInfo}}">
+            <view class="invoice-info-identno border-bottom">
+                <text>注册地址</text>
+                <input bindinput="bindAddrInput" placeholder="请输入注册地址" placeholderClass="invoice-input" value="{{registerAddr}}"></input>
+            </view>
+            <view class="invoice-info-identno border-bottom">
+                <text>公司电话</text>
+                <input bindinput="bindTelephoneInput" placeholder="请输入公司电话" placeholderClass="invoice-input" value="{{companyTelephone}}"></input>
+            </view>
+            <view class="invoice-info-identno border-bottom">
+                <text>开户银行</text>
+                <input bindinput="bindBankNameInput" placeholder="填写开户银行" placeholderClass="invoice-input" value="{{bankName}}"></input>
+            </view>
+            <view class="invoice-info-identno">
+                <text>银行帐号</text>
+                <input bindinput="bindAccountInput" placeholder="填写银行帐号" placeholderClass="invoice-input" value="{{bankAccount}}"></input>
+            </view>
+        </view>
+    </view>
+    <view class="toast">
+        <view bindtap="deleteInv" class="invoice-info" wx:if="{{!isNew}}">
+            <text class="color1">删除该发票抬头</text>
+        </view>
+    </view>
+    <button bindtap="submit" class="invoice-submit" wx:if="{{isCanEdit}}">保存</button>
+    <button class="invoice-submit invoice-submit-gray" wx:if="{{!isCanEdit}}">保存</button>
+    <template is="loadding" data="{{loadingShow:loadingShow}}"></template>
+</view>

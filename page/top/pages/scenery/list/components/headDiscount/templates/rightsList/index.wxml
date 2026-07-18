@@ -1,0 +1,9 @@
+<template name="rightsItem">
+    <view catchtap="jumpFn" class="rightsItem" data-index="{{index}}" data-title="{{rightsItem.title}}" data-track="{{({operate:'点击',content:type==='sceneryRights'?'景区权益':type==='hotelRights'?'酒店权益':type==='trafficRights'?'出行权益':'',crossInterestInfo:crossInterestInfo})}}" data-type="{{type}}" data-url="{{rightsItem.jumpUrl}}" mark:trackId="{{trackId?trackId:''}}">
+        <mpImage myClass="rightsIcon" src="{{rightsItem.icon}}"></mpImage>
+        <view class="rightsInfo">
+            <text class="rightsTitle">{{rightsItem.title}}</text>
+            <text class="rightsSubTitle">{{rightsItem.subTitle}}</text>
+        </view>
+    </view>
+</template>

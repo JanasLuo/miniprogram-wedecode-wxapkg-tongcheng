@@ -1,0 +1,29 @@
+.submit {
+    background: #06c584;
+    border-radius: 45rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 32rpx 24rpx 0;
+    text-align: center
+}
+
+.submit.disabled {
+    opacity: .5
+}
+
+.feedbackwrap.hasaward {
+    margin-top: -16rpx
+}
+
+.submit.new {
+    background: #e8f9f2;
+    color: #06c584;
+    height: 72rpx;
+    line-height: 72rpx;
+    margin: 32rpx auto 0;
+    width: 360rpx
+}

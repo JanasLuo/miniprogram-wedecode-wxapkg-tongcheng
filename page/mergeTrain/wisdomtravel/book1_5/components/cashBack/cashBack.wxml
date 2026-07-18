@@ -1,0 +1,53 @@
+<popMask config="{{cashBackConfig}}" id="cashBackPop">
+    <view class="cash-back-title" slot="head">
+        <view class="cash-back-title-h1">订机票返现金</view>
+        <view class="cash-back-title-h2">
+            <view class="cash-back-title-tag">无套路</view>
+            <view class="cash-back-title-h2-txt">完成出行即可直接领现金！</view>
+        </view>
+        <hxIcon bindtap="closeCashBackPop" class="cash-back-close" name="none"></hxIcon>
+    </view>
+    <view class="cash-back-list">
+        <view class="cash-back-box">
+            <view class="cash-back-content">
+                <view class="cash-back-line">
+                    <view class="cash-back-line_title">
+                        <view class="cash-back-line_title_tip">01</view>
+                        <text>订“返现金”套餐</text>
+                    </view>
+                    <view class="cash-back-line_subtitle red">预订带“返现金”标签套餐，仅身份证预订的成人可享受返现哦</view>
+                    <image class="cash-back-line_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/book/hx-cashback-pop-first4single@2x.png"></image>
+                </view>
+                <view class="cash-back-line">
+                    <view class="cash-back-line_title">
+                        <view class="cash-back-line_title_tip">02</view>
+                        <text>出行后 通过提现入口开启提现</text>
+                    </view>
+                    <view class="cash-back-line_subtitle">完成出行后，根据下方要求，进入领取页提现</view>
+                    <image class="cash-back-line_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/book/hx-cashback-pop-second-img@2x.png"></image>
+                </view>
+                <view class="cash-back-line">
+                    <view class="cash-back-line_title">
+                        <view class="cash-back-line_title_tip">03</view>
+                        <text>立即领取现金</text>
+                    </view>
+                    <view class="cash-back-line_subtitle">进入领取页面点击立即领取，已实名认证用户即可直接领取现金，未实名认证用户需进行实名认证后方可提现</view>
+                    <image class="cash-back-line_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/book/hx-cashback-pop-third-img@2x.png"></image>
+                </view>
+                <view class="cash-back-line">
+                    <view class="cash-back-line_title">
+                        <view class="cash-back-line_title_tip">04</view>
+                        <text>完成提现🎉～</text>
+                    </view>
+                    <image class="cash-back-line_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/book/hx-cashback-pop-forth-img@2x.png"></image>
+                </view>
+            </view>
+            <view class="cash-desc" wx:if="{{position=='bk2'&&description}}">
+                <view class="cash-desc-t">活动详情</view>
+                <view>
+                    <rich-text nodes="{{description}}"></rich-text>
+                </view>
+            </view>
+        </view>
+    </view>
+</popMask>

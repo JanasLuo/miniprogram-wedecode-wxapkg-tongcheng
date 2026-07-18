@@ -1,0 +1,88 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.multisametrain {
+    margin-top: 24rpx
+}
+
+.multisametrain-title {
+    display: flex;
+    font-size: 24rpx;
+    line-height: 1em;
+    margin-bottom: 24rpx
+}
+
+.multisametrain-title_index {
+    font-weight: bolder;
+    margin-right: 12rpx
+}
+
+.multisametrain-title_no,.multisametrain-title_seat {
+    margin-right: 12rpx
+}
+
+.multisametrain-title_price {
+    color: #ff6a39;
+    margin-right: 12rpx
+}
+
+.multisametrain-content_time {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: bolder;
+    line-height: 40rpx;
+    margin-bottom: 12rpx
+}
+
+.multisametrain-content_seat {
+    color: #333;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    margin-bottom: 12rpx
+}
+
+.multisametrain-content_seat_dot {
+    background: #f6fffc;
+    border: 1rpx solid rgba(6,197,132,.4);
+    border-radius: 16rpx;
+    height: 32rpx;
+    width: 32rpx
+}
+
+.multisametrain-content_seat_label {
+    width: 92rpx
+}
+
+.multisametrain-content_station {
+    color: #333;
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.multisametrain-content_station>wx-text {
+    flex: 1;
+    text-align: center
+}
+
+.multisametrain-content_station>wx-text:first-child {
+    text-align: left
+}
+
+.multisametrain-content_station>wx-text:last-child {
+    text-align: right
+}
+
+.multisametrain-content_seat_line {
+    background-color: #d8d8d8;
+    flex: 1;
+    height: 1rpx;
+    position: relative
+}
+
+.multisametrain-content_seat_name {
+    bottom: 14rpx;
+    left: 50%;
+    margin-left: -3em;
+    position: absolute;
+    text-align: center;
+    width: 6em
+}

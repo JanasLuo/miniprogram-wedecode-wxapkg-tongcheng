@@ -1,0 +1,432 @@
+@import "priceList/index.wxss";
+
+.resource {
+    background-color: #f2f4f7;
+    padding-bottom: 20rpx;
+    position: relative;
+    width: 100%
+}
+
+.resource .card-title {
+    height: 0;
+    margin-left: 134rpx;
+    position: absolute;
+    width: 100%
+}
+
+.resource .card-title .card-title-tab {
+    background-color: #f2f4f7;
+    font-size: 24rpx;
+    height: 52rpx;
+    padding: 0 24rpx;
+    width: 100%
+}
+
+.baseline {
+    background-color: initial;
+    height: 1rpx;
+    width: 100%
+}
+
+.resource .filter-sticky-bg {
+    background-color: #fff;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 1
+}
+
+.resource .resource-filter {
+    width: 100%
+}
+
+.resource .resource-container {
+    display: flex;
+    margin-top: -32rpx;
+    position: relative;
+    width: 100%;
+    z-index: 5
+}
+
+.resource.has-top-bar .resource-container {
+    display: block;
+    margin-top: 0
+}
+
+.resource .resource-container .resource-side-bar {
+    flex-shrink: 0;
+    height: 100%;
+    margin-right: 10rpx;
+    padding-bottom: 50rpx;
+    position: relative;
+    width: 126rpx
+}
+
+.resource-side-bar .side-bar-scroll {
+    box-shadow: 8rpx -8rpx 10rpx 0 #f5f5f5;
+    width: 100%
+}
+
+.side-bar-scroll .side-bar-item {
+    position: relative
+}
+
+.side-bar-scroll .side-bar-item.selected {
+    background-color: #fff;
+    border-radius: 0 20rpx 20rpx 0
+}
+
+.side-bar-scroll .side-bar-item.first-selected {
+    box-shadow: 8rpx -8rpx 10rpx 0 #f5f5f5
+}
+
+.side-bar-item .side-bar-item-tips {
+    align-items: center;
+    border-radius: 10rpx 8rpx 8rpx 0;
+    display: flex;
+    font-size: 18rpx;
+    font-weight: 500;
+    height: 26rpx;
+    padding: 0 5rpx;
+    position: absolute;
+    right: 7rpx;
+    top: 3rpx
+}
+
+.side-bar-item .side-bar-item-content {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 32rpx 0;
+    width: 100%
+}
+
+.side-bar-item .side-bar-item-text {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    color: #111;
+    display: -webkit-box;
+    font-size: 26rpx;
+    line-height: 32rpx;
+    overflow: hidden;
+    padding: 0 2rpx;
+    text-align: center
+}
+
+.side-bar-item .side-bar-item-text.selected {
+    color: #00b075;
+    font-weight: 500
+}
+
+.resource .resource-container .priceCard {
+    flex: 1;
+    min-width: 0;
+    padding-right: 10rpx;
+    z-index: 10
+}
+
+.resource .resource-container.no-side-bar .priceCard {
+    padding-right: 0
+}
+
+.resource.has-top-bar .resource-container .priceCard {
+    padding: 0 20rpx
+}
+
+.resource-filter-bg {
+    background: linear-gradient(180deg,#fff 74%,hsla(0,0%,100%,.953) 91%,hsla(0,0%,100%,0));
+    border-radius: 30rpx 30rpx 0 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0
+}
+
+.resource-filter-bg-skeleton {
+    background: linear-gradient(180deg,#fff 74%,hsla(0,0%,100%,0));
+    height: 100rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: inherit
+}
+
+.resource-filter-skeleton-content {
+    box-sizing: border-box;
+    display: flex;
+    margin-top: 16rpx;
+    padding: 20rpx 24rpx;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}
+
+.filter-skeleton-item {
+    background-color: #f7f7f7;
+    border-radius: 8rpx;
+    height: 60rpx;
+    margin-right: 10rpx;
+    width: 122rpx
+}
+
+.resource-filter-content {
+    background: #fff;
+    border-radius: 0;
+    height: 100rpx;
+    position: relative;
+    transition: border-radius .1s ease-in-out,background-color .3s;
+    width: 100%;
+    z-index: 1
+}
+
+.resource.has-top-bar .resource-filter-content {
+    background: #f2f4f7
+}
+
+.resource-filter-content.not-sticky {
+    border-bottom: 1rpx solid hsla(0,0%,84%,.4);
+    border-radius: 30rpx 30rpx 0 0
+}
+
+.has-top-bar .resource-filter-content.not-sticky {
+    border-bottom: none
+}
+
+.scroll-filter {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    height: 100rpx
+}
+
+.scroll-filter .filter-item:first-child {
+    margin-left: 24rpx!important
+}
+
+.scroll-filter .filter-item:last-child {
+    margin-right: 24rpx!important
+}
+
+.scroll-filter .placeholder {
+    height: 60rpx;
+    opacity: 0;
+    padding-left: 46rpx;
+    width: 0
+}
+
+.scroll-filter .filter-item {
+    align-items: center;
+    background-color: #f7f8fb;
+    border: 1.5rpx solid #f7f8fb;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #111;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    height: 60rpx;
+    justify-content: center;
+    margin: 20rpx 10rpx 20rpx 0;
+    padding: 0 22rpx;
+    position: relative;
+    transition: background-color .3s
+}
+
+.resource.has-top-bar .scroll-filter .filter-item {
+    background-color: #fff
+}
+
+.scroll-filter .filter-item .filter-item-image {
+    height: 24rpx
+}
+
+.scroll-filter .filter-item-last-placeholder {
+    height: 60rpx;
+    padding-left: 14rpx
+}
+
+.scroll-filter .filter-item.selected {
+    background-color: #f3fcf7;
+    border-width: 0;
+    color: #00b075;
+    font-weight: 500
+}
+
+.scroll-filter .filter-item.selected::after {
+    border-color: #47be96;
+    border-radius: 16rpx;
+    border-style: inherit;
+    border-width: 3rpx!important;
+    box-sizing: border-box!important;
+    content: "";
+    height: 200%!important;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5)!important;
+    transform-origin: 0 0;
+    width: 200%!important
+}
+
+.scroll-filter .filter-item .filter-item-tips {
+    align-items: center;
+    border-radius: 10rpx 8rpx 8rpx 0;
+    display: flex;
+    font-size: 18rpx;
+    font-weight: 500;
+    height: 26rpx;
+    padding: 0 5rpx;
+    position: absolute;
+    right: 0;
+    top: -16rpx;
+    z-index: 1
+}
+
+.scroll-filter .filter-item .filter-selected {
+    bottom: 0;
+    height: 16rpx;
+    position: absolute;
+    right: 0;
+    width: 18rpx
+}
+
+.scroll-filter .filter-item .filter-item-arrow {
+    height: 18rpx;
+    width: 20rpx
+}
+
+.scroll-filter-clear {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    height: 60rpx;
+    margin: 0 0 0 10rpx;
+    position: absolute;
+    right: 0;
+    top: 20rpx
+}
+
+.filter-clear-mask {
+    background: linear-gradient(270deg,#fff,hsla(0,0%,100%,0));
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0rpx;
+    width: 70rpx
+}
+
+.has-top-bar .filter-clear-mask {
+    background: linear-gradient(270deg,#f2f4f7,hsla(0,0%,100%,0))
+}
+
+.scroll-filter-clear .filter-clear-mask {
+    position: static
+}
+
+.filter-clear-content {
+    align-items: center;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    display: flex;
+    font-size: 26rpx;
+    height: 95rpx;
+    justify-content: flex-end;
+    padding-right: 20rpx;
+    width: 120rpx
+}
+
+.filter-clear-content .filter-clear-icon {
+    height: 30rpx;
+    margin-right: 6rpx;
+    width: 30rpx
+}
+
+.resource-top-bar-container {
+    background-color: #fff;
+    border-radius: 30rpx 30rpx 0 0;
+    height: 75rpx;
+    position: sticky;
+    width: 100%;
+    z-index: 20
+}
+
+.resource-top-bar-container.sticky {
+    border-radius: 0
+}
+
+.resource-top-bar-container #resource-topbar-baseline {
+    background-color: #e4e4e4;
+    bottom: 0;
+    height: 1rpx;
+    position: absolute;
+    width: 100%
+}
+
+.resource-top-bar-container.sticky #resource-topbar-baseline {
+    background-color: #fff
+}
+
+.resource-top-bar {
+    height: 50rpx;
+    margin: 0 63rpx;
+    position: relative;
+    z-index: 15
+}
+
+.resource-top-bar.more {
+    margin: 0 48rpx
+}
+
+.top-bar-item {
+    color: #111;
+    font-size: 30rpx;
+    height: 100%;
+    line-height: 40rpx;
+    position: relative;
+    z-index: 5
+}
+
+.top-bar-item.active {
+    font-weight: 500
+}
+
+.top-bar-item-text {
+    position: relative
+}
+
+.top-bar-item-text .side-bar-item-tips {
+    border-radius: 8rpx 8rpx 8rpx 0;
+    font-size: 18rpx;
+    font-weight: 500;
+    height: 26rpx;
+    line-height: 26rpx;
+    padding: 0 5rpx;
+    position: absolute;
+    right: -20rpx;
+    top: -22rpx;
+    white-space: nowrap
+}
+
+.resource-top-bar-active {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    transition: transform .3s linear
+}
+
+.resource-top-bar-active .active-tab-thumb {
+    background: linear-gradient(270deg,#00c180,#1bc76e 99%);
+    border-radius: 3rpx;
+    height: 6rpx;
+    width: 50rpx
+}
+
+.resource-top-bar-bg {
+    background: linear-gradient(180deg,#fff,#f2f4f7);
+    height: 33rpx;
+    margin-bottom: -13rpx;
+    width: 100%
+}

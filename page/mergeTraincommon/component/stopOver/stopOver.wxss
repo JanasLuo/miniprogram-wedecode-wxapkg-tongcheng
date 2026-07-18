@@ -1,0 +1,97 @@
+.stop-over-title {
+    background: #fff;
+    color: #000;
+    font-size: 32rpx;
+    padding: 16rpx 10rpx 40rpx 50rpx;
+    text-align: center
+}
+
+.line-list {
+    padding: 0 10rpx 0 50rpx
+}
+
+.stop-over-list {
+    box-sizing: border-box;
+    color: #333;
+    font-size: 28rpx;
+    height: 74rpx;
+    position: relative
+}
+
+.stop-over-list.cur {
+    color: #00c777
+}
+
+.stop-over-list.end::after {
+    border-left-color: #999;
+    border-left-style: dashed
+}
+
+.stop-over-list.disable {
+    color: #a2a2a2
+}
+
+.stop-over-list.disable::after {
+    border-left-color: #a2a2a2;
+    border-left-style: dashed
+}
+
+.stop-over-list::before {
+    background: #fff;
+    border: 4rpx solid #00c777;
+    border-radius: 50%;
+    content: "";
+    height: 12rpx;
+    left: 0;
+    position: absolute;
+    top: 9rpx;
+    width: 12rpx
+}
+
+.stop-over-list::after {
+    border-left: 2rpx solid #00c777;
+    content: "";
+    height: 42rpx;
+    left: 9rpx;
+    position: absolute;
+    top: 35rpx
+}
+
+.stop-over-list:last-of-type::after {
+    border-left: 2rpx solid transparent
+}
+
+.stop-over-list.cur::before {
+    background: #00c777;
+    border-color: #00c777
+}
+
+.stop-over-list.disable::before {
+    background: #fff;
+    border-color: rgba(49,58,90,.3)
+}
+
+.stop-over-list wx-span {
+    float: left;
+    text-align: center;
+    width: 25%
+}
+
+.flex {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.v-flex-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.flex1 {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1
+}

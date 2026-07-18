@@ -1,0 +1,42 @@
+<view class="detainmentPop" wx:if="{{showdetainmentPop&&hasData}}">
+    <view catchtap="closePopup" class="detainment_popMask" data-type="mosk">
+        <view class="popContainer">
+            <view catchtap="goToHotelList" class="freeCancellation" wx:if="{{!isShowBasic}}">
+                <view class="title">
+                    <text>订酒店<text style="color: #FF6A39">享免费取消</text>
+                    </text>
+                </view>
+                <view class="content">
+                    <view class="top">恭喜你获得酒店特权</view>
+                    <text class="bottom">订酒店6折起，享<text style="color: #FF6A39">免费取消</text>权益</text>
+                </view>
+                <view class="button">
+                    <view catchtap="closePopup" class="left">{{isCityCard?'更多券包':'残忍离开'}}</view>
+                    <view catchtap="closePopup" class="right" data-type="look">查看</view>
+                </view>
+            </view>
+            <view catchtap="goToHotelList" class="hotel-red-packet" wx:else>
+                <view class="red-packet-title-single">你有酒店红包待使用</view>
+                <view class="red-packet-card">
+                    <view class="red-packet-card-left">
+                        <view class="align-baseline">
+                            <text class="currency font-tc-currency-bold">¥</text>
+                            <text class="font-tc-currency-bold" style="font-size: {{redPacketSize}}rpx">{{listIntersectHotelRedPacketInfo.amount}}</text>
+                        </view>
+                        <view class="hight-icon">最高</view>
+                    </view>
+                    <image class="divider" src="https://file.40017.cn/img140017cnproduct/mpwl/list/single_discount_line_green.png"></image>
+                    <view class="red-packet-card-right">
+                        <view class="coupon-name">{{listIntersectHotelRedPacketInfo.couponNameV2}}</view>
+                        <view class="end-date">{{listIntersectHotelRedPacketInfo.timeDescV2}}</view>
+                    </view>
+                </view>
+                <view class="action-button-box">
+                    <view catchtap="closePopup" class="action-button-left">{{isCityCard?'更多券包':'残忍离开'}}</view>
+                    <view class="action-button-right">优惠订</view>
+                    <image class="action-button-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/icon_single_discount_btn.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,7 @@
+module.exports = ({
+  getTitles: (function(t) {
+    return (t.map((function(t) {
+      return ("· " + t.t)
+    })).join(" "))
+  }),
+});

@@ -1,0 +1,236 @@
+.title {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin: 60rpx auto 45rpx
+}
+
+.title>wx-image {
+    height: 42rpx;
+    width: 294rpx
+}
+
+.tips {
+    background: linear-gradient(181deg,#fdddd7 4%,#fff 130%);
+    margin: 0 20rpx 20rpx;
+    padding: 1rpx
+}
+
+.tips,.tips-bg {
+    border-radius: 16rpx
+}
+
+.tips-bg {
+    background: radial-gradient(185% 141% at 0 0,#fffaf7 0,#fffaf9 100%);
+    box-shadow: 0rpx 3rpx 9rpx -3rpx #ffe7df,inset 1rpx 1rpx 12rpx 0rpx hsla(0,0%,100%,.5);
+    padding: 36rpx 32rpx 44rpx
+}
+
+.tips-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-bottom: 12rpx
+}
+
+.tips-title .split {
+    color: rgba(255,106,57,.1)
+}
+
+.tips-title .highlight {
+    color: #ff6a39
+}
+
+.tips-labels {
+    align-items: center;
+    display: flex
+}
+
+.tips-label {
+    background: rgba(255,101,49,.1);
+    border-radius: 8rpx;
+    color: #ff6a39;
+    font-size: 20rpx;
+    line-height: 1em;
+    margin-right: 16rpx;
+    padding: 8rpx;
+    text-align: center
+}
+
+.list {
+    background: #fff;
+    border-radius: 16px;
+    margin: 0rpx 20rpx 80rpx;
+    padding: 20rpx
+}
+
+.item {
+    margin-bottom: 20rpx;
+    padding-bottom: 72rpx;
+    position: relative
+}
+
+.item:last-child {
+    margin-bottom: 0rpx
+}
+
+.item-content {
+    background: linear-gradient(181deg,#fdddd7 2%,#fff 133%);
+    border-radius: 16rpx;
+    padding: 1rpx;
+    position: relative;
+    z-index: 2
+}
+
+.item-content_bg {
+    align-items: center;
+    background: radial-gradient(185% 141% at 0 0,#fff 0,#fff 100%);
+    border-radius: 16rpx;
+    box-shadow: 0 3px 9px -3px #ffe7df,inset 1px 1px 12px 0 hsla(0,0%,100%,.5);
+    display: flex;
+    padding: 32rpx
+}
+
+.item-content_bg::after {
+    background-image: url(https://file.40017.cn/wisdomtravel/wisdom/hx-c2m-item-bg-250609.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    content: "";
+    height: 110rpx;
+    position: absolute;
+    right: 20rpx;
+    top: 32rpx;
+    width: 124rpx
+}
+
+.item-price {
+    align-items: baseline;
+    color: #333;
+    display: flex;
+    font-weight: 600;
+    margin-right: 32rpx
+}
+
+.item-price_num {
+    font-size: 68rpx;
+    line-height: 1em
+}
+
+.item-price_prefix {
+    font-size: 32rpx;
+    line-height: 1em
+}
+
+.item-msg {
+    border-left: 1rpx solid rgba(210,52,0,.2);
+    padding-left: 24rpx;
+    position: relative;
+    z-index: 2
+}
+
+.item-name {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx;
+    margin-bottom: 16rpx
+}
+
+.item-tip {
+    margin-bottom: 16rpx
+}
+
+.item-date,.item-tip {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.item-discount {
+    background: radial-gradient(171% 141% at 0 0,#fffaf7 0,#fffaf9 100%);
+    border: 1rpx solid rgba(210,34,0,.12);
+    border-radius: 16rpx;
+    bottom: 0rpx;
+    box-shadow: inset 1rpx 1rpx 12rpx 0rpx hsla(0,0%,100%,.5);
+    left: 0;
+    padding-top: 58rpx;
+    position: absolute;
+    right: 0
+}
+
+.item-discount_bg {
+    align-items: center;
+    display: flex;
+    height: 56rpx;
+    justify-content: space-between;
+    padding-bottom: 16rpx;
+    padding-left: 24rpx;
+    padding-right: 32rpx
+}
+
+.item-discount_msg {
+    color: #ff6a39
+}
+
+.item-discount_btn,.item-discount_msg {
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 24rpx
+}
+
+.item-discount_btn {
+    background: linear-gradient(285deg,#ff6a39,#ff3939 105%);
+    border-radius: 21rpx;
+    color: #fff;
+    padding: 8rpx 26rpx 8rpx 16rpx;
+    position: relative;
+    text-align: right
+}
+
+.item-discount_btn_img {
+    bottom: 0rpx;
+    height: 33rpx;
+    position: absolute;
+    width: 34rpx
+}
+
+.disabled .item-content {
+    background: linear-gradient(181deg,#f0f0f0 2%,#fff 133%)
+}
+
+.disabled .item-content .item-content_bg {
+    background: #fff;
+    box-shadow: 0rpx 3rpx 9rpx -3rpx #ededed,inset 1rpx 1rpx 12rpx 0rpx hsla(0,0%,100%,.5)
+}
+
+.disabled .item-content .item-date,.disabled .item-content .item-name,.disabled .item-content .item-price {
+    color: #ccc
+}
+
+.disabled .item-discount {
+    background: radial-gradient(171% 141% at 0 0,#f9f9f9 0,#f7f7f7 100%);
+    border: 1rpx solid #f0f0f0;
+    box-shadow: inset 1rpx 1rpx 12rpx 0rpx hsla(0,0%,100%,.5)
+}
+
+.disabled .item-content_bg::after {
+    background-image: url(https://file.40017.cn/wisdomtravel/wisdom/hx-c2m-item-bg-disabled-250609.png)
+}
+
+.btn-container {
+    background-color: #fff;
+    padding: 20rpx
+}
+
+.btn {
+    align-items: center;
+    background-color: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 90rpx;
+    justify-content: center
+}

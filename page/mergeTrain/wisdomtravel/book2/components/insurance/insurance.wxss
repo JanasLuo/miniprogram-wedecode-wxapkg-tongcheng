@@ -1,0 +1,217 @@
+.insurance-container {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 16rpx 16rpx 0;
+    overflow: hidden
+}
+
+.title-bg {
+    background-image: url("https://file.40017.cn/wisdomtravel/icon/wismini/insurance-bg.png?a=1")
+}
+
+.title-active-bg,.title-bg {
+    background-size: contain;
+    height: 120rpx
+}
+
+.title-active-bg {
+    background-image: url("https://file.40017.cn/wisdomtravel/icon/wismini/insurance-active-bg.png")
+}
+
+.insurance-cont {
+    border-top: 1rpx solid #f0f0f0;
+    margin: 0 28rpx;
+    overflow: hidden;
+    padding: 30rpx 0 28rpx
+}
+
+.insurance-box {
+    align-items: center;
+    display: flex
+}
+
+.insurance-cont:first-child {
+    border-top: none;
+    padding: 0rpx 0 28rpx
+}
+
+.insurance-info {
+    display: flex;
+    flex: 1
+}
+
+.icon-huizhang {
+    align-items: center;
+    background-image: url("https://file.40017.cn/wisdomtravel/icon/wismini/huizhang.png?v=1");
+    background-repeat: no-repeat;
+    background-size: contain;
+    color: #fffbf4;
+    display: flex;
+    font-size: 18rpx;
+    font-weight: 600;
+    height: 40rpx;
+    justify-content: center;
+    width: 40rpx
+}
+
+.icon-huizhang.huizhang1 {
+    background-image: url("https://file.40017.cn/wisdomtravel/icon/wismini/huizhang-1.png?v=1")
+}
+
+.insurance-desc {
+    color: #999;
+    flex: 1;
+    font-size: 24rpx;
+    margin-left: 12rpx
+}
+
+.insurance-desc .title {
+    color: #333;
+    font-size: 28rpx
+}
+
+.insurance-desc .info-icon {
+    color: #b2b2b2;
+    font-size: 28rpx;
+    margin-left: 4rpx
+}
+
+.info-txt {
+    align-items: center;
+    color: #999;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 24rpx;
+    line-height: 36rpx
+}
+
+.insurance-desc .info-txt .padding {
+    padding: 0 10rpx
+}
+
+.insurance-desc .info-txt .light-txt {
+    color: #009be2
+}
+
+.price-cont {
+    align-items: center;
+    display: flex
+}
+
+.price-txt {
+    color: #999;
+    font-size: 24rpx
+}
+
+.price-txt-highlight {
+    color: #333
+}
+
+.price-icon {
+    color: #b2b2b2;
+    font-size: 38rpx;
+    margin-left: 15rpx
+}
+
+.price-cont .checked {
+    color: #06c584
+}
+
+.insurance-subtime {
+    display: flex;
+    margin-left: 50rpx;
+    margin-top: 26rpx;
+    margin-top: 28rpx;
+    overflow: hidden;
+    padding-right: 50rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.insurance-subtime wx-scroll-view {
+    height: 100%;
+    overflow: hidden;
+    width: auto
+}
+
+.sub-item {
+    background: #fafafa;
+    border-radius: 12rpx;
+    display: inline-block;
+    font-size: 22rpx;
+    line-height: 28rpx;
+    margin-right: 16rpx
+}
+
+.sub-item.current {
+    background: #f5fffc;
+    border: 1rpx solid #06c584;
+    color: #06c584
+}
+
+.sub-inner {
+    display: flex;
+    flex-direction: column;
+    height: 68rpx;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    width: 122rpx
+}
+
+.more-deals {
+    border-top: 1rpx solid #f0f0f0;
+    display: flex;
+    font-size: 26rpx;
+    justify-content: space-between;
+    padding: 32rpx 28rpx
+}
+
+.more-deals wx-span {
+    color: #06c584
+}
+
+.deals-info {
+    background: #fafafa;
+    color: #999;
+    font-size: 20rpx;
+    line-height: 28rpx;
+    padding: 19rpx 24rpx 15rpx
+}
+
+.insuranceInfo-content {
+    background: #fafafa;
+    border-radius: 20rpx;
+    color: #666;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin: 0 32rpx 60rpx;
+    padding: 30rpx 28rpx
+}
+
+.check-item {
+    background-image: url(https://file.40017.cn/wisdomtravel/icon/wismini/checked-item.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    bottom: -2rpx;
+    height: 38rpx;
+    position: absolute;
+    right: 0;
+    width: 38rpx
+}
+
+.insurance-tit {
+    align-items: center;
+    display: flex
+}
+
+.tit-recom {
+    background: #ff6a39 url(https://file.40017.cn/wisdomtravel/wisdom/icon_hx_ins_recommend.png) no-repeat 8rpx 7rpx;
+    background-size: 20rpx;
+    border-radius: 4rpx;
+    color: #fffbf4;
+    font-size: 20rpx;
+    font-weight: 600;
+    margin-left: 8rpx;
+    padding: 2rpx 8rpx 2rpx 33rpx
+}

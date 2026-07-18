@@ -1,0 +1,106 @@
+<view class="search-v flex-box v-flex-center">
+    <view class="search-cnt flex1 {{pageOptions.showAsPop&&'search-cnt-pop'}}">
+        <image class="img" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/cyx_search.png"></image>
+        <input bindconfirm="search" bindinput="inputEvt" bindtap="inputClick" class="search-input" data-type="enter" placeholder="请输入目的地/关键词" placeholderClass="search-input-placeholder" value="{{keyword}}"></input>
+        <block wx:if="{{keyword}}">
+            <image bindtap="delInput" class="del" mode="aspectFit" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/ctg/main-mini/goods/del.png"></image>
+            <view bindtap="search" class="search-btn" data-type="btn">搜索</view>
+        </block>
+    </view>
+    <view bindtap="onMsgClick" class="message-box" wx:if="{{!pageOptions.showAsPop}}">
+        <image class="img" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1DGFUAn4Osw.png"></image>
+        <view class="text" wx:if="{{unRead>0}}">{{unRead}}</view>
+    </view>
+</view>
+<view class="search-result scrollbar__hidden overflow-y-auto" style="top:{{resultTop}}px; height: {{resultHeight}}px; padding-bottom: {{paddingBottom}}px" wx:if="{{keyword}}">
+    <image class="loading-img-search" hidden="{{!loading}}" mode="aspectFit" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/cyx_loading_228.gif"></image>
+    <view class="empty-wrap" wx:if="{{!showSearchList&&!loading}}">
+        <tailorCard wx:if="{{showDzEntrance}}"></tailorCard>
+        <view class="flex-box flex-v v-flex-center" wx:else>
+            <image class="empty-img" mode="widthFix" src="https://pic5.40017.cn/i/ori/1DLsUhR8X0A.png"></image>
+            <view class="t16 fw6 c333333">{{showAllResult?'暂无搜索结果':'请输入精准的目的地城市/国家哦~'}}</view>
+        </view>
+    </view>
+    <block wx:if="{{showSearchList}}">
+        <view class="search-block2" wx:for="{{searchList}}" wx:key="index">
+            <private bind:getInfo="getInfo" position="destMid" privateStrategy="{{privateStrategy}}" wx:if="{{index==4&&!(pageOptions.pure==1||pageOptions.pure==2||!showAllResult)}}">
+                <view class="top-gulv-type2 top-gulv-type2-added" wx:if="{{joined}}">
+                    <image class="img1" src="{{avatar}}"></image>
+                    <view class="p1">{{nickname}}-您的专属顾问帮您选品</view>
+                    <view class="p2">
+                        <image class="img2" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/cyx_2023_0316_03.png"></image>
+                    </view>
+                </view>
+                <view class="top-gulv-type2" wx:else>
+                    <image class="img1" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/cyx_2023_0316.png"></image>
+                    <view class="p1">产品选择困难？资深旅行顾问1v1帮你选品！</view>
+                    <view class="p2">
+                        <image class="img2" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/cyx_2023_0316_03.png"></image>
+                    </view>
+                </view>
+            </private>
+            <view bindtap="goToDetail" class="search-item2 search-item2-{{index}}" data-item="{{item}}" wx:if="{{!isHarmony||item.bizType!=='scenery'}}">
+                <view class="flex-box v-flex-center">
+                    <image class="img-cru" src="https://pic5.40017.cn/i/ori/1s7tnq8Nlfi.png" wx:if="{{item.bizType==='cruise'||item.bizType==='cruiseSerial'||item.bizType==='cruiseCompany'}}"></image>
+                    <image class="img" src="https://pic5.40017.cn/i/ori/1onFZtwXq9y.png" wx:elif="{{item.isAreaCity}}"></image>
+                    <image class="img" src="{{item.icon}}" wx:else></image>
+                    <view class="flex-box flex-v city-cont2-dest" wx:if="{{item.bizType=='customWord'}}">
+                        <rich-text class="fw6 t14 c333333 ellipsis1" nodes="{{item.highlightTitle}}"></rich-text>
+                        <view class="t11 c999999" wx:if="{{item.style*1}}">{{item.subTitle}}</view>
+                    </view>
+                    <view class="city-cont2-dest" wx:elif="{{item.jpTp==='1'}}">
+                        <rich-text class="fw6 t14 c333333 ellipsis2" nodes="{{item.highlightTitle}}"></rich-text>
+                        <view class="dest" wx:if="{{item.subTitle}}">{{item.subTitle}}</view>
+                    </view>
+                    <view class="city-cont2-dest" wx:elif="{{item.bizType==='cruise'&&item.jpTp==='3'}}">
+                        <rich-text class="fw6 t14 c333333 ellipsis2" nodes="{{item.highlightTitle}}"></rich-text>
+                        <view class="dest">体验新型旅游方式，尽享海上美妙时光</view>
+                    </view>
+                    <view class="city-cont2-dest area-dest" wx:elif="{{item.isAreaCity}}">
+                        <view class="fw6 t14 c333333 ellipsis2">{{item.keywordSubType=='scenery'?item.keywordName:item.keywordSubType=='county'?item.keywordName:item.title}}</view>
+                        <rich-text class="dest" nodes="{{item.highlightSubTitle}}"></rich-text>
+                    </view>
+                    <view class="city-cont2" wx:else>
+                        <rich-text class="city-cnt fw6 t14 c333333 ellipsis2" nodes="{{item.highlightTitle}}"></rich-text>
+                        <view class="cnt2 t11 c999999 ellipsis2" wx:if="{{item.subBizType==='一日游'}}">
+                            <block wx:if="{{item.labels&&item.labels.length}}">
+                                <block wx:for="{{item.labels}}" wx:for-item="i" wx:key="{{index}}">
+                                    <view class="cnt2-text brandlabel tcyx thin-border-all" wx:if="{{i.yryFirstLabel==='1'}}">同程优选</view>
+                                    <view class="cnt2-text brandlabel hot thin-border-all" wx:if="{{i.yryHotLabel==='1'}}">热销</view>
+                                </block>
+                                <view class="cnt2-text" wx:if="{{item.subTitle}}">|</view>
+                            </block>
+                            <view class="cnt2-text ml0" wx:if="{{item.subTitle}}">{{item.subTitle}}</view>
+                        </view>
+                        <view class="cnt2 t11 c999999 ellipsis2" wx:else>
+                            <view class="cnt2-text brandlabel tczy thin-border-all" wx:if="{{item.isTCZY}}">同程自营</view>
+                            <view class="cnt2-text tczx" wx:if="{{item.label&&item.label==='同程专线'}}"></view>
+                            <view class="cnt2-text brandlabel tcff thin-border-all" wx:if="{{item.label&&item.label==='同程非凡'}}">{{item.label}}</view>
+                            <view class="cnt2-text brandlabel tcyx thin-border-all" wx:if="{{item.label&&item.label==='同程优选'}}">{{item.label}}</view>
+                            <view class="cnt2-text" wx:if="{{(item.isTCZY||item.label)&&item.subTitle}}">|</view>
+                            <view class="cnt2-text ml0" wx:if="{{item.subTitle&&item.bizType!=='destination'}}">{{item.subTitle}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="arrow-icon" wx:if="{{item.bizType==='cruiseSerial'||item.bizType==='cruiseCompany'||item.bizType==='customWord'}}"></view>
+                <view class="list-item-pic-v2" wx:elif="{{item.bpPrice>0}}">
+                    <text class="list-item-pic2">¥{{item.bpPrice}}</text>
+                    <text class="list-item-qi2">起</text>
+                </view>
+                <view class="list-item-pic-v2" wx:elif="{{item.bpPrice<0}}">
+                    <text class="list-item-qi2">实时计价</text>
+                </view>
+                <view class="list-item-pic-v2" wx:elif="{{item.bizType==='destination'}}">
+                    <text class="list-item-qi2">查看目的地</text>
+                </view>
+                <view class="list-item-pic-v2" wx:elif="{{item.isAreaCity}}">
+                    <text class="list-item-qi2">{{item.areaType}}</text>
+                </view>
+                <view class="list-item-pic-v2" wx:elif="{{item.jpTp==='1'||item.bizType==='scenery'&&!item.isFree||item.bizType==='cruise'&&item.jpTp==='3'}}"></view>
+            </view>
+            <view class="item-block" wx:if="{{item.businessEntitys&&item.businessEntitys.length}}">
+                <view bindtap="goblock" class="i-block ellipsis1 i-block-{{idx}}" data-i="{{i}}" data-item="{{item}}" wx:for="{{item.businessEntitys}}" wx:for-index="idx" wx:for-item="i" wx:key="i">{{i.businessName}}</view>
+            </view>
+        </view>
+    </block>
+</view>

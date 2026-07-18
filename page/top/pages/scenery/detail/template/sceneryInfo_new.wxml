@@ -1,0 +1,199 @@
+<import src="./cardModule_B.wxml"></import>
+<import src="./trafficRecommand.wxml"></import>
+<template name="detailSceneryInfoNew">
+    <view wx:if="{{sceneryInfoLoading}}">
+        <image class="sceneryInfoNewGjt" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3headerbone.png"></image>
+    </view>
+    <view class="sceneryInfoNewBox" style="margin-top: {{showHotelMap&&hotelMapLoaded?-40:-30}}rpx" wx:else>
+        <view class="sceneryInfoNewBoxBg">
+            <view class="main">
+                <template is="detailAnnouncementTip" data="{{commonNoticeData:commonNoticeData}}"></template>
+                <view class="sceneryNameBox" wx:if="{{newSceneryInfo.sceneryName}}">
+                    <text class="{{newSceneryInfo.sceneryName.length>6?'fs-40':'fs-42'}} sceneryTitle">{{newSceneryInfo.sceneryName}}</text>
+                    <image class="sceneryGrade" src="https://file.40017.cn/img140017cnproduct/mpwl/index/scenerylevel{{newSceneryInfo.grade}}a.png" wx:if="{{newSceneryInfo.grade>=3&&countryId==1}}"></image>
+                    <text class="resourceEnName" wx:elif="{{(countryId!==1||newSceneryInfo.provinceId==33||newSceneryInfo.provinceId==34||newSceneryInfo.provinceId==35)&&newSceneryInfo.resourceEnName}}">{{newSceneryInfo.resourceEnName}}</text>
+                </view>
+                <template is="revolutionScenery" data="{{newSceneryInfo:newSceneryInfo,fromAgent:fromAgent}}" wx:if="{{newSceneryInfo.revolutionResource}}"></template>
+                <template is="detailCommentAndList" data="{{newSceneryInfo:newSceneryInfo,fromAgent:fromAgent}}" wx:elif="{{newSceneryInfo.commentScore&&newSceneryInfo.commentCount&&newSceneryInfo.rankInfoShow&&newSceneryInfo.rankInfoShow.cityName&&newSceneryInfo.rankInfoShow.desc}}"></template>
+                <template is="detailOnlyComment" data="{{newSceneryInfo:newSceneryInfo,fromAgent:fromAgent}}" wx:elif="{{newSceneryInfo.commentScore&&newSceneryInfo.commentCount&&!newSceneryInfo.gzhHideDP&&newSceneryInfo.commentCount&&newSceneryInfo.rankInfoShow&&(!newSceneryInfo.rankInfoShow.cityName||!newSceneryInfo.rankInfoShow.desc)}}"></template>
+                <template is="detailOnlyTop" data="{{newSceneryInfo:newSceneryInfo,fromAgent:fromAgent}}" wx:elif="{{(!newSceneryInfo.commentScore||!newSceneryInfo.commentCount)&&newSceneryInfo.rankInfoShow&&newSceneryInfo.rankInfoShow.cityName&&newSceneryInfo.rankInfoShow.desc}}"></template>
+                <template is="detailNoComment" data="{{newSceneryInfo:newSceneryInfo}}" wx:else></template>
+                <view class="openTimeAndFacility">
+                    <eventTrack trackData="{{[ [100038],{labelInfoList:newSceneryInfo.labelInfoList,businessTimeObj:newSceneryInfo.businessTimeObj} ]}}" wx:if="{{newSceneryInfo.businessTimeObj}}">
+                        <view bindtap="handleNewSceneryCommonPop" class="openTimeAndStatus" data-flag="true" data-track="{{({labelInfoList:newSceneryInfo.labelInfoList,businessTimeObj:newSceneryInfo.businessTimeObj})}}" data-type="2" mark:trackId="100039" wx:if="{{newSceneryInfo.businessTimeObj}}">
+                            <view class="sceneryOpenStatus" style="{{'color:'+newSceneryInfo.businessTimeObj.color}}">{{newSceneryInfo.businessTimeObj.businessState}}</view>
+                            <view class="sceneryOpenTimeBox">
+                                <view class="businessTimeText">{{newSceneryInfo.businessTimeObj.businessTime}}</view>
+                                <view class="businessTipText" wx:if="{{newSceneryInfo.businessTimeObj.businessTip}}">{{newSceneryInfo.businessTimeObj.businessTip}}</view>
+                            </view>
+                        </view>
+                    </eventTrack>
+                    <eventTrack trackData="100040" wx:if="{{newSceneryInfo.isHasResourceIntro}}">
+                        <view bindtap="handleToFacilityDetail" class="facility" mark:trackId="100041" wx:if="{{!fromAgent&&newSceneryInfo.isHasResourceIntro}}">
+                            <text>详情/设施</text>
+                            <image class="facilityArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></image>
+                        </view>
+                    </eventTrack>
+                </view>
+                <view class="sceneryLabelContainer" wx:if="{{!fromAgent&&newSceneryInfo.labelInfoList&&newSceneryInfo.labelInfoList.length>1}}">
+                    <view bindtap="handleToLabel" class="openTip" data-item="{{item}}" wx:for="{{newSceneryInfo.labelInfoList}}" wx:key="type">
+                        <view class="sceneryLabelTab">{{item.desc}}</view>
+                        <block wx:if="{{item.type===6}}">
+                            <eventTrack trackData="{{[ 100935,{item:item} ]}}" wx:if="{{newSceneryInfo.isHasResourceIntro}}"></eventTrack>
+                            <image src="{{tagIconMap[item.trafficFlowType]}}" style="margin-left: 4rpx; width: 26rpx; height: 26rpx"></image>
+                        </block>
+                        <text class="icon-arr no-before" wx:if="{{item.type===2}}"></text>
+                        <text class="icon-arr" wx:if="{{item.extendDesc&&item.type===3}}">{{item.extendDesc}}</text>
+                    </view>
+                </view>
+                <view class="addressAndMapAndHotel" wx:if="{{newSceneryInfo.address}}">
+                    <view bindtap="copyAddressNew" class="addressContainer" data-address="{{newSceneryInfo.address}}" mark:trackId="100043">
+                        <view class="addressText">{{newSceneryInfo.address}}</view>
+                        <eventTrack trackData="100042">
+                            <image class="copyIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3copy.png"></image>
+                        </eventTrack>
+                    </view>
+                    <view class="actionButtons" wx:if="{{!fromAgent}}">
+                        <eventTrack trackData="100044">
+                            <view bindtap="handleToMap" class="btnBoxMap" mark:trackId="100045">
+                                <image class="btnIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3mapicon.png"></image>
+                                <text class="btnText">地图</text>
+                            </view>
+                        </eventTrack>
+                        <eventTrack trackData="{{[ 100046,{iconType:newSceneryInfo.iconType} ]}}" wx:if="{{newSceneryInfo.iconType==2}}">
+                            <view bindtap="handleToCar" class="btnBoxHotel" data-track="{{({iconType:newSceneryInfo.iconType})}}" mark:trackId="{{[100047]}}" wx:if="{{btmBarController&&btmBarController.show}}">
+                                <image class="btnIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/headercar.png"></image>
+                                <text class="btnText">打车</text>
+                            </view>
+                        </eventTrack>
+                        <eventTrack trackData="{{[ 100046,{iconType:newSceneryInfo.iconType} ]}}" wx:elif="{{newSceneryInfo.iconType==3}}">
+                            <view bindtap="handleToCar" class="btnBoxHotel" data-track="{{({iconType:newSceneryInfo.iconType})}}" mark:trackId="{{[100047]}}" wx:if="{{btmBarController&&btmBarController.show}}">
+                                <image class="btnIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/headercar.png"></image>
+                                <text class="btnText">租车</text>
+                            </view>
+                        </eventTrack>
+                        <eventTrack trackData="{{[ 100046,{iconType:newSceneryInfo.iconType} ]}}" wx:elif="{{btmBarController&&btmBarController.show}}">
+                            <view bindtap="handleToNearbyHotel" class="btnBoxHotel" data-track="{{({iconType:newSceneryInfo.iconType})}}" mark:trackId="{{[100047]}}" wx:if="{{btmBarController&&btmBarController.show}}">
+                                <image class="btnIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3hotelicon.png"></image>
+                                <text class="btnText">附近酒店</text>
+                                <view class="tips" wx:if="{{hotHotelIconState}}"></view>
+                            </view>
+                        </eventTrack>
+                    </view>
+                </view>
+                <view class="trafficRecommandContainer" wx:if="{{trafficRecommend&&trafficRecommend.recommendTrafficList.length>0}}">
+                    <template is="trafficRecommand" data="{{trafficRecommend:trafficRecommend}}"></template>
+                </view>
+            </view>
+            <TransitionInsert wx:if="{{(hotelCrossAbResult==='B'||hotelCrossAbResult==='C')&&hotelCouponRightsInfo&&hotelCrossCouponType===2}}">
+                <hotelHeaderCoupon couponInfo="{{hotelCouponRightsInfo}}"></hotelHeaderCoupon>
+            </TransitionInsert>
+            <TransitionInsert wx:elif="{{(cardInfoList.length||detailRightInfo&&detailRightInfo.cityCard&&detailRightInfo.cityCard.ifActivity===1&&hasResourceCityCardTag)&&hotelCrossCouponType}}">
+                <template is="cardModule_B" data="{{cardInfoList:cardInfoList,showCardListPopFn:showCardListPopFn,couponBtnText:couponBtnText,detailRightInfo:detailRightInfo,hotelHeadTagExpose:hotelHeadTagExpose,hasResourceCityCardTag:hasResourceCityCardTag}}"></template>
+            </TransitionInsert>
+        </view>
+    </view>
+    <view style="width: 100%; height: 16rpx; background-color: #F2F4F7; position: relative; z-index: 2" wx:if="{{filterHeight?!hasTopBar:hasTopBar}}"></view>
+</template>
+<template name="detailAnnouncementTip">
+    <eventTrack trackData="100025" wx:if="{{commonNoticeData}}">
+        <view class="announcementTip">
+            <view bindtap="handleNewSceneryCommonPop" class="announcementTipContainer" data-flag="true" data-type="1" mark:trackId="100026">
+                <image class="announcementTipIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3annicon1.png"></image>
+                <view class="announcementTipText">
+                    <text class="noticeTip">公告：</text>
+                    <view class="noticeTipBox">
+                        <text wx:if="{{commonNoticeData.noticeTipTitle}}">{{commonNoticeData.noticeTipTitle}}：</text>
+                        <block wx:if="{{commonNoticeData.noticeTipList&&commonNoticeData.noticeTipList.length}}">
+                            <text catch:tap="handleNewSceneryCommonPop" class="noticeTipText" data-flag="true" data-index="{{index}}" data-type="1" mark:trackId="100026" wx:for="{{commonNoticeData.noticeTipList}}" wx:key="index">{{item}}</text>
+                        </block>
+                    </view>
+                </view>
+                <image class="announcementTipArrowIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3annright.png"></image>
+            </view>
+        </view>
+    </eventTrack>
+</template>
+<template name="detailCommentAndList">
+    <view class="commentAndList">
+        <eventTrack style="flex-shrink: 0" trackData="{{[ 100034,{commentScore:newSceneryInfo.commentScore,commentCount:newSceneryInfo.commentCount} ]}}" wx:if="{{!newSceneryInfo.gzhHideDP}}">
+            <view bindtap="handleToComment" class="commentBox" data-track="{{({commentScore:newSceneryInfo.commentScore,commentCount:newSceneryInfo.commentCount})}}" mark:trackId="100035" wx:if="{{!newSceneryInfo.gzhHideDP}}">
+                <view class="commentScore font-tc-currency">{{newSceneryInfo.commentScore}}</view>
+                <view class="commentCount">
+                    <view class="txt">{{newSceneryInfo.commentCount}}条点评</view>
+                    <image class="rightIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3greenarr.png" wx:if="{{!fromAgent}}"></image>
+                </view>
+            </view>
+        </eventTrack>
+        <eventTrack trackData="{{[ 100036,{type:newSceneryInfo.rankInfoShow.desc} ]}}" wx:if="{{newSceneryInfo.rankInfoShow&&newSceneryInfo.rankInfoShow.cityName&&newSceneryInfo.rankInfoShow.desc}}">
+            <view bindtap="handleToRank" class="rankingList" data-track="{{({type:newSceneryInfo.rankInfo.rankDesc})}}" mark:trackId="100037">
+                <view class="rankContent">
+                    <image class="rankName" src="https://file.40017.cn/img140017cnproduct/mpwl/list/bangdan@2x.png?v=2"></image>
+                </view>
+                <view class="rankInfo">
+                    <view class="rankInfoText">
+                        <view class="rankCityName">{{newSceneryInfo.rankInfoShow.cityName}}</view>
+                        <view class="rankDesc">{{newSceneryInfo.rankInfoShow.desc}}</view>
+                    </view>
+                    <image class="rankRightArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/arrow-right-985211.png" wx:if="{{!fromAgent&&newSceneryInfo.rankInfoShow.url}}"></image>
+                </view>
+            </view>
+        </eventTrack>
+    </view>
+</template>
+<template name="detailOnlyComment">
+    <view class="onlyComment">
+        <eventTrack trackData="{{[ 100034,{commentScore:newSceneryInfo.commentScore,commentCount:newSceneryInfo.commentCount} ]}}" wx:if="{{!newSceneryInfo.gzhHideDP}}">
+            <view bindtap="handleToComment" class="commentBox" data-track="{{({commentScore:newSceneryInfo.commentScore,commentCount:newSceneryInfo.commentCount})}}" mark:trackId="100035">
+                <view class="commentScore font-tc-currency">{{newSceneryInfo.commentScore}}</view>
+                <view class="commentCount">
+                    <view class="txt">{{newSceneryInfo.commentCount}}条点评</view>
+                    <image class="rightIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3greenarr.png" wx:if="{{!fromAgent}}"></image>
+                </view>
+            </view>
+        </eventTrack>
+        <view class="summary" wx:if="{{newSceneryInfo.summary}}">“<view class="summaryText">{{newSceneryInfo.summary}}</view>”</view>
+    </view>
+</template>
+<template name="detailNoComment">
+    <view class="noComment" wx:if="{{newSceneryInfo.themeInfoList&&newSceneryInfo.themeInfoList.length&&newSceneryInfo.themeInfoList[0]&&newSceneryInfo.themeInfoList[0].themeName&&newSceneryInfo.summary}}">
+        <view class="themeName">{{newSceneryInfo.themeInfoList[0].themeName}}</view>
+        <view class="summary" wx:if="{{newSceneryInfo.summary}}">“<view class="summaryText">{{newSceneryInfo.summary}}</view>”</view>
+    </view>
+</template>
+<template name="detailOnlyTop">
+    <view class="detailOnlyTop">
+        <eventTrack trackData="{{[ 100036,{type:newSceneryInfo.rankInfo.rankDesc} ]}}" wx:if="{{newSceneryInfo.rankInfoShow&&newSceneryInfo.rankInfoShow.cityName&&newSceneryInfo.rankInfoShow.desc}}">
+            <view bindtap="handleToRank" class="rankingList" data-track="{{({type:newSceneryInfo.rankInfo.rankDesc})}}" mark:trackId="100037">
+                <view class="rankContent">
+                    <image class="rankName" src="https://file.40017.cn/img140017cnproduct/mpwl/list/bangdan@2x.png?v=2"></image>
+                </view>
+                <view class="rankInfo">
+                    <view class="rankInfoText">
+                        <view class="rankCityName">{{newSceneryInfo.rankInfoShow.cityName}}</view>
+                        <view class="rankDesc">{{newSceneryInfo.rankInfoShow.desc}}</view>
+                    </view>
+                    <image class="rankRightArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/arrow-right-985211.png" wx:if="{{!fromAgent&&newSceneryInfo.rankInfoShow.url}}"></image>
+                </view>
+            </view>
+        </eventTrack>
+        <view class="summary" wx:if="{{newSceneryInfo.summary}}">“<view class="summaryText">{{newSceneryInfo.summary}}</view>”</view>
+    </view>
+</template>
+<template name="revolutionScenery">
+    <view class="onlyComment" wx:if="{{newSceneryInfo.commentCount}}">
+        <eventTrack trackData="{{[ 100034,{commentScore:newSceneryInfo.commentScore,commentCount:newSceneryInfo.commentCount} ]}}" wx:if="{{!newSceneryInfo.gzhHideDP}}">
+            <view bindtap="handleToComment" class="commentBox" data-track="{{({commentScore:newSceneryInfo.commentScore,commentCount:newSceneryInfo.commentCount})}}" mark:trackId="100035">
+                <view class="commentCount">
+                    <view class="txt">{{newSceneryInfo.commentCount}}条点评</view>
+                    <image class="rightIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3greenarr.png" wx:if="{{!fromAgent}}"></image>
+                </view>
+            </view>
+        </eventTrack>
+        <view class="summary" wx:if="{{newSceneryInfo.summary}}">“<view class="summaryText">{{newSceneryInfo.summary}}</view>”</view>
+    </view>
+    <view class="noComment" wx:elif="{{newSceneryInfo.themeInfoList&&newSceneryInfo.themeInfoList.length&&newSceneryInfo.themeInfoList[0]&&newSceneryInfo.themeInfoList[0].themeName&&newSceneryInfo.summary}}">
+        <view class="themeName">{{newSceneryInfo.themeInfoList[0].themeName}}</view>
+        <view class="summary" wx:if="{{newSceneryInfo.summary}}">“<view class="summaryText">{{newSceneryInfo.summary}}</view>”</view>
+    </view>
+</template>

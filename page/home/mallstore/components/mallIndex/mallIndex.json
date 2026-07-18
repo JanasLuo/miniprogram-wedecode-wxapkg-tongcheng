@@ -1,0 +1,1 @@
+{"component":true,"disableScroll":true,"renderer":"skyline","componentFramework":"glass-easel","backgroundColorContent":"#00000000","rendererOptions":{"skyline":{"defaultContentBox":true}},"usingComponents":{"navigationbar":"/page/home/mallstore/components/navigation-bar/index","tabnav":"/page/components/tabnav/tabnav"}}

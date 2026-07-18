@@ -1,0 +1,135 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.scroll-wrap {
+    height: 100vh
+}
+
+.placeholder {
+    width: 100%
+}
+
+.fixed-box {
+    background-color: #fff;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 20
+}
+
+.trans {
+    animation: slideIn .3s ease-in-out
+}
+
+@keyframes slideIn {
+    from {
+        top: -200px
+    }
+
+    to {
+        top: 0
+    }
+}
+
+.top_bar {
+    align-items: start;
+    background: url("https://pic5.40017.cn/i/ori/1FCwokbv3bi.png") no-repeat 50%/100% 100%;
+    display: flex;
+    flex-direction: column;
+    height: 292rpx;
+    padding-left: 32rpx
+}
+
+.title-pic {
+    height: 46rpx;
+    margin-top: 4rpx;
+    width: 438rpx
+}
+
+.top_bar--title {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-top: 16rpx
+}
+
+.content {
+    background: url("https://pic5.40017.cn/i/ori/1FAgajLtCGk.png") no-repeat 50%/100% 100%;
+    height: 1112rpx;
+    left: 0;
+    position: absolute;
+    top: 270rpx;
+    width: 100vw;
+    z-index: -1
+}
+
+.more {
+    align-items: center;
+    background: hsla(0,0%,100%,.09);
+    border-radius: 44rpx;
+    box-shadow: inset 0 0 10px 0 hsla(0,0%,100%,.21);
+    color: #fff;
+    display: flex;
+    font-size: 24rpx;
+    height: 50rpx;
+    justify-content: center;
+    line-height: 50rpx;
+    margin: 0rpx auto 72rpx;
+    opacity: 1;
+    position: relative;
+    text-align: center;
+    width: 182rpx;
+    z-index: 1
+}
+
+.more-arrow {
+    height: 16rpx;
+    margin-left: 16rpx;
+    width: 10rpx
+}
+
+.divider {
+    font-size: 0;
+    height: 46rpx;
+    vertical-align: bottom;
+    width: 100%
+}
+
+.feeds-container {
+    background-color: #f6f8fb;
+    position: relative
+}
+
+.con-top-bg {
+    background: linear-gradient(180deg,#fff,#f6f8fb);
+    height: 260rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.feeds-title-box {
+    margin: 0 24rpx 24rpx;
+    position: relative;
+    z-index: 10
+}
+
+.feeds-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-right: 16rpx
+}
+
+.feeds-sub-title {
+    color: #666;
+    font-size: 24rpx
+}
+
+.foot-logo {
+    height: 160rpx;
+    margin-bottom: 160rpx;
+    width: 100%
+}

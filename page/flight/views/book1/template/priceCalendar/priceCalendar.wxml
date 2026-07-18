@@ -1,0 +1,23 @@
+<template name="priceCalendar">
+    <view bind:tap="closeXzBg" class="{{showXzRecommendTips?'bg':''}}" style="flex: 0 0 112rpx; height: 112rpx"></view>
+    <view class="cal-wrap" style="top: {{top}}rpx">
+        <scroll-view bindscroll="$viewScroll" class="scroll-view" id="scroll-view34" scrollLeft="{{calWxs.figureScrollLeft(list,date)}}" scrollWithAnimation="{{true}}" scrollX="true" scrollY="false">
+            <view class="align-center cal-list">
+                <view class="cal-space"></view>
+                <view catchtap="changeDateAction" class="cal-item {{calWxs.judgeSearchDay(date,item.date)?'cur-day':''}}" data-date="{{date}}" data-item="{{item}}" id="cal-item-{{index}}" wx:for="{{calWxs.calListHandler(list,date)}}" wx:key="index">
+                    <text class="lh-1 week">{{item.week}}</text>
+                    <text class="lh-1 day font-bold">{{calWxs.judgeSearchDay(date,item.date)?item.sDate:item.day}}</text>
+                    <text class="lh-1">{{calWxs.priceHandler(item,date,lp,filterHighCabin,abModel)}}</text>
+                </view>
+            </view>
+        </scroll-view>
+        <view class="shadow"></view>
+        <view catchtap="jumpCalendarPage" class="enterbtn">
+            <view>更多</view>
+            <view>日期</view>
+            <iconx class="cal-right" extendStyle="font-size:16rpx;" name="caret-right"></iconx>
+        </view>
+    </view>
+</template>
+
+<wxs module="calWxs" src="../../../page/flight/views/book1/template/priceCalendar/priceCalendar.wxs"/>

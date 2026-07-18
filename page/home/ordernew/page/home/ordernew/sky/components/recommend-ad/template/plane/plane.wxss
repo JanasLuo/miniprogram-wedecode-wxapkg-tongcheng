@@ -1,0 +1,74 @@
+.plane-container {
+    margin-bottom: 60rpx
+}
+
+.plane-container .plane-header {
+    color: #000;
+    font-size: 30rpx;
+    font-weight: 600;
+    margin-bottom: 30rpx
+}
+
+.plane-card-container {
+    display: flex;
+    flex-wrap: wrap
+}
+
+.plane-card {
+    align-items: center;
+    border: 2rpx solid #ffe2e2;
+    border-radius: 10rpx;
+    display: flex;
+    flex-shrink: 0;
+    height: 110rpx;
+    margin-bottom: 16rpx;
+    margin-right: 18rpx;
+    overflow: hidden;
+    width: 335rpx
+}
+
+.plane-card.right {
+    margin-right: 0
+}
+
+.plane-card .info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 20rpx
+}
+
+.plane-card .info .title {
+    align-items: center;
+    color: #010101;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx;
+    margin-bottom: 12rpx
+}
+
+.plane-card .info .title .trip-gap {
+    flex-shrink: 0;
+    height: 4rpx;
+    width: 27rpx
+}
+
+.plane-card .info .date {
+    color: #999;
+    font-size: 20rpx;
+    line-height: 20rpx
+}
+
+.plane-card .action {
+    align-items: center;
+    background-color: #fff4f4;
+    color: #ff2111;
+    display: flex;
+    font-size: 26rpx;
+    font-weight: 600;
+    height: 100%;
+    justify-content: center;
+    min-width: 110rpx
+}

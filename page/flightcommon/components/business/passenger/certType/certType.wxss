@@ -1,0 +1,60 @@
+.ct-ul {
+    color: #333;
+    font-size: 30rpx
+}
+
+.ct-item {
+    border-bottom: 1rpx solid #dedede;
+    line-height: 42rpx;
+    padding: 28rpx 0;
+    position: relative
+}
+
+.ct-item:after {
+    clear: both;
+    content: "";
+    display: block
+}
+
+.name {
+    width: 150rpx
+}
+
+.cert-no {
+    left: 210rpx;
+    overflow: hidden;
+    right: 80rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.cert-no,.raido {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.raido {
+    display: inline-block;
+    height: 60rpx;
+    right: 0;
+    width: 60rpx
+}
+
+.raido:before {
+    background: url(https://file.40017.cn/flightnew/xcx/passenger/unchecked_cert.png) 50% no-repeat;
+    background-size: 36rpx 36rpx;
+    content: "";
+    height: 36rpx;
+    left: 50%;
+    margin-left: -18rpx;
+    margin-top: -18rpx;
+    position: absolute;
+    top: 50%;
+    width: 36rpx
+}
+
+.raido.checked:before {
+    background: url(https://file.40017.cn/flightnew/mihawk/passenger/checked2.png) 50% no-repeat;
+    background-size: 36rpx 36rpx
+}

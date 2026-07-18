@@ -1,0 +1,232 @@
+@import "../../style/border.wxss";
+
+.popup-mask {
+    background: rgba(51,51,51,.7);
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    top: 0;
+    -webkit-transition: opacity .2s linear;
+    transition: opacity .2s linear;
+    z-index: 100
+}
+
+.bottom-34 {
+    height: 34px!important
+}
+
+.popup-mask-box {
+    background: #fff;
+    border-radius: 30rpx 30rpx 0 0;
+    left: 0;
+    max-height: 90vh;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    z-index: 100
+}
+
+.popup-mask-bottom {
+    bottom: 0;
+    -webkit-transform: translate3d(0,100%,0);
+    transform: translate3d(0,100%,0)
+}
+
+.popup-mask-box .popup-page {
+    height: 100%;
+    overflow: hidden;
+    position: relative
+}
+
+.popup-mask-box .popup-footers {
+    background: #fff;
+    padding: 20rpx;
+    position: relative
+}
+
+.popup-mask-box .popup-btn {
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.popup-mask-box .popup-btn.column-layout {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    font-size: 36rpx;
+    justify-content: center;
+    line-height: 1
+}
+
+.popup-mask-box .popup-btn wx-text {
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-left: 8rpx
+}
+
+.popup-mask-box .popup-btn.first-btn {
+    background: #fff;
+    color: #666;
+    font-weight: 400
+}
+
+.popup-mask-box .popup-btn.first-btn.thin-border-all::before {
+    border-color: #ccc
+}
+
+.popup-mask-box .popup-btn.second-btn {
+    width: 440rpx
+}
+
+.popup-mask-box .popup-btn:not(:first-child) {
+    margin-left: 20rpx
+}
+
+.thin-border-all::before {
+    border-radius: 90rpx
+}
+
+.touch-bar {
+    background: #ccc;
+    border-radius: 4rpx;
+    height: 6rpx;
+    left: 0;
+    margin: 0 auto;
+    top: 20rpx;
+    width: 52rpx
+}
+
+.close,.touch-bar {
+    position: absolute;
+    right: 0;
+    z-index: 10
+}
+
+.close {
+    height: 72rpx;
+    top: 0;
+    width: 72rpx
+}
+
+.icon-cross {
+    bottom: 0;
+    height: 32rpx;
+    left: 0;
+    position: absolute;
+    width: 32rpx
+}
+
+.icon-cross::before {
+    left: 50%;
+    -webkit-transform: translate(-50%,-50%) rotate(45deg);
+    transform: translate(-50%,-50%) rotate(45deg)
+}
+
+.icon-cross::after,.icon-cross::before {
+    background: #ccc;
+    border-radius: 2rpx;
+    content: "";
+    height: 40rpx;
+    position: absolute;
+    top: 50%;
+    width: 4rpx
+}
+
+.icon-cross::after {
+    right: 50%;
+    -webkit-transform: translate(50%,-50%) rotate(-45deg);
+    transform: translate(50%,-50%) rotate(-45deg)
+}
+
+.icon-cross.white-cross::after,.icon-cross.white-cross::before {
+    background: #fff
+}
+
+.header {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 1;
+    padding: 52rpx 0 36rpx;
+    text-align: center
+}
+
+.card-layout {
+    background: linear-gradient(180deg,#fff,#f1f4f9)
+}
+
+.tips {
+    background: #fef6f4;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    margin: 0 26rpx;
+    padding: 14rpx 24rpx
+}
+
+.no-action {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 9999
+}
+
+.flex-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.flex-column {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: inherit
+}
+
+.flex1 {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1
+}
+
+.thin-border-all::before,.thin-border-bottom::before,.thin-border-left::before,.thin-border-right::before,.thin-border-top::before {
+    border-color: #f0f0f0
+}
+
+.popup-body .bfc {
+    display: inline-block;
+    width: 100%
+}
+
+.skyline .popup-body .bfc {
+    display: block;
+    overflow: hidden
+}
+
+.height-100 {
+    height: 100%
+}
+
+.column-layout-sub {
+    font-size: 20rpx;
+    padding-top: 6rpx
+}
+
+.popup-mask-box .popup-btn.first-btn .column-layout-sub {
+    color: #999
+}

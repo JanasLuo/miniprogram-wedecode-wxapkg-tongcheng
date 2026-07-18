@@ -1,0 +1,931 @@
+@import "../../page/traincommon/style/common.wxss";
+
+@import "../../page/mergeTrain/detail/common/style.wxss";
+
+@import "../../page/mergeTrain/detail/loveCare.wxss";
+
+.recommend-box {
+    box-sizing: border-box;
+    padding: 0 16rpx
+}
+
+.recommend-top-title {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 1;
+    margin: 24rpx 36rpx
+}
+
+.recommend-top-title wx-span {
+    font-weight: 400
+}
+
+.new-ticketRecommend {
+    font-size: 24rpx!important;
+    font-weight: 400!important;
+    line-height: 24rpx!important;
+    margin: 24rpx 32rpx!important
+}
+
+.free-grab::after {
+    background: url("https://file.40017.cn/trainwechat/hx/free-grab.png");
+    background-repeat: no-repeat;
+    background-size: 156rpx 38rpx;
+    content: "";
+    height: 38rpx;
+    position: absolute;
+    right: 0;
+    top: -24rpx;
+    width: 156rpx;
+    z-index: 1
+}
+
+.hx-item {
+    background-color: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 16rpx;
+    padding: 48rpx 0 4rpx;
+    position: relative;
+    width: 100%
+}
+
+.hx-top-title {
+    align-items: center;
+    background: linear-gradient(270deg,hsla(0,0%,100%,0),#e8fff6);
+    border-radius: 16rpx 0 16rpx 0;
+    display: flex;
+    height: 44rpx;
+    left: 6rpx;
+    overflow: hidden;
+    padding: 7rpx 16rpx;
+    position: absolute;
+    top: 6rpx
+}
+
+.hx-title-text {
+    color: #00c777;
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-weight: 600;
+    margin-right: 12rpx
+}
+
+.hx-title-text,.hx-title-tip {
+    font-size: 20rpx;
+    height: 22rpx;
+    line-height: 22rpx
+}
+
+.hx-title-tip {
+    color: #02c878;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-weight: 400
+}
+
+.hx-title-bar {
+    background-color: #00c777;
+    height: 22rpx;
+    margin-right: 12rpx;
+    opacity: .2;
+    width: 1rpx
+}
+
+.hx-list {
+    margin: 24rpx 24rpx 28rpx
+}
+
+.hx-list,.hx-list-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.hx-list-box {
+    flex: 1;
+    height: 72rpx
+}
+
+.hx-date {
+    color: #333;
+    font-family: PingFangSC-Medium,PingFang SC;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 1;
+    position: relative
+}
+
+.hx-date wx-text {
+    font-size: 20rpx;
+    position: absolute;
+    right: -22rpx;
+    top: 0
+}
+
+.hx-station {
+    color: #333;
+    font-size: 24rpx;
+    height: 24rpx;
+    line-height: 26rpx;
+    margin-top: 12rpx;
+    position: relative
+}
+
+.hx-station wx-view {
+    position: absolute;
+    top: 0;
+    width: 168rpx
+}
+
+.hx-list-pre .hx-station wx-view {
+    left: 0
+}
+
+.hx-list-next .hx-station wx-view {
+    right: 0
+}
+
+.hx-list-info {
+    display: flex;
+    justify-content: center;
+    min-height: 2rpx;
+    position: relative;
+    width: 178rpx
+}
+
+.hx-list-same {
+    width: 178rpx
+}
+
+.hx-list-next,.hx-list-pre {
+    flex: 1
+}
+
+.hx-info-bar {
+    background: linear-gradient(90deg,hsla(0,0%,87%,.4),#ddd 21%,#ddd);
+    height: 2rpx;
+    left: 0;
+    margin-top: -1rpx;
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    z-index: 0
+}
+
+.hx-list-next {
+    text-align: right
+}
+
+.hx-booking {
+    background: linear-gradient(270deg,#06c584,#0ad471);
+    border-radius: 30rpx;
+    color: #fff;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    font-weight: 600;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin-left: 40rpx;
+    text-align: center;
+    width: 120rpx
+}
+
+.hx-transfer-tag {
+    background-color: #fff;
+    color: #333;
+    display: inline-block;
+    font-size: 20rpx;
+    line-height: 32rpx;
+    max-width: 80%;
+    padding: 0 8rpx
+}
+
+.hx-transfer-tag::before {
+    border-color: #d6d6d6;
+    border-radius: 32rpx
+}
+
+.hx-transfer-tag>wx-view {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.hx-time-all,.hx-time-interval {
+    color: #666;
+    font-size: 20rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap
+}
+
+.hx-time-all {
+    top: -32rpx
+}
+
+.hx-time-interval {
+    bottom: -32rpx
+}
+
+.hx-list-same .hx-time-all {
+    top: -32rpx
+}
+
+.hx-list-same .hx-time-interval {
+    bottom: -44rpx;
+    top: 8rpx
+}
+
+.hx-route-info {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 24rpx 24rpx
+}
+
+.hx-more-route,.hx-route-item {
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx
+}
+
+.hx-more-route wx-view {
+    margin-right: 52rpx
+}
+
+.hx-more-route wx-view:last-child {
+    margin: 0
+}
+
+.hx-route-item>wx-view {
+    align-items: center;
+    display: flex
+}
+
+.hx-route-first {
+    margin-right: 50rpx
+}
+
+.hx-route-num {
+    display: inline-block;
+    font-size: 20rpx;
+    height: 26rpx;
+    line-height: 26rpx;
+    margin-right: 17rpx;
+    text-align: center;
+    width: 44rpx
+}
+
+.hx-route-num::before {
+    border-color: #999;
+    border-radius: 12rpx
+}
+
+.hx-route-bar {
+    color: rgba(0,0,0,.06);
+    margin: 0 10rpx
+}
+
+.hx-price {
+    color: #333;
+    font-size: 20rpx;
+    text-align: right
+}
+
+.hx-price,.hx-price wx-text {
+    height: 28rpx;
+    line-height: 28rpx
+}
+
+.hx-price wx-text {
+    font-size: 28rpx
+}
+
+.hx-more-next,.hx-more-pre {
+    color: #999;
+    flex-shrink: 0;
+    font-size: 24rpx
+}
+
+.hx-more-less {
+    color: #999;
+    flex: 1;
+    font-size: 24rpx
+}
+
+.hx-more-buytime {
+    padding: 0 0 9rpx
+}
+
+.hx-more-next {
+    text-align: right
+}
+
+.hx-more-date {
+    align-items: center;
+    display: flex
+}
+
+.hx-more-next-less .hx-more-date {
+    justify-content: flex-end
+}
+
+.hx-more-next-less .hx-more-name {
+    margin-top: 25rpx
+}
+
+.hx-more-date .hx-date {
+    flex-shrink: 0
+}
+
+.hx-more-name {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 6rpx
+}
+
+.hx-more-text {
+    color: #333;
+    font-size: 24rpx;
+    height: 24rpx;
+    line-height: 24rpx;
+    margin-right: 8rpx;
+    max-width: 120rpx;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.hx-more-icon {
+    background-color: #edfff8;
+    color: #00c777;
+    display: inline-flex;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    padding: 4rpx
+}
+
+.hx-more-icon::before {
+    border-color: #73e2b5;
+    border-radius: 12rpx
+}
+
+.hx-more-buyname {
+    font-size: 20rpx;
+    height: 20rpx;
+    line-height: 20rpx;
+    margin-top: 8rpx;
+    max-width: 112rpx;
+    overflow: hidden;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.hx-more-buyinfo {
+    flex: 1;
+    height: 44rpx;
+    position: relative
+}
+
+.hx-more-buyinfo wx-text {
+    color: #999;
+    font-size: 20rpx;
+    left: 50%;
+    line-height: 1em;
+    position: absolute;
+    top: 15rpx;
+    transform: translateX(-50%);
+    white-space: nowrap
+}
+
+.hx-more-less .hx-more-date {
+    padding-left: 20rpx
+}
+
+.hx-more-less .hx-more-buyinfo {
+    left: 20rpx
+}
+
+.hx-more-less .hx-more-buyinfo wx-text {
+    color: #333
+}
+
+.hx-more-less .hx-more-buyname {
+    margin-top: 16rpx
+}
+
+.hx-more-bar {
+    flex: 1;
+    height: 44rpx;
+    position: relative
+}
+
+.hx-more-bar wx-view,.hx-more-buybar {
+    border-bottom: 2rpx dashed rgba(0,0,0,.06);
+    bottom: 0rpx;
+    left: -5%;
+    position: absolute;
+    width: 110%
+}
+
+.hx-more-bar-less {
+    bottom: -1rpx
+}
+
+.hx-more-bar wx-view {
+    border-bottom-style: dashed
+}
+
+.hx-info-bar::after {
+    border-bottom: 2px solid #ddd;
+    border-left: 4px solid #ddd;
+    border-right-color: transparent;
+    border-right-style: solid;
+    border-top-color: transparent;
+    border-top-style: solid;
+    bottom: 0rpx;
+    content: "";
+    height: 0;
+    position: absolute;
+    width: 0
+}
+
+.hx-info-bar::before,.hx-more-bar wx-view::before,.hx-more-buybar::before {
+    left: -6rpx
+}
+
+.hx-info-bar::after,.hx-more-bar wx-view::after,.hx-more-buybar::after {
+    right: -6rpx
+}
+
+.hx-more-left,.hx-more-right {
+    flex: 1
+}
+
+.hx-more-right .hx-date {
+    text-align: right
+}
+
+.hx-more-left .hx-date {
+    margin-right: 24rpx
+}
+
+.hx-more-left .hx-more-name {
+    justify-content: flex-start
+}
+
+.hx-more-left .hx-more-text {
+    text-align: left
+}
+
+.hx-air-icon {
+    height: 22rpx;
+    margin-right: 8rpx;
+    width: 22rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme-A .hx-booking {
+    background-color: #fff2ee;
+    border: 1rpx solid #ff7446;
+    color: #ff7446
+}
+
+.hx-ab-20211026_ccxxqgb-itme-B .hx-booking {
+    background-color: #f3fffa;
+    border: 1rpx solid #00c777;
+    color: #00c777
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-booking {
+    align-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    line-height: normal;
+    margin-left: 40rpx;
+    padding-bottom: 3rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-price wx-text {
+    font-size: 24rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-top-title {
+    height: 32rpx;
+    line-height: 32rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-title-tip {
+    font-size: 20rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-route-num::before {
+    border-color: #ccc;
+    border-radius: 12rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-transfer-tag::before {
+    border-radius: 32rpx;
+    color: #333
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-date {
+    font-size: 32rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-route-info {
+    padding: 6rpx 40rpx 24rpx 24rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-item {
+    padding: 30rpx 0 4rpx
+}
+
+.hx-ab-20211026_ccxxqgb-itme .hx-list {
+    margin: 0 24rpx 28rpx
+}
+
+.explain-list {
+    padding: 16rpx 40rpx 48rpx
+}
+
+.explain-item {
+    color: #666;
+    font-size: 26rpx;
+    line-height: 44rpx;
+    padding-left: 28rpx;
+    position: relative
+}
+
+.explain-item wx-span {
+    color: #151515;
+    font-weight: 500
+}
+
+.explain-item::before {
+    background: rgba(49,58,90,.4);
+    border-radius: 8rpx;
+    content: "";
+    height: 8rpx;
+    left: 0;
+    position: absolute;
+    top: 18rpx;
+    width: 8rpx
+}
+
+.cross-detail-block {
+    display: flex;
+    justify-content: center;
+    margin-left: 20rpx;
+    margin-top: 8rpx
+}
+
+.flight-lijian {
+    color: #ff7864;
+    font-size: 20rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    padding: 0 6rpx
+}
+
+.flight-lijian::before {
+    border-color: hsla(8,100%,70%,.5);
+    border-radius: 12rpx
+}
+
+.recommend-flight-voucher {
+    align-items: center;
+    background: linear-gradient(90deg,#fdfdfc,#fff9f9 40%,hsla(0,0%,100%,.4));
+    border-radius: 20rpx;
+    color: #333;
+    display: flex;
+    font-size: 24rpx;
+    height: 56rpx;
+    line-height: 24rpx;
+    margin-bottom: 16rpx;
+    padding-left: 32rpx;
+    width: 100%
+}
+
+.recommend-flight-voucher wx-image {
+    height: 32.52rpx;
+    margin-right: 15.57rpx;
+    width: 27.86rpx
+}
+
+.recommend-flight-voucher .money {
+    color: #ff6257
+}
+
+.book-btn {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+.bd-wrap {
+    margin-bottom: 16rpx
+}
+
+.pop-footer {
+    background: #fff;
+    color: #333;
+    font-size: 36rpx;
+    margin-top: 40rpx;
+    padding: 20rpx;
+    text-align: center
+}
+
+.footer-btn {
+    border-radius: 45rpx;
+    color: #666;
+    height: 90rpx;
+    line-height: 90rpx;
+    position: relative;
+    width: 345rpx
+}
+
+.footer-btn-tips {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.active {
+    background: #00c777;
+    color: #fff;
+    font-weight: 700
+}
+
+.footer-btn.thin-border-all::before {
+    border-radius: 90rpx
+}
+
+.flex-sb {
+    justify-content: space-between
+}
+
+.hx-less-left {
+    flex: 1.5
+}
+
+.close {
+    height: 56rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 56rpx;
+    z-index: 10
+}
+
+.icon-cross {
+    bottom: 0;
+    height: 32rpx;
+    left: 0;
+    position: absolute;
+    width: 32rpx
+}
+
+.icon-cross::before {
+    left: 50%;
+    -webkit-transform: translate(-50%,-50%) rotate(45deg);
+    transform: translate(-50%,-50%) rotate(45deg)
+}
+
+.icon-cross::after,.icon-cross::before {
+    background: #ccc;
+    border-radius: 2rpx;
+    content: "";
+    height: 40rpx;
+    position: absolute;
+    top: 50%;
+    width: 4rpx
+}
+
+.icon-cross::after {
+    right: 50%;
+    -webkit-transform: translate(50%,-50%) rotate(-45deg);
+    transform: translate(50%,-50%) rotate(-45deg)
+}
+
+.icon-cross.white-cross::after,.icon-cross.white-cross::before {
+    background: #fff
+}
+
+.hx-more-next-new,.hx-more-pre-new {
+    border-bottom: 2rpx dashed #d6d6d6;
+    position: relative;
+    width: 155rpx
+}
+
+.hx-more-end,.hx-more-start {
+    background: #ebfef8;
+    border-radius: 15rpx;
+    color: #06c584;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 30rpx;
+    line-height: 30rpx;
+    position: relative;
+    text-align: center;
+    width: 48rpx
+}
+
+.hx-more-line {
+    background-color: #06c584;
+    flex: 1;
+    height: 1rpx
+}
+
+.hx-more-next-new::after,.hx-more-pre-new::before {
+    background-color: #fff;
+    border: 2rpx solid #d6d6d6;
+    border-radius: 6rpx;
+    content: "";
+    height: 6rpx;
+    position: absolute;
+    top: -4rpx;
+    width: 6rpx
+}
+
+.hx-more-pre-new::before {
+    left: 0
+}
+
+.hx-more-next-new::after {
+    right: 0
+}
+
+.hx-list-box-more {
+    height: 96rpx
+}
+
+.hx-more-time {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500;
+    position: absolute;
+    text-align: center;
+    top: -56rpx;
+    width: 110rpx
+}
+
+.hx-more-time-gray {
+    color: #999;
+    font-size: 26rpx
+}
+
+.hx-more-buynum {
+    background: #fff;
+    border: 1rpx solid #d6d6d6;
+    border-radius: 15rpx;
+    color: #999;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 30rpx;
+    line-height: 30rpx;
+    padding: 0 5rpx;
+    position: absolute;
+    text-align: center;
+    top: -15rpx
+}
+
+.hx-more-next-new .hx-more-buynum {
+    right: 30rpx
+}
+
+.hx-more-pre-new .hx-more-buynum {
+    left: 30rpx
+}
+
+.hx-more-station {
+    bottom: -50rpx;
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 24rpx;
+    line-height: 24rpx;
+    overflow: hidden;
+    position: absolute;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 110rpx
+}
+
+.hx-more-station-gray {
+    color: #999;
+    font-size: 22rpx
+}
+
+.hx-more-next-new .hx-more-station,.hx-more-next-new .hx-more-time {
+    right: 0;
+    text-align: right
+}
+
+.hx-more-end .hx-more-time,.hx-more-start .hx-more-time {
+    left: -30rpx;
+    top: -38rpx
+}
+
+.hx-more-end .hx-more-station,.hx-more-start .hx-more-station {
+    bottom: -34rpx;
+    left: -30rpx
+}
+
+.hx-more-station-start,.hx-more-time-start {
+    left: 0!important;
+    text-align: left
+}
+
+.hx-more-station-end,.hx-more-time-end {
+    left: unset!important;
+    right: 0;
+    text-align: right
+}
+
+.recommend-top-title-gaiban {
+    font-size: 26rpx!important;
+    line-height: 26rpx!important;
+    margin: 32rpx 0rpx 20rpx!important
+}
+
+.recommend-box-gaiban {
+    padding-left: 0;
+    padding-right: 12rpx
+}
+
+.hx-item-gaiban .hx-more-route,.hx-item-gaiban .hx-route-item {
+    font-size: 22rpx;
+    line-height: 1em
+}
+
+.hx-list-box-more-gaiban .hx-more-line {
+    min-width: 80rpx
+}
+
+.hx-item-gaiban .hx-booking {
+    background: linear-gradient(270deg,#06c584,#0ad471);
+    border-radius: 30rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    margin-left: 16rpx;
+    width: 120rpx
+}
+
+.hx-item-gaiban .hx-route-item {
+    display: block;
+    flex: 1
+}
+
+.hx-item-gaiban .hx-route-second {
+    margin-top: 16rpx
+}
+
+.hx-item-gaiban .hx-more-route {
+    flex: 1
+}
+
+.hx-item-gaiban .hx-date wx-text {
+    top: -22rpx
+}
+
+.recommend-box-gaiban .recommend-flight-voucher {
+    background: #fff9f9
+}
+
+.discount-tag {
+    align-items: center;
+    border-radius: 6rpx;
+    color: #ff6a39;
+    display: flex;
+    font-family: tc_num;
+    font-size: 20rpx;
+    font-weight: 600;
+    height: 28rpx;
+    justify-content: center;
+    line-height: 28rpx;
+    margin-top: 8rpx;
+    padding: 0 4rpx 0 6rpx
+}
+
+.discount-tag::before {
+    border-color: #ffa688;
+    border-radius: 12rpx
+}
+
+.discount-tag::after {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-arrow-tiny-hilight.png);
+    background-size: 12rpx 20rpx;
+    content: "";
+    height: 20rpx;
+    margin-left: 2rpx;
+    width: 12rpx
+}

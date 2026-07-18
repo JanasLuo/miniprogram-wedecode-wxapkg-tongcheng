@@ -1,0 +1,24 @@
+<template name="priceExplanationPop">
+    <priceBreakdown bind:close="closePriceExplain" categorylist="{{categorylist}}" discountList="{{discountList}}" footerSlot="true" savePrice="{{totalDiscount}}" title="价格说明" visible="{{showPriceExplanation}}">
+        <view class="price-breakdown-footer" slot="footer">
+            <view class="bottom-view">
+                <view class="action-box">
+                    <view class="l-box">
+                        <view class="price-box font-tc-currency">
+                            <text class="qian">¥</text>
+                            <text class="amount">{{focusAmount}}</text>
+                            <text class="o-price">{{categorylist[0]&&categorylist[0].total}}</text>
+                        </view>
+                        <view class="label-box">
+                            <view class="label">
+                                <text>已减{{totalDiscount}}元</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view bind:tap="priceGoOrder" class="btn">下一步</view>
+                </view>
+                <view class="safe-padding-bottom" style="background: #fff"></view>
+            </view>
+        </view>
+    </priceBreakdown>
+</template>

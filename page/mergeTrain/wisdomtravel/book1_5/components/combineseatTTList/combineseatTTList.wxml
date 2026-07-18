@@ -1,0 +1,178 @@
+<view class="tt-routes2" wx:if="{{transferType==='TT'||transferType==='TTT'}}">
+    <view class="tt-inner">
+        <view class="tt-seats {{book15NewStyle?'b15-new-style':''}}" wx:for="{{trafficInfos}}" wx:for-item="route" wx:key="key">
+            <view class="seat-no2">第<view class="journey-tip-number">{{index+1}}</view>程</view>
+            <scroll-view bindscroll="handleSrcollOberser" class="seats-wrap" enableFlex="{{true}}" id="seats-wrap" scrollIntoView="{{scrollIntoView[index]}}" scrollX="true">
+                <view class="flex-ac" wx:for="{{route.seatList}}" wx:for-index="rIndex" wx:key="rKey">
+                    <view catch:tap="onClickSeat" class="seat-info2 {{rIndex===active[index]?'seat-active':''}} {{!hxB15TTGrab&&!route.isYuYue&&item.seats==0&&item.flag!==6||hasYuYue&&item.flag==4||item.flag===6&&(!item.nearLines||!item.nearLines.length)||firstSeat.flag===6&&item.flag===6&&index===1||secondSeat.flag===6&&item.flag===6&&index===0||item.price=='--'?'seat-info-disable':''}}" data-disable="{{!hxB15TTGrab&&!route.isYuYue&&item.seats==0&&item.flag!==6||hasYuYue&&item.flag==4||item.flag===6&&(!item.nearLines||!item.nearLines.length)||item.price=='--'}}" data-index="{{index}}" data-item="{{item}}" data-rindex="{{rIndex}}" id="seat-{{index}}-{{rIndex}}">
+                        <view class="name">
+                            <text>{{item.seatName}}</text>
+                            <text class="green">{{wxs.seatExtSeatName(item,supportNearLine,firstSeat,secondSeat,index)}}</text>
+                            <hxIcon class="icon-extname green" extendStyle="font-weight: bold;" name="information-line" wx:if="{{wxs.seatExtSeatName(item,supportNearLine,firstSeat,secondSeat,index)&&wxs.seatExtSeatName(item,supportNearLine,firstSeat,secondSeat,index)!=='临近有票'}}"></hxIcon>
+                        </view>
+                        <view class="info" wx:if="{{item.seats&&item.seats>=21}}">
+                            <text class="ft18">¥</text>{{item.price}}<text class="ext-color">｜</text>有</view>
+                        <view class="info" wx:elif="{{route.isYuYue}}">
+                            <text class="ft18">¥</text>{{item.price}}<text class="ext-color">｜</text>
+                            <text class="color-orange">可预约</text>
+                        </view>
+                        <view class="info" wx:elif="{{hxB15TTGrab&&item.seats==0&&item.flag!==6}}">
+                            <text class="ft18">¥</text>{{item.price}}<text class="ext-color">｜</text>
+                            <text class="color-orange">抢票</text>
+                        </view>
+                        <view class="info" wx:else>
+                            <text class="ft18">¥</text>{{item.price}}<text class="ext-color">｜</text>
+                            <text class="{{item.seats!=0?'color-orange':''}}">{{item.seats}}张</text>
+                        </view>
+                    </view>
+                    <view class="seat-info-line" wx:if="{{rIndex!==active[index]&&rIndex+1!==active[index]&&rIndex+1!==route.seatList.length}}"></view>
+                </view>
+            </scroll-view>
+            <template is="spSeatItem" data="{{seatInfo:index==0?firstSeat:secondSeat,index:index,activePosition:activePosition,supportNearLine:supportNearLine,book15NewStyle:book15NewStyle,boo15SameTrainDuomaiConfig:boo15SameTrainDuomaiConfig}}"></template>
+        </view>
+    </view>
+    <view class="near-seat-tip new" wx:if="{{supportNearLine&&(firstSeat.flag===6||secondSeat.flag===6)}}">
+        <image class="near-seat-tip_icon" src="https://file.40017.cn/wisdomtravel/hxmix/hx-book1.5-near-line-tip-icon.png"></image>
+        <text>第{{firstSeat.flag===6?'1':'2'}}程所选座席无票，更换为临近有票车次后可继续预订</text>
+    </view>
+</view>
+<template name="nearSeatMore">
+    <view class="seats-more near-seats-more {{newStyle&&'new-style'}}" wx:if="{{nearLine&&nearLine.rcmdSeat}}">
+        <view class="near-seats-more_content">
+            <view class="near-seats-more_content_title {{nearLine.fromCrossDay||nearLine.toCrossDay?'near-seats-more_content_title_new':''}}">当前座席已售空，推荐<text>临近车次{{nearLine.rcmdSeat.seatName}}</text>
+                <block wx:if="newStyle">
+                    <text>，</text>票价¥{{tools.toNum(nearLine.rcmdSeat.price)}}</block>
+            </view>
+            <view class="near-seats-more_main">
+                <view class="near-seats-more_start">
+                    <view class="near-seats-more_main_time">
+                        <view class="near-seats-more_main_cross" wx:if="{{nearLine.fromCrossDay}}">{{date.dateFormat(nearLine.fromDate,'MM-dd')}} {{date.getWeek(nearLine.fromDate)}}</view>{{nearLine.fromTime}}</view>
+                    <view class="near-seats-more_main_station">{{nearLine.fromStation}}站</view>
+                </view>
+                <view class="near-seats-more_main_arrow"></view>
+                <view class="near-seats-more_end">
+                    <view class="near-seats-more_main_time">
+                        <view class="near-seats-more_main_cross" wx:if="{{nearLine.toCrossDay}}">{{date.dateFormat(nearLine.toDate,'MM-dd')}} {{date.getWeek(nearLine.toDate)}}</view>{{nearLine.toTime}}</view>
+                    <view class="near-seats-more_main_station end">{{nearLine.toStation}}站</view>
+                </view>
+                <view class="near-seats-more_main_price" wx:if="{{!newStyle}}">
+                    <text>¥</text>
+                    <text class="num">{{tools.toNum(nearLine.rcmdSeat.price)}}</text>
+                </view>
+                <view class="near-seats-more_main_btn">
+                    <view bindtap="changeNearLine" class="btn" data-item="{{nearLine}}" data-routeindex="{{routeIndex}}">更换</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="spSeatItem">
+    <block wx:if="{{seatInfo&&seatInfo.isSpSeat}}">
+        <view class="more-arrow2 thin-border-all2 near-more-arrow2 t120" hidden="{{activePosition[index]===0}}" style="left: {{activePosition[index]}}rpx"></view>
+        <view class="seats-more seats-more2" wx:if="{{seatInfo.flag===4}}">
+            <view class="seats-more-inner">
+                <view class="seats-more-tip">
+                    <view class="flex-ac" wx:if="{{book15NewStyle}}">
+                        <view class="st-icon">{{boo15SameTrainDuomaiConfig&&boo15SameTrainDuomaiConfig.sameTrain&&boo15SameTrainDuomaiConfig.sameTrain.tag?boo15SameTrainDuomaiConfig.sameTrain.tag:'无需下车'}}</view>
+                        <text class="text">全程有票直达，仅需在<text class="seats-more-station2">{{seatInfo.sameTrainPlanInfo[0].toStation}}站</text>换个座</text>
+                    </view>
+                    <text class="text" wx:else>余票不足，行程分两段出票，仅需在<text class="seats-more-station2">{{seatInfo.sameTrainPlanInfo[0].toStation}}站</text>换个座</text>
+                </view>
+                <view class="seats-more-line-new">
+                    <view class="seats-more-line-new_dot2">上车</view>
+                    <view class="seats-more-line-new_line2">
+                        <view class="seats-more-line-new_seat {{seatInfo.seatOneName&&seatInfo.seatOneName!==seatInfo.seatName&&'diff'}}">{{seatInfo.seatOneName||seatInfo.seatName}}</view>
+                    </view>
+                    <view catch:tap="showSameTrainDetail" class="seats-more-line-new_tip2 flex" data-info="{{seatInfo}}" wx:if="{{book15NewStyle}}">
+                        <view class="mr5">同车换座</view>
+                        <hxIcon extendStyle="color:#5779A9;" name="doubt-line" newStyle="{{true}}"></hxIcon>
+                    </view>
+                    <view class="seats-more-line-new_tip2 flex" wx:else>同车换座</view>
+                    <view class="seats-more-line-new_line2">
+                        <view class="seats-more-line-new_seat {{seatInfo.seatTwoName&&seatInfo.seatTwoName!==seatInfo.seatName&&'diff'}}">{{seatInfo.seatTwoName||seatInfo.seatName}}</view>
+                    </view>
+                    <view class="seats-more-line-new_dot2">下车</view>
+                </view>
+                <view class="seats-more-content seats-more-content-new">
+                    <view class="station">{{seatInfo.sameTrainPlanInfo[0].fromStation}}站</view>
+                    <view class="station">{{seatInfo.sameTrainPlanInfo[0].toStation}}站</view>
+                    <view class="station">{{seatInfo.sameTrainPlanInfo[1].toStation}}站</view>
+                </view>
+            </view>
+            <view class="no-seat-bottom" wx:if="{{seatInfo.hasSameTrainNoSeat}}">
+                <view class="nsb-left-tip">{{seatInfo.noSeatTitle}}</view>
+                <view catch:tap="handleNoSeatGuide" class="nsb-right-btn">无座乘车攻略<hxIcon name="arrow-right" newStyle="{{true}}"></hxIcon>
+                </view>
+            </view>
+            <view catch:tap="closeSeatsMore" class="close" data-index="{{index}}" data-seat="{{seatInfo}}"></view>
+        </view>
+        <view class="seats-more seats-more2" wx:if="{{seatInfo.flag===2||seatInfo.flag===3}}">
+            <view class="seats-more-inner">
+                <block wx:if="{{seatInfo.flag===3}}">
+                    <view class="seats-more-tip">
+                        <view class="flex-ac" wx:if="{{book15NewStyle}}">
+                            <view class="st-icon">{{boo15SameTrainDuomaiConfig&&boo15SameTrainDuomaiConfig.duomai&&boo15SameTrainDuomaiConfig.duomai.tag?boo15SameTrainDuomaiConfig.duomai.tag:'保证有票'}}</view>
+                            <text class="text">向前多买{{seatInfo.diffSequence}}站，多付¥{{wxs.formatDecimal(seatInfo.payMoreMoney)}}，仍在{{seatInfo.diffFromStation}}站上车</text>
+                        </view>
+                        <text class="text" wx:else>该座席已无余票，推荐您向前多买，可在{{seatInfo.diffFromStation}}站上车</text>
+                    </view>
+                    <view class="seats-more-line {{book15NewStyle?'mt24':'mt8'}} dm more-train-before">
+                        <view class="seats-more-line_line dm">
+                            <view class="seats-more-line-new-more_seat">{{seatInfo.seatName}}</view>
+                        </view>
+                        <view catch:tap="showDuomaiDetail" class="thin-border-all2 name diff border-dm flex" data-info="{{seatInfo}}">
+                            <view class="flex-ac" wx:if="{{book15NewStyle}}">
+                                <view class="mr5">多买{{seatInfo.diffSequence}}站</view>
+                                <hxIcon extendStyle="color:#b2b2b2;" name="doubt-line" newStyle="{{true}}"></hxIcon>
+                            </view>
+                            <block wx:else>多买{{seatInfo.diffSequence}}站</block>
+                        </view>
+                        <view class="name dm off">上车</view>
+                    </view>
+                </block>
+                <block wx:if="{{seatInfo.flag===2}}">
+                    <view class="seats-more-tip">
+                        <view class="flex-ac" wx:if="{{book15NewStyle}}">
+                            <view class="st-icon">{{boo15SameTrainDuomaiConfig&&boo15SameTrainDuomaiConfig.duomai&&boo15SameTrainDuomaiConfig.duomai.tag?boo15SameTrainDuomaiConfig.duomai.tag:'保证有票'}}</view>
+                            <text class="text">向后多买{{seatInfo.diffSequence}}站，多付¥{{wxs.formatDecimal(seatInfo.payMoreMoney)}}，仍在{{seatInfo.diffToStation}}站下车</text>
+                        </view>
+                        <text class="text" wx:else>该座席已无余票，推荐您向后多买，抵达{{seatInfo.diffToStation}}站后下车</text>
+                    </view>
+                    <view class="seats-more-line {{book15NewStyle?'mt24':'mt8'}} dm more-train-after">
+                        <view class="seats-more-line_line dm">
+                            <view class="seats-more-line-new-more_seat">{{seatInfo.seatName}}</view>
+                        </view>
+                        <view class="name off">下车</view>
+                        <view catch:tap="showDuomaiDetail" class="thin-border-all2 name border-dm flex" data-info="{{seatInfo}}">
+                            <view class="flex-ac" wx:if="{{book15NewStyle}}">
+                                <view class="mr5">多买{{seatInfo.diffSequence}}站</view>
+                                <hxIcon extendStyle="color:#b2b2b2;" name="doubt-line" newStyle="{{true}}"></hxIcon>
+                            </view>
+                            <block wx:else>多买{{seatInfo.diffSequence}}站</block>
+                        </view>
+                    </view>
+                </block>
+                <view class="seats-more-content" wx:if="{{seatInfo.guaranteeInfoObj}}">
+                    <view class="station {{seatInfo.flag===3&&'f-gray'}}">{{seatInfo.guaranteeInfoObj.fromPlace}}站</view>
+                    <view class="station {{seatInfo.flag===3?'station-before':'station-after'}}">{{seatInfo.flag===2?seatInfo.diffToStation:seatInfo.diffFromStation}}站</view>
+                    <view class="station {{seatInfo.flag===2&&'f-gray'}}">{{seatInfo.guaranteeInfoObj.toPlace}}站</view>
+                </view>
+                <view catch:tap="closeSeatsMore" class="close" data-index="{{index}}" data-seat="{{seatInfo}}"></view>
+            </view>
+        </view>
+        <template is="nearSeatMore" data="{{nearLine:seatInfo.nearLines[0],routeIndex:index,newStyle:true}}" wx:if="{{supportNearLine&&seatInfo.flag===6&&seatInfo.nearLines&&seatInfo.nearLines.length}}"></template>
+    </block>
+</template>
+
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/components/combineseatTTList/combineseatTTList.wxs"/>
+<wxs module="tools">
+module.exports = ({
+  toNum: (function(str) {
+    if (!str) {
+      return ('')
+    };
+    return (Number)(str)
+  }),
+});
+</wxs>

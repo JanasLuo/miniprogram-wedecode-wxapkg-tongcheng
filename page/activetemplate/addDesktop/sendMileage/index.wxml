@@ -1,0 +1,161 @@
+<view class="page">
+    <view class="header" wx:if="{{customImage}}">
+        <image bindtap="goGetIt" mode="widthFix" src="{{customImage}}"></image>
+    </view>
+    <view class="body">
+        <view class="h1" wx:if="{{customImage}}">
+            <image src="{{img}}title.png"></image>
+            <image bindtap="openRule" class="progress" mode="" src="{{img}}gonglue1.png"></image>
+        </view>
+        <view class="content" wx:if="{{isIos}}">
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}01.png"></image>
+                    <text>点击右上角</text>
+                    <image class="spotBtn" src="http://pic5.40017.cn/i/ori/1cnIzbl9dyE.png"></image>
+                    <text>添加到桌面</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}add.png"></image>
+            </view>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}2.png"></image>
+                    <view>
+                        <text>点击底部的【分享】，选择【添加到主屏幕】，将同程旅行小程序添加到桌面</text>
+                    </view>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}ios-step2.jpg"></image>
+            </view>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}3.png"></image>
+                    <view>
+                        <text>桌面图标点击进入后，再次点击加桌面入口，进入</text>
+                        <text class="red">领取奖品</text>
+                        <text class="txtTips">仅当日有效</text>
+                    </view>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}ios-step1.png"></image>
+            </view>
+        </view>
+        <view class="content" wx:elif="{{brand!='OV'}}">
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}01.png"></image>
+                    <text>点击</text>
+                    <text bindtap="openSysQuick" class="openBtn" data-from="1">桌面快捷方式权限</text>
+                    <text>开启权限</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}{{brand=='HUAWEI'?'hw1':'xm1'}}.png"></image>
+            </view>
+            <view class="tips">
+                <text>因各个机型设备不同，如果依旧添加失败可点击</text>
+                <text bindtap="openGuide" class="blue">详细攻略</text>
+                <text class="">查看</text>
+            </view>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}2.png"></image>
+                    <text>点击右上角</text>
+                    <image class="spotBtn" src="http://pic5.40017.cn/i/ori/1cnIzbl9dyE.png"></image>
+                    <text>添加到桌面</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}add.png"></image>
+            </view>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}3.png"></image>
+                    <text>桌面图标点击进入后</text>
+                    <text class="red">领取奖品</text>
+                    <text class="txtTips">仅当日有效</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}enter2.png"></image>
+            </view>
+        </view>
+        <view class="content" wx:else>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}01.png"></image>
+                    <text>点击右上角</text>
+                    <image class="spotBtn" src="http://pic5.40017.cn/i/ori/1cnIzbl9dyE.png"></image>
+                    <text>添加到桌面</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}add.png"></image>
+            </view>
+            <view class="step">
+                <view class="h2 flex h2-ov">
+                    <image src="{{img}}2.png"></image>
+                    <view class="ovTxt">
+                        <text class="black">如果添加失败</text>，前往设置开启【桌面快捷权限】</view>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}ov1.png"></image>
+            </view>
+            <view class="tips">
+                <text>因各个机型设备不同，如果依旧添加失败可点击</text>
+                <text bindtap="openGuide" class="blue">详细攻略</text>
+                <text class="">查看</text>
+            </view>
+            <view class="step">
+                <view class="h2 flex">
+                    <image src="{{img}}3.png"></image>
+                    <text>桌面图标点击进入后</text>
+                    <text class="red">领取奖品</text>
+                    <text class="txtTips">仅当日有效</text>
+                </view>
+                <image class="img" mode="widthFix" src="{{img}}enter2.png"></image>
+            </view>
+        </view>
+        <view class="footer {{showBtn&&customImage?'show':''}}">
+            <view bindtap="{{canGet?'receivePrize':'footerBtnClick'}}" class="btn" data-from="2">{{canGet?'领取奖品':brand!='OV'?'开启权限 领取奖品':'桌面进入 领取奖品'}}</view>
+        </view>
+    </view>
+    <view catch:touchmove="a" class="dialog" wx:if="{{showAddTips}}">
+        <view bindtap="closeAddTips" class="mask"></view>
+        <image class="addTips" src="{{img}}guide-new.png"></image>
+    </view>
+    <view catch:touchmove="a" class="dialog" wx:if="{{showStatus}}">
+        <view class="mask"></view>
+        <image bindtap="closeStatus" class="statusDialog statusDialog{{status}}" src="{{statusImg}}"></image>
+    </view>
+    <view catch:touchmove="a" class="dialog" wx:if="{{showResult}}">
+        <view class="mask"></view>
+        <view class="dialogBody">
+            <view class="pop-title">{{popContent.title}}</view>
+            <view class="pop-sub">{{popContent.sub}}</view>
+            <view class="pop-btn1" wx:if="{{popContent.imageUrl}}">
+                <image bind:tap="goProjectFL" mode="" src="{{popContent.imageUrl}}"></image>
+            </view>
+            <view bind:tap="goAddPD" class="pop-btn2" wx:if="{{bannerImgUrl}}">
+                <image mode="" src="{{bannerImgUrl}}"></image>
+            </view>
+        </view>
+        <icon catchtap="closeResult" class="btn_close" color="white" data-type="button" size="35" type="cancel"></icon>
+    </view>
+    <view catch:touchmove="a" class="dialog" wx:if="{{showFailPop}}">
+        <view class="mask"></view>
+        <view class="dialogBody">
+            <view class="pop-title">奖励领取失败</view>
+            <view class="pop-sub">奖励需从【桌面同程】进入领取</view>
+            <image class="pop-img" mode="" src="https://file.40017.cn/touchweixinqq/wxapp/act/img/addDesktop/fail-step.png"></image>
+        </view>
+        <icon catchtap="closeFailPop" class="btn_close" color="white" data-type="button" size="35" type="cancel"></icon>
+    </view>
+    <view catch:touchmove="a" class="dialog" wx:if="{{showHM}}">
+        <view class="mask"></view>
+        <view class="HMTips">
+            <image src="https://file.40017.cn/touchweixinqq/wxapp/act/img/addDesktop/fail2.png"></image>
+            <view class="tips-btn-wrap flex">
+                <view bindtap="openSysApi" class="tips-btn">打开桌面权限</view>
+                <view bindtap="openAddDesktop" class="tips-btn">添加到桌面</view>
+            </view>
+        </view>
+    </view>
+    <view class="desktop-wrap" wx:if="{{isShowAddPopup}}">
+        <view bindtap="closeAdd" class="mask"></view>
+        <view class="d-popup">
+            <view class="d-text" wx:if="{{desktopCdTime}}">{{desktopCdTime}}</view>
+            <image bindtap="addDesktop" class="d-img" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/zqlite/adlite_popup1.2.png"></image>
+            <image bindtap="closeAdd" class="d-close" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/zqlite/btn_close.png"></image>
+        </view>
+    </view>
+</view>

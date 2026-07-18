@@ -1,0 +1,136 @@
+@import "../../../page/traincommon/style/common.wxss";
+
+.customized-carriage_box {
+    padding-bottom: 32rpx
+}
+
+.customized-carriage_box.disable .customized-carriage {
+    padding: 28rpx
+}
+
+.customized-carriage {
+    background: #fafafa;
+    border-radius: 12rpx;
+    margin: 0 28rpx;
+    padding-bottom: 28rpx;
+    padding-top: 28rpx
+}
+
+.customized-carriage .title {
+    color: #333;
+    margin-bottom: 20rpx;
+    padding-left: 28rpx;
+    padding-right: 28rpx
+}
+
+.customized-carriage .disabled,.customized-carriage .title {
+    display: flex;
+    font-size: 28rpx;
+    font-weight: bolder;
+    justify-content: space-between;
+    line-height: 28rpx
+}
+
+.customized-carriage .disabled {
+    color: #999
+}
+
+.customized-carriage .disable-tip {
+    align-items: flex-end;
+    color: #999;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 1em
+}
+
+.title-left {
+    align-items: end;
+    display: flex
+}
+
+.title-left .thin-border-all {
+    color: #ff6a39;
+    font-size: 18rpx;
+    margin-left: 12rpx;
+    padding: 0 2rpx
+}
+
+.title-left .thin-border-all::before {
+    border-color: #ff6a39;
+    border-radius: 8rpx
+}
+
+.customized-carriage .scroll-view {
+    height: 76rpx
+}
+
+.customized-carriage .title .price {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 1em
+}
+
+.customized-carriage .content {
+    align-items: center;
+    display: flex;
+    flex-flow: nowrap;
+    padding-left: 28rpx;
+    padding-top: 16rpx
+}
+
+.carriage-item_box {
+    flex-shrink: 0;
+    padding-right: 16rpx
+}
+
+.carriage-item {
+    align-items: center;
+    background: linear-gradient(180deg,#efefef,#e9e9e9);
+    border-radius: 8rpx;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 24rpx;
+    height: 60rpx;
+    justify-content: center;
+    line-height: 24rpx;
+    position: relative;
+    text-align: center;
+    width: 56rpx
+}
+
+.carriage-item.dining-item {
+    background: 0 0;
+    color: #999
+}
+
+.carriage-item.active {
+    background: #06c584;
+    color: #fff
+}
+
+.carriage-item.disable {
+    color: #ccc
+}
+
+.carriage-item .item-tip {
+    background: url(https://file.40017.cn/wisdomtravel/wisdom/xiaochenxu/hx-custom-carriage-tip@2x.png) no-repeat 0 0;
+    background-size: contain;
+    color: #fff;
+    font-size: 14rpx;
+    height: 25rpx;
+    left: -2rpx;
+    line-height: 14rpx;
+    padding-top: 4rpx;
+    position: absolute;
+    text-align: center;
+    top: -13rpx;
+    width: 54rpx
+}
+
+.carriage-item .item-bottom {
+    font-size: 18rpx;
+    line-height: 1em;
+    margin-top: 4rpx
+}

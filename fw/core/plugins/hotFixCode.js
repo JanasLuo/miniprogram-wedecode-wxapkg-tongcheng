@@ -1,0 +1,1 @@
+(0, require("../create-plugins/index").registerPlugin)("$hotFixCode", (function(e) {}));

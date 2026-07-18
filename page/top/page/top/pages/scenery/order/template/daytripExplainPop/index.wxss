@@ -1,0 +1,943 @@
+.daytripBoxPop {
+    background: linear-gradient(180deg,#e6e7ff,hsla(0,0%,100%,0) 324rpx) #f2f4f7;
+    background-position: top;
+    background-size: 100% 100%;
+    border-radius: 40rpx;
+    bottom: 0;
+    left: 0;
+    position: relative;
+    position: fixed;
+    width: 100%
+}
+
+.daytripBoxPop .pop-swiper-content {
+    height: 40rpx;
+    left: 0;
+    position: absolute;
+    top: -60rpx;
+    width: 100%
+}
+
+.pop-title {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 40rpx 36rpx 28rpx 30rpx;
+    width: 100%
+}
+
+.pop-title .explain-title {
+    height: 44rpx;
+    width: 177rpx
+}
+
+.close-content {
+    height: 40rpx;
+    text-align: right;
+    width: 80rpx
+}
+
+.close-content .close-icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.explain-content {
+    max-height: calc(85vh - 114rpx - 96rpx - constant(safe-area-inset-bottom));
+    max-height: calc(85vh - 114rpx - 96rpx - env(safe-area-inset-bottom));
+    padding-bottom: calc(96rpx + env(safe-area-inset-bottom))
+}
+
+.explain-content .top-info {
+    padding: 0 30rpx
+}
+
+.top-info .title {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    -moz-line-clamp: 2;
+    -moz-box-orient: vertical;
+    word-wrap: break-word;
+    display: -webkit-box;
+    display: -moz-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-all
+}
+
+.title .explain-icon {
+    height: 34rpx;
+    margin-right: 8rpx;
+    vertical-align: middle
+}
+
+.title .txt {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.top-info .num {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 39rpx;
+    margin-top: 8rpx
+}
+
+.explain-package-content {
+    background-color: #fff;
+    border-radius: 20rpx;
+    margin: 29rpx 15rpx 0;
+    padding: 34rpx 24rpx 24rpx
+}
+
+.explain-package-content .title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 30rpx
+}
+
+.explain-package-content .tip {
+    color: #767676;
+    font-size: 26rpx;
+    line-height: 30rpx;
+    margin-bottom: 27rpx;
+    margin-top: 14rpx
+}
+
+.tip .time {
+    color: #805ae9
+}
+
+.package-item {
+    align-items: center;
+    background: #f5f6fa;
+    border: 2rpx solid #f5f6fa;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 120rpx;
+    justify-content: space-between;
+    margin-bottom: 14rpx;
+    padding: 0 20rpx;
+    position: relative;
+    width: 100%
+}
+
+.package-item.selected {
+    background: #f4f2ff;
+    border: 2rpx solid #ccb3ff
+}
+
+.package-item:last-of-type {
+    margin-bottom: 0
+}
+
+.package-item .package-title {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    -moz-line-clamp: 2;
+    -moz-box-orient: vertical;
+    word-wrap: break-word;
+    color: #1a1a1a;
+    display: -webkit-box;
+    display: -moz-box;
+    font-size: 26rpx;
+    line-height: 36rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-all
+}
+
+.package-item.selected .package-title {
+    color: #805ae9;
+    font-weight: 500
+}
+
+.package-item .price-content {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    margin-left: 10rpx
+}
+
+.daytripBoxPop .safe-space {
+    height: 30rpx
+}
+
+.package-item.selected .price-content {
+    font-weight: 500
+}
+
+.price-content .price {
+    align-items: flex-end;
+    color: #fc2e13;
+    display: flex
+}
+
+.price-content .price .yuan {
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-right: -3rpx;
+    padding-bottom: 2rpx
+}
+
+.price-content .price .num {
+    font-size: 34rpx;
+    font-weight: 500;
+    line-height: 34rpx
+}
+
+.price-content .coupon {
+    align-items: center;
+    background: #ffe6df;
+    border-radius: 4rpx;
+    color: #fc2e13;
+    display: flex;
+    font-size: 20rpx;
+    height: 30rpx;
+    letter-spacing: 0.64rpx;
+    line-height: 28rpx;
+    margin-top: 4rpx;
+    padding: 2rpx 6rpx
+}
+
+.package-item .icon-select {
+    bottom: -1rpx;
+    height: 24rpx;
+    position: absolute;
+    right: -1rpx;
+    width: 27rpx
+}
+
+.explain-detail {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 16rpx 15rpx 0
+}
+
+.explain-detail .top-btn-content {
+    background: linear-gradient(180deg,#e6e7ff,#fafaff);
+    border-radius: 20rpx 20rpx 0 0;
+    height: 110rpx;
+    width: 100%
+}
+
+.top-btn-content .flex-btn {
+    align-items: center;
+    display: flex;
+    height: 90rpx;
+    width: 100%
+}
+
+.flex-btn .left,.flex-btn .right {
+    background: #fff;
+    height: 90rpx;
+    width: 50%
+}
+
+.flex-btn .left {
+    border-radius: 20rpx 0 0 0
+}
+
+.flex-btn .right {
+    border-radius: 0 20rpx 0 0
+}
+
+.flex-btn .selected {
+    background: 0 0
+}
+
+.flex-btn .left .btn,.flex-btn .right .btn {
+    align-items: center;
+    background: linear-gradient(180deg,#e6e7ff,#fafaff 110rpx);
+    background-position: top;
+    background-size: 100% 100%;
+    color: #666;
+    display: flex;
+    font-size: 30rpx;
+    height: 90rpx;
+    justify-content: center;
+    letter-spacing: 0.64rpx
+}
+
+.flex-btn .left .btn {
+    border-radius: 20rpx 0 20rpx 0
+}
+
+.flex-btn .right .btn {
+    border-radius: 0 20rpx 0 20rpx
+}
+
+.flex-btn .left.selected .btn,.flex-btn .right.selected .btn {
+    background: #fff;
+    border-radius: 20rpx 20rpx 0 0;
+    color: #805ae9;
+    font-weight: 500
+}
+
+.detail-content {
+    background-color: #fff;
+    margin-top: -22rpx;
+    min-height: 200rpx;
+    width: 100%
+}
+
+.detail-content.left {
+    border-radius: 0 20rpx 20rpx 20rpx
+}
+
+.detail-content.right {
+    border-radius: 20rpx 0 20rpx 20rpx
+}
+
+.detail-content .travelList {
+    padding: 40rpx 20rpx 30rpx
+}
+
+.detail-content .travelList .itemBox {
+    display: flex;
+    position: relative
+}
+
+.detail-content .travelList .itemBox .leftBox {
+    border-right: .5px solid #e0e0e0;
+    flex: none;
+    margin-left: 20rpx;
+    max-width: 91rpx;
+    position: relative
+}
+
+.detail-content .travelList .itemBox .leftTime {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 35rpx;
+    padding-right: 23rpx;
+    text-align: right;
+    width: 91rpx
+}
+
+.detail-content .travelList .itemBox .icon {
+    height: 34rpx;
+    margin-right: -16rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 34rpx
+}
+
+.detail-content .travelList .itemBox .icon.lastIcon {
+    height: 52rpx;
+    margin-right: -26rpx;
+    top: -9rpx;
+    width: 52rpx
+}
+
+.detail-content .travelList .rightBox {
+    flex: 1;
+    margin-top: -35rpx;
+    overflow: hidden;
+    padding-bottom: 24rpx;
+    padding-left: 20rpx;
+    padding-top: 35rpx
+}
+
+.detail-content .travelList .rightBox.lastRightBox {
+    padding-bottom: 0
+}
+
+.detail-content .travelList .itemBox .name {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 34rpx;
+    margin: 0 0 17rpx 16rpx
+}
+
+.detail-content .travelList .itemBox .name .iconSite {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_location_grey@2x.png) 50%/100% 100% no-repeat;
+    display: inline-block;
+    height: 28rpx;
+    margin: 0 4rpx 0 15rpx;
+    vertical-align: top;
+    width: 28rpx
+}
+
+.detail-content .travelList .itemBox .name.bright .iconSite {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_locationicon_pur.png) 50%/100% 100% no-repeat
+}
+
+.detail-content .travelList .itemBox .name .site {
+    position: relative
+}
+
+.iconMap {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_lookmap@2x.png) 50%/100% no-repeat;
+    height: 28rpx;
+    left: 30rpx;
+    position: absolute;
+    top: -27rpx;
+    width: 100rpx
+}
+
+.detail-content .travelList .itemBox .name.bright .txt {
+    color: #805ae9
+}
+
+.detail-content .travelList .itemBox .name .empty {
+    margin-left: 15rpx
+}
+
+.detail-content .travelList .lastRightBox .name {
+    margin: 0 0 0 20rpx
+}
+
+.detail-content .travelList .itemBox .descWrap {
+    margin: 17rpx 0 20rpx 20rpx
+}
+
+.detail-content .travelList .itemBox .desc {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 34rpx
+}
+
+.detail-content .travelList .itemBox .useTime {
+    background: #f5f7fa;
+    border-radius: 10rpx;
+    color: #111;
+    font-size: 24rpx;
+    margin: 12rpx 0 18rpx 4rpx;
+    padding: 26rpx 20rpx
+}
+
+.detail-content .travelList .itemBox .useTime::before {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_trip_time.png) 50%/100% no-repeat;
+    content: "";
+    display: inline-block;
+    height: 28rpx;
+    line-height: 28rpx;
+    margin-right: 18rpx;
+    vertical-align: middle;
+    width: 28rpx
+}
+
+.detail-content .travelList .itemBox .mdBox {
+    color: #111;
+    display: flex;
+    font-size: 24rpx;
+    margin-bottom: 20rpx;
+    margin-left: 20rpx;
+    overflow: hidden
+}
+
+.detail-content .travelList .itemBox .address,.detail-content .travelList .itemBox .optionBox {
+    display: block;
+    font-weight: 500;
+    position: relative
+}
+
+.detail-content .travelList .itemBox .address {
+    overflow: visible
+}
+
+.detail-content .travelList .itemBox .iconMap2 {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_lookmap@2x.png) 50%/100% no-repeat;
+    display: block;
+    height: 28rpx;
+    margin-left: 33rpx;
+    width: 100rpx
+}
+
+.detail-content .travelList .itemBox .address .txt::before {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_location_grey@2x.png) 50%/100% no-repeat;
+    content: "";
+    height: 22rpx;
+    left: 0;
+    position: absolute;
+    top: 5rpx;
+    width: 22rpx
+}
+
+.detail-content .travelList .itemBox .address.bright .txt::before {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_locationicon_pur.png) 50%/100% 100% no-repeat
+}
+
+.detail-content .travelList .itemBox .address .txt {
+    padding-left: 28rpx;
+    position: relative
+}
+
+.detail-content .travelList .itemBox .address.bright .txt {
+    color: #805ae9
+}
+
+.detail-content .travelList .itemBox .mdBox .txt {
+    line-height: 1.2em
+}
+
+.detail-content .travelList .itemBox .moreBtn {
+    color: #666;
+    font-size: 24rpx;
+    margin: 20rpx auto;
+    text-align: center;
+    width: 150rpx
+}
+
+.detail-content .travelList .itemBox .moreBtn::after {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_arr_grey@2x.png) 50%/100% no-repeat;
+    content: "";
+    display: inline-block;
+    height: 15rpx;
+    margin-left: 8rpx;
+    transform: rotate(-90deg);
+    vertical-align: middle;
+    width: 10rpx
+}
+
+.detail-content .travelList .itemBox .moreBtn.upArr::after {
+    transform: rotate(90deg)
+}
+
+.detail-content .travelList .itemBox .sceneryBox {
+    background: #f5f7fa;
+    border-radius: 10rpx;
+    display: flex;
+    margin-left: 4rpx;
+    min-height: 80rpx;
+    padding: 14rpx 16rpx
+}
+
+.detail-content .sceneryBox .img {
+    border-radius: 6rpx;
+    flex: none;
+    height: 100%;
+    margin-right: 16rpx;
+    width: 130rpx
+}
+
+.detail-content .sceneryBox .rightCont {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6rpx 0 4rpx
+}
+
+.detail-content .sceneryBox .rightCont .sceneryName {
+    align-items: center;
+    display: flex;
+    overflow: hidden
+}
+
+.detail-content .sceneryBox .rightCont .sceneryName .txt {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.detail-content .sceneryBox .rightCont .sceneryName .oneLine {
+    color: #805ae9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.detail-content .sceneryBox .sceneryName .arr {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/arrow_icon@2x.png) 50%/100% no-repeat;
+    flex: none;
+    height: 17rpx;
+    margin-left: 10rpx;
+    width: 9rpx
+}
+
+.detail-content .sceneryBox .descRow {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 35rpx;
+    margin-top: 12rpx
+}
+
+.detail-content .sceneryBox .descRow .score {
+    flex: none
+}
+
+.detail-content .sceneryBox .descRow .score::after {
+    border-right: .5px solid #e0e0e0;
+    content: "";
+    display: inline-block;
+    height: 22rpx;
+    margin: 0 8rpx;
+    vertical-align: middle;
+    width: 0
+}
+
+.detail-content .sceneryBox .descRow .sceneryDesc {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.detail-content .hint {
+    border-top: .5px solid #e0e0e0;
+    color: #111;
+    font-size: 24rpx;
+    margin: 48rpx 10rpx 0;
+    padding-top: 26rpx
+}
+
+.detail-content .sceneryBox .rightCont .labelList {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 11rpx
+}
+
+.detail-content .sceneryBox .rightCont .labelList .labelItem {
+    align-items: center;
+    border: .5px solid #cecfea;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #505398;
+    display: flex;
+    font-size: 20rpx;
+    height: 32rpx;
+    margin-right: 8rpx;
+    padding: 0 4px
+}
+
+.detail-content .sceneryBox .rightCont .hotTop {
+    align-items: center;
+    background: linear-gradient(90deg,#f5f7fa,#edf0f4 21%,#f5f7fa);
+    display: flex;
+    line-height: 35rpx;
+    margin-top: 10rpx;
+    min-height: 36rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.detail-content .sceneryBox .rightCont .noCard {
+    align-items: flex-start;
+    background: 0 0
+}
+
+.detail-content .sceneryBox .rightCont .hotTop .cup,.detail-content .sceneryBox .rightCont .hotTop .imp {
+    flex: none;
+    height: 26rpx;
+    margin-right: 10rpx;
+    width: 28rpx
+}
+
+.detail-content .sceneryBox .rightCont .hotTop .imp {
+    width: 26rpx
+}
+
+.detail-content .sceneryBox .rightCont .hotTop.noCard .imp {
+    margin-top: 2rpx
+}
+
+.detail-content .sceneryBox .rightCont .hotTop .txt {
+    align-items: center;
+    color: #666;
+    display: flex;
+    flex: 1;
+    font-size: 24rpx;
+    white-space: nowrap
+}
+
+.detail-content .sceneryBox .rightCont .hotTop.noCard .txt {
+    white-space: unset
+}
+
+.detail-other {
+    background-color: #fff;
+    border-radius: 20rpx;
+    padding: 12rpx 24rpx;
+    width: 100%
+}
+
+.detail-other .other-item {
+    border-bottom: 1rpx solid #e4e4e4;
+    height: 84rpx;
+    overflow: hidden;
+    transition: height .5s ease-in-out
+}
+
+.detail-other .other-item:last-of-type {
+    border-bottom: none
+}
+
+.detail-other .other-item.expand {
+    border-bottom: none;
+    height: auto
+}
+
+.other-item .title-content {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 28rpx 14rpx 28rpx 0;
+    width: 100%
+}
+
+.other-item .title-content .title {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.other-item .title-content .title-arrow {
+    height: 23rpx;
+    width: 23rpx
+}
+
+.other-item .title-content .title-arrow.expand {
+    transform: rotateX(180deg)
+}
+
+.item-detail {
+    padding-bottom: 12rpx
+}
+
+.peopleTypeTab {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap
+}
+
+.peopleTypeTab .peopleTypeItem {
+    background: #f5f7fa;
+    border: 1px solid #f5f7fa;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    display: inline-block;
+    height: 80rpx;
+    line-height: 78rpx;
+    margin-right: 16rpx;
+    max-width: 300rpx;
+    min-width: 180rpx;
+    padding: 0 30rpx;
+    text-align: center;
+    vertical-align: middle
+}
+
+.peopleTypeTab .peopleTypeItem .txt {
+    color: #111;
+    font-size: 26rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.peopleTypeTab .peopleTypeItem.on {
+    background: #eff0ff;
+    border: 1px solid #ccb3ff;
+    font-weight: 500
+}
+
+.peopleTypeTab .peopleTypeItem.on .txt {
+    color: #805ae9
+}
+
+.item-detail .typeDesc {
+    color: #111;
+    font-size: 26rpx;
+    margin: 20rpx 0 25rpx
+}
+
+.item-detail .tableWrap {
+    border: .5px solid #e0e0e0;
+    border-radius: 8rpx;
+    font-size: 26rpx;
+    margin-top: 20rpx
+}
+
+.item-detail .tableWrap .tableTit {
+    background: #f5f7fa;
+    color: #111;
+    font-weight: 500;
+    padding: 17rpx 20rpx
+}
+
+.item-detail .tableWrap .tableRow {
+    align-items: center;
+    border-top: .5px solid #e0e0e0;
+    color: #111;
+    display: flex;
+    justify-content: space-between;
+    position: relative
+}
+
+.item-detail .tableWrap .tableST {
+    box-sizing: border-box;
+    flex: none;
+    font-weight: 500;
+    padding: 22rpx 20rpx;
+    width: 250rpx
+}
+
+.item-detail .tableWrap .tableCont {
+    flex: 1;
+    line-height: 1.4em;
+    padding: 22rpx 20rpx
+}
+
+.item-detail .tableWrap .tableRow .line {
+    border-right: .5px solid #e0e0e0;
+    bottom: 0;
+    height: 100%;
+    left: 250rpx;
+    position: absolute;
+    top: 0;
+    width: 0
+}
+
+.item-detail .stit {
+    color: #111;
+    font-size: 26rpx;
+    margin: 20rpx 0 10rpx
+}
+
+.item-detail .stit.first {
+    margin-top: 0
+}
+
+.item-detail .stitDesc {
+    color: #111;
+    font-size: 26rpx;
+    line-height: 1.4em;
+    margin-bottom: 15rpx
+}
+
+.item-detail.refund .desc {
+    line-height: 1.4em;
+    margin: 10rpx 0
+}
+
+.item-detail.refund .desc,.item-detail.refund .tableName {
+    color: #111;
+    font-size: 26rpx
+}
+
+.item-detail.refund .tableWrap {
+    border: .5px solid #e0e0e0;
+    border-radius: 8rpx;
+    font-size: 26rpx;
+    margin-top: 20rpx
+}
+
+.item-detail.refund .tableTit {
+    background: #f5f7fa;
+    font-weight: 500;
+    padding: 0
+}
+
+.item-detail.refund .tableTit,.item-detail.refund .tableWrap .tableRow {
+    align-items: center;
+    color: #111;
+    display: flex;
+    justify-content: space-between
+}
+
+.item-detail.refund .tableWrap .tableRow {
+    border-top: .5px solid #e0e0e0;
+    position: relative
+}
+
+.item-detail.refund .tableWrap .tableST {
+    box-sizing: border-box;
+    flex: none;
+    font-weight: 500;
+    padding: 20rpx;
+    width: 60%
+}
+
+.item-detail.refund .tableWrap .tableCont {
+    flex: 1;
+    line-height: 1.4em;
+    padding: 20rpx
+}
+
+.item-detail.refund .tableRow .line {
+    border-right: .5px solid #e0e0e0;
+    bottom: 0;
+    height: 100%;
+    left: 60%;
+    position: absolute;
+    top: 0;
+    width: 0
+}
+
+.item-detail .titTop {
+    margin-top: 50rpx
+}
+
+.daytripBoxPop .bottom-btn {
+    background: #fff;
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 30rpx;
+    position: absolute;
+    width: 100%
+}
+
+.daytripBoxPop .bottom-btn.iphone-placeholder {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.bottom-btn .btn {
+    align-items: center;
+    background: #39b767;
+    border-radius: 76rpx;
+    color: #fff;
+    display: flex;
+    font-size: 30rpx;
+    height: 76rpx;
+    justify-content: center;
+    width: 100%
+}
+
+.daytripBoxPop .swiperBox {
+    height: 40rpx;
+    width: 100%
+}
+
+.daytripBoxPop .swiperBox .swiperItem {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.daytripBoxPop .swiperBox .swiperItem .avatar-content {
+    align-items: center;
+    display: flex;
+    margin-right: 8rpx
+}
+
+.daytripBoxPop .swiperBox .swiperItem .avatar-content .avatar-img {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.daytripBoxPop .swiperBox .swiperItem .item-icon {
+    height: 32rpx;
+    margin-right: 8rpx;
+    width: 32rpx
+}
+
+.daytripBoxPop .swiperBox .swiperItem .item-txt {
+    color: #fff;
+    font-size: 28rpx;
+    font-weight: 500
+}

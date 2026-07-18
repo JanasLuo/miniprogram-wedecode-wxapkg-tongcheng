@@ -1,0 +1,536 @@
+page {
+    height: 100%
+}
+
+.contacts-add-page {
+    background: #efeff4;
+    box-sizing: border-box;
+    overflow-y: scroll;
+    padding-bottom: calc(10rpx + env(safe-area-inset-bottom));
+    position: relative
+}
+
+.toast__title {
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    padding-top: 40rpx
+}
+
+.toast__icon {
+    background: url("https://img1.40017.cn/touch/hb/c/wxapp/image/common/icon_action_detail_leasedline.png") no-repeat 50%;
+    background-size: 17px 17px;
+    display: inline-block;
+    height: 17px;
+    padding-left: 15px;
+    position: relative;
+    top: 3px;
+    width: 17px
+}
+
+.contacts-add-page .line {
+    box-sizing: border-box;
+    display: flex;
+    height: 50px;
+    line-height: 50px;
+    position: relative
+}
+
+.contacts-add-page wx-label {
+    color: #333;
+    display: block;
+    font-size: 14px;
+    position: relative;
+    white-space: nowrap;
+    width: 100px
+}
+
+.contacts-add-page wx-label.icon {
+    width: 100px
+}
+
+.contacts-add-page wx-label.icon wx-image {
+    flex: none;
+    height: 15px;
+    margin-left: 5px;
+    margin-top: 1px;
+    width: 9px
+}
+
+.contacts-add-page .add-picker {
+    -webkit-box-flex: 1;
+    display: block;
+    flex: 1;
+    height: 50px;
+    line-height: 50px;
+    text-align: left
+}
+
+.contacts-add-page .input,.contacts-add-page wx-radio-group {
+    -webkit-box-flex: 1;
+    border: none;
+    display: block;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px;
+    padding: 0 15px
+}
+
+.contacts-add-page .radio2 {
+    margin-left: 10px
+}
+
+.contacts-add-page .iconright {
+    display: block;
+    flex: 1;
+    padding-right: 15px;
+    position: relative;
+    text-align: left
+}
+
+.contacts-add-page .iconright::after {
+    background: url("https://img1.40017.cn/touch/hb/c/wxapp/image/common/arrow_list_common_right.png") no-repeat 50%;
+    background-size: 9px 15px;
+    content: "";
+    display: block;
+    height: 15px;
+    position: absolute;
+    right: 0;
+    top: 17.5px;
+    width: 9px
+}
+
+.country {
+    text-align: right
+}
+
+.contacts-add-page .placeholder {
+    color: #ccc;
+    font-size: 14px;
+    height: 44px;
+    line-height: 44px
+}
+
+.contacts-add-page .add-idtype {
+    color: #333;
+    display: block;
+    font-size: 15px;
+    text-align: center
+}
+
+.contacts-add-page .add-idtype wx-view {
+    color: #0dd66c;
+    display: block;
+    text-align: center;
+    width: 100%
+}
+
+.contacts-add-page .add-idtype wx-span {
+    background: url("https://img1.40017.cn/touch/hb/c/wxapp/image/common/iconbtn_addition_papers_common.png") no-repeat 50%;
+    background-size: 14px 14px;
+    display: inline-block;
+    height: 14px;
+    margin-right: 8px;
+    position: relative;
+    top: 2px;
+    width: 14px
+}
+
+.contacts-add-page .save {
+    background: #0dd66c;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 16px;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 40rpx 0;
+    text-align: center;
+    width: 100%
+}
+
+.contacts-add-page .agree-group {
+    align-items: center;
+    display: flex
+}
+
+.contacts-add-page .agree-shake {
+    animation: shake 1s ease-in-out
+}
+
+@keyframes shake {
+    from,to {
+        transform: translate3d(0,0,0)
+    }
+
+    10%,30%,50%,70%,90% {
+        transform: translate3d(-10px,0,0)
+    }
+
+    20%,40%,60%,80% {
+        transform: translate3d(10px,0,0)
+    }
+}
+
+.contacts-add-page .agree {
+    color: #666;
+    font-size: 12px
+}
+
+.contacts-add-page .iconright.icon {
+    padding-right: 59px
+}
+
+.contacts-add-page wx-input.icon {
+    padding-right: 0;
+    width: 100%
+}
+
+.contacts-add-page .delete {
+    background: url("https://img1.40017.cn/touch/hb/c/wxapp/image/common/iconbtn_delete_common.png") no-repeat 50%;
+    background-size: 20px 20px;
+    height: 50px;
+    margin-right: -15px;
+    width: 50px
+}
+
+.contacts-add-page .full-tips {
+    background: #fff;
+    overflow-y: auto;
+    padding-bottom: 121rpx;
+    position: relative;
+    width: 100%;
+    z-index: 11
+}
+
+.contacts-add-page .full-tips::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}
+
+.contacts-add-page .content {
+    overflow-y: scroll;
+    padding: 0 5%;
+    width: 90%
+}
+
+.contacts-add-page .tips-btm {
+    background: #fff url("https://img1.40017.cn/touch/hb/c/wxapp/image/common/btn_close_bounced_common.png") no-repeat 50%;
+    background-size: 40px 40px;
+    bottom: 0;
+    height: 121rpx;
+    position: fixed;
+    width: 100%
+}
+
+.contacts-add-page .tips-title {
+    color: #333;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px 0;
+    position: relative;
+    text-align: center
+}
+
+.contacts-add-page .tip-tip {
+    color: #999;
+    font-size: 11px;
+    line-height: 1;
+    padding-top: 15px
+}
+
+.contacts-add-page .tips-item {
+    color: #333;
+    font-size: 16px;
+    font-weight: 700;
+    padding-bottom: 15px;
+    padding-top: 15px
+}
+
+.contacts-add-page .info-item {
+    color: #666;
+    font-size: 14px;
+    line-height: 22px;
+    padding-left: 1.5em;
+    text-indent: -1.5em
+}
+
+.contacts-add-page .demo-tip-tip {
+    display: block;
+    font-size: 12px;
+    line-height: 15px
+}
+
+.contacts-add-page .demo-title {
+    color: #333;
+    font-size: 14px;
+    font-weight: 700;
+    padding-bottom: 15px;
+    padding-top: 15px
+}
+
+.contacts-add-page .demo-wrap {
+    padding-bottom: 15px;
+    padding-left: 22px;
+    padding-top: 15px;
+    position: relative
+}
+
+.contacts-add-page .demo-name {
+    color: #999;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700
+}
+
+.contacts-add-page .demo-title-en {
+    font-size: 14px;
+    line-height: 22px;
+    padding-left: 1.5em;
+    text-indent: -1.5em
+}
+
+.contacts-add-page .demo-text {
+    color: #333;
+    font-size: 16px;
+    font-weight: 700
+}
+
+.demo-content-en {
+    padding-left: 1.5em
+}
+
+.demo-content-entop {
+    margin-top: 15px
+}
+
+.demo-content-enbot {
+    margin-bottom: 15px
+}
+
+.contacts-add-page .example {
+    color: #333;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    padding-bottom: 8px;
+    padding-top: 15px;
+    width: 100%
+}
+
+.contact-form {
+    overflow: hidden;
+    padding: 20rpx
+}
+
+.toast {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 20rpx;
+    padding: 0 30rpx
+}
+
+.toast__myself {
+    align-items: center;
+    justify-content: space-between
+}
+
+.contacts-add-page .toast__delete {
+    color: #ff6255
+}
+
+.line__expire {
+    position: relative
+}
+
+.line__expire:after {
+    bottom: -30px;
+    color: #ccc;
+    content: "（选填）";
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%,0)
+}
+
+.contacts-add-page .relation {
+    box-sizing: border-box;
+    flex: 1;
+    height: 50px;
+    width: 100%
+}
+
+.contacts-add-page .relation_d {
+    color: #ccc
+}
+
+.contacts-add-page .line .cert_label {
+    align-items: center;
+    display: flex;
+    height: 50px
+}
+
+.cert_txt {
+    line-height: 1.2;
+    white-space: pre-wrap
+}
+
+.cert_txt_10 {
+    max-width: 5em
+}
+
+.cert_txt_7 {
+    max-width: 4em
+}
+
+.country_tips {
+    bottom: 5px;
+    color: red;
+    font-size: 10px;
+    left: 115px;
+    line-height: 1.2;
+    pointer-events: none;
+    position: absolute
+}
+
+.share_tips {
+    background: #d7d7d7;
+    color: #333;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    padding: 14rpx 20rpx 14rpx 30rpx
+}
+
+.tip_red {
+    color: red;
+    left: 15rpx;
+    position: absolute;
+    top: 14rpx
+}
+
+.ok_box {
+    padding-top: 120rpx;
+    text-align: center
+}
+
+.ok_p1 {
+    color: #000;
+    font-size: 36rpx;
+    font-weight: 600
+}
+
+.ok_p1,.ok_p2 {
+    line-height: 1;
+    margin-top: 30rpx
+}
+
+.ok_p2 {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.ok_block {
+    background: #fff;
+    border-radius: 20rpx;
+    color: #999;
+    font-size: 28rpx;
+    line-height: 1.4;
+    margin: 40rpx auto 0;
+    padding: 20rpx 30rpx;
+    position: relative;
+    text-align: left;
+    width: 610rpx
+}
+
+.ok_tips {
+    background: #47d470;
+    border-radius: 0 20rpx 0 20rpx;
+    color: #fff;
+    font-size: 20rpx;
+    line-height: 1;
+    padding: 10rpx 20rpx;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.ok_b_title {
+    color: #000;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 900;
+    padding: 16rpx 0
+}
+
+.ok_b_name {
+    margin-right: 30rpx;
+    max-width: 500rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.ok_b_li {
+    display: flex;
+    padding: 16rpx 0
+}
+
+.ok_li_left {
+    flex: none;
+    overflow: hidden;
+    padding-right: 20rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 200rpx
+}
+
+.ok_bottom {
+    background-color: #efeff4;
+    bottom: 0;
+    left: 0;
+    padding: 20rpx 0 80rpx;
+    position: fixed;
+    right: 0;
+    z-index: 10
+}
+
+.ok_bottom_0 {
+    opacity: 0;
+    position: relative;
+    z-index: 1
+}
+
+.safe_temp {
+    height: 0;
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom)
+}
+
+.to_home {
+    align-items: center;
+    color: #0dd66c;
+    display: flex;
+    font-size: 30rpx;
+    justify-content: center
+}
+
+.to_home_jian {
+    border-color: #0dd66c #0dd66c transparent transparent;
+    border-style: solid;
+    border-width: 1px;
+    height: 16rpx;
+    transform: rotate(45deg);
+    width: 16rpx
+}
+
+.btn_again {
+    background: #0dd66c;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 900;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 60rpx 20rpx 0
+}

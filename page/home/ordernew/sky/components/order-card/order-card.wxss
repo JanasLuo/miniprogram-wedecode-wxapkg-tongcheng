@@ -1,0 +1,341 @@
+@import "../../../page/home/ordernew/commonLibs/styles/special.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/normal/normal.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/english/english.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/start-end/start-end.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/multity/multity.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/reason-dialog/reason-dialog.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/tel-dialog/tel-dialog.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-card/template/ai-bar/ai-bar.wxss";
+
+@font-face {
+    font-family:myfont;src:url("https://file.40017.cn/touchweixinqq/actMall/font/SansMediumIKEA-medium.ttf")
+}
+
+wx-button {
+    border-color: transparent
+}
+
+wx-button,wx-button[size=mini] {
+    padding: 0
+}
+
+.order-card {
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    margin-bottom: 16rpx;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20rpx 20rpx 30rpx;
+    position: relative;
+    width: 710rpx
+}
+
+.order-card.canceled .gray {
+    color: #bbb!important
+}
+
+.order-card.canceled .gray.circle {
+    background-color: #b8b8b8!important
+}
+
+.icon-wrapper {
+    flex-shrink: 0;
+    margin-right: 10rpx;
+    width: 60rpx
+}
+
+.icon-wrapper .item-icon {
+    height: 60rpx;
+    position: relative;
+    top: -5rpx;
+    width: 100%
+}
+
+.order-card__main {
+    flex: 1;
+    overflow: hidden
+}
+
+.order-card__header {
+    display: flex;
+    height: 50rpx;
+    justify-content: space-between;
+    margin-bottom: 16rpx
+}
+
+.header-label {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: flex-start
+}
+
+.header-label .product-title {
+    color: #000;
+    font-size: 24rpx;
+    line-height: 28rpx
+}
+
+.header-label .activity-tag {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    margin-left: 20rpx
+}
+
+.header-label .activity-tag .tag-icon {
+    height: 32rpx
+}
+
+.header-status {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-size: 24rpx
+}
+
+.header-status .order-status {
+    line-height: 24rpx
+}
+
+.header-status .share {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: flex-end;
+    width: 50rpx
+}
+
+.header-status .share .share-icon {
+    height: 30rpx;
+    position: relative;
+    top: -1rpx;
+    width: 30rpx
+}
+
+.header-status .divider {
+    background-color: #d8d8d8;
+    height: 15rpx;
+    margin: 0 15rpx;
+    width: 2rpx
+}
+
+.header-status .delete-btn {
+    height: 24rpx;
+    width: 23rpx
+}
+
+.header-status .delete-btn .delete-icon {
+    display: block;
+    height: 100%;
+    position: relative;
+    top: -1rpx;
+    width: 100%
+}
+
+.order-card .delete-hot-area {
+    height: 66rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 66rpx;
+    z-index: 1
+}
+
+.order-card__price {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16rpx
+}
+
+.order-card__price .pay-count {
+    align-items: center;
+    color: #ff5346;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 400;
+    white-space: nowrap
+}
+
+.order-card__price .pay-count .count-icon {
+    height: 20rpx;
+    margin-right: 6rpx;
+    width: 21.82rpx
+}
+
+.order-card__price .pay-count .count-time {
+    font-weight: 600
+}
+
+.order-card__price .pay-price {
+    color: #000;
+    font-family: myfont,sans-serif;
+    font-size: 30rpx;
+    font-weight: 900;
+    line-height: 30rpx;
+    position: relative
+}
+
+.order-card__price .pay-price.red {
+    color: #ff5346
+}
+
+.order-card__price .pay-price .price-desc {
+    color: #666;
+    font-size: 20rpx;
+    position: absolute;
+    text-align: right;
+    top: 30rpx
+}
+
+.order-card__action {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15rpx
+}
+
+.order-card__action .more-wrapper {
+    align-items: center;
+    display: flex
+}
+
+.order-card__action .more-wrapper .more-wrapper-btn {
+    align-items: center;
+    background-color: #fff;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 50rpx;
+    justify-content: center;
+    padding: 0
+}
+
+.order-card__action .btns-wrapper {
+    display: flex
+}
+
+.order-card__action .btns-wrapper .action-btn {
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid hsla(0,0%,60%,.6);
+    border-radius: 8rpx;
+    color: #000;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 50rpx;
+    justify-content: center;
+    line-height: 24rpx;
+    margin-left: 16rpx;
+    overflow: visible!important;
+    padding: 0;
+    position: relative;
+    white-space: nowrap;
+    width: 130rpx
+}
+
+.order-card__action .btns-wrapper .action-btn.green {
+    border-color: rgba(16,192,107,.6);
+    color: #10c06b
+}
+
+.order-card__action .btns-wrapper .action-btn.red {
+    background-color: #ff5346;
+    border-color: #ff5346;
+    color: #fff
+}
+
+.order-card__action .btns-wrapper .action-btn .action-btn__label {
+    align-items: center;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    overflow: hidden;
+    width: 100%
+}
+
+.more-btns {
+    border: 1px solid hsla(0,0%,60%,.6);
+    border-radius: 8rpx;
+    flex-direction: column;
+    padding: 10rpx 20rpx;
+    position: fixed;
+    width: 150rpx;
+    z-index: 99
+}
+
+.more-btns,.more-btns .more-btn {
+    align-items: center;
+    background-color: #fff;
+    display: flex
+}
+
+.more-btns .more-btn {
+    color: #000;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 60rpx;
+    justify-content: center;
+    padding: 0;
+    width: 100%
+}
+
+.order-card__tip {
+    margin-top: 16rpx
+}
+
+.order-card__tip .tip-item {
+    align-items: center;
+    display: flex;
+    margin-bottom: 10rpx
+}
+
+.order-card__tip .tip-item:last-child {
+    margin-bottom: 0
+}
+
+.order-card__tip .tip-item .tip-icon {
+    height: 20rpx;
+    margin-right: 6rpx;
+    width: 20rpx
+}
+
+.order-card__tip .tip-item .tip-content {
+    color: #999;
+    font-size: 20rpx;
+    line-height: 24rpx
+}
+
+.btn_hongbaoimg {
+    height: 36rpx;
+    width: 75rpx
+}
+
+.btn_hongbaoimg,.btn_zaici {
+    position: absolute;
+    right: 0;
+    top: -20rpx;
+    z-index: 2
+}
+
+.btn_zaici {
+    height: 24rpx
+}
+
+.card-tap-active .desc-item,.card-tap-active .desc-text,.card-tap-active .multi-startend-title,.card-tap-active .multi-trip__title,.card-tap-active .title,.more-btns .more-btn-active,.order-card__action .action-btn-active .action-btn__label,.order-card__action .more-wrapper-btn-active {
+    opacity: .5
+}
+
+.header-label .activity-tag-active,.order-card .delete-hot-area-active {
+    opacity: 1
+}

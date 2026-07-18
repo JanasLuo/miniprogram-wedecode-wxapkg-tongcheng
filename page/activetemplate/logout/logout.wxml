@@ -1,0 +1,57 @@
+<import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+<template is="loadding" data="{{loadingShow:loadingShow}}"></template>
+<view hidden="{{loadingShow}}">
+    <view class="logout">
+        <block wx:if="{{firstpage}}">
+            <view class="logotip">
+                <image class="logoimg" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/icon_yellow.png"></image>
+            </view>
+            <view class="title1">同程旅行将对以下信息进行审核</view>
+            <view class="content">
+                <view class="h1">注销后，您将放弃以下权益:</view>
+                <view>1、您的所有交易记录将被清空，请确保所有交易已完结</view>
+                <view>2、账户注销后因历史交易可能产生的退改等资金权益将视作自动放弃</view>
+                <view>3、您的身份信息、账户信息、里程、优惠券、礼品卡、钱包等权益将被清空且无法恢复</view>
+                <view class="h1 mt20">注销，您需要满足以下条件:</view>
+                <view>1、所有订单已完结</view>
+                <view class="sub-tip mt20">温馨提示：我们将在15个工作日内为您完成账号注销，若有问题可致电4007777777转7咨询</view>
+            </view>
+            <view bindtap="nexttap" class="nextbtn">下一步</view>
+        </block>
+        <block wx:if="{{failpage}}">
+            <view class="logotip">
+                <image class="logoimg" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/icon_red.png"></image>
+            </view>
+            <view class="title1">账号注销失败</view>
+            <view class="content">{{errmsg}}</view>
+            <view bindtap="returnbtn" class="nextbtn">返回</view>
+        </block>
+        <block wx:if="{{lastpage}}">
+            <view class="logotip">
+                <image class="logoimg" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/gou.png"></image>
+            </view>
+            <view class="title1">账号注销完成</view>
+            <view bindtap="backbtn" class="nextbtn">返回</view>
+        </block>
+        <block wx:if="{{successpage}}">
+            <view class="title">当前账户包含以下权益和资产</view>
+            <view class="table">
+                <view class="table-title flex">
+                    <view>权益和资产</view>
+                    <view>明细</view>
+                </view>
+                <view class="table-dd flex" wx:for="{{itemList}}" wx:key="index">
+                    <view>{{item.name}}</view>
+                    <view>{{item.desc}}</view>
+                </view>
+            </view>
+            <view class="title">账户注销后，将会导致以下后果</view>
+            <view class="res">
+                <view class="res-p" wx:for="{{resP}}" wx:key="index">{{item}}</view>
+            </view>
+            <view class="restip">
+                <text>*</text>申请注销账户，表示您自愿放弃平台的账户资产，并同意承担以上后果</view>
+            <view bindtap="makePhone" class="phone flex">继续注销</view>
+        </block>
+    </view>
+</view>

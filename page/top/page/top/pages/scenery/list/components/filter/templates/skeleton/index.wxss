@@ -1,0 +1,14 @@
+.filter-skeleton {
+    overflow: hidden;
+    padding-left: 20rpx;
+    width: 100%
+}
+
+.filter-skeleton-item {
+    background-color: #f7f8fb;
+    border-radius: 10rpx;
+    flex-shrink: 0;
+    height: 60rpx;
+    margin-right: 10rpx;
+    width: 158rpx
+}

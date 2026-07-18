@@ -1,0 +1,20 @@
+<template name="popfcZnbt">
+    <sis-popup catch:close="closePopup" compatiblePosition="fixed" overlay="true" position="bottom" show="{{showPopup}}" transitionStyle="background: linear-gradient(180deg, rgba(255, 255, 255, 0) 70%, #fff 70%)" zIndex="{{popupzIndex}}">
+        <view class="ad-popfc-znbt-title" wx:if="{{adItems[0].TITLE}}">
+            <view class="ad-popfc-znbt-title-text">{{adItems[0].TITLE}}</view>
+        </view>
+        <view class="ad-popfc-znbt-content">
+            <view class="ad-popfc-znbt-price">
+                <view class="ad-popfc-znbt-yen">¥</view>{{adItems[0].AMOUNT}}<view class="ad-popfc-znbt-tip" wx:if="{{adItems[0].TIP}}">{{adItems[0].TIP}}</view>
+            </view>
+            <view class="ad-popfc-znbt-tag">{{adItems[0].TAG}}</view>
+            <view class="ad-popfc-znbt-text1">{{adItems[0].TEXT1}}</view>
+            <view catch:tap="onAction" class="ad-popfc-znbt-button" data-actions="{{adItems[0]._actions}}" data-index="0">{{adItems[0].BUTTON}}</view>
+            <view class="ad-popfc-znbt-text2">{{adItems[0].TEXT2}}</view>
+            <view catch:tap="closePopup" class="ad-popfc-znbt-close">
+                <sis-icon extendStyle="font-size: 32rpx;color: #B2B2B2;" name="close"></sis-icon>
+            </view>
+        </view>
+        <view class="ad-popfc-znbt-footer-space"></view>
+    </sis-popup>
+</template>

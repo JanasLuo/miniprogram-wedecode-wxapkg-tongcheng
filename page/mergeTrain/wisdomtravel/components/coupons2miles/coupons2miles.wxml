@@ -1,0 +1,54 @@
+<popMask id="coupons2miles" wx:if="{{coupon2MilesAB==='A'}}">
+    <view slot="head">
+        <view class="title">
+            <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/hx-c2m-title-250609.png"></image>
+        </view>
+        <view class="tips">
+            <view class="tips-bg">
+                <view class="tips-title">
+                    <text>本单里程最高可</text>
+                    <text class="highlight">抵¥{{limitExecMilesToDiscount}}</text>
+                    <text class="split" wx:if="{{limitExecMiles>hxTotalUserMiles}}">｜</text>
+                    <text class="highlight" wx:if="{{limitExecMiles>hxTotalUserMiles}}">还差{{limitExecMiles-hxTotalUserMiles}}里程</text>
+                </view>
+                <view class="tips-labels">
+                    <view class="tips-label" wx:if="{{hxTotalUserMiles>0}}">已有{{hxTotalUserMiles}}里程</view>
+                    <view class="tips-label">1元兑换{{couponsToMilesRules.mileageRatios}}里程</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="list">
+        <view class="item" wx:if="{{item.originDiscountMiles}}" wx:for="{{voucherListForExec}}" wx:key="index">
+            <view class="item-content">
+                <view class="item-content_bg">
+                    <view class="item-price">
+                        <text class="item-price_prefix">¥</text>
+                        <text class="item-price_num">{{item.price}}</text>
+                    </view>
+                    <view class="item-msg">
+                        <view class="item-name">{{item.typeName}}</view>
+                        <view class="item-tip">当前不满足最低消费金额</view>
+                        <view class="item-date">有效期至{{item.validityPeriod}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="item-discount">
+                <view class="item-discount_bg">
+                    <view class="item-discount_msg">
+                        <text>可兑换{{item.originDiscountMiles}}里程(价值{{item.originDiscountNum}}元)</text>
+                    </view>
+                    <view catchtap="toExec" class="item-discount_btn" data-coupon="{{item}}">
+                        <text>立即兑换</text>
+                        <image class="item-discount_btn_img" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/hx-c2m-item-btn-icon-250609.png"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view slot="foot">
+        <view class="btn-container">
+            <view bind:tap="hide" class="btn">确定</view>
+        </view>
+    </view>
+</popMask>

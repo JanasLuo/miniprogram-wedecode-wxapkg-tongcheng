@@ -1,0 +1,227 @@
+@import "../../../../page/top/styles/font.wxss";
+
+.price-calendar-content {
+    position: relative;
+    width: 100%
+}
+
+.price-calendar-scroll {
+    box-sizing: border-box;
+    display: flex;
+    height: 167rpx;
+    overflow-y: hidden;
+    width: 100%
+}
+
+.price-calendar-item {
+    background-color: #f7f8fb;
+    border: 0 solid #e9ebee;
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    height: 140rpx;
+    margin-right: 10rpx;
+    margin-top: 25rpx;
+    position: relative;
+    width: 120rpx
+}
+
+.price-calendar-item::after {
+    border-color: #e9ebee;
+    border-radius: 24rpx;
+    border-style: inherit;
+    border-width: 3rpx!important;
+    box-sizing: border-box!important;
+    content: "";
+    height: 200%!important;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5)!important;
+    transform-origin: 0 0;
+    width: 200%!important
+}
+
+.price-calendar-item:first-of-type {
+    margin-left: 30rpx
+}
+
+.price-calendar-item:last-of-type {
+    margin-right: 0
+}
+
+.price-clalendar-item-content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 120rpx
+}
+
+.price-calendar-precast-icon {
+    background: #ff6b22;
+    border-radius: 16rpx 16rpx 16rpx 0;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 30rpx;
+    left: -1.5rpx;
+    line-height: 30rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    top: -17rpx;
+    z-index: 1
+}
+
+.price-calendar-item.price-calender-selected {
+    background: #f3fcf7
+}
+
+.price-calendar-item.price-calender-selected::after {
+    border-color: #47be96;
+    border-radius: 24rpx;
+    border-style: inherit;
+    border-width: 3rpx!important;
+    box-sizing: border-box!important;
+    content: "";
+    height: 200%!important;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5)!important;
+    transform-origin: 0 0;
+    width: 200%!important
+}
+
+.price-calendar-item.price-calender-selected .price-calender-date {
+    color: #00b075
+}
+
+.price-calender-uncertain {
+    color: #ff512e;
+    font-size: 22rpx;
+    line-height: 26rpx
+}
+
+.price-calender-price {
+    align-items: flex-end;
+    color: #f30;
+    display: flex;
+    font-size: 26rpx;
+    font-weight: 500;
+    justify-content: flex-start;
+    line-height: 1
+}
+
+.price-calender-date-tips {
+    color: #f30;
+    font-size: 22rpx;
+    line-height: 24rpx
+}
+
+.price-calendar-item.disabled,.price-calendar-item.disabled .price-calender-date,.price-calendar-item.disabled .price-calender-date-tips,.price-calendar-item.disabled .price-calender-price {
+    color: hsla(0,0%,7%,.3)
+}
+
+.price-calender-date {
+    color: #111;
+    font-size: 26rpx;
+    line-height: 1
+}
+
+.price-calender-price-pre {
+    left: -4rpx;
+    margin-right: -8rpx;
+    position: relative
+}
+
+.price-calender-price-after {
+    font-size: 20rpx;
+    position: relative;
+    top: -2rpx
+}
+
+.price-calender-price.middle,.price-calender-price.middle .price-calender-price-pre {
+    font-size: 24rpx
+}
+
+.price-calender-price.small {
+    font-size: 22rpx
+}
+
+.price-calender-price.mini {
+    font-size: 20rpx
+}
+
+.price-calender-price.mini .price-calender-price-after {
+    font-size: 16rpx;
+    position: relative;
+    top: -1rpx
+}
+
+.more-date {
+    bottom: 2rpx;
+    position: absolute;
+    right: 0;
+    width: 128rpx
+}
+
+.more-date-content {
+    align-items: center;
+    background-color: #fff;
+    box-sizing: border-box;
+    display: flex;
+    height: 140rpx;
+    justify-content: center;
+    position: relative
+}
+
+.more-date-text {
+    color: #111;
+    font-size: 26rpx;
+    line-height: 1;
+    width: 54rpx;
+    word-break: break-all
+}
+
+.more-date-icon {
+    height: 18rpx;
+    padding-right: 6rpx;
+    width: 10rpx
+}
+
+.more-date-low {
+    left: 0;
+    position: absolute;
+    top: 8rpx;
+    width: 100%
+}
+
+.more-date-low,.more-date-low-content {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.more-date-low-content {
+    background: #ff6b22;
+    border-radius: 16rpx 16rpx 16rpx 0;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 20rpx;
+    height: 30rpx;
+    letter-spacing: 0;
+    line-height: 30rpx;
+    padding: 0 8rpx;
+    width: fit-content
+}
+
+.more-date-low-currency {
+    margin: 0 -3rpx
+}

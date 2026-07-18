@@ -1,0 +1,102 @@
+function hasSkin(n) {
+  return (n ? 1 : 0)
+};
+
+function skinField(n, e) {
+  return (n && n[((nt_0 = (e), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] ? n[((nt_1 = (e), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))] : "")
+};
+
+function skinBgImage(n, e, a) {
+  var i = skinField(n, e);
+  return (i ? "background: url(" + i + ") center top no-repeat; background-size: 100% auto; background-color: " + a + ";" : "")
+};
+
+function linearGradient(n, e, a) {
+  return ("background: linear-gradient(" + n + ", " + e + " 0%, " + a + " 50%, " + e + " 100%);")
+};
+
+function searchGradient(n, e) {
+  return ("background: linear-gradient(270deg, " + n + " 0%, " + e + " 50%, " + n + " 100%) !important;")
+};
+
+function skinIndexHead(n, e) {
+  return (e ? "" : skinBgImage(n, "bgIndexHead", "#EDF0F5"))
+};
+
+function skinTabBarBg(n) {
+  return (skinBgImage(n, "bgHomeBottomtab", "#fff"))
+};
+
+function skinMyHead(n) {
+  return (skinBgImage(n, "bgMytcHead", "#EDF0F5"))
+};
+
+function skinIndexColor(n, e, a) {
+  var i = skinField(n, "homeTopNavBarColor");
+  return (i ? a ? i : "transparent" : e)
+};
+
+function skinMyColor(n, e) {
+  var a = skinField(n, "myTopNavBarColor");
+  return (a && "transparent" !== e ? a : e)
+};
+
+function skinTabGradient(n) {
+  var e = skinField(n, "firstTabGradientLeftRight");
+  var a = skinField(n, "firstTabGradientCenter");
+  return (e && a ? linearGradient("270deg", e, a) : "")
+};
+
+function skinTabFoldGradient(n) {
+  var e = skinField(n, "homeFirstTabTopNavBarColor");
+  return (e ? "background: linear-gradient(180deg, " + e + " 0%, #FFFFFF 98%);" : "")
+};
+
+function skinTabBg(n) {
+  var e = skinField(n, "bgFirstTabSelected");
+  return (e ? "background-image: url(" + e + ");" : "")
+};
+
+function skinSearch(n) {
+  var e = skinField(n, "queryBtnGradientLeftRight");
+  var a = skinField(n, "queryBtnGradientCenter");
+  var i = skinField(n, "queryBtnShadowColor");
+  return (e && a && i ? searchGradient(e, a) + "box-shadow: 0px 12rpx 20rpx 0px " + i + ";" : "")
+};
+
+function skinTabBarText(n) {
+  var e = skinField(n, "bottomTabTextColor");
+  return (e ? "color: " + e + ";" : "")
+};
+
+function skinTabBarImg(n, e, a) {
+  var i = e && tabIconMap[((nt_2 = (e.pagePath), null == nt_2 ? undefined : 'number' === typeof nt_2 ? nt_2 : "" + nt_2))];
+  return (n && i && n[((nt_3 = (i[(0)]), null == nt_3 ? undefined : 'number' === typeof nt_3 ? nt_3 : "" + nt_3))] && n[((nt_5 = (i[(1)]), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))] ? a ? n[((nt_7 = (i[(1)]), null == nt_7 ? undefined : 'number' === typeof nt_7 ? nt_7 : "" + nt_7))] : n[((nt_9 = (i[(0)]), null == nt_9 ? undefined : 'number' === typeof nt_9 ? nt_9 : "" + nt_9))] : a ? e.selectedIconPath : e.iconPath)
+};
+
+function skinImageList(n) {
+  return (n ? skinImageFields : [])
+};
+var tabIconMap = ({
+  "/page/home/index/index": ["iconHomeTab1Normal", "iconHomeTab1Selected"],
+  "/page/home/destination/destination": ["iconHomeTab2Normal", "iconHomeTab2Selected"],
+  "/page/home/order/order": ["iconHomeTab3Normal", "iconHomeTab3Selected"],
+  "/page/home/myinfonew/myinfonew": ["iconHomeTab4Normal", "iconHomeTab4Selected"],
+});
+var skinImageFields = ["bgFirstTabSelected", "bgHomeBottomtab", "bgIndexHead", "bgMytcHead", "iconHomeTab1Normal", "iconHomeTab1Selected", "iconHomeTab2Normal", "iconHomeTab2Selected", "iconHomeTab3Normal", "iconHomeTab3Selected", "iconHomeTab4Normal", "iconHomeTab4Selected"];
+module.exports = ({
+  hasSkin: hasSkin,
+  skinField: skinField,
+  skinIndexHead: skinIndexHead,
+  skinIndexColor: skinIndexColor,
+  skinTabGradient: skinTabGradient,
+  skinSearch: skinSearch,
+  skinTabBarBg: skinTabBarBg,
+  skinTabBarText: skinTabBarText,
+  skinTabBarImg: skinTabBarImg,
+  skinImageList: skinImageList,
+  skinMyHead: skinMyHead,
+  skinMyColor: skinMyColor,
+  skinTabFoldGradient: skinTabFoldGradient,
+  skinTabBg: skinTabBg,
+});

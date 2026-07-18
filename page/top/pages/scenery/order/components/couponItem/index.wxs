@@ -1,0 +1,5 @@
+var priceFontSize = (function(r) {
+  var e = r ? r.toString().length : 0;
+  return (4 > e ? "60rpx" : 5 > e ? "54rpx" : 6 > e ? "46rpx" : "40rpx")
+});
+module.exports.priceFontSize = priceFontSize;

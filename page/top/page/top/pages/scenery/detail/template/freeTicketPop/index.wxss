@@ -1,0 +1,17 @@
+.freeTicket .info-view {
+    padding: 0 30rpx
+}
+
+.freeTicket .info {
+    color: #111;
+    font-size: 26rpx;
+    padding-bottom: 30rpx
+}
+
+.freeTicket .info .stitle {
+    font-weight: 500
+}
+
+.freeTicket .info .desc {
+    padding-top: 10rpx
+}

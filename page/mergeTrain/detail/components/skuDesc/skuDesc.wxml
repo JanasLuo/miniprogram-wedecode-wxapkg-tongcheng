@@ -1,0 +1,142 @@
+<popMask id="explainMask">
+    <view class="detail">
+        <block wx:if="{{displayAsIMGText}}">
+            <view class="voucher-header" style="background: #FFFFFF url(\"{{configTextList.headerImgUrls}}\") no-repeat;background-size: 100% 100%" wx:if="{{configTextList.headerImgUrls}}"></view>
+            <view class="aux-check thin-border-bottom">
+                <view class="main left">{{configTextList.salePointSummary}}</view>
+                <view class="main right" wx:if="{{extendInfo.salePrice}}">
+                    <text class="price">¥{{extendInfo.salePrice}}</text>
+                    <text>/{{extendInfo.unit||'份'}}</text>
+                </view>
+            </view>
+            <view class="aux-detail">
+                <view class="aux-section" wx:if="{{configTextList.serviceFlow}}">
+                    <view class="section-title">使用流程</view>
+                    <image class="serviceFlow-img" mode="widthFix" src="{{configTextList.serviceFlow}}"></image>
+                </view>
+                <view class="aux-section" wx:if="{{configTextList.useIntroduction}}">
+                    <view class="section-title">活动规则</view>
+                    <rich-text class="section-content" nodes="{{configTextList.useIntroduction||''}}"></rich-text>
+                </view>
+                <view class="aux-section" wx:if="{{configTextList.otherServiceTerms}}">
+                    <view class="section-title">退改规则</view>
+                    <rich-text class="section-content" nodes="{{configTextList.otherServiceTerms||''}}"></rich-text>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{extendInfo.compensateNotice}}">
+            <rich-text class="sku-info" nodes="{{extendInfo.compensateNotice}}"></rich-text>
+            <view wx:if="{{extendInfo.compensateNoticeUrl}}">
+                <convertHtml html="{{extendInfo.compensateNoticeUrl}}"></convertHtml>
+            </view>
+            <rich-text class="sku-info" nodes="{{desc}}" wx:if="{{desc}}"></rich-text>
+        </block>
+        <block wx:elif="{{type==1}}">
+            <block wx:if="{{insList&&insList.length>0}}">
+                <view class="flex-box tg" wx:for="{{insList}}">
+                    <view class="name">{{item.PassengerName}}</view>
+                    <view class="status">{{item.OrderFlag}}</view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="h2">{{info[0]}}</view>
+                <view class="table-container thin-border-top">
+                    <view class="table thin-border-left">
+                        <view class="row thin-border-bottom">
+                            <view class="col th thin-border-right b">{{info[1]}}</view>
+                        </view>
+                        <view class="row thin-border-bottom">
+                            <view class="col col1 thin-border-right b">{{info[2]}}</view>
+                            <view class="col col2 thin-border-right b">{{info[3]}}</view>
+                            <view class="col col3 thin-border-right b">{{info[4]}}</view>
+                        </view>
+                        <view class="row thin-border-bottom">
+                            <view class="col col1 thin-border-right">{{info[5]}}</view>
+                            <view class="col col2 thin-border-right">{{info[6]}}</view>
+                            <view class="col col3 thin-border-right">{{info[7]}}</view>
+                        </view>
+                        <view class="row thin-border-bottom">
+                            <view class="col col1 thin-border-right">{{info[8]}}</view>
+                            <view class="col col2 thin-border-right">{{info[9]}}</view>
+                            <view class="col col3 thin-border-right">{{info[10]}}</view>
+                        </view>
+                        <view class="row thin-border-bottom">
+                            <view class="col col1 thin-border-right">{{info[11]}}</view>
+                            <view class="col col2 thin-border-right">{{info[12]}}</view>
+                            <view class="col col3 thin-border-right">{{info[13]}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="h2">{{info[14]}}</view>
+                <view class="p">{{info[15]}}<rich-text class="sku-info" nodes="{{desc}}"></rich-text>
+                </view>
+            </block>
+        </block>
+        <block wx:elif="{{type==3}}">
+            <block wx:if="{{insList&&insList.length>0}}">
+                <view class="flex-box tg" wx:for="{{insList}}">
+                    <view class="name">{{item.PassengerName}}</view>
+                    <view class="status">{{item.OrderFlag}}</view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="h2 h2-n">{{info[0]}}</view>
+                <view class="h2">{{info[1]}}</view>
+                <view class="h2">{{info[2]}}</view>
+                <view class="table-container thin-border-top">
+                    <view class="table thin-border-left" wx:for="{{info[3]}}">
+                        <view class="row thin-border-bottom">
+                            <view class="col col1 thin-border-right b">{{item[0]}}</view>
+                            <view class="col col2 thin-border-right b">{{item[1]}}</view>
+                            <view class="col col3 thin-border-right b">{{item[2]}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="h2">{{info[4]}}</view>
+                <view class="h2">{{info[5]}}</view>
+                <view class="h2">{{info[6]}}</view>
+                <view class="h2">{{info[7]}}</view>
+                <view class="p">
+                    <rich-text class="sku-info" nodes="{{desc}}"></rich-text>
+                </view>
+            </block>
+        </block>
+        <rich-text class="sku-info" nodes="{{extendInfo.insuranceIntroduce}}" wx:elif="{{spuCode=='9011_33'}}"></rich-text>
+        <block wx:elif="{{insuranceIntroduce}}">
+            <view class="n-h2 h2-n" wx:if="{{insuranceIntroduce.refundRuleDes}}">{{insuranceIntroduce.refundRuleDes}}</view>
+            <block wx:if="{{insuranceIntroduce.compensationDes}}"></block>
+            <template is="insuranceIntroduce" data="{{insuranceIntroduce:insuranceIntroduce}}" wx:if="{{insuranceType==3}}"></template>
+            <view class="table-container" wx:if="{{insuranceIntroduce.refundTitle||insuranceIntroduce.refundTable.length}}">
+                <view class="table thin-border-left">
+                    <view class="row thin-border-bottom" wx:if="{{insuranceIntroduce.refundTitle}}">
+                        <view class="col th thin-border-right b">{{insuranceIntroduce.refundTitle}}</view>
+                    </view>
+                    <view class="row thin-border-bottom" wx:if="{{insuranceIntroduce.refundTable}}" wx:for="{{insuranceIntroduce.refundTable}}">
+                        <view class="col col{{it+1}} thin-border-right {{index==0?'b':''}}" wx:for="{{item}}" wx:for-index="it" wx:for-item="ite">{{ite}}</view>
+                    </view>
+                </view>
+            </view>
+            <template is="insuranceIntroduce" data="{{insuranceIntroduce:insuranceIntroduce}}" wx:if="{{insuranceType!=3}}"></template>
+            <view class="n-view-inline" wx:if="{{insuranceIntroduce&&insuranceIntroduce.copyList}}" wx:for="{{insuranceIntroduce.copyList}}">
+                <view>{{item.content}}</view>
+                <view bindtap="jump" data-src="{{item.urlInfo.url}}" style="color: #7585C0">{{item.urlInfo.text}}</view>
+            </view>
+            <block wx:if="{{extendInfo.copyList&&extendInfo.copyList.length&&false}}">
+                <block wx:for="{{extendInfo.copyList}}">
+                    <view class="n-h2 h2-n">{{item.title}}</view>
+                    <view class="n-container">
+                        <view class="n-table">{{item.content}}</view>
+                    </view>
+                </block>
+            </block>
+            <rich-text class="sku-info" nodes="{{desc}}"></rich-text>
+        </block>
+        <rich-text class="sku-info" nodes="{{desc}}" wx:else></rich-text>
+    </view>
+</popMask>
+<template name="insuranceIntroduce">
+    <block wx:if="{{insuranceIntroduce.liabilityExemptTitle&&insuranceIntroduce.liabilityExemptDes}}">
+        <view class="h2">{{insuranceIntroduce.liabilityExemptTitle}}</view>
+        <rich-text class="n-view" nodes="{{insuranceIntroduce.liabilityExemptDes}}"></rich-text>
+    </block>
+</template>

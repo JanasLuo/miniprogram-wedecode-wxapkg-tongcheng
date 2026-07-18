@@ -1,0 +1,79 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.sell-good-detail-box {
+    background: #fff
+}
+
+.sell-good-detail-title {
+    line-height: 1;
+    margin-bottom: 32rpx;
+    position: relative
+}
+
+.sell-good-detail-title .detail-title {
+    color: #333;
+    display: inline-block;
+    font-size: 28rpx;
+    font-weight: 600;
+    position: relative
+}
+
+.detail-title::after,.detail-title::before {
+    background: linear-gradient(270deg,hsla(0,0%,93%,0),#d8d8d8);
+    border-radius: 3rpx;
+    content: "";
+    display: block;
+    height: 4rpx;
+    position: absolute;
+    top: 50%;
+    width: 64rpx
+}
+
+.detail-title::before {
+    left: -80rpx;
+    transform: rotate(180deg) translateY(-50%)
+}
+
+.detail-title::after {
+    right: -80rpx;
+    transform: translateY(-50%)
+}
+
+.detail-title-more {
+    color: #666;
+    font-size: 22rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.detail-title-more .new-right-arrow {
+    background: url(https://file.40017.cn/trainwechat/product/miniapp/common/arrow-right.png) 50% no-repeat;
+    background-size: 100% 100%;
+    height: 18rpx;
+    margin-left: 8rpx;
+    width: 18rpx
+}
+
+.sell-good-detail-pic {
+    margin-bottom: 24rpx
+}
+
+.sell-good-detail-content,.tip-text {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 38rpx
+}
+
+.sell-good-detail-content {
+    text-align: center
+}
+
+.tip-text {
+    margin-bottom: 60rpx
+}
+
+.bottom-text {
+    text-align: left
+}

@@ -1,0 +1,17 @@
+<view class="iv-layer" wx:if="{{showSelf}}">
+    <view class="iv-main">
+        <view class="ivm-top {{verifyStatus==-1?'dhy':'wtg'}}">
+            <view class="ivm-title">{{verifyStatus==-1?'账号待核验':'账号核验未通过'}}</view>
+            <view class="ivm-sub">该账号可登录，但无法购票</view>
+        </view>
+        <view class="ivm-content">
+            <block wx:if="{{verifyStatus==-1}}">
+                <view class="ivmc-item">12306将在<text class="worn">注册后24小时</text>对您的身份信息进行核验，通过后即可购票。</view>
+                <view class="ivmc-item">若<text class="worn">超过24小时</text>未核验，请携带身份证原件到车站窗口办理核验。</view>
+            </block>
+            <view class="ivmc-item" wx:elif="{{verifyStatus==-2}}">您的账号身份信息有误，可携带身份证原件到<text class="worn">车站窗口办理核验</text>。</view>
+            <view class="ivmc-item" wx:if="{{showNoLogin}}">您可通过<text class="worn">免登录通道</text>完成购票。</view>
+        </view>
+        <view bindtap="close" class="ivm-bottom thin-border-all">知道了</view>
+    </view>
+</view>

@@ -1,0 +1,21 @@
+<author id="__PrivacyAuthorization"></author>
+<view class="id-identification {{show?'show':''}}">
+    <cover-image bindtap="handleBack" class="icon-back" src="https://m.elongstatic.com/id-identity/icon_back@2x.png" wx:if="{{back}}"></cover-image>
+    <view class="camera-wrap">
+        <camera binderror="handleCameraError" bindinitdone="handleCameraDone" class="camera" devicePosition="back" flash="{{flash}}" frameSize="medium" wx:if="{{show}}">
+            <cover-view class="cover-view" wx:if="{{showCameraArea}}">
+                <cover-view class="image-wrap" style="transform: scale({{scale}}) rotate(90deg)">
+                    <cover-image src="https://m.elongstatic.com/id-identity/pic_idcard_new@2x.png"></cover-image>
+                </cover-view>
+            </cover-view>
+        </camera>
+    </view>
+    <view class="toolbar" wx:if="{{showCameraArea}}">
+        <view bindtap="changeFlash" class="btn flash"></view>
+        <view bindtap="takePhone" class="btn confirm"></view>
+        <view bindtap="chooseImage" class="btn photo"></view>
+    </view>
+    <view style="position: fixed; top: -100000rpx; left: -100000rpx">
+        <canvas canvasId="my-canvas" id="my-canvas" style="width: {{canvasWidth}}px; height: {{canvasHeight}}px"></canvas>
+    </view>
+</view>

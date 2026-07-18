@@ -1,0 +1,271 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/common.wxss";
+
+@import "../../../page/traincommon/style/common.wxss";
+
+.train-wrap {
+    padding-top: 34rpx
+}
+
+.segment-d {
+    align-items: center
+}
+
+.segment-d .buy-more-wrap {
+    color: #999;
+    flex: 1;
+    font-size: 20rpx;
+    margin: 0 16rpx;
+    min-width: 79rpx!important;
+    position: relative;
+    text-align: center
+}
+
+.segment-d .place1 {
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    max-width: 166rpx;
+    position: relative
+}
+
+.segment-d .place1 .time {
+    font-size: 44rpx;
+    font-weight: 600;
+    height: 44rpx;
+    line-height: 44rpx
+}
+
+.segment-d .place1 .port {
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 26rpx;
+    padding-top: 8rpx
+}
+
+.line-wrap2 .stop::after {
+    border: 1px solid #ccc;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    content: " ";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    -webkit-transform: scale(.5);
+    transform-origin: 0 0;
+    -webkit-transform-origin: 0 0;
+    width: 200%
+}
+
+.segment-d .place1 .cross-day {
+    font-size: 18rpx;
+    position: absolute;
+    right: 0;
+    top: -24rpx
+}
+
+.center-dash-line {
+    border-bottom: 4rpx dashed #e6e6e6;
+    top: 50%;
+    width: 79rpx
+}
+
+.center-dash-line,.line-wrap2 .taketime2 {
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%)
+}
+
+.line-wrap2 .taketime2 {
+    color: #999;
+    font-size: 20rpx;
+    height: 28rpx;
+    line-height: 28rpx;
+    text-align: center;
+    top: -28rpx;
+    white-space: nowrap
+}
+
+.line-wrap2 .trainNo2 {
+    bottom: -28rpx;
+    color: #999;
+    font-size: 20rpx;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 2
+}
+
+.line-top {
+    top: 0!important
+}
+
+.line-bottom {
+    bottom: 0!important
+}
+
+.line-wrap2 {
+    align-items: center;
+    background: url(//file.40017.cn/wisdomtravel/hxmix/transfer_line.png) no-repeat 50%;
+    background-size: 158rpx 9rpx;
+    color: #999;
+    display: flex;
+    flex: 2;
+    height: 90rpx;
+    justify-content: center;
+    margin: 0 20rpx;
+    width: 178rpx
+}
+
+.line-wrap2,.line-wrap2 .stop {
+    font-size: 20rpx;
+    position: relative
+}
+
+.line-wrap2 .stop {
+    background: #fff;
+    color: #2f4b66;
+    padding: 2rpx 4rpx
+}
+
+.line-wrap2 .stop.hidden-stop {
+    z-index: -1
+}
+
+.line-wrap2 .stop .stop-text {
+    color: #5680e9;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 28rpx;
+    line-height: 27rpx;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    z-index: 1
+}
+
+.buy-more-text {
+    margin-bottom: 48rpx
+}
+
+.segment-d .place1 .time.more-time {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 600
+}
+
+.segment-d .place1 .more-port {
+    color: #999
+}
+
+.cross-day {
+    white-space: nowrap
+}
+
+.bottom-text {
+    background: #fafafa;
+    border-radius: 12rpx;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 36rpx;
+    margin-top: 26rpx;
+    padding: 20rpx 24rpx;
+    position: relative;
+    text-align: center
+}
+
+.bottom-text::before {
+    background: #fafafa;
+    border-radius: 5rpx;
+    content: "";
+    height: 28rpx;
+    position: absolute;
+    top: -12rpx;
+    transform: rotate(45deg);
+    width: 28rpx
+}
+
+.front::before {
+    left: 137rpx
+}
+
+.back::before {
+    right: 137rpx
+}
+
+.more-place-box {
+    flex: 0 0 90rpx!important;
+    width: 90rpx!important
+}
+
+.stop-city {
+    color: #666;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 28rpx;
+    line-height: 27rpx;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    z-index: 20
+}
+
+.id-card2 {
+    background: url(//file.40017.cn/wisdomtravel/hxmix/tranfer_idcard.png) no-repeat 50%/contain;
+    display: inline-block;
+    height: 24rpx;
+    margin-left: 4rpx;
+    width: 24rpx;
+    z-index: 100
+}
+
+.id-card2.active::before {
+    border: 5px solid transparent;
+    border-bottom-color: #333;
+    content: "";
+    height: 0;
+    left: 50%;
+    margin-left: -5px;
+    position: absolute;
+    top: 7px;
+    width: 0;
+    z-index: 2
+}
+
+.id-card2.active::after {
+    background: #333;
+    border: 3px;
+    border-radius: 3px;
+    color: #fff;
+    content: "可刷身份证进出站";
+    font-size: 12px;
+    left: 50%;
+    line-height: 25px;
+    margin-left: -55px;
+    position: absolute;
+    text-align: center;
+    top: 17px;
+    width: 110px;
+    z-index: 2
+}
+
+.train-more {
+    color: #2f4b66;
+    font-size: 20rpx;
+    padding: 6rpx 0;
+    position: relative
+}
+
+.left {
+    text-align: left
+}
+
+.right {
+    text-align: right
+}

@@ -1,0 +1,10 @@
+<template name="passenger">
+    <view bindtap="changePassenger" class="passenger-box {{withShadow?'passenger-box-bf':''}}">
+        <view class="flex-center h54 bg-fafafa pd24-16 pass-content passenger-br">
+            <view class="mg-r6 font22">{{passStr}}</view>
+            <iconx extendStyle="color:#06C584;font-size:24rpx;" name="arrow-down"></iconx>
+        </view>
+        <view class="tips color-fff pd16 font24 br-8 absolute align-center" data-tag="1" wx:if="{{passStr==='成人价'&&showPassengerTips}}">选人数，获精准低价<view class="tri"></view>
+        </view>
+    </view>
+</template>

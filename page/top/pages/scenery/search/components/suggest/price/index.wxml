@@ -1,0 +1,12 @@
+<view class="suggest-price flex-center-start custom-class {{isCardWithOutDiscountLabel&&priceArr.length&&'translate'}}">
+    <block wx:if="{{priceArr.length}}">
+        <text class="prefix">{{prefix}}</text>
+        <view class="main flex-baseline-start">
+            <text>¥</text>
+            <text class="number font-tc-currency-bold">{{priceArr[0]}}</text>
+            <text class="font-tc-currency-bold" wx:if="{{priceArr.length>1}}">.{{priceArr[1]}}</text>
+        </view>
+        <text class="suffix">{{suffix}}</text>
+    </block>
+    <text class="price-desc" wx:elif="{{priceDesc}}">{{priceDesc}}</text>
+</view>

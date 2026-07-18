@@ -1,0 +1,20 @@
+var getAirLogo = (function(o, g, t) {
+  var r = "";
+  var e = (t || "") + ".svg";
+  switch (o) {
+    case 0:
+      r = "logo/";
+      break;
+    case 1:
+      r = "logoname/";
+  };
+  return (r ? "https://m.elongstatic.com/flight/configmng/prod/airline/" + r + g + ".svg?v\x3d" + e : "")
+});
+var airLogoStyle = (function(o, g) {
+  var t = "https://m.elongstatic.com/flight/configmng/prod/airline/logo/" + o + ".svg?v\x3d" + (g || "");
+  return ("background:url(" + t + ") center no-repeat;background-size: contain;")
+});
+module.exports = ({
+  getAirLogo: getAirLogo,
+  airLogoStyle: airLogoStyle,
+});

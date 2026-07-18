@@ -1,0 +1,11 @@
+.r-0 {
+    right: 0
+}
+
+.r--6 {
+    right: -6rpx
+}
+
+.r-16 {
+    right: 16rpx
+}

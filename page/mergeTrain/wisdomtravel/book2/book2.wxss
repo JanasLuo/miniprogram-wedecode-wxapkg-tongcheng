@@ -1,0 +1,370 @@
+@import "../page/mergeTrain/wisdomtravel/book1_5/template/sameTrainDuomaiDetail/index.wxss";
+
+@import "../page/mergeTrain/wisdomtravel/common/style/font.wxss";
+
+page {
+    background-color: #eff1f4!important
+}
+
+.TT-wrap {
+    height: 100%
+}
+
+.book2-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%
+}
+
+.tempDiv {
+    flex: 1;
+    width: 100%
+}
+
+.wrap-page {
+    background-image: url(https://file.40017.cn/assets/miniApp/common/savemoney-slogan.png);
+    background-position: center bottom 212rpx;
+    background-repeat: no-repeat;
+    background-size: auto 104rpx;
+    min-height: 100%
+}
+
+.wrap-page.wrap-page-s {
+    background-position: center bottom 280rpx
+}
+
+.wx-switch-input {
+    height: 52rpx!important;
+    width: 92rpx!important
+}
+
+.wx-switch-input::after,.wx-switch-input::before {
+    height: 44rpx!important;
+    width: 44rpx!important
+}
+
+.fail-custom-slotMsg {
+    font-size: 30rpx;
+    padding: 64rpx 40rpx 48rpx;
+    text-align: center
+}
+
+.flight-expire-modal {
+    padding: 6rpx 40rpx 0
+}
+
+.flight-expire-modal__image {
+    display: block;
+    height: 292rpx;
+    margin: 0 auto 20rpx;
+    width: 536rpx
+}
+
+.flight-expire-modal__title {
+    font-size: 36rpx;
+    font-weight: 600;
+    margin: 24rpx 0;
+    text-align: center
+}
+
+.flight-expire-modal__desc {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 42rpx;
+    margin-top: 20rpx;
+    text-align: center
+}
+
+.flight-voucher {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 0 16rpx;
+    padding: 0 28rpx 30rpx
+}
+
+.trielements-name {
+    font-weight: bolder
+}
+
+.wx3keyBanoModal {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    padding: 0 32rpx;
+    text-align: center
+}
+
+.real-name {
+    font-weight: bolder
+}
+
+.realNameModal {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    padding: 0 32rpx;
+    text-align: center
+}
+
+.child-title {
+    color: rgba(0,0,0,.9);
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 50rpx;
+    margin-bottom: 24rpx;
+    text-align: center
+}
+
+.bg-image-img {
+    height: 364rpx;
+    width: 600rpx
+}
+
+.together-confirm-slotTitle {
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 1;
+    padding: 60rpx 0 40rpx;
+    text-align: center
+}
+
+.together-wxmodel-slotTitle {
+    padding-top: 28rpx
+}
+
+.together-confirm-content wx-span,.together-confirm-slotTitle wx-span {
+    color: #ff7864
+}
+
+.together-confirm-content {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 44rpx;
+    padding: 10rpx 40rpx 48rpx;
+    text-align: center
+}
+
+.together-wxmodel-content {
+    padding-bottom: 0
+}
+
+.split-nav-title {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap
+}
+
+.split-line {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 22rpx;
+    font-style: normal;
+    line-height: 1
+}
+
+.split-line.active {
+    color: #333;
+    font-size: 27rpx
+}
+
+.split-line-arrow {
+    background: url(https://file.40017.cn/wisdomtravel/hxmix/book2-title-split-icon@2.png) no-repeat;
+    background-position: 50%;
+    background-size: contain;
+    height: 17rpx;
+    margin: 0 4rpx;
+    width: 17rpx
+}
+
+.coupon-bar {
+    background-color: #fff;
+    border-radius: 20rpx;
+    margin: 16rpx 16rpx 0
+}
+
+.coupon-bar .sub-bar:not(:last-child) {
+    border-bottom: 1px solid #f0f0f0
+}
+
+.coupon-bar .padding-bar {
+    padding: 0 32rpx
+}
+
+.sell-goods-info {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    justify-content: space-between;
+    margin: 16rpx 16rpx 0;
+    padding: 24rpx 32rpx
+}
+
+.goods-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600
+}
+
+.goods-info-icon {
+    color: #b2b2b2;
+    margin-left: 10rpx;
+    margin-right: 14rpx
+}
+
+.goods-info {
+    color: #999;
+    flex: 1;
+    font-size: 24rpx
+}
+
+.goods-price {
+    color: #333;
+    font-size: 32rpx
+}
+
+.goods-price .rmb {
+    font-size: 20rpx
+}
+
+.goods-btn {
+    background-color: #ff7864;
+    border-radius: 50%;
+    color: #fff;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-left: 16rpx;
+    text-align: center;
+    width: 36rpx
+}
+
+.rich-text-content {
+    color: #666;
+    font-size: 26rpx;
+    padding: 0 24rpx
+}
+
+.addValue-info {
+    align-items: center;
+    font-size: 24rpx;
+    padding: 36rpx 32rpx
+}
+
+.addValue-info-text {
+    flex-shrink: 0;
+    font-size: 32rpx;
+    line-height: 1em;
+    margin-right: 28rpx
+}
+
+.addValue-info-price {
+    flex: auto;
+    font-size: 28rpx;
+    line-height: 32rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.addValue-info-op {
+    color: #999;
+    flex-shrink: 0;
+    font-weight: 500;
+    margin-left: 12rpx
+}
+
+.addValue-info-op .info_icon {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png) no-repeat 50%;
+    background-size: contain;
+    height: 22rpx;
+    margin-left: 8rpx;
+    width: 11rpx
+}
+
+.p-i-frame {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30rpx;
+    padding: 12rpx 28rpx 0
+}
+
+.p-i-header {
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 32rpx;
+    margin-bottom: 20rpx;
+    text-align: center
+}
+
+.p-i-price {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 28rpx;
+    margin-bottom: 32rpx;
+    padding-bottom: 32rpx;
+    position: relative;
+    text-align: center
+}
+
+.p-i-price:after {
+    background: #d8d8d8;
+    bottom: 0;
+    content: "";
+    height: 1rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: translateY(-50%)
+}
+
+.p-i-normal {
+    background-color: #fff;
+    border: 2rpx solid #fff;
+    border-radius: 24rpx;
+    padding: 48rpx 23rpx 48rpx 28rpx;
+    width: 335rpx
+}
+
+.p-i-addValue {
+    background: #f2fffa;
+    border: 2rpx solid #06c584;
+    position: relative
+}
+
+.p-i-addValue::before {
+    background: url(https://file.40017.cn/trainwechat/hx/hx_pop_frame_green_arrow.png) 100% 100% no-repeat;
+    background-size: 62rpx 62rpx;
+    bottom: -1rpx;
+    content: "";
+    height: 62rpx;
+    position: absolute;
+    right: -1rpx;
+    width: 62rpx;
+    z-index: 1
+}
+
+.p-i-point-item {
+    align-items: flex-start;
+    display: flex;
+    font-size: 22rpx;
+    margin-bottom: 20rpx
+}
+
+.p-i-point-item:last-child {
+    margin-bottom: 0
+}
+
+.p-i-frame .bold {
+    font-weight: 700
+}
+
+.grabtime-text {
+    color: #333!important;
+    font-size: 28rpx!important;
+    font-weight: 400!important;
+    line-height: 1!important
+}

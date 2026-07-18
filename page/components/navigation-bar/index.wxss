@@ -1,0 +1,104 @@
+.navigation-bar {
+    align-content: flex-start;
+    align-items: stretch;
+    background-color: #fff;
+    background-origin: border-box;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    z-index: 20000
+}
+
+.navigation-bar .android {
+    height: 48px
+}
+
+.navigation-bar__inner {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    height: 44px
+}
+
+.navigation-bar__inner .navigation-bar__left {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    padding-left: 16px;
+    position: relative
+}
+
+.navigation-bar__inner .navigation-bar__left .navigation-bar__buttons {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    min-width: 50px
+}
+
+.navigation-bar__inner .navigation-bar__left .navigation-bar__btn {
+    align-items: center;
+    background-repeat: no-repeat;
+    display: inline-block;
+    flex-direction: row;
+    height: 100%;
+    vertical-align: middle
+}
+
+.navigation-bar__inner .navigation-bar__left .navigation-bar__btn_goback {
+    height: 14px;
+    width: 8px
+}
+
+.navigation-bar__inner .navigation-bar__left .home {
+    height: 30px;
+    width: 30px
+}
+
+.navigation-bar__inner .navigation-bar__left .navigation-bar__btn_goback:active {
+    opacity: .5
+}
+
+.navigation-bar__inner .navigation-bar__center {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    font-size: 34rpx;
+    font-weight: 700;
+    justify-content: center;
+    position: relative;
+    text-align: center
+}
+
+.navigation-bar__inner .navigation-bar__center.enlarge {
+    color: #333;
+    font-size: 40rpx
+}
+
+.navigation-bar__inner .navigation-bar__center.title {
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.navigation-bar__inner .navigation-bar__overflow {
+    overflow: hidden
+}
+
+.navigation-bar__inner .navigation-bar__loading {
+    align-items: center;
+    display: inline-flex;
+    margin-right: 4px
+}
+
+.navigation-bar__inner .navigation-bar__loading .loading {
+    margin-left: 0
+}
+
+.navigation-bar__inner .navigation-bar__right {
+    padding-right: 16px
+}

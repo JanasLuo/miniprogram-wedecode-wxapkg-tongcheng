@@ -1,0 +1,231 @@
+<template name="ADDITIONAL_SERVICES_VIP_HEAD">
+    <view class="u-vip-head flex color-3 vip-switch-{{switchVipNavIndex+1}}" slot="head">
+        <view catchtap="switchVipNav" class="flex-1 shelf-tab-item" data-switchindex="{{index}}" wx:for="{{products}}" wx:key="index">
+            <view class="fs-30 font-bold">第{{item.segmentKeys&&item.segmentKeys[0].segmentIndex==1?'一':'二'}}程</view>
+            <view class="fs-24 shelf-s-t">{{item.productName}}</view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICES_VIP_BANNER">
+    <view class="u-vip-banner">
+        <image class="vip-banner-image" mode="aspectFit" src="{{productDetail.productDetails[0].url}}" wx:if="{{productDetail.productDetails}}"></image>
+        <view>
+            <view class="flex">
+                <view class="flex-1 fs-32 color-3">{{productDetail.productName}}</view>
+                <view>
+                    <text class="c-FF6633">¥{{productDetail.salePrice}}</text>
+                    <text>/{{unit}} x{{passengerNum}}</text>
+                </view>
+            </view>
+            <view class="fs-26 color-9">{{productDetail.salePointSummary}}</view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICES_PRODUCT_DETAILS">
+    <view class="u-product-details">
+        <view class="u-additional-title">产品详情</view>
+        <view class="flex" wx:if="{{productDetail.location}}">
+            <view class="white-space-nowrap">位置信息：</view>
+            <view class="product-details-centent">
+                <view>{{productDetail.location}}</view>
+            </view>
+        </view>
+        <view class="flex" wx:if="{{productDetail.phoneNum}}">
+            <view class="white-space-nowrap">客服电话：</view>
+            <view class="product-details-centent">
+                <view>{{productDetail.phoneNum}}</view>
+            </view>
+        </view>
+        <view class="flex" wx:if="{{productDetail.busiBeginTime&&productDetail.busiEndTime}}">
+            <view class="white-space-nowrap">营业时间：</view>
+            <view class="product-details-centent">
+                <view>{{productDetail.busiBeginTime}}-{{productDetail.busiEndTime}}</view>
+            </view>
+        </view>
+        <view class="flex" wx:if="{{productDetail.validBeginTime&&productDetail.validEndTime}}">
+            <view class="white-space-nowrap">有效期：</view>
+            <view class="product-details-centent">
+                <view>{{productDetail.validBeginTime}}至{{productDetail.validEndTime}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICES_CHARACTERISTIC">
+    <view class="u-characteristic" wx:if="{{productServiceTags&&productServiceTags.length}}">
+        <view class="u-additional-title">服务特色</view>
+        <view class="flex u-additional-item-box">
+            <view class="additional-type" data-switchindex="{{index}}" wx:for="{{productServiceTags}}" wx:key="index">
+                <view class="picture-food" style="background-image: url({{item.tagIcon}})"></view>
+                <view class="fs-26 color-6">{{item.tagName}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICES_FOOT">
+    <view class="u-foot" slot="foot" wx:if="{{showBtn}}">
+        <view class="double-btn" wx:if="{{position=='3'}}">
+            <view catchtap="handleCancel" class="ins-cancel-btn">暂不需要</view>
+            <view catchtap="handleConfirm" class="ins-custom-btn ins-custom-ffbtn">
+                <view class="ff-price">+¥{{currentData.salePrice}}/{{currentData.unit}}</view>
+                <view class="ff-btn">继续支付</view>
+            </view>
+        </view>
+        <block wx:else>
+            <view catchtap="selectAdditional" class="foot-btn-1" data-cateType="{{currentData.categoryType}}" data-checked="1" wx:if="{{currentData.checked=='0'}}">立即选择</view>
+            <view catchtap="selectAdditional" class="foot-btn-2" data-cateType="{{currentData.categoryType}}" data-checked="0" wx:if="{{currentData.checked=='1'}}">取消选择</view>
+        </block>
+        <view class="safe-area"></view>
+    </view>
+</template>
+<template name="ADDITIONAL_BAGGAGE_HEAD">
+    <view class="top-content">
+        <view class="baggage-bg"></view>
+        <view class="baggage-pass-cont">
+            <view class="baggage-pass">
+                <span>乘机人</span>
+                <span>张五</span>
+                <span>已选10kg</span>
+            </view>
+            <view class="baggage-price">
+                <span class="red-color">¥20</span>
+                <span>x1</span>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_BAGGAGE_CONTENT">
+    <view class="baggage-cont">
+        <view class="select-title-cont">
+            <view class="select-title">选择行李额</view>
+            <view class="select-tag">无免费行李托运</view>
+        </view>
+        <view class="select-item-cont">
+            <view class="select-item">
+                <view class="select-none">不需要</view>
+            </view>
+            <view class="select-item">
+                <view class="select-info">1件10kg</view>
+                <view class="select-price">
+                    <span>¥30</span>
+                    <span class="grey-color">¥30</span>
+                </view>
+            </view>
+            <view class="select-item">
+                <view class="select-info">1件10kg</view>
+                <view class="select-price">
+                    <span>¥30</span>
+                    <span class="grey-color">¥30</span>
+                </view>
+                <view class="check-item"></view>
+            </view>
+            <view class="select-item">
+                <view class="select-info">1件10kg</view>
+                <view class="select-price">
+                    <span>¥30</span>
+                    <span class="grey-color">¥30</span>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICE_FLOW">
+    <view class="baggage-cont {{transferType&&'baggage-top'}}" wx:if="{{serviceFlow||list.length}}">
+        <view class="select-title">{{name}}</view>
+        <view class="service-cont">
+            <image class="service-flow" mode="widthFix" src="{{serviceFlow}}" wx:if="{{serviceFlow}}"></image>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICE_REFUNDDESC">
+    <view class="baggage-cont" wx:if="{{detail}}">
+        <view class="select-title">{{name}}</view>
+        <view class="refundInfo">
+            <rich-text nodes="{{detail}}"></rich-text>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICE_BTN">
+    <view class="bottom-btn">
+        <view class="mask-bottom"></view>
+        <view class="btn-cont">
+            <view class="btn">
+                <view class="btn-price">总共¥70</view>
+                <view class="btn-title">确定</view>
+            </view>
+        </view>
+        <view class="safe-area"></view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICE_TOP">
+    <view class="service-content">
+        <view class="top-content">
+            <view class="service-bg" style="background-image: url({{backgroundImg}})">
+                <view class="left-cont">
+                    <span class="price">¥{{price}}</span>
+                    <span class="text">{{title}}</span>
+                </view>
+                <view class="right-cont">只需 <span>¥{{salePrice}}</span> /{{unit}}</view>
+            </view>
+            <view class="baggage-pass-cont">
+                <view class="service-info">{{salePointSummary}}</view>
+                <view class="service-price">
+                    <span class="red-color">¥{{salePrice}}/{{unit}}</span>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_SERVICE_FOOD">
+    <view class="baggage-cont">
+        <view class="select-title">可用餐厅</view>
+        <view class="service-content" wx:for="{{currentResurantList}}">
+            <view class="image-box"></view>
+            <view class="foodservice-info">
+                <view>
+                    <span>餐厅名称：</span>
+                    <span>餐厅名称：</span>
+                </view>
+                <view>
+                    <span>营业时间：</span>
+                    <span>7:00-21:00</span>
+                </view>
+                <view>
+                    <span>餐厅位置：</span>
+                    <span>t3航站楼，安检内，26登机口</span>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toggleInfo" class="check-more" wx:if="{{resurantList.length>1}}">{{showDetail?'收起':'展开'}}</view>
+    </view>
+</template>
+<template name="ADDITIONAL_TF_SERVICES_VIP_BANNER">
+    <view class="u-vip-banner ft-vip-banner">
+        <image class="vip-tf-banner-image" mode="aspectFit" src="{{configTextList.headerImgUrl}}" wx:if="{{categoryType=='9024'}}"></image>
+        <block wx:else>
+            <image class="vip-tf-banner-image" mode="aspectFit" src="{{productDetail.productDetails[0].url}}" wx:if="{{productDetail.productDetails.length}}"></image>
+        </block>
+        <view>
+            <view class="flex">
+                <view class="flex-1 fs-32 font-bold color-3">{{productDetail.productName}}</view>
+                <view>
+                    <text class="c-FF6633">¥{{productDetail.salePrice}}</text>
+                    <text class="unit">/{{configTextList.unit}}</text>
+                </view>
+            </view>
+            <view class="fs-26 color-9 ft-padding">{{configTextList.salePointSummary}}</view>
+        </view>
+    </view>
+</template>
+<template name="ADDITIONAL_TF_SERVICES_PRODUCT_DETAILS">
+    <view class="u-product-details ft-u-product-details">
+        <view class="u-additional-title">产品详情</view>
+        <view class="flex" wx:if="{{productDetail.productSummary||shopInfo.address}}">
+            <view class="white-space-nowrap">位置信息：</view>
+            <rich-text nodes="{{categoryType=='9024'?shopInfo.address:productDetail.productSummary}}"></rich-text>
+        </view>
+        <view class="flex" wx:if="{{productDetail.useIntroduction}}">
+            <view class="white-space-nowrap">使用说明：</view>
+            <rich-text nodes="{{productDetail.useIntroduction}}"></rich-text>
+        </view>
+    </view>
+</template>

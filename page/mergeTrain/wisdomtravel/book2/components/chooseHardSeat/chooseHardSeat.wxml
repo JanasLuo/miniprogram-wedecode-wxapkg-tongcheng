@@ -1,0 +1,20 @@
+<view class="{{shelfETicketSeat.routeIndex===1||shelfETicketSeatShowLength==1?'route-container':'route-container1'}}">
+    <view class="route-title-container">
+        <view class="route-title-info">
+            <view wx:if="{{!hideRoute}}">第{{shelfETicketSeat.routeIndex}}程</view>
+            <view class="marL8">{{shelfETicketSeat.seating.seatName}}</view>
+            <view class="title-tag" wx:if="{{recommendPoint}}">{{recommendPoint}}</view>
+        </view>
+        <view class="route-nb">已选 <span class="active-nb">{{chooseNum}}</span>/{{total}}</view>
+    </view>
+    <view class="pu-item-container">
+        <view class="pu-item" wx:if="{{item.shelfCode!=='HX-WECHAT-CX-HX-DDTX-P20'}}" wx:for="{{shelfETicketSeat.shelfInfo}}" wx:for-index="key" wx:key="key">
+            <view class="seat-class">
+                <view class="seat-title">{{item.productName}}</view>
+                <view class="seat-price">¥{{item.salePrice}}/{{item.unit}}</view>
+            </view>
+            <hxIcon bindtap="select" class="price-icon {{item.num?'checked':''}}" id="{{key}}" name="{{item.num?'enjoy':'uncheck'}}"></hxIcon>
+        </view>
+    </view>
+    <mzTips acceptOtherSeat="{{acceptOtherSeat}}" bind:acceptOtherSeat="handleAcceptOtherSeat" mzTipsList="{{mzTipsArr}}" wx:if="{{showMZ&&showMZTips}}"></mzTips>
+</view>

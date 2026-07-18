@@ -1,0 +1,5 @@
+<template name="activity-tag">
+    <view catch:tap="onActivity" class="activity-tag">
+        <image class="activity-tag__img" lazyLoad="true" src="{{IconUrl}}"></image>
+    </view>
+</template>

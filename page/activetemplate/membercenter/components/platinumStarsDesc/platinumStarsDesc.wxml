@@ -1,0 +1,11 @@
+<root-portal>
+    <block wx:if="{{showBottom}}">
+        <view bind:tap="closed" catchtouchmove="true" class="stars-mask"></view>
+        <view catchtouchmove="true" class="stars-box" style="{{popupPosition}}">
+            <image class="arrow" src="https://pic5.40017.cn/i/ori/1LyIPgeBMfC.png"></image>
+            <view>{{descObject.content}}</view>
+            <view bind:tap="jumpUrl" class="go">查看更多<image class="arr" src="https://pic5.40017.cn/i/ori/1LyKLZWWTSw.png"></image>
+            </view>
+        </view>
+    </block>
+</root-portal>

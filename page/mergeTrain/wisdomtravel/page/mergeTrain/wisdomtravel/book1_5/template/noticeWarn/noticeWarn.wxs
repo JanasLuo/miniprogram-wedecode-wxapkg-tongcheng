@@ -1,0 +1,7 @@
+module.exports = ({
+  getList: (function(t, e) {
+    return (t && t.length ? t : e && e.length ? [({
+      list: e,
+    })] : [])
+  }),
+});

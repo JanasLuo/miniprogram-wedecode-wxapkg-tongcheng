@@ -1,0 +1,36 @@
+<template name="hotHotelFilterModule">
+    <eventTrack trackData="{{100555}}">
+        <view bindtap="showCheckInOutDatePicker" class="check-in-out-date">
+            <view class="txt">{{showCheckInDate}}住</view>
+            <image class="arrow-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/arrow_right_grey.png"></image>
+            <view class="txt">{{showCheckOutDate}}离</view>
+            <view class="days">共{{checkInDays}}晚</view>
+        </view>
+    </eventTrack>
+    <view class="hotel-filter-tips {{showHotelFilterTips?'show':''}}">
+        <view class="hotel-tips">
+            <view class="hotel-tips-content">
+                <image class="hotel-tips-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_hotel_filter_tips.png"></image>
+                <view class="hotel-tips-text">{{hotelFilterTips}}</view>
+                <image class="hotel-tips-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-hotel-search-tips-arrow.png"></image>
+            </view>
+        </view>
+    </view>
+    <view class="hotel-filter-box" style="border-bottom: {{productItem&&productItem.product&&productItem.product.crossOutResourceData&&productItem.product.crossOutResourceData.htmlList&&productItem.product.crossOutResourceData.htmlList[0]&&productItem.product.crossOutResourceData.htmlList[0].useVibes?'none':'1rpx solid #D6D6D6'}}">
+        <view bindtap="openHotelSortFilter" class="filter-item {{selectFilter&&selectFilter.sortFilter&&selectFilter.sortFilter[0]&&selectFilter.sortFilter[0].filterId&&selectFilter.sortFilter[0].filterId!==1?'active':''}}" wx:if="{{selectFilter.sortFilter}}">
+            <eventTrack trackData="{{100557}}">
+                <view class="filter-label">{{selectFilter&&selectFilter.sortFilter&&selectFilter.sortFilter[0]&&selectFilter.sortFilter[0].name||'智能排序'}}</view>
+            </eventTrack>
+        </view>
+        <view bindtap="openHotelRegionFilter" class="filter-item {{selectFilter&&selectFilter.regions&&selectFilter.regions[0]&&selectFilter.regions[0].filterId?'active':''}}" wx:if="{{selectFilter.regions}}">
+            <eventTrack trackData="{{100559}}">
+                <view class="filter-label">{{selectFilter&&selectFilter.regions&&selectFilter.regions[0]&&selectFilter.regions[0].name||'位置距离'}}</view>
+            </eventTrack>
+        </view>
+        <view bindtap="handleHotelPriceFilter" class="filter-item {{selectFilter&&selectFilter.priceStars&&selectFilter.priceStars[0]&&selectFilter.priceStars[0].filterId||highPrice<1500||lowPrice>0?'active':''}}" wx:if="{{selectFilter.priceStars}}">
+            <eventTrack trackData="{{100561}}">
+                <view class="filter-label">价格/星级</view>
+            </eventTrack>
+        </view>
+    </view>
+</template>

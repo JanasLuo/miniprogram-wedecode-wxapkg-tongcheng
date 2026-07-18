@@ -1,0 +1,47 @@
+<view class="tailor-card-wrap">
+    <view class="service-list flex-vc-hb" wx:if="{{config.contentList&&config.contentList.length}}">
+        <view bindtap="onClickService" class="service-item flex-center" data-item="{{item}}" wx:for="{{config.contentList}}" wx:key="brief">
+            <image class="service-icon" mode="aspectFit" src="{{item.icon}}"></image>
+            <view class="t13 c222222">{{item.brief}}</view>
+        </view>
+    </view>
+    <view class="form-wrap">
+        <view class="city-wrap flex-vc t15 fw6 c222222">
+            <view bindtap="onGotoDep" class="dep-city flex-vc flex-none">
+                <view class="ellipsis1">{{locationType==1?'定位中':locationCity.cname+'出发'}}</view>
+            </view>
+            <view class="dest-box">
+                <block wx:if="{{destCity.cityName}}">
+                    <view bindtap="onDestPop" class="flex-1">{{destCity.cityName}}</view>
+                    <view bindtap="onDelDest" class="click-area">
+                        <image class="del-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1JpHl0VYbGU.png"></image>
+                    </view>
+                </block>
+                <view bindtap="onDestPop" class="ipt-placeholder flex-1" wx:else>请选择目的地</view>
+            </view>
+        </view>
+        <privateLowValue privateStrategy="{{privateStrategy}}" wx:if="{{isLowValueDest&&destCity.cityName}}"></privateLowValue>
+        <block wx:else>
+            <block wx:if="{{destCity.cityName}}">
+                <view catchtap="onClickIpt" class="phone-wrap flex-vc">
+                    <input bindblur="onBlur" bindfocus="onFocus" bindinput="onInput" class="phone-ipt" data-type="phone" focus="{{isFoucus}}" maxlength="11" placeholder="请输入手机号" placeholderClass="ipt-placeholder" type="number" value="{{phoneNumber}}"></input>
+                    <view catchtap="onEditPhone" class="click-area" wx:if="{{!isFoucus&&phoneNumber}}">
+                        <image class="edit-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1JpHy3VjLzO.png"></image>
+                    </view>
+                    <view catchtap="onDelPhone" class="click-area" wx:if="{{isFoucus&&phoneNumber}}">
+                        <image class="del-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1JpHl0VYbGU.png"></image>
+                    </view>
+                </view>
+                <view class="sms-wrap flex-vc" wx:if="{{needSms}}">
+                    <input bindchange="onInput" bindinput="onInput" class="sms-ipt" data-type="sms" maxlength="6" placeholder="填写验证码" placeholderClass="ipt-placeholder" type="number" value="{{smsCode}}"></input>
+                    <view class="send-code seconds" wx:if="{{smsTimeout>0}}">{{smsTimeout}}秒后重新获取</view>
+                    <view bindtap="sendSms" class="send-code" wx:else>获取验证码</view>
+                </view>
+            </block>
+            <view bindtap="onSubmit" class="sub-btn-wrap">
+                <view class="sub-btn-text">{{submitLoading?'提交中':config.searchKey||'免费定制方案'}}<view class="sub-btn-tip" wx:if="{{btnTip&&btnTip.isShow}}">{{btnTip.tipText}}</view>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>

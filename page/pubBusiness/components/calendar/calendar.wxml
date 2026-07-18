@@ -1,0 +1,35 @@
+<root-portal>
+    <view animation="{{maskAnimation}}" catchtap="onClose" catchtouchmove="preventBubble" class="cal-mask" wx:if="{{show||animating}}"></view>
+    <view animation="{{popAnimation}}" catchtouchmove="preventBubble" class="cal-popup" style="--cal-color: {{color}}" wx:if="{{show||animating}}">
+        <view class="cal-top-wrapper">
+            <view class="cal-header">
+                <view class="cal-title">{{title}}</view>
+                <view bindtap="onClose" class="cal-close">
+                    <image class="cal-close-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1L5747OEu08_50x_02.png"></image>
+                </view>
+            </view>
+            <view class="cal-sticky-month fw6">{{currentMonthTitle}}</view>
+            <view class="cal-weekdays">
+                <view class="cal-weekday {{index===0||index===6?'cal-weekday--highlight':''}}" wx:for="{{weekdays}}" wx:key="item">{{item}}</view>
+            </view>
+        </view>
+        <scroll-view enhanced scrollY bindscroll="onScroll" class="cal-body" showScrollbar="{{false}}">
+            <view class="cal-month" id="month-{{index}}" wx:for="{{months}}" wx:for-item="monthItem" wx:key="title">
+                <view class="cal-month-title" wx:if="{{index>0}}">{{monthItem.title}}</view>
+                <view class="cal-days">
+                    <view bindtap="onDayTap" class="cal-day-wrapper" data-datestr="{{dayItem.dateStr}}" data-disabled="{{dayItem.disabled||dayItem.empty}}" wx:for="{{monthItem.days}}" wx:for-index="dayIdx" wx:for-item="dayItem" wx:key="dateStr">
+                        <view class="cal-day cal-day--empty" style="height: {{dayHeight}}px" wx:if="{{dayItem.empty}}"></view>
+                        <view class="cal-day {{dayItem.disabled?'cal-day--disabled':''}} {{dayItem.dateStr===selectedStart||dayItem.dateStr===selectedEnd?'cal-day--active':''}} {{dayItem.dateStr>selectedStart&&dayItem.dateStr<selectedEnd?'cal-day--middle':''}}" style="height: {{dayHeight}}px; background-color: {{dayItem.dateStr>selectedStart&&dayItem.dateStr<selectedEnd?colorLight:''}}" wx:else>
+                            <view class="cal-day-top" wx:if="{{dayItem.dateStr===selectedStart||dayItem.dateStr===selectedEnd}}">{{dayItem.dateStr===selectedStart?activeTopText.start:activeTopText.end}}</view>
+                            <view class="cal-day-num {{dayItem.isWeekend&&!dayItem.disabled&&dayItem.dateStr!==selectedStart&&dayItem.dateStr!==selectedEnd&&!(dayItem.dateStr>selectedStart&&dayItem.dateStr<selectedEnd&&selectedEnd)?'cal-day-num--weekend':''}}">{{dayItem.day}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="cal-bottom-safe"></view>
+        </scroll-view>
+        <view class="cal-footer" wx:if="{{showConfirm}}">
+            <view bindtap="onConfirmTap" class="cal-confirm-btn">确定</view>
+        </view>
+    </view>
+</root-portal>

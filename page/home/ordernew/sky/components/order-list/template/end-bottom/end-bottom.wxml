@@ -1,0 +1,16 @@
+<template name="endBottom">
+    <view class="end-bottom">
+        <view class="end-bottom__content">
+            <view class="end-bottom__border left"></view>
+            <view class="end-bottom__label">
+                <text>已展示最近一年的订单</text>
+            </view>
+            <view class="end-bottom__border"></view>
+        </view>
+        <view class="end-bottom__action">
+            <text catch:tap="goConsult" id="bottom-consult-btn">订单咨询</text>
+            <text class="gap-circle">·</text>
+            <text catch:tap="gohistory" id="bottom-history-btn">查看一年前的订单</text>
+        </view>
+    </view>
+</template>

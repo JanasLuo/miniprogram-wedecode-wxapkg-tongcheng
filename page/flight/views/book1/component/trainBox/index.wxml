@@ -1,0 +1,9 @@
+<view class="train-box">
+    <view class="single-list-title border-bottom" wx:if="{{isShowTitle}}">火车</view>
+    <view hidden="{{activeTrainTab!=='zd'}}" wx:if="{{trains.length}}">
+        <train-direct bind:jumpTrainDetail="jumpTrainDetail" list="{{trains}}" showTrainAb="{{showTrainAb}}"></train-direct>
+    </view>
+    <view hidden="{{activeTrainTab!=='zz'}}" wx:if="{{trainsTransit.length}}">
+        <train-transfer bind:jumpTrainDetail="jumpTrainDetail" list="{{trainsTransit}}"></train-transfer>
+    </view>
+</view>

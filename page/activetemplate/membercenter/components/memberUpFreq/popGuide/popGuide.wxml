@@ -1,0 +1,18 @@
+<root-portal>
+    <view catchtouchmove="true" class="guide-mask" wx:if="{{showMask}}"></view>
+    <view catchtouchmove="true" class="guide-news guide-box" wx:if="{{showMask&&guidanceInfoBos.length>0&&newsStep>=0}}">
+        <image mode="widthFix" src="{{guidanceInfoBos[newsStep].imageUrl}}"></image>
+        <view class="operate">
+            <view bind:tap="clickNextStep" class="step">{{newsStep==guidanceInfoBos.length-1?'知道啦':'下一步'}}</view>
+            <view bind:tap="clickCloseNews" class="tips">关闭({{newsStep+1}}/{{guidanceInfoBos.length}})</view>
+        </view>
+    </view>
+    <block wx:if="{{showMask&&popInfo}}">
+        <view class="adTips">广告</view>
+        <view catchtouchmove="true" class="guide-ban guide-box">
+            <image bind:tap="clickBanner" mode="widthFix" src="{{popInfo.picture}}"></image>
+            <image bind:tap="clickCloseBanner" class="close" src="http://pic5.40017.cn/i/ori/1JLfrt7J70Y.png"></image>
+            <view class="time">{{countDown}}s后自动关闭</view>
+        </view>
+    </block>
+</root-portal>

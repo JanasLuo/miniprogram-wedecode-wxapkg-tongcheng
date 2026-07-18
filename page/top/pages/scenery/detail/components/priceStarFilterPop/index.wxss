@@ -1,0 +1,140 @@
+.container {
+    display: flex;
+    flex-direction: column
+}
+
+.filter {
+    flex: 1
+}
+
+.priceTitle {
+    box-sizing: border-box;
+    padding: 36rpx 38rpx 30rpx
+}
+
+.moduleTitle {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.greenTitle {
+    color: #00b075;
+    margin-left: 32rpx
+}
+
+.sliderBox {
+    box-sizing: border-box;
+    padding: 0rpx 38rpx 60rpx
+}
+
+.blockView {
+    height: 40rpx;
+    width: 100%
+}
+
+.slider {
+    padding: 0rpx 30rpx
+}
+
+.slider,.starTitle {
+    box-sizing: border-box
+}
+
+.starTitle {
+    padding: 0rpx 38rpx 20rpx
+}
+
+.starList {
+    grid-gap: 18rpx;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    padding: 0rpx 30rpx 54rpx
+}
+
+.starItem,.starList {
+    box-sizing: border-box
+}
+
+.starItem {
+    background: #f7f8fb;
+    border-radius: 10rpx;
+    overflow: hidden;
+    padding: 15rpx 22rpx;
+    position: relative;
+    width: 217rpx
+}
+
+.selected {
+    background: #f3fcf7;
+    border: 1.5rpx solid #47be96
+}
+
+.default {
+    border: 1.5rpx solid transparent
+}
+
+.selectedIcon {
+    bottom: 0rpx;
+    height: 16rpx;
+    position: absolute;
+    right: 0rpx;
+    width: 18rpx
+}
+
+.starItemTitle {
+    color: #111;
+    font-size: 26rpx;
+    margin-bottom: 8rpx
+}
+
+.starItemTitle,.starSubTitle {
+    line-height: 1;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-all
+}
+
+.starSubTitle {
+    color: #666;
+    font-size: 24rpx
+}
+
+.selectedText {
+    color: #00b075;
+    font-weight: 500
+}
+
+.footerBox {
+    align-items: center;
+    background: #fff;
+    border-top: 1rpx solid #e4e4e4;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 20rpx 30rpx 0rpx
+}
+
+.reset {
+    border: 1rpx solid #babfc8;
+    border-radius: 120rpx;
+    color: #666
+}
+
+.reset,.view {
+    align-items: center;
+    display: flex;
+    font-size: 30rpx;
+    height: 88rpx;
+    justify-content: center;
+    width: 336rpx
+}
+
+.view {
+    background: linear-gradient(89deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 120rpx;
+    color: #fff
+}

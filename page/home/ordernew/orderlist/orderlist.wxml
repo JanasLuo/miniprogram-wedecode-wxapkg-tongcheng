@@ -1,0 +1,22 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/desc.wxml"></import>
+<view class="list">
+    <notice-bar bind:noticeShow="handleTipShow" isOld="{{false}}" orderType="0" page="tab"></notice-bar>
+    <view class="sortBoxPostion" style="{{sortStyle}}" wx:if="{{viewSort}}">
+        <item-sort bindsortOrderTime="sortOrderTime" bindsortTravelTime="sortTravelTime" invoiceUrl="{{invoiceUrl}}" viewInVoice="{{viewInvoice}}"></item-sort>
+    </view>
+    <view class="undersort" wx:if="{{viewSort}}"></view>
+    <view class="loading" wx:if="{{!pageSettingReady}}">
+        <image class="loading_icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/cyc.png"></image>
+    </view>
+    <view class="list-warp" id="list-warp" style="{{cardListTop}}" wx:else>
+        <view>
+            <order-list bindopenSharePanel="openSharePanel" bindviewSort="setViewSort" caller="allIndent" class="listnode" headerBanner="{{headerBanner}}" historyUrl="{{historyUrl}}" id="allIndentList" isNewAB="{{isNewAB}}" noticeShow="{{noticeShow}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" productId="0" status="0" statusName="全部" tabStatus="0"></order-list>
+        </view>
+    </view>
+    <marquee bindmarquee="marquee" caller="allIndent" hasCustomHeader="{{true}}" hasSortHeader="{{viewSort}}" id="announcement" tipData="{{tipsInfo.tipData}}" type="{{tipsInfo.tipsType}}" wx:if="{{tipsInfo.showTips}}"></marquee>
+    <view style="position: fixed; top: -100000rpx; left: -100000rpx; z-index: 999999" wx:if="{{isShowShare}}">
+        <canvas id="orderCdCanvas" style="width: {{cvsWidth}}px; height: {{cvsHeight}}px" type="2d"></canvas>
+    </view>
+</view>
+<funcArea bindsortOrderTime="sortOrderTime" bindsortTravelTime="sortTravelTime" bottomEnter="{{125}}" bottomMore="{{125}}" bottomSort="{{145}}" caller="allIndent" id="filter-bar" wx:if="{{viewEntery}}"></funcArea>
+<template is="share-panel" data="{{...modalData,showSharePanel:showSharePanel}}"></template>

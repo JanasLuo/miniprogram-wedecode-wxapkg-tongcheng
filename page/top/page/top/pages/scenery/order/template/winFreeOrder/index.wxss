@@ -1,0 +1,406 @@
+.win-freeorder {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 0 15rpx 15rpx;
+    padding: 18rpx 30rpx 21rpx 17rpx
+}
+
+.win-title {
+    align-items: center;
+    display: flex;
+    padding-left: 13rpx
+}
+
+.win-title wx-text {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500;
+    line-height: 50rpx
+}
+
+.win-title wx-view {
+    background: linear-gradient(180deg,rgba(255,247,239,.6),hsla(32,67%,91%,.6));
+    border-radius: 4rpx;
+    color: #bc7f3e;
+    font-size: 22rpx;
+    height: 31rpx;
+    line-height: 31rpx;
+    margin: 0 6rpx;
+    padding: 0 6rpx
+}
+
+.win-title wx-image {
+    height: 20rpx;
+    position: relative;
+    top: 2rpx;
+    width: 20rpx
+}
+
+.win-content {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    position: relative
+}
+
+.win-content.normal {
+    margin-top: 15rpx
+}
+
+.win-content.other {
+    margin-left: 5rpx;
+    margin-top: 5rpx
+}
+
+.win-content-left-normal {
+    align-items: center;
+    background: linear-gradient(180deg,#fff8f0,#fff 86%,#fff 111%);
+    border-radius: 20rpx;
+    display: flex;
+    padding: 10rpx 0rpx 7rpx 10rpx;
+    width: 564rpx
+}
+
+.win-content-right {
+    align-items: center;
+    display: flex;
+    flex: none
+}
+
+.win-content-normal {
+    display: flex
+}
+
+.win-content .triangle {
+    border-bottom: 16rpx solid #fff8f0;
+    border-left: 16rpx solid transparent;
+    border-right: 16rpx solid transparent;
+    height: 0;
+    left: 50rpx;
+    position: absolute;
+    top: -16rpx;
+    width: 0
+}
+
+.win-content .price {
+    color: #f30;
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-left: 27rpx;
+    margin-right: 9rpx
+}
+
+.win-content .icon-checkbox {
+    height: 34rpx;
+    width: 34rpx
+}
+
+.win-content .icon-checkbox wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.cont-item {
+    display: flex;
+    height: 92rpx;
+    margin-right: 4rpx;
+    position: relative
+}
+
+.cont-item.mr0 {
+    margin-right: 0rpx;
+    padding-right: 10rpx
+}
+
+.cont-item .icon-add {
+    height: 24rpx;
+    left: -14rpx;
+    position: absolute;
+    top: 36rpx;
+    width: 24rpx
+}
+
+.cont-item-left {
+    align-items: center;
+    background-color: #fff;
+    border: 2rpx solid #fce7d0;
+    border-radius: 12rpx 0 0 12rpx;
+    border-right: 0;
+    display: flex;
+    flex: none;
+    padding-left: 14rpx;
+    padding-right: 1rpx
+}
+
+.cont-item-left wx-image {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.cont-item-line {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/line_bg@2x.png") no-repeat;
+    background-size: 18rpx 92rpx;
+    flex: none;
+    height: 92rpx;
+    width: 18rpx
+}
+
+.cont-item-right {
+    align-items: center;
+    background-color: #fff;
+    border: 2rpx solid #fce7d0;
+    border-left: 0;
+    border-radius: 0 12rpx 12rpx 0;
+    display: flex;
+    flex: auto
+}
+
+.cont-item-right.one-item {
+    min-width: 118rpx;
+    padding-left: 1rpx;
+    padding-right: 10rpx
+}
+
+.cont-item-right.more-item,.cont-item-right.two-item {
+    min-width: 305rpx;
+    padding-left: 4rpx;
+    padding-right: 20rpx
+}
+
+.cont-item-right .right-item {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    position: relative
+}
+
+.cont-item-right.more-item .right-item {
+    min-width: 66rpx
+}
+
+.cont-item-right .right-item.border-left {
+    margin-left: 20rpx;
+    padding-left: 20rpx
+}
+
+.cont-item-right .dash-bg {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/dash_bg.png") no-repeat;
+    background-size: 2rpx 73rpx;
+    height: 73rpx;
+    left: 0;
+    position: absolute;
+    width: 2rpx
+}
+
+.cont-item-right.more-item .right-item.border-left {
+    min-width: 87rpx
+}
+
+.cont-item-right .title {
+    color: #bc7f3e;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 36rpx;
+    white-space: nowrap
+}
+
+.cont-item-right .title wx-text {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.cont-item-right .title.fz-36 {
+    font-size: 36rpx
+}
+
+.cont-item-right .subtxt {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    top: -3rpx;
+    white-space: nowrap
+}
+
+.win-content-left-other {
+    background: linear-gradient(269deg,hsla(0,0%,100%,0) -4%,#fff8f0 80%);
+    border-radius: 8rpx;
+    display: flex;
+    flex: auto;
+    padding: 9rpx 8rpx
+}
+
+.win-content-other {
+    align-items: center;
+    display: flex;
+    margin-right: 10rpx
+}
+
+.cont-item-line-left,.cont-item-line-right {
+    flex: none;
+    height: 38rpx;
+    width: 7rpx
+}
+
+.cont-item-line-left {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/line_left@3x.png") no-repeat;
+    background-size: 7rpx 38rpx
+}
+
+.cont-item-line-right {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/line_right@3x.png") no-repeat;
+    background-size: 7rpx 38rpx
+}
+
+.cont-item-icon {
+    height: 22rpx;
+    margin-right: 6rpx;
+    width: 22rpx
+}
+
+.cont-item-middle {
+    align-items: center;
+    background: #fff;
+    border: 1rpx solid #fce7d0;
+    border-left: 0;
+    border-right: 0;
+    display: flex;
+    height: 38rpx;
+    padding: 4rpx 7rpx
+}
+
+.cont-middle-line {
+    background: #fce7d0;
+    height: 20rpx;
+    margin: 0 6rpx;
+    width: 1rpx
+}
+
+.cont-item-text {
+    align-items: center;
+    color: #bc7f3e;
+    display: flex;
+    font-size: 22rpx
+}
+
+.cont-item-text .title {
+    font-weight: 500
+}
+
+.cont-item-text .title.fz-24 {
+    font-size: 24rpx;
+    position: relative;
+    top: 2rpx
+}
+
+.win-freeorder-pop {
+    align-items: center;
+    background: linear-gradient(180deg,#fff8f1 7%,#fff 24%,#fff);
+    display: flex;
+    flex-direction: column
+}
+
+.win-pop-title {
+    height: 56rpx;
+    margin-bottom: 12rpx;
+    margin-top: 42rpx;
+    width: 303rpx
+}
+
+.win-pop-rule {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 24rpx
+}
+
+.win-pop-rule wx-image {
+    height: 15rpx;
+    width: 13rpx
+}
+
+.win-pop-cont {
+    height: 273rpx;
+    left: 32rpx;
+    position: relative;
+    width: 400rpx
+}
+
+.win-pop-price {
+    align-items: center;
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/win_pop_bg@2x.png") no-repeat;
+    background-size: 306rpx 53rpx;
+    color: #fff;
+    display: flex;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 53rpx;
+    justify-content: center;
+    margin-top: -42rpx;
+    position: relative;
+    width: 306rpx;
+    z-index: 2
+}
+
+.win-pop-price .price {
+    font-size: 38rpx;
+    font-weight: 700;
+    position: relative;
+    top: -4rpx
+}
+
+.win-pop-price .line {
+    background: #fff;
+    height: 24rpx;
+    margin: 0 14rpx;
+    width: 1rpx
+}
+
+.win-pop-labels {
+    display: flex;
+    margin-bottom: 37rpx;
+    margin-top: 16rpx
+}
+
+.win-icon-gou {
+    height: 22rpx;
+    margin-right: 6rpx;
+    position: relative;
+    top: 2rpx;
+    width: 22rpx
+}
+
+.win-pop-labels wx-view.mr {
+    margin-right: 36rpx
+}
+
+.win-pop-labels wx-text {
+    color: #f97017;
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.win-pop-labels .color-gray {
+    color: #666;
+    font-weight: 400
+}
+
+.win-pop-btns {
+    display: flex
+}
+
+.win-pop-btns .btn {
+    border: 2rpx solid #f97017;
+    border-radius: 88rpx;
+    color: #f97017;
+    font-size: 34rpx;
+    font-weight: 500;
+    height: 88rpx;
+    line-height: 85rpx;
+    text-align: center;
+    width: 320rpx
+}
+
+.win-pop-btns .btn:nth-child(1) {
+    margin-right: 35rpx
+}

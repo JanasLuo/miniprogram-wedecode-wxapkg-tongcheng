@@ -1,0 +1,53 @@
+var isCanShow = (function(e, i) {
+  return (i = i || [], i.length ? i.indexOf(e.transferType) > -1 : !0)
+});
+var isCanNearShow = (function(e, i) {
+  if (e = e || [], i = i || [], !i.length) return (!0);;
+  if (!e.length) return (!0);;
+  var n = !1;
+  console.log(n);
+  for (var t = 0; t < e.length; t++) {
+    var r = e[((nt_0 = (t), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))];
+    i.indexOf(r.transferType) > -1 && (n = !0)
+  };
+  return (n)
+});
+var isDeduplication = (function(e, i) {
+  return (i = i || [], e.itemId && i.length && i.indexOf(e.itemId) > -1 ? !0 : !1)
+});
+var simplifySeatNme = (function(e, i) {
+  return (i ? "二等座" === e ? "二等" : "一等座" === e ? "一等" : "商务座" === e ? "商务" : "特等座" === e ? "特等" : e : e)
+});
+var pickQuickFilterSelected = (function(e) {
+  e = e || [];
+  var i = [];
+  return (e.forEach((function(e) {
+    e && e._selected && i.push(e)
+  })), i)
+});
+var hasQuickFilterSelection = (function(e) {
+  return (!!pickQuickFilterSelected(e).length)
+});
+var isCanShowV2 = (function(e, i) {
+  e = e || ({}), i = i || [];
+  var n = pickQuickFilterSelected(i);
+  var t = e.tags || [];
+  if (!t.length) return (!1);;
+  if (!n.length) return (!1);;
+  var r = !0;
+  return (n.forEach((function(e) {
+    var i = e.tagType;
+    var n = !1;
+    t.forEach((function(e) {
+      n || e.tagType === i && (n = !0)
+    })), n || (r = !1)
+  })), r)
+});
+module.exports = ({
+  isCanShow: isCanShow,
+  isCanNearShow: isCanNearShow,
+  isDeduplication: isDeduplication,
+  simplifySeatNme: simplifySeatNme,
+  hasQuickFilterSelection: hasQuickFilterSelection,
+  isCanShowV2: isCanShowV2,
+});

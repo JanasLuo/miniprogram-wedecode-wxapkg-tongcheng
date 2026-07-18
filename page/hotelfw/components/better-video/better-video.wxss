@@ -1,0 +1,67 @@
+.image,.video-host,wx-video {
+    height: 100%;
+    width: 100%
+}
+
+.video-host {
+    position: relative
+}
+
+.image,.preview-video {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.center-pos {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%)
+}
+
+.debug-info {
+    background-color: #fff;
+    font-size: 24rpx;
+    padding: 10rpx
+}
+
+.control-action {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.play-icon {
+    background: url(https://m.elongstatic.com/hotel/h5/wechat-xcx/20220714/video_icon.png) no-repeat 50%/cover
+}
+
+.paused-icon {
+    background: url(https://m.elongstatic.com/hotel/h5/wechat-xcx/20220714/paused_icon.png) no-repeat 50%/cover
+}
+
+.no-events {
+    pointer-events: none
+}
+
+.transhide {
+    animation: breathInHide .6s linear forwards
+}
+
+@keyframes breathInHide {
+    0% {
+        display: block;
+        opacity: 1
+    }
+
+    20% {
+        display: block;
+        opacity: 1
+    }
+
+    100% {
+        display: none;
+        opacity: 0
+    }
+}

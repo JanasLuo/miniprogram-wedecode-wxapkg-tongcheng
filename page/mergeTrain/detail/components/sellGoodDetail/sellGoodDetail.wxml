@@ -1,0 +1,16 @@
+<view class="sell-good-detail-box">
+    <view class="tip-text" wx:if="{{detailInfo.tipText}}">
+        <rich-text nodes="{{detailInfo.tipText}}"></rich-text>
+    </view>
+    <view class="sell-good-detail-title flex-box v-flex-center h-flex-center">
+        <view class="detail-title">商品详情</view>
+        <view bindtap="goSellGoodDetail" class="detail-title-more flex-box v-flex-center h-flex-end" wx:if="{{!detailInfo.hideMore}}">
+            <view>商品说明</view>
+            <view class="new-right-arrow"></view>
+        </view>
+    </view>
+    <view class="sell-good-detail-content">
+        <image class="sell-good-detail-pic" hidden="{{!detailInfo.productImg}}" mode="widthFix" src="{{detailInfo.productImg}}"></image>
+        <rich-text class="bottom-text" hidden="{{!detailInfo.productDetail}}" nodes="{{detailInfo.productDetail}}"></rich-text>
+    </view>
+</view>

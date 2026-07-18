@@ -1,0 +1,28 @@
+var e = getApp();
+module.exports = e.flightGlobalData.state = {
+  b1RefreshTime: 0,
+  b15RefreshTime: 0,
+  gobackLowprice: 0,
+  recommendStrategyId: "",
+  flightType: "1",
+  currentPages: "",
+  prePageName: "",
+  passPageTitle: "同程旅行",
+  isEmptyCabin: !1,
+  pageBackParms: {},
+  book15Data: {},
+  book15DataKeep: {},
+  logoV: "",
+  showFilterBubble: !0,
+  book15PurchaseList: [],
+  b15Cabins: {},
+  careModeFlag: !1,
+  yxPopOpenTime: 0,
+  yxShelfOpenTime: 0,
+  morseCodeData: "",
+  insNewPolicy: null,
+  fromWhichB25: null,
+  _rid: "",
+  refreshPageB1B15: !1,
+  inviteShareCode: ""
+};

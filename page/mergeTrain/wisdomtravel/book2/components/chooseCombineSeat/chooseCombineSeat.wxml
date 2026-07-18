@@ -1,0 +1,25 @@
+<view class="{{shelfETicketSeat.routeIndex===1?'route-container':'route-container1'}}">
+    <view class="route-title-container">
+        <view class="route-title-info">
+            <view wx:if="{{!hideRoute}}">第{{shelfETicketSeat.routeIndex=='1'?'1':'2'}}程</view>
+            <view class="marL8">{{shelfETicketSeat.seating.seatName}}</view>
+            <view class="title-tag" wx:if="{{list&&list[0]&&list[0].configTextList&&list[0].configTextList.recommendPoint}}">{{list[0].configTextList.recommendPoint}}</view>
+        </view>
+    </view>
+    <view class="pu-item-container" wx:if="{{item.shelfCode!=='HX-WECHAT-CX-HX-DDTX-P20'}}" wx:for="{{shelfETicketSeat.shelfInfo}}" wx:for-index="key" wx:key="key">
+        <view class="pu-item">
+            <view class="seat-class">
+                <view class="seat-title">{{item.productName}}</view>
+                <hxIcon bindtap="showProductInfo" class="info-icon" name="information-line"></hxIcon>
+                <view class="seat-price">¥{{item.salePrice}}/{{item.unit}}</view>
+            </view>
+            <hxIcon bindtap="select" class="price-icon {{item.num?'checked':''}}" id="{{key}}" name="{{item.num?'enjoy':'uncheck'}}"></hxIcon>
+        </view>
+    </view>
+    <mzTips acceptOtherSeat="{{acceptOtherSeat}}" hideCheck="{{true}}" mzTipsList="{{mzTipsArr}}" wx:if="{{showMZ&&showMZTips}}"></mzTips>
+</view>
+<popMask id="combineInfo">
+    <view class="channelIncreaseInfo-content">
+        <view wx:for="{{productServiceDesArr}}">{{item}}</view>
+    </view>
+</popMask>

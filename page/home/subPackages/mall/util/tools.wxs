@@ -1,0 +1,41 @@
+function getNewNum(t) {
+  if (void(0 == t || "" == t || null == t)) return ("");;
+  var e = parseInt(t) || 0;
+  if ("10000" > e) return (t);;
+  var r = e % "10000";
+  var n = Math.floor(e / parseInt("10000"));
+  if (r) {
+    var i = Math.ceil(r / parseInt("100"));
+    if (i >= parseInt(100) && (n++, i -= 100), i) return (i % 10 == 0 ? n + "." + Math.floor(i / 10) + "万" : n + "." + (i > 10 ? i : "0" + i) + "万");
+  };
+  return (n + "万")
+};
+
+function multiply(t, e) {
+  var r;
+  var n = +(t + "").replace(".", "");
+  var i = +(e + "").replace(".", "");
+  var o = getDecimalLength(t) + getDecimalLength(e);
+  return (r = n * i / Math.pow(10, o))
+};
+
+function getgos(t, e) {
+  return (0 == t || 0 == e ? 0 : Math.max(1, Math.min(100, Math.floor(100 * t / e))))
+};
+
+function getDecimalLength(t) {
+  var e = (t + "").split(".");
+  var r = 0;
+  return (e[(1)] && e[(1)].length > 0 && (r = e[(1)].length), r)
+};
+var priceIncon = (function(t) {
+  if (!t) return (["0"]);;
+  var e = [];
+  return (t.toString().indexOf(".") > 0 ? (e.push(t.toString().split(".")[(0)] + "."), e.push(t.toString().split(".")[(1)])) : e.push(t.toString()), e)
+});
+module.exports = ({
+  priceIncon: priceIncon,
+  getNewNum: getNewNum,
+  multiply: multiply,
+  getgos: getgos,
+});

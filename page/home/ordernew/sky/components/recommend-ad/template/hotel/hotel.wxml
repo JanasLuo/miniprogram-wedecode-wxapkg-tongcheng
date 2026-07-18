@@ -1,0 +1,41 @@
+<template name="hotel">
+    <view class="hotel-wrapper" wx:if="{{hotelData.itemList&&hotelData.itemList.length>0}}">
+        <view class="hotel-header">
+            <text>{{hotelData.desc}}</text>
+        </view>
+        <view class="hotel-list">
+            <view catch:tap="goHotel" class="hotel-item" data-item="{{item}}" wx:for="{{hotelData.itemList}}" wx:key="index">
+                <view class="hotel-img-box">
+                    <image class="hotel-img" src="{{item.img}}"></image>
+                    <view class="hotel-img-ad" wx:if="{{item.ad==='1'}}">
+                        <text>广告</text>
+                    </view>
+                </view>
+                <view class="hotel-info">
+                    <view class="title">
+                        <view class="i-ellipsis">
+                            <text maxLines="1" overflow="ellipsis">{{item.name}}</text>
+                        </view>
+                        <view class="level-tag">{{item.extendData.level}}</view>
+                    </view>
+                    <text class="hotel-addr" maxLines="1" overflow="ellipsis">
+                        <text wx:if="{{item.extendData.cityName}}">{{item.extendData.cityName}}<text wx:if="{{item.extendData.countyName||item.extendData.bDistrict}}">,</text>
+                        </text>
+                        <text wx:if="{{item.extendData.countyName}}">{{item.extendData.countyName}}<text wx:if="{{item.extendData.bDistrict}}">,</text>
+                        </text>
+                        <text wx:if="{{item.extendData.bDistrict}}">{{item.extendData.bDistrict}}</text>
+                    </text>
+                    <view class="footer">
+                        <view class="point" wx:if="{{item.extendData.resScore!=='0'}}">{{item.extendData.resScore}}</view>
+                        <text class="comment" wx:if="{{item.extendData.all!=='0'}}">{{item.extendData.all}}条评论</text>
+                        <text class="comment" wx:else>暂无评论</text>
+                        <view class="price" wx:if="{{item.price!=='0'}}">
+                            <text class="symbol">¥</text>
+                            <text class="money">{{item.price}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

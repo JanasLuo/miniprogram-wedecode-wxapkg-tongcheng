@@ -1,0 +1,11 @@
+<view class="pre-box" wx:if="{{preDuoMaiData}}">
+    <view class="flex1">
+        <view class="pre-box-head">
+            <view>已{{preDuoMaiData.isOpen?'':'取消'}}同时预约{{preDuoMaiData.TrainNo}}{{preDuoMaiData.flag==2?preDuoMaiData.To+'站到达':preDuoMaiData.From+'站出发'}}的车票</view>
+            <view class="pre-box-tag thin-border-all" wx:if="{{preDuoMaiData.isOpen}}">成功率提升</view>
+        </view>
+        <view class="pre-box-sub" hidden="{{!preDuoMaiData.isOpen}}">您可在<text>{{preDuoMaiData.MiddleStation}}站{{preDuoMaiData.flag==2?'下车':'上车'}}</text>，{{preDuoMaiData.formatSaleDateTime}}开售</view>
+        <view class="pre-box-sub" hidden="{{preDuoMaiData.isOpen}}">出票成功率降低，建议开启</view>
+    </view>
+    <view bindtap="switchOpen" class="switch-btn {{preDuoMaiData.isOpen?'on':''}}"></view>
+</view>

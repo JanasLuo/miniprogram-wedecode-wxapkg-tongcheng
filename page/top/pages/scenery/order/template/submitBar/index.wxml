@@ -1,0 +1,62 @@
+<import src="../earlyBookTip/index.wxml"></import>
+<import src="../payMethodPop/index.wxml"></import>
+<template name="submitBar">
+    <view class="submit-info">
+        <template is="earlyBookTip" data="{{payType:payType}}" wx:if="{{!showEarlyBookTip&&basicInfo.isEarlyBook&&totalPrice&&totalPrice>0&&!showPriceBreakdown}}"></template>
+        <template is="downPromotionsBox" data="{{downPromotionsData:downPromotionsData}}" wx:if="{{showDownPromotions&&downPromotionsData.length}}"></template>
+        <eventTrack trackData="{{[ 100495,{isFree:isFree,totalPrice:totalPrice||null,savePrice:savePrice,selectDate:selectDate,btnText:basicInfo.isEarlyBook&&totalPrice&&totalPrice>0&&payType==1?'先订后付':basicInfo.precastTravelDay===1?'预约抢':basicInfo.standByTicket===1?'候补抢':'提交订单'} ]}}">
+            <view class="submit-bar flex-center-between bt">
+                <view class="flex-start flex-col">
+                    <view class="flex-center">
+                        <block wx:if="{{showPrice}}">
+                            <view class="submit-price" wx:if="{{isFree}}">
+                                <text>免费</text>
+                            </view>
+                            <eventTrack trackData="{{[ 100845,{totalPrice:totalPrice||null,savePrice:savePrice} ]}}" wx:else>
+                                <animationNum noNeed="{{showEarlyBookTip||showPriceBreakdown?1:0}} " preTotalPrice="{{preTotalPrice}}" price="{{showTotalPrice}}"></animationNum>
+                            </eventTrack>
+                        </block>
+                        <view class="submit-price font-tc-currency-regular" wx:else>
+                            <text class="pre">¥</text>
+                            <text class="price">--</text>
+                        </view>
+                        <view class="submit-precast" wx:if="{{basicInfo.isEarlyBook&&totalPrice&&totalPrice>0&&payType==1}}">
+                            <text>先订后付</text>
+                        </view>
+                    </view>
+                    <text class="submit-des" wx:if="{{!showPrice}}">请先选择使用日期</text>
+                    <text class="submit-des color-666" wx:elif="{{basicInfo.isEarlyBook&&totalPrice>0&&payType==1&&basicInfo.payTimeText}}">出游前{{basicInfo.payTimeText}}前付款￥{{totalPrice}}</text>
+                    <view class="submit-sale" wx:elif="{{selectDate&&savePrice>0}}">
+                        <text>已减{{savePrice}}元</text>
+                    </view>
+                </view>
+                <view class="flex-center">
+                    <eventTrack trackData="{{[100496]}}">
+                        <view bindtap="onPriceBreakdownPop" class="flex-center flex-none" wx:if="{{!!selectDate}}">
+                            <text class="submit-detail">明细</text>
+                            <image class="arrow-right" src="https://file.40017.cn/img140017cnproduct/mpwl/order/arrow_triangle@2x.png" style="transform: {{showPriceBreakdown?'rotate(180deg)':''}}"></image>
+                        </view>
+                    </eventTrack>
+                    <view bindtap="handleSubscribeUnpriced" class="submit-btn flex-center" wx:if="{{basicInfo.uncertainTravelDay===1001}}">
+                        <text>{{basicInfo.hasSubscribeUnpriced?'设置成功':'设置提醒'}}</text>
+                    </view>
+                    <view bindtap="submitOrderBeforeFn" class="submit-btn flex-center" wx:else>
+                        <text wx:if="{{basicInfo.isEarlyBook&&totalPrice&&totalPrice>0&&payType==1}}">先订后付</text>
+                        <text wx:elif="{{basicInfo.precastTravelDay===1||basicInfo.uncertainTravelDay===1002}}">{{precastDescInfo.bookingBtnTxt||'预约抢'}}</text>
+                        <text wx:elif="{{basicInfo.standByTicket===1}}">{{precastDescInfo.standByBtnTxt||'候补抢'}}</text>
+                        <text wx:else>提交订单</text>
+                    </view>
+                </view>
+            </view>
+        </eventTrack>
+        <view class="safe-padding-bottom" style="background: #fff"></view>
+    </view>
+</template>
+<template name="downPromotionsBox">
+    <view bindtap="handleToPromotions" class="downPromotionsBox animate-shake">
+        <text class="t1">{{downPromotionsData[0]}}</text>
+        <text class="t2 font-tc-currency">{{downPromotionsData[1]}}</text>
+        <text class="t3">{{downPromotionsData[2]}}</text>
+        <image class="animate-shake-infinite" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_down_s.png"></image>
+    </view>
+</template>

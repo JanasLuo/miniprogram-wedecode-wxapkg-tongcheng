@@ -1,0 +1,5 @@
+<view class="self-stepper" data-index="{{index}}">
+    <view bindtap="reduce" class="self-stepper__minus {{disabled||min>=value?'self-stepper__minus--disabled':''}}"></view>
+    <input bindblur="blur" class="self-stepper__input" disabled="{{disabled}}" type="number" value="{{value}}"></input>
+    <view bindtap="plus" class="self-stepper__plus {{disabled||value>=max?'self-stepper__minus--disabled':''}}"></view>
+</view>

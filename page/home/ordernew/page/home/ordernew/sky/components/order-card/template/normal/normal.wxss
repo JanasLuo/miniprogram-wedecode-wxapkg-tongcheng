@@ -1,0 +1,29 @@
+@import "../title-label/title-label.wxss";
+
+.normal-order .title-box {
+    align-items: center;
+    display: flex;
+    margin-bottom: 20rpx
+}
+
+.normal-order .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 32rpx
+}
+
+.normal-order .desc-wrapper {
+    overflow: hidden
+}
+
+.normal-order .desc-wrapper .desc-item {
+    color: #444;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-bottom: 16rpx
+}
+
+.normal-order .desc-wrapper .desc-item.last {
+    margin-bottom: 0
+}

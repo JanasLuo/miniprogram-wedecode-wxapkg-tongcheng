@@ -1,0 +1,381 @@
+<view wx:scope-data="{scopeData}">
+    <view></view>
+</view>
+<view bindanimationend="_viewReadyHandle" class="view-check"></view>
+<navbar background="{{navbar.background}}" bind:navigateback="handleGoBack" color="{{navbar.color}}" image="{{navbar.image}}" isCareMode="{{isCareMode}}" isCustom="{{navbar.isCustom}}" size="{{navbar.size}}" title="{{navbar.title}}">
+    <view class="new-navbar {{isCareMode?'love-care':''}} {{listUIAB?'uiv1':''}} {{listUIAB&&isStuFromIndex?'student':''}} flex-box v-flex-center">
+        <view catchtap="changeStationSearch" class="flex-box v-flex-center">
+            <view class="deps">{{navbar.from}}</view>
+            <image class="icon-change" src="{{navbar.iconChange}}"></image>
+            <view class="arrs">{{navbar.to}}</view>
+            <view wx:if="{{listUIAB&&isStuFromIndex}}">(学生票)</view>
+        </view>
+    </view>
+</navbar>
+<view class="page-train-list {{isCareMode?'caring-model':''}} {{isNewUI&&'uinew'}} {{listUIAB?'uiv1':''}}" style="{{totalTopHeight?'height:calc(100% - '+totalTopHeight+'px);':''}}">
+    <calendar bind:calendarAttach="initCalendar" bind:toggleCommonCalendar="toggleCommonCalendar" bind:toggleMyCalendar="toggleMyCalendar" calendarMode="{{calendarMode}}" festivalPreBookConfig="{{festivalPreBookConfig}}" hasRenderList="{{hasRenderList}}" id="newCalendar" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" listUIAB="{{listUIAB}}" noGrab="{{noGrab}}" placeholder="{{placeholder}}" totalTopHeight="{{totalTopHeight}}" wx:if="{{hasRenderList||hasOnReady}}"></calendar>
+    <view id="take-place" style="height: 108rpx"></view>
+    <view class="move-area flex-box flex-column {{calendarMode==2?'move2':''}}">
+        <view class="tabPlaceHolder {{listUIAB&&'tabPlaceHolder-new'}}" wx:if="{{showTabPH}}">
+            <view class="tab-line"></view>
+            <view class="flex-box">
+                <view>
+                    <view class="tab-item1 tab-check"></view>
+                    <view class="tab-item2 tab-check"></view>
+                </view>
+                <view class="flex1"></view>
+                <view>
+                    <view class="tab-item1"></view>
+                    <view class="tab-item2"></view>
+                </view>
+                <view class="flex1"></view>
+                <view>
+                    <view class="tab-item1"></view>
+                    <view class="tab-item2"></view>
+                </view>
+            </view>
+        </view>
+        <block wx:else>
+            <view class="tab tab-radius tab-radius-new {{listUIAB&&'tab-new'}}" hidden="{{shareCheckStatus&&shareCheckVote}}" id="list-tab" wx:if="{{isShowTab}}">
+                <view class="tab-content flex-box v-flex-center font-size-36 {{tabsInfo&&tabsInfo.TabInfo&&tabsInfo.TabInfo.length==2&&'tab-content_2tab'}}">
+                    <view class="flex1" wx:for="{{tabsInfo.TabInfo}}" wx:key="index">
+                        <span bindtap="switchTab" class="{{tabIndex==item.Type?'active':''}}" data-index="{{item.Type}}" data-order="{{index+1}}" data-subType="{{item.subType}}" style="{{index==2&&( item.Type==2||item.Type==6||item.Type==5||(item.Type==3||item.Type==7)&&!tab.hadFlightTabWithLabel(tabsInfo.TabInfo) )&&item.Label&&!isCareMode?'margin-left:-35rpx;':''}}">
+                            <block wx:if="{{!listUIAB}}">{{item.tabName}}</block>
+                            <view class="tab-name" wx:if="{{listUIAB}}">{{item.tabName}}</view>
+                            <block wx:if="{{(item.Type==2||item.Type==6)&&item.UseNewPriceUI}}">
+                                <view class="new-ui-price" wx:if="{{item.underTag||item.Price}}">
+                                    <view class="flex-box h-flex-center">
+                                        <view class="high-light-show thin-border-all font-size-28">{{item.underTag||item.Price}}</view>
+                                    </view>
+                                </view>
+                            </block>
+                            <block wx:else>
+                                <text class="font-size-28 {{item.underTagType==7&&'under-tag'}} tab-tag" wx:if="{{item.underTag||item.Price}}">{{item.underTag||item.Price}}</text>
+                            </block>
+                            <view class="test_triangle_border {{item.Type==7&&'test_triangle_border_large'}}" wx:if="{{( item.Type==2||item.Type==6||item.Type==5||(item.Type==3||item.Type==7)&&!tab.hadFlightTabWithLabel(tabsInfo.TabInfo) )&&item.Label&&!isCareMode}}">
+                                <view class="popup">
+                                    <view>{{item.Label}}</view>
+                                </view>
+                            </view>
+                        </span>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <view id="czw" style="height: 1px; margin-top: -1px"></view>
+        <view hidden="{{!hasRenderList}}" style="position: relative; z-index: 1" wx:if="{{hasRenderList||hasOnReady}}">
+            <busQuickFilter bind:busQuickTap="busQuickTap" bind:updateBusScrollLeft="updateBusScrollLeft" filterList="{{busDataFilters}}" isFixed="{{true}}" quickScrollLeft="{{quickBusScrollLeft}}" style="{{showBusQuick?'':'display: none;'}}" wx:if="{{(tabIndex==3||tabIndex==7)&&busDataFilters.length}}"></busQuickFilter>
+            <trainQuickFilter bind:trainQuickTap="trainQuickTap" bind:updateScrollLeft="updateScrollLeft" filterList="{{trainQuickFilterList}}" isFixed="{{true}}" listUIAB="{{listUIAB}}" quickScrollLeft="{{quickScrollLeft}}" style="{{tabIndex==1&&showTrainQuick&&listCacheLength&&!showHxFs?'':'display: none;'}}" wx:if="{{trainQuickFilterList.length}}"></trainQuickFilter>
+            <fastScreen bind:onDoFilter="doHxFastFilter" bind:onHandleQucikScrollEnd="onHandleQucikScrollEnd" bind:onQuickFilter="onQuickFilter" binditemTap="copyQuickFilterTap" busType="{{2}}" class="fast-position" fastHxFixed="{{true}}" fastScreenLoaded="{{true}}" gaibanAB="{{listUIAB}}" id="copyFastScreen" isCareMode="{{isCareMode}}" isCopy="{{true}}" listInfo="{{listInfo}}" quickFilterAB="{{quickFilterAB}}" showHxFs="{{(tabIndex==1||tabIndex==5)&&showHxFs}}" style="{{(tabIndex==1||tabIndex==5)&&showHxFs?'':'display: none;'}}" tabIndex="{{tabIndex}}"></fastScreen>
+            <flightListTab bind:scrollToNear="scrollToNearFromHX" fromSource="list" id="flightListTab" style="{{(tabIndex==2||tabIndex==6)&&showTabFromHXFlight?'':'display: none;'}}"></flightListTab>
+        </view>
+        <view class="scroll-box flex1">
+            <view class="absoult-box">
+                <scroll-view bindrefresherrefresh="onListRefresh" bindscroll="onScroll" bindscrolltolower="onScrollLower" class="scroll-view" id="scroll-view" refresherEnabled="{{hasRenderList}}" refresherTriggered="{{triggered}}" scrollIntoView="{{scrollIntoView}}" scrollTop="{{scrollTop}}" scrollY="{{true}}">
+                    <view class="bfc" id="bfcBox">
+                        <trainQuickFilter bind:trainQuickTap="trainQuickTap" bind:updateScrollLeft="updateScrollLeft" filterList="{{trainQuickFilterList}}" listUIAB="{{listUIAB}}" quickScrollLeft="{{quickScrollLeft}}" style="{{!listCacheLength||tabIndex!=1?'display: none;':''}}" wx:if="{{trainQuickFilterList.length&&listUIAB}}"></trainQuickFilter>
+                        <view hidden="{{!(fcAdSwiperBanner.trainXBannerShowFinally||fcAdSwiperBanner.trainHotelAdBannerShowFinally||fcAdSwiperBanner.trainSignBannerShowFinally)||tabIndex!=1||!trainHotelAd.show&&!trainX.bannerShow&&!trainSign.show||shareCheckStatus&&shareCheckVote}}" style="margin: 12rpx" wx:if="{{hasOnReady&&!placeholder.length&&B1bannerab!='A'}}">
+                            <fc-ad-swiper bind:bannerShowFinally="bannerShowFinally" bind:showAdDetail="showAdDetail" bind:showAdSharePop="showAdSharePop" bind:shown="adShown" bind:trainXbannerClick="trainXbannerClick" bind:trainXbannerShow="trainXbannerShow" bind:trainXpreInfo="trainXpreInfo" bind:willShow="willShow" date="{{queryDate}}" directTrip="{{trainHotelAd.directTrip}}" fromCity="{{fromCity}}" pageFrom="trainlist" toCity="{{toCity}}" traceInfo="{{traceInfo}}" trainHotelAd="{{trainHotelAd}}" trainSign="{{trainSign}}" trainX="{{trainX}}" urlOptions="{{urlOptions}}"></fc-ad-swiper>
+                        </view>
+                        <notice bind:noticeAttached="onNoticeAttached" bindreceiveData="receiveData" from="{{1}}" id="notice" isNewUI="{{isNewUI}}" wx:if="{{hasRenderList}}"></notice>
+                        <view class="train-list" hidden="{{tabIndex!=1}}">
+                            <view catchtap="goToSutNotice" class="pre-cash-in {{hasStuGrabTrain?'stu-box':''}}" wx:if="{{hasWorkGrabTrain||hasStuGrabTrain}}">
+                                <view class="pre-cash-in-icon"></view>
+                                <view class="pre-stu-v2-body" wx:if="{{wxstudentV2&&hasStuGrabTrain}}">
+                                    <image class="pre-stu-v2-body-image" mode="widthFix" src="https://file.40017.cn/huochepiao/tinyAuto/3wouq8hpn.tiny01.png"></image>
+                                    <view class="pre-stu-v2-body-text">仅限符合铁路资质要求的学生可享</view>
+                                </view>
+                                <view class="pre-cash-in-body" wx:else></view>
+                                <view class="flex1"></view>
+                                <view class="pre-cash-in-arrow"></view>
+                            </view>
+                            <view catchtap="goToSutNotice" class="st-top-tips v-flex-center {{!hasPreFillTrain?'new-st-top-tips':''}}" wx:elif="{{(studentTicketType==1||studentTicketType==2)&&list.length>0&&stuTipConfig.mainTitle||hasPreFillTrain}}">
+                                <view class="sttt-icon prefill-icon" wx:if="{{hasPreFillTrain}}"></view>
+                                <view class="new-sttt-icon v-flex-center" wx:else>
+                                    <image class="new-stu-head-icon" src="{{stuTipConfig.icon1}}"></image>
+                                    <image class="new-stu-title-icon" src="{{stuTipConfig.icon2}}"></image>
+                                    <view class="new-stu-title-split"></view>
+                                </view>
+                                <view class="sttt-tips summer" wx:if="{{hasPreFillTrain}}">
+                                    <view class="tips-main">预填信息，开售后系统自动抢</view>
+                                    <view class="tips-sub">早下单早排队，预约抢票快人一步</view>
+                                </view>
+                                <view class="new-sttt-tips flex1" wx:else>
+                                    <view class="tips-main">{{stuTipConfig.mainTitle}}</view>
+                                </view>
+                                <view class="new-stu-tip-detail" wx:if="{{!hasPreFillTrain}}">详情</view>
+                                <view class="new-icon-arrow-rigth icon-1th icon-arrow-rigth" wx:if="{{!hasPreFillTrain}}"></view>
+                            </view>
+                            <crossRecMix bind:onLoaded="crossRecMixUnique" bind:showBusNotice="showBusNotice" bind:showCashBackPop="showCashBackPop" bind:showFFDeductInfo="showTFFFDeductInfo" bind:showFFNewDeductInfo="showFFNewDeductInfo" bind:showHxMarketingPop="showHxMarketingPop" bind:showHxPopEvent="showHxPopEvent" fromCity="{{fromCityName}}" gaibanAB="{{listUIAB}}" id="crossRecMix" isShowTrainX="{{trainX.bannerShow}}" listDiscountTagAB="{{listDiscountTagAB}}" queryDate="{{queryDate}}" toCity="{{toCityName}}" urlOptions="{{urlOptions}}" wx:if="{{!placeholder.length&&offlineList.length==0&&listCacheLength===0}}"></crossRecMix>
+                            <view hidden="{{isStuFromIndex||shareCheckStatus&&shareCheckVote}}" wx:if="{{!placeholder.length&&offlineList.length==0&&listCacheLength===0?!hxRecMixCount:true}}">
+                                <crossRecHX bind:onCrossCarData="onCrossCarData" bind:onCrossComponentReady="onCrossComponentReady" bind:onCrossFlightShow="onCrossFlightShow" bind:onCrossMixSFC="onCrossMixSFC" bind:onCrossRecLoaded="onCrossRecLoaded" blockSFCBanner="{{blockSFCBanner}}" crossHxConfig="{{crossHxConfig}}" gaibanAB="{{listUIAB}}" hideCrossRecHX="{{hideCrossRecHX}}" id="crossRecHX" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" list="{{list}}" listCacheLength="{{listCacheLength}}" options="{{urlOptions}}" transferTime="{{transferTime}}" wuzhidaBanner="{{wuzhidaBanner}}"></crossRecHX>
+                                <view class="crossPlaceHolder flex-box v-flex-center" wx:if="{{!hideCrossPH}}">
+                                    <view class="div1"></view>
+                                    <view>
+                                        <view class="div2"></view>
+                                        <view class="div3"></view>
+                                    </view>
+                                    <view class="flex1"></view>
+                                    <view class="div4"></view>
+                                </view>
+                            </view>
+                            <view class="pre-rec-banner" hidden="{{shareCheckStatus&&shareCheckVote}}" wx:if="{{showPreRecBanner}}"></view>
+                            <crossRecForNoTicket bind:onCrossRecLoaded="onCrossRecLoaded" fromCity="{{fromCityName}}" id="crossRecForNoTicket" noticketHXListAB="{{noticketHXListAB}}" queryDate="{{queryDate}}" tabsInfo="{{tabsInfo}}" toCity="{{toCityName}}" urlOptions="{{urlOptions}}" wx:if="{{canShowNoTicketRec&&!(hasRenderList&&list.length>0&&!filtering&&accurateMatchNum==0&&accurateMatchType>0&&accurateMatchType!=4)}}"></crossRecForNoTicket>
+                            <prefillOrder bind:getPageObserver="getPageObserver" bind:goPreBookList="goPreBookList" bind:showPreBookTip="showPreBookTip" id="prefillOrder" listUIAB="{{listUIAB}}" preOrder="{{preOrder}}" style="{{shareCheckStatus&&shareCheckVote?'display: none;':''}}" wx:if="{{showPreBook}}"></prefillOrder>
+                            <block wx:if="{{bannerCarData.length>0&&showMultiBanner}}">
+                                <view class="bannercar-tit">推荐顺风车直达方案</view>
+                                <view class="bannercar-list flex-box flex-column">
+                                    <view bind:tap="onCrossCarClick" class="bannercar-item flex-box" data-event="{{carItem.eventData}}" data-link="{{carItem.link}}" wx:for="{{bannerCarData}}" wx:for-item="carItem">
+                                        <view class="bannercar-left flex-column">
+                                            <view class="bannercar-left-name">上门接送</view>
+                                            <view class="bannercar-left-time">00:00-23:59</view>
+                                        </view>
+                                        <view class="bannercar-center flex-column">
+                                            <view class="bannercar-begin">{{carItem.fromPlace}}任意点</view>
+                                            <view class="bannercar-line"></view>
+                                            <view class="bannercar-end">{{carItem.toPlace}}任意点</view>
+                                        </view>
+                                        <view class="bannercar-right">
+                                            <view class="bannercar-price">
+                                                <text class="bannercar-unit">¥</text>{{carItem.price}}<text class="bannercar-text">起</text>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </block>
+                            <view id="innerList">
+                                <trainQuickFilter bind:trainQuickTap="trainQuickTap" bind:updateScrollLeft="updateScrollLeft" filterList="{{trainQuickFilterList}}" listUIAB="{{listUIAB}}" quickScrollLeft="{{quickScrollLeft}}" style="{{!listCacheLength?'display: none;':''}}" wx:if="{{trainQuickFilterList.length&&!listUIAB}}"></trainQuickFilter>
+                                <noResult accurateNumAfterFilter="{{accurateMatchNum>0}}" hasNearCityTrain="{{nearCityTrain.len>0}}" hasTrainList="{{listAfF>0}}" hasTrainListAfterFilter="{{list.length>0}}" hasTransfer="{{transfer.hasData||trainFlightData.length||hxBusData||hxCrossRecFlightCout||hxCrossRecSameTrainCount||hxRecMixCount}}" isAccurateOpen="{{accurateMatchType>0}}" isAllOutOfService="{{isAllOutOfService}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isShowCrossPlan="{{isShowCrossPlan}}" jingZhuiDataLen="{{jingZhuiDataLen}}" listUIAB="{{listUIAB}}" style="margin-top:12rpx" transferReqing="{{transfer.reqIng}}" wx:if="{{!isOverBuyTime&&!filtering&&!sellOutCount&&trainQuickFilterList.length&&!length_transfers_nonearStationPlan}}"></noResult>
+                                <block wx:if="{{isOverBuyTime}}">
+                                    <view class="no-result-icon"></view>
+                                    <view class="no-result-text">当前日期不在预售期，不支持售票</view>
+                                    <view class="no-result-sub">您可选择其他日期</view>
+                                </block>
+                                <view class="no-result" wx:elif="{{!listAfF&&!sellOutCount&&!filtering&&!transfer.hasData&&tabIndex==1&&trainFlightData.length==0&&!hxBusData&&!hxCrossRecSameTrainCount&&!hxCrossRecFlightCout&&!hxRecMixCount}}">
+                                    <view class="no-result-icon"></view>
+                                    <view class="no-result-text font-size-36">{{isAllOutOfService?'当前全部直达车次已停运':'当前线路无车次'}}，您可重新查询</view>
+                                    <view catchtap="researchHome" class="flex v-flex-center h-flex-center btn-research2 font-size-36">重新查询</view>
+                                    <allNoResultPoint bind:onAllNoResultPoint="onAllNoResultPoint" wx:if="{{!isAllOutOfService}}"></allNoResultPoint>
+                                </view>
+                                <block wx:if="{{placeholder.length>0}}">
+                                    <view class="p-loading {{isCareMode?'caring-model':''}}" wx:for="{{placeholder}}" wx:key="index">
+                                        <view class="flex-box v-flex-center">
+                                            <view class="flex1">
+                                                <view class="div1"></view>
+                                                <view class="div2"></view>
+                                                <view class="div3" wx:if="{{!isCareMode}}"></view>
+                                                <view class="div3" style="margin-bottom: 20rpx; width: 130rpx" wx:if="{{isCareMode}}"></view>
+                                                <view class="div3" wx:if="{{isCareMode}}"></view>
+                                            </view>
+                                            <view class="flex1">
+                                                <view class="div4 view-center"></view>
+                                                <view class="line1 view-center"></view>
+                                                <view class="div4 view-center" style="margin-bottom: 28rpx"></view>
+                                                <view class="div3 view-center" wx:if="{{!isCareMode}}"></view>
+                                                <view class="div3 view-center" style="margin-bottom: 20rpx; width: 120rpx" wx:if="{{isCareMode}}"></view>
+                                                <view class="div3 view-center" wx:if="{{isCareMode}}"></view>
+                                            </view>
+                                            <view class="flex1">
+                                                <view class="div1 view-right"></view>
+                                                <view class="div2 view-right"></view>
+                                                <view class="div3 view-right" wx:if="{{!isCareMode}}"></view>
+                                                <view class="div2 view-right" style="height: 30rpx; background-color: #FFF5F3" wx:if="{{isCareMode}}"></view>
+                                            </view>
+                                            <view class="flex1" wx:if="{{!isCareMode}}">
+                                                <div class="flex-box" style="margin-bottom: 48rpx">
+                                                    <view class="div5 view-right"></view>
+                                                    <view class="div6"></view>
+                                                </div>
+                                                <view class="div3 view-right"></view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </block>
+                                <view class="near-city-train" wx:if="{{nearCityTrain.len>0&&list.length>0}}">
+                                    <view class="near-city-train-title {{isNewUI?'newui-title':''}}">推荐临近城市<text class="{{nearCityTrain.from==nearCityTrain.light?'light':''}}">{{nearCityTrain.from}}</text>-<text class="{{nearCityTrain.to==nearCityTrain.light?'light':''}}">{{nearCityTrain.to}}</text>直达方案</view>
+                                    <block wx:for="{{list}}" wx:for-item="train" wx:key="tIndex">
+                                        <view wx:if="{{!filtering&&accurateMatchNum==index&&accurateMatchType>0}}">
+                                            <view class="filter-bar-bottomtxt-new font-size-32">
+                                                <view class="line"></view>以下是{{isCareMode?'':' '}}<view class="blod" style="{{isCareMode?'#333':''}}">{{trainWxs.removeSpaces(nearCityTrain.fromCity||nearCityTrain.from)}}-{{trainWxs.removeSpaces(nearCityTrain.toCity||nearCityTrain.to)}}</view>{{isCareMode?'':' '}}的其他全部车次<view class="line"></view>
+                                            </view>
+                                        </view>
+                                        <list-item bind:HKNearRecommend="HKNearRecommend" bind:collectChangeCallback="collectChangeCallback" bind:grabIntercept="grabIntercept" bind:hxDownEvent="hxDownEvent" bind:onListRefresh="onListRefresh" bind:setSelectedItem="setSelectedItem" bind:showCollectBookPop="showCollectBookPop" bind:showMarketingPop="showMarketingPop" bind:showPricePage="showPrice" blockMixSFC="{{blockMixSFC}}" class="list-item-comp" collectChangeData="{{collectChangeData}}" grabFitRule="{{grabFitRule}}" hasGetHxPlan="{{hasGetHxPlan}}" hasGetMarketingData="{{hasGetMarketingData}}" hasGetPreRate="{{hasGetPreRate}}" id="train-item-temp_{{train.tIndex}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" lastSelectedTrain="{{lastSelectedTrain}}" listInfo="{{listInfo}}" listName="normalList" listUIAB="{{listUIAB}}" nearCityUrlOptions="{{nearCityTrain.urlOptions}}" nearTime="{{nearTime}}" needToDetail="{{needToDetail}}" nightObj="{{nightObj}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" studentTicketType="{{studentTicketType}}" train="{{train}}" urlOptions="{{urlOptions}}" vipMileage="{{vipMileage}}" wx:if="{{index<=1||nearCityTrain.showAll}}"></list-item>
+                                    </block>
+                                    <view catchtap="toggleShowList" class="toggle-text font-size-32" wx:if="{{nearCityTrain.len>2&&!nearCityTrain.showAll}}">
+                                        <view>查看全部</view>
+                                        <view class="toggle-icon"></view>
+                                    </view>
+                                </view>
+                                <block wx:else>
+                                    <view hidden="{{shareCheckStatus}}" wx:if="{{hasRenderList&&list.length>0&&!filtering&&accurateMatchNum==0&&accurateMatchType>0&&accurateMatchType!=4}}">
+                                        <transfer-rec bind:hasJingZhuiData="hasJingZhuiData" bind:setNoTransfer="setNoTransferRec" bind:setTransFilters="setTransFilters" bind:showCarUserPop="showCarUserPop" bind:showHxMarketingPop="showHxMarketingPop" bindshowHxPopEvent="showHxPopEvent" fromSource="1" fromType="1" gaibanAB="{{listUIAB}}" id="transfer-top-list" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isShowModule="{{true}}" listCacheLength="{{listCacheLength}}" listDiscountTagAB="{{listDiscountTagAB}}" needCheckDate="1" noFilter="{{true}}" position="top" queryDate="{{queryDate}}" showTopModule="{{list.length>0&&!filtering&&accurateMatchNum==0&&accurateMatchType>0&&accurateMatchType!=4}}" tabIndex="{{tabIndex}}" trainsInfo="{{trainsInfo}}" transferTime="{{transferTime}}" type="{{isStuFromIndex?'6':''}}" urlOptions="{{urlOptions}}"></transfer-rec>
+                                    </view>
+                                    <view class="list" hidden="{{!(list.length>0||sellOutCount)}}">
+                                        <view class="hot-top-list" wx:if="{{hotToplist.length}}">
+                                            <scroll-view class="hot-top-scroll-list" scrollLeft="{{hotScrollLeft}}" scrollX="true">
+                                                <view class="flex-box">
+                                                    <list-item bind:HKNearRecommend="HKNearRecommend" bind:collectChangeCallback="collectChangeCallback" bind:grabIntercept="grabIntercept" bind:itemCheckedFlagChange="itemCheckedFlagChange" bind:showCollectBookPop="showCollectBookPop" bind:showMarketingPop="showMarketingPop" blockMixSFC="{{blockMixSFC}}" collectChangeData="{{collectChangeData}}" hasGetMarketingData="{{hasGetMarketingData}}" hasGetPreRate="{{hasGetPreRate}}" hotToplistLen="{{hotToplist.length}}" index="{{index}}" isHoubuGrab="{{isHoubuGrab}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" listInfo="{{listInfo}}" listName="normalList" listType="hotTop" listUIAB="{{listUIAB}}" nearTime="{{nearTime}}" needToDetail="{{true}}" nightObj="{{nightObj}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" shareCheckStatus="{{shareCheckStatus}}" shareCheckedList="{{shareCheckedList}}" shareMaxLength="{{shareMaxLength}}" studentTicketType="{{studentTicketType}}" style="{{hotToplist.length==1?'flex: 1;':''}}" train="{{train}}" trainXbackMoney="{{trainX.backMoney}}" trainXminiPrice="{{trainX.minTicketPrice}}" trainXtype="{{trainX.type}}" urlOptions="{{urlOptions}}" vipMileage="{{vipMileage}}" wx:for="{{hotToplist}}" wx:for-item="train" wx:key="tIndex"></list-item>
+                                                </view>
+                                            </scroll-view>
+                                        </view>
+                                        <list-item bind:HKNearRecommend="HKNearRecommend" bind:collectChangeCallback="collectChangeCallback" bind:grabIntercept="grabIntercept" bind:itemCheckedFlagChange="itemCheckedFlagChange" bind:showCollectBookPop="showCollectBookPop" bind:showMarketingPop="showMarketingPop" bind:showPricePage="showPrice" blockMixSFC="{{blockMixSFC}}" class="list-item-comp" collectChangeData="{{collectChangeData}}" hasGetMarketingData="{{hasGetMarketingData}}" hasGetPreRate="{{hasGetPreRate}}" index="{{0}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" listInfo="{{listInfo}}" listName="normalList" listType="special" listUIAB="{{listUIAB}}" nearTime="{{nearTime}}" needToDetail="{{needToDetail}}" nightObj="{{nightObj}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" shareCheckStatus="{{shareCheckStatus}}" shareCheckedList="{{shareCheckedList}}" shareMaxLength="{{shareMaxLength}}" studentTicketType="{{studentTicketType}}" train="{{specialTrain}}" urlOptions="{{urlOptions}}" vipMileage="{{vipMileage}}" wx:if="{{specialTrain}}"></list-item>
+                                        <block wx:for="{{list}}" wx:for-item="train" wx:key="tIndex">
+                                            <view wx:if="{{!filtering&&accurateMatchNum==index&&accurateMatchType>0}}">
+                                                <view class="filter-bar-bottomtxt-new font-size-32{{showTrainPointFilter?' font-size-24':''}}">
+                                                    <view class="line"></view>
+                                                    <block wx:if="{{shareCheckStatus&&accurateMatchType!=4}}">中转方案暂不支持分享，以下车次可分享</block>
+                                                    <block wx:elif="{{showTrainPointFilter}}">以下是不符合条件的其他车次</block>
+                                                    <block wx:else>以下是{{isCareMode?'':' '}}<view class="blod" style="{{isCareMode?'#333':''}}">{{trainWxs.removeSpaces(fromCityName||fromCity)}}-{{trainWxs.removeSpaces(toCityName||toCity)}}</view>{{isCareMode?'':' '}}的其他全部车次</block>
+                                                    <view class="line"></view>
+                                                </view>
+                                            </view>
+                                            <list-item bind:HKNearRecommend="HKNearRecommend" bind:collectChangeCallback="collectChangeCallback" bind:grabIntercept="grabIntercept" bind:hxDownEvent="hxDownEvent" bind:itemCheckedFlagChange="itemCheckedFlagChange" bind:onListRefresh="onListRefresh" bind:setSelectedItem="setSelectedItem" bind:showCollectBookPop="showCollectBookPop" bind:showHxMarketingPop="showHxMarketingPop" bind:showMarketingPop="showMarketingPop" bind:showPricePage="showPrice" blockMixSFC="{{blockMixSFC}}" class="list-item-comp" collectChangeData="{{collectChangeData}}" grabFitRule="{{grabFitRule}}" hasGetHxPlan="{{hasGetHxPlan}}" hasGetMarketingData="{{hasGetMarketingData}}" hasGetPreRate="{{hasGetPreRate}}" hxListMixStyle="{{hxListMixStyle}}" hxListMixStyleType="{{hxListMixStyleType}}" hxMixDiscountTags="{{hxMixDiscountTags}}" id="train-item-temp_{{train.tIndex}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" lastSelectedTrain="{{lastSelectedTrain}}" listInfo="{{listInfo}}" listName="normalList" listUIAB="{{listUIAB}}" nearTime="{{nearTime}}" needToDetail="{{needToDetail}}" nightObj="{{nightObj}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" shareCheckStatus="{{shareCheckStatus}}" shareCheckedList="{{shareCheckedList}}" shareMaxLength="{{shareMaxLength}}" studentTicketType="{{studentTicketType}}" train="{{train}}" trainXbackMoney="{{trainX.backMoney}}" trainXminiPrice="{{trainX.minTicketPrice}}" trainXtype="{{trainX.type}}" urlOptions="{{urlOptions}}" vipMileage="{{vipMileage}}"></list-item>
+                                        </block>
+                                        <block wx:if="{{!shareCheckStatus&&offlineList.length>0&&(curPage===totalPage||totalPage==0)}}">
+                                            <list-item bind:HKNearRecommend="HKNearRecommend" bind:grabIntercept="grabIntercept" bind:hxDownEvent="hxDownEvent" bind:setSelectedItem="setSelectedItem" bind:showPricePage="showPrice" blockMixSFC="{{blockMixSFC}}" class="list-item-comp" grabFitRule="{{grabFitRule}}" index="{{0}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" lastSelectedTrain="{{lastSelectedTrain}}" listInfo="{{listInfo}}" listName="offlineList" listUIAB="{{listUIAB}}" needToDetail="{{needToDetail}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" studentTicketType="{{studentTicketType}}" train="{{offlineList[0]}}" urlOptions="{{urlOptions}}" wx:if="{{!listAfF&&sellOutCount&&transfer.hasData}}"></list-item>
+                                            <view class="offline-list-container {{offLineShow?'open':''}}" hidden="{{!listAfF&&sellOutCount&&transfer.hasData&&offlineList.length<=1}}" style="{{!listUIAB&&!listAfF&&sellOutCount&&transfer.hasData?'margin-top: 0;':''}}">
+                                                <view class="offline-item" wx:for="{{offlineList}}" wx:for-item="offlineItem" wx:key="tIndex">
+                                                    <list-item bind:HKNearRecommend="HKNearRecommend" bind:grabIntercept="grabIntercept" bind:hxDownEvent="hxDownEvent" bind:setSelectedItem="setSelectedItem" bind:showPricePage="showPrice" blockMixSFC="{{blockMixSFC}}" class="list-item-comp" grabFitRule="{{grabFitRule}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" lastSelectedTrain="{{lastSelectedTrain}}" listInfo="{{listInfo}}" listName="offlineList" listUIAB="{{listUIAB}}" needToDetail="{{needToDetail}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" studentTicketType="{{studentTicketType}}" train="{{offlineItem}}" urlOptions="{{urlOptions}}" wx:if="{{!(!listAfF&&sellOutCount&&transfer.hasData&&index==0)}}"></list-item>
+                                                </view>
+                                                <view catchtap="toggleOfflineList" class="text font-size-32">
+                                                    <block wx:if="{{!offLineShow}}">已折叠{{!listAfF&&sellOutCount&&transfer.hasData?offlineList.length-1:offlineList.length}}班停运/暂停发售车次</block>
+                                                    <block wx:else>收起停运/暂停发售车次</block>
+                                                    <view class="stop-icon"></view>
+                                                </view>
+                                            </view>
+                                            <view catchtap="researchHome" class="flex v-flex-center h-flex-center btn-research" wx:if="{{!listAfF&&!transfer.hasData}}">重新查询</view>
+                                            <view catchtap="researchHome" class="flex v-flex-center h-flex-center btn-research" wx:elif="{{isNewUI&&sellOutCount&&!listAfF}}">重新查询</view>
+                                        </block>
+                                    </view>
+                                </block>
+                            </view>
+                            <view class="{{transfer.hasData?'transfer-box':''}} {{curPage==totalPage||totalPage==0?'':'hide'}}" hidden="{{shareCheckStatus}}" id="transferList" style="margin-top:{{transfer.hasData?10:0}}rpx" wx:if="{{hasRenderList&&!isOverBuyTime}}">
+                                <transfer-rec bind:copyFilterInit="copyFilterInit" bind:onListRefresh="onListRefresh" bind:onQucikFilterLoaded="onQucikFilterLoaded" bind:onQuickFilterTagsSync="onQuickFilterTagsSync" bind:showCarUserPop="showCarUserPop" bind:showHxMarketingPop="showHxMarketingPop" bind:showTFDeductInfo="showTFFFDeductInfo" bindsetIntoView="setIntoView" bindsetNoTransfer="setNoTransfer" bindsetScrollObserver="setScrollObserver" bindsetTransfer="setTransfer" bindshowHxPopEvent="showHxPopEvent" calendarMode="{{calendarMode}}" fromSource="1" fromType="1" gaibanAB="{{listUIAB}}" hxListMixItemIds="{{hxListMixItemIds}}" id="transfer-list" isAllOutOfService="{{isAllOutOfService}}" isCareMode="{{isCareMode}}" isNewFilter="{{isNewFilter}}" isNewUI="{{isNewUI}}" isShowModule="{{curPage==totalPage||totalPage==0}}" listCacheLength="{{listCacheLength}}" listDiscountTagAB="{{listDiscountTagAB}}" listInfo="{{listInfo}}" needCheckDate="1" noFilter="{{true}}" queryDate="{{queryDate}}" quickFilterAB="{{quickFilterAB}}" quickFilterLeastNum="{{quickFilterLeastNum}}" tabIndex="{{tabIndex}}" transFilters="{{transFilters}}" transferTime="{{transferTime}}" type="{{isStuFromIndex?'6':''}}" urlOptions="{{urlOptions}}"></transfer-rec>
+                            </view>
+                            <bottomAd tourInfo="{{tourInfo}}" traceInfo="{{traceInfo}}" wx:if="{{listGuanggao&&hasRenderList&&(curPage==totalPage||totalPage==0)}}"></bottomAd>
+                            <view class="hx-share-tips" hidden="{{!shareCheckStatus||list.length>0&&!filtering&&accurateMatchNum==0&&accurateMatchType>0&&accurateMatchType!=4}}" wx:if="{{isHasBottomHxTransfer}}">中转方案暂不支持分享</view>
+                        </view>
+                        <view hidden="{{!(tabIndex==2||tabIndex==6)}}">
+                            <flightListForTab activeIndex="{{adjacentAirportIndex}}" bind:clearNearFlightTabObserver="clearNearFlightTabObserver" bind:getScrollHeight="getScrollHeight" bind:onListRefresh="onListRefresh" bind:setAdjacentAirportInfo="setAdjacentAirportInfo" bind:setFlightMinPrice="setFlightMinPriceForTab" bind:setFlightTabFromHX="setFlightTabFromHX" bind:setNearFlightTabObserver="setNearFlightTabObserver" bind:setScrollTop="setScrollTopFormHX" bind:showCashBackPop="showCashBackPop" bind:showFFDeductInfo="showTFFFDeductInfo" bind:showFFNewDeductInfo="showFFNewDeductInfo" calendarMode="{{calendarMode}}" ffDataList="{{ffDataList}}" flightData="{{flightData}}" fromCity="{{fromCity}}" fromCityName="{{fromCityName}}" fullData="{{flightData}}" fullFlightData="{{fullFlightData}}" gnmxyhjgc1AB="{{gnmxyhjgc1AB}}" id="flightListForTab" isCareMode="{{isCareMode}}" isFFDataLoaded="{{isFFDataLoaded}}" isFlightTabZhiDaBiaoQian="{{isFlightTabZhiDaBiaoQian}}" isResult="{{flightIsResult}}" isShowIflightTip="{{isShowIflightTip}}" listCacheLength="{{listCacheLength}}" loadingForFlightTab="{{loadingForFlightTab}}" nearFlightList="{{nearFlightList}}" queryDate="{{queryDate}}" requestid="{{requestid}}" searchViewHeight="{{searchViewHeight}}" tabIndex="{{tabIndex}}" tabsInfo="{{tabsInfo}}" toCity="{{toCity}}" toCityName="{{toCityName}}" triggered="{{triggered}}" urlOptions="{{urlOptions}}"></flightListForTab>
+                        </view>
+                        <view hidden="{{tabIndex!=3&&tabIndex!=7}}" id="busItemList">
+                            <busQuickFilter bind:busQuickTap="busQuickTap" bind:updateBusScrollLeft="updateBusScrollLeft" filterList="{{busDataFilters}}" quickScrollLeft="{{quickBusScrollLeft}}" wx:if="{{(tabIndex==3||tabIndex==7)&&busDataFilters.length}}"></busQuickFilter>
+                            <itemBusForTab bind:showBusNotice="showBusNotice" busFilterData="{{busFilterData}}" fromCity="{{fromCity}}" id="busList" listCacheLength="{{listCacheLength}}" tabIndex="{{tabIndex}}" tabsInfo="{{tabsInfo}}" toCity="{{toCity}}" urlOptions="{{urlOptions}}"></itemBusForTab>
+                        </view>
+                        <view class="transfer-box" wx:if="{{tabIndex==5}}">
+                            <transfer-rec bind:copyFilterInit="copyFilterInit" bind:onListRefresh="onListRefresh" bind:onQucikFilterLoaded="onQucikFilterLoaded" bind:onQuickFilterTagsSync="onQuickFilterTagsSync" bind:showCarUserPop="showCarUserPop" bind:showHxMarketingPop="showHxMarketingPop" bind:showTFDeductInfo="showTFFFDeductInfo" bindsetIntoView="setIntoView" bindsetNoTransfer="setNoTransfer" bindsetScrollObserver="setScrollObserver" bindsetTransfer="setTransfer" bindshowHxPopEvent="showHxPopEvent" calendarMode="{{calendarMode}}" fromSource="2" gaibanAB="{{listUIAB}}" id="tab-transfer-list" isCareMode="{{isCareMode}}" isNewFilter="{{isNewFilter}}" isNewUI="{{isNewUI}}" isShowModule="{{true}}" listCacheLength="{{listCacheLength}}" listDiscountTagAB="{{listDiscountTagAB}}" noFilter="{{true}}" queryDate="{{queryDate}}" quickFilterAB="{{quickFilterAB}}" tabIndex="{{tabIndex}}" transFilters="{{transFilters}}" transferTime="{{transferTime}}" type="11" urlOptions="{{urlOptions}}"></transfer-rec>
+                        </view>
+                    </view>
+                </scroll-view>
+                <view class="btmCZ" id="btmCZ"></view>
+            </view>
+        </view>
+    </view>
+    <view hidden="{{!hasRenderList||tabIndex!=1||calendarMode==2||placeholder.length}}">
+        <shopCart id="shopCart" wx:if="{{showShopCart}}"></shopCart>
+    </view>
+    <couponBtn id="couponBtnModel"></couponBtn>
+    <view hidden="{{!hasRenderList||tabIndex!=1||calendarMode==2||!list.length}}">
+        <shareBtn bind:checkStatusToggle="checkStatusToggle" bind:getShareMaxLength="getShareMaxLength" id="shareBtnModel" isHasBottomHxTransfer="{{isHasBottomHxTransfer}}" queryDate="{{queryDate}}" searchParamInfo="{{searchParamInfo}}" shareCheckStatus="{{shareCheckStatus}}" shareCheckVote="{{shareCheckVote}}" shareCheckedHasDiscount="{{shareCheckedHasDiscount}}" shareCheckedList="{{shareCheckedList}}" trainListScreenShortToupiaoConfig="{{trainListScreenShortToupiaoConfig}}" urlOptions="{{urlOptions}}" wx:if="{{shareCheckVote}}"></shareBtn>
+    </view>
+    <view hidden="{{!hasRenderList||tabIndex!=1||showHxFilter||calendarMode==2||nearCityTrain.len>0&&(nearCityTrain.len<=4||!nearCityTrain.showAll)||!listCacheLength||shareCheckStatus}}">
+        <trainFilterNew bindfilterTrainList="filterTrainList" id="trainFilter" listUIAB="{{listUIAB}}"></trainFilterNew>
+    </view>
+    <view hidden="{{!hasRenderList||tabIndex!=2&&tabIndex!=6||calendarMode==2}}">
+        <flightFilter bindfilterFlightList="filterFlightList" flightSortAB="{{flightSortAB}}" id="flightFilter" wx:if="{{true||flightData&&flightData.length||ffDataList&&ffDataList.length||fullFlightData&&fullFlightData.length||nearFlightList&&nearFlightList.length&&!(tabsInfo&&tabsInfo.ShowAdjacentAirport&&tabsInfo.AdjacentAirportInfo&&tabsInfo.AdjacentAirportInfo.length>0)}}"></flightFilter>
+    </view>
+    <filterNew bind:confirmOptsNew="copyConfirmOptsNew" bind:filterBarMD="copyFilterBarMD" gaibanAB="{{listUIAB}}" id="copyNewFilter" isCareMode="{{isCareMode}}" isNewQuickFilterForFilterNew="{{isNewQuickFilterForFilterNew}}" isNewUI="{{isNewUI}}" quickFilterAB="{{quickFilterAB}}" style="{{(tabIndex==1||tabIndex==5)&&calendarMode!=2&&(showHxFilter||tabIndex==5)?'':'display: none;'}}" tagsForFilterNew="{{tagsForFilterNew}}" wx:if="{{hasRenderList&&isShowHxFilter}}"></filterNew>
+    <view hidden="{{!hasRenderList||tabIndex!=3&&tabIndex!=7||calendarMode==2}}">
+        <busFilter bind:submit="busFilterForTab" defaultChecked="{{busFilterData}}" id="busFilter"></busFilter>
+    </view>
+    <view data-name="tbook1" id="page-appear"></view>
+</view>
+<view bindtap="closePrice" catchtouchmove="noAction" class="maskLayer price-pad" style="height: 100%" wx:if="{{showSeatPrice}}">
+    <view class="price-block">
+        <view class="price-bg">
+            <view class="price-warn" wx:if="{{!seatPriceDetail.isPrivate}}">
+                <span class="pad-2th">*</span>卧铺价格仅供参考，实际以占座成功后为准</view>
+            <view class="price-warn" wx:if="{{seatPriceDetail.isPrivate}}">
+                <span class="pad-2th">*</span>卧铺价格仅供参考，实际以出票成功后为准</view>
+            <view class="price-detail">
+                <view class="upPrice">
+                    <text class="seatType">{{seatPriceDetail.cn}}上铺</text>
+                    <text class="seatPrice">¥{{studentTicketType==1&&seatPriceDetail.upPrice_stu?seatPriceDetail.upPrice_stu:seatPriceDetail.upPrice}}</text>
+                </view>
+                <view class="upPrice" wx:if="{{seatPriceDetail.midPrice>0}}">
+                    <text class="seatType">{{seatPriceDetail.cn}}中铺</text>
+                    <text class="seatPrice">¥{{studentTicketType==1&&seatPriceDetail.midPrice_stu?seatPriceDetail.midPrice_stu:seatPriceDetail.midPrice}}</text>
+                </view>
+                <view class="upPrice">
+                    <text class="seatType">{{seatPriceDetail.cn}}下铺</text>
+                    <text class="seatPrice">¥{{studentTicketType==1&&seatPriceDetail.downPrice_stu?seatPriceDetail.downPrice_stu:seatPriceDetail.downPrice}}</text>
+                </view>
+            </view>
+        </view>
+        <view catchtap="closePrice" class="price-close"></view>
+    </view>
+</view>
+<block wx:if="{{hasRenderList||hasOnReady}}">
+    <custom-share id="customShare" pageName="list"></custom-share>
+    <screenShotAlert id="screenShotAlert"></screenShotAlert>
+    <screenShotAlertCoupon bind:showCouponBtn="showCouponBtn" id="screenShotAlertCoupon"></screenShotAlertCoupon>
+    <airTicketRecommend beginDate="{{beginDate}}" bindviewPlane="viewPlane" id="airTicketRecommend" isNearObj="{{tabsInfo}}" list="{{list}}" start="{{fromCityName}}" to="{{toCityName}}"></airTicketRecommend>
+    <popMask id="preBookiPop">
+        <view class="pre-book-i"></view>
+    </popMask>
+    <popMask id="noticePop">
+        <view class="notice-box">
+            <scroll-view scrollX class="notice-list" wx:if="{{noticeArr.length>1}}">
+                <view class="notice-inner {{noticeArr.length<4?'scroll-style':''}}">
+                    <view bindtap="selectNotice" class="notice-self {{item.active?'notice-active':''}}" data-index="{{index}}" wx:for="{{noticeArr}}" wx:key="index">{{item.title}}<view class="notice-line" wx:if="{{item.active}}"></view>
+                    </view>
+                </view>
+            </scroll-view>
+            <scroll-view scrollY bindscroll="noticeHandelScroll" class="scroll-view measures" id="measuresId" scrollIntoView="{{toView}}" scrollTop="0">
+                <view class="measures-detail" id="N{{index}}" wx:for="{{noticeArr}}" wx:key="index">
+                    <view class="behaviour">{{item.title}}<view class="tag" style="{{item.riskLevelStyle}}" wx:if="{{item.riskLevel}}">{{item.riskLevelTxt}}</view>
+                    </view>
+                    <view class="desc">
+                        <rich-text class="{{item.expandText=='展开'&&item.richText.length>=250?'expand-hide':''}}" nodes="{{item.richText}}"></rich-text>
+                    </view>
+                    <view bindtap="expand" class="expand" data-measureIndex="{{index}}" wx:if="{{item.expandText&&item.richText.length>=250}}">{{item.expandText}}全部<view class="expand-icon" style="{{item.expandText=='展开'?'':'transform: rotate(180deg)'}}"></view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </popMask>
+    <hxCustomerCities id="hxCustomerCities"></hxCustomerCities>
+    <hkNear bind:onListRefresh="onListRefresh" id="hkNear"></hkNear>
+    <fc-ad-pop imageUrl="{{trainHotelAd.adDetail.imageUrl}}" show="{{trainHotelAd.adDetail.show}}" titleUrl="{{trainHotelAd.adDetail.titleUrl}}"></fc-ad-pop>
+    <fc-ad-share-pop bind:adShareTapped="adShareTapped" imageUrl="{{trainHotelAd.adDetail.imageUrl}}" shareInfo="{{trainHotelAd.adDetail.shareInfo}}" show="{{trainHotelAd.adDetail.showSharePop}}"></fc-ad-share-pop>
+    <popMask id="busNoticePop">
+        <view class="item-bus-content">本次行程分两段出行。需在第一程结束后中转下车，换乘车辆出行。</view>
+    </popMask>
+    <popMask class="" id="tfDeductInfo-pop">
+        <view class="tfDeductInfo-content">
+            <rich-text nodes="{{fxDeductPopInfo.deductRemark}}" style="word-break: break-all"></rich-text>
+        </view>
+    </popMask>
+    <popMask id="hxUseCarPop">
+        <view class="tfDeductInfo-content hxUseCarPop">
+            <view>{{subUseCarText}}</view>
+            <rich-text nodes="{{useCarText}}" style="word-break: break-all"></rich-text>
+        </view>
+    </popMask>
+    <collectBook id="collectBookPop"></collectBook>
+    <marketingPop id="marketingPop"></marketingPop>
+    <vipMilesPopup bind:hideAdPop="hideAdPop" id="vipMilesPopup" vipMileage="{{vipMileage}}" wx:if="{{vipMileage&&vipMileage.showPop}}"></vipMilesPopup>
+    <cashBack id="cashBackPop" wx:if="{{tabIndex==1||tabIndex==2||tabIndex==6}}"></cashBack>
+    <bto-panel bind:canShow="trainXcanShow" bind:close="trainXclose" bind:participate="trainXparticipate" channel="{{trainX.channel}}" odPair="{{trainX.odPair}}" pageSource="{{trainX.pageSource}}" projectSource="{{trainX.projectSource}}" show="{{trainX.show&&list.length>0}}" subProjectSource="{{trainX.subProjectSource}}" traceInfo="{{trainX.traceInfo}}" wx:if="{{trainX.odPair.departureStationCode}}"></bto-panel>
+</block>
+<sameTrainTipPop id="hxSameTrainTipPop"></sameTrainTipPop>
+<author id="__PrivacyAuthorization"></author>
+<hxFFPriceDiscountPop bind:forwardFFTo="forwardFFTo" id="hxFFPriceDiscountPop" urlOptions="{{urlOptions}}"></hxFFPriceDiscountPop>
+<view class="list-ad-wrap" hidden="{{vipMileage&&vipMileage.showPop&&!showCommuteMilePop}}" wx:if="{{tourInfo}}">
+    <ad adCode="WX_Train_Ordinary_NoTrainListPopup" bind:hidden="hiddenPop" bind:shown="shown" popupzIndex="20" tourInfo="{{tourInfo}}" traceInfo="{{traceInfo}}"></ad>
+</view>
+<hxGuideMarketingPop id="hxGuideMarketingPop"></hxGuideMarketingPop>
+<checkinRewardMilesPopup abGroup="{{huocheXqiandao}}" id="checkinRewardMilesPopup" wx:if="{{huocheXqiandao}}"></checkinRewardMilesPopup>
+
+<wxs module="tab" src="../page/mergeTrain/preload/list/tab.wxs"/>
+<wxs module="trainWxs" src="../page/mergeTrain/preload/list/train.wxs"/>

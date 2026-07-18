@@ -1,0 +1,40 @@
+<import src="./page/top/pages/scenery/detail/template/discountInfoPop/index.wxml"></import>
+<view bind:tap="goDayTrip" class="daytrip-item {{policyIndex!==0&&'hasLine'}} {{resourceItem.navigationBarId==='29912'&&'dayTripCar'}} {{dataListLength-1===policyIndex&&collapsed&&'last-item'}}" data-track="{{({resourceItem:resourceItem,resourceIndex:resourceIndex,productItem:productItem,dayTripInfo:dayTripInfo,policyIndex:policyIndex,_key:policyIndex,btnName:'订',policyInfo:dayTripInfo})}}" data-url="{{dayTripInfo.oneDayTravelUrl}}" mark:trackId="100144">
+    <view class="img-box" style="background: url({{utils.setImageSize(dayTripInfo.lineImage,'320x580',isSupportWebp)}}) center/cover no-repeat" wx:if="{{resourceItem.navigationBarId!=='29912'}}">
+        <view class="departure flex-end-center" wx:if="{{dayTripInfo.departurePlace&&resourceItem.navigationBarId==='29905'}}">{{dayTripInfo.departurePlace}}</view>
+    </view>
+    <view class="ticket-wrap">
+        <view class="ticket-name">{{dayTripInfo.lineName}}</view>
+        <view class="first-row-label flex row-node" wx:if="{{dayTripInfo.firstRowLabels&&dayTripInfo.firstRowLabels.length}}">
+            <view class="item blue" wx:for="{{dayTripInfo.firstRowLabels}}" wx:for-index="labelIndex" wx:for-item="label" wx:key="labelIndex">{{label.labelName}}</view>
+        </view>
+        <template is="line_tag_list" data="{{lineTagList:dayTripInfo.secondRowLabels,showNew:dayTripInfo.isNewProduct,newIconUrl:dayTripInfo.newProductUrl}}" wx:if="{{dayTripInfo.secondRowLabels&&dayTripInfo.secondRowLabels.length}}"></template>
+        <template is="rich_tag_list" data="{{featureList:dayTripInfo.packageSummaryList}}" wx:if="{{dayTripInfo.packageSummaryList&&dayTripInfo.packageSummaryList.length}}"></template>
+        <view class="comment-emotional flex-center-start row-node" wx:if="{{dayTripInfo.score||dayTripInfo.payOrderCountDesc||dayTripInfo.recentUvDesc}}">
+            <block wx:if="{{dayTripInfo.score}}">
+                <view class="score flex-center font-tc-currency">{{dayTripInfo.score}}</view>
+                <view class="phrase" wx:if="{{dayTripInfo.payOrderCountDesc}}">{{dayTripInfo.payOrderCountDesc}}</view>
+                <view class="phrase" wx:elif="{{dayTripInfo.recentUvDesc}}">{{dayTripInfo.recentUvDesc}}</view>
+            </block>
+            <view class="phrase" wx:elif="{{dayTripInfo.payOrderCountDesc}}">{{dayTripInfo.payOrderCountDesc}}</view>
+            <view class="phrase" wx:elif="{{dayTripInfo.recentUvDesc}}">{{dayTripInfo.recentUvDesc}}</view>
+        </view>
+        <view class="btn-block">
+            <view class="book-price-node flex" style="margin-top: -{{priceMoveSize}}rpx">
+                <view class="price-box flex-end-center {{dayTripInfo.couponPlatName||dayTripInfo.couponPriceSimpDesc?'has-coupon':''}}">
+                    <mutiPrice price="{{dayTripInfo.couponShowType===1?dayTripInfo.discountAmount:dayTripInfo.minSalePrice}}" priceUnit="{{dayTripInfo.priceUnit}}" styleConfig="{{detailPriceStyle}}" wx:if="{{dayTripInfo.minSalePrice}}"></mutiPrice>
+                    <view class="coupon-tip flex-center" wx:if="{{dayTripInfo.couponPlatName||dayTripInfo.couponPriceSimpDesc}}">
+                        <view class="coupon-tip-item" wx:if="{{dayTripInfo.couponPlatName}}">{{dayTripInfo.couponPlatName}}</view>
+                        <view class="coupon-tip-item" wx:if="{{dayTripInfo.couponPriceSimpDesc}}">{{dayTripInfo.couponPriceSimpDesc}}</view>
+                        <image class="coupon-tip-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/array_red.png"></image>
+                    </view>
+                </view>
+                <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,resourceIndex:resourceIndex,productItem:productItem,dayTripInfo:dayTripInfo,policyIndex:policyIndex,btnName:'订',policyInfo:dayTripInfo} ]}}">
+                    <view class="btn-info">订</view>
+                </eventTrack>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="utils" src="../../../../../../../../page/top/utils/util.wxs"/>

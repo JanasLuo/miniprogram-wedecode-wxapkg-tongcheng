@@ -1,0 +1,193 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.contact-item {
+    justify-content: flex-start!important
+}
+
+.history-position {
+    line-height: 116rpx;
+    position: relative
+}
+
+.add-user {
+    color: #333;
+    display: flex;
+    font-size: 30rpx;
+    height: 116rpx
+}
+
+.add-user-icon {
+    background: url("https://file.40017.cn/trainwechat/miniapp/icon-add-1th.png") no-repeat;
+    background-size: 100%;
+    height: 36rpx;
+    margin-right: 12rpx;
+    width: 36rpx
+}
+
+.delete-user {
+    align-items: flex-end;
+    color: #999;
+    font-size: 30rpx;
+    height: 60rpx;
+    justify-content: center
+}
+
+.text-bold {
+    font-weight: 700
+}
+
+.acc-history-item-cur::before {
+    background-image: url(https://file.40017.cn/trainwechat/icon/select.png);
+    background-repeat: no-repeat;
+    background-size: 36rpx;
+    content: "";
+    height: 36rpx;
+    position: absolute;
+    right: 0;
+    top: 40rpx;
+    width: 36rpx
+}
+
+.acc-history-item-color::before {
+    background-image: url(https://file.40017.cn/trainwechat/icon/noselect.png)
+}
+
+.p-item {
+    width: 100%
+}
+
+.contact-item-border::after {
+    border-bottom: 2rpx solid rgba(0,0,0,.06);
+    content: "";
+    left: 76rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: scaleY(.5);
+    width: calc(100% - 76rpx);
+    z-index: 9
+}
+
+.history-list {
+    background: #fff;
+    padding: 0 32rpx 60rpx
+}
+
+.p-name {
+    color: #ccc!important
+}
+
+.remove-icon {
+    height: 100%;
+    margin-left: 0rpx;
+    position: absolute;
+    width: 68rpx
+}
+
+.remove-icon::before {
+    background: #00c777;
+    border-radius: 40rpx;
+    height: 40rpx;
+    margin: -20rpx;
+    width: 40rpx
+}
+
+.remove-icon::after,.remove-icon::before {
+    content: "";
+    left: 50%;
+    position: absolute;
+    top: 50%
+}
+
+.remove-icon::after {
+    background-color: #fff;
+    height: 4rpx;
+    margin: -2rpx -10rpx;
+    width: 20rpx
+}
+
+.new-remove-icon {
+    height: 100%;
+    margin-left: 0rpx;
+    position: absolute;
+    width: 36rpx
+}
+
+.new-remove-icon::before {
+    background: 0 0;
+    border: 2rpx solid #ff7864;
+    border-radius: 40rpx;
+    content: "";
+    height: 36rpx;
+    left: 50%;
+    margin: -20rpx;
+    position: absolute;
+    top: 50%;
+    width: 36rpx
+}
+
+.new-remove-icon::after {
+    background: #ff7864;
+    border-radius: 2rpx;
+    content: "";
+    height: 4rpx;
+    left: 50%;
+    margin: -2rpx -11rpx;
+    position: absolute;
+    top: 50%;
+    width: 20rpx
+}
+
+.new-ui-p-name {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 400;
+    line-height: 116rpx
+}
+
+@keyframes move_icon {
+    0% {
+        transform: rotate(0)
+    }
+
+    100% {
+        transform: rotate(180deg)
+    }
+}
+
+.move-icon {
+    animation: move_icon .4s ease 0s 1;
+    animation-fill-mode: forwards
+}
+
+@keyframes move_item {
+    0% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(50px)
+    }
+}
+
+.move-item {
+    animation: move_item .3s ease .3s 1;
+    animation-fill-mode: forwards
+}
+
+.acc-user-name-cur {
+    color: #00c777
+}
+
+.p-name-padding {
+    padding-left: 0
+}
+
+.delete-icon {
+    height: 36rpx;
+    margin-right: 32rpx;
+    position: relative;
+    width: 36rpx
+}

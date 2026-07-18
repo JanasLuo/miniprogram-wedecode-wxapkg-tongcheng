@@ -1,0 +1,57 @@
+<template name="daytripExplain">
+    <view class="daytripBox">
+        <view class="top">
+            <view class="title">
+                <image class="img" mode="" src="https://file.40017.cn/img140017cnproduct/mpwl/order/scenery_explain1@2x.png"></image>
+            </view>
+            <swiper autoplay="{{true}}" circular="{{true}}" class="swiperBox" interval="3000" vertical="{{true}}">
+                <swiper-item wx:if="{{explainSaleInfo.buyersCountDesc}}">
+                    <view class="swiperItem">{{explainSaleInfo.buyersCountDesc}}</view>
+                </swiper-item>
+                <swiper-item wx:if="{{explainSaleInfo.saleCountDesc}}">
+                    <view class="swiperItem">{{explainSaleInfo.saleCountDesc}}</view>
+                </swiper-item>
+                <swiper-item wx:if="{{explainSaleInfo.goodCountDesc}}">
+                    <view class="swiperItem">{{explainSaleInfo.goodCountDesc}}</view>
+                </swiper-item>
+            </swiper>
+        </view>
+        <scroll-view scrollX class="list {{daytripExplainList.length===1?'width100':''}}" scrollLeft="{{daytripExplainListSrollLeft}}" scrollWithAnimation="{{true}}" wx:if="{{daytripExplainList.length}}">
+            <view bindtap="handleCheckClick" class="item {{explainSelectProductIndex===index?'on':''}} {{daytripExplainList.length===1?'width100':''}}" data-index="{{index}}" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:item.packageIconType,id:item.productCode,price:item.packageList[explainSelectPackageIndex].packageTotalPrice})}}" id="daytripExplainItem" mark:trackId="100655" wx:if="{{item.packageList&&item.packageList.length}}" wx:for="{{daytripExplainList}}" wx:key="index">
+                <eventTrack trackData="{{[ 100654,{sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:item.packageIconType,id:item.productCode,price:item.packageList[explainSelectPackageIndex].packageTotalPrice} ]}}">
+                    <view class="titleBox">
+                        <view class="title">
+                            <image class="icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_people.png" wx:if="{{item.packageIconType=='10'}}"></image>
+                            <image class="icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_electron.png" wx:if="{{item.packageIconType=='20'}}"></image>
+                            <text class="txt">{{basicInfo.resourceName}}</text>
+                            <view class="title-type">{{item.packageIconType=='10'?'人工':'电子'}}讲解</view>
+                        </view>
+                    </view>
+                    <view class="scoreDesc" wx:if="{{item.packageList[explainSelectPackageIndex].score&&item.packageList[explainSelectPackageIndex].comments}}">
+                        <view class="score">{{item.packageList[explainSelectPackageIndex].score}}分</view>“<view class="desc">{{item.packageList[explainSelectPackageIndex].comments}}</view>”</view>
+                    <view class="operateLabel" wx:else>
+                        <view class="labelItem" wx:if="{{item.packageList[explainSelectPackageIndex].score}}">{{item.packageList[explainSelectPackageIndex].score}}分</view>
+                        <view class="labelItem" wx:for="{{item.packageList[explainSelectPackageIndex].operateLabelItems}}" wx:for-index="i" wx:for-item="op" wx:key="i">{{op}}</view>
+                    </view>
+                    <view class="orderLabel">
+                        <view catchtap="openInfoPop" class="labelItem" data-index="{{index}}" mark:trackId="" wx:for="{{item.packageList[explainSelectPackageIndex].bookLabelItems}}" wx:for-index="i" wx:for-item="op" wx:key="i">
+                            <view class="txt">{{op}}</view>
+                        </view>
+                        <view catchtap="openInfoPop" class="btn infoBtn" data-index="{{index}}" mark:trackId="">购买须知</view>
+                    </view>
+                    <view class="bottom">
+                        <view class="price">
+                            <view class="price-desc">{{item.packageList[explainSelectPackageIndex].packagePriceDesc}}</view>
+                            <view class="yuan">￥</view>
+                            <view class="num font-tc-currency">{{item.packageList[explainSelectPackageIndex].packageTotalPrice}}</view>
+                        </view>
+                        <view class="hasCoupon" wx:if="{{item.packageList[explainSelectPackageIndex].coupon&&item.packageList[explainSelectPackageIndex].coupon.couponPriceSimpDesc}}">
+                            <text class="txt">{{item.packageList[explainSelectPackageIndex].coupon.couponPriceSimpDesc}}</text>
+                        </view>
+                        <view class="check {{explainSelectProductIndex===index?'on':''}}"></view>
+                    </view>
+                </eventTrack>
+            </view>
+        </scroll-view>
+    </view>
+</template>

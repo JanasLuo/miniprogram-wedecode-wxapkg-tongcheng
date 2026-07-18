@@ -1,0 +1,241 @@
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+.face-pop {
+    position: fixed;
+    z-index: 3001
+}
+
+.face-pop,.face-pop-mask {
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 100%
+}
+
+.face-pop-mask {
+    background: rgba(0,0,0,.7);
+    position: absolute;
+    z-index: 0
+}
+
+.face-pop-content {
+    background-color: #fff3ee;
+    border-radius: 40rpx;
+    position: relative;
+    width: 560rpx
+}
+
+.face-pop-content .bg-img {
+    height: 290rpx;
+    margin-top: -145rpx;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0
+}
+
+.face-pop-content .icon-close {
+    height: 56rpx;
+    position: absolute;
+    right: 0;
+    top: -230rpx;
+    width: 56rpx
+}
+
+.face-pop-content .main {
+    margin-top: -145rpx;
+    padding-bottom: 30rpx;
+    padding-top: 133rpx;
+    position: relative
+}
+
+.face-pop-content .main .icon-member-type {
+    height: 64rpx;
+    left: 226rpx;
+    position: absolute;
+    top: -20rpx;
+    width: 158rpx
+}
+
+.face-pop-content .main .title-container {
+    height: 112rpx;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.face-pop-content .main .title-container .left {
+    height: 60rpx;
+    margin-right: 10rpx;
+    width: 338rpx
+}
+
+.face-pop-content .main .title-container .right {
+    height: 60rpx;
+    margin-left: 10rpx;
+    width: 58rpx
+}
+
+.face-pop-content .main .content-container {
+    background: linear-gradient(180deg,hsla(0,0%,100%,.5),#fff 13%,#fff);
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    margin-bottom: 20rpx;
+    overflow: auto;
+    padding: 20rpx;
+    width: 520rpx
+}
+
+.face-pop-content .main .content-container.h-420px {
+    height: 420rpx
+}
+
+.face-pop-content .main .content-container .line {
+    height: 22rpx;
+    width: 100%
+}
+
+.face-pop-content .main .content-container .coupon-item {
+    height: 120rpx;
+    margin-bottom: 14rpx;
+    width: 100%
+}
+
+.face-pop-content .main .content-container .coupon-item.last {
+    margin-bottom: 0
+}
+
+.face-pop-content .main .content-container .coupon-item .price {
+    background-color: #fffaf9;
+    border-radius: 14rpx 0 0 14rpx;
+    box-sizing: border-box;
+    height: 100%;
+    padding-left: 12rpx;
+    position: relative;
+    width: 150rpx
+}
+
+.face-pop-content .main .content-container .coupon-item .price::after {
+    border: 3rpx solid #ffcec7;
+    border-radius: 28rpx 0 0 28rpx;
+    border-right: none;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.face-pop-content .main .content-container .coupon-item .price .price-num {
+    font-size: 60rpx;
+    font-weight: 500;
+    line-height: 60rpx
+}
+
+.face-pop-content .main .content-container .coupon-item .price .price-suffix {
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 30rpx;
+    transform: translateY(-4rpx)
+}
+
+.face-pop-content .main .content-container .coupon-item .price .price-tag {
+    background-color: #ffe5df;
+    border-radius: 13rpx;
+    color: #f17153;
+    font-size: 20rpx;
+    height: 26rpx;
+    line-height: 20rpx;
+    margin-top: 5rpx;
+    width: 88rpx
+}
+
+.face-pop-content .main .content-container .coupon-item .line {
+    height: 100%;
+    width: 24rpx
+}
+
+.face-pop-content .main .content-container .coupon-item .right {
+    background-color: #fffaf9;
+    border-radius: 0 14rpx 14rpx 0;
+    height: 100%;
+    position: relative
+}
+
+.face-pop-content .main .content-container .coupon-item .right::after {
+    border: 3rpx solid #ffcec7;
+    border-left: none;
+    border-radius: 0 28rpx 28rpx 0;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.face-pop-content .main .content-container .coupon-item .right .new-tag {
+    background-color: #ffe8dd;
+    border-radius: 0 14rpx 0 10rpx;
+    color: #ff9861;
+    font-size: 18rpx;
+    height: 24rpx;
+    line-height: 18rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 84rpx
+}
+
+.face-pop-content .main .content-container .coupon-item .right .content {
+    height: 100%;
+    padding-left: 16rpx;
+    padding-right: 20rpx
+}
+
+.face-pop-content .main .content-container .coupon-item .right .content .name {
+    color: #111;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 36rpx;
+    margin-bottom: 1rpx;
+    width: 100%
+}
+
+.face-pop-content .main .content-container .coupon-item .right .content .desc {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 36rpx
+}
+
+.face-pop-content .main .liner-mask {
+    background: linear-gradient(270deg,#fff3ee,#fff3ee 50%,hsla(0,0%,100%,0));
+    bottom: -100rpx;
+    height: 520rpx;
+    position: absolute;
+    transform: rotate(90deg);
+    width: 80rpx
+}
+
+.face-pop-content .main .face-pop-btn {
+    background: linear-gradient(93deg,#fe7432,#fd4826 99%);
+    border-radius: 55.5rpx;
+    box-shadow: inset -14rpx 0rpx 42rpx 0rpx rgba(255,21,243,.769);
+    color: #fff;
+    font-size: 34rpx;
+    font-weight: 500;
+    height: 88rpx;
+    line-height: 34rpx;
+    width: 500rpx
+}

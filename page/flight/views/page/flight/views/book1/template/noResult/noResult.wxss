@@ -1,0 +1,110 @@
+.no-result {
+    align-items: center;
+    color: #999;
+    padding-top: 160rpx
+}
+
+.no-result .img {
+    background: url("https://file.40017.cn/assets/miniApp/book1/b1-nodata.png") no-repeat;
+    background-size: contain;
+    height: 250rpx;
+    margin: 0 auto;
+    width: 251rpx
+}
+
+.no-result .option-btn {
+    background: #fff;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 32rpx;
+    height: 80rpx;
+    margin: 30rpx 0;
+    width: 420rpx
+}
+
+.no-direct {
+    background: url("https://file.40017.cn/assets/miniApp/book1/b1-noresult.png") no-repeat 100%;
+    background-size: 274rpx 163rpx;
+    color: #2f4b66;
+    height: 163rpx;
+    justify-content: center;
+    margin: 0 16rpx 0 28rpx;
+    padding-right: 274rpx
+}
+
+.no-direct .title {
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 6rpx
+}
+
+.no-direct2 {
+    justify-content: center;
+    padding: 16rpx 30rpx
+}
+
+.no-direct2 .img {
+    background: url("https://file.40017.cn/assets/miniApp/book1/noresult/b1_no_direct.png") no-repeat 50%/contain;
+    height: 28rpx;
+    width: 606rpx
+}
+
+.no-wrap {
+    margin-top: 200rpx;
+    text-align: center
+}
+
+.no-wrap .no_result_bg {
+    background: url("https://file.40017.cn/assets/miniApp/book1/noresult/img1.png") no-repeat;
+    background-size: contain;
+    height: 288rpx;
+    margin: 0 auto;
+    width: 480rpx
+}
+
+.no-wrap .no_result_bg.nonet {
+    background: url("https://file.40017.cn/assets/miniApp/book1/noresult/img2.png") no-repeat;
+    background-size: contain
+}
+
+.no-wrap .no-btn {
+    color: #666;
+    font-size: 36rpx;
+    height: 80rpx;
+    width: 420rpx
+}
+
+.no-wrap .research {
+    background: #fff;
+    border-radius: 40rpx;
+    color: #666;
+    margin: 0 auto
+}
+
+.no-wrap .customtrip {
+    background: #e3f7ef;
+    border-radius: 40rpx;
+    color: #06c584;
+    margin: 20rpx auto
+}
+
+.no-wrap .customtrip.border-all::after {
+    border: 2px solid #06c584;
+    border-radius: 80rpx
+}
+
+.no-wrap .research.border-all::after {
+    border: 2rpx solid #e6e6e6;
+    border-radius: 80rpx
+}
+
+.no-wrap .no_result_text {
+    color: #999;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    margin: 10rpx 0
+}
+
+.no-wrap .tel {
+    color: #5680e9
+}

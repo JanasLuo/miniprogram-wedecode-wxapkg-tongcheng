@@ -1,0 +1,48 @@
+<view class="m-passenger" wx:if="{{showAddPassenger==1}}">
+    <view class="passenger-info flex">
+        <text class="passenger-info-title flex-1 fs-32">请填写乘客信息</text>
+    </view>
+    <view class="add-passenger">
+        <view class="item flex-box v-flex-center">
+            <text class="pn-label flex-y-center">乘客姓名</text>
+            <input alwaysEmbed="{{!0}}" bindinput="nameChange" class="input-val mar-t-4 name-ipt pn-content flex1 flex-y-center" placeholder="与乘客证件姓名一致" placeholderClass="holder-style" type="text" value="{{addPassengerInfo.passengerName}}"></input>
+        </view>
+        <view class="item flex-box v-flex-center certNo">
+            <view class="type-label">
+                <text bindtap="chooseCertTypeJump" class="pn-label flex-y-center">身份证</text>
+                <i bindtap="chooseCertTypeJump" class="icon-arrow"></i>
+            </view>
+            <input alwaysEmbed="{{!0}}" bindinput="certNoChange" class="input-val mar-t-4 card-input" maxlength="18" placeholder="请输入乘客身份证号" placeholderClass="holder-style" type="idcard" value="{{addPassengerInfo.passengerCertNo}}"></input>
+        </view>
+        <view class="item flex-box v-flex-center">
+            <text class="pn-label flex-y-center">乘客手机号</text>
+            <input alwaysEmbed="{{!0}}" bindinput="phoneChange" class="input-val mar-t-4" maxlength="11" placeholder="请输入乘客本人手机号" placeholderClass="holder-style" type="number" value="{{addPassengerInfo.passengerMobile}}"></input>
+        </view>
+        <view animation="{{backEditAni}}" class="btn">
+            <button animation="{{backEditAni}}" bindtap="submit" class="complete-btn">完成</button>
+        </view>
+    </view>
+</view>
+<confirmMsg catch:cancelEvent="goBackEdit" catch:confirmEvent="addtcLinker" confirmMsg="{{cttmConfirm}}" isShowConfirm="{{isShowCTTM}}">
+    <view slot="customConfirm-slotTitle">
+        <view class="custom-slotTitle">请确认身份信息</view>
+    </view>
+    <view slot="customConfirm-slotMsg">
+        <view class="custom-slotMsg">
+            <view class="custom-slotMsg-label">
+                <view class="custom-slotMsg-label-icon"></view>
+                <text>请仔细填写以下身份信息，否则影响购票</text>
+            </view>
+            <view class="custom-slotMsg-content">
+                <view class="csc-item">
+                    <text class="csci-key">乘客姓名：</text>
+                    <text class="csci-val">{{addPassengerInfo.passengerName}}</text>
+                </view>
+                <view class="csc-item m-t-24">
+                    <text class="csci-key">身份证号：</text>
+                    <text class="csci-val">{{passengerCertNoFormat}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</confirmMsg>

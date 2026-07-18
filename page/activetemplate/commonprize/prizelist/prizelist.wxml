@@ -1,0 +1,41 @@
+<view class="prize-body">
+    <view class="top-content">
+        <view class="top-notice">*只保留6个月的奖励记录</view>
+        <view bindtap="toJumpMileage" class="top-mileage" wx:if="{{prizeData.mileage>0}}">
+            <view>里程: {{prizeData.mileage}}</view>
+            <image src="{{imgRoot}}arrow_right.png"></image>
+        </view>
+        <view bindtap="toJumpCash" class="top-mileage" wx:if="{{prizeData.cash>0}}">
+            <view>现金: ¥{{prizeData.cash}}</view>
+            <image src="{{imgRoot}}arrow_right.png"></image>
+        </view>
+    </view>
+    <view class="prize-list" wx:if="{{prizeList.length>0}}">
+        <view class="prize-item" wx:for="{{prizeList}}" wx:key="index">
+            <image class="item-status" src="{{imgRoot}}icon_ysy.png" wx:if="{{item.orderState==2&&item.prizeType!=1&&item.prizeType!=2&&item.prizeType!=5}}"></image>
+            <image class="item-status" src="{{imgRoot}}icon_ygq.png" wx:if="{{item.orderState==4}}"></image>
+            <image bindtap="jumpDetail" class="prize-img" data-position="{{index}}" data-type="1" src="{{item.smallImage}}"></image>
+            <view bindtap="jumpDetail" class="prize-right" data-position="{{index}}" data-type="1">
+                <view class="prize-tt">{{item.resName}}</view>
+                <view class="prize-time">获取时间：{{item.orderTime}}</view>
+            </view>
+            <view class="item-status-txt" wx:if="{{item.prizeType==1&&(item.orderState==1||item.orderState==2)}}">{{item.orderState==1?'待发货':'已发货'}}</view>
+            <view class="item-status-txt" wx:if="{{item.prizeType==2&&(item.orderState==1||item.orderState==2)}}">{{item.orderState==1?'待充值':'已充值'}}</view>
+            <view bindtap="jumpDetail" class="prize-btn" data-position="{{index}}" data-type="2" wx:if="{{(item.prizeType==1&&item.orderState==0||item.prizeType==2&&item.orderState==0||item.prizeType!=1&&item.prizeType!=2&&item.state!=4)&&item.btnDesc}}">{{item.btnDesc}}</view>
+        </view>
+    </view>
+    <view class="prize-empty" hidden="{{showLoading||!showLoading&&prizeList.length>0}}">
+        <image class="prize-empty-img" src="{{imgRoot}}cardstock.png"></image>
+        <view class="prize-empty-txt">暂时没有相关奖品哦~</view>
+        <view bindtap="handleEmpty" class="prize-empty-btn">去赚奖励</view>
+    </view>
+    <view bindtap="showTab" class="bottom-tab {{ipX?'bottom-tab-ix':''}}" hidden="{{projectActId||isEmptyAll}}">
+        <image src="{{imgRoot}}icon_filter.png"></image>
+        <view>{{currentTabObj&&currentTabObj.belongActName?currentTabObj.belongActName+'奖励':'全部奖励'}}</view>
+    </view>
+    <view bindtap="closeTab" class="dialog-tab" hidden="{{!showDialog}}">
+        <view class="dialog-tab-list">
+            <view bindtap="changeTab" class="{{currentTab==index?'tab-item-light':'tab-item'}}" data-position="{{index}}" wx:for="{{tabList}}" wx:key="index">{{item.belongActName}}</view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,24 @@
+@font-face {
+    font-family: tc-currency;
+    src: url("https://file.40017.cn/css40017cnproduct/cn/s/2024/tongchengcurrency-medium.ttf") format("truetype")
+}
+
+@font-face {
+    font-family:tc-currency-bold;src:url("https://file.40017.cn/css40017cnproduct/cn/s/2024/tongchengcurrency-bold.ttf") format("truetype")
+}
+
+@font-face {
+    font-family:tc-currency-regular;src:url("https://file.40017.cn/css40017cnproduct/cn/s/2024/tongchengcurrency-regular.ttf") format("truetype")
+}
+
+.font-tc-currency {
+    font-family: tc-currency
+}
+
+.font-tc-currency-bold {
+    font-family: tc-currency-bold
+}
+
+.font-tc-currency-regular {
+    font-family: tc-currency-regular
+}

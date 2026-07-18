@@ -1,0 +1,22 @@
+<view class="main-entry-container">
+    <scroll-view scrollWithAnimation scrollX scrollIntoView="entry-item-{{activeIndex}}">
+        <view class="main-entry-scroller width-{{dataList.length>5?'auto':'equal'}}">
+            <view bindtap="onMessageClick" class="main-entry-item" wx:if="{{unread>0}}">
+                <view class="main-entry-content">
+                    <view class="msg-box">
+                        <image class="main-entry-icon" mode="aspectFit" src="{{message.icon}}"></image>
+                        <view class="text">{{unread>999?999:unread}}</view>
+                    </view>
+                    <view class="main-entry-text ellipsis1">{{message.title}}</view>
+                </view>
+            </view>
+            <view bindtap="onEntryClick" class="main-entry-item" data-index="{{index}}" data-item="{{item}}" id="entry-item-{{index}}" style="--width: {{100/listSize+'%'}}" wx:for="{{dataList}}" wx:key="index">
+                <view class="main-entry-content">
+                    <image class="main-entry-icon" mode="aspectFit" src="{{item.icon}}"></image>
+                    <view class="main-entry-text ellipsis1">{{item.mainTitle}}</view>
+                </view>
+                <view class="main-entry-popover ellipsis1" style="color:{{item.fontColor}}; background:{{item.bottomColor}}" wx:if="{{item.brief&&item.showBubble}}">{{item.brief}}</view>
+            </view>
+        </view>
+    </scroll-view>
+</view>

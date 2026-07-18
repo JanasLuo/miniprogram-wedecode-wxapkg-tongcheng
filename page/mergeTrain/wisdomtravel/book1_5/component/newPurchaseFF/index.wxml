@@ -1,0 +1,37 @@
+<view class="ff-purchase-wrap" wx:if="{{list.length}}">
+    <image class="ff-purchase-top-arrow" mode="widthFix" src="https://file.40017.cn/assets/miniApp/vbook1_5/newpurchasev2/expand/arrow.png"></image>
+    <view class="ff-purchase-title-bar {{activeProd.packageType==-1?'is-single':'is-pack'}}">
+        <image class="ff-purchase-title-prefix-img" mode="heightFix" src="{{activeProd.packageType==-1?'https://file.40017.cn/wisdomtravel/wisdom/minip/book15/xg/xg-fqbz.png':'https://file.40017.cn/wisdomtravel/wisdom/minip/book15/xg/xg-axf.png'}}"></image>
+        <view class="ff-purchase-title-dot"></view>
+        <view class="ff-purchase-title-desc">{{headerText}}</view>
+        <view class="ff-purchase-title-line" wx:if="{{activeProd.packageType!=-1}}"></view>
+        <view class="ff-purchase-title-star" wx:if="{{activeProd.packageType!=-1}}"></view>
+    </view>
+    <view class="ff-purchase-swiper-zone" style="height: {{cardHeight}}rpx">
+        <view class="ff-purchase-mask"></view>
+        <swiper bindchange="onSwiperChange" circular="true" class="ff-purchase-swiper" duration="300" previousMargin="186rpx">
+            <swiper-item class="ff-purchase-swiper-item {{item.packageType==-1?'is-single':''}} {{index==activeIndex?'is-active':'is-inactive'}}" wx:for="{{list}}" wx:key="index">
+                <view class="ff-prod-card">
+                    <view class="ff-prod-card-inner">
+                        <view class="ff-prod-points {{index==activeIndex?'is-active':''}}" wx:if="{{item.points&&item.points.length}}">
+                            <view catchtap="{{item.packageType!=-1&&pIdx==item.points.length-1&&index==activeIndex?'onCheckDetail':''}}" class="ff-prod-point-row {{pIdx!=0?'has-gap':''}}" data-item="{{item}}" wx:for="{{item.points}}" wx:for-index="pIdx" wx:for-item="pointItem" wx:key="pIdx">
+                                <view class="ff-prod-point-icon {{item.packageType==-1?'is-cross':'is-tick'}}">
+                                    <hxIcon name="tick" newTag="true" wx:if="{{item.packageType!=-1}}"></hxIcon>
+                                </view>
+                                <view class="ff-prod-point-text">
+                                    <rich-text class="ff-prod-point-text-piece {{index==activeIndex?'is-active-color':''}}" nodes="{{pointItem.t}}"></rich-text>
+                                </view>
+                                <view class="ff-prod-point-info" wx:if="{{item.packageType!=-1&&pIdx==item.points.length-1&&index==activeIndex}}">
+                                    <hxIcon name="information-line" newTag="true"></hxIcon>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="ff-prod-book-wrap" wx:if="{{index==activeIndex}}">
+                            <view catchtap="onBookTap" class="ff-prod-book-btn" data-item="{{item}}">订</view>
+                        </view>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+</view>

@@ -1,0 +1,127 @@
+<view class="add-edit-page {{isIphx&&'pad-b-174'}}">
+    <view bindtap="showPassengersMask" class="identify-cert" wx:if="{{operat==='1'}}">
+        <view class="ic-main flex-center">
+            <view class="import-icon"></view>
+            <view class="ii-text">从12306乘车人中导入</view>
+        </view>
+    </view>
+    <view class="main-info-top">
+        <view class="pass-name">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>姓名</text>
+                </view>
+                <view animation="{{backEditAni}}" class="pn-content flex1 flex-y-center">
+                    <input alwaysEmbed="{{!0}}" bindblur="nameBlur" bindfocus="nameFocus" bindinput="nameChange" class="{{lockEdit&&'unabel-edit'}} input-val mar-t-4 name-ipt" disabled="{{lockEdit}}" placeholder="{{namePlaceholderText||'与乘客证件姓名一致'}}" placeholderClass="holder-style" type="text" value="{{name}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="pass-type-picker">
+            <view class="ptp-main thin-border-top flex-box">
+                <view class="ptp-label flex-y-center">
+                    <text>证件类型</text>
+                </view>
+                <view bindtap="addOtherCert" class="ptp-content flex1 flex-y-center">
+                    <view class="{{(certChangeLock||lockEdit)&&'unabel-edit'}} text-val">{{certText}}</view>
+                    <view class="arrow icon-1th icon-arrow-rigth"></view>
+                </view>
+            </view>
+        </view>
+        <certLists12306 bind:idCardNoCorrect="idCardNoCorrect" bind:idCardNoError="idCardNoError" id="certLists" isAssignee="{{true}}" isLogin="{{true}}" letIdCardGo="{{letIdCardGo}}" lockEdit="{{lockEdit}}" lockTcEdit="{{lockTcEdit}}" realSelfMap="{{realSelfMap}}"></certLists12306>
+        <view class="pass-name">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>手机号码</text>
+                </view>
+                <view class="pn-content flex1 flex-y-center">
+                    <span class="phone-text">(+86)</span>
+                    <input alwaysEmbed="{{!0}}" bindblur="focusInputBlur" bindfocus="phoneInputFocus" bindinput="phoneChange" class="input-val mar-t-4 {{passenger.IsAccountOwner=='1'&&'unabel-edit'}}" data-focus-prop="phoneFocus" disabled="{{passenger.IsAccountOwner=='1'}}" focus="{{phoneFocus}}" maxlength="11" placeholder="请准确填写手机号" placeholderClass="holder-style" type="number" value="{{newPhone}}"></input>
+                </view>
+                <view class="phone-uncheck flex-y-center" wx:if="{{pubWxs.getPassMobStatus(mobileStatus,noVerifyAb)==-1}}">未核验</view>
+            </view>
+        </view>
+        <view class="pass-name" wx:if="{{certText!='身份证'}}">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>邮箱</text>
+                </view>
+                <view class="pn-content flex1 flex-y-center">
+                    <input alwaysEmbed="{{!0}}" bindfocus="emailInputFocus" bindinput="emailChange" class="input-val mar-t-4 {{passenger.IsAccountOwner=='1'&&'unabel-edit'}}" disabled="{{passenger.IsAccountOwner=='1'}}" placeholder="请准确填写邮箱地址" placeholderClass="holder-style" type="text" value="{{email}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="pass-name" wx:if="{{operat==='2'}}">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>审核状态</text>
+                </view>
+                <view class="phone-uncheck flex-y-center {{passenger.status=='Y'?'text-pass':''}}">{{passenger.status=='Y'?'已通过':'未通过'}}</view>
+            </view>
+        </view>
+        <view class="pass-name" wx:if="{{operat==='2'}}">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>生效日期</text>
+                </view>
+                <view class="phone-uncheck flex-y-center {{passenger.effectFlag=='1'?'text-pass':''}}">{{passenger.expiryDate}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="assignee-tips" wx:if="{{operat==='1'}}">
+        <view class="assignee-txt">受让人是会员账户下的特权乘客，只有成功添加为受让人的乘客才可享受兑换车票权益</view>
+        <view class="assignee-li">每名会员最多可设置8名受让人（不含会员本人）</view>
+        <view class="assignee-li">受让人需通过身份信息核验</view>
+        <view class="assignee-li assignee-red">受让人在添加成功60天后生效</view>
+    </view>
+    <view bindtap="deletePassenger" class="delete-pass flex-center" wx:if="{{operat==='2'}}">
+        <view class="icon-del {{passenger.IsAccountOwner=='1'&&'icon-del-dis'}}"></view>
+        <view class="text-del {{passenger.IsAccountOwner=='1'&&'unabel-edit'}}">删除受让人</view>
+    </view>
+</view>
+<view class="submit flex-center {{isIphx&&'bottom-34'}}">
+    <view bindtap="submit" class="sub-btn flex-center">完成</view>
+</view>
+<view class="ipx-pad" wx:if="{{isIphx}}"></view>
+<certPop bind:change="certChange" id="certPop"></certPop>
+<popMask id="passengersMask">
+    <view class="pass-list">
+        <view class="border-bar">
+            <view class="border-bar-wrap">
+                <view class="border-bar-take border-bar-take"></view>
+                <view class="border-bar-box"></view>
+            </view>
+        </view>
+        <view catch:tap="choose12306Passenger" class="pass-item thin-border-bottom" data-item="{{item}}" wx:for="{{passengersShow}}">
+            <view class="p-i-name {{item.flag==1?'':'disabled'}}">{{item.showName}}</view>
+            <view class="p-i-no" wx:if="{{item.flag==1}}">{{item.showCType}}<text>{{item.showCardNo}}</text>
+            </view>
+            <view class="p-i-verify" wx:elif="{{item.flag==2}}">信息待完善，请在乘车人页面完善后再选择</view>
+            <view class="p-i-verify" wx:elif="{{item.flag==3}}">身份核验未通过，请先在乘车人页面完成核验</view>
+            <view class="p-i-verify" wx:elif="{{item.flag==4}}">乘客手机号需办理核验</view>
+            <view class="p-i-verify" wx:else>证件已过期，请先在乘车人页面更新证件</view>
+        </view>
+    </view>
+</popMask>
+<confirmMsg catch:cancelEvent="goBackEdit" catch:confirmEvent="addOrEditPassenger" confirmMsg="{{cttmConfirm}}" isShowConfirm="{{isShowCTTM}}">
+    <view slot="customConfirm-slotTitle">
+        <view class="custom-slotTitle">请确认身份信息</view>
+    </view>
+    <view slot="customConfirm-slotMsg">
+        <view class="custom-slotMsg">
+            <view class="custom-slotMsg-label">请仔细核对身份信息，以免<text wx:if="{{passList&&passList[0].id!=1}}">无法乘车</text>
+                <text wx:else>出票失败</text>
+            </view>
+            <view class="custom-slotMsg-content">
+                <view class="csc-item">
+                    <text class="csci-key">乘客姓名</text>
+                    <text class="csci-val">{{name}}</text>
+                </view>
+                <view class="csc-item m-t-24" wx:for="{{passList}}" wx:key="index">
+                    <text class="csci-key" style="{{item.ctitle=='身份证'?'padding-right:28rpx;':''}}">{{certTypeShortNames[item.realId]||item.ctitle}}</text>
+                    <text class="csci-val csci-val-2">{{item.certNo}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</confirmMsg>
+<wxModal id="wxModal"></wxModal>

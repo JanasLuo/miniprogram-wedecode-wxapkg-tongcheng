@@ -1,0 +1,61 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.flex-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.h32 {
+    height: 32rpx
+}
+
+.new-tc-skeleton {
+    background-color: #f0f0f0!important;
+    background-position: 100% 50%;
+    background-size: 400% 100%;
+    border-radius: 4rpx;
+    height: 34rpx;
+    list-style: none;
+    width: 100%
+}
+
+.new-trip {
+    background: #fff;
+    border-radius: 0 0 16rpx 16rpx;
+    padding: 15rpx 32rpx 24rpx
+}
+
+.new-warp {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 16rpx;
+    padding: 28rpx 32rpx
+}
+
+.line-short {
+    margin: 32rpx 0
+}
+
+.oril {
+    border-radius: 50%
+}
+
+.line-long {
+    height: 1rpx;
+    margin: 32rpx -32rpx;
+    width: 718rpx
+}
+
+.new-submit {
+    background: #fff;
+    border-radius: 0 0 16rpx 16rpx;
+    bottom: 0;
+    padding: 19rpx 28rpx 47rpx;
+    position: fixed;
+    width: 100%
+}
+
+.submit {
+    border-radius: 36px
+}

@@ -1,0 +1,24 @@
+<import src="./header.wxml"></import>
+<import src="./hotelItem"></import>
+<view bindtap="goHotelDetail" class="hotelPackage">
+    <view class="imageBox">
+        <mpImage myClass="hotelImage" src="{{hotel.image}}"></mpImage>
+    </view>
+    <view class="hotelContent">
+        <template is="title" data="{{scenery:scenery,titleTags:titleTags}}"></template>
+        <template is="comment" data="{{scenery:scenery,notQuote:true}}" wx:if="{{showComment}}"></template>
+        <view class="combo" wx:if="{{hotel.giftRateplanList&&hotel.giftRateplanList.length&&hotel.giftRateplanList[0]&&hotel.giftRateplanList[0].chechkinAddress}}">
+            <mpImage myClass="comboImage" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/recommednearby/zhu.png?v=3"></mpImage>
+            <text class="comboText">{{hotel.giftRateplanList[0].chechkinAddress}}</text>
+        </view>
+        <view class="combo" wx:if="{{hotel.giftRateplanList&&hotel.giftRateplanList.length&&hotel.giftRateplanList[0]&&hotel.giftRateplanList[0].chechkinEnjoy}}">
+            <mpImage myClass="comboImage" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/recommednearby/xiang.png?v=3"></mpImage>
+            <text class="comboText">{{hotel.giftRateplanList[0].chechkinEnjoy}}</text>
+        </view>
+        <view class="combo" wx:if="{{hotel.giftRateplanList&&hotel.giftRateplanList.length&&hotel.giftRateplanList[0]&&hotel.giftRateplanList[0].chechkinFood}}">
+            <mpImage myClass="comboImage" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/recommednearby/shi_new.png?v=3"></mpImage>
+            <text class="comboText">{{hotel.giftRateplanList[0].chechkinFood}}</text>
+        </view>
+        <amount linePrice="{{linePrice}}" point="{{hotel.price}}" texts="{{hotel.showTagList}}"></amount>
+    </view>
+</view>

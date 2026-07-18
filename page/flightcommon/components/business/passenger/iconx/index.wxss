@@ -1,0 +1,84 @@
+@font-face {
+    font-family: iconx;
+    src: url("https://file.40017.cn/flightnew/icons/iconfont.woff2?t=2022092001") format("woff2"),url("https://file.40017.cn/flightnew/icons/iconfont.woff?t=2022092001") format("woff"),url("https://file.40017.cn/flightnew/icons/iconfont.ttf?t=2022092001") format("truetype")
+}
+
+.iconx {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: iconx!important;
+    font-size: 40rpx;
+    font-style: normal
+}
+
+.iconx-arrow-right:before {
+    content: "\e6a8"
+}
+
+.iconx-arrow-left:before {
+    content: "\e6d2"
+}
+
+.iconx-arrow-down:before {
+    content: "\e7b4"
+}
+
+.iconx-clear:before {
+    content: "\e733"
+}
+
+.iconx-explain-line:before {
+    content: "\e6ee"
+}
+
+.iconx-doubt-line:before {
+    content: "\e6ef"
+}
+
+.iconx-information-line:before {
+    content: "\e7b8"
+}
+
+.iconx-add-line:before {
+    content: "\e7be"
+}
+
+.iconx-login-line:before {
+    content: "\e66f"
+}
+
+.iconx-scan:before {
+    content: "\e7bb"
+}
+
+.iconx-uncheck:before {
+    content: "\e7bf"
+}
+
+.iconx-checked:before {
+    content: "\e7c1"
+}
+
+.iconx-close::before {
+    content: "\e6a3"
+}
+
+.iconx-edit-line:before {
+    content: "\e730"
+}
+
+.iconx-camera-line:before {
+    content: "\e635"
+}
+
+.iconx-wechat-line:before {
+    content: "\e621"
+}
+
+.iconx-delete-line:before {
+    content: "\e735"
+}
+
+.iconx-plus:before {
+    content: "\e605"
+}

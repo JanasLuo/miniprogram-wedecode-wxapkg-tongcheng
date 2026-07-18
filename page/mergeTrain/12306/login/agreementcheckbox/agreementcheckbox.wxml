@@ -1,0 +1,11 @@
+<view class="agreement-checkbox agreement-check agreement-check-change {{loveCare?'love-care':''}}">
+    <view bindtap="agreementChange" class="agreement-change agreement-change-icon-check">
+        <i class="icon-check {{checked?'checked':'uncheck'}}"></i>
+    </view>
+    <view class="login-change agreement-txt">同意 <span catchtap="bottomLink" class="agreement-main" id="rule12306">《火车票12306会员授权协议》</span>
+        <view class="info-tips" wx:if="{{isShowBubble}}">请阅读并勾选协议</view>
+    </view>
+</view>
+<wxModal id="agreementModal">
+    <view class="agree-modal">请仔细阅读<text catchtap="bottomLink" id="rule12306">《账户授权协议》</text>，一旦点击确认，即表示您已同意受本协议约束</view>
+</wxModal>

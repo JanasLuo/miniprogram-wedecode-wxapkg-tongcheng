@@ -1,0 +1,6 @@
+.trip-gap {
+    background: linear-gradient(90deg,#fff,#c7c7c7);
+    height: 2rpx;
+    margin: 0 6rpx;
+    width: 40rpx
+}

@@ -1,0 +1,58 @@
+<popupBase bind:close="closeTouristsListPop" visible="{{true}}">
+    <view catchtap="noop" class="tourist-list">
+        <div class="title-box">
+            <view class="title">选择游客</view>
+            <view catchtap="closeTouristsListPop" class="close-btn">
+                <image class="close-icon" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></image>
+            </view>
+        </div>
+        <view class="select-count-hint">
+            <view wx:if="{{remainingSelectedPeopleCount>0}}">还需选择<text class="red">{{remainingSelectedPeopleCount}}</text>位游客</view>
+            <view wx:else>已选满游客</view>
+        </view>
+        <scroll-view scrollY bindscrolltolower="handleScrollToLower" class="scroll-box" lowerThreshold="50">
+            <view catchtap="openAddPop" class="add-tourist-btn">
+                <image class="icon-people" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon-people@2x.png"></image>
+                <text>添加常用游客</text>
+            </view>
+            <view class="tourist-list-box" wx:for="{{showTouristList}}" wx:key="id">
+                <view bindtouchend="endSwipe" bindtouchmove="handleSwipe" bindtouchstart="startSwipe" class="tourist-item" data-id="{{item.id}}" style="transform: translateX({{swipeStates[item.id].offset||0}}px)">
+                    <view catchtap="handleSelected" class="edit-content {{item.limitContent?'pb-0':''}}" data-index="{{index}}" data-item="{{item}}">
+                        <view class="top-content">
+                            <view class="select-box {{item.limitContent?'opacity-30':''}}">
+                                <image class="select-icon {{item.isDisabled?'opacity-30':''}}" src="{{item.isSelected||item.isDisabled?'https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png':'https://file.40017.cn/img140017cnproduct/mpwl/order/icon_select@2x.png'}}"></image>
+                            </view>
+                            <view class="content">
+                                <view class="name" wx:if="{{item.linkerName}}">{{item.linkerName}}</view>
+                                <view class="number-box" wx:if="{{item.starShowPhone}}">
+                                    <view class="number-label">手机号码</view>
+                                    <view class="number">{{item.starShowPhone}}</view>
+                                </view>
+                                <view class="number-box" wx:for="{{item.starShowCardList}}" wx:for-item="card" wx:key="id">
+                                    <view class="number-label">{{card.certTypeName}}</view>
+                                    <view class="number">{{card.starShowCardNo}}</view>
+                                </view>
+                            </view>
+                            <view catchtap="openEditPop" class="edit" data-index="{{index}}" data-item="{{item}}">
+                                <image class="edit-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_edit.png"></image>
+                            </view>
+                        </view>
+                        <view catchtap="openEditPop" class="error-tips" data-item="{{item}}" wx:if="{{item.limitContent}}">*{{item.limitContent}}</view>
+                    </view>
+                    <view class="delete-box">
+                        <image catchtap="handleDelete" class="icon-delete" data-id="{{item.id}}" data-index="{{index}}" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon-delete@2x.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="{{!needBottomSafeArea?'safe-padding-bottom':''}}"></view>
+        </scroll-view>
+        <view class="footer-box {{needBottomSafeArea?'safe-padding-bottom':''}}" wx:if="{{needBottomSafeArea}}">
+            <view catchtap="handleSubmit" class="save-btn">保存</view>
+        </view>
+    </view>
+    <tipsPop bind:close="closeTipsPop" tipsPop="{{tipsPop}}" wx:if="{{tipsPop.show}}"></tipsPop>
+    <modal id="modal"></modal>
+    <toast id="toast"></toast>
+</popupBase>
+
+<wxs module="common" src="../../../../../page/top/pages/scenery/order/common/index.wxs"/>

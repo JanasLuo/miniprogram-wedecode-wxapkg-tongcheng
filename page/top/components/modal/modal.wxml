@@ -1,0 +1,10 @@
+<page-container visible="{{show}}" wx:if="{{show}}">
+    <view class="modal-content">
+        <view class="modal-title" wx:if="{{title}}">{{title}}</view>
+        <view class="modal-body" wx:if="{{content}}">{{content}}</view>
+        <view class="modal-footer">
+            <view bindtap="handleCancel" class="modal-button cancel" style="color: {{cancelColor}}" wx:if="{{showCancel}}">{{cancelText}}</view>
+            <view bindtap="handleConfirm" class="modal-button confirm" style="color: {{confirmColor}}">{{confirmText}}</view>
+        </view>
+    </view>
+</page-container>

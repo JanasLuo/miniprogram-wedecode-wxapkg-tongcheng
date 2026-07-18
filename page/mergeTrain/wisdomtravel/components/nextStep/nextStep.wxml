@@ -1,0 +1,10 @@
+<view class="next-step-container">
+    <view class="next-step-box">
+        <view class="agreement-bar" style="display:{{(transferType=='TT'||transferType=='TTT')&&!wXxieyi||passengers.length==0?'none;':''}}''">
+            <agreementBar airRules="{{airRules}}" allAddValue="{{allAddValue}}" bind:agree="handleNextStep" id="agreement" routeData="{{routeData}}" trafficType="{{trafficType}}" transferType="{{transferType}}" wXxieyi="{{wXxieyi}}" wXxieyiAB="{{wXxieyiAB}}"></agreementBar>
+        </view>
+        <view class="next-step-btn border-top">
+            <view bindtap="handleNextStep" class="flex-center">下一步</view>
+        </view>
+    </view>
+</view>

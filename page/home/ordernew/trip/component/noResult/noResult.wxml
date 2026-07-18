@@ -1,0 +1,144 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<view>
+    <view class="noResult-warp" style="min-height: calc(100vh - {{headerTop}}px - 80rpx)">
+        <view class="gh-wrap flc fdc {{hasTpLs&&'gh-ht'}}" wx:if="{{isTripPlan}}">
+            <view class="gh-cont flex-between">
+                <view class="gh-left flx fdc">
+                    <text class="gh-l-tit fs36 fc0 fb">一键定制旅行攻略</text>
+                    <text class="gh-l-tit fs36 fc0 fb">生成专属线路地图</text>
+                    <text class="gh-l-desc fs24 fc9">支持<text class="gh-l-d-b fb">自定义城市、识别文本攻略、识别图片攻略</text>等方式</text>
+                </view>
+                <view class="gh-right">
+                    <image class="gh-r-ig gh-r-gif" src="https://pic5.40017.cn/i/ori/1wE8DtirJAI.jpg"></image>
+                    <image class="gh-r-ig gh-r-border" src="https://pic5.40017.cn/i/ori/1wzefJQBJBu.png"></image>
+                </view>
+            </view>
+            <view catchtap="openTripPlan" class="gh-btn fs32 fcf fb">开始规划</view>
+            <view catchtap="toTripPlanLs" class="gh-ls fs24" data-from="ept" wx:if="{{hasTpLs}}">查看我的行程>></view>
+        </view>
+        <view class="noresult-box" wx:else>
+            <view class="no-result-flex">
+                <view class="no-result-img" mode="widthFix"></view>
+                <view class="no-result-tips">暂无订单</view>
+            </view>
+        </view>
+        <template is="import-12306" data="{{isNoRes:true,isTp:isTripPlan}}" wx:if="{{navToolsInAB!='A'}}"></template>
+        <view class="recomm-container" wx:if="{{isShowicons||isShowjdRecomm||isShowFlightRecomm}}">
+            <view class="recomm-box {{(isTripPlan||navToolsInAB!='A')&&'mg-top'}} {{!isShowicons&&(isShowjdRecomm||isShowFlightRecomm)&&'bx-tp1'}} {{!isShowicons&&!isShowjdRecomm&&!isShowFlightRecomm&&'bx-tp2'}}">
+                <opeicon bindclick="tapIcon" bindshow="showIcon" pdt="50" pid="270"></opeicon>
+                <view class="ct-remd" wx:if="{{isShowjdRecomm&&ctRc&&ctRc.type>0}}">
+                    <view class="recomm-title {{isShowicons&&'mr-icon'}}">{{ctRc.type==3?'为您推荐感兴趣的酒店':ctRc.type==2?'根据近期行程为您推荐':'最近浏览的酒店'}}</view>
+                    <view class="rd-wrap" style="{{'background: url('+(ctRc.bannerInfo&&ctRc.bannerInfo.bgImageUri)+') no-repeat center center; background-size: 100% 100%;'}}" wx:if="{{ctRc.type==3||ctRc.type==2}}">
+                        <view class="fw-wp flc" wx:if="{{ctRc.bannerInfo&&ctRc.bannerInfo.mainTitle}}">
+                            <image class="fw-img" src="{{ctRc.bannerInfo.iconUri}}"></image>
+                            <text class="fw-txt text-ellipsis" style="color: {{ctRc.bannerInfo.mainTitleFontColor}}">{{ctRc.bannerInfo.mainTitle}}</text>
+                        </view>
+                        <template is="ls-jds" data="{{htl:ctRc.type==2&&ctRc.searchHotel,htls:ctRc.type==3&&ctRc.hotelList,type:ctRc.type}}"></template>
+                        <template is="ls-bsns" data="{{bns:ctRc.hotAreaList,type:ctRc.type}}"></template>
+                        <view catchtap="jumpMore" class="fac htl-btn" data-more="{{ctRc.searchButton}}" wx:if="{{ctRc.type==3&&ctRc.searchButton&&ctRc.searchButton.title}}">{{ctRc.searchButton.title}}</view>
+                    </view>
+                    <view class="cd-wp" wx:if="{{ctRc.type==1}}">
+                        <template is="ls-jds" data="{{htl:null,htls:ctRc.hotelList,type:ctRc.type}}"></template>
+                    </view>
+                </view>
+                <view class="noresult-ticket" wx:if="{{isShowFlightRecomm}}">
+                    <view class="ticket-title">
+                        <text class="left-title">特价机票</text>
+                        <view bindtap="tapCheckMore" class="more-arrow">
+                            <view class="more-text">查看更多</view>
+                            <view class="more-img"></view>
+                        </view>
+                    </view>
+                    <swiper bindchange="swiperChange" class="order-swiper" current="{{currentSwiper}}" style="{{'height:'+swipSize*148+34+'rpx'}}" wx:if="{{flightList.length>0}}">
+                        <swiper-item wx:for="{{flightList}}" wx:for-item="itemList" wx:key="index">
+                            <view class="ticket-flight">
+                                <view bindtap="tapFlightRecommend" class="flight-info" data-item="{{item}}" wx:for="{{itemList}}" wx:key="index">
+                                    <view class="flit-inf-lft">
+                                        <view class="city-name text-ellipsis">
+                                            <text class="name">{{item.origCityName}}</text>
+                                            <view class="city-name-img" mode="widthFix"></view>
+                                            <text class="name">{{item.destCityName}}</text>
+                                        </view>
+                                        <view class="flight-time">
+                                            <text class="date">{{item.date}}</text>
+                                            <text class="week">{{item.week}}</text>
+                                        </view>
+                                    </view>
+                                    <view class="flight-info-right">
+                                        <view class="flight-info-img" mode="widthFix"></view>
+                                        <view class="fliht-inf-ritpric">
+                                            <view class="right-price">
+                                                <text class="price-before">￥</text>
+                                                <text class="price text-bold line1Hidden">{{item.price}}</text>
+                                            </view>
+                                            <view class="right-zhe" wx:if="{{item.discount*1>0}}">
+                                                <text class="discount">{{item.discount}}</text>
+                                                <text class="zhe-after">折</text>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </swiper-item>
+                    </swiper>
+                    <view class="dots" wx:if="{{flightList.length>1}}">
+                        <view class="dot {{index==currentSwiper?' active':''}}" wx:for="{{flightList}}"></view>
+                    </view>
+                </view>
+                <recfeeds bind:initok="feedsInitOk" bkcolor="linear-gradient(#fff, #eceef0 560rpx)" isUpdate="{{feedsUpdate}}" source="1">
+                    <view class="rec-title fs36 fc0 fb" slot="feedstit" wx:if="{{feedsShowTit}}">猜你喜欢</view>
+                </recfeeds>
+            </view>
+        </view>
+    </view>
+</view>
+<template name="ls-jds">
+    <view class="flc rec-wrap {{(type==3&&htls&&htls.length||type==2&&htl&&htl.title)&&'rec-wp'}} {{type==1&&htls&&htls.length&&'rec-wp-1'}}" wx:if="{{htl||htls}}">
+        <block wx:if="{{htls&&htls.length}}">
+            <view bindtap="jumpRecHtl" class="flc n-recomm-content rec-it" data-htl="{{item}}" data-typ="his" wx:for="{{htls}}" wx:key="index">
+                <image class="htl-img" mode="aspectFill" src="{{item.image}}"></image>
+                <view class="htl-txt" wx:if="{{type==3}}">最近浏览</view>
+                <view class="flx fdc jcc n-content-mid">
+                    <view class="n-hotel-name fc3 fb text-ellipsis">{{item.title}}</view>
+                    <view class="flc n-hotel-time fc6">
+                        <text>{{item.checkinDesc}} -</text>
+                        <text class="htl-night">{{item.nightsDesc}}</text>
+                        <text>- {{item.checkoutDesc}}</text>
+                    </view>
+                </view>
+                <view class="fac n-hotel-btn" wx:if="{{htls.length==1}}">{{item.buttonText}}</view>
+                <view class="n-hotel-red text-ellipsis" wx:if="{{item.couponAmount}}">{{item.couponAmount}}</view>
+            </view>
+            <view style="width: 14rpx; height: 2rpx; color: transparent" wx:if="{{htls.length>1}}">..</view>
+        </block>
+        <view catchtap="jumpRecHtl" class="ct-rec flc" data-htl="{{htl}}" data-typ="cty" wx:if="{{htl&&htl.title}}">
+            <view class="flx flx1 fdc jcc n-content-mid">
+                <view class="flc">
+                    <text class="ct-tit fs30 fc3 fb text-ellipsis">{{htl.title}}</text>
+                    <text class="dis-tag" wx:if="{{htl.tag}}">{{htl.tag}}</text>
+                </view>
+                <view class="flc n-hotel-time fc6">
+                    <text>{{htl.checkinDesc}} -</text>
+                    <text class="htl-night">{{htl.nightsDesc}}</text>
+                    <text>- {{htl.checkoutDesc}}</text>
+                </view>
+            </view>
+            <view class="fac n-hotel-btn">{{htl.buttonText}}</view>
+        </view>
+    </view>
+</template>
+<template name="ls-bsns">
+    <view class="flc rc-ls" wx:if="{{bns&&bns.length}}">
+        <view catchtap="jumpBns" class="flx fdc rc-ls-item" data-bns="{{item}}" data-idx="{{index}}" wx:for="{{bns}}" wx:key="index">
+            <view class="flc rc-tit">
+                <text class="fs26 fc3 fb it-tit text-ellipsis">{{item.title}}</text>
+                <image class="rl-arr" src="https://pic5.40017.cn/i/ori/1tEDZivS1dm.png"></image>
+            </view>
+            <text class="fs22 fc9 rc-hcont rc-mrt12 text-ellipsis" wx:if="{{item.type=='map'}}">{{item.subTitle||'快速找酒店'}}</text>
+            <text class="fs22 fc9 rc-hcont rc-mrt12 text-ellipsis" wx:else>
+                <text class="t-red" wx:if="{{item.scale}}">{{item.scale}}</text>
+                <text wx:else>众多</text>{{item.subTitle||'用户选择'}}</text>
+            <image class="rc-img" src="{{item.icon}}" wx:if="{{item.type=='map'&&item.icon}}"></image>
+        </view>
+    </view>
+</template>

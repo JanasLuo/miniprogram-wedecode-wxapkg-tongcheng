@@ -1,0 +1,33 @@
+.loading-circle {
+    align-items: center;
+    background-color: rgba(0,0,0,.4);
+    border-radius: 20rpx;
+    display: flex;
+    height: 150rpx;
+    justify-content: center;
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 150rpx;
+    z-index: 999999
+}
+
+.loading-spinner {
+    animation: loading-circle 1s linear infinite;
+    border: 8rpx solid hsla(0,0%,100%,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    height: 80rpx;
+    width: 80rpx
+}
+
+@keyframes loading-circle {
+    from {
+        transform: rotate(0)
+    }
+
+    to {
+        transform: rotate(1turn)
+    }
+}

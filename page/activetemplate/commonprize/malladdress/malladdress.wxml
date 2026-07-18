@@ -1,0 +1,19 @@
+<author id="__PrivacyAuthorization"></author>
+<view bindtap="closePopup" catchtouchmove="handletouchmove" class="cover-decision" style="opacity:{{isShowAddress?1:0}}" wx:if="{{isShowAddress}}"></view>
+<view catchtouchmove="handletouchmove" class="{{isShowAddress?'address-tops address-tops-acitve':'address-tops'}}">
+    <view bindtap="closePopup" class="address-tops-close">
+        <image src="http://pic5.40017.cn/i/ori/PhsVKXz9w4.png" style="width:24rpx;height:24rpx"></image>
+    </view>
+    <scroll-view class="address-list-body" enableBackToTop="{{true}}" lowerThreshold="{{100}}" scrollWithAnimation="{{true}}" scrollY="{{true}}" style="height:677rpx">
+        <view class="address-list">
+            <view class="address-content" wx:for="{{UserAddress}}" wx:key="index">
+                <image src="http://pic5.40017.cn/i/ori/Pht2URVOrC.png" wx:if="{{item.isDefault==1}}"></image>
+                <image src="http://pic5.40017.cn/i/ori/Pht5JDJd2E.png" wx:else></image>
+                <text bindtap="chooseAddress" data-addressCode="{{item.addressCode}}" data-position="{{index}}" style="color:{{item.isDefault?'#333':''}};font-weight:{{item.isDefault?'bold':''}}">{{item.provinceName}}{{item.cityName}}{{item.countryName}}{{item.townName}}{{item.address}}</text>
+            </view>
+        </view>
+    </scroll-view>
+    <view bindtap="addProudct" class="add-address">
+        <text>添加邮寄地址</text>
+    </view>
+</view>

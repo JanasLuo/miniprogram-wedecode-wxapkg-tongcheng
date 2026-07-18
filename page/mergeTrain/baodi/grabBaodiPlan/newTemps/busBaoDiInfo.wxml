@@ -1,0 +1,24 @@
+<template name="busBaoDiInfo">
+    <view class="bus-panel">
+        <view class="plan-tag">
+            <view class="plan-icon"></view>汽车票保底出行</view>
+        <view class="flex-box">
+            <view class="flex-box v-flex-center">
+                <view class="bus-c1">
+                    <view class="bus-deptime">{{plan.baseScheduleInfo.dptTime}}</view>
+                    <view class="bus-sub">{{plan.otherScheduleInfo.runTimeDesc}}</view>
+                </view>
+                <view class="bus-line"></view>
+                <view class="bus-c2 flex1">
+                    <view class="bus-dep">{{plan.baseScheduleInfo.dptStation}}</view>
+                    <view class="bus-arr">{{plan.baseScheduleInfo.arrStation}}</view>
+                </view>
+            </view>
+            <view class="bus-c3">¥{{plan.baseScheduleInfo.ticketPrice}}</view>
+        </view>
+        <view class="bus-c4 flex-box v-flex-center">
+            <view class="flex1">{{plan.showDate}}出发，请提前到汽车站乘车/取票</view>
+            <view catchtap="goBusTip" class="bus-c4-tip">购票须知</view>
+        </view>
+    </view>
+</template>

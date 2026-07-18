@@ -1,0 +1,75 @@
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/hotHotelFilterModule/hotHotelFilterModule.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/hotelItem.wxml"></import>
+<import src="./hotHotelFilterModule/hotHotelFilterModule.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/index.wxml"></import>
+<import src="./cardBody.wxml"></import>
+<import src="./header.wxml"></import>
+<import src="./hotelItem"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/richHotelComment/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/tagList/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/resourceLoading.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/sideBar/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/topBar/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/bottomBar.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/cardModule_B.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/couponandtipsPop/index.wxml"></import>
+<networkError bind:refresh="initPageFetch" navBarHeight="{{navBarHeight}}" requestStatus="{{requestStatus}}" statusBarHeight="{{statusBarHeight}}" wx:if="{{requestStatus!==ApiRequestStatus.DEFAULT}}"></networkError>
+<view class="order-body" wx:else>
+    <view class="order-bg"></view>
+    <template is="navBar" data="{{statusBarHeight:statusBarHeight,sceneryName:sceneryName,firstPage:firstPage,fromAgent:fromAgent}}"></template>
+    <headerCoupon couponFacePopData="{{sendCouponData}}" newCouponMode="{{hotelCrossAbResult==='B'||hotelCrossAbResult==='C'||!hotelCrossAbResult}}" wx:if="{{sendCouponData}}"></headerCoupon>
+    <MileageHead mileageReduceAmount="{{mileageHeadReduceAmount||0}}" showMileage="{{mileageHeadShow}}" wx:if="{{!!selectDate&&mileageHeadShow}}"></MileageHead>
+    <view catchtouchmove="preventMove" style="width: 100vw; height: 100vh; overscroll-behavior: none; overflow: hidden">
+        <scroll-view scrollY bounces="{{false}}" class="order-scroll" enhanced="{{true}}" scrollIntoView="{{scrollId}}" scrollIntoViewOffset="{{scrollIntoViewOffset}}" scrollWithAnimation="{{true}}" showScrollbar="{{false}}" style="height: 100%; scroll-behavior: auto">
+            <template is="antiTheftBrush" data="{{sidNotice:sidNotice}}"></template>
+            <view class="o-box {{packageInfos.length>1?'pd-20':'pd-6'}}" id="ticketBox">
+                <template is="titleInfo" data="{{titleName:titleName,basicInfo:basicInfo,precastDescInfo:precastDescInfo,resourceHotelIncludes:resourceHotelIncludes,sceneryHotelIcons:sceneryHotelIcons}}"></template>
+                <template is="ticketInfo" data="{{titleName:titleName,priceCalendarList:priceCalendarList,isSession:isSession,isTermTicket:isTermTicket,selectDate:selectDate,tips:tips,dateSrollLeft:dateSrollLeft,recommendPriceInfoList:recommendPriceInfoList,recommendPriceIndex:recommendPriceIndex,basicInfo:basicInfo,precastDescInfo:precastDescInfo,sessionInfo:sessionInfo,autoPrecastVisible:autoPrecastVisible,precastChecked:precastChecked,scrollId:scrollId,countryId:countryId,holidayDesSetting:holidayDesSetting,showLowest:showLowest,selectCouponTip:selectCouponTip,showid:showid,touristErrorAnimation:touristErrorAnimation,showIconIndex:showIconIndex}}"></template>
+                <template is="policyInfo" data="{{basicInfo:basicInfo,selectDate:selectDate,selectPriceInfo:selectPriceInfo,packageInfos:packageInfos,moreListShow:moreListShow,recommendTicketCount:recommendTicketCount,skeletonList:skeletonList,allHideTime:allHideTime,selectCouponTip:selectCouponTip,isSession:isSession,isTermTicket:isTermTicket}}"></template>
+            </view>
+            <template is="touristsInfo" data="{{touristsData:touristsData,noTouristsInfo:noTouristsInfo,policyTouristsList:policyTouristsList,touristsList:touristsList,fastTouristsList:fastTouristsList,needEnglishName:basicInfo.needEnglishName,selectDate:selectDate,basicInfo:basicInfo,buyUserInfoList:buyUserInfoList,additionalInforData:additionalInforData,initUserInfoList:initUserInfoList,scrollId:scrollId,touristsListLoading:touristsListLoading,msgFillIsEmpty:msgFillIsEmpty,showMesTip:showMesTip,insteadStr:insteadStr,showInsteadTip:showInsteadTip,firstTouristInfo:firstTouristInfo,needName:needName,needMobile:needMobile,hasTouristsLoading:hasTouristsLoading,showMesTipTime:showMesTipTime,unionId:unionId,openId:openId,isTermTicket:isTermTicket,touristErrorAnimation:touristErrorAnimation,fromAgent:fromAgent}}"></template>
+            <template is="winFreeOrder" data="{{winFreeOrderInfo:winFreeOrderInfo,chooseWinFreeOrder:chooseWinFreeOrder}}" wx:if="{{winFreeOrderInfo}}"></template>
+            <block wx:if="{{hasDaytripExplain}}">
+                <template is="daytripExplain" data="{{basicInfo:basicInfo,daytripExplainList:daytripExplainList,daytripExplainListSrollLeft:daytripExplainListSrollLeft,explainSelectProductIndex:explainSelectProductIndex,explainSelectPackageIndex:explainSelectPackageIndex,explainSelectProductCode:explainSelectProductCode,explainSelectPackageCode:explainSelectPackageCode,explainDetail:explainDetail,explainRefundDetail:explainRefundDetail,cacheExplainSelectPackageIndex:cacheExplainSelectPackageIndex,explainSaleInfo:explainSaleInfo,isAddCart:isAddCart,isHasCart:isHasCart}}" wx:if="{{daytripExplainList&&daytripExplainList.length}}"></template>
+                <image class="explain-bg" src="https://file.40017.cn/img140017cnproduct/mpwl/order/daytrip_bg@2x.png" wx:elif="{{isFirstLoadDaytripExplain}}"></image>
+            </block>
+            <template is="promotions" data="{{promotionInfo:promotionInfo}}" wx:if="{{promotionInfo}}"></template>
+            <template is="invoiceDes" data="{{healthInfo:healthInfo,basicInfo:basicInfo,fromAgent:fromAgent}}"></template>
+            <eventTrack trackData="{{[100536]}}">
+                <image class="slogon" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/slogon.png?v=2"></image>
+            </eventTrack>
+        </scroll-view>
+    </view>
+    <template is="submitBar" data="{{totalPrice:totalPrice,savePrice:savePrice,isFree:isFree,selectDate:selectDate,preTotalPrice:preTotalPrice,payType:payType,showEarlyBookTip:showEarlyBookTip,payMethodList:payMethodList,showPriceBreakdown:showPriceBreakdown,basicInfo:basicInfo,showPrice:showPrice,showTotalPrice:showTotalPrice,precastDescInfo:precastDescInfo,showDownPromotions:showDownPromotions,downPromotionsData:downPromotionsData,promotionFootBarTips:promotionFootBarTips}}" wx:if="{{basicInfo}}"></template>
+</view>
+<loadingCircle wx:if="{{pageDataLoading}}"></loadingCircle>
+<earlyOrderPopup bind:openEarlyPopup="openEarlyPopup" earlyBookDes="{{earlyBookDes}}" title="{{earlyBookTitle}}" visiableEarlyPopup="{{visiableEarlyPopup}}"></earlyOrderPopup>
+<touristsListPop bind:closeTouristsListPop="closeTouristsPop" bind:getMoreTouristInfo="getMoreTouristInfo" bind:handleDeleteTourist="handleDeleteTourist" bind:handleSelected="touristsListPopSelectedBack" bind:openAddTouristPop="openAddTouristPop" bind:openEditPop="openEditTouristPopFromTouristsList" touristsList="{{touristsList}}" touristsPop="{{touristsPop}}" wx:if="{{touristsPop.showListPop}}"></touristsListPop>
+<touristsEditPop basicInfo="{{basicInfo}}" bind:bookinfo="openBookInfo" bind:cb="handleAddOrEditTouristsPopBack" bind:close="closeTouristsPop" fromBtn="{{touristsPop.fromBtn}}" gwcIndex="{{touristsPop.policyIndex}}" isTermTicket="{{isTermTicket}}" openId="{{touristsPop.openId}}" policyInfo="{{touristsPop.policyInfo}}" selectDate="{{selectDate}}" touristInfo="{{touristsPop.touristInfo}}" touristList="{{touristList}}" touristsList="{{touristsList}}" type="{{touristsPop.type}}" unionId="{{touristsPop.unionId}}" wx:if="{{touristsPop.showEditPop}}"></touristsEditPop>
+<redsInfo bind:closeRedsInfo="closeCrossRedsInfo" bookingNotesReds="{{bookingNotesReds}}" couponDetailDes="{{couponDetailDes}}" couponInfoList="{{couponInfoList}}" redsBatchno="{{redsBatchno}}" showRedsInfo="{{showCrossRedsInfo}}" wx:if="{{showCrossRedsInfo}}"></redsInfo>
+<CouponPop bind:choiceCoupon="choiceCoupon" bind:closeCouponPop="closeCouponPop" isCouponsDataObs="{{isCouponsDataObs}}" showCouponPop="{{showCouponPop}}" wx:if="{{showCouponPop}}"></CouponPop>
+<CashBackPop bind:closeCashBackPop="closeCashBackPop" cashBackData="{{cashBackData}}" showCashBackPop="{{showCashBackPop}}" wx:if="{{showCashBackPop&&cashBackData}}"></CashBackPop>
+<ProfitPop bind:closeProfitPop="closeProfitPop" descAssetsInfo="{{descAssetsInfo}}" showProfitPop="{{showProfitPop}}" wx:if="{{showProfitPop}}"></ProfitPop>
+<textPop bind:close="closeTextPop" textPopObj="{{textPopObj}}" wx:if="{{textPopVisible}}"></textPop>
+<commonNoticePop bind:closeCommonNoticePop="closeCommonNoticePop" commonNoticeData="{{commonNoticeData}}" fromType="order" showCommonNoticePop="{{showCommonNoticePop}}" wx:if="{{showCommonNoticePop&&commonNoticeData}}">
+    <view class="safe-padding-bottom notice-btn-box">
+        <view bind:tap="comfirmNoticeBtn" class="notice-btn">确认并提交</view>
+    </view>
+</commonNoticePop>
+<dateScenePop bind:afterleave="sceneAfterleave" bind:closeSceneInofPop="closeSceneInofPop" bind:openBookinfo="dateSceneOpenBookInfo" bind:showDaytripInfoPop="showDaytripInfoPop" bind:showPeopleIntroPop="showPeopleIntroPop" bind:submitNewPriceInfo="setDateSceneInfo" fromPage="order" id="dateScenePop" sceneInfoPopVisible="{{showDateScenePop}}" sceneTicketsData="{{sceneTicketsData}}" wx:if="{{showDateScenePop||showDateScenePopDelay}}"></dateScenePop>
+<bookingNotes bind:closeBookinfo="closeBookInfo" bookingNotes="{{newBookingNotes}}" pagetype="order" sceneryId="{{basicInfo.resourceId}}" scrollId="{{scrollIntoViewId}}" showBookingNotes="{{showBookingNotes}}" wx:if="{{showBookingNotes&&newBookingNotes}}"></bookingNotes>
+<template is="daytripExplainPop" data="{{daytripExplainPopVisible:daytripExplainPopVisible,selectedExplainTab:selectedExplainTab,explainDetail:explainDetail,explainCostExpand:explainCostExpand,explainRefundExpand:explainRefundExpand,explainUseExpand:explainUseExpand,peopleTypeIndex:peopleTypeIndex,explainRefundDetail:explainRefundDetail,daytripExplainList:daytripExplainList,showExplainBookNotesIndex:showExplainBookNotesIndex,explainSelectPackageIndex:explainSelectPackageIndex,explainSelectProductCode:explainSelectProductCode,explainSelectPackageCode:explainSelectPackageCode,cacheExplainSelectPackageIndex:cacheExplainSelectPackageIndex,explainSaleInfo:explainSaleInfo,basicInfo:basicInfo,isAddCart:isAddCart,isHasCart:isHasCart}}" wx:if="{{daytripExplainPopVisible}}"></template>
+<tipsPop bind:close="closeTipsPop" tipsPop="{{tipsPop}}" wx:if="{{tipsPop.show}}"></tipsPop>
+<priceBreakdown bind:close="onPriceBreakdownClose" categorylist="{{categorylist}}" discountList="{{discountList}}" footerSlot="true" savePrice="{{savePrice}}" visible="{{showPriceBreakdown}}" wx:if="{{showPriceBreakdown}}">
+    <view slot="footer">
+        <template is="submitBar" data="{{totalPrice:totalPrice,savePrice:savePrice,isFree:isFree,selectDate:selectDate,preTotalPrice:preTotalPrice,payType:payType,showEarlyBookTip:showEarlyBookTip,payMethodList:payMethodList,showPriceBreakdown:showPriceBreakdown,basicInfo:basicInfo,showPrice:showPrice,showTotalPrice:showTotalPrice}}"></template>
+    </view>
+</priceBreakdown>
+<template is="payMethodPop" data="{{showEarlyBookTip:showEarlyBookTip,payMethodList:payMethodList,totalPrice:totalPrice,savePrice:savePrice,isFree:isFree,selectDate:selectDate,preTotalPrice:preTotalPrice,payType:payType,showPriceBreakdown:showPriceBreakdown,basicInfo:basicInfo,showPrice:showPrice,showTotalPrice:showTotalPrice}}" wx:if="{{showEarlyBookTip}}"></template>
+<detainmentPop bind:cancel="handleCancel" bind:sure="handleSure" detainmentPop="{{detainmentPop}}" detainmentRedDay="{{detainmentRedDay}}" detainmentRedTimeStr="{{detainmentRedTimeStr}}" wx:if="{{detainmentPop.show}}"></detainmentPop>
+<TiedSaleExplainPop bind:close="onClose" bind:gobuy="onGoBuy" explainObj="{{winFreeOrderInfo}}" footerBtnText="{{footerBtnText}} " visible="{{tiedSaleExplainPopVisible}}"></TiedSaleExplainPop>
+<template is="winFreeOrderPop" data="{{winFreeOrderInfo:winFreeOrderInfo,showWinFreeOrderPop:showWinFreeOrderPop}}" wx:if="{{showWinFreeOrderPop}}"></template>
+<template is="outOfStockDaytripPop" data="{outOfStockDaytripData}" wx:if="{{outOfStockDaytripData}}"></template>
+<bookInfoPlayPop bind:closeBookInfoPlayPop="closeBookInfoPlayPop" packageCode="{{showDayTripPackageCode}}" productCode="{{showDayTripProductCode}}" productName="{{showDayTripProductName}}" showSupplierInfo="{{showDayTripSupplier}}" unionId="{{unionId}}" wx:if="{{showBookInfoPlayPop}}"></bookInfoPlayPop>
+<toast id="toast"></toast>
+<modal id="modal"></modal>

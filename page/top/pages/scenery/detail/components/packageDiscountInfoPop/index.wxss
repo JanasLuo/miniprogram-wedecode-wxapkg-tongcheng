@@ -1,0 +1,355 @@
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../page/top/styles/safeArea.wxss";
+
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/pages/scenery/detail/styles/commonPop.wxss";
+
+.packageDiscountInfoPop {
+    position: relative;
+    z-index: 201
+}
+
+.packageDiscountInfoPop .poster {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 301rpx;
+    margin: 0 30rpx;
+    padding-top: 67rpx;
+    width: 690rpx
+}
+
+.packageDiscountInfoPop .poster-bg {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/discountposter.png") no-repeat 50%/100% 100%
+}
+
+.packageDiscountInfoPop .poster-title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    text-align: center
+}
+
+.packageDiscountInfoPop .poster-title-highlight {
+    color: #f30
+}
+
+.packageDiscountInfoPop .poster-steps {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding: 0 30rpx 30rpx;
+    text-align: center
+}
+
+.packageDiscountInfoPop .poster-step {
+    margin-top: auto
+}
+
+.packageDiscountInfoPop .poster-step-title {
+    color: #111;
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.packageDiscountInfoPop .poster-step-desc {
+    color: #666;
+    font-size: 22rpx
+}
+
+.packageDiscountInfoPop .transition {
+    overflow: hidden;
+    transition: all .3s ease-in-out
+}
+
+.packageDiscountInfoPop .ticket-info {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.packageDiscountInfoPop .ticket-info .price {
+    color: #444;
+    font-size: 36rpx;
+    margin-left: 40rpx
+}
+
+.packageDiscountInfoPop .ticket-info .price .pre {
+    font-size: 24rpx
+}
+
+.packageDiscountInfoPop .discount {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-top: 14rpx;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.packageDiscountInfoPop .discount .price {
+    color: #f30;
+    font-size: 34rpx;
+    margin-left: 40rpx
+}
+
+.packageDiscountInfoPop .coupon {
+    color: #999;
+    font-size: 26rpx;
+    padding: 11rpx 30rpx 0
+}
+
+.packageDiscountInfoPop .coupon .desc {
+    background: #ffece8;
+    border-radius: 4rpx;
+    color: #f30;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: none;
+    margin-left: 16rpx;
+    padding: 0 8rpx
+}
+
+.packageDiscountInfoPop .coupon .price {
+    margin-left: 40rpx
+}
+
+.packageDiscountInfoPop .price-line {
+    background-color: #d8d8d8;
+    height: 1rpx;
+    margin: 28rpx 30rpx 0
+}
+
+.packageDiscountInfoPop .end-price {
+    margin-top: 23rpx;
+    padding: 0 30rpx 20rpx
+}
+
+.packageDiscountInfoPop .end-price .desc {
+    color: #111;
+    font-size: 28rpx
+}
+
+.packageDiscountInfoPop .end-price .price {
+    color: #f30;
+    font-size: 40rpx;
+    font-weight: 700
+}
+
+.packageDiscountInfoPop .end-price .price .pre {
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.packageDiscountInfoPop .together {
+    margin: 0 30rpx 22rpx;
+    position: relative
+}
+
+.packageDiscountInfoPop .together .tips {
+    background-color: #fff0ed;
+    border: 4rpx solid #fff;
+    border-radius: 50%;
+    color: #f30;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 112rpx;
+    left: 326rpx;
+    line-height: none;
+    position: absolute;
+    top: 55rpx;
+    transform: translateX(-50%);
+    width: 112rpx
+}
+
+.packageDiscountInfoPop .together .tips .pri {
+    font-family: tc-currency
+}
+
+.packageDiscountInfoPop .together .tips .yuan {
+    font-size: 18rpx
+}
+
+.packageDiscountInfoPop .together .left {
+    background: #f6f8f9;
+    border: 1rpx solid #e3eaed;
+    border-radius: 16rpx;
+    margin-right: 10rpx;
+    padding: 34rpx 20rpx 30rpx;
+    width: 321rpx
+}
+
+.packageDiscountInfoPop .together .left .title-img {
+    height: 44rpx;
+    width: 146rpx
+}
+
+.packageDiscountInfoPop .together .ticket-list .ticket:last-of-type {
+    margin-bottom: 0
+}
+
+.packageDiscountInfoPop .together .ticket {
+    margin-bottom: 20rpx
+}
+
+.packageDiscountInfoPop .together .ticket .mark {
+    height: 26rpx;
+    margin-right: 20rpx;
+    width: 26rpx
+}
+
+.packageDiscountInfoPop .together .ticket .name {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.packageDiscountInfoPop .together .right {
+    background: #fff6f2;
+    border: 1rpx solid #f7dbdb;
+    border-radius: 16rpx;
+    flex: 1;
+    padding: 34rpx 20rpx 30rpx
+}
+
+.packageDiscountInfoPop .together .right .title-img {
+    height: 44rpx;
+    width: 216rpx
+}
+
+.packageDiscountInfoPop .together .price-desc {
+    font-size: 48rpx;
+    height: 86rpx;
+    margin-top: 5rpx
+}
+
+.packageDiscountInfoPop .together .left .price-desc {
+    color: #444;
+    line-height: 140%
+}
+
+.packageDiscountInfoPop .together .right .price-desc {
+    color: #f30;
+    line-height: 140%
+}
+
+.packageDiscountInfoPop .together .price-desc .pre {
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.packageDiscountInfoPop .together .price-desc .qi {
+    font-size: 24rpx;
+    font-weight: 500;
+    margin-left: 2rpx
+}
+
+.packageDiscountInfoPop .cashback-card {
+    background: #fff;
+    background: linear-gradient(114deg,#fff1ec,#fff9f6 51%,#fff1ec);
+    border: 1rpx solid #f7dbdb;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    margin: 0 30rpx 30rpx;
+    padding: 67rpx 30rpx 30rpx;
+    position: relative
+}
+
+.packageDiscountInfoPop .cashback-title-bar {
+    align-items: center;
+    background: #fed9d0;
+    border-radius: 0 0 15rpx 15rpx;
+    display: flex;
+    height: 41rpx;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    width: 246rpx
+}
+
+.packageDiscountInfoPop .cashback-title-img {
+    height: 29rpx;
+    width: 226rpx
+}
+
+.packageDiscountInfoPop .cashback-desc {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 30rpx;
+    margin-bottom: 30rpx;
+    text-align: center
+}
+
+.packageDiscountInfoPop .cashback-icons {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 80rpx 20rpx;
+    position: relative
+}
+
+.packageDiscountInfoPop .cashback-icon {
+    flex-shrink: 0;
+    height: 60rpx;
+    position: relative;
+    width: 60rpx;
+    z-index: 1
+}
+
+.packageDiscountInfoPop .cashback-line {
+    height: 4rpx;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 159rpx
+}
+
+.packageDiscountInfoPop .cashback-line-left {
+    left: 68rpx
+}
+
+.packageDiscountInfoPop .cashback-line-right {
+    right: 68rpx
+}
+
+.packageDiscountInfoPop .cashback-steps {
+    align-items: flex-start;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 10rpx
+}
+
+.packageDiscountInfoPop .cashback-step {
+    width: 200rpx
+}
+
+.packageDiscountInfoPop .cashback-step-title {
+    color: #111;
+    font-size: 24rpx;
+    font-weight: 600;
+    line-height: 28rpx;
+    margin-bottom: 10rpx;
+    text-align: center
+}
+
+.packageDiscountInfoPop .cashback-step-subtitle {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: center;
+    line-height: 28rpx;
+    text-align: center;
+    white-space: nowrap
+}

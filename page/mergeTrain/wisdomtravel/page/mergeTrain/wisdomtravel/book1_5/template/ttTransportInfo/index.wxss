@@ -1,0 +1,377 @@
+@import "../../../common/style/font.wxss";
+
+.tt-new-container {
+    line-height: 1
+}
+
+.tt-new-header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 32rpx
+}
+
+.tt-new-tag {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/book15-ai-tc.png") 50% no-repeat;
+    background-size: 202rpx 36rpx;
+    height: 36rpx;
+    margin-right: 12rpx;
+    width: 202rpx
+}
+
+.tt-new-train-info {
+    align-items: center;
+    display: flex;
+    flex: 1
+}
+
+.tt-new-train-no {
+    color: #333;
+    font-size: 22rpx
+}
+
+.tt-new-action {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 22rpx;
+    gap: 8rpx;
+    padding: 8rpx 0
+}
+
+.tt-new-timeline {
+    position: relative
+}
+
+.tt-new-dm-item,.tt-new-station-item {
+    align-items: center;
+    display: flex;
+    margin-bottom: 30rpx;
+    position: relative
+}
+
+.tt-new-dm-item.end,.tt-new-station-item.end,.tt-new-station-item.end_grab {
+    margin-bottom: 16rpx
+}
+
+.tt-new-time-col {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    width: 100rpx
+}
+
+.tt-new-time {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    position: relative;
+    text-align: right;
+    width: 100%
+}
+
+.tt-new-date-label {
+    color: #ff6a39;
+    font-family: initial;
+    font-size: 18rpx;
+    position: absolute;
+    right: 0;
+    top: -20rpx
+}
+
+.tt-new-station-col {
+    flex: 1;
+    position: relative
+}
+
+.tt-new-station-icon {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: 60rpx
+}
+
+.tt-new-station-icon .first,.tt-new-station-icon .last {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    height: 28rpx;
+    justify-content: center;
+    width: 28rpx
+}
+
+.tt-new-station-icon .first {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/b15-first-icon.png") 50% no-repeat;
+    background-size: 28rpx 28rpx
+}
+
+.tt-new-station-icon .last {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/b15-last-icon.png") 50% no-repeat;
+    background-size: 28rpx 28rpx
+}
+
+.tt-new-station-icon .first_grab {
+    background: url("https://file.40017.cn/trainwechat/hx/b15-first-grab-icon.png") 50% no-repeat;
+    background-size: 28rpx 28rpx
+}
+
+.tt-new-station-icon .last_grab {
+    background: url("https://file.40017.cn/trainwechat/hx/b15-end-grab-icon.png") 50% no-repeat;
+    background-size: 28rpx 28rpx
+}
+
+.tt-new-station-icon .refresh-icon {
+    color: #a7b8d1
+}
+
+.tt-new-station-icon .circle {
+    background: #fff;
+    border: 4rpx solid #c8d3e2;
+    border-radius: 50%;
+    box-sizing: border-box;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.tt-new-station-icon .solid {
+    bottom: -36rpx;
+    height: 36rpx
+}
+
+.tt-new-station-icon .solid,.tt-new-station-icon .solid-mid {
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 6rpx
+}
+
+.tt-new-station-icon .solid-mid {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/mid-l.png") 50% no-repeat;
+    background-size: 6rpx 78rpx;
+    height: 78rpx;
+    top: -6rpx
+}
+
+.tt-new-station-icon .solid.down {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/down-s.png") 50% no-repeat;
+    background-size: 6rpx 36rpx
+}
+
+.tt-new-station-icon .solid.up {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/up-l.png") 50% no-repeat;
+    background-size: 6rpx 36rpx
+}
+
+.tt-new-station-icon .solid.down.isExpand {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/down-l.png") 50% no-repeat;
+    background-size: 6rpx 52rpx
+}
+
+.tt-new-station-icon .solid.down_grab.isExpand {
+    background: url("https://file.40017.cn/trainwechat/hx/b15-down-grab-icon.png") 50% no-repeat;
+    background-size: 6rpx 52rpx
+}
+
+.tt-new-station-icon .solid.up.isExpand {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/up-s.png") 50% no-repeat;
+    background-size: 6rpx 52rpx
+}
+
+.tt-new-station-icon .solid.up_grab.isExpand {
+    background: url("https://file.40017.cn/trainwechat/hx/b15-up-grab-icon.png") 50% no-repeat;
+    background-size: 6rpx 52rpx
+}
+
+.tt-new-transfer-item .tt-new-station-icon .solid {
+    bottom: -45rpx
+}
+
+.tt-new-station-icon .solid.isExpand {
+    background: rgba(87,121,169,.3);
+    bottom: -52rpx!important;
+    height: 52rpx!important;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 6rpx
+}
+
+.tt-new-station-icon .dotted {
+    align-items: center;
+    bottom: -54rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 4rpx;
+    height: 50rpx;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 0
+}
+
+.tt-new-dm-item.before .tt-new-station-icon .dotted {
+    bottom: -40rpx
+}
+
+.tt-new-station-icon .dotted.after {
+    bottom: -42rpx
+}
+
+.tt-new-station-icon .dotted .i {
+    background: #c8d3e2;
+    border-radius: 2rpx;
+    height: 6rpx;
+    width: 6rpx
+}
+
+.tt-new-station-name {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600
+}
+
+.tt-new-dm-item .tt-new-station-col {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start
+}
+
+.tt-new-dm-item .tt-new-station-col .tt-new-dm-desc,.tt-new-dm-item .tt-new-station-col .tt-new-station-name {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400
+}
+
+.tt-new-extra-col {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    margin-top: -8rpx;
+    padding-left: 100rpx;
+    position: relative
+}
+
+.tt-new-extra-tip {
+    bottom: -28rpx;
+    color: #999;
+    font-size: 20rpx;
+    position: absolute;
+    right: 20rpx
+}
+
+.tt-new-extra-tip .org {
+    color: #ff6a39
+}
+
+.tt-new-train-label {
+    color: #333;
+    font-size: 20rpx
+}
+
+.tt-new-extra-line {
+    border-left: 1rpx solid rgba(95,127,226,.2);
+    height: 18rpx;
+    margin: 0 8rpx;
+    z-index: 1
+}
+
+.tt-new-stop-link {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 20rpx
+}
+
+.tt-new-transfer-item {
+    align-items: center;
+    display: flex;
+    margin-bottom: 30rpx;
+    position: relative
+}
+
+.tt-new-transfer-item .tt-new-time-col .tt-new-time {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 500;
+    position: relative
+}
+
+.tt-new-dm-item .tt-new-time-col .tt-new-time {
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.tt-new-transfer-icon {
+    align-items: center;
+    background: #fff;
+    border: 2rpx solid #a0b3e0;
+    border-radius: 50%;
+    display: flex;
+    flex-shrink: 0;
+    height: 32rpx;
+    justify-content: center;
+    margin: 0 -8rpx;
+    position: relative;
+    width: 32rpx;
+    z-index: 2
+}
+
+.tt-transfer-icon-img {
+    height: 20rpx;
+    width: 20rpx
+}
+
+.tt-new-transfer-content,.tt-new-transfer-content-wrap {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: space-between
+}
+
+.tt-new-transfer-content {
+    background: linear-gradient(270deg,rgba(235,238,244,.8) 1%,rgba(232,236,244,.495) 46%,rgba(244,246,250,0) 90%);
+    border-radius: 36rpx;
+    padding: 16rpx 16rpx 16rpx 0
+}
+
+.tt-new-transfer-text-wrap {
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 600
+}
+
+.tt-new-transfer-text {
+    color: #3462a6
+}
+
+.tt-new-transfer-link {
+    color: #999;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    font-weight: 400;
+    margin-left: 16rpx
+}
+
+.caret-down,.caret-up {
+    font-size: 18rpx
+}
+
+.jt-caret-down {
+    font-size: 14rpx;
+    margin-left: 4rpx
+}
+
+.tt-new-extra-col_grab {
+    color: #ff6a39;
+    display: flex;
+    font-size: 20rpx;
+    position: absolute;
+    right: 0;
+    top: 40rpx
+}

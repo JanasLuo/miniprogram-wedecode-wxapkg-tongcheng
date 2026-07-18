@@ -1,0 +1,12 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.set-menu-reduce {
+    font-size: 26rpx;
+    justify-content: space-between;
+    line-height: 1;
+    padding-bottom: 35rpx
+}
+
+.red-color {
+    color: #ff6a39
+}

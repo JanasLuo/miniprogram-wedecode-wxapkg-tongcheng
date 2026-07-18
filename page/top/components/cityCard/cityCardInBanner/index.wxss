@@ -1,0 +1,32 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+.city-card-in-banner {
+    align-items: center;
+    background: linear-gradient(117deg,#fff3d8,#fad8ae 99%);
+    border: 1rpx solid #ceb097;
+    border-radius: 6rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    height: 40rpx;
+    justify-content: center;
+    margin-right: 8rpx
+}
+
+.city-card-in-banner--detail,.city-card-in-banner--detail .city-card-in-banner__img {
+    height: 38rpx
+}
+
+.city-card-in-banner__price {
+    color: #784f24;
+    font-size: 24rpx;
+    font-weight: 500;
+    padding-left: 8rpx
+}
+
+.city-card-in-banner__img {
+    height: 40rpx;
+    width: 89rpx
+}

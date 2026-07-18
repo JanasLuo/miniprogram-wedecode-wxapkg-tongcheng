@@ -1,0 +1,10 @@
+<view class="filter-location flex-center-between">
+    <view class="filter-location-left flex-center-start flex-1">
+        <mpImage myClass="filter-location-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/list_header_position.png"></mpImage>
+        <view class="filter-location-address flex-1 ellipsis">{{address}}</view>
+    </view>
+    <view bind:tap="refreshLocation" class="filter-location-refresh flex-center-start" wx:if="{{isLocal}}">
+        <mpImage myClass="filter-location-refresh-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/icon_refresh.png"></mpImage>
+        <text>刷新位置</text>
+    </view>
+</view>

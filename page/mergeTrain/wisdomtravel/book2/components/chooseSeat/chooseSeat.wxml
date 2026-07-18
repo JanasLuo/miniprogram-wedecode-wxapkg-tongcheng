@@ -1,0 +1,169 @@
+<view class="seat-container" wx:if="{{fourthTrainAB==='A'&&isTTAndAllSameTrain?multiSameTrainHasFree:transferType!=='FF'}}">
+    <view class="sametrain-title" wx:if="{{fourthTrainAB==='A'&&isTTAndAllSameTrain&&bookType!=='12306split'}}">
+        <view catchtap="switchMultiSametrainShelfTab" class="sametrain-tab {{sameTrainShelfTab===index+1?'active':''}}" data-free="{{shelfETicketSeatShow[item]&&shelfETicketSeatShow[item+1]&&(shelfETicketSeatShow[item]._isHadFreeChoose||shelfETicketSeatShow[item+1]._isHadFreeChoose)}}" data-tab="{{index+1}}" wx:for="{{[0,2]}}">
+            <text>第{{index+1}}程</text>
+            <text class="sametrain-tab_tip" wx:if="{{shelfETicketSeatShow[item]&&shelfETicketSeatShow[item+1]&&!shelfETicketSeatShow[item]._isHadFreeChoose&&!shelfETicketSeatShow[item+1]._isHadFreeChoose}}">(不支持选座)</text>
+            <text class="sametrain-tab_tip" wx:elif="{{(!choosedSeatShelf[item]||!choosedSeatShelf[item].value||!choosedSeatShelf[item].value.length)&&(!choosedSeatShelf[item+1]||!choosedSeatShelf[item+1].value||!choosedSeatShelf[item+1].value.length)}}">(未选择)</text>
+        </view>
+    </view>
+    <view class="seat-title-cont" wx:else>
+        <view class="seat-title-img">在线选座</view>
+    </view>
+    <block wx:if="{{fourthTrainAB==='A'&&isTTAndAllSameTrain}}">
+        <view class="{{key+1==shelfETicketSeatShow.length?'':'border-b'}}" hidden="{{sameTrainShelfTab*2-1!==key&&sameTrainShelfTab*2-2!==key}}" wx:for="{{shelfETicketSeatShow}}" wx:for-index="key" wx:for-item="routeItem" wx:key="key">
+            <seatFree bind:change="itemChange" hideRoute="{{isTTAndAllSameTrain&&fourthTrainAB==='A'}}" id="{{routeItem.routeIndex-1}}" notShowSeatNum="{{notShowSeatNum}}" routeIndex="{{routeItem.routeIndex}}" seatType="{{routeItem.seating.seatName}}" shelfETicketSeat="{{routeItem}}" shelfETicketSeatShowLength="{{shelfETicketSeatShow.length}}" showMZ="{{!(mzTips&&mzTips.length>0)&&wxs.tool(choosedSeatShelf,routeItem.routeIndex)}}" total="{{total}}" wx:if="{{routeItem.type==1&&!(routeItem.shelfInfo&&routeItem.shelfInfo.length==1&&routeItem.shelfInfo[0].shelfCode==='HX-WECHAT-CX-HX-DDTX-P8')}}"></seatFree>
+            <choosePu bind:change="itemChange" bind:confirm="itemConfrim" bothAcceptOtherSeat="{{acceptOtherSeat}}" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" hideRoute="{{isTTAndAllSameTrain&&fourthTrainAB==='A'}}" id="{{routeItem.routeIndex-1}}" shelfETicketSeat="{{routeItem}}" shelfETicketSeatShowLength="{{shelfETicketSeatShow.length}}" showMZ="{{!(mzTips&&mzTips.length>0)&&wxs.tool(choosedSeatShelf,routeItem.routeIndex)}}" total="{{total}}" wx:if="{{routeItem.type==3&&routeItem.shelfInfo&&routeItem.shelfInfo.length>1}}"></choosePu>
+            <view class="route-title-container" wx:if="{{!routeItem._isHadFreeChoose}}">
+                <view class="route-title-info">
+                    <view wx:if="{{!(isTTAndAllSameTrain&&fourthTrainAB==='A')}}">第{{routeItem.routeIndex}}程</view>
+                    <view class="marL8">{{routeItem.seating.seatName||routeItem.seating.cabinName}}</view>
+                </view>
+                <view class="route-nb">暂不支持选{{routeItem.type==3?'铺':'座'}}</view>
+            </view>
+        </view>
+    </block>
+    <block wx:else>
+        <view class="{{key+1==shelfETicketSeatShow.length?'':'border-b'}}" wx:for="{{shelfETicketSeatShow}}" wx:for-index="key" wx:for-item="routeItem" wx:key="key">
+            <block wx:if="{{routeItem.type==1&&!(routeItem.shelfInfo&&routeItem.shelfInfo.length==1&&routeItem.shelfInfo[0].shelfCode==='HX-WECHAT-CX-HX-DDTX-P8')}}">
+                <template is="limitInvalid" data="{{title:'第'+routeItem.routeIndex+'程 '+routeItem.seating.seatName,tagType:'seatFree'}}" wx:if="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'seatFree',isChoosedSameVan)}}"></template>
+                <view hidden="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'seatFree',isChoosedSameVan)}}">
+                    <seatFree bind:change="itemChange" bind:pushShelfEvent="pushShelfEvent" choosedSeatShelf="{{choosedSeatShelf}}" id="{{routeItem.routeIndex-1}}" notShowSeatNum="{{notShowSeatNum}}" routeIndex="{{routeItem.routeIndex}}" seatType="{{routeItem.seating.seatName}}" shelfETicketSeat="{{routeItem}}" shelfETicketSeatShowLength="{{shelfETicketSeatShow.length}}" showMZ="{{!routeItem._hadCustomizedCarriage&&!(mzTips&&mzTips.length>0)&&wxs.tool(choosedSeatShelf,routeItem.routeIndex,trafficType,transferType)}}" total="{{total}}"></seatFree>
+                </view>
+            </block>
+            <block wx:if="{{routeItem.type==2&&routeItem.shelfInfo&&routeItem.shelfInfo.length>1}}">
+                <template is="limitInvalid" data="{{title:'第'+routeItem.routeIndex+'程 '+routeItem.seating.seatName,tagType:'chooseHardSeat'}}" wx:if="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'chooseHardSeat',isChoosedSameVan)}}"></template>
+                <view hidden="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'chooseHardSeat',isChoosedSameVan)}}">
+                    <chooseHardSeat bind:change="itemChange" bind:confirm="itemConfrim" bind:pushShelfEvent="pushShelfEvent" bothAcceptOtherSeat="{{acceptOtherSeat}}" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" choosedSeatShelf="{{choosedSeatShelf}}" id="{{routeItem.routeIndex-1}}" shelfETicketSeat="{{routeItem}}" shelfETicketSeatShowLength="{{shelfETicketSeatShow.length}}" showMZ="{{!routeItem._hadCustomizedCarriage&&!(mzTips&&mzTips.length>0)&&wxs.tool(choosedSeatShelf,routeItem.routeIndex,trafficType,transferType)}}" total="{{total}}"></chooseHardSeat>
+                </view>
+            </block>
+            <block wx:if="{{routeItem.type==2&&routeItem.shelfInfo&&routeItem.shelfInfo.length==1}}">
+                <template is="limitInvalid" data="{{title:'第'+routeItem.routeIndex+'程 '+'连座服务'}}" wx:if="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'chooseCombineSeat',isChoosedSameVan)}}"></template>
+                <view hidden="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'chooseCombineSeat',isChoosedSameVan)}}">
+                    <chooseCombineSeat bind:change="itemChange" bind:confirm="itemConfrim" bind:pushShelfEvent="pushShelfEvent" bothAcceptOtherSeat="{{acceptOtherSeat}}" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" choosedSeatShelf="{{choosedSeatShelf}}" id="{{routeItem.routeIndex-1}}" passengers="{{passengers}}" shelfETicketSeat="{{routeItem}}" showMZ="{{!routeItem._hadCustomizedCarriage&&!(mzTips&&mzTips.length>0)&&wxs.tool(choosedSeatShelf,routeItem.routeIndex,trafficType,transferType)}}"></chooseCombineSeat>
+                </view>
+            </block>
+            <block wx:if="{{routeItem.type==3&&routeItem.shelfInfo&&routeItem.shelfInfo.length>1}}">
+                <template is="limitInvalid" data="{{title:'第'+routeItem.routeIndex+'程 '+routeItem.seating.seatName,tagType:'choosePu',tagIsFree:routeItem.seating.berthSelectable}}" wx:if="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'choosePu',isChoosedSameVan)}}"></template>
+                <view hidden="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'choosePu',isChoosedSameVan)}}">
+                    <choosePu bind:change="itemChange" bind:confirm="itemConfrim" bind:pushShelfEvent="pushShelfEvent" bothAcceptOtherSeat="{{acceptOtherSeat}}" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" choosedSeatShelf="{{choosedSeatShelf}}" id="{{routeItem.routeIndex-1}}" passengers="{{passengers}}" shelfETicketSeat="{{routeItem}}" shelfETicketSeatShowLength="{{shelfETicketSeatShow.length}}" showMZ="{{!routeItem._hadCustomizedCarriage&&!(mzTips&&mzTips.length>0)&&wxs.tool(choosedSeatShelf,routeItem.routeIndex,trafficType,transferType)}}" total="{{total}}"></choosePu>
+                </view>
+            </block>
+            <block wx:if="{{routeItem.shelfInfo&&routeItem.shelfInfo.length&&wxs.hadSameBox(routeItem)}}">
+                <template is="limitInvalid" data="{{title:'我要同包厢'}}" wx:if="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'chooseSameBox',isChoosedSameVan)}}"></template>
+                <view hidden="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'chooseSameBox',isChoosedSameVan)}}">
+                    <chooseSameBox bind:change="sameBoxChange" bind:confirm="itemConfrim" bind:pushShelfEvent="pushShelfEvent" bothAcceptOtherSeat="{{acceptOtherSeat}}" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" choosedSeatShelf="{{choosedSeatShelf}}" id="{{routeItem.routeIndex-1}}" isSelectAllSameBox="{{isSelectAllSameBox}}" passengers="{{passengers}}" routeIndex="{{routeItem.routeIndex}}" shelfETicketSeat="{{routeItem}}" showMZ="{{!routeItem._hadCustomizedCarriage&&trafficType!=='T_TT'&&trafficType!=='TT_T'&&transferType!=='TTT'}}"></chooseSameBox>
+                </view>
+            </block>
+            <block wx:if="{{routeItem._hadCustomizedCarriage&&passengers&&passengers.length}}">
+                <template is="limitInvalid" data="{{title:'指定车厢'}}" wx:if="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'customizedCarriage',isChoosedSameVan)}}"></template>
+                <view hidden="{{wxs.isLimitInvalid(choosedSeatShelf,routeItem.routeIndex,'customizedCarriage',isChoosedSameVan)}}">
+                    <customizedCarriage acceptOtherSeat="{{routeItem._customizedCarriageAcceptOther}}" bind:change="itemChange" bind:confirm="itemConfrim" channelCode="{{channelCode}}" choosedSeatShelf="{{choosedSeatShelf}}" disable="{{isChoosedSameVan}}" id="{{routeItem.routeIndex-1}}" passengers="{{passengers}}" position="{{getCustomizedCarriagePostion(routeItem)}}" requestid="{{requestid}}" routes="{{routes}}" shelfBook2TraceId="{{shelfBook2TraceId}}" shelfETicketSeat="{{routeItem}}" showMZTips="{{showMZTips&&trafficType!=='T_TT'&&trafficType!=='TT_T'&&transferType!=='TTT'}}" showPayMZTips="{{showPayMZTips}}"></customizedCarriage>
+                </view>
+            </block>
+            <block wx:if="{{routeItem.routeType==='T'&&routeItem.seating&&routeItem.seating.seatName}}">
+                <view class="seat-unservice-tip" wx:if="{{routeItem.type==0?true:routeItem.type==1?false:!(routeItem.shelfInfo&&routeItem.shelfInfo.length)}}">
+                    <view class="seat-unservice-tip_title">第{{routeItem.routeIndex}}程 {{routeItem.seating.seatName}}</view>
+                    <view class="seat-unservice-tip_label">
+                        <text wx:if="{{routeItem.seating.seats==0}}">抢票</text>不支持{{routeItem.type===0&&routeItem.seating&&wxs.handleSeatPuName(routeItem.seating.seatName)?'选铺':'选座'}}</view>
+                </view>
+            </block>
+        </view>
+    </block>
+    <view class="mianze-con" wx:if="{{!(transferType==='TTT'||trafficType==='T_TT'||trafficType==='TT_T')&&!isTTAndAllSameTrain&&mzTips&&mzTips.length>0&&showMZTips&&(!allFree&&computedBuyNum>0||allFree)}}">
+        <mzTips acceptOtherSeat="{{acceptOtherSeat}}" bind:acceptOtherSeat="handleAcceptOtherSeat" cacheAcceptOtherSeat="{{cacheAcceptOtherSeat}}" hideCheck="{{hideCheck}}" id="mzTips" mzTipsList="{{mzTips}}" outStyle="{{true}}" shelfETicketSeatShow="{{shelfETicketSeatShow}}" showMZTips="{{showMZTips}}" showPayMZTips="{{showPayMZTips}}"></mzTips>
+    </view>
+    <view class="mianze-con" wx:if="{{(transferType==='TTT'||trafficType==='T_TT'||trafficType==='TT_T')&&mzTips&&mzTips.length&&showMZTips}}">
+        <mzTips acceptOtherSeat="{{acceptOtherSeat}}" bind:acceptOtherSeat="handleAcceptOtherSeat" hideCheck="{{hideCheck}}" id="mzTips" mzTipsList="{{mzTips}}" outStyle="{{true}}" showPayMZTips="{{false}}"></mzTips>
+    </view>
+    <confirmMsg confirmMsg="{{otherSeatConfirmCft}}" isShowConfirm="{{isShowOtherSeatConfirm}}">
+        <view slot="customConfirm-slotTitle">
+            <view class="custom-slotTitle">购前提醒</view>
+        </view>
+        <view slot="customConfirm-slotMsg">
+            <view class="custom-slotMsg">所选座席无票时，是否接受其他座席并退还选座费用，若不接受，无票时将为您自动取消订单</view>
+        </view>
+        <view class="confirm-btn" slot="customConfirm-slotBtn">
+            <view catchtap="reject" class="confirm-btn-reject">不接受</view>
+            <view catchtap="accept" class="confirm-btn-accept">接受</view>
+        </view>
+    </confirmMsg>
+    <confirmMsg customModel="{{true}}" isShowConfirm="{{shelfOrderConfirmShow}}">
+        <view class="shelf-order-pop" slot="custom-Msg">
+            <view class="shelf-order-pop_title">座席选择提醒</view>
+            <view class="shelf-order-pop_content">您已选座{{shelfOrderConfirmData.productName}}，若{{shelfOrderConfirmData.productName}}无票时，是否接受其他座席并退还{{shelfOrderConfirmData.shelfGroupName}}费用。若不接受，无票时将为您自动取消订单</view>
+            <view class="shelf-order-pop_bottom">
+                <view catchtap="rejectConfirmShelf" class="shelf-order-pop_btn shelf-order-pop_btn_reject">不接受</view>
+                <view catchtap="acceptConfirmShelf" class="shelf-order-pop_btn shelf-order-pop_btn_accept">
+                    <view class="shelf-order-pop_btn_accept_label">接受</view>
+                    <view class="shelf-order-pop_btn_accept_tip">95%用户选择</view>
+                </view>
+            </view>
+        </view>
+    </confirmMsg>
+</view>
+<template name="limitInvalid">
+    <view catchtap="showLimitTip" class="limit-invalid {{tagType==='choosePu'||tagType==='seatFree'||tagType==='chooseHardSeat'?'limit-invalid_first':''}}">
+        <view class="limit-invalid_left">
+            <view class="limit-invalid_title">{{title}}</view>
+            <view class="limit-invalid-tag {{tagIsFree?'limit-invalid-tag-free':''}}" wx:if="{{!!tagType}}">
+                <block wx:if="{{tagType==='choosePu'&&tagIsFree}}">免费选铺</block>
+                <block wx:if="{{tagType==='choosePu'&&!tagIsFree}}">同程选铺</block>
+                <block wx:if="{{tagType==='seatFree'}}">免费选座</block>
+                <block wx:if="{{tagType==='chooseHardSeat'}}">同程选座</block>
+            </view>
+        </view>
+        <view class="limit-invalid_content">最多可选2项服务</view>
+    </view>
+</template>
+
+<wxs module="wxs">
+module.exports = ({
+  tool: (function(shelf, index, trafficType, transferType) {
+    if (trafficType === 'T_TT' || trafficType === 'TT_T') {
+      return (false)
+    };
+    if (transferType === 'TTT') {
+      return (false)
+    };
+    var arr = shelf || [];
+    var isShow = arr.length && arr[((nt_0 = (index - 1), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] && arr[((nt_1 = (index - 1), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))].value && arr[((nt_2 = (index - 1), null == nt_2 ? undefined : 'number' === typeof nt_2 ? nt_2 : "" + nt_2))].value.length > 0;
+    return (isShow)
+  }),
+  isLimitInvalid: (function(choosedSeatShelf, routeIndex, name, isChoosedSameVan) {
+    var curChoosedShelf;
+    (choosedSeatShelf || []).forEach((function(shelf) {
+      if (routeIndex === shelf.routeIndex) {
+        curChoosedShelf = shelf;
+        return
+      }
+    }));
+    if (!curChoosedShelf) {
+      return (false)
+    };
+    var value = curChoosedShelf.value || [];
+    var checkedValTypes = [];
+    value.forEach((function(val) {
+      if (val.num || val.checked) {
+        if (val._type && checkedValTypes.indexOf(val._type) === -1) {
+          checkedValTypes.push(val._type)
+        }
+      }
+    }));
+    var limitNum = !!isChoosedSameVan ? 1 : 2;
+    return (checkedValTypes.length >= limitNum && name && checkedValTypes.indexOf(name) === -1)
+  }),
+  hadSameBox: (function(routeItem) {
+    var _sameBox = routeItem && routeItem.shelfInfo && routeItem.shelfInfo.length && routeItem.shelfInfo.filter((function(item) {
+      return (item.shelfCode === "HX-WECHAT-CX-HX-DDTX-P8")
+    }));
+    return (!!_sameBox.length)
+  }),
+  handleSeatPuName: (function(name) {
+    if (name === '一等座' || name === '二等座' || name === '硬座' || name === '优选一等' || name === '无座' || name === '商务座') {
+      return (false)
+    } else {
+      return (true)
+    }
+  }),
+});
+</wxs>

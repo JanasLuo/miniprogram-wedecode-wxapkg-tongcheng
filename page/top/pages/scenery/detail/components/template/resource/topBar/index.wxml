@@ -1,0 +1,21 @@
+<template name="topBar">
+    <view class="resource-top-bar-container flex-end-center {{isTopBarSticky?'sticky':''}}" style="top:{{'calc('+statusBarHeight+titleBarHeight+'px + 76rpx)'}}">
+        <eventTrack selector=".resource-top-bar-container >>> .top-bar-item" style="width: 100%" trackData="{{[ [100113] ]}}">
+            <view class="resource-top-bar flex-center {{renderPriceList.length===3?'more':'less'}}">
+                <template is="top-side-bar-item" data="{{selectedSideBarIndex:selectedSideBarIndex,item:item,index:index,renderPriceList:renderPriceList,subScriptStyle:item.navigationBarId==='29909'&&sideBarHotelSubPop?sideBarHotelSubPop:item.styleInfo&&item.styleInfo.subScriptStyle}}" wx:for="{{renderPriceList}}" wx:key="index"></template>
+                <view class="resource-top-bar-active flex-center" style="width:{{100/renderPriceList.length}}%;transform: translateX({{selectedSideBarIndex*100}}%)">
+                    <view class="active-tab-thumb"></view>
+                </view>
+            </view>
+        </eventTrack>
+        <view id="resource-topbar-baseline"></view>
+    </view>
+</template>
+<template name="top-side-bar-item">
+    <view bindtap="setSelectedNavId" class="top-bar-item flex-1 flex-start-center {{index===selectedSideBarIndex?'active':''}}" data-index="{{index}}" data-item="{{item}}" data-track="{{({_key:item.navigationBarName+index,name:item.navigationBarName,id:item.navigationBarId,idx:index+1,jbiao:subScriptStyle&&subScriptStyle.name,num:renderPriceList.length,type:'横切'})}}" mark:trackId="100114">
+        <view class="top-bar-item-text">
+            <text class="ellipsis">{{item.navigationBarName}}</text>
+            <view class="side-bar-item-tips flex-center" style="color:{{subScriptStyle.nameFontColor}};background-color:{{subScriptStyle.color}}" wx:if="{{subScriptStyle&&subScriptStyle.name}}">{{subScriptStyle.name}}</view>
+        </view>
+    </view>
+</template>

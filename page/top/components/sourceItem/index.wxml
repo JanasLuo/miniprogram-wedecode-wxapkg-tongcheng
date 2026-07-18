@@ -1,0 +1,42 @@
+<view bindtap="jump" class="{{size}}-card" wx:if="{{item}}">
+    <view class="poster-content" style="background-image:url({{imageUrl}})">
+        <view class="label" wx:if="{{item.typeName}}">
+            <view>{{item.typeName}}</view>
+        </view>
+    </view>
+    <view class="card-content {{isIos?'iosFilter':''}}" style="{{isIos?' ':'background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.9814) 10%, #FFFFFF 13%, rgba(255, 255, 255, 0.9) 100%);'}}">
+        <view>
+            <view class="hotel-title {{hideType=='1'?'singeHide':'doubleHide'}}" wx:if="{{item.name}}">{{item.name}}</view>
+            <view class="comment-content">
+                <view class="has-score flex aic" wx:if="{{item.score&&item.scoreSummary}}">
+                    <view class="score font-tc-currency" wx:if="{{item.score}}">{{item.score}}</view>
+                    <view class="gun"></view>
+                    <view class="text" wx:if="{{item.scoreSummary}}">{{item.scoreSummary}}</view>
+                </view>
+                <view class="distance flex" wx:if="{{item.recallReason}}">
+                    <image class="icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/graycon.png"></image>
+                    <view class="distance-text">{{item.recallReason}}</view>
+                </view>
+                <view class="labelList" wx:if="{{item.labels&&item.labels.length>0}}">
+                    <view class="label" wx:for="{{item.labels}}" wx:for-index="i" wx:for-item="o" wx:key="i">{{o.name}}</view>
+                </view>
+            </view>
+            <view class="free" wx:if="{{item.poi&&item.poi.isFree==1}}">
+                <view class="free-text">
+                    <view>{{item.poi.freeDesc}}</view>
+                </view>
+            </view>
+            <view class="price-content" wx:elif="{{item.minPrice&&item.minPrice>=0}}">
+                <view class="price">
+                    <view class="price-icon font-tc-currency">¥</view>
+                    <view class="price-num font-tc-currency-bold">{{integer}}<text class="price-decimal" wx:if="{{decimal}}">.{{decimal}}</text>
+                    </view>
+                    <view class="price-text">起</view>
+                </view>
+                <view class="price-label" wx:if="{{item.reduceAmountDesc}}">
+                    <view>{{item.reduceAmountDesc}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

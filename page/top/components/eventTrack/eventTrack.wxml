@@ -1,0 +1,3 @@
+<view bindtouchend="{{trackSlideId?'onTouchEnd':''}}" bindtouchmove="{{trackSlideId?'onTouchMove':''}}" bindtouchstart="{{trackSlideId?'onTouchStart':''}}" id="{{domId}}">
+    <slot></slot>
+</view>

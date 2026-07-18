@@ -1,0 +1,157 @@
+<view class="upLevel" wx:if="{{showScene>0}}">
+    <view class="upLevel-title" wx:if="{{showScene==3||showScene==2||showScene==1}}">
+        <view bind:tap="checkMileageRule" class="upLevel-left" data-item="{{ModuleData.mileageRule}}">等级直升通道<image mode="widthFix" src="https://pic5.40017.cn/i/ori/1tAVxhDoXQI.png" wx:if="{{ModuleData.mileageRule}}"></image>
+        </view>
+        <view bind:tap="checkOrderList" class="right arrow_uni" wx:if="{{showScene==3||showScene==1}}">查看订单</view>
+    </view>
+    <view class="upLevel-content bsha">
+        <block wx:if="{{showScene==3||showScene==1}}">
+            <view class="up-gift-title">
+                <view class="left">升级至</view>
+                <view class="upLevel-right">
+                    <view bind:tap="tabGiftGrade" class="upLevel-cell {{item.active?'active':''}} {{item.nativeDisable?'disable':''}} {{index==selectGiftIndex?'showArrow':''}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{tabsGift}}">
+                        <view class="upLevel-cell-icon">
+                            <image mode="widthFix" src="{{item.nativeIcon}}"></image>
+                        </view>{{item.nativeName}}</view>
+                </view>
+            </view>
+            <view class="up-gift">
+                <view class="tips t-es">购礼品卡攒等级分 先升级再消费</view>
+                <view class="point" wx:if="{{!(tabsGift[selectGiftIndex].exchangeState==2&&ModuleData.currentGrade==tabsGift[selectGiftIndex].grade)}}">
+                    <view class="left">
+                        <view wx:if="{{tabsGift[selectGiftIndex].exchangeState!=2}}">当前等级分{{ModuleData.currentGradeScore}}</view>
+                        <image mode="heightFix" src="{{imgPrefix}}v{{ModuleData.currentGrade}}.png"></image>
+                    </view>
+                    <image class="mid" src="{{imgPrefix}}arrow_up.png"></image>
+                    <view class="right">
+                        <view wx:if="{{tabsGift[selectGiftIndex].exchangeState!=2}}">等级分差额{{tabsGift[selectGiftIndex].score}}</view>
+                        <view style="height:24rpx" wx:else></view>
+                        <image mode="heightFix" src="{{imgPrefix}}v{{tabsGift[selectGiftIndex].grade}}.png"></image>
+                    </view>
+                </view>
+                <view style="height: 10rpx"></view>
+                <view class="num">{{tabsGift[selectGiftIndex].exchangeState==2?'已购':'可购'}}<text>¥{{tabsGift[selectGiftIndex].amount}}</text>礼品卡升级</view>
+                <view bind:tap="secConfirmGift" class="{{AllFailGift?'up-cnt-btn unable':'up-cnt-btn'}}">{{buttonTextGift}}</view>
+                <view catch:tap="agreeRuleGift" class="{{!isTipsUserGift?'up-cnt-rule':'up-cnt-rule shake-x-ani'}}" wx:if="{{tabsGift[selectGiftIndex].exchangeState==0}}">
+                    <image mode="widthFix" src="{{!isAgreeGift?'https://pic5.40017.cn/i/ori/1tB3U901dLi.png':'https://pic5.40017.cn/i/ori/1tAVL8loCzu.png'}}"></image>
+                    <view catch:tap="jumpRuleGift">阅读<text>《礼品卡购买协议》</text>并确认协议内容</view>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{showScene==3||showScene==2}}">
+            <view bind:tap="showMileageModule" class="up-cnt-title-other {{showMileage?'show':''}}" wx:if="{{showScene==3}}">
+                <view class="left">您还可以</view>
+                <view class="right">
+                    <view wx:if="{{ModuleData.remainMileage>0}}">{{ModuleData.remainMileage}}里程</view>
+                    <view class="lb">
+                        <view>花里程 升等级</view>
+                        <image class="arrow" src="{{imgPrefix}}arrow_solid.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="up-cnt-title" wx:else>
+                <view class="up-cnt-right">里程兑等级分</view>
+                <view bind:tap="checkMileage" class="up-cnt-left" data-item="{{ModuleData}}" wx:if="{{ModuleData.remainMileage>0}}">{{ModuleData.remainMileage}}里程<view class="up-cnt-arrow"></view>
+                </view>
+            </view>
+            <block wx:if="{{showScene==3&&showMileage||showScene==2}}">
+                <view class="up-cnt-mid">
+                    <view class="up-mid-list">
+                        <view bind:tap="chooseChange" class="{{mileageModule.length==1?'up-mid-content one':item.exchangeState!=0?'up-mid-content unActive ':'up-mid-content'}}" data-array="{{mileageModule}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{mileageModule}}">
+                            <view class="up-mid-check" wx:if="{{item.exchangeState==0}}">
+                                <image mode="widthFix" src="{{!item.active?'https://pic5.40017.cn/i/ori/1tB3U901dLi.png':'https://pic5.40017.cn/i/ori/1tAVL8loCzu.png'}}"></image>
+                            </view>
+                            <view class="{{item.exchangeState!=0?'up-mid-title t-ellipsis unActive':'up-mid-title t-ellipsis'}}">{{item.milage}}里程</view>
+                            <view class="{{item.exchangeState!=0?'up-mid-subTitle t-ellipsis unActive':'up-mid-subTitle t-ellipsis'}}">兑<text>{{item.score}}</text>等级分</view>
+                            <view class="{{item.exchangeState!=0?'up-mid-btmTitle t-ellipsis unActive':'up-mid-btmTitle t-ellipsis'}}" style="background-color: {{level[item.grade-2].background}};color: {{level[item.grade-2].color}}">
+                                <block wx:if="{{item.exchangeState==0}}">升级至{{level[item.grade-2].name}}</block>
+                                <block wx:elif="{{item.exchangeState==1}}">升{{level[item.grade-2].name}}里程不足</block>
+                                <block wx:elif="{{item.exchangeState==2}}">已升至{{level[item.grade-2].name}}</block>
+                                <block wx:else>等级分更新中</block>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="up-cnt-tips">*里程兑换等级分后立即生效，所兑里程均不退还</view>
+                <view bind:tap="secConfirm" class="{{AllFail?'up-cnt-btn unable':'up-cnt-btn'}}">确认兑换</view>
+                <view catch:tap="agreeRule" class="{{!isTipsUser?'up-cnt-rule':'up-cnt-rule shake-x-ani'}}">
+                    <image mode="widthFix" src="{{!isAgree?'https://pic5.40017.cn/i/ori/1tB3U901dLi.png':'https://pic5.40017.cn/i/ori/1tAVL8loCzu.png'}}"></image>
+                    <view catch:tap="jumpRule" data-item="{{ModuleData}}">阅读<text>《相关协议》</text>并确认协议内容</view>
+                </view>
+            </block>
+        </block>
+    </view>
+    <root-portal>
+        <view catchtouchmove="ture" class="upLevel-mask" wx:if="{{isShowTips||isShowSecTips||cantChange||isShowSecTipsGift||isShowRealNameTips}}"></view>
+        <view class="dialog" wx:if="{{isShowTips}}">
+            <view class="dialog-title">规则说明</view>
+            <scroll-view class="dialog-content">
+                <rich-text nodes="{{ModuleData.mileageRule}}" style="text-align: justify;font-size: 30rpx"></rich-text>
+            </scroll-view>
+            <view bind:tap="closed" class="dialog-btm">我知道了</view>
+        </view>
+    </root-portal>
+    <root-portal>
+        <view class="couponBlock" wx:if="{{isShowSecTips}}">
+            <view class="mainTitle">兑换详情</view>
+            <view class="itemBox">
+                <view class="top">
+                    <view class="title">等级兑换成功后立即生效，所兑里程不支持退还，请知悉!</view>
+                </view>
+            </view>
+            <view class="btns">
+                <view catch:tap="closed" class="close">放弃兑换</view>
+                <view class="line"></view>
+                <view bind:tap="agreeExchange" class="exchange">确认兑换</view>
+            </view>
+        </view>
+    </root-portal>
+    <root-portal>
+        <view class="couponBlock" wx:if="{{cantChange}}">
+            <view class="mainTitle">不可兑换</view>
+            <view class="itemBox">
+                <view class="top">
+                    <view class="title">暂无可兑换的等级，快去赚里程吧~</view>
+                </view>
+            </view>
+            <view class="btns">
+                <view catch:tap="closed" class="close">取消</view>
+                <view class="line"></view>
+                <view bind:tap="EarnMileage" class="exchange">确认</view>
+            </view>
+        </view>
+    </root-portal>
+    <root-portal>
+        <view class="couponBlock" wx:if="{{isShowSecTipsGift}}">
+            <view class="mainTitle">支付确认</view>
+            <view class="itemBox">
+                <view class="top">
+                    <view class="title">购买礼品卡</view>
+                    <view class="title">激活绑定账户后不支持退款</view>
+                    <view class="title">请知晓</view>
+                </view>
+            </view>
+            <view class="btns">
+                <view catch:tap="closed" class="close">放弃兑换</view>
+                <view class="line"></view>
+                <view bind:tap="PayGift" class="exchange">确认兑换</view>
+            </view>
+        </view>
+    </root-portal>
+    <root-portal>
+        <view class="couponBlock" wx:if="{{isShowRealNameTips}}">
+            <view class="mainTitle">确认实名</view>
+            <view class="itemBox">
+                <view class="top">
+                    <view class="title">购买礼品卡</view>
+                    <view class="title">需要先进行用户实名哦～</view>
+                </view>
+            </view>
+            <view class="btns">
+                <view catch:tap="closed" class="close">取消</view>
+                <view class="line"></view>
+                <view bind:tap="GoRealName" class="exchange">确认</view>
+            </view>
+        </view>
+    </root-portal>
+</view>

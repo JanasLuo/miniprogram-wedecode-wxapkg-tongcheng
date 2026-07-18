@@ -1,0 +1,47 @@
+<template name="footer">
+    <view class="footer-wrap">
+        <view class="footer-w {{scrolling?'scrolling':''}}">
+            <view class="align-center tab-list" wx:if="{{loading}}">
+                <block wx:for="{{abModel.smartSortAB?[1,2,3,4,5]:[1,2,3,4]}}" wx:key="index">
+                    <view class="v-line" wx:if="{{index!=0}}"></view>
+                    <view class="flex-center tab-item">
+                        <view class="tabname-loading"></view>
+                    </view>
+                </block>
+            </view>
+            <view class="align-center tab-list" wx:else>
+                <block wx:for="{{footerWxs.filterList(sortParams,params,footerExtra,bottomFilter.checks,nearData,abModel.smartSortAB)}}" wx:key="index">
+                    <view class="v-line" wx:if="{{index!=0}}"></view>
+                    <view bind:tap="tabAction" class="flex-center tab-item {{item.type}}" data-checked="{{item.check}}" data-type="{{item.type}}">
+                        <block wx:if="{{item.type=='filter'}}">
+                            <iconx class="tabicon" extendStyle="{{item.check?'color:#06C584;':''}}font-size:25rpx;" name="{{item.iconName}}"></iconx>
+                            <view class="filternum flex-center" wx:if="{{item.showFilterNum>0}}">{{item.showFilterNum}}</view>
+                            <view class="align-center tabbubble" wx:if="{{item.showBubble}}">
+                                <view class="align-center bubble-c">
+                                    <view catchtap="onDirectClick" class="checkbox {{footerWxs.getOnlyDirect(bottomFilter.checks)?'checked':''}}"></view>
+                                    <view>{{item.bubbleText}}</view>
+                                </view>
+                                <view class="bubble-tri"></view>
+                                <view catch:tap="bubbleClick" class="close-bubble" data-type="{{item.type}}">
+                                    <iconx extendStyle="color:#999;font-size:10rpx;" name="close"></iconx>
+                                </view>
+                            </view>
+                        </block>
+                        <block wx:elif="{{item.type=='train'&&sortParams.trainFlight}}">
+                            <view class="align-center tabbubble {{footerWxs.bubbleClass(sortParams.trainFlight)}}">
+                                <view class="align-center bubble-c">{{sortParams.trainFlight}}</view>
+                            </view>
+                            <view class="bubble-tri train-bubble-tri"></view>
+                        </block>
+                        <view class="tabname {{item.check?'green-n':''}}">{{item.name}}</view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="filterLayer">
+    <bottom-filter bind:clear-filter="onClearFilter" bind:click-hide-btn="onHideFilter" bind:click-just-direct="clickJustDirect" bind:click-save-btn="onSaveFilter" bindonFilter="getFilterToast" bottomFilter="{{bottomFilter}}" id="filterComponent" isOneWay="{{1}}" justDirect="{{justDirect}}" logoV="{{logoV}}" noDirectKkToDirect="{{noDirectKkToDirect}}" noSharing="{{noSharing}}" searchParams="{{searchParams}}"></bottom-filter>
+</template>
+
+<wxs module="footerWxs" src="../../../page/flight/views/book1/template/footer/footer.wxs"/>

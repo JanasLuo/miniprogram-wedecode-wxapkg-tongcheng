@@ -1,0 +1,373 @@
+@import "../../page/home/ordernew/trip/trip.wxss";
+
+page {
+    background-color: #f0f0f4
+}
+
+.hide {
+    display: none!important
+}
+
+.mytrip {
+    min-height: 100vh;
+    padding-bottom: calc(60px + env(safe-area-inset-bottom))
+}
+
+.memberDayShow {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom))
+}
+
+.triptab {
+    background-color: #fff;
+    box-sizing: border-box;
+    color: #333;
+    left: 0;
+    padding: 0 60rpx;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 99
+}
+
+.triptab .tabitem {
+    box-sizing: border-box;
+    color: #2d2d2d;
+    display: inline-block;
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 70rpx;
+    position: relative;
+    text-align: center;
+    width: 50%
+}
+
+.triptab .tabitem.active {
+    color: #2d2d2d;
+    font-size: 32rpx;
+    font-weight: 700
+}
+
+.triptab .bottom-line {
+    background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAMCAMAAADlLUv7AAAAgVBMVEUi3mIGxYM39EAGxoMGxoMGxoM49D849D8IyIE49D8HxoQ49D8480A38kE480A59EA59T818kMLyn0NzHoz8EYT0XIs6VAJyIA39EEHx4IPzncV1G8X1mwc2mYu600w7Uom41gq51MZ2Gkk4Vse3GMo5VYR0HUy7kgh3l8i4F0f3WGMvFHZAAAAEXRSTlMC/vXQyG7JbvTQG9HPx28bG2nqf5cAAADjSURBVCjPjdLZEoIwDAXQFlHctWWRAgVkh///QGOwdizCkPecuVkI1NbePx6cc9d1o6hpfN+P4yRJikLKqhq6ri/LPK/r5zMIgjTNsqz1PI8x6+KQdx03QggEuAHIEegRyDXQjgALw/MNgA2FfqgxAQoAxP8TpBpA4QD5qUCAK0AlKBTQzwEhlEPsD6BHaBQgzQQgmMCOUEoVYI4wTTAFLAAElAJc7Dd2MAcwBGwzgQbkwhLZd4QtJlj/BxpAwYEzCnMHqx7Jw/6TeiQzAQjF0hLVG9zJ5JWj3xGG+StYuys0vwDdok2L0B35lgAAAABJRU5ErkJggg==) no-repeat;
+    background-size: 64rpx 12rpx;
+    bottom: 8rpx;
+    height: 12rpx;
+    position: absolute;
+    transition: left .2s;
+    -webkit-transition: left .2s;
+    width: 64rpx;
+    z-index: -1
+}
+
+.triptab .bottom-line.line-right {
+    left: calc((100% - 120rpx)/ 4 * 3 + 60rpx);
+    transform: translate(-50%,0)
+}
+
+.triptab .bottom-line.line-left {
+    left: calc((100% - 120rpx)/ 4 + 60rpx);
+    transform: translate(-50%,0)
+}
+
+.tabpanel {
+    box-sizing: border-box;
+    padding-top: 100rpx
+}
+
+.tp-top {
+    padding-top: 20rpx
+}
+
+.tabitem .allordersico {
+    height: 17px;
+    padding: 10px 5px 14px 14px;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translate(0,-50%);
+    -webkit-transform: translate(0,-50%);
+    width: 17px
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}
+
+.allorderfilter {
+    height: 100%;
+    position: absolute;
+    right: 30rpx;
+    text-align: center;
+    top: 0rpx;
+    width: 70rpx
+}
+
+.allorderfilter wx-image {
+    height: 40rpx;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    -webkit-transform: translate(-50%,-50%);
+    width: 40rpx
+}
+
+.nav-title {
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 32px;
+    line-height: 32px;
+    text-align: center
+}
+
+.nav-search {
+    background: url("https://file.40017.cn/touchweixinqq/wxapp/img/order/btn_bigsearch.png") no-repeat;
+    background-size: 100% 100%;
+    height: 36rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36rpx
+}
+
+.nav-search,.nav-wrap {
+    left: 36rpx;
+    position: absolute;
+    z-index: 10
+}
+
+.nav-wrap {
+    align-items: center;
+    justify-content: space-between;
+    top: 16rpx;
+    width: 480rpx
+}
+
+.nav-tabs,.nav-wrap {
+    display: flex
+}
+
+.nav-tab {
+    color: #000;
+    font-size: 30rpx;
+    font-weight: 700;
+    opacity: .7;
+    padding-top: 6rpx;
+    position: relative
+}
+
+.nav-tab:nth-child(1),.nav-tab:nth-child(2) {
+    margin-left: 60rpx
+}
+
+.nav-item3 {
+    order: 1
+}
+
+.nav-item1 {
+    order: 2
+}
+
+.nav-item2 {
+    order: 3
+}
+
+.nav-tab.active {
+    font-size: 40rpx;
+    opacity: 1;
+    padding-top: 0
+}
+
+.nav-line {
+    background: linear-gradient(90deg,#37f441,#fff);
+    border-radius: 8rpx;
+    bottom: -6rpx;
+    height: 16rpx;
+    position: absolute;
+    transform: translate(-50%,0);
+    transition: left .2s;
+    width: 80rpx;
+    z-index: -1
+}
+
+.new-nav-line {
+    background: linear-gradient(90deg,#37f441,rgba(55,244,65,0))
+}
+
+.nav-line.line-left {
+    left: 50rpx
+}
+
+.nav-line.line-right {
+    left: 248rpx
+}
+
+.nav-line.line-select-3 {
+    left: 45rpx
+}
+
+.nav-line.line-select-1 {
+    left: 180rpx
+}
+
+.nav-line.line-select-2 {
+    left: 310rpx
+}
+
+.nav-more {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.gradient {
+    background: linear-gradient(180deg,#fff,#eceef0);
+    height: 20px;
+    width: 100%;
+    z-index: 0
+}
+
+.dlg-mask,.gradient {
+    left: 0;
+    position: fixed;
+    top: 0
+}
+
+.dlg-mask {
+    background-color: rgba(0,0,0,.3);
+    bottom: 0;
+    justify-content: center;
+    right: 0;
+    z-index: 1000
+}
+
+.dlg,.dlg-mask {
+    align-items: center;
+    display: flex
+}
+
+.dlg {
+    background: #fff;
+    border-radius: 20rpx;
+    flex-direction: column
+}
+
+.dlg-title {
+    color: #010101;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin-top: 48rpx
+}
+
+.dlg-desc {
+    align-items: center;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    font-size: 28rpx;
+    line-height: 44rpx;
+    padding: 36rpx 66rpx 42rpx
+}
+
+.dlg-btns {
+    border-top: 1rpx solid #e4e5e9;
+    display: flex;
+    width: 100%
+}
+
+.dlg-btn {
+    background: #fff;
+    border-radius: 0;
+    color: #07c782;
+    flex: 1;
+    font-size: 28rpx;
+    padding: 12rpx 0
+}
+
+.dlg-left {
+    border-bottom-left-radius: 20rpx;
+    border-right: 1rpx solid #e4e5e9;
+    color: #333
+}
+
+.dlg-right {
+    border-bottom-right-radius: 20rpx
+}
+
+.nav-float-mask {
+    background-color: transparent;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1000
+}
+
+.nav-pop {
+    background: #fff;
+    border-radius: 12rpx;
+    box-shadow: 0 5px 20px 0 rgba(0,0,0,.2);
+    display: flex;
+    flex-direction: column;
+    padding: 30rpx;
+    position: absolute;
+    right: 76rpx;
+    top: 160rpx
+}
+
+.nav-pop::after {
+    border-color: transparent transparent #fff;
+    border-style: solid;
+    border-width: 0 12rpx 12rpx;
+    content: "";
+    position: absolute;
+    right: 166rpx;
+    top: -12rpx
+}
+
+.nav-it {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    line-height: 1
+}
+
+.nav-it+.nav-it {
+    margin-top: 32rpx
+}
+
+.nav-it-icon {
+    height: 40rpx;
+    margin-right: 12rpx;
+    width: 40rpx
+}
+
+.nav-it-refsh {
+    height: 24rpx;
+    padding: 8rpx 0 8rpx 10rpx;
+    width: 24rpx
+}
+
+.nav-it-swch {
+    zoom: .6;
+    margin-left: 10rpx
+}
+
+.reddot::after {
+    background: red;
+    border: 2rpx solid #fff;
+    border-radius: 50%;
+    content: "";
+    height: 14rpx;
+    position: absolute;
+    right: -8rpx;
+    top: -4rpx;
+    width: 14rpx;
+    z-index: 10
+}
+
+.no-bottom {
+    padding-bottom: 0!important
+}

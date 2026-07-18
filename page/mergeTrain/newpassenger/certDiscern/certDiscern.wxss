@@ -1,0 +1,237 @@
+.ps-1-0 {
+    height: 130rpx;
+    left: 30rpx;
+    top: 30rpx;
+    width: 130rpx
+}
+
+.flex {
+    display: flex
+}
+
+.flex1 {
+    flex: 1
+}
+
+.page,.wrap {
+    background-color: #4c4c4c;
+    min-height: 100%;
+    width: 100%
+}
+
+.preview {
+    padding-top: 260rpx
+}
+
+.tips {
+    color: #fff;
+    font-size: 30rpx;
+    margin-top: 60rpx;
+    text-align: center
+}
+
+.ctrl {
+    background: #191919;
+    bottom: 0;
+    height: 220rpx;
+    position: fixed;
+    width: 100%
+}
+
+.flashlight,.photo-album {
+    margin-top: 50rpx;
+    position: absolute
+}
+
+.flashlight {
+    left: 60rpx
+}
+
+.photo-album {
+    float: right;
+    right: 60rpx
+}
+
+.flashlight wx-image,.photo-album wx-image {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.ctrl .lbl {
+    color: #666;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    text-align: center
+}
+
+.take-photo {
+    background-color: #191919;
+    height: 180rpx;
+    left: 50%;
+    top: -30%;
+    transform: translateX(-50%);
+    width: 180rpx;
+    z-index: 1
+}
+
+.take-photo,.take-photo::before {
+    border-radius: 50%;
+    position: absolute
+}
+
+.take-photo::before {
+    background: #fff;
+    content: "";
+    height: 120rpx;
+    margin-left: 30rpx;
+    margin-top: 30rpx;
+    width: 120rpx;
+    z-index: 2
+}
+
+.take-photo wx-image {
+    height: 56rpx;
+    margin-left: 58rpx;
+    margin-top: 62rpx;
+    position: absolute;
+    width: 65rpx;
+    z-index: 3
+}
+
+.preview-wrap {
+    padding-top: 200rpx;
+    text-align: center
+}
+
+.camera,.img,.preview-box {
+    margin: auto
+}
+
+.cancel {
+    display: inline-block;
+    margin-left: 120rpx;
+    margin-top: 85rpx
+}
+
+.cancel,.submit {
+    color: #fff;
+    font-size: 36rpx
+}
+
+.submit {
+    background: #00c777;
+    border-radius: 49rpx;
+    float: right;
+    height: 90rpx;
+    margin-right: 32rpx;
+    margin-top: 65rpx;
+    padding-top: 18rpx;
+    text-align: center;
+    width: 360rpx
+}
+
+.preview-box {
+    border-radius: 0rpx;
+    position: relative
+}
+
+.angle {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/certDiscern/angle1.png");
+    height: 30rpx;
+    position: absolute;
+    width: 30rpx;
+    z-index: 10000
+}
+
+.left-top {
+    left: 0;
+    top: 0
+}
+
+.right-top {
+    right: 0;
+    top: 0;
+    transform: rotate(90deg)
+}
+
+.left-bottom {
+    bottom: 0;
+    left: 0;
+    transform: rotate(270deg)
+}
+
+.right-bottom {
+    bottom: 0;
+    right: 0;
+    transform: rotate(180deg)
+}
+
+.canvas-wrap {
+    left: -2000px;
+    opacity: 0;
+    position: fixed
+}
+
+.certs-tabs {
+    color: #999;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    margin: 0 36rpx 57rpx;
+    text-align: center
+}
+
+.cct-item.active {
+    color: #00c777;
+    font-weight: 700;
+    position: relative
+}
+
+.cct-item.active::before {
+    background-origin: initial;
+    border: 12rpx solid transparent;
+    border-radius: 2rpx;
+    border-top-color: #00c777;
+    bottom: -32rpx;
+    content: "";
+    height: 0;
+    left: 50%;
+    margin-left: -11rpx;
+    position: absolute;
+    width: 0
+}
+
+.size-1 {
+    height: 400rpx;
+    width: 680rpx
+}
+
+.size-2 {
+    height: 486rpx;
+    width: 680rpx
+}
+
+.ps-1 {
+    height: 260rpx;
+    right: 30rpx;
+    top: 74rpx;
+    width: 260rpx
+}
+
+.ps-1,.ps-1-0 {
+    position: absolute
+}
+
+.ps-1-0 {
+    height: 160rpx;
+    left: 32rpx;
+    top: 38rpx;
+    width: 160rpx
+}
+
+.ps-2 {
+    height: 260rpx;
+    left: 29rpx;
+    position: absolute;
+    top: 117rpx;
+    width: 260rpx
+}

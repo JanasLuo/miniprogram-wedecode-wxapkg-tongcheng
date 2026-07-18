@@ -1,0 +1,1 @@
+<i class="iconx {{name?'.iconx-'+name:''}}" style="{{extendStyle}}"></i>

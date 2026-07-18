@@ -1,0 +1,102 @@
+.tripinfo-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24rpx;
+    position: relative
+}
+
+.tripinfo-badge-ai {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/book15-ai-tc.png") 0 no-repeat;
+    background-size: 202rpx 36rpx;
+    color: #333;
+    margin-right: 16rpx;
+    padding-left: 214rpx
+}
+
+.tripinfo-badge-ai,.tripinfo-detail {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx
+}
+
+.tripinfo-detail {
+    color: #5680e9
+}
+
+.tripinfo-detail .hx-caret-down {
+    margin-left: 8rpx
+}
+
+.tripinfo-item {
+    align-items: center;
+    display: flex;
+    gap: 0 20rpx;
+    line-height: 1;
+    margin-bottom: 24rpx
+}
+
+.tripinfo-item:last-child {
+    margin-bottom: 0
+}
+
+.tripinfo-dotline {
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+.tripinfo-dot,.tripinfo-dotline {
+    flex-shrink: 0;
+    position: relative;
+    width: 16rpx
+}
+
+.tripinfo-dot {
+    background: #bcc9dd;
+    border-radius: 50%;
+    box-sizing: initial;
+    height: 16rpx;
+    z-index: 1
+}
+
+.tripinfo-line {
+    background: #cdd7e5;
+    bottom: -42rpx;
+    flex-shrink: 0;
+    height: 43rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 6rpx;
+    z-index: 0
+}
+
+.tripinfo-info {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    padding-top: 2rpx
+}
+
+.tripinfo-section {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 500;
+    margin-right: 20rpx
+}
+
+.tripinfo-seat {
+    color: #333;
+    font-size: 24rpx
+}
+
+.tripinfo-grab-tag {
+    margin: 0 4rpx
+}
+
+.tripinfo-information-line {
+    color: #b2b2b2;
+    font-size: 24rpx;
+    margin-left: 5rpx
+}

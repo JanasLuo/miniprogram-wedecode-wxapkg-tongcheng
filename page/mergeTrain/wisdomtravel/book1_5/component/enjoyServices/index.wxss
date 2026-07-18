@@ -1,0 +1,141 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.enjoy-wrap {
+    align-items: center;
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: 68rpx;
+    justify-content: flex-start;
+    line-height: 68rpx;
+    padding: 0rpx 16rpx 0rpx 24rpx;
+    position: relative;
+    width: 100%
+}
+
+.enjoy-wrap .enjoy-text {
+    color: #333;
+    font-size: 22rpx;
+    line-height: 1
+}
+
+.enjoy-wrap .enjoy-text.pb8 {
+    padding-bottom: 8rpx
+}
+
+.enjoy-wrap .icon-explain-line {
+    color: #ff6a39;
+    margin-right: 6rpx
+}
+
+.enjoy-wrap.tc {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/services/card-tc-bg.png") no-repeat;
+    background-size: cover;
+    color: #cd9c00
+}
+
+.enjoy-wrap.trans {
+    background: linear-gradient(90deg,rgba(0,148,215,.05),rgba(0,148,215,0));
+    background-size: cover;
+    border-radius: 8rpx;
+    color: #009be2
+}
+
+.head-img {
+    height: 23rpx;
+    margin-right: -30rpx;
+    width: 150rpx
+}
+
+.tc .head-img {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/services/card-tc-titlev2.png") no-repeat;
+    background-size: contain
+}
+
+.trans .head-img {
+    background: url("https://file.40017.cn/trainwechat/icon/zz-zx.png") no-repeat;
+    background-size: contain
+}
+
+.tc.hutc .head-img {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/services/card-hutc-title.png") no-repeat;
+    background-size: contain
+}
+
+.enjoy-list {
+    display: flex;
+    flex: 1;
+    font-size: 22rpx;
+    overflow: hidden
+}
+
+.enjoy-item {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    float: left;
+    padding-right: 24rpx
+}
+
+.enjoy-item .tick-icon {
+    display: block;
+    height: 22rpx;
+    margin-right: 6rpx;
+    width: 22rpx
+}
+
+.tc .tick-icon,.trans .tick-icon {
+    background: url("https://file.40017.cn/wisdomtravel/icon/flight-info-card-trans-tick.png") no-repeat;
+    background-size: contain
+}
+
+.enjoy-wrap .arrow-icon {
+    margin-left: auto;
+    padding-left: 25rpx
+}
+
+.enjoy-wrap .arrow-icon .normal-right-arrow {
+    background: url("https://file.40017.cn/trainwechat/icon/arrow-right.png") 50% no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.hot-area {
+    background: linear-gradient(270deg,#fbfeff,rgba(250,253,254,0));
+    bottom: 0;
+    height: 100%;
+    position: absolute;
+    right: 52rpx;
+    top: 0;
+    width: 200rpx;
+    width: 58rpx
+}
+
+.hot-area_new {
+    right: 40rpx
+}
+
+.enjoy-wrap-outer {
+    padding: 24rpx 32rpx 0
+}
+
+.hx-i-icon {
+    color: #999!important
+}
+
+.enjoy-wrap-outer-new {
+    padding: 0
+}
+
+.enjoy-wrap-outer-new .enjoy-wrap {
+    border-radius: 0;
+    height: auto;
+    line-height: inherit;
+    padding: 0 50rpx 16rpx 30rpx
+}
+
+.enjoy-text-new {
+    width: 100%
+}

@@ -1,0 +1,21 @@
+<view class="city-card-coupon {{isDetail?'city-card-coupon--detail':'city-card-coupon--card'}}">
+    <view class="city-card-coupon__header {{isDetail?'city-card-coupon__header--detail':''}}">
+        <mpImage myClass="city-card-coupon__logo" src="{{cityCardData.activityType===1?'https://file.40017.cn/img140017cnproduct/mpwl/changyou/changyou_v2.png':'https://file.40017.cn/img140017cnproduct/mpwl/changyou/chaosheng_v2.png'}}"></mpImage>
+        <text class="city-card-coupon__title">{{cityCardData.title}}</text>
+        <view class="city-card-coupon__total">
+            <text>总价值</text>
+            <text class="city-card-coupon__total-highlight">{{cityCardData.totalAmount}}元</text>
+        </view>
+    </view>
+    <scroll-view scrollX catch:tap="openActivityPage" class="city-card-coupon__list" data-type="coupon" wx:if="{{cityCardData.cityCardCouponList&&cityCardData.cityCardCouponList.length}}">
+        <view class="city-card-coupon__item {{isDetail?'city-card-coupon__item--detail':''}}" wx:for="{{cityCardData.cityCardCouponList}}" wx:key="index">
+            <view class="city-card-coupon__amount">
+                <text class="city-card-coupon__price font-tc-currency">{{item.amount}}</text>
+                <text class="city-card-coupon__amount-unit">元</text>
+            </view>
+            <view class="city-card-coupon__name">{{item.couponName}}</view>
+            <view catch:tap="openActivityPage" class="city-card-coupon__use-btn" data-item="{{item}}" wx:if="{{item.couponStatus===1}}">去使用</view>
+            <view class="city-card-coupon__use-btn city-card-coupon__use-btn--disabled" wx:else>{{item.couponStatus===6?'发放中':item.couponStatus===2||item.couponStatus===3?'已使用':'已过期'}}</view>
+        </view>
+    </scroll-view>
+</view>

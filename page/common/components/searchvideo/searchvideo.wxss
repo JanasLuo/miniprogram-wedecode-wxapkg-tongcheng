@@ -1,0 +1,16 @@
+.container {
+    position: relative
+}
+
+.container,.image,.video {
+    height: 220rpx;
+    width: 190rpx
+}
+
+.image {
+    background-color: #fff;
+    left: 0;
+    position: absolute;
+    top: 0;
+    z-index: 9
+}

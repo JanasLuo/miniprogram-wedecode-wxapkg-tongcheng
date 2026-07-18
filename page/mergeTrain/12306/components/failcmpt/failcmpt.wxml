@@ -1,0 +1,55 @@
+<view class="fcmpt">
+    <view class="fail-ui thin-border-top" wx:if="{{newUi&&type==2}}">
+        <view class="fail-ui-title">找回密码失败</view>
+        <view class="fail-ui-tips">{{failCodeTips}}<text catchtap="reTry" class="fail-link" wx:if="{{code!=1418}}">重新找回></text>
+        </view>
+    </view>
+    <block wx:else>
+        <view class="fail-icon"></view>
+        <view class="fail-title">找回密码失败</view>
+        <view class="fail-tips">{{failCodeTips}}<text catchtap="reTry" class="ft-link">重新找回></text>
+        </view>
+    </block>
+    <view class="no-account-solves" wx:if="{{openKp||comboForH6&&hasComboH6Data||hxProductsList}}">无12306账号解决方案</view>
+    <kp bindbuyKp="buyKp" bindsetKp="setKp" id="kpTemp" isDemo="{{true}}" kpBg="{{true}}" wx:if="{{openKp==1}}"></kp>
+    <view class="free-acc-buy" wx:if="{{comboForH6&&hasComboH6Data}}">
+        <view class="fab-panel flex-box v-flex-center">
+            <view class="flex1">
+                <view class="fab-info-title">{{newFreeAcc.pageTitle}}</view>
+                <view class="fab-detail flex-box v-flex-end">
+                    <view class="fab-entry-msg">{{newFreeAcc.pageEntryMsg}}</view>
+                    <view class="fab-info-tip flex1" wx:if="{{newFreeAcc.pageType==4}}">¥<text class="normal">{{newFreeAcc.pagePrice}}</text>/张<text class="del-line">{{newFreeAcc.deleteContent}}</text>
+                    </view>
+                    <block wx:else>
+                        <view class="fab-info-tip flex1" wx:if="{{newFreeAcc.pagePrice!=0}}">¥<text class="normal">{{newFreeAcc.discount>0?newFreeAcc.pagePrice-newFreeAcc.discount:newFreeAcc.pagePrice}}</text>/张</view>
+                    </block>
+                </view>
+                <view class="flex-box v-flex-center" wx:if="{{newFreeAcc.pageTags}}">
+                    <view class="fab-tag {{newFreeAcc.pageType==4?'free':''}} thin-border-all">
+                        <em></em>{{newFreeAcc.pageTags.TagMsg}}</view>
+                    <view class="fab-tag thin-border-all">
+                        <em></em>{{newFreeAcc.pageTags.Title}}</view>
+                </view>
+            </view>
+            <view bindtap="freeAccBtn" class="fab-btn">{{newFreeAcc.rightBtn}}</view>
+        </view>
+    </view>
+    <kp bindbuyKp="buyKp" bindsetKp="setKp" id="kpTemp" isDemo="{{true}}" kpBg="{{true}}" wx:if="{{openKp!=1}}"></kp>
+    <view class="free-acc-buy" hidden="{{!isFromHuix}}">
+        <hxLoginKp bindsetHxShelf="setHxShelf" id="hxLoginKp" useComponentName="forgetpswd2"></hxLoginKp>
+    </view>
+    <layerMask bgclose="true" custom="true" id="logoffTemp" type="B">
+        <view class="logoff-box">
+            <view class="logoff-title">确定注销此账号吗？</view>
+            <view class="logoff-tip">
+                <image class="logoff-tip-icon" src="https://file.40017.cn/trainwechat/miniapp/red-warn-icon.png"></image>注销后原账号将无法找回，请谨慎操作</view>
+            <view class="logoff-content">
+                <view class="logoff-rule" wx:for="{{logOffTip}}" wx:key="index">{{item}}</view>
+            </view>
+            <view class="flex-box v-flex-center">
+                <view bindtap="logOffCancel" class="logoff-btn logoff-btn1 thin-border-all flex1">我再想想</view>
+                <view bindtap="goLogOff" class="logoff-btn logoff-btn2 thin-border-all flex1" data-pop="1">确认注销</view>
+            </view>
+        </view>
+    </layerMask>
+</view>

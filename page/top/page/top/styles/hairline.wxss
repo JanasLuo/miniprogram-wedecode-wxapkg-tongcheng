@@ -1,0 +1,35 @@
+.hairline--bottom,.hairline--right,.hairline--top,.hairline--top-bottom {
+    position: relative
+}
+
+.hairline--bottom:after,.hairline--right:after,.hairline--top-bottom:after,.hairline--top:after {
+    border: 0 solid #eee;
+    bottom: -50%;
+    box-sizing: border-box;
+    content: " ";
+    left: -50%;
+    pointer-events: none;
+    position: absolute;
+    right: -50%;
+    top: -50%;
+    -webkit-transform: scale(.5);
+    transform: scale(.5);
+    -webkit-transform-origin: center;
+    transform-origin: center
+}
+
+.hairline--top:after {
+    border-top-width: 1px
+}
+
+.hairline--right:after {
+    border-right-width: 1px
+}
+
+.hairline--bottom:after {
+    border-bottom-width: 1px
+}
+
+.hairline--top-bottom:after {
+    border-width: 1px 0
+}

@@ -1,0 +1,6 @@
+function handleColor(o) {
+  return (o ? "color:" + o + ";" : "")
+};
+module.exports = ({
+  handleColor: handleColor,
+});

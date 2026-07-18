@@ -1,0 +1,81 @@
+<navbar background="#333;" isDarkBtn="{{false}}" path="page/flightcommon/async/pages/passenger/passportScan/passportScan" showHome="{{false}}"></navbar>
+<view class="main {{noticeShow?'':'main-bg'}}">
+    <view class="inlet" hidden="{{err}}">
+        <view class="camera-wrap">
+            <camera binderror="cameraError" bindinitdone="cameraInitDone" bindstop="cameraStop" class="camera" devicePosition="back" flash="auto" frameSize="large" hidden="{{tempImagePath}}" resolution="high"></camera>
+            <image class="image-path" id="imagePath" mode="aspectFit" src="{{tempImagePath}}"></image>
+        </view>
+        <view class="card-wrap">
+            <view class="card">
+                <view class="corner corner-1">
+                    <view class="top"></view>
+                    <view class="left"></view>
+                </view>
+                <view class="corner corner-2">
+                    <view class="top"></view>
+                    <view class="left"></view>
+                </view>
+                <view class="corner corner-3">
+                    <view class="top"></view>
+                    <view class="left"></view>
+                </view>
+                <view class="corner corner-4">
+                    <view class="top"></view>
+                    <view class="left"></view>
+                </view>
+                <view class="avatar"></view>
+                <view class="pochn-wrap">
+                    <view class="pochn">
+                        <view>POCHN {{striation1}}</view>
+                        <view>{{striation2}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="camera-text">请将护照人像放入框内，调整好光线无反光，点击右侧按钮拍照</view>
+        </view>
+        <view class="btns-wrap">
+            <view bindtap="takePhoto" class="console" wx:if="{{!tempImagePath}}">
+                <iconx class="iconx" extendStyle="font-size: 40rpx;display: inline-block;color: #06C584;" name="camera-line"></iconx>
+                <view class="console-text">拍照</view>
+            </view>
+            <block wx:else>
+                <view bindtap="retakePhoto" class="console retake">
+                    <view class="retake-line"></view>
+                    <view class="console-text">重拍</view>
+                </view>
+                <view bindtap="confirmPhoto" class="console confirm">
+                    <view class="tick-line"></view>
+                    <view class="console-text">使用照片</view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view bindtap="albumClick" class="album-wrap">
+        <view class="album"></view>
+        <text>相册</text>
+    </view>
+    <view class="notice" hidden="{{!noticeShow}}">
+        <view class="notice-wrap">
+            <view class="item">请确保：</view>
+            <view class="item">· 证件为有效证件（目前仅支持中国大陆护照）</view>
+            <view class="item">· 扫描角度正对证件，无倾斜、无抖动</view>
+            <view class="item">· 证件无反光且清晰。若灯光过暗，请打开闪光灯或至明亮的地方扫描</view>
+            <view class="item">· 网络顺畅</view>
+            <view bindtap="noticeClick" class="copy-that">知道了</view>
+        </view>
+    </view>
+    <dialog bind:callback="dialogCallback" bind:close="dialogClose" class="scan-dialog" contentStyle="width:100%;max-height:100%;" iconType="{{dialog.iconType}}" show="{{dialog.show}}" title="{{dialog.title}}" transitionStyle="{{transitionStyle}}" zIndex="{{25000}}">{{dialog.content}}<view class="footer" slot="footer">
+            <view bindtap="dialogCallback" class="btn cancel" data-action="cancel" wx:if="{{dialog.cancelText}}">{{dialog.cancelText}}</view>
+            <view bindtap="dialogCallback" class="btn confirm" data-action="confirm" wx:if="{{dialog.confirmText}}">{{dialog.confirmText}}</view>
+        </view>
+    </dialog>
+    <view class="loading-outer" hidden="{{!loading||!loading.show}}">
+        <view class="loading-wrap">
+            <iconx class="iconx loading {{loading.title?'':'no-margin-top'}}" extendStyle="font-size: 60rpx;color: #fff;" name="loading" wx:if="{{!loading.iconType}}"></iconx>
+            <iconx class="iconx success {{loading.title?'':'no-margin-top'}}" extendStyle="font-weight: 400;font-size: 68rpx;color: #fff;" name="tick" wx:elif="{{loading.iconType=='success'}}"></iconx>
+            <iconx class="iconx error {{loading.title?'':'no-margin-top'}}" extendStyle="font-weight: 400;font-size: 68rpx;color: #fff;" name="none" wx:elif="{{loading.iconType=='error'}}"></iconx>
+            <text class="loading-title" wx:if="{{loading.title}}">{{loading.title}}</text>
+        </view>
+        <view class="mask"></view>
+    </view>
+</view>

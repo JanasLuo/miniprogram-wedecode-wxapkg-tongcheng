@@ -1,0 +1,32 @@
+<template name="frequent">
+    <view class="frequent-box" wx:if="{{frequentData.length>0}}">
+        <view class="frequent-box__header">
+            <text>常购清单</text>
+        </view>
+        <view class="frequent-box__content">
+            <view catch:tap="onFrequentItem" class="frequent-item" data-item="{{item}}" wx:for="{{frequentData}}" wx:key="index">
+                <view class="item-image-box {{item.titleViewType==='TripInfo'?'trip-box':''}}">
+                    <image class="item-image" mode="aspectFill" src="{{item.iconUrl}}"></image>
+                </view>
+                <view class="frequent-item-content">
+                    <view class="item-info i-ellipsis" wx:if="{{item.titleViewType==='TripInfo'}}">
+                        <text class="title" maxLines="1" overflow="ellipsis">{{item.tripInfo.fromTitle}}-{{item.tripInfo.endTitle}}</text>
+                    </view>
+                    <view class="item-info i-multi-ellipsis--l2" wx:else>
+                        <text class="title" maxLines="2" overflow="ellipsis">{{item.title}}</text>
+                    </view>
+                    <view class="item-foot">
+                        <view class="foot-left">
+                            <text class="price" wx:if="{{item.price>0}}">
+                                <text class="symbol">¥</text>{{item.price}}</text>
+                            <text class="count">已订{{item.resourceCount}}次</text>
+                        </view>
+                        <view class="item-actions">
+                            <button class="book-btn" size="mini">去预订</button>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

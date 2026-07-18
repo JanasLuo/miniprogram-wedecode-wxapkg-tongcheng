@@ -1,0 +1,44 @@
+.topSelectBox {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 500
+}
+
+.topSelectBorder {
+    border-top: 1rpx solid #e4e4e4;
+    margin: 0 30rpx
+}
+
+.topSelectTitleBox {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 30rpx;
+    padding: 30rpx 0
+}
+
+.topSelectImg {
+    height: 10rpx;
+    transition: transform .3s;
+    width: 18rpx
+}
+
+.rotate180 {
+    transform: rotate(180deg)
+}
+
+.contentSelectBox {
+    margin: 0 30rpx;
+    max-height: 10000rpx;
+    opacity: 1;
+    overflow: hidden;
+    padding-bottom: 30rpx;
+    transition: all .3s ease
+}
+
+.contentHidden {
+    height: 0;
+    max-height: 0;
+    opacity: 0;
+    padding: 0
+}

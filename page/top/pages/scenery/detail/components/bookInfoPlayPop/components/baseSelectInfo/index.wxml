@@ -1,0 +1,14 @@
+<view>
+    <eventTrack trackData="{{actionId&&actionId.exposureId||''}}">
+        <view class="topSelectBox">
+            <view class="topSelectBorder"></view>
+            <view bindtap="setIncludeTab" class="topSelectTitleBox">
+                <text>{{title}}</text>
+                <image class="topSelectImg {{playIncludeTab?'rotate180':''}}" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/arrow_grey_top@2x.png"></image>
+            </view>
+        </view>
+        <view class="contentSelectBox {{!playIncludeTab?'contentHidden':''}}">
+            <slot></slot>
+        </view>
+    </eventTrack>
+</view>

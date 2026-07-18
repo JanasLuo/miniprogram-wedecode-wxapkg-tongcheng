@@ -1,0 +1,18 @@
+var getFontSize = (function(e, t) {
+  var n = t && t.length;
+  var r = (e ? 8 : 10) + 3;
+  return (r >= n ? "32rpx" : "28rpx")
+});
+var getLineHeight = (function(e, t) {
+  var n = t && t.length;
+  var r = (e ? 11 : 13) + 3;
+  return (r >= n ? "50rpx" : "30rpx")
+});
+var getCenterStyle = (function(e, t) {
+  return ("text-align:" + (e ? "center" : "left") + ";line-height: 50rpx;font-size:" + getFontSize(e, t) + ";")
+});
+module.exports = ({
+  getFontSize: getFontSize,
+  getLineHeight: getLineHeight,
+  getCenterStyle: getCenterStyle,
+});

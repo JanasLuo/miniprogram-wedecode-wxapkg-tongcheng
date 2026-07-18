@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"passenger-item":"./passenger/passenger","wxModal":"/page/train/public/wxModal/wxModal","contact-empty":"/page/mergeTrain/webapp/passengerlist/contactempty/contactempty","setCertNo":"./setCertNo/setCertNo"}}

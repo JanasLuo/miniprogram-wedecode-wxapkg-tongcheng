@@ -1,0 +1,16 @@
+.score {
+    background: linear-gradient(90deg,#f5f5ff 3%,#e8e9ff),#f7f8fb;
+    border-radius: 4rpx;
+    color: #4247b3;
+    display: flex;
+    font-size: 21rpx;
+    height: 28rpx;
+    justify-content: center;
+    line-height: 1em;
+    padding: 4rpx 6rpx
+}
+
+.score .text {
+    font-size: 24rpx;
+    font-weight: 500
+}

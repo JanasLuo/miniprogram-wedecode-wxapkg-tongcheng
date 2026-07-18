@@ -1,0 +1,5 @@
+<template name="loadding">
+    <view class="loadding" hidden="{{!loadingShow}}">
+        <image src="http://pic5.40017.cn/i/ori/1tYs0Gz26Jy.png" style="width:16vw;height:16vw;position:fixed;left:325rpx;top:40%;z-index:999"></image>
+    </view>
+</template>

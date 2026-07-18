@@ -1,0 +1,32 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../page/top/styles/font.wxss";
+
+.suggest-price {
+    color: #666;
+    line-height: 1
+}
+
+.suggest-price.translate {
+    transform: translateY(4rpx)
+}
+
+.suffix,.suggest-price .prefix {
+    font-size: 20rpx
+}
+
+.suggest-price .main {
+    color: #f30;
+    font-size: 24rpx;
+    transform: translateY(-1.8rpx)
+}
+
+.suggest-price .main .number {
+    font-size: 32rpx
+}
+
+.suggest-price .price-desc {
+    font-size: 24rpx
+}

@@ -1,0 +1,11 @@
+<view class="select-seat-box" wx:if="{{products.length}}">
+    <view class="select-seat-head">
+        <text class="select-seat-title">在线选铺</text>
+    </view>
+    <view class="select-seat-list">
+        <view class="select-seat-item" wx:for="{{products}}" wx:key="skuCode">
+            <seat-item bind:change="itemChange" bind:reset="onReset" chooseTotal="{{selectCount}}" id="seatItem" index="{{index}}" item="{{item}}" total="{{total}}"></seat-item>
+        </view>
+    </view>
+    <view class="select-seat-sub-title" hidden="{{!selectCount}}">{{configTextList.subTitle||'剩余铺位无法满足需求时,将自动分配'}}</view>
+</view>

@@ -1,0 +1,72 @@
+<view class="shelf" wx:if="{{showProduct}}">
+    <view class="shelf-bg"></view>
+    <view class="shelf_content">
+        <view class="shelf-title">{{!checked?'升级套餐，出票有保障':'已升级套餐，出票有保障'}}</view>
+        <view class="shelf-check_content" wx:if="{{isDoubleBtn}}">
+            <view class="shelf-check_title">
+                <view class="shelf-check_title_left">
+                    <text>{{showProduct.productName}}</text>
+                    <hxIcon catchtap="showProductDesc" class="information-line" name="information-line"></hxIcon>
+                </view>
+                <view class="shelf-check_title_right">
+                    <view class="shelf-price">
+                        <text class="price-line" wx:if="{{checked&&showProduct.extendInfo&&showProduct.extendInfo.marketPrice}}">¥{{showProduct.extendInfo.marketPrice}}</text>
+                        <text>¥{{showProduct.salePrice}}/张</text>
+                    </view>
+                    <hxIcon bindtap="select" class="shelf-check-icon {{checked&&'checked'}}" name="{{checked?'enjoy':'uncheck'}}"></hxIcon>
+                    <view class="shelf-price-tip" wx:if="{{productDesTag&&!checked}}">
+                        <text>{{productDesTag}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="shelf-check_sellpoints" wx:if="{{showProduct.extendInfo.configTextList&&showProduct.extendInfo.configTextList.upSelling}}">
+                <view class="sellpoint" wx:for="{{showProduct.extendInfo.configTextList.upSelling}}">
+                    <image class="sellpoint-s" src="https://file.40017.cn/trainwechat/hx/hx-ts-2547-s.png"></image>
+                    <text>{{item}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="shelf-vs_content" wx:if="{{!isDoubleBtn}}">
+            <view class="shelf-vs_content_left">
+                <view class="shelf-vs_content_left_title">
+                    <text>{{showProduct.extendInfo.configTextList&&showProduct.extendInfo.configTextList.generalSellingTitle||''}}</text>
+                    <text class="sub" wx:if="{{curChannelShelf}}">¥{{curChannelShelf&&curChannelShelf.salePrice}}/张</text>
+                </view>
+                <view class="shelf-vs_content_left_line" wx:for="{{showProduct.extendInfo.configTextList&&showProduct.extendInfo.configTextList.generalSelling||[]}}">
+                    <image class="shelf-vs_c" src="https://file.40017.cn/trainwechat/hx/hx-ts-2547-c.png"></image>
+                    <text>{{item}}</text>
+                </view>
+            </view>
+            <view class="shelf-vs_content_right">
+                <view class="shelf-vs_center">
+                    <image class="shelf-vs_logo" src="https://file.40017.cn/trainwechat/hx/hx-ts-2547-vs-logo.png"></image>
+                </view>
+                <view class="shelf-vs_content_right_bg">
+                    <view class="shelf-vs_content_right_bg_cover"></view>
+                </view>
+                <view class="shelf-vs_content_right_content">
+                    <view class="shelf-vs_content_right_title">
+                        <view class="shelf-vs_content_right_title_left">
+                            <text>{{showProduct.extendInfo.configTextList&&showProduct.extendInfo.configTextList.upSellingTitle||''}}</text>
+                            <hxIcon catchtap="showProductDesc" class="shelf-vs_content_right_title_icon" name="information-line"></hxIcon>
+                        </view>
+                        <view class="shelf-vs_content_right_title_right">
+                            <view class="shelf-price">
+                                <text class="price-line" wx:if="{{checked&&showProduct.extendInfo&&showProduct.extendInfo.marketPrice}}">¥{{showProduct.extendInfo.marketPrice}}</text>
+                                <text>¥{{showProduct.salePrice}}/张</text>
+                            </view>
+                            <hxIcon bindtap="select" class="shelf-vs-icon {{checked&&'checked'}}" name="{{checked?'enjoy':'uncheck'}}"></hxIcon>
+                            <view class="shelf-price-tip" wx:if="{{productDesTag&&!checked}}">
+                                <text>{{productDesTag}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="shelf-vs_content_right_line" wx:for="{{showProduct.extendInfo.configTextList&&showProduct.extendInfo.configTextList.upSelling||[]}}">
+                        <image class="shelf-vs_s" src="https://file.40017.cn/trainwechat/hx/hx-ts-2547-s.png">></image>
+                        <text>{{item}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

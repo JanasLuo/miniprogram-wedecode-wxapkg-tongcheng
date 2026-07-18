@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"cempty":"../../common/empty/index","iconx":"../../common/iconx/index","popup":"/page/flightcommon/components/siskin/popup/index","fd-button":"/page/flightcommon/components/siskin/button/index"},"componentPlaceholder":{"popup":"cempty","fd-button":"cempty"}}

@@ -1,0 +1,27 @@
+<view class="enjoy-wrap-outer {{ffNewHead&&'enjoy-wrap-outer-new'}}" wx:if="{{(transferType=='TI'||transferType=='IT'||transferType=='TF'||transferType=='FT'||transferType=='FF')&&(enjoyList&&enjoyList.length||enjoyText)}}">
+    <view catchtap="showEnjoyDetail" class="enjoy-wrap trans font24">
+        <view class="enjoy-text flex {{enjoyList&&enjoyList.length?'pb8':''}}" wx:if="{{enjoyText}}">
+            <hxIcon class="icon-explain-line" name="explain-line" newStyle="{{true}}"></hxIcon>{{enjoyText}}</view>
+        <view class="enjoy-text-new align-center" wx:if="{{enjoyList&&enjoyList.length}}">
+            <view class="head-img" wx:if="{{!ffNewHead&&enjoyList&&enjoyList.length<=2}}"></view>
+            <view class="enjoy-list">
+                <block wx:if="{{enjoyTitleList&&enjoyTitleList.length}}">
+                    <view class="align-center enjoy-item" wx:for="{{enjoyTitleList}}" wx:key="index">
+                        <i class="tick-icon"></i>
+                        <text class="overflow">{{item}}</text>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view class="align-center enjoy-item" wx:for="{{enjoyList}}" wx:key="index">
+                        <i class="tick-icon"></i>
+                        <text class="overflow">{{item.serviceName}}</text>
+                    </view>
+                </block>
+            </view>
+            <view class="arrow-icon" wx:if="{{showArrow}}">
+                <i class="normal-right-arrow hx-i-icon"></i>
+            </view>
+            <view class="hot-area {{ffNewHead&&'hot-area_new'}}"></view>
+        </view>
+    </view>
+</view>

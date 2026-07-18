@@ -1,0 +1,14 @@
+<view class="filtrate">
+    <navbar bindnavigateback="navigateBack" customBack="{{false}}" path="{{__nav_use_route}}" showHome="{{true}}" title="分类查找订单"></navbar>
+    <view class="ul">
+        <view bindtap="filtrateFn" class="li" data-classify="{{item}}" wx:for="{{productIds}}" wx:key="{{item.ID}}">
+            <view class="icon-box">
+                <image class="icon" lazyLoad="true" src="{{'https:'+item.Icon}}"></image>
+            </view>
+            <view class="content border_b">
+                <view class="title">{{item.Name}}</view>
+                <view class="desc" wx:if="{{!!item.Desc}}">{{item.Desc}}</view>
+            </view>
+        </view>
+    </view>
+</view>

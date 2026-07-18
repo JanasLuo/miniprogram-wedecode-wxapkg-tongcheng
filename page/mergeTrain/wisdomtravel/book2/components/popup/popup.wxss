@@ -1,0 +1,39 @@
+.mask {
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 99
+}
+
+.m-popup-content {
+    background: #fff;
+    border-radius: 20rpx;
+    left: 16rpx;
+    position: fixed;
+    right: 16rpx;
+    top: 158rpx;
+    z-index: 100
+}
+
+.m-popup-content.hasBangs {
+    top: 180rpx
+}
+
+.hx-a-huaban2fuben238 {
+    bottom: -77rpx;
+    color: #fff;
+    font-size: 38rpx;
+    left: 50%;
+    position: absolute
+}
+
+.m-popup-content-new {
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 100
+}

@@ -1,0 +1,72 @@
+.nurtl-tips-wrap {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    left: 0;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 9999
+}
+
+.nurtl-tips-wrap .nurtl-tips {
+    margin: 0 auto
+}
+
+.tips-img-header {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.nurtl-tips-wrap .tips-img {
+    display: block;
+    height: 88px;
+    width: 83px
+}
+
+.nurtl-tips-wrap .tips-text {
+    color: #c0c5d0;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    padding: 0 15px;
+    width: 100%
+}
+
+.nurtl-tips-wrap .tips-button,.nurtl-tips-wrap .tips-text {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    text-align: center
+}
+
+.nurtl-tips-wrap .tips-button {
+    background-color: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 20px;
+    color: #666;
+    display: block;
+    font-size: 16px;
+    height: 40px;
+    line-height: 40px;
+    margin: 20px 20px 10px;
+    padding: 0 60rpx
+}
+
+.imgContent {
+    display: flex;
+    flex-direction: column;
+    font-size: 0
+}
+
+.img {
+    display: block;
+    font-size: 0;
+    height: auto;
+    margin-top: -1.5rpx;
+    vertical-align: top;
+    width: 100%
+}

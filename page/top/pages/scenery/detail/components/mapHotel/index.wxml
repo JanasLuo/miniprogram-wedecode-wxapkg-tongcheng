@@ -1,0 +1,38 @@
+<view class="scenic-map-container" style="height: {{mapHeight}}px">
+    <map bindcallouttap="onCalloutClick" binderror="onMapError" bindmarkertap="onMarkerClick" bindregionchange="onRegionChange" bindtap="onMapClick" bindupdated="onMapUpdated" class="scenic-map" id="detail-top-hotel-map" latitude="{{scenicLat}}" longitude="{{scenicLng}}" markers="{{mapMarkers}}" scale="{{mapScale}}">
+        <cover-view slot="callout">
+            <block wx:for="{{mapMarkers}}" wx:key="id">
+                <cover-view class="custom-callout poi-callout" markerId="{{item.id}}" wx:if="{{item.id===0||item.id===100}}">
+                    <cover-view class="poi-callout-top" wx:if="{{item.id===100}}">
+                        <cover-image class="poi-callout-bg" src="../../../../../images/icon-map-poi-callout.png"></cover-image>
+                        <cover-view class="poi-callout-content">
+                            <cover-image class="poi-callout-hotel-icon" src="../../../../../images/icon-map-hotel-night.png" style="width: 100rpx;height: 112rpx"></cover-image>
+                            <cover-view>
+                                <cover-view class="poi-callout-title">睡觉时间到</cover-view>
+                                <cover-view class="poi-callout-text">睡好觉没烦恼</cover-view>
+                            </cover-view>
+                            <cover-image class="poi-callout-arrow-right" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-map-hotel-callout-arrow-right.png"></cover-image>
+                        </cover-view>
+                    </cover-view>
+                    <cover-image class="poi-callout-location" src="../../../../../images/icon-map-hotel-poi-new.png" style="width: 82rpx;height: 92rpx" wx:if="{{item.id===0}}"></cover-image>
+                </cover-view>
+                <cover-view class="custom-callout hotel-callout" markerId="{{item.id}}" wx:elif="{{item.id>0}}">
+                    <cover-view class="hotel-callout-top">
+                        <cover-view class="hotel-callout-top-bg">
+                            <cover-view class="hotel-callout-price-flex">
+                                <cover-image class="hotel-callout-price-icon" src="../../../../../images/icon-map-hotel-mark.png" style="width: 41rpx;height: 41rpx"></cover-image>
+                                <cover-view class="price-pre">¥</cover-view>
+                                <cover-view class="price-num">{{item.hotelData.price}}</cover-view>
+                            </cover-view>
+                        </cover-view>
+                        <cover-image class="hotel-callout-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-map-hotel-callout-arrow-white.png"></cover-image>
+                    </cover-view>
+                    <cover-image src="{{item.hotelData.canvas.src}}" style="width: {{item.hotelData.canvas.width}}px;height: {{item.hotelData.canvas.height}}px;margin: 0 auto" wx:if="{{item.hotelData&&item.hotelData.useCanvas}}"></cover-image>
+                    <StrokeFont fromMap="{{true}}" styleConfig="{{styleConfig}}" text="{{item.hotelData.name}}" wx:else></StrokeFont>
+                </cover-view>
+            </block>
+        </cover-view>
+    </map>
+    <view class="map-bottom"></view>
+</view>
+<canvas class="map-hotel-canvas" id="map-hotel-canvas" type="2d"></canvas>

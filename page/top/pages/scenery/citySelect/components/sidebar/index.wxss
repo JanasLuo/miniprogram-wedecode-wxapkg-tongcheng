@@ -1,0 +1,79 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../page/top/styles/safeArea.wxss";
+
+.sidebar {
+    background-color: #fff;
+    height: 100%;
+    position: relative;
+    width: 140rpx
+}
+
+.sidebar-content {
+    background: #f2f4f7;
+    min-height: 100vh
+}
+
+.sidebar-item {
+    height: 96rpx;
+    position: relative;
+    width: 100%;
+    z-index: 2
+}
+
+.sidebar-item .text {
+    color: #111;
+    font-size: 26rpx
+}
+
+.sidebar-item .text.selected {
+    color: #00b075;
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.slider {
+    height: 96rpx;
+    top: 0;
+    transition: transform .3s ease-in-out;
+    z-index: 1
+}
+
+.slider,.slider-bottom,.slider-top {
+    background-color: #fff;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.slider-bottom,.slider-top {
+    content: "";
+    display: block;
+    height: 100%
+}
+
+.slider-top {
+    top: -100%
+}
+
+.slider-top .slider-content {
+    background-color: #f2f4f7;
+    border-bottom-right-radius: 16px;
+    display: block;
+    height: 100%;
+    width: 100%
+}
+
+.slider-bottom {
+    bottom: -100%
+}
+
+.slider-bottom .slider-content {
+    background-color: #f2f4f7;
+    border-top-right-radius: 16px;
+    display: block;
+    height: 100%;
+    width: 100%
+}

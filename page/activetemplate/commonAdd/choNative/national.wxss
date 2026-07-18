@@ -1,0 +1,49 @@
+.ttl {
+    background: #f2f4f7;
+    color: #4e4d4d;
+    font-size: 14px;
+    height: 80rpx;
+    line-height: 80rpx;
+    padding-left: 20rpx
+}
+
+.nat_item {
+    background: #fff;
+    border-top: 1px solid hsla(0,0%,93%,.5);
+    color: #070707;
+    font-size: 16px;
+    height: 100rpx;
+    line-height: 100rpx;
+    padding: 0 20rpx
+}
+
+.left_side {
+    align-items: center;
+    background: #fff;
+    border-color: #c5cbd0;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 10px 1px;
+    color: #8d8d8d;
+    display: flex;
+    flex-direction: column;
+    font-size: 12px;
+    justify-content: space-between;
+    margin-top: 2px;
+    padding: 3px 0;
+    position: fixed;
+    right: 2px;
+    top: 0;
+    width: 70rpx
+}
+
+.items {
+    text-align: center;
+    width: 100%
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}

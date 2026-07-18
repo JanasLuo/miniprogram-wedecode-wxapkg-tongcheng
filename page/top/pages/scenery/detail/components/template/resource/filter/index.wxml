@@ -1,0 +1,39 @@
+<template name="filter">
+    <view class="resource-filter">
+        <view class="resource-filter-bg-skeleton" wx:if="{{showPriceListSkeleton&&!(filterInfo.filterDays&&filterInfo.filterDays.length)}}"></view>
+        <view class="resource-filter-skeleton-content" wx:if="{{showPriceListSkeleton&&!(filterInfo.filterDays&&filterInfo.filterDays.length)}}">
+            <view class="filter-skeleton-item" wx:for="{{[1,1,1,1]}}" wx:key="index"></view>
+        </view>
+        <view class="resource-filter-content {{tabIndex===-1?'not-sticky':''}}" wx:else>
+            <eventTrack selector=".resource-filter-content >>> .filter-item" trackData="{{[ [100053,100054] ]}}">
+                <scroll-view enableFlex scrollWithAnimation scrollX class="scroll-filter" scrollLeft="{{filterScrollLeft}}" style="padding-right:{{beginDay!==''||filterCrowdIds.length||filterLabelIds.length||filterBenefitIds.length?120:0}}rpx">
+                    <view bindtap="handleFilterDay" class="filter-item {{item.beginDay===beginDay&&item.endDay===endDay?'selected item-active-brand':''}}" data-index="{{index}}" data-item="{{item}}" data-track="{{({_key:item.showName+index,labelName:item.showName})}}" id="resource-filter-item" mark:trackId="100057" wx:if="{{filterInfo.filterDays&&filterInfo.filterDays.length}}" wx:for="{{filterInfo.filterDays}}" wx:key="key">{{item.showName}}<view class="filter-item-tips" style="color:{{item.subscriptFontColor}};background-color:{{item.subscriptBackColor}}" wx:if="{{item.subscriptName}}">{{item.subscriptName}}</view>
+                        <image class="filter-selected" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_check.png" wx:if="{{item.beginDay===beginDay&&item.endDay===endDay}}"></image>
+                    </view>
+                    <view bindtap="openMoreDatePop" class="filter-item {{isSelectNotFilterDay&&beginDay!==''&&beginDay===endDay?'selected item-active-brand':''}}" data-track="{{({_key:isSelectNotFilterDay&&beginDay!==''&&beginDay===endDay?util.renderSelectDate(beginDay):'更多日期'+index,labelName:isSelectNotFilterDay&&beginDay!==''&&beginDay===endDay?util.renderSelectDate(beginDay):'更多日期'})}}" id="resource-filter-item" mark:trackId="100057" wx:if="{{bookDayInfo.bookDays&&bookDayInfo.bookDays.length}}">{{isSelectNotFilterDay&&beginDay!==''&&beginDay===endDay?util.renderSelectDate(beginDay):'更多日期'}}<image class="filter-item-arrow" src="{{isSelectNotFilterDay&&beginDay!==''&&beginDay===endDay?'https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_array_right_green.png':'https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png'}}"></image>
+                        <image class="filter-selected" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_check.png" wx:if="{{isSelectNotFilterDay&&beginDay!==''&&beginDay===endDay}}"></image>
+                    </view>
+                    <view bindtap="handleFilterBenefit" class="filter-item {{util.includes(filterBenefitIds,item.id)?'selected item-active-brand':''}}" data-index="{{index}}" data-item="{{item}}" data-track="{{({_key:item.name+index,labelName:item.name})}}" id="resource-filter-item" mark:trackId="100057" wx:if="{{filterInfo.filterBenefitLabels&&filterInfo.filterBenefitLabels.length}}" wx:for="{{filterInfo.filterBenefitLabels}}" wx:key="key">
+                        <image class="filter-item-image" mode="heightFix" src="{{util.includes(filterBenefitIds,item.id)?item.selectIcon:item.unSelectIcon}}"></image>
+                        <image class="filter-selected" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_check.png" wx:if="{{util.includes(filterBenefitIds,item.id)}}"></image>
+                    </view>
+                    <view bindtap="handleFilterCrowd" class="filter-item {{util.includes(filterCrowdIds,item.crowdId)?'selected item-active-brand':''}}" data-index="{{index}}" data-item="{{item}}" data-track="{{({_key:item.crowdName+index,labelName:item.crowdName})}}" id="resource-filter-item" mark:trackId="100057" wx:if="{{filterInfo.filterCrowds&&filterInfo.filterCrowds.length}}" wx:for="{{filterInfo.filterCrowds}}" wx:key="key">{{item.crowdName}}<image class="filter-selected" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_check.png" wx:if="{{util.includes(filterCrowdIds,item.crowdId)}}"></image>
+                    </view>
+                    <view bindtap="handleFilterLabel" class="filter-item {{util.includes(filterLabelIds,item.labelId)?'selected item-active-brand':''}}" data-index="{{index}}" data-item="{{item}}" data-track="{{({_key:item.labelName+index,labelName:item.labelName})}}" id="resource-filter-item" mark:trackId="100057" wx:if="{{filterInfo.filterLabels&&filterInfo.filterLabels.length}}" wx:for="{{filterInfo.filterLabels}}" wx:key="key">{{item.labelName}}<image class="filter-selected" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_check.png" wx:if="{{util.includes(filterLabelIds,item.labelId)}}"></image>
+                    </view>
+                    <view class="filter-item-last-placeholder"></view>
+                    <view class="placeholder" wx:if="{{beginDay!==''||filterCrowdIds.length||filterLabelIds.length||filterBenefitIds.length}}"></view>
+                </scroll-view>
+            </eventTrack>
+            <view class="scroll-filter-clear" wx:if="{{beginDay!==''||filterCrowdIds.length||filterLabelIds.length||filterBenefitIds.length}}">
+                <view class="filter-clear-mask"></view>
+                <eventTrack trackData="{{[ [100055] ]}}">
+                    <view bindtap="clearFilter" class="filter-clear-content" mark:trackId="100056">
+                        <image class="filter-clear-icon" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></image>清空</view>
+                </eventTrack>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="util" src="../../../../../../../page/top/pages/scenery/detail/components/template/resource/index.wxs"/>

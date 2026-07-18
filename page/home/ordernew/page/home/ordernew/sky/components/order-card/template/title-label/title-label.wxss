@@ -1,0 +1,16 @@
+.title-label {
+    align-items: center;
+    background: #edeef1;
+    border-radius: 6rpx;
+    color: #67789b;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 20rpx;
+    height: 28rpx;
+    justify-content: center;
+    line-height: 20rpx;
+    margin-left: 6rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 76rpx
+}

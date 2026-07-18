@@ -1,0 +1,18 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.hx-alert-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 1;
+    padding-top: 64rpx;
+    text-align: center
+}
+
+.hx-alert-message {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 44rpx;
+    padding: 40rpx 40rpx 48rpx;
+    text-align: center
+}

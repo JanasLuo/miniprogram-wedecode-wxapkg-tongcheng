@@ -1,0 +1,329 @@
+.love-care .new-ticketRecommend {
+    font-size: 36rpx!important;
+    font-weight: 700!important;
+    line-height: 36rpx!important;
+    margin-top: 40rpx!important
+}
+
+.love-care .new-price,.love-care .new-rev-bd-main-title {
+    font-size: 28rpx
+}
+
+.love-care .new-rev-bd-main-title wx-view:first-child {
+    color: #06c584
+}
+
+.love-care .new-bd-desc {
+    font-size: 24rpx
+}
+
+.love-care .new-time,.love-care .one-more-station-box .normal-station-box .station-time {
+    font-size: 44rpx!important
+}
+
+.love-care .one-more-station-box .normal-station-box .station-time {
+    padding-bottom: 60rpx
+}
+
+.love-care .one-more-station-box .normal-station-box .station-time-center {
+    margin-left: 30rpx
+}
+
+.love-care .new-center-style,.love-care .new-lj-seat,.love-care .new-station,.love-care .one-more-station-box .more-station-box .station-name,.love-care .one-more-station-box .normal-station-box .station-name,.love-care .seat {
+    font-size: 32rpx
+}
+
+.love-care .one-more-station-box .normal-station-box .station-name {
+    line-height: inherit;
+    overflow: hidden
+}
+
+.love-care .one-more-station-box .normal-station-box .station-name-box {
+    max-width: 200rpx
+}
+
+.love-care .seat-price {
+    font-size: 28rpx;
+    margin-top: 0
+}
+
+.love-care .one-more-station-box .normal-station-box .station-tag {
+    background: #edfff8;
+    border-radius: 6rpx;
+    font-size: 28rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-left: 4rpx;
+    padding: 0 8rpx;
+    width: 68rpx
+}
+
+.love-care .one-more-station-box .more-station-box .station-tag,.love-care .one-more-station-box .more-station-line .station-tag {
+    font-size: 28rpx
+}
+
+.love-care .new-station {
+    line-height: inherit;
+    margin-top: 16rpx
+}
+
+.love-care .new-price wx-text,.love-care .one-more-station-box .more-station-box .station-time,.love-care .seat-price .seat-price-text {
+    font-size: 36rpx
+}
+
+.love-care .seat {
+    margin-top: 0
+}
+
+.love-care .new-bottom-box {
+    margin-top: 32rpx
+}
+
+.love-care .new-rev-right {
+    background-color: #06c584;
+    background-image: none;
+    font-size: 32rpx;
+    height: 68rpx;
+    margin-left: 20rpx;
+    padding: 18rpx 20rpx;
+    width: 168rpx
+}
+
+.love-care .flex-center {
+    align-items: center;
+    display: flex
+}
+
+.love-care-voucher {
+    font-size: 28rpx!important;
+    height: auto!important;
+    padding: 18rpx 0 18rpx 12rpx
+}
+
+.love-care.hx-item {
+    padding: 48rpx 0 36rpx
+}
+
+.love-care .hx-air-icon {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.love-care .hx-top-title {
+    border-radius: 20rpx 20rpx 24rpx 0;
+    height: 56rpx;
+    padding: 14rpx 70rpx 14rpx 23rpx
+}
+
+.love-care .hx-title-text {
+    font-size: 28rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-right: 17rpx
+}
+
+.love-care .hx-title-bar {
+    height: 28rpx;
+    margin-right: 16rpx
+}
+
+.love-care .hx-title-tip {
+    font-size: 28rpx;
+    height: 32rpx;
+    line-height: 32rpx
+}
+
+.love-care .hx-list {
+    margin: 24rpx 28rpx
+}
+
+.love-care .hx-list .hx-list-box {
+    height: 120rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-date {
+    font-size: 44rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-station {
+    font-size: 32rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-top: 16rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-station wx-view {
+    width: auto
+}
+
+.love-care .hx-list .hx-list-box .hx-list-same {
+    width: 220rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-list-same .hx-time-all {
+    font-size: 32rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    top: -40rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-list-same .hx-time-interval {
+    font-size: 32rpx;
+    height: 32rpx;
+    line-height: 32rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-list-info {
+    width: 220rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-list-info .hx-transfer-tag {
+    font-size: 28rpx;
+    font-weight: 500;
+    padding: 6rpx 12rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-list-info .hx-transfer-tag::before {
+    border-radius: 24px;
+    border-width: 2px
+}
+
+.love-care .hx-list .hx-list-box .hx-list-info .hx-time-all {
+    font-size: 32rpx;
+    top: -44rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-list-info .hx-time-interval {
+    bottom: -44rpx;
+    font-size: 32rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-more-text {
+    font-size: 32rpx;
+    max-width: none
+}
+
+.love-care .hx-list .hx-list-box .hx-more-icon {
+    font-size: 28rpx;
+    line-height: 28rpx;
+    padding: 4rpx 6rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-more-buyinfo wx-text {
+    font-size: 28rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-more-next {
+    font-size: 36rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-more-next .hx-more-buyname {
+    font-size: 32rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-top: 8rpx;
+    max-width: none
+}
+
+.love-care .hx-list .hx-list-box .hx-more-pre {
+    font-size: 36rpx
+}
+
+.love-care .hx-list .hx-list-box .hx-more-pre .hx-more-buytime {
+    padding: 0
+}
+
+.love-care .hx-list .hx-list-box .hx-more-pre .hx-more-buyname {
+    font-size: 32rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-top: 8rpx;
+    max-width: none
+}
+
+.love-care .hx-route-info {
+    padding: 0 28rpx 0rpx
+}
+
+.love-care .hx-route-info .hx-route-item {
+    flex-direction: column;
+    font-size: 32rpx;
+    height: auto
+}
+
+.love-care .hx-route-info .hx-route-item .hx-route-first {
+    margin-right: 0
+}
+
+.love-care .hx-route-info .hx-route-item .hx-route-second {
+    margin-top: 16rpx
+}
+
+.love-care .hx-route-info .hx-route-item .hx-route-num {
+    font-size: 32rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    margin-right: 12rpx;
+    text-align: center;
+    width: 64rpx
+}
+
+.love-care .hx-route-info .hx-price {
+    font-size: 28rpx;
+    font-weight: 400;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.love-care .hx-route-info .hx-price wx-text {
+    font-size: 36rpx
+}
+
+.love-care .hx-route-info .hx-booking {
+    background: #06c584;
+    border-radius: 34rpx;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 68rpx;
+    line-height: 32rpx;
+    margin-left: 20rpx;
+    padding: 18rpx 52rpx;
+    width: 168rpx
+}
+
+.love-care .hx-route-info .hx-more-route {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 32rpx;
+    height: auto;
+    justify-content: flex-start;
+    line-height: 50rpx;
+    margin-right: 48rpx
+}
+
+.love-care .hx-route-info .hx-more-route wx-view {
+    margin-right: 0
+}
+
+.love-care .hx-route-info .hx-more-route wx-view:first-child {
+    margin-right: 24rpx;
+    width: 160rpx
+}
+
+.love-care .cross-detail-block {
+    justify-content: flex-end;
+    margin: 16rpx 28rpx 0rpx
+}
+
+.love-care .cross-detail-block .flight-lijian {
+    font-size: 28rpx;
+    padding: 6rpx 4rpx
+}
+
+.love-care-rec {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 36rpx;
+    margin: 36rpx 24rpx 24rpx
+}

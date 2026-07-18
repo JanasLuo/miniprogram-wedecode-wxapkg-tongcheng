@@ -1,0 +1,6 @@
+<eventTrack trackData="{{[ track.show,{couponList:trackCoupons,cardType:cityCard.cardType} ]}}" wx:if="{{cityCard}}">
+    <cityCardSticky bind:openActivityPage="onChildOpenActivityPage" cityCard="{{cityCard}}" detailBottomBarVisible="{{detailBottomBarVisible}}" isDetail="{{pageType==='detail'}}" isList="{{pageType==='list'}}" stickyVisible="{{stickyVisible}}" wx:if="{{isSticky}}"></cityCardSticky>
+    <view class="city-card-full-wrap" wx:else>
+        <cityCardFull bind:openActivityPage="onChildOpenActivityPage" catch:tap="onCityCardFullTap" cityCard="{{cityCard}}"></cityCardFull>
+    </view>
+</eventTrack>

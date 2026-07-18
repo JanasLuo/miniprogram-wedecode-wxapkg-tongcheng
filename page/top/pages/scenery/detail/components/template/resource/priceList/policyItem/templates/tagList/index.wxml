@@ -1,0 +1,18 @@
+<template name="rich_tag_list">
+    <view class="rich-tag-list flex row-node" wx:for="{{featureList}}" wx:key="index">
+        <view class="node-{{index}} flex-center tag-list-node">
+            <mpImage alt="" myClass="icon small" src="{{item.icon}}" wx:if="{{item.icon}}"></mpImage>
+            <mpImage alt="" myClass="icon" src="{{item.typeUrl}}" wx:elif="{{item.typeUrl}}"></mpImage>
+            <view class="content flex" wx:if="{{item.content&&item.content.length}}">
+                <text class="{{cItem.type===1?'text-ellipsis':''}}" style="color: {{cItem.color||'#444'}}" wx:for="{{item.content}}" wx:for-index="cIndex" wx:for-item="cItem" wx:key="cIndex">{{cItem.txt}}</text>
+            </view>
+            <view class="content" wx:elif="{{item.desc}}">{{item.desc}}</view>
+        </view>
+    </view>
+</template>
+<template name="line_tag_list">
+    <view class="line-tag-list flex row-node">
+        <image class="new-img" src="{{newIconUrl}}" wx:if="{{showNew&&newIconUrl}}"></image>
+        <view class="text ellipsis flex-center" wx:for="{{lineTagList}}" wx:key="index">{{item.labelName}}</view>
+    </view>
+</template>

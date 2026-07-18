@@ -1,0 +1,18 @@
+<view class="filter-clear">
+    <view class="flex flex-center-between">
+        <view class="flex flex-center-start">
+            <mpImage myClass="filter-search-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/filter_search.png"></mpImage>
+            <text>{{total>0?'以上是符合条件的景点':'无符合条件的景点'}}，修改可重新查询</text>
+        </view>
+        <view bind:tap="removeAllFilter" class="flex flex-center-start" data-index="-1">
+            <mpImage myClass="delete-new-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/delete_new_icon.png"></mpImage>
+            <text>清空</text>
+        </view>
+    </view>
+    <view class="flex filter-label-view" wx:if="{{selectFilterItems&&selectFilterItems.length}}">
+        <view bind:tap="removeFilter" class="flex flex-center-start filter-label" data-item="{{item}}" wx:for="{{selectFilterItems}}" wx:key="index">
+            <text>{{item.name}}</text>
+            <mpImage myClass="filter-close-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/filter_close.png"></mpImage>
+        </view>
+    </view>
+</view>

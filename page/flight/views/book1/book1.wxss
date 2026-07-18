@@ -1,0 +1,192 @@
+@import "../page/flight/views/common/style/style.wxss";
+
+@import "../page/flight/views/book1/template/priceCalendar/priceCalendar.wxss";
+
+@import "../page/flight/views/book1/template/flightList/flightList.wxss";
+
+@import "../page/flight/views/book1/template/transferFlight/transferFlight.wxss";
+
+@import "../page/flight/views/book1/template/footer/footer.wxss";
+
+@import "../page/flight/views/book1/template/recCollection/recCollection.wxss";
+
+@import "../page/flight/views/book1/template/layerCollection/layerCollection.wxss";
+
+@import "../page/flight/views/book1/template/noResult/noResult.wxss";
+
+@import "../page/flight/fcommon/styles/base.wxss";
+
+@import "../page/flight/fcommon/styles/common.wxss";
+
+@import "../page/flight/views/template/marketPop/marketPop.wxss";
+
+@import "../page/flight/views/book1/template/moreTravel/moreTravel.wxss";
+
+@import "../page/flight/views/book1/template/noticeWarn/noticeWarn.wxss";
+
+@import "../page/flight/views/book1/template/avPriceTips/avPriceTips.wxss";
+
+@import "../page/flight/views/book1/template/hotAuraList/hotAuraList.wxss";
+
+@import "../page/flight/views/book1/template/passenger/passenger.wxss";
+
+@import "../page/flight/views/book1/modules/preferential/template/preferential.wxss";
+
+@import "../page/flight/views/book1/modules/kkfilter/template/kkfilter.wxss";
+
+.shiftod-icon {
+    margin-left: 8rpx;
+    position: relative;
+    width: 16rpx
+}
+
+.shiftod-tip {
+    background-image: url("https://file.40017.cn/assets/miniApp/book1/change-city-tip.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    color: #fff;
+    font-size: 20rpx;
+    height: 55rpx;
+    line-height: 1;
+    padding-top: 20rpx;
+    position: fixed;
+    text-align: center;
+    transform: translateX(calc(-50% + 8rpx));
+    width: 133rpx;
+    z-index: 30000
+}
+
+.book1 {
+    display: flex;
+    flex-direction: column;
+    font-size: 28rpx;
+    height: 100%;
+    width: 100%;
+    z-index: 20
+}
+
+.book1,.fi {
+    position: relative
+}
+
+.flight_main.has-top {
+    margin-top: 16rpx
+}
+
+.flight_main .fi:nth-of-type(1)::before {
+    border-top: 2rpx solid #dedede;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 0;
+    z-index: 2
+}
+
+.more-wrap .flight_main .fi:nth-of-type(1)::before {
+    display: none
+}
+
+.slogan-text {
+    color: #06c584;
+    font-size: 26rpx;
+    font-weight: 400;
+    height: 90rpx;
+    line-height: 90rpx;
+    position: fixed;
+    text-align: center;
+    top: 270rpx;
+    width: 100%;
+    z-index: -1
+}
+
+.slogan-fix {
+    height: 1rpx;
+    visibility: hidden
+}
+
+.book1 .scroll-center {
+    flex: 1;
+    height: 100%;
+    overflow: hidden
+}
+
+.book1 .new-challenge {
+    background: url("https://file.40017.cn/assets/miniApp/book1/b1-new-challenge.gif") no-repeat 100% 100%;
+    background-size: contain;
+    bottom: calc(400rpx + constant(safe-area-inset-bottom));
+    bottom: calc(400rpx + env(safe-area-inset-bottom));
+    height: 90rpx;
+    position: fixed;
+    right: 7rpx;
+    width: 99rpx;
+    z-index: 9
+}
+
+.book1 .flsz {
+    z-index: 300
+}
+
+.book1 .scroll-center-block {
+    background: #efeff4;
+    min-height: 100%;
+    min-height: calc(100% - constant(safe-area-inset-bottom));
+    min-height: calc(100% - env(safe-area-inset-bottom))
+}
+
+.tc-img {
+    background: url("https://file.40017.cn/assets/miniApp/common/savemoney-slogan.png") bottom no-repeat;
+    background-size: contain;
+    height: 100rpx;
+    margin: 80rpx auto 188rpx;
+    width: 702rpx
+}
+
+.book1 .full-screen {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.fixed-tab {
+    background: #fafafa;
+    left: 0;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    transform: translateY(-200%);
+    transition: transform .2s ease-in-out;
+    z-index: 12
+}
+
+.fixed-tab.active {
+    transform: translateY(0)
+}
+
+.train-wrap.has-top {
+    margin-top: 16rpx
+}
+
+.noResult-tips {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    line-height: 1;
+    margin-bottom: 16rpx;
+    padding: 31rpx 30rpx
+}
+
+.noResult-tips-icon {
+    margin-right: 10rpx
+}
+
+.ad-wrap {
+    border-radius: 16rpx;
+    margin: 16rpx;
+    overflow: hidden
+}
+
+.ad-wrap.no-margin {
+    margin: 0
+}

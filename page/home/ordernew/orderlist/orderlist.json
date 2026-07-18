@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"order-list":"./components/list/list","marquee":"./components/marquee/index","item-sort":"./components/sort/sort","rcm-ad":"./components/recommend/index","funcArea":"./components/funcArea/index","notice-bar":"./components/notice-bar/notice-bar"}}

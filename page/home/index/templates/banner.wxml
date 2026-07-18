@@ -1,0 +1,29 @@
+<import src="../train_bus_tpl.wxml"></import>
+<view class="topBanner new_top_banner {{bigEvent?'big-event-gray':''}}" hidden="{{active==0&&!util.judgeTrainModule(0,trainActive,'train-banner')||active==1&&flightActive==2||active==1&&fTabsActive!=flightTabIndex||active==3||active==24}}" wx:if="{{!closeTopAdv}}">
+    <view hidden="{{!util.judgeTrainModule(active,trainActive,'train-banner')}}">
+        <template is="swiper" data="{{swiperImgs:trainTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'train',autoplay:active==0&&pageShow,current:trainBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==1)}}">
+        <template is="swiper" data="{{swiperImgs:airTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',swiperChange:'swiperChange',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'air',autoplay:active==1&&pageShow,current:airBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==2)}}">
+        <template is="swiper" data="{{swiperImgs:busTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'bus',autoplay:active==2&&pageShow,current:busBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==3&&hotelActive!=1&&hotelActive!=3)}}">
+        <template is="swiper" data="{{swiperImgs:hotelTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'hotel',autoplay:active==3&&pageShow,current:hotelBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==3&&hotelActive==1)}}">
+        <template is="swiper" data="{{swiperImgs:ihotelTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'hotel',autoplay:active==3&&pageShow,current:hotelBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==3&&hotelActive==3)}}">
+        <template is="swiper" data="{{swiperImgs:mhotelTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'hotel',autoplay:active==3&&pageShow,current:hotelBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==33&&_usecarActive!=4)}}">
+        <template is="swiper" data="{{swiperImgs:carTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',canNavApp:'canNavApp',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'usecar',canAD:canAD,autoplay:active==33&&pageShow,current:carBannercurrent}}"></template>
+    </view>
+    <view hidden="{{!(active==33&&_usecarActive==4)}}">
+        <template is="swiper" data="{{swiperImgs:zcarTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',canNavApp:'canNavApp',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'usecar',canAD:canAD,autoplay:active==33&&pageShow,current:carBannercurrent}}"></template>
+    </view>
+</view>
+
+<wxs module="util" src="../index.wxs"/>

@@ -1,0 +1,487 @@
+.hotelCashBack {
+    background: rgba(0,0,0,.6);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 999
+}
+
+.hotelCashBack .close {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2024/1031/icon_rebate_close.png) 50%/40rpx 40rpx no-repeat;
+    height: 60rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 30rpx;
+    width: 60rpx
+}
+
+.hotelCashBack .content {
+    background: #ffebeb;
+    border-radius: 40rpx 40rpx 0 0;
+    bottom: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    left: 0;
+    padding-top: 149rpx;
+    position: absolute;
+    width: 100%
+}
+
+.contentInfo {
+    flex: auto;
+    overflow-y: auto;
+    padding-top: 15rpx;
+    position: relative;
+    z-index: 1
+}
+
+.hotelCashBack .content .top-img {
+    height: 318rpx;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: -1rpx;
+    width: 100%
+}
+
+.hotelCashBack .content .intro {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 16rpx;
+    overflow: hidden;
+    padding-bottom: 34rpx;
+    position: relative;
+    z-index: 1
+}
+
+.hotelCashBack .content .intro.pb {
+    padding-bottom: 0
+}
+
+.hotelCashBack .content .intro .title {
+    display: block;
+    height: 40rpx;
+    margin: 30rpx 0 0 20rpx;
+    width: 156rpx
+}
+
+.hotelCashBack .content .intro .title wx-text {
+    color: #111;
+    font-weight: 500
+}
+
+.hotelCashBack .content .intro .stit {
+    font-size: 28rpx;
+    font-weight: 500;
+    margin: 36rpx 30rpx 0 20rpx
+}
+
+.hotelCashBack .intro .number {
+    display: inline-block;
+    height: 36rpx;
+    margin-right: 8rpx;
+    vertical-align: top;
+    width: 34rpx
+}
+
+.hotelCashBack .content .intro .desc {
+    color: #727272;
+    font-size: 26rpx;
+    line-height: 36rpx;
+    margin: 10rpx 30rpx 0 64rpx
+}
+
+.row .desc:nth-of-type(2) {
+    margin-bottom: 33rpx!important
+}
+
+.hotelCashBack .content .intro .desc .red {
+    color: #fc2e13
+}
+
+.hotelCashBack .content .intro .rule-desc {
+    color: #727272;
+    font-size: 26rpx;
+    line-height: 36rpx;
+    margin: 0 30rpx;
+    padding: 0
+}
+
+.hotelCashBack .content .intro .rule-desc .bold {
+    color: #111;
+    font-weight: 700
+}
+
+.hotelCashBack .content .intro .titleMargin {
+    margin-bottom: 30rpx
+}
+
+.hotelCashBack .content .intro .ruleBtn {
+    color: #805ae9;
+    font-size: 26rpx;
+    margin-left: 550rpx;
+    text-align: right;
+    width: 150rpx
+}
+
+.hotelCashBack .content .intro .ruleBtn.down {
+    background: linear-gradient(90deg,hsla(0,0%,100%,0),#fff 26%);
+    bottom: 30rpx;
+    position: relative
+}
+
+.hotelCashBack .content .intro .ruleBtn::after {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2024/1031/icon_rebate_arrow.png) 50%/100% 100% no-repeat;
+    content: "";
+    display: inline-block;
+    height: 18rpx;
+    margin: 5rpx 0 0 5rpx;
+    vertical-align: top;
+    width: 18rpx
+}
+
+.hotelCashBack .content .intro .ruleBtn.up::after {
+    margin-top: 15rpx;
+    transform: rotate(180deg)
+}
+
+.hotelCashBack .content .intro .stit {
+    color: #111;
+    font-weight: 400;
+    margin-top: 30rpx;
+    position: relative
+}
+
+.hotelCashBack .content .intro .rule-0::after {
+    background: #ffe4da;
+    content: "";
+    display: block;
+    height: 112rpx;
+    left: 17rpx;
+    position: absolute;
+    top: 36rpx;
+    width: 3rpx
+}
+
+.cont-stit {
+    color: #111;
+    font-weight: 500;
+    margin: 30rpx 30rpx 0
+}
+
+.stepsImg {
+    display: block;
+    height: 203rpx;
+    margin-bottom: 50rpx;
+    margin-top: 30rpx;
+    width: 718rpx
+}
+
+.introList {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/bg_vs.png) 50%/100% 100% no-repeat;
+    display: flex;
+    height: 250rpx;
+    margin: 30rpx auto 0;
+    width: 642rpx
+}
+
+.introList .left {
+    display: flex;
+    flex-direction: column;
+    width: 44%
+}
+
+.introList .left .cont .txt {
+    position: relative;
+    top: 30rpx
+}
+
+.introList .left .cont .txt:first-of-type {
+    margin-bottom: 9rpx
+}
+
+.introList .right .cont .txt {
+    position: relative;
+    top: 32rpx
+}
+
+.introList .left .tit {
+    color: #6085aa;
+    font-size: 29rpx;
+    font-weight: 500;
+    line-height: 30px;
+    margin-top: 18rpx;
+    text-align: center
+}
+
+.introList .right {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    position: relative
+}
+
+.introList .right .tit {
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+    background: linear-gradient(90deg,#9e0a0a,#bd5806 48%,#8e0d04 99%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: center
+}
+
+.introList .txt {
+    color: #838395;
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 32rpx
+}
+
+.introList .right .txt {
+    height: 50rpx;
+    margin-left: 40rpx
+}
+
+.introList .txt.mt {
+    margin-top: 5rpx
+}
+
+.introList .greyWrong::before {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/grayx1.png) 50%/100% 100% no-repeat;
+    top: -2rpx
+}
+
+.introList .greyRight::before,.introList .greyWrong::before {
+    content: "";
+    display: inline-block;
+    height: 30rpx;
+    margin-right: 4rpx;
+    position: relative;
+    vertical-align: middle;
+    width: 30rpx
+}
+
+.introList .greyRight::before {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/grayarr1.png) 50%/100% 100% no-repeat;
+    top: -2px
+}
+
+.finish-amount {
+    font-family: tc-currency;
+    font-size: 44rpx;
+    position: relative;
+    top: 3rpx
+}
+
+.finish-amount,.finish-unit {
+    color: #ff3100;
+    font-weight: 500
+}
+
+.finish-unit {
+    font-size: 30rpx
+}
+
+.introList .redRight::before {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/redarr.png) 50%/100% 100% no-repeat;
+    content: "";
+    display: inline-block;
+    height: 23.25rpx;
+    margin-right: 12rpx;
+    position: relative;
+    top: -1rpx;
+    vertical-align: middle;
+    width: 33.2rpx
+}
+
+.introList .cont {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center
+}
+
+.introList .cont.center {
+    align-items: center
+}
+
+.introList .cont.center .txt {
+    margin-left: -60rpx
+}
+
+.introList .left .cont {
+    margin-left: 27rpx
+}
+
+.introList .left .cont .txt {
+    color: #6085aa;
+    font-size: 29rpx
+}
+
+.introList .txt {
+    left: 8rpx;
+    position: relative;
+    top: 20rpx
+}
+
+.introList .right .txt {
+    color: #53251a;
+    font-size: 30rpx;
+    font-weight: 500;
+    left: 20rpx
+}
+
+.introList .redBox {
+    align-items: center;
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2024/1031/icon_rebate_done_red_pocket.png) 50%/100% 100% no-repeat;
+    color: #fff9df;
+    display: flex;
+    height: 71rpx;
+    justify-content: center;
+    margin: 0 0 8rpx;
+    padding-bottom: 20rpx;
+    position: relative;
+    top: 37rpx;
+    width: 68rpx
+}
+
+.introList .redBox .num {
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 38rpx
+}
+
+.introList .redBox.fz .num {
+    font-size: 20rpx
+}
+
+.introList .redBox .yuan {
+    font-size: 18rpx;
+    font-weight: 500;
+    line-height: 20rpx;
+    position: relative;
+    top: 3rpx
+}
+
+.introList .redBox.fz .yuan {
+    font-size: 12rpx
+}
+
+.hotelCashBack .contentBottom {
+    background: #fff;
+    border-top: 1rpx solid #e4e4e4;
+    box-sizing: border-box;
+    padding: 16rpx 30rpx 0 32rpx;
+    width: 100%
+}
+
+.hotelCashBack .bottomWarp {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.hotelCashBack .bLeft {
+    color: #fc2e13
+}
+
+.hotelCashBack .pTopWrap {
+    align-items: baseline;
+    display: flex
+}
+
+.hotelCashBack .pTitle {
+    font-size: 20rpx;
+    margin-right: 5rpx
+}
+
+.hotelCashBack .pPre {
+    align-self: flex-end;
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.hotelCashBack .pNum {
+    font-size: 40rpx;
+    font-weight: 700;
+    position: relative;
+    top: 4rpx
+}
+
+.hotelCashBack .pBottomWarp {
+    display: flex
+}
+
+.hotelCashBack .pBottom {
+    align-items: center;
+    background: #ffe5e7;
+    border-radius: 4rpx;
+    display: flex;
+    height: 30rpx;
+    margin-right: 8rpx;
+    padding: 0 8rpx
+}
+
+.hotelCashBack .pBottom wx-text {
+    font-size: 20rpx;
+    font-weight: 700
+}
+
+.hotelCashBack .pBottom wx-image {
+    height: 20rpx;
+    width: 20rpx
+}
+
+.hotelCashBack .pDivide {
+    border: 1rpx solid #fc2e13;
+    height: 24rpx;
+    margin: 0 15rpx 0 20rpx;
+    opacity: .3;
+    position: relative;
+    top: 2px;
+    width: 0
+}
+
+.hotelCashBack .bRight {
+    align-items: center;
+    background: #ff6b22;
+    border-radius: 76rpx;
+    color: #fff;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 700;
+    height: 76rpx;
+    justify-content: center;
+    line-height: 76rpx;
+    width: 250rpx
+}
+
+.iphone-placeholder {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.hotelCashBack .iconTips {
+    height: 30rpx;
+    left: 17rpx;
+    position: absolute;
+    top: -14rpx
+}
+
+.hotelCashBack .iconTips.icon1 {
+    width: 95rpx
+}
+
+.hotelCashBack .iconTips.icon2 {
+    width: 89rpx
+}
+
+.android_bottom {
+    padding-bottom: 20rpx
+}

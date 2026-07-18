@@ -1,0 +1,38 @@
+.bottom-logo {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 80rpx 0 120rpx!important
+}
+
+.bottom-logo.bottomFFLogo {
+    padding: 64rpx 0 120rpx!important
+}
+
+.bottom-logo wx-image {
+    height: 104rpx
+}
+
+.bottom-special wx-image {
+    height: 40rpx
+}
+
+.bottom-line {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 34rpx;
+    margin-top: 36rpx
+}
+
+.bottom-line .bottom-line-icon {
+    color: #d0d1d1;
+    font-size: 28rpx;
+    margin-left: 32rpx;
+    margin-right: 16rpx
+}
+
+.bottom-line .bottom-line-link {
+    color: #6e88d2
+}

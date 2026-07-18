@@ -1,0 +1,219 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.stop-over-title {
+    background: #fff;
+    color: #000;
+    font-size: 32rpx;
+    padding: 16rpx 10rpx 40rpx 50rpx;
+    text-align: center
+}
+
+.line-list {
+    padding: 0 10rpx 0 50rpx
+}
+
+.stop-over-list {
+    box-sizing: border-box;
+    color: #333;
+    font-size: 28rpx;
+    height: 74rpx;
+    position: relative
+}
+
+.stop-over-list.cur {
+    color: #00c777
+}
+
+.stop-over-list.end::after {
+    border-left-color: #999;
+    border-left-style: dashed
+}
+
+.stop-over-list.disable {
+    color: #a2a2a2
+}
+
+.stop-over-list.disable::after {
+    border-left-color: #a2a2a2;
+    border-left-style: dashed
+}
+
+.stop-over-list::before {
+    background: #fff;
+    border: 4rpx solid #00c777;
+    border-radius: 50%;
+    content: "";
+    height: 12rpx;
+    left: 0;
+    position: absolute;
+    top: 9rpx;
+    width: 12rpx
+}
+
+.stop-over-list::after {
+    border-left: 2rpx solid #00c777;
+    content: "";
+    height: 42rpx;
+    left: 9rpx;
+    position: absolute;
+    top: 35rpx
+}
+
+.stop-over-list:last-of-type::after {
+    border-left: 2rpx solid transparent
+}
+
+.stop-over-list.cur::before {
+    background: #00c777;
+    border-color: #00c777
+}
+
+.stop-over-list.disable::before {
+    background: #fff;
+    border-color: rgba(49,58,90,.3)
+}
+
+.stop-over-item {
+    text-align: center
+}
+
+.flex {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.v-flex-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.flex1 {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1
+}
+
+.buy-more-list {
+    height: auto
+}
+
+.buy-more-tag {
+    border-radius: 4rpx;
+    color: #009be2;
+    display: inline-block;
+    font-size: 20rpx;
+    font-weight: 400;
+    line-height: 1;
+    margin: -4rpx 0 0 8rpx;
+    padding: 4rpx;
+    vertical-align: middle
+}
+
+.buy-more-tag.thin-border-all::before {
+    border-color: rgba(0,148,215,.5);
+    border-radius: 8rpx
+}
+
+.buy-more {
+    border-radius: 12rpx;
+    box-shadow: 0 0 4rpx 0 hsla(0,0%,88%,.65);
+    font-size: 24rpx;
+    line-height: 1;
+    margin: 18rpx 48rpx 46rpx;
+    padding: 20rpx 24rpx 20rpx 20rpx;
+    width: auto
+}
+
+.buy-more-tip {
+    color: #000;
+    margin-bottom: 20rpx
+}
+
+.buy-more-item {
+    color: #8a8a8a
+}
+
+.buy-more-btn {
+    border-radius: 20rpx;
+    color: #06c583;
+    font-weight: 700;
+    line-height: 36rpx;
+    text-align: center;
+    width: 72rpx
+}
+
+.buy-more-btn.thin-border-all::before {
+    border-color: #06c583;
+    border-radius: 40rpx
+}
+
+.buy-more-seat {
+    margin: 0 94rpx 0 66rpx
+}
+
+.stop-over-list.buy-more-list::after {
+    height: 176rpx
+}
+
+.buy-more-station {
+    margin-left: 20rpx
+}
+
+.stop-over-list wx-span,.stop-over-title wx-span {
+    text-align: center;
+    width: 16%
+}
+
+.stop-over-list wx-span:first-child,.stop-over-list wx-span:last-child,.stop-over-title wx-span:first-child,.stop-over-title wx-span:last-child {
+    width: 26%
+}
+
+.stop-over-tip {
+    background: #f6f8fa;
+    color: #666;
+    font-size: 26rpx;
+    line-height: 60rpx;
+    padding-left: 32rpx
+}
+
+.stop-arrive {
+    position: relative
+}
+
+.stop-cross-day {
+    font-size: 18rpx;
+    position: absolute;
+    top: 0
+}
+
+.stop-over-change {
+    height: auto
+}
+
+.stop-train-change {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    padding: 10rpx 0 42rpx 62rpx
+}
+
+.buy-more-list .stop-train-change {
+    padding-bottom: 0
+}
+
+.stop-over-list.stop-over-change::after {
+    height: 80rpx
+}
+
+.buy-more-list.stop-over-change::after {
+    height: 208rpx
+}
+
+.stop-tip-icon {
+    height: 24rpx;
+    margin-right: 8rpx;
+    width: 24rpx
+}

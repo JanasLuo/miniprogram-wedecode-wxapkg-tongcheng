@@ -1,0 +1,12 @@
+module.exports = ({
+  seatExtSeatName: (function(e, a, f, n, l) {
+    return (a && e && 6 === e.flag && e.nearLines && e.nearLines.length && !(f && 6 === f.flag && 6 === e.flag && 1 === l || n && 6 === n.flag && 6 === e.flag && 0 === l) ? "临近有票" : 4 == e.flag ? "同车换座" : 3 == e.flag || 2 == e.flag ? "多买" + e.diffSequence + "站" : "")
+  }),
+  formatDecimal: (function(e) {
+    if (e += "", -1 !== e.indexOf(".")) {
+      var a = e.split(".");
+      return (a[(1)] && a[(1)].length > 0 && 0 !== Number(a[(1)]) ? e : a[(0)])
+    };
+    return (e)
+  }),
+});

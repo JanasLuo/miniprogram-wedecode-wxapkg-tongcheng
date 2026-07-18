@@ -1,0 +1,80 @@
+<import src="./page/home/ordernew/orderlist/template/start-end/index.wxml"></import>
+<import src="./page/home/ordernew/sky/components/order-card/template/ai-bar/ai-bar.wxml"></import>
+<view catchtap="mcu" class="trip-container">
+    <trip-loading wx:if="{{isloading}}"></trip-loading>
+    <block wx:else>
+        <view class="guide-tp" style="top: {{headerTop}}px" wx:if="{{showTpFloat&&isTripPlan&&hasTpLs>-1&&pageNavAB&&!showNoresultPage}}">
+            <view class="new-tp-bg flx fdc" wx:if="{{hasTpLs==0&&newTipCity}}">
+                <view catchtap="goPlanTrip" class="new-tp flc" data-type="new">
+                    <image catchtap="hideTpFlt" class="n-tp-off" src="https://pic5.40017.cn/i/ori/1zz9xGLzKc8.png"></image>
+                    <text class="n-tp-txt fs28 fcf fb text-ellipsis">创建{{newTipCity}}2日游攻略</text>
+                    <view class="n-tp-btn fs20 fcf">去创建</view>
+                </view>
+            </view>
+            <view class="new-tp-bg flx fdc" wx:else>
+                <view catchtap="{{hasTpLs==1?'goTripPlanList':'goPlanTrip'}}" class="new-tp flc" data-from="flt" data-type="old">
+                    <image catchtap="hideTpFlt" class="n-tp-off" src="https://pic5.40017.cn/i/ori/1zz9xGLzKc8.png"></image>
+                    <text class="n-tp-txt fs28 fcf fb text-ellipsis">{{hasTpLs==1?'查看我的行程攻略':'创建我的行程攻略'}}</text>
+                    <view class="n-tp-btn fs20 fcf">{{hasTpLs==1?'去查看':'去创建'}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="guide-fw {{isFwVisible?'fw-fade-in':'fw-fade-out'}}" style="top: {{headerTop}}px; left: {{lftDis}}" wx:if="{{showFloatWin}}">
+            <image class="fw-img" src="{{sysType=='ios'?'https://pic5.40017.cn/i/ori/1IPyVqNwTJK.png':sysType=='android'?'https://pic5.40017.cn/i/ori/1IPyVcEZbz2.png':''}}"></image>
+            <view catchtap="hideFltWin" class="fw-close"></view>
+        </view>
+        <view>
+            <view class="dare-task flex-between-vc {{showNoresultPage&&'no-mrg'}}" wx:if="{{topTip&&topTip.tipType==1}}">
+                <view class="flc">
+                    <image class="dt-img" src="{{topTip.imageUrl}}"></image>
+                    <view class="dt-mid flx fdc">
+                        <view class="dt-cont flc fs28 fc0 fb text-ellipsis">
+                            <text class="dt-txt {{index>0&&'no-shrink'}} text-ellipsis" style="color: {{item.color}}" wx:for="{{topTip.textList}}" wx:key="{{index}}">{{item.text}}</text>
+                        </view>
+                        <text class="dt-date fs20 fc9" wx:if="{{topTip.taskStatus!=1&&dareTaskTimeStr}}">距结束<text class="dt-red">{{' '+dareTaskTimeStr}}</text>
+                        </text>
+                    </view>
+                </view>
+                <view catchtap="topTipsClick" class="dt-btn fs24 lh1 dt-red fb flc no-shrink">{{topTip.btnText}}</view>
+            </view>
+            <view catchtap="topTipsClick" class="server-error s-cros ns-cros" wx:elif="{{topTip&&topTip.imageUrl&&!showNoresultPage}}">
+                <image class="server-cros new-ui" mode="aspectFit" src="{{topTip.imageUrl}}"></image>
+            </view>
+            <view catchtap="topTipsClick" class="server-error new-err-ui" wx:elif="{{topTip&&topTip.showText}}">
+                <view class="server-left">
+                    <view class="server-icon"></view>
+                    <view class="server-con text-ellipsis-2">{{topTip.showText}}</view>
+                </view>
+                <image class="server-arrow no-shrink" mode="widthFix" src="https://pic5.40017.cn/i/ori/OLCT6wHYPe.jpg" wx:if="{{topTip.jumpUrl}}"></image>
+            </view>
+        </view>
+        <template is="trip-content" data="{{pageNavAB:pageNavAB,orderList:orderList,crTabs:crTabs,crTabLeft:crTabLeft,crCurtTab:crCurtTab,crObj:crObj,yqd:yqd,yqdRwStr:yqdRwStr,headerTop:headerTop,siglCd:siglCd,pcPltf:pcPltf,navToolsInAB:navToolsInAB}}" wx:if="{{!showNoresultPage}}"></template>
+    </block>
+    <view class="travel-noresult" wx:if="{{showNoresultPage}}">
+        <no-result id="noResult"></no-result>
+    </view>
+    <view class="footer-line_btn" wx:elif="{{footerList}}">
+        <view catchtap="checkFooterEntrance" class="foot-map-wrap" data-item="{{item}}" wx:for="{{footerList}}" wx:key="entry_{{index}}">
+            <view class="item-padding">
+                <image class="icon" src="{{item.Icon}}" wx:if="{{item.Icon}}"></image>
+                <view class="text">{{item.EntranceText}}</view>
+            </view>
+        </view>
+    </view>
+    <image catchtap="communityClick" class="community" src="{{mpCommunityEntrance.imgUrl}}" wx:if="{{!showNoresultPage&&showAd&&showCommunity}}"></image>
+    <view style="position: fixed; top: -100000rpx; left: -100000rpx; z-index: 999999">
+        <canvas id="tripCdCanvas" style="width: {{cvsWidth}}px; height: {{cvsHeight}}px" type="2d"></canvas>
+    </view>
+</view>
+<template is="flight-stop-transfer" data="{{...modalData,canScroll:canScroll}}" wx:if="{{showStopTransfer}}"></template>
+<template is="flight-info-popup" data="{{...modalData,showFlightInfo:showFlightInfo}}"></template>
+<template is="share-panel" data="{{...modalData,showSharePanel:showSharePanel}}"></template>
+<view class="mock-plane" wx:if="{{mockPanel}}">
+    <input bindinput="setMockSectoken" focus="{{true}}" maxlength="-1" placeholder="输入要模拟的: sectoken"></input>
+    <input bindinput="setMockCardId" placeholder="输入要模拟的: cardUniqueKey"></input>
+    <view class="rq fic">
+        <view class="fill-grow fc3" style="margin-top:10px">请求预发环境</view>
+        <switch bindchange="changeStage" checked="{{stateApi}}"></switch>
+    </view>
+    <button bindtap="ensureMockUser">确认</button>
+</view>

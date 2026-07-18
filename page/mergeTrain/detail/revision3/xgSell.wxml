@@ -1,0 +1,30 @@
+<template name="xgSell">
+    <view class="xg-sell-box" hidden="{{!showXGSell||countEnd}}">
+        <view class="xg-sell-box-left">
+            <view class="xg-sell-box-head">
+                <image src="{{packHeadImgUrl1}}"></image>
+                <view>{{productDetailsScene}}</view>
+            </view>
+            <view class="xg-sell-box-line" wx:for="{{basicSellingPrice12306}}" wx:key="index">
+                <image src="{{item.currency}}"></image>
+                <view>{{item.text}}<text class="{{item.highlight=='1'?'xg-light':''}}" wx:if="{{item.amount}}">{{item.amount}}</text>
+                </view>
+            </view>
+            <view class="flex1"></view>
+            <view bindtap="optBtnTap" class="xg-sell-box-btn thin-border-all" data-addsku="no" data-opt="{{o}}" data-seat="{{revCurrSeat}}">{{priceBottomButton}}</view>
+        </view>
+        <view bindtap="addSellSku" class="xg-sell-box-right" data-addsku="add" data-opt="{{o}}" data-pop="1" data-seat="{{revCurrSeat}}">
+            <view class="xg-sell-box-head">
+                <image src="{{packHeadImgUrl}}"></image>
+                <view>{{productDetailChooseSale}}</view>
+            </view>
+            <view class="xg-sell-box-line" wx:for="{{chooseSalePointSummary12306}}" wx:key="index">
+                <image src="{{item.currency}}"></image>
+                <view>{{item.text}}<text class="{{item.highlight=='1'?'xg-light':''}}" wx:if="{{item.amount}}">{{item.amount}}</text>
+                </view>
+            </view>
+            <view class="flex1"></view>
+            <view catchtap="addSellSku" class="xg-sell-box-btn" data-addsku="add" data-opt="{{o}}" data-seat="{{revCurrSeat}}">{{selectBottomButton}}</view>
+        </view>
+    </view>
+</template>

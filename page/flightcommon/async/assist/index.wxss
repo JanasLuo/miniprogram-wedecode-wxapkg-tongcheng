@@ -1,0 +1,152 @@
+.assist-container {
+    height: 592rpx;
+    position: relative
+}
+
+.assist-container.success {
+    background: url(https://file.40017.cn/flightnew/activity/images/b15-help-bg.png) no-repeat 0 0;
+    background-size: 100%;
+    height: 490rpx;
+    padding-top: 48rpx
+}
+
+.assist-close {
+    background: url(https://file.40017.cn/flightnew/activity/images/b15-help-close.png) no-repeat 50%;
+    background-size: cover;
+    height: 32rpx;
+    position: absolute;
+    right: 28rpx;
+    top: 278rpx;
+    width: 32rpx
+}
+
+.assist-container.success .assist-close {
+    top: 28rpx
+}
+
+.assist-content {
+    box-sizing: border-box;
+    height: 340rpx;
+    margin-left: 224rpx;
+    padding-top: 74rpx;
+    position: relative;
+    width: 252rpx
+}
+
+.assist-container.success .assist-content {
+    background: url(https://file.40017.cn/flightnew/activity/images/b15-help-success.png) no-repeat 50%;
+    background-size: cover;
+    margin: 0 auto 16rpx;
+    padding-top: 44rpx;
+    width: 600rpx
+}
+
+.redPack .assist-content {
+    height: 460rpx;
+    left: 50%;
+    margin-left: 0;
+    padding-top: 0;
+    top: 96rpx;
+    transform: translateX(-50%)
+}
+
+.helpSuccess .assist-content {
+    left: 46%;
+    top: 186rpx
+}
+
+.redPack .assist-close {
+    top: 150rpx
+}
+
+.assist-mt {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 16rpx
+}
+
+.assist-mt,.assist-st {
+    display: block;
+    text-align: center
+}
+
+.assist-st {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 32rpx
+}
+
+.assist-price {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 10rpx;
+    margin-left: -30rpx;
+    text-align: center;
+    transform: rotate(-8deg)
+}
+
+.assist-price-num {
+    font-size: 68rpx
+}
+
+.assist-price-tag {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 16px 16px 16px 4px;
+    color: #f9425c;
+    display: flex;
+    font-size: 18rpx;
+    height: 30rpx;
+    justify-content: center;
+    position: absolute;
+    right: 30rpx;
+    top: 46rpx;
+    width: 74rpx
+}
+
+.assist-price-st,.assist-price-tag {
+    font-weight: 700;
+    transform: rotate(-8deg)
+}
+
+.assist-price-st {
+    color: #fff;
+    display: block;
+    font-size: 24rpx;
+    line-height: 1;
+    text-align: center
+}
+
+.help .assist-price,.help .assist-price-st,.help .assist-price-tag {
+    transform: rotate(-6deg)
+}
+
+.help .assist-price-tag,.helpSuccess .assist-price-tag {
+    right: 26rpx;
+    top: -26rpx
+}
+
+.assist-footer {
+    background-color: #fff;
+    box-sizing: border-box;
+    padding: 20rpx 28rpx calc(28rpx + env(safe-area-inset-bottom))
+}
+
+.assist-btn {
+    background: linear-gradient(270deg,#ff0047,#fe8d3c);
+    border-radius: 80rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 80rpx;
+    text-align: center;
+    width: 100%
+}
+
+.assist-btn.success {
+    background: #06c584
+}

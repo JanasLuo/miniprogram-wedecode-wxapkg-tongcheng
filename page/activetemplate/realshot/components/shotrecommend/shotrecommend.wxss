@@ -1,0 +1,147 @@
+.recommend {
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    flex-direction: column;
+    margin: 20rpx;
+    padding: 20rpx 0
+}
+
+.recommend-title {
+    color: #000;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 700;
+    padding: 10rpx 30rpx 25rpx
+}
+
+.recommend-title wx-text {
+    flex: 1
+}
+
+.recommend-title .recommend-tips {
+    color: #ff5346;
+    font-size: 22rpx
+}
+
+.recommend-more {
+    align-items: center;
+    color: #5c5c5c;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    text-align: right
+}
+
+.recommend-btn-more wx-image,.recommend-more wx-image {
+    height: 20rpx;
+    margin: 0 10rpx;
+    width: 12rpx
+}
+
+.recommend {
+    background: #fff
+}
+
+.recommend-shadow {
+    border-radius: 20rpx;
+    box-shadow: 0 8rpx 24rpx rgba(0,0,0,.08);
+    margin: 20rpx;
+    padding-bottom: 20rpx
+}
+
+.recommend-list {
+    box-sizing: border-box;
+    display: flex;
+    padding: 0 20rpx
+}
+
+.recommend-cell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 10rpx
+}
+
+.recommend-cover-wrap {
+    border-radius: 20rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.recommend-cover {
+    border-radius: 20rpx;
+    height: 290rpx;
+    width: 100%
+}
+
+.recommend-tag {
+    height: 40rpx;
+    left: -1rpx;
+    position: absolute;
+    top: -1rpx
+}
+
+.recommend-play {
+    align-items: center;
+    background: linear-gradient(-90deg,#fba329,#ff6a23);
+    border-radius: 28rpx;
+    bottom: 20rpx;
+    display: flex;
+    height: 48rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 160rpx
+}
+
+.recommend-play-icon {
+    height: 40rpx;
+    margin: 8rpx;
+    width: 40rpx
+}
+
+.recommend-play wx-text {
+    color: #fff;
+    display: inline-block;
+    font-size: 22rpx;
+    font-weight: 700;
+    margin: 0 10rpx;
+    position: relative;
+    top: -1rpx
+}
+
+.recommend-info {
+    overflow: hidden;
+    padding-top: 16rpx
+}
+
+.recommend-name {
+    color: #000;
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.recommend-desc,.recommend-name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.recommend-desc {
+    color: #999;
+    font-size: 20rpx;
+    margin-top: 6rpx
+}
+
+.recommend-btn-more {
+    align-items: center;
+    color: #5c5c5c;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: center;
+    padding-top: 20rpx
+}

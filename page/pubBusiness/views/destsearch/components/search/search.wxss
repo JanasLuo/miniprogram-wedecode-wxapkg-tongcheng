@@ -1,0 +1,360 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.search-v {
+    background: #fff;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 8rpx 24rpx 16rpx
+}
+
+.search-cnt {
+    align-items: center;
+    background: #f5f7fb;
+    border-radius: 36rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 64rpx;
+    padding: 0 16rpx 0 28rpx
+}
+
+.search-cnt.search-cnt-pop {
+    flex: none;
+    width: 90%
+}
+
+.search-cnt .del,.search-cnt .img {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.search-cnt .del {
+    box-sizing: initial;
+    min-width: 32rpx;
+    padding: 10rpx
+}
+
+.search-cnt .search-input {
+    box-sizing: border-box;
+    flex: 1;
+    height: 100%;
+    padding-left: 16rpx
+}
+
+.search-cnt .search-input,.search-cnt .search-input-placeholder {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 400
+}
+
+.search-btn {
+    background: #06c584;
+    border-radius: 24rpx;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 48rpx;
+    line-height: 48rpx;
+    margin-left: 24rpx;
+    text-align: center;
+    width: 96rpx
+}
+
+.search-result {
+    background: #fff;
+    bottom: 0;
+    left: 0;
+    overscroll-behavior: none;
+    position: fixed;
+    right: 0;
+    z-index: 40
+}
+
+.loading-img-search {
+    height: 80rpx;
+    left: 50%;
+    margin-left: -40rpx;
+    position: absolute;
+    top: 192rpx;
+    width: 80rpx
+}
+
+.search-block2 {
+    border-bottom: 2rpx solid #f2f2f2;
+    padding-bottom: 32rpx
+}
+
+.search-item2 {
+    align-items: center;
+    background-color: #fff;
+    box-sizing: border-box;
+    color: #999;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: space-between;
+    line-height: 1.5;
+    padding: 32rpx 24rpx 0
+}
+
+.search-item2 .img {
+    flex-shrink: 0;
+    height: 32rpx;
+    width: 32rpx
+}
+
+.search-item2 .img-cru {
+    flex-shrink: 0;
+    height: 28rpx;
+    width: 28rpx
+}
+
+.search-item2 .icon {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.city-cont2-dest {
+    align-items: baseline;
+    display: flex;
+    margin-left: 24rpx
+}
+
+.city-cont2-dest.area-dest {
+    flex-direction: column
+}
+
+.city-cont2-dest .city-cnt {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    width: calc(100vw - 256rpx)
+}
+
+.city-cont2-dest .dest {
+    color: #999;
+    font-size: 24rpx;
+    margin-left: 8rpx
+}
+
+.city-cont2 {
+    margin-left: 24rpx;
+    margin-right: 46rpx
+}
+
+.city-cont2 .cnt2-text {
+    display: inline
+}
+
+.cnt2-text~.cnt2-text {
+    margin-left: 8rpx
+}
+
+.cnt2-text.ml0 {
+    margin-left: 0
+}
+
+.city-cont2 .brandlabel {
+    font-size: 20rpx;
+    line-height: 32rpx;
+    padding: 0 8rpx
+}
+
+.city-cont2 .brandlabel::before {
+    border-radius: 8rpx
+}
+
+.city-cont2 .tcyx {
+    color: #6554e0
+}
+
+.city-cont2 .tcyx::before {
+    border: 2rpx solid #6554e0
+}
+
+.city-cont2 .hot {
+    color: #ff6257;
+    margin-left: 4rpx
+}
+
+.city-cont2 .hot::before {
+    border: 2rpx solid #ff6257
+}
+
+.city-cont2 .tczy {
+    color: #7a18ca
+}
+
+.city-cont2 .tczy::before {
+    border: 2rpx solid #7a18ca
+}
+
+.city-cont2 .tczx {
+    position: relative
+}
+
+.city-cont2 .tczx,.city-cont2 .tczx::before {
+    display: inline-block;
+    height: 28rpx;
+    width: 112rpx
+}
+
+.city-cont2 .tczx::before {
+    background: url("https://pic5.40017.cn/i/ori/1qG5mLedxok.png") no-repeat;
+    background-size: 100%;
+    content: "";
+    left: 0;
+    position: absolute;
+    top: 6rpx
+}
+
+.city-cont2 .tcff {
+    color: #fd921b
+}
+
+.city-cont2 .tcff::before {
+    border: 2rpx solid #fd921b
+}
+
+.city-country {
+    color: #999;
+    flex-shrink: 0;
+    font-size: 24rpx
+}
+
+.city-local {
+    color: #999;
+    flex-shrink: 0;
+    font-size: 18rpx
+}
+
+.arrow-icon {
+    background: url("https://file.40017.cn/vacation_feresource/webapp/assets/icon_arrow_right_gray2-CQ0BdCJJ.png");
+    background-size: 100%;
+    height: 16rpx;
+    width: 10rpx
+}
+
+.list-item-pic-v2 {
+    flex-shrink: 0
+}
+
+.list-item-pic2 {
+    color: #ff5a18;
+    font-size: 24rpx;
+    font-weight: 600;
+    padding-right: 4rpx
+}
+
+.list-item-qi2 {
+    color: #999;
+    font-size: 12px
+}
+
+.item-block {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-left: calc(24rpx - 1.53%)
+}
+
+.item-block .i-block {
+    background: #f6f8fb;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    font-size: 24rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 16rpx 1.53% 0;
+    padding: 0 16rpx;
+    text-align: center;
+    width: 30%
+}
+
+.empty-wrap {
+    padding: 40rpx 24rpx 0
+}
+
+.empty-wrap .empty-img {
+    margin-bottom: 40rpx;
+    width: 400rpx
+}
+
+.top-gulv-type2 {
+    align-items: center;
+    background: #eefcf4;
+    box-sizing: border-box;
+    display: flex;
+    height: 90rpx;
+    padding: 0 24rpx 0 20rpx;
+    width: 100%
+}
+
+.top-gulv-type2 .img1 {
+    border-radius: 50%;
+    height: 40rpx;
+    width: 40rpx
+}
+
+.top-gulv-type2 .p1 {
+    box-sizing: border-box;
+    color: #008858;
+    flex: 1;
+    font-size: 26rpx;
+    font-weight: 600;
+    line-height: 90rpx;
+    overflow: hidden;
+    padding-left: 16rpx;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.top-gulv-type2 .p2 {
+    align-items: center;
+    background: #fff;
+    border-radius: 24rpx;
+    display: flex;
+    height: 48rpx;
+    justify-content: center;
+    width: 96rpx
+}
+
+.top-gulv-type2 .img2 {
+    height: 28rpx;
+    width: 36rpx
+}
+
+.top-gulv-type2-added {
+    background: #faf5ff!important
+}
+
+.top-gulv-type2-added .p1 {
+    color: #8466c5!important
+}
+
+.message-box {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-left: 24rpx;
+    position: relative
+}
+
+.message-box .img {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.message-box .text {
+    background: #ff6257;
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 16rpx;
+    font-weight: 500;
+    line-height: 22rpx;
+    padding: 0 6rpx;
+    position: absolute;
+    right: -4rpx;
+    text-align: center;
+    top: 0
+}

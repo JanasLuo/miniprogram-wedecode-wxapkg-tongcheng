@@ -1,0 +1,53 @@
+<view bind:tap="closeRedFacePop" class="redFacePacket_mask" data-type="mask" wx:if="{{show&&countdownLoaded&&couponData&&couponData.couponList&&couponData.couponList.length}}">
+    <view catch:tap="closeRedFacePop" class="redFacePacket" data-type="content">
+        <view class="title">
+            <view class="top">{{couponData.title}}</view>
+            <view class="bottom">
+                <text style="color: {{item.color}}" wx:for="{{couponData.subTitle}}" wx:key="index">{{item.text}}</text>
+            </view>
+        </view>
+        <view class="coupon-box">
+            <scroll-view class="coupon-list" scrollY="{{couponData.couponList.length>3}}" style="height: {{couponData.couponList.length>3?'468rpx':'fit-content'}}">
+                <view class="coupon-item {{couponData.couponList.length>2?'more':'less'}}" wx:for="{{couponData.couponList}}" wx:key="index">
+                    <view class="price-box-container flex-center">
+                        <view class="price font-tc-currency flex-baseline-center">
+                            <text class="yang">¥</text>
+                            <text class="amount">{{item.amount}}</text>
+                        </view>
+                    </view>
+                    <view class="line"></view>
+                    <view class="packet-box flex-center-between">
+                        <view class="packet-desc">
+                            <view class="packet-desc-name ellipsis">{{item.couponName}}</view>
+                            <view class="packet-desc-validity">
+                                <view class="countdown flex-center-start" wx:if="{{countdownData&&index===0}}">
+                                    <view class="num-box font-tc-currency flex-center">{{countdownData.hh}}</view>
+                                    <view class="num-colon">
+                                        <view class="circle"></view>
+                                        <view class="circle"></view>
+                                    </view>
+                                    <view class="num-box font-tc-currency flex-center">{{countdownData.mm}}</view>
+                                    <view class="num-colon">
+                                        <view class="circle"></view>
+                                        <view class="circle"></view>
+                                    </view>
+                                    <view class="num-box font-tc-currency flex-center">{{countdownData.ss}}</view>
+                                    <view class="countdown-desc">后失效</view>
+                                </view>
+                                <text class="desc" wx:elif="{{item.timeDesc}}">{{item.timeDesc}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="coupon-count" wx:if="{{item.ifMultipleCoupon}}">
+                        <view class="count-view">多张券</view>
+                    </view>
+                </view>
+                <view class="bottom-placeholder" wx:if="{{couponData.couponList.length>3}}"></view>
+            </scroll-view>
+            <view class="mask-layer" wx:if="{{couponData.couponList.length>3}}"></view>
+        </view>
+        <view catch:tap="closeRedFacePop" class="receive" data-type="receive">开心收下({{endTime}}s)</view>
+        <image catch:tap="closeRedFacePop" class="close-btn" data-type="close" src="https://file.40017.cn/img140017cnproduct/mpwl/list/redfacepop_icon_close.png"></image>
+        <image class="bg" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/wx_search_coupon_bg.png"></image>
+    </view>
+</view>

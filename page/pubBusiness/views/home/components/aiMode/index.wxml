@@ -1,0 +1,22 @@
+<view class="ai-mode">
+    <scroll-view enableFlex scrollX bindscroll="onScroll" bindtouchend="onTouchEnd" class="flow-scroll" scrollLeft="{{scrollLeft}}" showScrollbar="{{false}}">
+        <view class="flow-track">
+            <view class="flow-row auto" style="animation-duration: {{(durationList[index]||20)+'s'}}" wx:for="{{questionRows}}" wx:key="index">
+                <view catchtap="onQuestionTap" class="flow-item" data-item="{{item}}" wx:for="{{item}}" wx:key="id">
+                    <image class="flow-image" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1MZV5R6GfYc.png"></image>
+                    <text>{{item.question}}</text>
+                </view>
+                <view catchtap="onQuestionTap" class="flow-item" data-item="{{item}}" wx:for="{{item}}" wx:key="id">
+                    <image class="flow-image" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1MZV5R6GfYc.png"></image>
+                    <text>{{item.question}}</text>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+    <view class="input-box">
+        <textarea autoHeight adjustPosition="{{false}}" bindconfirm="onSend" bindinput="onInput" class="textarea" confirmType="send" cursorSpacing="20" maxlength="-1" placeholder="{{activeItem.searchKey}}" placeholderClass="textarea-place" value="{{inputValue}}"></textarea>
+        <view bindtap="onSend" class="send-btn">
+            <image class="send-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1MZYlN4og8M.png"></image>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,10 @@
+<view class="ad-swipe-wrap" wx:if="{{info&&info.list&&info.list.length}}">
+    <swiper autoplay="{{swiperAuto}}" bindchange="onSwiperChange" circular="{{info.list.length>1}}" class="ad-swipe" indicatorDots="{{false}}">
+        <swiper-item class="ad-item-{{index}}" wx:for="{{info.list}}" wx:key="img">
+            <image bindtap="onClickBanner" class="ad-img" data-index="{{index}}" data-item="{{item}}" mode="aspectFill" src="{{item.img}}"></image>
+        </swiper-item>
+    </swiper>
+    <view class="custom-indicator" wx:if="{{info.list.length>1}}">
+        <view class="dot {{current===index?'active':''}}" wx:for="{{info.list}}" wx:key="img"></view>
+    </view>
+</view>

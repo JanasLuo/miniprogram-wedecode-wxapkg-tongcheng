@@ -1,0 +1,25 @@
+.stdd-header {
+    height: 195rpx;
+    width: 750rpx
+}
+
+.stdd-header .stdd-header-title {
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    border-top-left-radius: 32rpx;
+    border-top-right-radius: 32rpx;
+    height: 384rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 750rpx
+}
+
+.stdd-wrap {
+    padding: 0 24rpx
+}
+
+.stdd-wrap .stdd-image {
+    width: 100%
+}

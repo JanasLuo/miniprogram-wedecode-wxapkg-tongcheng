@@ -1,0 +1,31 @@
+<view class="main">
+    <view class="title title1" wx:if="{{from==1}}">将原手机号{{_mobile}}与您的微信账号解绑后，即可绑定新手机号</view>
+    <view class="title" wx:elif="{{from==2}}">解绑确认提醒</view>
+    <view class="subtitle">{{_mobile}}绑定的微信账号含以下资产：</view>
+    <view class="table">
+        <view class="table-dd flex">
+            <view class="dd-l">里程</view>
+            <view>{{mindObj.MileBalance}}里程</view>
+        </view>
+        <view class="table-dd flex">
+            <view class="dd-l">酒店返现</view>
+            <view>{{mindObj.ElongBalance}}元</view>
+        </view>
+        <view class="table-dd flex">
+            <view class="dd-l">会员等级</view>
+            <view>{{mindObj.GradeName}}</view>
+        </view>
+        <view class="table-dd flex" wx:if="{{from==2}}">
+            <view class="dd-l">付费会员</view>
+            <view>{{mindObj.IsBlackCard===1?'黑鲸卡会员':'无'}}</view>
+        </view>
+    </view>
+    <view class="subtitle-2">账户解绑后，将会导致以下后果：</view>
+    <view class="res">
+        <view class="res-p" wx:for="{{resP}}" wx:key="{{index}}">{{item}}</view>
+    </view>
+    <view bindtap="confirmUnbundling" class="phone">确认解绑</view>
+    <view class="lianxikefu">
+        <text bindtap="gotokefu">联系客服</text>
+    </view>
+</view>

@@ -1,0 +1,29 @@
+.waterfall-list {
+    align-items: flex-start;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 24rpx
+}
+
+.waterfall-col-box {
+    flex: 1
+}
+
+.waterfall-col-box:nth-child(1) {
+    margin-right: 22rpx
+}
+
+.waterfall-col-box .mb-26 {
+    margin-bottom: 26rpx
+}
+
+.horizontal-list {
+    white-space: nowrap
+}
+
+.horizontal-item {
+    display: inline-block;
+    margin-right: 10rpx;
+    vertical-align: top
+}

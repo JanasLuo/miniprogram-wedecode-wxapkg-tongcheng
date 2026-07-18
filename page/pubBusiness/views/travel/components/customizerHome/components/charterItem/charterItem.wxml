@@ -1,0 +1,27 @@
+<view catchtap="goDetail" class="charter-item">
+    <view class="image-cover">
+        <view class="image-cover-top" wx:if="{{line.TitleAbbr}}">{{line.TitleAbbr}}</view>
+        <image class="image-cover-img" mode="aspectFit" src="{{tool.http2Https(line.PicUrl)}}"></image>
+        <view class="image-cover-bottom">{{line.DestinationCities}}</view>
+    </view>
+    <view class="content">
+        <view class="t14 c333333 ellipsis2 content-title">{{line.Title}}</view>
+        <view class="tag-box">
+            <view class="discount" wx:if="{{hasDiscount}}">惠</view>
+            <view class="tag thin-border-all" hidden="{{index>2}}" wx:for="{{line.TitleTags}}" wx:key="index">{{item}}</view>
+        </view>
+        <view class="content-price">
+            <text class="price-num">¥{{lastPrice||line.EstimateFeePer}}</text>
+            <text class="price-unit">起/{{line.EstimateFeePerStr}}</text>
+        </view>
+    </view>
+</view>
+
+<wxs module="tool">
+function http2Https(url) {
+  return (url.replace('http://', 'https://'))
+};
+module.exports = ({
+  http2Https: http2Https,
+});
+</wxs>

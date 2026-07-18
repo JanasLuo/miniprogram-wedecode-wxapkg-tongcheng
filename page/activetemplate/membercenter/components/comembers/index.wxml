@@ -1,0 +1,34 @@
+<view class="co-m" wx:if="{{list&&list.length}}">
+    <view class="f-c f-cs" style="margin-right: 30rpx; margin-left: 30rpx">
+        <view class="tit c-0">品牌联名会员</view>
+        <view bindtap="goAllComembers" class="q-name arrow arrowG">全部</view>
+    </view>
+    <view class="ul">
+        <block wx:for="{{list}}">
+            <view bindtap="goCard" class="li bsha" data-item="{{item}}" style="{{util.styleComemberBg(item)}}" wx:if="{{item.nativeRecom}}">
+                <view class="img-bg">
+                    <image mode="widthFix" src="{{item.logoImage}}"></image>
+                </view>
+                <view class="sub-top t-es">
+                    <text overflow="ellipsis">{{item.title}}</text>
+                </view>
+                <view class="sub t-es">
+                    <text overflow="ellipsis">{{item.subTitle}}</text>
+                </view>
+            </view>
+            <view bindtap="goCard" class="li bsha" data-item="{{item}}" style="{{util.styleComemberBg(item)}}" wx:else>
+                <view class="img-bg">
+                    <image mode="widthFix" src="{{item.logoImage}}"></image>
+                </view>
+                <view class="sub-top t-es">
+                    <text overflow="ellipsis">{{item.companyName}}</text>
+                </view>
+                <view class="sub t-es">
+                    <text overflow="ellipsis">{{item.subTitle}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+</view>
+
+<wxs module="util" src="../../../page/activetemplate/membercenter/util/util.wxs"/>

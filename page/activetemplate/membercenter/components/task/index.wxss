@@ -1,0 +1,293 @@
+.bsha {
+    box-shadow: 0 10px 20px 0 #aba19033
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between
+}
+
+.t-ellipsis {
+    white-space: nowrap
+}
+
+.t-ellipsis,.t-ellipsis-2 {
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.t-ellipsis-2 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box
+}
+
+.task {
+    margin-bottom: 40rpx
+}
+
+.h1 {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 600
+}
+
+.h1,.sub {
+    line-height: 48rpx
+}
+
+.sub {
+    color: #666;
+    font-size: 26rpx
+}
+
+.arrow {
+    padding-right: 22rpx;
+    position: relative
+}
+
+.arrow::after {
+    background: url(https://file.40017.cn/appresource/image/wx/hotel/arrow_B2B2B2.svg) no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    display: block;
+    height: 20rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12rpx
+}
+
+.li {
+    align-items: center;
+    border-radius: 10rpx;
+    margin-top: 20rpx;
+    padding: 20rpx;
+    position: relative;
+    width: 100%
+}
+
+.li,.moreTask {
+    background: #fff
+}
+
+.moreTask {
+    border-radius: 35rpx;
+    line-height: 70rpx;
+    margin: 30rpx auto 70rpx;
+    text-align: center;
+    width: 318rpx
+}
+
+.moreTask wx-text {
+    color: #666;
+    font-size: 30rpx
+}
+
+.c-0 {
+    color: #000
+}
+
+.c-3 {
+    color: #333
+}
+
+.c-9 {
+    color: #999
+}
+
+.c-f {
+    color: #fff
+}
+
+.fs-20 {
+    font-size: 20rpx
+}
+
+.fs-24 {
+    font-size: 24rpx
+}
+
+.fs-30 {
+    font-size: 30rpx
+}
+
+.fw-4 {
+    font-weight: 400
+}
+
+.fw-6 {
+    font-weight: 600
+}
+
+.li .l {
+    color: #b19b6e;
+    flex: 1
+}
+
+.li .sub,.li .title {
+    margin-bottom: 10rpx
+}
+
+.li .sub {
+    color: #b19b6e
+}
+
+.li wx-image {
+    display: inline-block;
+    height: 26rpx;
+    margin-right: 4rpx;
+    width: 25rpx
+}
+
+.li .prog {
+    color: #ee4c01
+}
+
+.li .num {
+    align-items: center
+}
+
+.li .lineB {
+    display: flex;
+    flex: 1;
+    margin-left: 10rpx
+}
+
+.li .line1 {
+    background: #fcdbcc;
+    border-radius: 3rpx;
+    flex: 1;
+    height: 6rpx;
+    margin-right: 2rpx;
+    max-width: 30rpx;
+    width: 20rpx
+}
+
+.li .active {
+    background: #ee4c01
+}
+
+.li .coin {
+    align-items: center;
+    display: flex
+}
+
+.li .line2 {
+    background: #fcdbcc;
+    border-radius: 3rpx;
+    height: 6rpx;
+    margin-left: 10rpx;
+    overflow: hidden;
+    width: 100rpx
+}
+
+.li .line2 .active {
+    border-radius: 3rpx;
+    height: 100%
+}
+
+.li .r {
+    flex-shrink: 0;
+    text-align: right
+}
+
+.li .btn {
+    background: linear-gradient(90deg,#ff774c,#ff2e04);
+    border-radius: 27rpx;
+    height: 55rpx;
+    line-height: 55rpx;
+    margin-bottom: 10rpx;
+    margin-left: auto;
+    text-align: center;
+    width: 133rpx
+}
+
+.li .line {
+    background: #fff;
+    border: 2rpx solid #ee4c01;
+    color: #ee4c01
+}
+
+.li.common .pre {
+    background: #ff3900;
+    border-bottom-right-radius: 20rpx;
+    border-top-left-radius: 10rpx;
+    border-top-right-radius: 20rpx;
+    color: #fff;
+    font-size: 18rpx;
+    height: 28rpx;
+    left: 0;
+    padding: 0 14rpx;
+    position: absolute;
+    top: 0
+}
+
+.li.common.pre {
+    padding-top: 35rpx
+}
+
+.fixed {
+    background: rgba(0,0,0,.6);
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 101
+}
+
+.popup {
+    justify-content: center
+}
+
+.box,.popup {
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+.box {
+    background: #fff;
+    border-radius: 16rpx;
+    width: 500rpx
+}
+
+.box .title {
+    font-size: 36rpx;
+    margin-top: 50rpx
+}
+
+.box .sub {
+    font-size: 30rpx;
+    margin: 40rpx 66rpx
+}
+
+.box .btn {
+    display: flex;
+    margin: 0 40rpx 40rpx
+}
+
+.box .cancel {
+    border: 2rpx solid #fb4d1f;
+    color: #ee4c01;
+    margin-right: 30rpx
+}
+
+.box .cancel,.box .confirm {
+    border-radius: 40rpx;
+    font-size: 30rpx;
+    font-weight: 400;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    width: 220rpx
+}
+
+.box .confirm {
+    background: linear-gradient(90deg,#fd8008 0,#fb4a20);
+    color: #fff
+}

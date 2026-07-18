@@ -1,0 +1,397 @@
+.near-train-header {
+    padding-top: 60rpx;
+    position: relative;
+    text-align: center
+}
+
+.near-train-header .title {
+    font-size: 34rpx;
+    font-weight: 700
+}
+
+.near-train-header .sub-title {
+    color: #999;
+    font-size: 22rpx
+}
+
+.near-train-header .close-btn {
+    height: 28rpx;
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    width: 28rpx
+}
+
+.near-train-header .tabs {
+    margin-top: 20rpx;
+    position: relative
+}
+
+.near-train-header .tabs::after {
+    border-bottom: 2rpx solid #dcdcdc;
+    bottom: 0;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 100%
+}
+
+.near-train-header .tabs .tab {
+    flex: 1;
+    height: 88rpx
+}
+
+.near-train-header .tab-line {
+    background: #23beae;
+    bottom: 0;
+    height: 4rpx;
+    position: absolute;
+    transition: .3s;
+    width: 20%
+}
+
+.near-train-header .tab-line.tab-train {
+    left: 15%
+}
+
+.near-train-header .tab-line.tab-bus {
+    left: 65%
+}
+
+.near-train .train-item {
+    align-items: center;
+    display: flex;
+    font-size: 24rpx;
+    height: 88rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.near-train .train-item.normal {
+    color: #666
+}
+
+.near-train .train-item.zero {
+    color: #999
+}
+
+.near-train .train-item::after {
+    border-bottom: 2rpx solid #d1d1d1;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 84rpx;
+    transform: scaleY(.5);
+    transform-origin: 0 100%
+}
+
+.near-train .train-item .time {
+    flex: 0 0 220rpx;
+    font-size: 28rpx
+}
+
+.near-train .normal .time {
+    color: #333
+}
+
+.near-train .zero .time {
+    color: #999
+}
+
+.near-train .train-item .seatname {
+    flex: 0 0 200rpx
+}
+
+.near-train .train-item .ticket {
+    flex: 0 0 150rpx
+}
+
+.bus-item .price {
+    align-self: flex-start;
+    margin-left: auto
+}
+
+.near-train .train-item .price {
+    margin-left: auto
+}
+
+.near-train .bus-item {
+    color: #666;
+    padding: 30rpx 0;
+    position: relative
+}
+
+.near-train .bus-item::after {
+    border-bottom: 2rpx solid #d1d1d1;
+    bottom: 0;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 100%
+}
+
+.bus-item .depart {
+    color: #333;
+    flex: 0 0 150rpx;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin-left: 25rpx
+}
+
+.bus-item .take-time {
+    color: #999;
+    font-size: 21rpx
+}
+
+.connect-point {
+    align-items: center;
+    height: 86rpx;
+    justify-content: space-between;
+    margin: 0 26rpx
+}
+
+.arrive-point,.depart-point {
+    border-radius: 50%;
+    height: 14rpx;
+    width: 14rpx
+}
+
+.depart-point {
+    background: #32bd98
+}
+
+.arrive-point {
+    background: #96cfff
+}
+
+.bus-item .gray-point {
+    background: #e6e6e6;
+    border-radius: 50%;
+    height: 6rpx;
+    width: 6rpx
+}
+
+.stations {
+    flex: 0 0 200rpx;
+    height: 114rpx;
+    justify-content: space-between
+}
+
+.bus-item .arrive-city,.bus-item .depart-city {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 200rpx
+}
+
+.bus-item .depart-city {
+    color: #333;
+    font-weight: 700
+}
+
+.bus-item .tickets {
+    align-self: flex-start;
+    flex: 0 0 120rpx;
+    text-align: right
+}
+
+.near-train .remarks {
+    color: #999;
+    font-size: 22rpx;
+    padding-top: 40rpx
+}
+
+.near-train .load-icon {
+    background: url("https://file.40017.cn/assets/miniApp/book1/train-load.gif") no-repeat;
+    background-size: 100%;
+    height: 142rpx;
+    margin: 220rpx auto 500rpx;
+    width: 250rpx
+}
+
+.near-train .no-result-img {
+    background: url("https://file.40017.cn/assets/miniApp/book1/no_near.png") 50%;
+    background-size: contain;
+    height: 250rpx;
+    margin: 220rpx auto 30rpx;
+    width: 250rpx
+}
+
+.near-train .no-result-tip {
+    color: #999;
+    margin-bottom: 500rpx;
+    text-align: center
+}
+
+.stop-sell-remark {
+    color: #e4ad00;
+    font-size: 26rpx;
+    margin-top: 4rpx
+}
+
+.auth_wrap {
+    width: 100%
+}
+
+.auth_wrap .auth_cont {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.auth_wrap .auth_title {
+    color: #9d6e22;
+    padding-top: 40rpx
+}
+
+.auth_wrap .auth-t-icon {
+    background: url("https://file.40017.cn/assets/miniApp/book1/auth/pop_tl.png") no-repeat 0 0;
+    background-size: 18rpx 30rpx;
+    height: 30rpx;
+    margin: 0 5rpx;
+    width: 18rpx
+}
+
+.auth_wrap .auth-t-icon.atir {
+    transform: rotateY(-180deg)
+}
+
+.auth_wrap .auth_desc {
+    padding-top: 85rpx;
+    text-align: center
+}
+
+.auth_wrap .auth_d_t {
+    color: #9d6e22
+}
+
+.auth_wrap .auth_d_s {
+    color: #fb8202;
+    font-size: 44rpx
+}
+
+.d-transfer-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 42rpx
+}
+
+.d-transfer-desc {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 45rpx;
+    margin-bottom: 32rpx;
+    margin-top: 16rpx
+}
+
+.d-rule-cnt {
+    background: #fafafa;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 26rpx;
+    line-height: 42rpx;
+    padding: 24rpx
+}
+
+.yx-header {
+    background: linear-gradient(270deg,rgb(25 197 128/6%),rgba(25,197,128,.1));
+    color: #19c580;
+    padding: 32rpx 30rpx;
+    position: relative
+}
+
+.yx-header .yx-close-block {
+    align-items: center;
+    display: flex;
+    height: 80rpx;
+    justify-content: center;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 84rpx;
+    z-index: 10
+}
+
+.yx-header .yx-close {
+    background: #19c580;
+    font-size: 0;
+    height: 2rpx;
+    line-height: 0;
+    transform: rotate(45deg);
+    vertical-align: middle;
+    width: 28rpx
+}
+
+.yx-header .yx-close::after {
+    background: #19c580;
+    content: "/";
+    display: block;
+    height: 2rpx;
+    transform: rotate(-90deg);
+    width: 28rpx
+}
+
+.yx-header .yx-packname {
+    color: #19c580;
+    font-size: 42rpx;
+    font-weight: 700;
+    line-height: 59rpx
+}
+
+.yx-header .yx-title {
+    background: url("https://file.40017.cn/assets/miniApp/nbook15/cabin/yx/font-yx.png") no-repeat;
+    background-size: contain;
+    height: 36rpx;
+    width: 173rpx
+}
+
+.yx-change-header {
+    background-image: url("https://file.40017.cn/assets/miniApp/vbook1_5/yc-change-n2-titlebg.png");
+    background-repeat: no-repeat;
+    background-size: 750rpx 184rpx;
+    display: flex;
+    flex-direction: column;
+    height: 184rpx;
+    padding: 48rpx 43rpx;
+    width: 750rpx
+}
+
+.yx-change-title {
+    height: 40rpx;
+    width: auto
+}
+
+.yx-change-desc {
+    color: #666;
+    font-size: 24rpx;
+    letter-spacing: 1px;
+    line-height: 24rpx;
+    margin-top: 17rpx
+}
+
+.yx-change-desc wx-text {
+    color: #ff6a39
+}
+
+.yx-change-close-icon {
+    background-image: url("https://file.40017.cn/assets/miniApp/common/attack/close-icon.png");
+    background-repeat: no-repeat;
+    background-size: 32rpx 32rpx;
+    height: 32rpx;
+    position: absolute;
+    right: 28rpx;
+    top: 28rpx;
+    width: 32rpx;
+    z-index: 10
+}

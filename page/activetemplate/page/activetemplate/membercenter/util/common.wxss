@@ -1,0 +1,99 @@
+.f-c {
+    align-items: center;
+    display: flex
+}
+
+.f-cs {
+    justify-content: space-between
+}
+
+.f-cc {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.fc-1 {
+    flex: 1
+}
+
+.c-0 {
+    color: #000
+}
+
+.c-3 {
+    color: #333
+}
+
+.c-6 {
+    color: #666
+}
+
+.c-9 {
+    color: #999
+}
+
+.ml-20 {
+    margin-left: 20rpx
+}
+
+.bgc-f {
+    background: #fff
+}
+
+.fs-18 {
+    font-size: 18rpx
+}
+
+.fs-20 {
+    font-size: 20rpx
+}
+
+.fs-24 {
+    font-size: 24rpx
+}
+
+.fs-28 {
+    font-size: 28rpx
+}
+
+.fs-30 {
+    font-size: 30rpx
+}
+
+.fs-32 {
+    font-size: 32rpx
+}
+
+.fs-36 {
+    font-size: 36rpx
+}
+
+.fw-4 {
+    font-weight: 400
+}
+
+.fw-6 {
+    font-weight: 600
+}
+
+.t-es {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.t-es1 {
+    -webkit-line-clamp: 1
+}
+
+.t-es1,.t-es2 {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.t-es2 {
+    -webkit-line-clamp: 2
+}

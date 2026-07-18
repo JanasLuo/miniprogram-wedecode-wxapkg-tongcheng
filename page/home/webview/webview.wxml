@@ -1,0 +1,81 @@
+<import src="./page/flightcommon/components/siskin/template/header.wxml"></import>
+<block wx:if="{{canHtml}}">
+    <block wx:if="{{shareList.length>0}}">
+        <cover-view style="{{item.shareStyle}}" wx:if="{{item.show}}" wx:for="{{shareList}}" wx:key="index">
+            <button class="btn-hide" data-type="{{item.type}}" openType="share">
+                <cover-image src="{{btnImg}}" style="{{item.btnStyle}}"></cover-image>
+            </button>
+        </cover-view>
+    </block>
+    <block wx:if="{{appList.length>0}}">
+        <cover-view style="{{item.appStyle}}" wx:if="{{item.show}}" wx:for="{{appList}}" wx:key="index">
+            <button bindtap="sendApp" class="btn-hide" data-index="{{index}}" wx:if="{{item.type==1}}">
+                <cover-image src="{{btnImg}}" style="{{item.btnStyle}}"></cover-image>
+            </button>
+            <navigator appId="{{item.appId}}" bindfail="navfail" bindsuccess="navsuccess" class="btn-hide" data-appid="{{item.appId}}" data-index="{{index}}" data-path="{{item.path}}" extraData="{{item.extradataJson}}" openType="navigate" path="{{item.path}}" target="miniProgram" version="release" wx:else>
+                <cover-image src="{{btnImg}}" style="{{item.btnStyle}}"></cover-image>
+            </navigator>
+        </cover-view>
+    </block>
+    <block wx:if="{{contactList.length>0}}">
+        <cover-view style="{{item.contactStyle}}" wx:if="{{item.show}}" wx:for="{{contactList}}" wx:key="index">
+            <button class="btn-hide" openType="contact" sendMessageImg="{{item.img}}" sendMessagePath="{{item.path}}" sendMessageTitle="{{item.title}}" sessionFrom="{{item.from}}" showMessageCard="{{item.card}}">
+                <cover-image src="{{btnImg}}" style="{{item.btnStyle}}"></cover-image>
+            </button>
+        </cover-view>
+    </block>
+    <cover-view style="{{phoneInfo.phoneStyle}}" wx:if="{{phoneInfo.show}}">
+        <button bindgetphonenumber="getPhoneNumber" class="btn-hide" openType="getPhoneNumber">
+            <cover-image src="{{btnImg}}" style="{{phoneInfo.btnStyle}}"></cover-image>
+        </button>
+    </cover-view>
+    <cover-view style="{{bannerInfo.bannerStyle}}" wx:if="{{bannerInfo.show&&!isShowAd}}">
+        <ad bindclose="adError" binderror="adError" bindload="adLoad" class="unit-ad" unitId="{{bannerInfo.adUnitId}}"></ad>
+    </cover-view>
+    <cover-view style="{{subscribeInfo.subscribeStyle}}" wx:if="{{subscribeInfo.show}}">
+        <button bindtap="openSubscription" class="btn-hide" data-one="{{subscribeInfo.onlyOne}}">
+            <cover-image src="{{btnImg}}" style="{{subscribeInfo.btnStyle}}"></cover-image>
+        </button>
+    </cover-view>
+    <block wx:if="{{needtapList.length>0}}">
+        <cover-view style="{{item.needtapStyle}}" wx:if="{{item.show}}" wx:for="{{needtapList}}" wx:key="index">
+            <button bindtap="needtapClick" class="btn-hide" data-item="{{item}}">
+                <cover-image src="{{btnImg}}" style="{{item.btnStyle}}"></cover-image>
+            </button>
+        </cover-view>
+    </block>
+    <block wx:if="{{isShareShow}}">
+        <cover-view animation="{{animationData22}}" bind:tap="closeShare" class="mask"></cover-view>
+        <cover-view animation="{{animationData21}}" class="sharelayer">
+            <cover-view class="container">
+                <cover-view class="container-title">分享</cover-view>
+                <cover-view class="container-list flex {{imgInfo&&imgInfo.path?'share-len2':''}}">
+                    <cover-view class="container-img">
+                        <button bind:tap="clickShare" class="btn-share" openType="share">
+                            <cover-image src="https://file.40017.cn/xcxpub/xcx/home/webview/card.png"></cover-image>
+                            <cover-view class="container-text">分享好友</cover-view>
+                        </button>
+                    </cover-view>
+                    <cover-view bind:tap="showShareImageMenu" class="container-img" wx:if="{{imgInfo&&imgInfo.path}}">
+                        <cover-image src="https://file.40017.cn/xcxpub/xcx/home/webview/simg.png"></cover-image>
+                        <cover-view class="container-text">分享图片</cover-view>
+                    </cover-view>
+                    <cover-view bind:tap="closeShare" class="container-img">
+                        <cover-image src="https://file.40017.cn/xcxpub/xcx/home/webview/close.png"></cover-image>
+                        <cover-view class="container-text">取消</cover-view>
+                    </cover-view>
+                </cover-view>
+            </cover-view>
+        </cover-view>
+    </block>
+    <template is="feedback" data="{{showFeedback:showFeedback}}"></template>
+    <web-view binderror="loaderror" bindload="webload" bindmessage="message" src="{{src}}" wx:if="{{src}}"></web-view>
+</block>
+<view class="tc" style="padding-top: 20%" wx:else>
+    <icon size="85" type="warn"></icon>
+    <view style="color:#999;font-size:28rpx;line-height:1.5;margin-top:30rpx">您的微信版本过低，请升级后访问</view>
+</view>
+<author id="__PrivacyAuthorization" isWeb="{{true}}"></author>
+<customSubscribe boxStyle="position: fixed;left: 50%;bottom: 60rpx; width: 710rpx;border-radius: 20rpx;transform: translateX(-50%);" isClose="{{true}}" isWeb="{{true}}" webSrc="{{originalSrc}}" wx:if="{{src}}"></customSubscribe>
+<h5RetainPop isFirstJump="{{isFirstJump}}" isRetainPop="{{isRetainPop}}" pageName="page/home/webview/webview" startTime="{{startTime}}" webFinish="{{webFinish}}" wx:if="{{isRetainPop||isFirstJump}}"></h5RetainPop>
+<adLoading bind:callback="getADLoading" id="__adLoading" src="{{src}}" startTime="{{startTime}}" wx:if="{{src}}"></adLoading>

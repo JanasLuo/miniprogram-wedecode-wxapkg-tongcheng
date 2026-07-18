@@ -1,0 +1,16 @@
+<popup-base bind:close="close" visible="{{true}}">
+    <view class="commonInfo">
+        <image bindtap="close" class="close" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></image>
+        <view class="title">{{textPopObj.title}}</view>
+        <scroll-view scrollY class="scroll-content {{isSkyline?'skyline':''}}" type="list">
+            <view class="subTitle" wx:if="{{textPopObj.subTitle}}">{{textPopObj.subTitle}}</view>
+            <view class="content" wx:if="{{textPopObj.content}}">{{textPopObj.content}}</view>
+            <block wx:if="{{textPopObj.list&&textPopObj.list.length}}">
+                <view class="content {{index!=0?'mt30':''}}" wx:for="{{textPopObj.list}}" wx:key="index">{{item}}</view>
+            </block>
+        </scroll-view>
+        <view class="bottom-bar safe-padding-bottom" wx:if="{{textPopObj.btnText}}">
+            <view bindtap="submit" class="bottom-bar-btn">{{textPopObj.btnText}}</view>
+        </view>
+    </view>
+</popup-base>

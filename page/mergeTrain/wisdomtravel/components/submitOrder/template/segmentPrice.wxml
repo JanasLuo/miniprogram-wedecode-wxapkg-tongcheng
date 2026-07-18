@@ -1,0 +1,89 @@
+<template name="segmentPrice">
+    <block wx:for="{{item.data}}" wx:for-index="iIndex" wx:for-item="iItem" wx:key="iIndex">
+        <block wx:if="{{iItem.type===1}}">
+            <block wx:if="{{iItem.pType=='1'&&iItem.routeType==='F'&&tfCashBackInfo&&tfCashBackInfo.amount&&tfCashBackInfo.passengerNum}}">
+                <view class="ticket-list ticket-list-cash-back {{iIndex>0?'margin-top-32':''}} flex-center-between">
+                    <view>返现套餐-成人</view>
+                    <view class="t-line"></view>
+                    <view>¥{{iItem.price}}<text class="text-detail-count">×{{iItem.count}}</text>
+                    </view>
+                </view>
+                <view class="cash-back-values" wx:if="{{tfCashBackInfo.values}}">{{tfCashBackInfo.values}}</view>
+            </block>
+            <block wx:elif="{{ffPriceStyle&&!isOtherPrice&&iItem.detail&&iItem.detail.length>0}}">
+                <view class="ticket-list_top flex-center-between">
+                    <view>{{iItem.title}}</view>
+                    <view>{{iItem.isPredictChdPrice?'约':''}}¥{{iItem.detail[0].price}}<text class="text-detail-count">×{{iItem.count}}</text>
+                    </view>
+                </view>
+                <view class="gray flex-center-between flex-column">
+                    <view class="tf-deductInfo" wx:if="{{iItem.detail[0].FFdeductInfo&&iItem.detail[0].FFdeductInfo.deduction}}">
+                        <text>票价已含{{iItem.detail[0].FFdeductInfo.labelPrefix}}¥{{iItem.detail[0].FFdeductInfo.deduction*ffDiscountNum}}</text>
+                    </view>
+                </view>
+            </block>
+            <block wx:elif="{{ffPriceStyle&&isOtherPrice}}">
+                <view class="ticket-list {{iIndex>0?'margin-top-32':''}} flex-center-between" wx:for="{{iItem.otherDetail}}" wx:for-index="dIndex" wx:for-item="dItem" wx:key="dIndex">
+                    <view class="flex-center-between wd100">
+                        <view>{{dItem.title}}<text wx:if="{{item.data.length>1}}">({{iItem.shortTit}})</text>
+                        </view>
+                        <view>{{dItem.price==0?'免费':'¥'+dItem.price}}<text class="text-detail-count">×{{dItem.count}}</text>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <view class="ticket-list {{iIndex>0?'margin-top-32':''}} flex-center-between" wx:else>
+                <view class="align-center">
+                    <text>{{iItem.title}}<text style="color: #FF6A39" wx:if="{{iItem.seats<1&&bookType!=='prebook'&&!isHxYuYue}}">(抢票)</text>
+                    </text>
+                </view>
+                <view class="t-line"></view>
+                <view class="senior-discount-tag" wx:if="{{iItem.displayDeduct}}">{{iItem.displayDeduct}}</view>
+                <view>{{iItem.isPredictChdPrice||iItem.displayDeduct?'约':''}}¥{{iItem.price}}<text class="text-detail-count">×{{iItem.count}}</text>
+                </view>
+            </view>
+            <view class="ticket-grey" wx:if="{{iItem.tips}}">{{iItem.tips}}</view>
+            <view class="cash-back-values" wx:if="{{iItem.routeType==='F'&&iItem.pType==2&&tfCashBackInfo&&tfCashBackInfo.amount&&tfCashBackInfo.values&&tfCashBackInfo.passengerNum}}">{{tfCashBackInfo.values}}</view>
+            <block wx:if="{{iItem.detail&&iItem.detail.length&&!ffPriceStyle}}">
+                <view class="gray flex-center-between flex-column" wx:for="{{iItem.detail}}" wx:for-index="dIndex" wx:for-item="dItem" wx:key="dIndex">
+                    <view class="ticket-detail-list gray flex-center-between">
+                        <view>{{dItem.title}}</view>
+                        <view>{{dItem.price==0?'免费':'¥'+dItem.price}}<text class="text-detail-count">×{{dItem.count}}</text>
+                        </view>
+                    </view>
+                    <view class="tf-deductInfo" wx:if="{{dItem.TFdeductInfo&&dItem.TFdeductInfo.deduction}}">
+                        <text>{{dItem.TFdeductInfo.labelPrefix}}¥{{dItem.TFdeductInfo.deduction*ffDiscountNum}}</text>
+                        <hxIcon bind:tap="checkTFdeductInfo" class="t-tip-icon deductInfo-icon" data-item="{{dItem.TFdeductInfo}}" name="information-line"></hxIcon>
+                    </view>
+                    <view class="tf-deductInfo" wx:elif="{{dItem.FFdeductInfo&&dItem.FFdeductInfo.deduction}}">
+                        <text>票价已含{{dItem.FFdeductInfo.labelPrefix}}¥{{dItem.FFdeductInfo.deduction*ffDiscountNum}}</text>
+                    </view>
+                </view>
+            </block>
+            <view class="ticket-grey" wx:if="{{iItem.fAdult&&iItem.routeType==='F'}}">*航司规定，已满12周岁乘客需按成人票价出行</view>
+        </block>
+        <block wx:elif="{{ffPriceStyle&&isOtherPrice||!ffPriceStyle}}">
+            <view class="ticket-detail-list flex-center-between" wx:if="{{iItem.routeType=='F'||iItem.price>0&&iItem.routeType!=='F'}}">
+                <view class="align-center">
+                    <hxIcon bind:tap="handleShelfChoose" class="t-checkbox-icon {{iItem.selected?'active':''}}" data-index="{{index}}" data-item="{{iItem}}" name="{{iItem.selected?'enjoy':'uncheck'}}" wx:if="{{iItem.isCanChoose}}"></hxIcon>
+                    <text class="reduce-text" wx:if="{{iItem.reduce}}">惠</text>
+                    <text>{{iItem.title}}</text>
+                    <hxIcon bind:tap="checkDescription" class="t-tip-icon" data-item="{{iItem.item}}" name="information-line" wx:if="{{iItem.isShowTip&&transferType!='FF'}}"></hxIcon>
+                    <text class="month-card-tag" wx:if="{{iItem.displayDeduct}}">{{iItem.displayDeduct}}</text>
+                </view>
+                <view class="ancillarie-price" wx:if="{{iItem.displayDeduct}}">
+                    <text class="a-price">¥{{iItem.realPrice}}{{iItem.count>0?'x'+iItem.count:''}}</text>
+                    <text class="a-price-hxj">¥{{iItem.price}}{{iItem.count>0?'x'+iItem.count:''}}</text>
+                </view>
+                <view class="amount" wx:elif="{{iItem.reduce}}">-¥{{iItem.price}}×{{iItem.count}}</view>
+                <view wx:else>¥{{iItem.price}}×{{iItem.count}}</view>
+            </view>
+            <view class="ticket-list sub-info-list flex-center-between" wx:if="{{iItem.subSkuInfos&&iItem.subSkuInfos.length}}" wx:for="{{iItem.subSkuInfos}}" wx:for-index="suIndex" wx:for-item="suItem" wx:key="suIndex">
+                <text class="reduce-text">含</text>
+                <view>{{suItem.outName}}</view>
+                <view class="t-line"></view>
+                <view>{{iItem.count}}份</view>
+            </view>
+        </block>
+    </block>
+</template>

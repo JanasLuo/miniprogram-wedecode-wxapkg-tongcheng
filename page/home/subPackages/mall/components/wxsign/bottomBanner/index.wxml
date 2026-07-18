@@ -1,0 +1,6 @@
+<view class="bottom-banner-container" wx:if="{{bBannerList.length>0}}">
+    <image class="bb-top-img" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/ac_top.png"></image>
+    <view class="bottom-banner">
+        <image bind:tap="bbannerJump" data-index="{{index}}" data-item="{{item}}" src="{{item.lightImgUrl}}" wx:if="{{item.lightImgUrl&&item.jumpUrl}}" wx:for="{{bBannerList}}" wx:key="index"></image>
+    </view>
+</view>

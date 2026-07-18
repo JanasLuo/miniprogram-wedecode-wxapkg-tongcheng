@@ -1,0 +1,15 @@
+<view class="waterfall-wrap">
+    <skeleton moduleName="waterfall" wx:if="{{loading&&!allList.length}}"></skeleton>
+    <view class="flex-box" wx:else>
+        <view class="list-v flex1" id="list-{{feedItem.type}}" wx:for="{{feedList}}" wx:for-index="feedIndex" wx:for-item="feedItem" wx:key="type">
+            <view class="list-item" wx:for="{{feedItem.list}}" wx:key="key">
+                <ad info="{{item}}" wx:if="{{item.productType=='ad'}}"></ad>
+                <note info="{{item}}" jumpQuery="{{jumpQuery}}" wx:elif="{{item.productType==186}}"></note>
+                <tourismLine info="{{item}}" jumpQuery="{{jumpQuery}}" locationCity="{{locationCity}}" wx:elif="{{item.productType==193}}"></tourismLine>
+                <customizer info="{{item}}" jumpQuery="{{jumpQuery}}" wx:elif="{{item.productType==195}}"></customizer>
+                <searchCard info="{{item}}" jumpQuery="{{jumpQuery}}" wx:elif="{{item.productType==200}}"></searchCard>
+                <privateBox info="{{item}}" privateStrategy="{{privateStrategy}}" wx:elif="{{item.productType==194}}"></privateBox>
+            </view>
+        </view>
+    </view>
+</view>

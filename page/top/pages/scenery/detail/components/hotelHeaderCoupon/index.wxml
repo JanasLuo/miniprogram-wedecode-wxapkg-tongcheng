@@ -1,0 +1,92 @@
+<view class="hotel-header-coupon" wx:if="{{couponInfo}}">
+    <view class="rights-scroll flex-center-start" wx:if="{{couponInfo.couponList&&couponInfo.couponList.length&&couponInfo.rights&&couponInfo.rights.length>3}}">
+        <template is="hotel_small_coupon" data="{{type:'small',item:couponInfo.couponList[0],couponInfo:couponInfo}}"></template>
+        <view class="more-rights-line"></view>
+        <view class="more-rights">
+            <template is="hotel_rights" data="{{rightsList:couponInfo.rights,couponInfo:couponInfo}}"></template>
+        </view>
+    </view>
+    <scroll-view scrollWithAnimation="{{true}}" scrollX="{{canScroll}}" wx:else>
+        <eventTrack trackData="{{[101092,couponInfo]}}">
+            <view class="coupon-scroll {{couponInfo.couponList&&couponInfo.couponList.length>3||couponInfo.rights&&couponInfo.rights.length>2?'flex-center-start':'between flex-center-between'}}">
+                <template is="only_hotel_rights" data="{{rightsList:couponInfo.rights,couponInfo:couponInfo,rightsLength:couponInfo.rights.length}}" wx:if="{{!(couponInfo.couponList&&couponInfo.couponList.length)&&couponInfo.rights&&couponInfo.rights.length>2}}"></template>
+                <block wx:elif="{{couponInfo.couponList&&couponInfo.couponList.length&&couponInfo.rights&&couponInfo.rights.length>2}}">
+                    <template is="hotel_small_coupon" data="{{type:'small',item:couponInfo.couponList[0],couponInfo:couponInfo}}"></template>
+                    <template is="hotel_rights" data="{{rightsList:couponInfo.rights,couponInfo:couponInfo}}"></template>
+                </block>
+                <block wx:elif="{{couponInfo.couponList&&couponInfo.couponList.length>2}}">
+                    <template is="hotel_small_coupon" data="{{type:couponInfo.couponList.length===3?'big':'middle',item:item,couponInfo:couponInfo}}" wx:for="{{couponInfo.couponList}}" wx:key="index"></template>
+                </block>
+                <block wx:elif="{{couponInfo.couponList&&couponInfo.couponList.length<3}}">
+                    <template is="hotel_big_coupon" data="{{type:couponInfo.couponList.length===1?'long':'short',item:item,countdownData:countdownData,couponInfo:couponInfo}}" wx:for="{{couponInfo.couponList}}" wx:key="index"></template>
+                </block>
+            </view>
+        </eventTrack>
+    </scroll-view>
+</view>
+<template name="hotel_small_coupon">
+    <view bind:tap="handleCouponClick" class="hotel-coupon-container flex-none {{type}}" data-track="{{couponInfo}}" data-url="{{item.url}}" mark:trackId="101093">
+        <view class="hotel-small-coupon flex-center-start flex-col">
+            <view class="coupon-price flex-baseline-center font-tc-currency">
+                <view class="pre">¥</view>
+                <view class="num">{{item.amount}}</view>
+            </view>
+            <view class="coupon-title ellipsis">{{item.couponNameV2}}</view>
+            <view class="coupon-to-use flex-center">去使用</view>
+        </view>
+        <view class="circle left"></view>
+        <view class="circle right"></view>
+    </view>
+</template>
+<template name="hotel_big_coupon">
+    <view bind:tap="handleCouponClick" class="hotel-big-container flex-none {{type}}" data-track="{{couponInfo}}" data-url="{{item.url}}" mark:trackId="101093">
+        <view class="hotel-big-coupon flex-center-start">
+            <view class="coupon-price flex-baseline-center font-tc-currency flex-none">
+                <view class="pre">¥</view>
+                <TextFit customClass="num" defaultFontSize="{{type==='short'?40:60}}" maxLength="{{5}}" text="{{item.amount}}"></TextFit>
+            </view>
+            <view class="coupon-info flex-1 {{type==='short'?'flex-start-center flex-col':'flex-center-between'}}">
+                <view class="coupon-info-content">
+                    <view class="coupon-title ellipsis">{{item.couponNameV2}}</view>
+                    <view class="countdown" wx:if="{{type==='long'}}">
+                        <block wx:if="{{countdownData}}">
+                            <text>{{countdownData.hh}}</text>
+                            <text>:</text>
+                            <text>{{countdownData.mm}}</text>
+                            <text>:</text>
+                            <text>{{countdownData.ss}}</text>
+                            <text>后过期</text>
+                        </block>
+                        <text wx:elif="{{item.timeDesc}}">{{item.timeDesc}}</text>
+                    </view>
+                </view>
+                <view class="coupon-to-use flex-center">去使用</view>
+            </view>
+        </view>
+        <view class="circle left"></view>
+        <view class="circle right"></view>
+        <view class="line"></view>
+    </view>
+</template>
+<template name="hotel_rights">
+    <view class="hotel-rights-container flex-center {{rightsList.length>3?'flex-none':'flex-1'}}">
+        <view bind:tap="handleCouponClick" class="right-item flex-center flex-col" data-track="{{couponInfo}}" data-url="{{rightsItem.jumpUrl}}" mark:trackId="101093" wx:for="{{rightsList}}" wx:for-item="rightsItem" wx:key="index">
+            <mpImage myClass="right-icon" src="{{rightsItem.icon}}"></mpImage>
+            <view class="right-info flex-center flex-col">
+                <text class="right-title">{{rightsItem.title}}</text>
+                <text class="right-sub-title">{{rightsItem.subTitle}}</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="only_hotel_rights">
+    <view class="hotel-rights-only flex-center-start">
+        <view bind:tap="handleCouponClick" class="right-item flex-center-start {{rightsLength>3?'more':''}}" data-track="{{couponInfo}}" data-url="{{rightsItem.jumpUrl}}" mark:trackId="101093" wx:for="{{rightsList}}" wx:for-item="rightsItem" wx:key="index">
+            <mpImage myClass="right-icon flex-none" src="{{rightsItem.icon}}"></mpImage>
+            <view class="right-info flex-center flex-col">
+                <text class="right-title">{{rightsItem.title}}</text>
+                <text class="right-sub-title">{{rightsItem.subTitle}}</text>
+            </view>
+        </view>
+    </view>
+</template>

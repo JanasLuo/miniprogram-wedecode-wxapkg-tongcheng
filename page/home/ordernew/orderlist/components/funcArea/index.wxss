@@ -1,0 +1,398 @@
+.flexDis {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between
+}
+
+.flexItem {
+    display: inline-block
+}
+
+.safeMargin {
+    margin-bottom: calc(env(safe-area-inset-bottom))
+}
+
+.entrance-warp {
+    background-color: #fff;
+    border: 1rpx #e4e4e4;
+    border-radius: 45px;
+    bottom: 130rpx;
+    box-shadow: 0 5px 12px 0 rgba(0,0,0,.25);
+    display: -webkit-flex;
+    height: 45px;
+    margin-left: 50%;
+    min-width: 235px;
+    position: fixed;
+    transform: translateX(-50%);
+    width: 55%;
+    z-index: 101
+}
+
+.entrance-left,.entrance-right {
+    align-items: center;
+    display: inline-block;
+    display: flex;
+    flex-direction: row;
+    font-size: 14px;
+    height: 45px;
+    justify-content: space-between;
+    line-height: 109rpx;
+    vertical-align: middle
+}
+
+.entrance-left {
+    color: #2fc546;
+    margin-left: 35rpx
+}
+
+.entrance-right {
+    margin-right: 45rpx
+}
+
+.sortDirect {
+    font-size: 12px;
+    margin-left: 10rpx
+}
+
+.ent-imgcon {
+    display: block;
+    margin-bottom: 1px
+}
+
+.redPoint {
+    position: relative
+}
+
+.redPoint::after {
+    background-color: red;
+    border-radius: 50%;
+    content: "";
+    height: 10px;
+    position: absolute;
+    right: -10px;
+    top: 10px;
+    width: 10px
+}
+
+.sort-icon {
+    display: block;
+    height: 35rpx;
+    margin: 0 5px;
+    transform: translateY(2rpx);
+    width: 35rpx;
+    z-index: 99
+}
+
+.sortBox,.sortBox-mask {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0
+}
+
+.sortBox {
+    position: fixed;
+    z-index: 109
+}
+
+.sortBox-mask {
+    background: rgba(0,0,0,.4);
+    height: 100%;
+    position: absolute;
+    width: 100%
+}
+
+.sortBox-main {
+    background: #fff;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    height: 115px;
+    left: 50%;
+    padding: 14px 19.5px;
+    position: absolute;
+    transform: translate(-50%);
+    width: 90%;
+    z-index: 112
+}
+
+.sortBox-body,.sortBox-header {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    vertical-align: top;
+    width: 100%
+}
+
+.sortBox-header {
+    line-height: 31rpx
+}
+
+.sortBox-page {
+    line-height: 41rpx;
+    margin-top: 10px
+}
+
+.sortBox-title {
+    color: #000;
+    display: block;
+    font-family: AlibabaPuHuiTiM;
+    font-size: 31rpx;
+    font-weight: 700;
+    margin-bottom: 30rpx;
+    text-align: left
+}
+
+.sqarea {
+    justify-content: space-between;
+    margin-bottom: 1px
+}
+
+.sortBox-header .shouqi,.sqarea {
+    align-items: center;
+    display: flex;
+    flex-direction: row
+}
+
+.sortBox-header .shouqi {
+    justify-content: flex-end;
+    padding-bottom: 10px;
+    width: 50%
+}
+
+.sqtxt {
+    color: #000;
+    font-family: AlibabaPuHuiTiR;
+    font-size: 14px;
+    margin-right: 5px
+}
+
+.arrow-down {
+    height: 6px;
+    width: 11px
+}
+
+.sort-radius {
+    align-items: center;
+    border-radius: 41px;
+    display: inline-block;
+    display: flex;
+    flex-direction: row;
+    height: 41px;
+    justify-content: flex-start;
+    width: calc((100% - 14.5px)/ 2)
+}
+
+.sort-radius .sort-icon {
+    margin-left: 20px;
+    margin-right: 11px
+}
+
+.sort-on {
+    background-color: #fff;
+    border: 1px solid #17be3e;
+    color: #17be3e
+}
+
+.sort-out {
+    background-color: #f0f4f8;
+    border: 0;
+    color: #000
+}
+
+.more-main {
+    background: #fff;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    height: 360px;
+    left: 50%;
+    padding: 14px 19.5px;
+    position: absolute;
+    transform: translate(-50%);
+    width: 93%;
+    z-index: 112
+}
+
+.scorllMore {
+    max-height: 300px;
+    min-height: 300px
+}
+
+.addDesktop {
+    height: 35px;
+    width: 100%
+}
+
+.addDesktop wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.heightFunc {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20rpx 0rpx;
+    width: 100%
+}
+
+.heightFunc,.heightItem {
+    align-items: center;
+    display: block;
+    display: flex;
+    flex-direction: row
+}
+
+.heightItem {
+    background-color: #f0f4f8;
+    border-radius: 8rpx;
+    height: 36px;
+    justify-content: flex-start;
+    margin: 10rpx 0;
+    width: calc(50% - 7.5px)
+}
+
+.heightItem .sort-icon {
+    margin-left: 20px
+}
+
+.heighttxt {
+    color: #333;
+    font: 700 14px PingFang-SC-Bold
+}
+
+.ul {
+    background: #fff
+}
+
+.li {
+    background-color: #f0f4f8;
+    border-radius: 15rpx;
+    display: -webkit-box;
+    height: 110rpx;
+    margin: 10rpx 0rpx
+}
+
+.filter-left {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start
+}
+
+.filter-icon {
+    height: 60rpx;
+    padding: 20rpx;
+    width: 60rpx
+}
+
+.filter-title {
+    color: #000;
+    font: 14px Arial;
+    font-weight: bolder
+}
+
+.filter-content {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font: 14px PingFang-SC-Medium;
+    height: 110rpx
+}
+
+.entery-tip-mask {
+    background: rgba(0,0,0,.7);
+    position: fixed;
+    z-index: 100
+}
+
+.entery-tip {
+    height: 300rpx;
+    margin-left: 50%;
+    position: absolute;
+    top: -320rpx;
+    transform: translateX(-50%);
+    width: 300rpx
+}
+
+@media screen and (min-width:767px) {
+    .entrance-warp {
+        border: 1px #e4e4e4;
+        bottom: 65px
+    }
+
+    .entrance-left,.entrance-right {
+        line-height: 54.5px
+    }
+
+    .entrance-left {
+        color: #2fc546;
+        margin-left: 17.5px
+    }
+
+    .entrance-right {
+        margin-right: 22.5px
+    }
+
+    .sortDirect {
+        margin-left: 5px
+    }
+
+    .sort-icon {
+        height: 17.5px;
+        transform: translateY(1px);
+        width: 17.5px
+    }
+
+    .sortBox-main {
+        border-radius: 15px
+    }
+
+    .sortBox-header {
+        line-height: 15.5px
+    }
+
+    .sortBox-page {
+        line-height: 20.5px
+    }
+
+    .sortBox-title {
+        font-size: 15.5px;
+        margin-bottom: 15px
+    }
+
+    .more-main {
+        border-radius: 15px
+    }
+
+    .heightFunc {
+        padding: 10px 0
+    }
+
+    .heightItem {
+        border-radius: 4px;
+        margin: 5px 0
+    }
+
+    .li {
+        border-radius: 7.5px;
+        height: 55px;
+        margin: 5px 0
+    }
+
+    .filter-icon {
+        height: 30px;
+        padding: 10px;
+        width: 30px
+    }
+
+    .filter-content {
+        height: 55px
+    }
+
+    .entery-tip {
+        height: 150px;
+        top: -160px;
+        width: 150px
+    }
+}

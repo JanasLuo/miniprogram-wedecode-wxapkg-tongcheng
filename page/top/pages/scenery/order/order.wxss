@@ -1,0 +1,148 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/safeArea.wxss";
+
+@import "../../../page/top/styles/font.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/navBar/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/antiTheftBrush/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/titleInfo/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/ticketInfo/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/policyInfo/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/daytripExplain/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/daytripExplainPop/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/touristsInfo/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/invoiceDes/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/submitBar/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/orderAttached/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/earlyBookTip/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/payMethodPop/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/promotions/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/winFreeOrder/index.wxss";
+
+@import "../../../page/top/pages/scenery/order/template/OutOfStockDaytripPop/index.wxss";
+
+.order-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh
+}
+
+.order-bg {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/new_head_bg@1x.png");
+    background-size: 100% 100%;
+    height: 350rpx;
+    position: fixed;
+    top: 0;
+    width: 750rpx;
+    z-index: -1
+}
+
+.order-scroll {
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+    overflow-y: auto
+}
+
+.order-scroll ::-webkit-scrollbar {
+    -webkit-appearance: none;
+    background: 0 0;
+    display: none;
+    height: 0!important;
+    width: 0!important
+}
+
+.o-box {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 0 15rpx
+}
+
+.line-clamp-1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.pd-20 {
+    padding-bottom: 20rpx
+}
+
+.pd-6 {
+    padding-bottom: 6rpx
+}
+
+.explain-bg {
+    display: block;
+    height: 352rpx;
+    margin: 16rpx 15rpx;
+    width: 720rpx
+}
+
+.shake-animation {
+    animation: shake 1.8s ease-out
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(0,0)
+    }
+
+    25% {
+        transform: translate(10px,0)
+    }
+
+    50% {
+        transform: translate(0,0)
+    }
+
+    75% {
+        transform: translate(10px,0)
+    }
+
+    100% {
+        transform: translate(0,0)
+    }
+}
+
+.slogon {
+    display: block;
+    width: 100%
+}
+
+.notice-btn-box {
+    color: #fff;
+    padding-top: 19rpx
+}
+
+.notice-btn,.notice-btn-box {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    width: 100%
+}
+
+.notice-btn {
+    background: linear-gradient(90deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 90rpx;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 80rpx;
+    margin: 0 20rpx
+}

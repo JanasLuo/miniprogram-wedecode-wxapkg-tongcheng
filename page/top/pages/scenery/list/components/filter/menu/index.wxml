@@ -1,0 +1,41 @@
+<import src="./page/top/pages/scenery/detail/components/recommendNearby/templates/showMore.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/filter/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/index.wxml"></import>
+<view class="filter-menu">
+    <view bind:tap="close" class="filter-menu-overlay"></view>
+    <view class="filter-menu-container">
+        <view class="filter-menu-content flex flex-col">
+            <view class="filter-menu-body flex flex-1">
+                <view class="flex flex-1 overflow-hidden" style="max-height: 52vh; min-height: {{type==='SORT'?'292rpx':'40vh'}}; height: {{menuHeight}}px">
+                    <template is="filter_menu_sidebar" data="{{list:sections,activeIndex:activeSectionIndex,hideBadge:type==='LOCATION_DISTANCE',someSelected:currentSelectItems.length>0}}" wx:if="{{sidebarVisible}}"></template>
+                    <scroll-view scrollY class="menu-right flex-1" enhanced="{{true}}" scrollIntoView="{{sectionScrollIntoView}}" scrollIntoViewOffset="-10" showScrollbar="{{false}}" type="list">
+                        <view class="menu-right-content">
+                            <block wx:if="{{type==='SORT'||type==='LOCATION_DISTANCE'}}">
+                                <filter-location wx:if="{{type==='LOCATION_DISTANCE'}}"></filter-location>
+                                <template is="filter_menu_single_option" data="{{list:item.children,sectionIndex:index,selectValue:type==='LOCATION_DISTANCE'&&!item.selected?'nearby_default':'',filterTitle:filterTitle,menuTitle:item.name}}" wx:if="{{index===activeSectionIndex}}" wx:for="{{sections}}" wx:key="type"></template>
+                            </block>
+                            <block wx:else>
+                                <view id="section_{{index}}" wx:for="{{sections}}" wx:key="type">
+                                    <select-multi _sectionIndex="{{index}}" allChecked="{{!!item.isAll&&currentSelectItems.length===0}}" bind:selectMultiItem="selectMultiItem" expandMax="{{sidebarVisible?6:8}}" filterTitle="{{filterTitle}}" section="{{item}}"></select-multi>
+                                </view>
+                            </block>
+                        </view>
+                    </scroll-view>
+                </view>
+            </view>
+            <view class="filter-menu-footer" wx:if="{{footerVisible}}">
+                <scroll-view scrollX class="filter-select-wrapper" enhanced="{{true}}" scrollIntoView="{{selectListScrollIntoView}}" showScrollbar="{{false}}" type="list" wx:if="{{type!=='LOCATION_DISTANCE'&&currentSelectItems.length>0}}">
+                    <view class="filter-select-list flex">
+                        <view bind:tap="removeSelectItem" class="filter-select-item" data-item="{{item}}" id="select_item_{{index}}" wx:for="{{currentSelectItems}}" wx:key="index">
+                            <template is="filter_tag" data="{{title:item.name,isTag:true,showRemove:true}}"></template>
+                        </view>
+                    </view>
+                </scroll-view>
+                <view class="footer-btn-wrapper flex-center-between">
+                    <view bind:tap="clear" class="footer-btn flex-center {{currentSelectItems.length===0&&'btn-disabled'}}">清空</view>
+                    <view bind:tap="confirm" class="footer-btn btn-confirm flex-center {{tmpTotal===0&&'btn-disabled'}}">查看结果({{tmpTotal}}个)</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>

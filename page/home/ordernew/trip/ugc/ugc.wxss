@@ -1,0 +1,58 @@
+.pB100 {
+    padding-bottom: 100rpx
+}
+
+.ugc_bg {
+    background-image: url("https://file.40017.cn/travelassistant/static/miniProgram/ugc_choose-to-shoot_bg.jpg?v=2");
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 100%
+}
+
+.ugc-choose_box {
+    align-items: center;
+    display: flex;
+    flex-direction: column-reverse;
+    flex-wrap: wrap;
+    height: 100%
+}
+
+.ugc-tit {
+    color: #444;
+    font-size: 70rpx;
+    font-weight: 700;
+    text-align: center
+}
+
+.choose_box {
+    display: flex;
+    justify-content: center;
+    margin: 85rpx 0 267rpx
+}
+
+.choose_box wx-text {
+    display: block;
+    text-align: center
+}
+
+.choose_photo,.choose_video {
+    position: relative
+}
+
+.choose_photo wx-image,.choose_video wx-image {
+    display: block;
+    height: 148rpx;
+    margin: 0 auto;
+    width: 148rpx
+}
+
+.choose_name {
+    color: #333;
+    font-size: 32rpx;
+    margin: 30rpx 0 16rpx
+}
+
+.choose_info {
+    color: #666;
+    font-size: 24rpx
+}

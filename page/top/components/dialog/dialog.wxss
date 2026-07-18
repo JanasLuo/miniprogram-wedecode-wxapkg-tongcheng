@@ -1,0 +1,60 @@
+.dialog-bg {
+    align-items: center;
+    background: #fff;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    left: 50%;
+    max-height: 600rpx;
+    min-height: 354rpx;
+    padding: 30rpx;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 620rpx
+}
+
+.dialog-bg .dialog-title {
+    color: #111;
+    flex: none;
+    font-size: 36rpx;
+    font-weight: 500;
+    line-height: 45rpx;
+    margin: 10rpx auto 30rpx;
+    text-align: center
+}
+
+.dialog-bg .dialog-content {
+    color: #666;
+    flex: 1;
+    font-size: 30rpx;
+    line-height: 40rpx;
+    text-align: center
+}
+
+.dialog-bg .dialog-footer {
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    width: 100%
+}
+
+.dialog-bg .dialog-footer-btn {
+    background: linear-gradient(270deg,#ff5526,#ff8133),#03c27f;
+    border-radius: 44rpx;
+    color: #fff;
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    width: 272rpx
+}
+
+.dialog-bg .cancel-btn {
+    background: #fff;
+    border: 2rpx solid #d8d8d8;
+    color: #666;
+    width: 268rpx
+}

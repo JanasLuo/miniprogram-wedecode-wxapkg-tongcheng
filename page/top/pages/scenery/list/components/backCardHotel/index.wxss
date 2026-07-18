@@ -1,0 +1,138 @@
+@import "../../../../../page/top/styles/font.wxss";
+
+.hotel-container {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/list/recommend_hotel_bg.png") no-repeat 50%/100%;
+    height: 238rpx;
+    margin: 0 20rpx;
+    width: 710rpx
+}
+
+.hotel-title-content {
+    align-items: baseline;
+    box-sizing: border-box;
+    display: flex;
+    overflow: hidden;
+    padding: 31rpx 20rpx 0 16rpx
+}
+
+.recommend-text {
+    color: #111;
+    flex-shrink: 0;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.title-flex {
+    align-items: baseline;
+    color: #444;
+    display: flex;
+    flex: 1;
+    font-size: 24rpx;
+    margin-left: 9rpx;
+    overflow: hidden
+}
+
+.side-text {
+    flex-shrink: 0
+}
+
+.title-text {
+    flex-shrink: 1;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.hotel-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 10rpx 16rpx 0;
+    width: 678rpx
+}
+
+.hotel-item {
+    background: #fff;
+    border-radius: 14rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 136rpx;
+    padding: 10rpx 10rpx 0;
+    width: 334rpx
+}
+
+.hotel-img {
+    border-radius: 10rpx;
+    flex-shrink: 0;
+    height: 112rpx;
+    margin-top: 2rpx;
+    width: 90rpx
+}
+
+.hotel-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-left: 8rpx;
+    overflow: hidden
+}
+
+.hotel-name {
+    color: #111;
+    display: block;
+    font-size: 26rpx;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.hotel-distance {
+    align-items: center;
+    display: flex;
+    height: 24rpx
+}
+
+.distance-icon {
+    flex-shrink: 0;
+    height: 21rpx;
+    width: 20rpx
+}
+
+.distance-text {
+    color: #444;
+    font-size: 22rpx;
+    margin-left: 8rpx;
+    margin-top: 4rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.hotel-price {
+    align-items: baseline;
+    color: #ff421c;
+    display: flex;
+    height: 46rpx;
+    margin-top: 4rpx
+}
+
+.text-yang {
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.text-price {
+    font-size: 36rpx;
+    font-weight: 500
+}
+
+.text-qi {
+    font-size: 22rpx;
+    transform: translateY(-2rpx)
+}

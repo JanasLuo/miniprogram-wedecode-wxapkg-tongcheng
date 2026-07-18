@@ -1,0 +1,28 @@
+<view class="phonetic-pop-wrap">
+    <actionsheet bind:close="close" class="phonetic-pop" show="{{showPhoneticPop}}" title="{{title}}" zIndex="{{25000}}">
+        <view>
+            <view class="compound" wx:if="{{phoneticPopType=='compound'}}">
+                <view bindtap="selectCompound" class="row" data-index="{{index}}" wx:for="{{compoundObj.list}}" wx:key="index">
+                    <view class="word">{{item.name}}</view>
+                    <view class="spell">{{item.value}}</view>
+                    <view class="icon {{compoundObj.selected==index?'checked':'unchecked'}}"></view>
+                </view>
+            </view>
+            <view class="polyphone" wx:else>
+                <view class="row" wx:for="{{polyphoneList}}" wx:key="index">
+                    <view class="word">
+                        <text class="text">{{item.list[0].name}}</text>
+                    </view>
+                    <view class="spells">
+                        <view bindtap="selectPolyphone" class="spell" data-index1="{{index}}" data-index2="{{index2}}" wx:for="{{item.list}}" wx:for-index="index2" wx:for-item="item2" wx:key="index2">{{item2.value}}<iconx class="iconx {{item.selected==index2?'checked':'uncheck'}}" extendStyle="font-size: 40rpx;{{item.selected==index2?'color: #06C584;':'color: #B2B2B2;'}}" name="{{item.selected==index2?'checked':'uncheck'}}"></iconx>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="edit" class="edit">
+                <iconx class="iconx edit-line" extendStyle="color: #06C584;font-size: 30rpx;" name="edit-line"></iconx>
+                <view class="text">手动填写</view>
+            </view>
+        </view>
+    </actionsheet>
+</view>

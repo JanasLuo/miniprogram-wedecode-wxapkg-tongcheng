@@ -1,0 +1,660 @@
+.rev-box {
+    background-color: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 16rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.rev-scroll-radius {
+    padding: 16rpx 16rpx 0
+}
+
+.rev-emergecy-box {
+    background-color: #fff;
+    position: relative;
+    width: 100%
+}
+
+.rev-scroll-container {
+    background: #fafafa;
+    border-radius: 16rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.rev-backimg-box {
+    background-color: #fff;
+    border-radius: 20rpx 20rpx 0 0;
+    width: 100%
+}
+
+.rev-emergency-title {
+    font-size: 28rpx;
+    font-weight: 700;
+    padding-bottom: 17rpx
+}
+
+.rev-emergency-info {
+    border-radius: 20rpx;
+    padding: 34rpx 32rpx 32rpx;
+    position: absolute;
+    top: 0
+}
+
+.rev-emergency-bg {
+    height: 108rpx;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.rev-emergency-tip-icon {
+    height: 32rpx;
+    margin-right: 12rpx;
+    width: 32rpx
+}
+
+.rev-emergency-tip {
+    color: #666;
+    font-size: 22rpx;
+    line-height: 40rpx;
+    padding-left: 18rpx;
+    position: relative
+}
+
+.rev-emergency-tip wx-text {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 36rpx
+}
+
+.rev-emergency-tip-dot {
+    height: 6rpx!important;
+    left: 0;
+    position: absolute;
+    top: 17rpx;
+    width: 6rpx!important
+}
+
+.rev-emergecy-bg wx-image {
+    height: 108rpx;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.rev-jingji-bg {
+    background: url(https://file.40017.cn/trainwechat/image/assets/rev_jjing_piao.png) #fff;
+    background-repeat: no-repeat;
+    background-size: 100%
+}
+
+.rev-backimg-bg {
+    height: 108rpx;
+    padding-bottom: 16rpx;
+    width: 100%
+}
+
+.rev-stop-sale-bg {
+    background: url(https://file.40017.cn/trainwechat/miniapp/banner-tingshou-icon.png) #fff;
+    background-repeat: no-repeat;
+    background-size: 100%
+}
+
+.rev-pre-rob-bg {
+    background: url(https://file.40017.cn/trainwechat/icon/img_yuyue.png) #fff;
+    background-repeat: no-repeat;
+    background-size: 100%
+}
+
+.rev-duo-mai-bg {
+    background: url(https://file.40017.cn/trainwechat/icon/img_duomai.png) #fff;
+    background-repeat: no-repeat;
+    background-size: 100%
+}
+
+.rev-seats-top-title {
+    border-radius: 30rpx 30rpx 0 0;
+    padding: 30rpx 32rpx 16rpx
+}
+
+.rev-grab-bg {
+    background: url(https://file.40017.cn/trainwechat/miniapp/banner-grab-icon.png) #fff;
+    background-repeat: no-repeat;
+    background-size: 100%
+}
+
+.rev-pre-rob-title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 4rpx
+}
+
+.rev-pre-rob-desc {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1
+}
+
+::-webkit-scrollbar {
+    color: transparent;
+    height: 0;
+    width: 0
+}
+
+.rev-choose-tip-box {
+    padding: 0 16rpx
+}
+
+.rev-flex-view {
+    position: relative
+}
+
+.rev-text-content {
+    border-right: 1rpx solid #fafafa;
+    width: 100%
+}
+
+.border-box {
+    border-right: 1rpx solid #eee
+}
+
+.text-name {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap
+}
+
+.text-seatName {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.text-common {
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-align: center
+}
+
+.rev-flex-view {
+    box-sizing: border-box;
+    text-align: center;
+    width: 100%
+}
+
+.rev-flex-cover {
+    border: 1rpx solid #fafafa;
+    border-radius: 16rpx;
+    height: 150rpx;
+    width: 100%
+}
+
+.show-border {
+    background-color: #f6fffc!important
+}
+
+.rev-change-tick {
+    background-image: url(https://file.40017.cn/trainwechat/icon_tick.png);
+    background-position: bottom -1px right -1px;
+    background-repeat: no-repeat;
+    background-size: 32rpx;
+    border: 2rpx solid #00c777;
+    border-radius: 16rpx;
+    height: 150rpx;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 22
+}
+
+.rev-flex-content {
+    align-items: center;
+    height: 150rpx;
+    justify-content: center;
+    min-width: 154rpx;
+    width: 100%
+}
+
+.rev-flex-content .text-frame {
+    border: thin solid #00c777;
+    border-radius: 4rpx;
+    color: #00c777;
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    margin-left: 4rpx;
+    padding: 2rpx
+}
+
+.text-padding {
+    margin: 0 4rpx
+}
+
+.special-padding {
+    padding: 0 24rpx
+}
+
+.rev-san-icon-wrap {
+    display: inline-block;
+    height: 32rpx;
+    width: 32rpx
+}
+
+.rev-san-icon {
+    border: 8rpx solid transparent;
+    border-top-color: #666;
+    display: inline-block;
+    height: 0;
+    line-height: 22rpx;
+    margin: 5rpx 0 0;
+    vertical-align: middle;
+    width: 0
+}
+
+.new-rev-san-icon-color {
+    border-top-color: #999
+}
+
+.change-icon {
+    bottom: -4rpx;
+    height: 28rpx;
+    position: absolute;
+    right: -1rpx;
+    vertical-align: middle;
+    width: 28rpx;
+    z-index: 2
+}
+
+.rev-change {
+    height: 30rpx;
+    padding: 0 8rpx;
+    vertical-align: middle;
+    width: 54rpx
+}
+
+.rev-normal-box {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 126rpx;
+    justify-content: center
+}
+
+.rev-normal-box-color {
+    border-bottom: 1rpx solid #eee;
+    border-top: 1rpx solid #eee
+}
+
+.rev-tag-red {
+    color: #ff7864
+}
+
+.rev-normal-view {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    width: 100%
+}
+
+.rev-img wx-image {
+    height: 44rpx;
+    vertical-align: middle;
+    width: 44rpx
+}
+
+.rev-img {
+    display: inline-block;
+    height: 60rpx;
+    width: 60rpx
+}
+
+.rev-left {
+    align-items: center;
+    display: flex
+}
+
+.rev-right {
+    background: #00c777;
+    border-radius: 30rpx;
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 600;
+    height: 60rpx;
+    letter-spacing: 0;
+    line-height: 60rpx;
+    text-align: center;
+    width: 120rpx
+}
+
+.rev-left-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 24rpx
+}
+
+.rev-left-text wx-view:nth-child(1) {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 28rpx;
+    margin-bottom: 12rpx
+}
+
+.rev-left-text wx-view:nth-child(2) {
+    color: #999;
+    font-size: 22rpx;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 22rpx
+}
+
+.rev-right-disabled {
+    background-color: #ccc!important
+}
+
+.rev-right-qiangpiao {
+    background-color: #ff7864!important
+}
+
+.rev-text-line {
+    padding: 0 16rpx;
+    width: 100%
+}
+
+.rev-text-line>wx-view {
+    height: 0!important;
+    width: 100%
+}
+
+.rev-text-line>wx-view::before {
+    border-color: rgba(0,0,0,.06)
+}
+
+.rev-text-line:last-child>wx-view {
+    border-bottom: 0rpx;
+    visibility: hidden
+}
+
+.thin-border-top:before {
+    height: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    width: 100%
+}
+
+.rev-recommend-sleep {
+    background-image: linear-gradient(0deg,hsla(0,0%,100%,0),rgba(13,214,108,.06));
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    height: 180rpx;
+    margin-top: 16rpx;
+    padding: 4rpx;
+    position: relative
+}
+
+.rev-recommend-container {
+    background-color: #fff;
+    border-radius: 20rpx
+}
+
+.rev-recommend-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 28rpx
+}
+
+.rev-common-text-style {
+    color: #333;
+    letter-spacing: 0
+}
+
+.rev-recommend-content {
+    display: flex;
+    font-size: 30rpx!important;
+    font-weight: 400;
+    justify-content: space-between;
+    line-height: 30rpx!important;
+    margin-bottom: 16rpx
+}
+
+.rev-recommend-content wx-view:nth-child(2) {
+    font-size: 28rpx
+}
+
+.rev-recommend-content wx-view:nth-child(3) {
+    font-size: 26rpx
+}
+
+.rev-recommend-price-box {
+    margin: 0 54rpx 0 70rpx
+}
+
+.rev-recommend-desc {
+    color: #999;
+    font-size: 24rpx!important;
+    line-height: 24rpx!important
+}
+
+.rev-recommend-left {
+    padding: 0
+}
+
+.rev-recommend-title {
+    align-items: center;
+    background-image: linear-gradient(71deg,#e9fbf2 61%,rgba(236,252,244,0));
+    border-top-left-radius: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin-bottom: 24rpx;
+    padding-left: 20rpx;
+    width: 389rpx
+}
+
+.rev-recommend-order-title {
+    color: #00c777;
+    font-family: FZZCHJW--GB1-0;
+    font-size: 24rpx;
+    font-weight: 600;
+    letter-spacing: 0
+}
+
+.rev-recommend-order-desc {
+    color: #00c777;
+    font-size: 22rpx;
+    font-weight: 400;
+    letter-spacing: 0
+}
+
+.rev-recommend-scope {
+    background-color: #00c777;
+    height: 22rpx;
+    line-height: 22rpx;
+    margin: 0 16rpx;
+    opacity: .2;
+    width: 1rpx
+}
+
+.rev-recommend-person {
+    color: #999;
+    font-size: 20rpx;
+    font-weight: 400;
+    letter-spacing: 0
+}
+
+.rev-gree-clr {
+    color: #00c777;
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.rev-recommend-bg {
+    height: 62rpx;
+    position: absolute;
+    right: 43rpx;
+    top: 6rpx;
+    width: 96rpx
+}
+
+.rmb-char {
+    font-size: 18rpx
+}
+
+.rev-choose-tip-box .thin-border-bottom:last-child:before {
+    border-bottom-width: 0!important
+}
+
+.rev-same-train-text {
+    color: #333
+}
+
+.rev-box-ab {
+    margin-bottom: 16rpx
+}
+
+.rev-cust-box {
+    height: auto;
+    padding: 32rpx 0
+}
+
+.rich-inline {
+    display: inline-block
+}
+
+.rev-cust-box .new-rev-left-text .rev-left-zan {
+    display: inline-block;
+    height: 30rpx;
+    margin: 0 0 0 12rpx;
+    vertical-align: top;
+    width: 76rpx
+}
+
+.tag-list {
+    background: url(https://file.40017.cn/trainwechat/miniapp/deatil_tags_bg.png) no-repeat 0 0;
+    background-size: 100% 100%;
+    color: #333;
+    font-size: 22rpx;
+    height: 65rpx;
+    line-height: 75rpx;
+    margin-top: 4rpx;
+    padding: 0 60rpx 0 16rpx;
+    position: relative
+}
+
+.tag-list::before {
+    background: #fff;
+    bottom: -22rpx;
+    content: "";
+    height: 20rpx;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    z-index: 30
+}
+
+.tag-list .new-right-arrow {
+    bottom: 18rpx;
+    position: absolute;
+    right: 16rpx;
+    z-index: 20
+}
+
+.tag-list-text {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 32rpx;
+    white-space: nowrap
+}
+
+.tag-list-item {
+    height: 56rpx;
+    padding: 0 12rpx 0 32rpx;
+    position: relative
+}
+
+.tag-list-item:last-child {
+    padding-right: 0
+}
+
+.tag-list-item::before {
+    background: url(https://file.40017.cn/trainwechat/miniapp/tip-select-icon.png) no-repeat 0 0;
+    background-size: 100%;
+    content: "";
+    height: 24rpx;
+    left: 4rpx;
+    position: absolute;
+    top: 24rpx;
+    width: 24rpx
+}
+
+.tag-list.grab-box {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/detail/grab-tip-box.png)
+}
+
+.tag-list.grab-box .tag-list-item::before {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/detail/grab-gou.png)
+}
+
+.train-with-hotel {
+    align-items: center;
+    background: linear-gradient(270deg,#fffefc,#fff6ec);
+    display: flex;
+    padding: 22rpx 24rpx 20rpx
+}
+
+.train-with-hotel .title {
+    color: #98703f;
+    font-size: 26rpx;
+    font-weight: 700;
+    line-height: 26rpx
+}
+
+.train-with-hotel .dot {
+    background: #bc9668;
+    height: 4rpx;
+    margin: 0 12rpx;
+    width: 4rpx
+}
+
+.train-with-hotel .content {
+    color: #98703f;
+    flex: 1;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.rev-grey {
+    color: #999!important
+}
+
+.tag-bg-cover {
+    background: url(https://file.40017.cn/trainwechat/miniapp/tag_shadow_bg.png) no-repeat 0 0;
+    background-size: 100%;
+    height: 42rpx;
+    position: absolute;
+    right: 16rpx;
+    top: 16rpx;
+    width: 64rpx
+}

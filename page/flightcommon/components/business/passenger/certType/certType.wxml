@@ -1,0 +1,13 @@
+<view class="ct-wrap">
+    <actionsheet bindclose="toggleSheet" show="{{show}}" title="{{title}}" zIndex="{{zIndex}}">
+        <view class="ct-sheet">
+            <view class="ct-ul" wx:if="{{certList&&certList.length}}">
+                <view bindtap="checkedCertType" class="ct-item" data-cert-active-time="{{item.certActiveTime}}" data-cert-no="{{item.certNo}}" data-index="{{i}}" data-name="{{item.name}}" data-recommend="{{item.recommend}}" data-type="{{item.certType}}" wx:for="{{certList}}" wx:for-index="i" wx:key="{{i}}">
+                    <view class="name">{{item.name}}</view>
+                    <view class="cert-no">{{item.certNo}}</view>
+                    <view class="raido {{item.checked?'checked':''}}"></view>
+                </view>
+            </view>
+        </view>
+    </actionsheet>
+</view>

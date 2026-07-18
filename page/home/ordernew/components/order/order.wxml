@@ -1,0 +1,68 @@
+<opensetting bindmyevent="myEventListener" id="setting-id" showsetting="{{showSetting}}"></opensetting>
+<author id="__PrivacyAuthorization"></author>
+<tabbar current="2" id="tabBar" style="position:fixed;bottom:0;width:100%;left:0;right:0;z-index:1000" wx:if="{{!hideTabbar}}"></tabbar>
+<navbar background="{{newAB?'#eceef0':'#fff'}}" bind:navigateback="backminiapp" customBack="{{true}}" customTitle="{{true}}" id="navbar" isShowBack="{{showFromOtherApp}}" path="{{navPath}}" showHome="{{false}}" title="{{newAB?'':'订单'}}">
+    <view class="nav-title" slot="navtitle" wx:if="{{!newAB}}">
+        <view bindtap="goSearch" class="nav-search" wx:if="{{!hideTabbar&&!showFromOtherApp}}"></view>
+        <view>订单</view>
+    </view>
+    <view bindtap="onNavFloatClose" class="nav-wrap" slot="navtitle" wx:else>
+        <view class="nav-tabs">
+            <view bindtap="setTabIndex" class="nav-tab nav-item1 {{currentTab===1&&'active'}}" data-tabindex="{{1}}">待出行</view>
+            <view bindtap="setTabIndex" class="nav-tab nav-item2 {{currentTab===2&&'active'}}" data-tabindex="{{2}}">订单</view>
+            <view bindtap="setTabIndex" class="nav-tab nav-item3 {{currentTab===3&&'active'}} {{newsRed?'reddot':''}}" data-tabindex="{{3}}">消息</view>
+            <view class="nav-line new-nav-line line-select-{{currentTab}}" wx:if="{{currentTab==1||currentTab==2||currentTab==3}}"></view>
+        </view>
+        <image catchtap="goSearch" class="nav-more" src="https://pic5.40017.cn/i/ori/1pfT0HjN98A.png" wx:if="{{currentTab==2}}"></image>
+        <image catchtap="onShowNavMore" class="nav-more" src="{{currentTab==1&&navToolsOutAB==='A'?'https://pic5.40017.cn/i/ori/1IXOYhguTSw.png':'https://pic5.40017.cn/i/ori/1pfSYnFllUk.png'}}" wx:else></image>
+    </view>
+</navbar>
+<view bindtouchend="pagetouchover" bindtouchmove="homeTounchMove" class="mytrip {{memberDayShow?'memberDayShow':''}} {{currentTab==2?'no-bottom':''}}" style="{{currentTab==2?'min-height:'+orderListHeight+'px':''}}">
+    <view class="triptab" style="{{showNavBar&&'top:'+headerTop+'px;'}}" wx:if="{{!newAB}}">
+        <view bindtap="setTabIndex" class="tabitem trip {{currentTab===1&&'active'}}" data-tabindex="{{1}}">待出行订单</view>
+        <view bindtap="setTabIndex" class="tabitem orderservice {{currentTab===2&&'active'}}" data-tabindex="{{2}}">全部订单</view>
+        <view class="bottom-line {{currentTab===1&&'line-left'}} {{currentTab===2&&'line-right'}}" wx:if="{{currentTab==1||currentTab==2}}"></view>
+    </view>
+    <view class="tabpanel tabpanel-trip {{newAB&&'tp-top'}} {{currentTab!==1&&'hide'}}">
+        <comp-trip bind:afterquerytrip="afterquerytrip" currentTab="{{currentTab}}" id="tripcomp" initype="{{initype}}" pageIsShow="{{pageIsShow}}"></comp-trip>
+    </view>
+    <view class="tabpanel tabpanel-service {{newAB&&'tp-top'}} {{currentTab!==2&&'hide'}}" style="height:{{orderListHeight+'px'}}">
+        <tab-order-list currentTab="{{currentTab}}" id="servicecomp" tabBarHeight="{{tabBarHeight}}"></tab-order-list>
+    </view>
+    <view class="tabpanel tabpanel-service {{newAB&&'tp-top'}} {{currentTab!==3&&'hide'}}" wx:if="{{newAB}}">
+        <comp-message bind:refresh="getNewsData" currentTab="{{currentTab}}" from="order" id="messagecomp" pageIsShow="{{pageIsShow}}"></comp-message>
+    </view>
+</view>
+<comp-msg-subscribe from="order" id="msgSubscribeComp" wx:if="{{currentTab===3&&showSubscribe}}"></comp-msg-subscribe>
+<view catchtouchmove="return;" class="dlg-mask" wx:if="{{showPhone}}">
+    <view class="dlg">
+        <view class="dlg-title">账号安全提醒</view>
+        <view class="dlg-desc">
+            <text>您账号绑定的手机号是{{mobile}}</text>
+            <text>请确认是否正常使用</text>
+            <text>以免影响您的账号安全</text>
+        </view>
+        <view class="dlg-btns">
+            <button catchtap="unbindPh" class="dlg-btn dlg-left">不使用，直接解绑</button>
+            <button catchtap="onConfirm" class="dlg-btn dlg-right">正常使用中</button>
+        </view>
+    </view>
+</view>
+<view catchtap="onNavFloatClose" catchtouchmove="onNavFloatClose" class="nav-float-mask" wx:if="{{showNavMore}}">
+    <view class="nav-pop" style="top: {{topNavHeight}}px">
+        <view catchtap="catchClick" class="nav-it" wx:if="{{currentTab===1&&navToolsOutAB==='A'}}">
+            <view class="flc">
+                <image class="nav-it-icon" src="https://pic5.40017.cn/i/ori/1INUWmVP5Sw.png"></image>
+                <text>导入12306订单</text>
+            </view>
+            <image catchtap="onUpdate12306" class="nav-it-icon nav-it-refsh" src="https://pic5.40017.cn/i/ori/1INUWMnbTaw.png" wx:if="{{isOpen12306}}"></image>
+            <switch bindchange="onSwitch12306" checked="{{isOpen12306}}" class="nav-it-swch" color="#47D470"></switch>
+        </view>
+        <view catchtap="goSearch" class="nav-it">
+            <image class="nav-it-icon" src="https://pic5.40017.cn/i/ori/1pfT0HjN98A.png"></image>搜索订单</view>
+        <view catchtap="goFootprint" class="nav-it" wx:if="{{currentTab===1}}">
+            <image class="nav-it-icon" src="https://pic5.40017.cn/i/ori/1pfSQEvSAKc.png"></image>足迹地图</view>
+        <view catchtap="goTripPlan" class="nav-it" data-from="nav" wx:if="{{currentTab===1&&isTripPlan}}">
+            <image class="nav-it-icon" src="https://pic5.40017.cn/i/ori/1wfkF9P8r6g.png"></image>我的行程</view>
+    </view>
+</view>

@@ -1,0 +1,205 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+.text-align-l {
+    text-align: left
+}
+
+.voucherT-head {
+    background: #f1f4f9;
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600;
+    padding: 50rpx 0;
+    text-align: center
+}
+
+.voucherT-page {
+    background: #f1f4f9;
+    padding: 0 20rpx 60rpx
+}
+
+.t-notUsedVoucher {
+    background: #fff;
+    border-radius: 20rpx;
+    height: 100rpx;
+    line-height: 100rpx;
+    padding: 0 32rpx;
+    text-align: center
+}
+
+.u-voucherT {
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: block;
+    margin: 20rpx 0;
+    position: relative
+}
+
+.u-voucherT.with-exec {
+    padding-bottom: 80rpx
+}
+
+.u-voucherT.with-exec wx-radio {
+    display: none
+}
+
+.u-voucherT-top {
+    box-sizing: initial;
+    height: 74rpx;
+    padding: 36rpx 0;
+    position: relative;
+    z-index: 2
+}
+
+.voucherT-price {
+    color: #ff7864;
+    font-size: 30rpx;
+    position: relative;
+    text-align: center;
+    width: 160rpx;
+    z-index: 2
+}
+
+.voucherT-price wx-text {
+    font-size: 68rpx;
+    font-weight: 600
+}
+
+.voucherT-detail {
+    align-items: center;
+    border-left: 1px solid #f0f0f0;
+    padding: 0 32rpx
+}
+
+.voucherT-detail .fs-36 {
+    font-weight: 600
+}
+
+.voucherT-info {
+    background: #fff;
+    border-radius: 0 0 20rpx 20rpx;
+    border-top: 1rpx dashed #f0f0f0;
+    color: #999;
+    font-size: 24rpx;
+    padding: 26rpx 34rpx 30rpx 32rpx;
+    position: relative;
+    z-index: 2
+}
+
+.voucherT-info::after,.voucherT-info::before {
+    background: #f1f4f9;
+    border-radius: 50%;
+    content: "";
+    height: 30rpx;
+    position: absolute;
+    width: 30rpx;
+    z-index: 1
+}
+
+.voucherT-info::after {
+    left: -14rpx;
+    top: -15rpx
+}
+
+.voucherT-info::before {
+    right: -14rpx;
+    top: -15rpx
+}
+
+.voucherT-disabled wx-text,.voucherT-disabled wx-view {
+    color: #999!important
+}
+
+.u-no-coupon-t {
+    background: #f1f4f9;
+    text-align: center
+}
+
+.u-no-coupon-t wx-image {
+    height: 288rpx;
+    width: 480rpx
+}
+
+.no-coupon-info {
+    color: #999;
+    font-size: 26rpx;
+    padding-bottom: 180rpx
+}
+
+.no-coupon-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin: 16rpx 0 24rpx
+}
+
+.voucher-btn-container {
+    padding: 20rpx
+}
+
+.voucher-btn {
+    background-color: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 90rpx
+}
+
+.exec {
+    background: radial-gradient(171% 141% at 0 0,#fff4ec 0,#ffe5dd 100%);
+    border: 1rpx solid rgba(210,34,0,.12);
+    border-radius: 16rpx;
+    bottom: 0;
+    box-shadow: inset 1rpx 1rpx 12rpx 0rpx hsla(0,0%,100%,.5);
+    left: 0;
+    padding: 70rpx 34rpx 20rpx 24rpx;
+    position: absolute;
+    right: 0
+}
+
+.exec-box {
+    height: 40rpx;
+    justify-content: space-between
+}
+
+.exec-box,.exec-content {
+    align-items: center;
+    display: flex
+}
+
+.exec-content {
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 24rpx
+}
+
+.exec-content>wx-text {
+    color: #666!important
+}
+
+.exec-content wx-text.highlight {
+    color: #ff6a39!important
+}
+
+.exec-btn {
+    background: linear-gradient(285deg,#ff6a39,#ff3939 105%);
+    border-radius: 21rpx;
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 24rpx;
+    padding: 8rpx 26rpx 8rpx 16rpx;
+    position: relative;
+    text-align: right
+}
+
+.exec-btn>wx-text {
+    color: #fff!important
+}
+
+.discount_btn_img {
+    bottom: 0rpx;
+    height: 33rpx;
+    position: absolute;
+    width: 34rpx
+}

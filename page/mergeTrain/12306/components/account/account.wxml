@@ -1,0 +1,25 @@
+<view class="history-list">
+    <view class="thin-border-bottom" wx:for="{{history}}" wx:key="{{index}}">
+        <view class="contact-item flex-box v-flex-center {{item.cur&&'acc-history-item-cur'}} {{item.cur&&selected&&'acc-history-item-color'}} {{item.isdeleted&&'move-item'}}">
+            <view class="delete-icon" wx:if="{{!item.cur&&selected}}">
+                <view catchtap="showRemove" class="remove-icon new-remove-icon {{item.isdeleted&&'move-icon'}}" data-dindex="{{index}}" data-item="{{item}}"></view>
+            </view>
+            <view catchtap="toggleAccount" class="p-item {{item.cur&&'p-name-padding'}}" data-info="{{item}}">
+                <view class="{{item.cur&&selected&&'p-name'}} {{item.cur&&'acc-user-name-cur'}} new-ui-p-name">
+                    <text class="{{item.cur&&'text-bold'}}">{{item.userName}}</text>
+                    <text wx:if="{{item.cur}}">(当前已登录)</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view bindtap="addAccount" class="add-user flex-box v-flex-center">
+        <view class="add-user-icon" wx:if="{{!selected}}"></view>
+        <text wx:if="{{!selected}}">添加新账号</text>
+    </view>
+    <view class="delete-user flex-box v-flex-center">
+        <view wx:if="{{!showHistoryBottom&&history.length>1||showHistoryBottom}}">
+            <text bindtap="deleteAccount" wx:if="{{!selected}}">删除历史账号</text>
+            <text bindtap="quxiao" wx:else>取消</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,26 @@
+.custom-input {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.input {
+    flex: 1;
+    height: 28rpx
+}
+
+.my-placeholder {
+    color: #999
+}
+
+.closeBtn {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    width: 45rpx
+}
+
+.clear-icon {
+    height: 32rpx;
+    width: 32rpx
+}

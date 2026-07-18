@@ -1,0 +1,341 @@
+.page {
+    background: #f2f8f2;
+    min-height: 100vh
+}
+
+.header wx-image {
+    height: 840rpx;
+    margin-bottom: 50rpx
+}
+
+.h1 wx-image,.header wx-image {
+    display: block;
+    width: 100%
+}
+
+.h1 wx-image {
+    height: 54rpx
+}
+
+.h1 .progress {
+    background: #fff;
+    border-radius: 30rpx;
+    height: 120rpx;
+    margin: 30rpx;
+    width: 690rpx
+}
+
+.content {
+    padding: 23rpx 30rpx 172rpx
+}
+
+.step {
+    background: #fff;
+    border-radius: 30rpx;
+    box-shadow: 5rpx 5rpx hsla(96,56%,64%,.1);
+    margin-bottom: 30rpx;
+    padding-bottom: 30rpx
+}
+
+.h2 {
+    color: #000;
+    font-size: 32rpx;
+    justify-content: start;
+    line-height: 60rpx;
+    padding: 30rpx 0
+}
+
+.h2-ov {
+    align-items: flex-start
+}
+
+.h2 wx-image {
+    display: block;
+    height: 64rpx;
+    margin-right: 20rpx;
+    width: 64rpx
+}
+
+.h2>wx-view {
+    flex: 1
+}
+
+.openBtn {
+    background: linear-gradient(90deg,#5dfafd,#f8fe64);
+    border-radius: 30rpx;
+    display: block;
+    font-weight: bolder;
+    margin: auto 10rpx;
+    padding: 0 22rpx;
+    text-decoration: underline
+}
+
+.h2 .spotBtn {
+    display: block;
+    height: 60rpx;
+    margin: 0 16rpx;
+    width: 84rpx
+}
+
+.h2 .red {
+    color: #ff016d;
+    font-weight: bolder
+}
+
+.h2 .txtTips {
+    font-size: 24rpx;
+    margin-left: 10rpx
+}
+
+.h2 .black {
+    font-weight: 600
+}
+
+.h2 .ovTxt {
+    line-height: 50rpx;
+    padding-right: 30rpx
+}
+
+.img {
+    display: block;
+    margin: 0 auto;
+    width: 650rpx
+}
+
+.tips {
+    color: #000;
+    font-size: 24rpx;
+    line-height: 1;
+    margin: -7rpx auto 30rpx;
+    padding: 0 14rpx;
+    white-space: nowrap
+}
+
+.blue {
+    color: #1c5bdb;
+    margin: auto 6rpx
+}
+
+.footer {
+    background: #ddf9cb;
+    bottom: 0;
+    height: 150rpx;
+    opacity: 0;
+    padding: 30rpx 0;
+    position: fixed;
+    width: 100%;
+    z-index: -1
+}
+
+.btn {
+    background: url("https://file.40017.cn/touchweixinqq/wxapp/act/img/addDesktop/btn.png") no-repeat 50%;
+    background-size: contain;
+    color: #fff;
+    font-size: 48rpx;
+    font-weight: 500;
+    height: 90rpx;
+    line-height: 80rpx;
+    margin: auto;
+    padding-bottom: 10rpx;
+    text-align: center;
+    transition: all .3 linear;
+    width: 520rpx
+}
+
+.show {
+    opacity: 1;
+    z-index: 1
+}
+
+.addTips {
+    display: block;
+    height: 800rpx;
+    position: fixed;
+    right: 20rpx;
+    top: 0;
+    width: 640rpx;
+    z-index: 11
+}
+
+.statusDialog {
+    display: block;
+    height: 610rpx;
+    width: 580rpx;
+    z-index: 11
+}
+
+.btn_close,.statusDialog {
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%)
+}
+
+.btn_close {
+    margin-top: 400rpx;
+    z-index: 10
+}
+
+.dialogBody {
+    background: #fff url(https://file.40017.cn/touchweixinqq/wxapp/act/img/addDesktop/pop-bg.png) no-repeat 0 0;
+    background-size: 100% 290rpx;
+    border-radius: 30rpx;
+    box-sizing: border-box;
+    display: block;
+    left: 50%;
+    line-height: 1;
+    min-height: 400rpx;
+    overflow: hidden;
+    padding: 80rpx 30rpx 10rpx;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 580rpx;
+    z-index: 11
+}
+
+.pop-title {
+    color: #000;
+    font-size: 44rpx;
+    font-weight: 600
+}
+
+.pop-sub {
+    color: #000;
+    font-size: 30rpx;
+    margin-top: 42rpx;
+    padding-bottom: 60rpx
+}
+
+.pop-img {
+    display: block;
+    height: 130rpx;
+    margin: -4rpx auto 50rpx;
+    width: 504rpx
+}
+
+.pop-btn1 wx-image {
+    border-radius: 40rpx;
+    display: block;
+    height: 80rpx;
+    margin: 10rpx auto 50rpx;
+    width: 360rpx
+}
+
+.pop-btn2 wx-image {
+    border-radius: 16rpx;
+    display: block;
+    height: 186rpx;
+    margin-bottom: 32rpx;
+    width: 520rpx
+}
+
+.pop-btn3 {
+    background: #fff;
+    border: 1rpx solid #e4e4e4;
+    border-radius: 40rpx;
+    color: #000;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 0 auto 50rpx;
+    width: 360rpx
+}
+
+.statusDialog2 {
+    height: 460rpx
+}
+
+.HMTips {
+    border-radius: 30rpx;
+    left: 50%;
+    overflow: hidden;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 11
+}
+
+.HMTips wx-image {
+    height: 900rpx;
+    width: 580rpx
+}
+
+.tips-btn-wrap {
+    bottom: 34rpx;
+    left: 40rpx;
+    position: absolute;
+    right: 40rpx;
+    z-index: 11
+}
+
+.tips-btn {
+    background: linear-gradient(-90deg,#5dfafd,#f8fe64);
+    border-radius: 35rpx;
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 70rpx;
+    line-height: 70rpx;
+    text-align: center;
+    width: 230rpx
+}
+
+.mask {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.7)
+}
+
+.desktop-wrap,.mask {
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 20
+}
+
+.d-popup {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    left: 50%;
+    position: absolute;
+    top: 43%;
+    transform: translate(-50%,-50%);
+    z-index: 40
+}
+
+.d-img {
+    height: 756rpx;
+    width: 576rpx
+}
+
+.d-close {
+    bottom: -120rpx;
+    height: 84rpx;
+    width: 84rpx
+}
+
+.d-close,.d-text {
+    position: absolute
+}
+
+.d-text {
+    background: #ffb400;
+    border: 2rpx solid #fff;
+    border-radius: 18rpx;
+    bottom: 112rpx;
+    color: #fff;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 36rpx;
+    line-height: 32rpx;
+    right: 98rpx;
+    text-align: center;
+    width: 142rpx;
+    z-index: 45
+}

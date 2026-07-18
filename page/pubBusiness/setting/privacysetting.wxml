@@ -1,0 +1,31 @@
+<view class="systemlimit">
+    <view class="info-li">
+        <view class="info-left">个性化内容推荐</view>
+        <view class="info-r">
+            <switch bindchange="diyChange" checked="{{diyChecked&&!forceClose}}"></switch>
+        </view>
+    </view>
+    <view class="info-li">
+        <view class="info-left">第三方合作平台订单展示</view>
+        <view class="info-r">
+            <switch bindchange="orderChange" checked="{{orderChecked}}"></switch>
+        </view>
+    </view>
+    <view class="info-li">
+        <view class="info-left">程心机器人</view>
+        <view class="info-r">
+            <switch bindchange="airobotChange" checked="{{airobotChecked}}"></switch>
+        </view>
+    </view>
+    <view class="info-li">
+        <view class="info-left">接收营销通知邮件</view>
+        <view class="info-r">
+            <switch bindchange="mailChange" checked="{{mailChecked}}"></switch>
+        </view>
+    </view>
+    <view bindtap="jumpInfo" class="info-li" data-index="{{index}}" wx:for="{{manifestList}}">
+        <view class="info-left">{{item.name}}</view>
+        <view class="info-right"></view>
+    </view>
+    <author id="__PrivacyAuthorization"></author>
+</view>

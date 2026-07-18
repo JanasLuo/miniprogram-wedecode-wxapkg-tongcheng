@@ -1,0 +1,62 @@
+@import "../title-label/title-label.wxss";
+
+.start-end__title-warpper .title-line {
+    padding-bottom: 18rpx;
+    position: relative
+}
+
+.start-end__title-warpper .title-line .title-box {
+    align-items: center;
+    display: flex
+}
+
+.start-end__title-warpper .title-line.second {
+    margin-bottom: 20rpx;
+    padding-bottom: 0
+}
+
+.start-end__title-warpper .title-line .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 32rpx;
+    padding-left: 28rpx
+}
+
+.start-end__title-warpper .title-line .circle {
+    background-color: #b8b8b8;
+    border-radius: 100%;
+    height: 12rpx;
+    position: absolute;
+    top: 14rpx;
+    width: 12rpx;
+    z-index: 2
+}
+
+.start-end__title-warpper .title-line .circle.end {
+    background-color: #10c06b
+}
+
+.start-end__title-warpper .title-line .line {
+    background-color: #b8b8b8;
+    height: calc(100% + 4rpx);
+    left: 5rpx;
+    position: absolute;
+    top: 20rpx;
+    width: 2rpx
+}
+
+.start-end-card .desc-wrapper {
+    overflow: hidden
+}
+
+.start-end-card .desc-wrapper .desc-item {
+    color: #444;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-bottom: 16rpx
+}
+
+.start-end-card .desc-wrapper .desc-item.last {
+    margin-bottom: 0
+}

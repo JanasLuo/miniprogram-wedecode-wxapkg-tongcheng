@@ -1,0 +1,45 @@
+.list-shop-car {
+    background: #fff url("https://file.40017.cn/trainwechat/miniapp/listv1/shopcart/icon-shopcar-1.png") no-repeat;
+    background-position: 24rpx;
+    background-size: 36rpx 44rpx;
+    border-radius: 34rpx 0 0 34rpx;
+    bottom: 314rpx;
+    box-shadow: 0 2rpx 8rpx 0 rgba(0,0,0,.12);
+    box-sizing: border-box;
+    height: 68rpx;
+    position: fixed;
+    right: 0;
+    transition: transform .3s ease,opacity .3s ease;
+    width: 80rpx;
+    z-index: 2
+}
+
+.list-shop-car--scrolling {
+    opacity: .3;
+    transform: translateX(30rpx)
+}
+
+.list-shop-car-toast {
+    background: url("https://file.40017.cn/trainwechat/miniapp/listv1/shopcart/cart-toast-1.png") no-repeat;
+    background-size: 100% 100%;
+    height: 65rpx;
+    position: absolute;
+    right: 8rpx;
+    top: -72rpx;
+    width: 214rpx
+}
+
+.list-shop-car-num {
+    background: #ff6a39;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 20rpx;
+    height: 26rpx;
+    line-height: 26rpx;
+    position: absolute;
+    right: 6rpx;
+    text-align: center;
+    top: 3rpx;
+    transform-origin: center;
+    width: 26rpx
+}

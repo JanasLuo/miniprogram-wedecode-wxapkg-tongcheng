@@ -1,0 +1,9 @@
+<template name="filter_skeleton">
+    <view class="filter-skeleton flex">
+        <view class="filter-skeleton-item"></view>
+        <view class="filter-skeleton-item"></view>
+        <view class="filter-skeleton-item"></view>
+        <view class="filter-skeleton-item"></view>
+        <view class="filter-skeleton-item"></view>
+    </view>
+</template>

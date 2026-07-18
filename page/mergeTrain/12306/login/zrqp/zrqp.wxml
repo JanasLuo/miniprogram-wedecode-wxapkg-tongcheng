@@ -1,0 +1,30 @@
+<view class="free-acc-buy {{kpBg?'free-acc-buy-bg':''}} {{loveCare?'love-care':''}}" wx:if="{{kp}}">
+    <view class="fab-panel">
+        <view class="flex-box v-flex-center">
+            <view class="flex1">
+                <view class="fab-info-title flex-box v-flex-center">
+                    <view>{{kp.TagText}}</view>
+                    <view bind:tap="showExplain" class="rev-explain icon-1th icon-explain" wx:if="{{kp.productServiceDes}}"></view>
+                </view>
+                <view class="fab-detail flex-box v-flex-end">
+                    <view class="fab-entry-msg">{{kp.ExplainOne}}</view>
+                </view>
+                <view class="flex-box v-flex-center" wx:if="{{kp.showTag&&!loveCare}}">
+                    <view class="fab-kp-tag thin-border-all" wx:for="{{kp.showTag}}" wx:key="index">{{item.tagName}}</view>
+                </view>
+            </view>
+            <view class="ticket-buy">
+                <view class="fab-info-tip flex1" wx:if="{{kp.SalePrice!=0}}">¥<text>{{kp.SalePrice}}</text>/张</view>
+                <view bindtap="buy" class="fab-btn">{{btnTxt||kp.BtnText}}</view>
+            </view>
+        </view>
+        <view class="flex-box v-flex-center" wx:if="{{kp.showTag&&loveCare}}">
+            <view class="fab-kp-tag thin-border-all" wx:for="{{kp.showTag}}" wx:key="index">{{item.tagName}}</view>
+        </view>
+    </view>
+</view>
+<popMask id="explainMask">
+    <view class="sku-info">
+        <rich-text nodes="{{kp.productServiceDes}}"></rich-text>
+    </view>
+</popMask>

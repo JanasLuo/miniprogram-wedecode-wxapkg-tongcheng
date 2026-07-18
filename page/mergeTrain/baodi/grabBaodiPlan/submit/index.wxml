@@ -1,0 +1,40 @@
+<view class="footer {{isIphoneX?'bottom-34':''}} d-btn {{newAgreement&&passengerList.length?'footer-agreement':''}}">
+    <view hidden="{{!passengerList.length}}" wx:if="{{newAgreement}}">
+        <agreementBox agreeGroup="{{agreeGroup}}" id="agreementBox"></agreementBox>
+    </view>
+    <view class="grab-price-tips" wx:if="{{isGrabing}}">
+        <text>*</text>需先付{{guaranteeInfo._name}}全款，若抢票成功则保底票自动退款</view>
+    <view class="flex-box v-flex-center thin-border-top" style="height: 130rpx;background:#FFFFFF">
+        <view bindtap="togglePriceDetailEv" class="grab-price flex1 grab-price-multiple">
+            <view class="price-title">总额<view class="voucher-tag double thin-border-all" wx:if="{{priceDetail.voucherTotalPrice&&footerButton&&footerButton.length==2}}">已减{{priceDetail.voucherTotalPrice}}元</view>
+            </view>
+            <view class="footer-sub">
+                <view class="price-main">{{priceDetail&&priceDetail.totalPrice?'¥'+priceDetail.totalPrice:'--'}}</view>
+                <view class="icon-1th {{showDetail?'icon-arrow-down':'icon-arrow-up'}}"></view>
+                <view class="voucher-tag thin-border-all" wx:if="{{priceDetail.voucherTotalPrice&&!(footerButton&&footerButton.length==2)}}">已减{{priceDetail.voucherTotalPrice}}元</view>
+            </view>
+        </view>
+        <view class="flex1 flex-box v-flex-center" wx:if="{{footerButton&&footerButton.length==2}}">
+            <view bindtap="submitEv" class="{{index==0?'grab-submit-left':'grab-submit-right'}}" data-index="{{index}}" data-type="double" wx:for="{{footerButton}}" wx:key="index">
+                <view>
+                    <view class="btn-top">{{item.productName}}</view>
+                    <view class="btn-bottom">{{item._showText}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="flex1 flex-box v-flex-center h-flex-end" wx:elif="{{footerButton&&footerButton.length==1&&footerButton[0].checkAdvance}}">
+            <view bindtap="submitEv" class="grab-submit-right single" data-index="{{index}}" data-type="double" wx:for="{{footerButton}}" wx:key="index">
+                <view>
+                    <view class="btn-top">保底+{{item.productName}}抢票</view>
+                    <view class="btn-bottom">{{item._showText}}</view>
+                </view>
+            </view>
+        </view>
+        <form bindsubmit="submitEv" data-type="normal" reportSubmit="true" wx:else>
+            <button class="grab-submit" formType="submit">提交订单</button>
+        </form>
+    </view>
+</view>
+<setCnoMain id="setCnoMain" sourceType="{{isGrabing?2:1}}"></setCnoMain>
+<passengerVerify id="passengerVerify"></passengerVerify>
+<commitmodel grabInfo="{{grabInfo}}" grabSeatInfo="{{grabSeatInfo}}" guaranteeInfo="{{guaranteeInfo}}" isGrabing="{{isGrabing}}" isShow="{{isShowCommitModel}}"></commitmodel>

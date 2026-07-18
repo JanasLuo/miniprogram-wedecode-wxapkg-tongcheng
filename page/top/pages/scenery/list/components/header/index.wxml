@@ -1,0 +1,10 @@
+<import src="./hotHotelCoupon.wxml"></import>
+<view class="header {{isSticky&&'header-bg-sticky'}}" style="background: {{headerBgStyle}}">
+    <header-navbar bind:navigateBack="navigateBack" customBack="{{true}}" isDarkBtn="{{true}}" path="page/top/pages/scenery/list/list" title="同程门票"></header-navbar>
+    <header-search cityId="{{cityId}}" isSticky="{{isSticky}}"></header-search>
+    <block wx:if="{{!noTab}}">
+        <template is="list_header_skeleton" data wx:if="{{!tabCompleted}}"></template>
+        <header-tab activeTab="{{activeTab}}" bind:setActiveTab="setActiveTab" isSticky="{{isSticky}}" tabInfoList="{{tabInfoList}}" wx:elif="{{tabInfoList.length>2&&tabAllInfo&&tabAllInfo.status===1}}"></header-tab>
+    </block>
+    <filter activeTab="{{activeTab}}" isSticky="{{isSticky}}"></filter>
+</view>

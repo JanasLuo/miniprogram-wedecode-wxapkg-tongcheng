@@ -1,0 +1,37 @@
+<private bind:getInfo="getInfo" bind:sendInfo="sendInfo" position="{{diffData.moduleName}}" privateStrategy="{{privateStrategy}}">
+    <view class="private-wrap">
+        <view class="top-wrap flex-vc-hb">
+            <view class="tip t10 fw6" wx:if="{{isShowTip}}">1</view>
+            <view class="flex-vc ellipsis1">
+                <view class="avatar-wrap">
+                    <image class="avatar" mode="aspectFill" src="{{joined?avatar:avatarPic}}"></image>
+                    <image class="online-gif" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1JjgxtaNILS.gif"></image>
+                </view>
+                <view class="ellipsis1">
+                    <view class="t15 fw5 c111111 flex-vc">
+                        <view class="ellipsis1" wx:if="{{joined}}">您的官方旅行顾问<view class="nickname">{{nickname}}</view>
+                        </view>
+                        <view class="ellipsis1" wx:else>您在同程的官方旅行顾问</view>
+                    </view>
+                    <view class="flex-vc">
+                        <view class="t13 c222222">度假{{diffData.identity}}优惠券</view>
+                        <view class="coupon-box flex-vc">
+                            <image class="coupon-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1Jj3X1HQ0QU.png"></image>
+                            <view class="t10 fw6">￥</view>
+                            <view class="t13 font-tc-num">1000</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="btn t14 cFE5102 flex-vc flex0">领券并咨询</view>
+        </view>
+        <view class="bottom-wrap" style="height: {{bottomHeight}}rpx" wx:if="{{config.rights&&config.rights.length}}">
+            <view class="rights-wrap">
+                <view class="right-item" wx:for="{{config.rights}}" wx:key="activityName">
+                    <image class="icon" mode="aspectFit" src="{{item.icon}}"></image>
+                    <view class="t12 c222222 ellipsis1 text">{{item.activityName}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</private>

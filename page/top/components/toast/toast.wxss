@@ -1,0 +1,36 @@
+.toast-container {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999999
+}
+
+.toast-content {
+    align-items: center;
+    background-color: rgba(0,0,0,.8);
+    border-radius: 12rpx;
+    box-shadow: 0 10rpx 30rpx rgba(0,0,0,.2);
+    color: #fff;
+    display: flex;
+    max-width: 50%;
+    opacity: 0;
+    padding: 24rpx 40rpx;
+    transform: translateY(20px)
+}
+
+.toast-content.show {
+    opacity: .8;
+    transform: translateY(0)
+}
+
+.toast-message {
+    font-size: 25rpx;
+    line-height: 1.4;
+    text-align: center
+}

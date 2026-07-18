@@ -1,0 +1,5 @@
+module.exports = ({
+  isAdvanceListCheck: (function(e) {
+    return ((e[((nt_0 = (e.length - 1), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] || ({})).checked)
+  }),
+});

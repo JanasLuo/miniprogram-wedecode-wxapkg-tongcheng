@@ -1,0 +1,80 @@
+page {
+    font: Helvetica Neue,Helvetica,Microsoft YaHei,STHeiTi,sans-serif;
+    min-height: 100%;
+    position: relative!important
+}
+
+body,body .oh {
+    background: #fff
+}
+
+body .oh {
+    overflow: hidden
+}
+
+.bdb34 {
+    border-bottom: env(safe-area-inset-bottom) solid transparent
+}
+
+.pr {
+    float: none;
+    position: relative
+}
+
+wx-image {
+    border: 0;
+    display: block;
+    height: 100%;
+    width: 100%
+}
+
+.section {
+    background: #fff;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    margin: 20rpx;
+    padding: 25rpx 20rpx
+}
+
+.solt {
+    padding-bottom: 10rpx
+}
+
+.pd28 {
+    padding-bottom: 14rpx
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.morellipsis {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    overflow: hidden
+}
+
+.moreTitle {
+    min-height: 72rpx
+}
+
+@-webkit-keyframes van-skeleton-blink {
+    50% {
+        opacity: .6
+    }
+}
+
+@keyframes van-skeleton-blink {
+    50% {
+        opacity: .6
+    }
+}
+
+.skeleton {
+    -webkit-animation: van-skeleton-blink 500s ease-in-out infinite;
+    animation: van-skeleton-blink 500s ease-in-out infinite
+}

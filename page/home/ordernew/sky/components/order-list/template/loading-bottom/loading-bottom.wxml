@@ -1,0 +1,6 @@
+<template name="loadingBottom">
+    <view class="loading-bottom" id="loadingBottom">
+        <image class="loading-bottom-icon" src="https://file.40017.cn/ddjapp/wxService/orderlist/load_dot.gif"></image>
+        <text>正在加载订单数据</text>
+    </view>
+</template>

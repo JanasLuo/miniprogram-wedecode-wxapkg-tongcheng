@@ -1,0 +1,21 @@
+<template name="retainPopfc">
+    <action-sheet bind:close="retainClose" bind:confirm="confirmRetainPopup" buttonType="primary" compatiblePosition="fixed" confirmText="slot" contentStyle="display: flex;flex-direction: column;align-items: center;" show="{{showRetainPopup}}" transitionStyle="background: url('{{adItems[0].backgroundImg}}') 0 0 / 100% 360rpx no-repeat, #FFFFFF;" zIndex="{{popupzIndex}}">
+        <view class="retainVoucher retainVoucher600 {{adItems[0]._actions[0].silence?'retainVoucherBgSilence':'retainVoucherBg'}}" wx:if="{{adItems[0].voucher&&adItems[0].voucherName}}">
+            <view class="price">
+                <view class="yen">￥</view>{{adItems[0].voucher}}</view>
+            <view class="name">{{adItems[0].voucherName}}</view>
+            <rich-text class="desc" nodes="{{adItems[0].subTitle}}" wx:if="{{adItems[0].type==='1'}}"></rich-text>
+        </view>
+        <image mode="widthFix" src="{{adItems[0].voucherImg}}" style="width: 100%" wx:if="{{adItems[0].voucherImg}}"></image>
+        <view class="popfcTitle">
+            <rich-text class="title" nodes="{{adItems[0].title}}"></rich-text>
+            <rich-text class="subTitle" nodes="{{adItems[0].subTitle}}" wx:if="{{adItems[0].type!=='1'}}"></rich-text>
+            <view class="retainPopupCountdown" style="margin-top: 20rpx" wx:if="{{adItems[0].type==='1'&&adItems[0].retainTime}}">仅剩<view class="retainPopupCountdownTime">{{adItems[0].hours}}</view>:<view class="retainPopupCountdownTime">{{adItems[0].minutes}}</view>:<view class="retainPopupCountdownTime">{{adItems[0].seconds}}</view>
+            </view>
+        </view>
+        <view slot="confirm">
+            <view class="retainPopfcTimer" wx:if="{{adItems[0].type!=='1'&&adItems[0].retainTime}}">限{{adItems[0].retainTime}}内领取</view>
+            <rich-text nodes="{{adItems[0].button}}"></rich-text>
+        </view>
+    </action-sheet>
+</template>

@@ -1,0 +1,27 @@
+<template name="newticketTensionTip">
+    <popup-pageContainer bind:close="stayFn" visible="{{showticketTensionTipPop}}">
+        <view class="ticketTensionTip">
+            <view class="popMask"></view>
+            <view class="ticketTensionTipBox">
+                <view class="bg">
+                    <view class="ticketTensionTipTitle">
+                        <mpImage src="{{ticketTensionTipImg}}"></mpImage>
+                    </view>
+                    <view class="ticketTensionTipCon">
+                        <view class="ticketTensionTipTxt">{{ticketTensionTipTxt}}</view>
+                        <view bindtap="selectNoTipMe" class="ticketTensionTipSelect">
+                            <image src="https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_backtip_select.png" wx:if="{{ticketTensionTipSelect}}"></image>
+                            <image src="https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_backtip_unselect.png" wx:else></image>
+                            <text>下次不再提示我</text>
+                        </view>
+                        <view class="ticketTensionTipBtn">
+                            <view bindtap="continueBack" class="continue">继续返回</view>
+                            <view bindtap="stayFn" class="stay">留下抢票</view>
+                        </view>
+                    </view>
+                </view>
+                <image bindtap="stayFn" class="close-b" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/bg_stay_coupon_close.png"></image>
+            </view>
+        </view>
+    </popup-pageContainer>
+</template>

@@ -1,0 +1,5 @@
+<template name="list_header_skeleton">
+    <view class="filter-skeleton">
+        <view class="filter-tag-skeleton" wx:for="{{3}}" wx:key="*this"></view>
+    </view>
+</template>

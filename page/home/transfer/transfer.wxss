@@ -1,0 +1,13 @@
+page {
+    background: #fff
+}
+
+.img {
+    height: 162rpx;
+    left: 50%;
+    margin-top: -35%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,0);
+    width: 208rpx
+}

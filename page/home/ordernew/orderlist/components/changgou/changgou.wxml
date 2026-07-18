@@ -1,0 +1,41 @@
+<view class="cg-main" wx:if="{{changgouList&&changgouList.length}}">
+    <view class="cg-title">
+        <text>常购清单</text>
+    </view>
+    <view bindtap="detailTap" class="cg-card" data-index="{{index+1}}" data-item="{{item}}" wx:for="{{changgouList}}">
+        <view class="card-img">
+            <image class="{{cg.imgClassFn(item)}}" src="{{item.imgUrl}}"></image>
+        </view>
+        <view class="card-content">
+            <view class="card-title" wx:if="{{item.titleViewType=='ProductTitle'}}">{{item.title}}</view>
+            <view class="card-title" wx:if="{{item.titleViewType=='TripInfo'&&item.tripInfo}}">
+                <text>{{item.tripInfo.fromTitle}}</text>
+                <image class="card-title-image" src="https://file.40017.cn/tcservice/wxapp/xcx/order/changgou/arrow.png" style="margin-left:10px"></image>
+                <text style="margin-left:10px">{{item.tripInfo.endTitle}}</text>
+            </view>
+            <view class="card-desc">已订{{item.resourceCount}}次</view>
+        </view>
+        <view class="card-right">
+            <view class="card-price-out">
+                <block wx:if="{{item.price>0}}">
+                    <text class="card-cuy">￥</text>
+                    <text class="card-price">{{item.price}}</text>
+                </block>
+            </view>
+            <view catchtap="toBooking" class="bookingbtn" data-item="{{item}}">去预订</view>
+        </view>
+    </view>
+</view>
+
+<wxs module="cg">
+var fn1 = (function(item) {
+  if (item.titleViewType == "ProductTitle") {
+    return ("imgfull")
+  };
+  if (item.titleViewType == "TripInfo") {
+    return ("imgicon")
+  };
+  return ("imgfull")
+});
+module.exports.imgClassFn = fn1;
+</wxs>

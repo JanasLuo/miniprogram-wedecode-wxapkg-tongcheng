@@ -1,0 +1,91 @@
+@import "../../../hotel/app.wxss";
+
+@import "../../style/app.wxss";
+
+.tc {
+    text-align: center
+}
+
+.layer--page {
+    bottom: 0;
+    height: 100%;
+    position: absolute;
+    transform: translateY(100%);
+    width: 100%;
+    will-change: transform
+}
+
+.layer--body.webview {
+    transition: transform .25s cubic-bezier(.25,0,.55,1.15)
+}
+
+.layer--body-content {
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    min-height: 1%
+}
+
+.layer--full-size {
+    display: block;
+    height: 100%;
+    width: 100%
+}
+
+.layer--container {
+    height: 100vh;
+    pointer-events: auto;
+    top: 0
+}
+
+.layer--container,.layer-block {
+    left: 0;
+    position: absolute;
+    width: 100vw
+}
+
+.layer-block {
+    background-color: #fff;
+    bottom: 0
+}
+
+.layer--container.webview {
+    position: fixed
+}
+
+.layer--transparent-mask {
+    background-color: initial;
+    height: 100%;
+    width: 100%
+}
+
+.layer--mask {
+    background-color: transparent;
+    height: 100%;
+    width: 100%
+}
+
+.layer--mask.webview {
+    transition: opacity,background-color .25s linear
+}
+
+.layer--tab-list {
+    display: block;
+    width: 100%
+}
+
+.layer--title {
+    border-bottom: 1rpx solid #fff;
+    color: #222423;
+    height: 104rpx;
+    line-height: 104rpx;
+    width: 100%
+}
+
+.layer--outer-content {
+    pointer-events: auto
+}
+
+.layer--footer-dom,.layer--title-dom {
+    flex-shrink: 0
+}

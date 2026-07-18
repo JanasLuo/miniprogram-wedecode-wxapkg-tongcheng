@@ -1,0 +1,58 @@
+<import src="./otherTemp.wxml"></import>
+<block wx:if="{{show}}">
+    <view class="bdp-pop {{isBusSfcCross?'BusSfcCross-bdp-pop':''}}">
+        <view class="pop-head">
+            <view hidden="{{heguiAbTest}}">直接抢{{popPlan.defaultSeat.seatClassName}}，{{grabTitle}}<text>
+                    <text wx:if="{{isBusSfcCross}}">较低</text>
+                    <text wx:else>{{popPlan.txtConfig.rate}}%</text>
+                </text>
+            </view>
+            <view hidden="{{!heguiAbTest}}">直接抢{{popPlan.defaultSeat.seatClassName}}，{{grabTitle}}<text>{{rate.getLabelByRate(popPlan.txtConfig.rate,grabPreRateConfig)}}</text>
+            </view>
+            <view class="sub">{{isBusSfcCross?popPlan.txtConfig.sub:'为您推荐 100%保障出行方案'}}</view>
+        </view>
+        <view class="pop-body">
+            <view class="plan-head" wx:if="{{!isBusSfcCross}}">
+                <view>{{popPlan.txtConfig.mainTitle}}</view>
+                <view class="sub">{{popPlan.txtConfig.subTitle}}</view>
+            </view>
+            <view class="pop-plan">
+                <view class="plan-tag">
+                    <image class="plan-icon" src="{{popPlan.txtConfig.icon}}" wx:if="{{popPlan.txtConfig.icon}}"></image>{{popPlan.txtConfig.label}}</view>
+                <template is="otherTemp" data="{{plan:popPlan,isBdPop:isBdPop}}"></template>
+            </view>
+        </view>
+    </view>
+    <slot></slot>
+</block>
+<view class="new-rev-bd-box" wx:elif="{{!isBdPop}}">
+    <view class="new-rev-bd-top-title new-rev-bd-top-title2" wx:if="{{(plan._type=='bus'||plan._type=='sfc')&&plan.showType=='CROSS'}}">
+        <view class="new-rev-bd-main-title">
+            <view>{{plan.txtConfig.mainTitle}}</view>
+        </view>
+    </view>
+    <view class="new-rev-bd-top-title" wx:elif="{{plan._type=='bus'}}">
+        <view class="new-rev-bd-main-title">
+            <view>有票保底</view>
+            <view>{{plan._name}}保底+抢{{trainInfo.trainCode}}{{plan.defaultSeat.seatClassName}}</view>
+        </view>
+        <view class="new-bd-desc">{{plan.txtConfig.subTitle}}</view>
+    </view>
+    <view class="new-rev-bd-top-title" wx:elif="{{plan._type=='sfc'}}">
+        <view class="new-rev-bd-main-title">
+            <view>{{plan._name}}保底</view>
+            <view>预约{{plan._name}}保底+抢{{trainInfo.trainCode}}{{plan.defaultSeat.seatClassName}}</view>
+        </view>
+        <view class="new-bd-desc">{{plan.txtConfig.subTitle}}</view>
+    </view>
+    <view class="new-rev-bd-top-title" wx:elif="{{plan._type=='TT'}}">
+        <view class="new-rev-bd-main-title">
+            <view>有票保底</view>
+            <view>{{plan._name}}保底+抢{{trainInfo.trainCode}}{{plan.defaultSeat.seatClassName}}</view>
+        </view>
+        <view class="new-bd-desc">先买中转车次保底，持续抢票，抢到保底票自动改签为抢到的票</view>
+    </view>
+    <template is="otherTemp" data="{{plan:plan,isBdPop:isBdPop,revision4:revision4}}"></template>
+</view>
+
+<wxs module="rate" src="../../../page/mergeTrain/detail/components/travelRecommend/rate.wxs"/>

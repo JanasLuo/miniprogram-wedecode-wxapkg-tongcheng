@@ -1,0 +1,78 @@
+<scroll-view enablePassive scrollY bind:tap="onTapEasyCheck" class="base-wrapper" refresherBackground="{{navbarConfig.background}}" showScrollbar="{{false}}" slot="refresher" type="custom">
+    <navbar background="{{navbarConfig.background}}" class="top-navbar" color="{{navbarConfig.color}}" isDarkBtn="{{false}}" isShowBack="{{true}}" path="{{__nav_use_route}}" showHome="{{false}}" title="{{navbarConfig.title}}"></navbar>
+    <view class="loading-wrapper" wx:if="{{isLoading}}">
+        <image class="loading-image" src="https://pic5.40017.cn/i/ori/1GbcJdAjnCE.gif"></image>
+        <text class="loading-text">努力加载中～</text>
+    </view>
+    <view class="easyCheck-container" wx:elif="{{initFlag}}">
+        <view class="top-component">
+            <esecurity bind:event-navigate="handleNavigateEvent" opentype="{{esecurity_opentype}}" scenecode="{{wxScene}}" userKey="{{userKey}}"></esecurity>
+        </view>
+        <view class="trip-assistant-wrapper" wx:if="{{bShowTravelAssistantEntry&&travelAssistantEntryList.length>0}}">
+            <text class="trip-assistant-title">出行助手</text>
+            <view class="trip-assistant-entry">
+                <view bindtap="onTapTravelAssistant" class="entry-item {{travelAssistantEntryList.length<=3?'entry-item3':''}}" data-index="{{index}}" wx:for="{{travelAssistantEntryList}}" wx:key="index">
+                    <block wx:if="{{travelAssistantEntryList.length<=3}}">
+                        <view class="tag-reddot" wx:if="{{item.bShowTag&&item.markType==1}}"></view>
+                        <image class="tag-img" mode="heightFix" src="{{item.markImageUrl}}" wx:elif="{{item.bShowTag&&item.markType==2&&item.markImageUrl&&item.markImageUrl.length>0}}"></image>
+                        <image class="entry-full-image" src="{{item.imageUrl}}"></image>
+                    </block>
+                    <block wx:else>
+                        <view class="entry-img-wrapper">
+                            <view class="tag-reddot" wx:if="{{item.bShowTag&&item.markType==1}}"></view>
+                            <image class="tag-img tag-img-more" mode="heightFix" src="{{item.markImageUrl}}" wx:elif="{{item.bShowTag&&item.markType==2&&item.markImageUrl&&item.markImageUrl.length>0}}"></image>
+                            <image class="entry-image" src="{{item.imageUrl}}"></image>
+                        </view>
+                        <text class="entry-text">{{item.title}}</text>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{couponListRsp&&couponListRsp.cardList&&couponListRsp.cardList.length>0}}">
+            <travelRedPacket bind:couponItemClick="onNewCouponItemClick" bind:expandToggle="onNewCouponItemToggle" bind:getNewCoupon="onGetNewCoupon" couponListRsp="{{couponListRsp}}" wx:if="{{abTestResult=='A'}}"></travelRedPacket>
+            <coupon bind:couponItemClick="onCouponItemClick" bind:getNewCoupon="onGetNewCoupon" couponListRsp="{{couponListRsp}}" wx:else></coupon>
+        </block>
+        <view class="marketing-recommendation" wx:if="{{bShowMarketingEntry&&(marketingLeftEntryList.length>0||marketingRightEntryList.length>0||marketingRightSwiperList.length>0)}}">
+            <view class="marketing-container">
+                <view bindtap="onTapMkLeft" class="mk-left">
+                    <image class="mk-left-img" mode="aspectFill" src="{{marketingLeftEntryList[0].imageUrl}}" wx:if="{{marketingLeftEntryList.length>0}}"></image>
+                </view>
+                <view class="mk-right">
+                    <view bindtap="onTapMkRightTop" class="mk-right-top">
+                        <image class="mk-right-top-img" mode="aspectFill" src="{{marketingRightEntryList[0].imageUrl}}" wx:if="{{marketingRightEntryList.length>0}}"></image>
+                    </view>
+                    <view class="mk-right-bottom" wx:if="{{marketingRightSwiperList.length>0}}">
+                        <image bindtap="onMkSwiperTap" class="mk-swiper-img" data-index="{{0}}" mode="aspectFill" src="{{marketingRightSwiperList[0].imageUrl}}" wx:if="{{marketingRightSwiperList.length==1}}"></image>
+                        <swiper autoplay="{{true}}" bindchange="onMkSwiperChange" circular="{{true}}" class="mk-swiper" indicatorActiveColor="rgba(145,145,145,1)" indicatorColor="rgba(210,210,210,1)" indicatorDots="{{marketingRightSwiperList.length>1}}" indicatorOffset="{{[0,16]}}" indicatorType="expand" interval="4000" wx:else>
+                            <swiper-item wx:for="{{marketingRightSwiperList}}" wx:key="index">
+                                <image bindtap="onMkSwiperTap" class="mk-swiper-img" data-index="{{index}}" mode="aspectFill" src="{{item.imageUrl}}"></image>
+                            </swiper-item>
+                        </swiper>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="my-private-domain" hidden="{{!bShowPrivateDomainEntry||!showPrivateDomain}}">
+            <privateDomain actId="{{privateDomainInfo.code}}" automaticClose="{{true}}" bind:getInfo="getInfo" bind:sendInfo="sendInfo" isCustom="{{true}}">
+                <view slot="custom" wx:if="{{privateDomainInfo.detail&&privateDomainInfo.detail.avatar}}">
+                    <image class="private-img" mode="widthFix" src="{{privateDomainInfo.detail.avatar}}"></image>
+                </view>
+            </privateDomain>
+        </view>
+    </view>
+    <view class="error-page" wx:else>
+        <image class="error-img" src="https://pic5.40017.cn/i/ori/1GaN0GJVRN6.png"></image>
+        <text class="error-text">加载失败 刷新试试</text>
+        <text bindtap="onReload" class="reload-btn">重新加载</text>
+    </view>
+    <view class="bottom-float-container {{showFloatAd?'float-ad-visible':''}}" wx:if="{{floatAdEntryList.length>0}}">
+        <view bindtap="onFloatAdTap" class="float-ad-inner">
+            <image class="float-ad-img" mode="aspectFill" src="{{floatAdEntryList[0].imageUrl}}"></image>
+            <view catchtap="onCloseFloatAd" class="float-ad-close">
+                <image class="float-ad-close-img" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1LdbeooAKc0.png"></image>
+            </view>
+        </view>
+    </view>
+</scroll-view>
+<privateDomainChild id="private-domain-cid"></privateDomainChild>
+<popscreen id="popscreen"></popscreen>

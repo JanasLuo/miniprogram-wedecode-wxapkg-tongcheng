@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"biz-hours-rp":"../biz-rpList/components/biz-room-list/components/biz-hours-item/components/biz-hours-rp/index","icon-font":"/page/hotelfw/components/icon-font/index","ph-rp-list":"../biz-rpList/components/ph-rp-list/index","virtual-ph":"../virtual-ph/index"},"renderer":"skyline"}

@@ -1,0 +1,63 @@
+<template name="goodsBoxView">
+    <view class="new-goods-box-view-v2 {{o.recommendTag?'main-goods':''}}" style="{{fns.themeBg(o.channelColors)}}">
+        <view class="gbv-row-top">
+            <view class="gbv-price-wrap">
+                <view class="new-goods-price">
+                    <text>¥</text>{{o.goodsTicketPriceV2}}</view>
+                <view bind:tap="{{o.marketingDetails&&o.marketingDetails.tagsV2.length?'showMarketingPop':''}}" class="gbv-discount-wrap thin-border-all {{fns.discountMaxStyle(b15DiscountMaxAb)===2?'bg-transparent-stroke':''}} {{fns.discountMaxStyle(b15DiscountMaxAb)===1&&o.marketingDetails&&o.marketingDetails.tagsV2.length>1?'hide-left-border':''}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}" wx:if="{{fns.discountTotal(o,'¥')>0}}">
+                    <view class="gbv-save-badge" wx:if="{{fns.discountMaxStyle(b15DiscountMaxAb)===1&&o.marketingDetails&&o.marketingDetails.tagsV2.length>1}}">
+                        <view class="gbv-save-text"></view>
+                        <text class="gbv-save-amount">¥{{fns.discountTotal(o,'¥')}}</text>
+                    </view>
+                    <view class="discount-tags action" wx:if="{{o.marketingDetails&&o.marketingDetails.tagsV2.length}}">
+                        <rich-text class="discount-tag {{fns.discountMaxStyle(b15DiscountMaxAb)===2?'thin-border-all':''}}" nodes="{{fns.discountAmountToHtml(item,'¥')}}" wx:for="{{o.marketingDetails.tagsV2}}" wx:key="index"></rich-text>
+                    </view>
+                    <view class="new-goods-discount" wx:elif="{{o.identificationCode=='trainXChannel'&&o.saveMoneyAmount>0}}">
+                        <text class="discount-text">返</text>
+                        <text class="discount-amount">¥{{o.saveMoneyAmount}}</text>
+                    </view>
+                    <view class="new-goods-discount" wx:elif="{{o.discountAmount}}">
+                        <text class="discount-text">当单减</text>
+                        <text class="discount-amount">¥{{o.discountAmount}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="new-goods-box-right">
+                <view bindtap="seatBtnTap" class="new-goods-btn new-goods-btn-grab {{revCurrSeat._type=='preRob'?'pre-grab-btn':''}}" data-index="{{revCurrSeat._index}}" data-sku="{{o}}" wx:if="{{revCurrSeat._type=='rob'||revCurrSeat._type=='preRob'}}">{{revCurrSeat._btnTextV3}}</view>
+                <view bindtap="optBtnTap" class="new-goods-btn {{fns.discountMaxStyle(b15DiscountMaxAb)===2&&!countEnd?'new-goods-btn-combo':''}} {{fns.disabledBtn(o,countEnd,nightObj,isWork,nightListToDetail)}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}" wx:elif="{{countEnd||!o.isXGSell}}">
+                    <text class="btn-top-txt">{{countEnd?'停售':o.buttonText}}</text>
+                    <view class="btn-btm-save" wx:if="{{fns.discountMaxStyle(b15DiscountMaxAb)===2&&fns.discountTotal(o,'¥')>0&&!countEnd}}">
+                        <text class="save-icon-txt">省</text>
+                        <text class="save-amt-txt">¥{{fns.discountTotal(o,'¥')}}</text>
+                    </view>
+                </view>
+                <block wx:else>
+                    <view bindtap="optBtnTap" class="new-goods-btn {{o.xgBtnClass}} {{fns.discountMaxStyle(b15DiscountMaxAb)===2?'new-goods-btn-combo':''}} {{fns.disabledBtn(o,countEnd,nightObj,isWork,nightListToDetail)}}" data-addsku="channel" data-opt="{{o}}" data-seat="{{revCurrSeat}}" hidden="{{xgSellData[revCurrSeat.cn].showXGSell}}">
+                        <text class="btn-top-txt">{{o.xgBtnTxt}}</text>
+                        <view class="btn-btm-save" wx:if="{{fns.discountMaxStyle(b15DiscountMaxAb)===2&&fns.discountTotal(o,'¥')>0}}">
+                            <text class="save-icon-txt">省</text>
+                            <text class="save-amt-txt">¥{{fns.discountTotal(o,'¥')}}</text>
+                        </view>
+                    </view>
+                    <view bindtap="optBtnTap" class="xg-shouqi" data-addsku="channel" data-opt="{{o}}" data-seat="{{revCurrSeat}}" hidden="{{!xgSellData[revCurrSeat.cn].showXGSell}}">收起<view class="xg-shouqi-arrow"></view>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view bind:tap="showV3Explain" class="gbv-row-bottom thin-border-top" data-disabled="{{!o.salePrice}}" data-index="{{revCurrSeat._index}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}">
+            <view class="gbv-bottom-left">
+                <view class="new-goods-point" style="{{yxConfig.color?'color:'+yxConfig.color+';':''}}">{{fns.goodsPointTxt(o,yxConfig)}}<view catch:tap="getMoreGoods" class="new-goods-change" data-item="{{o}}" wx:if="{{o.identificationCode=='youxiangExchange'}}"></view>
+                </view>
+            </view>
+            <view class="gbv-sell-list">
+                <view class="new-goods-li {{sp.i?'new-goods-rich':''}}" wx:if="{{sIdx<=3}}" wx:for="{{o.sellingPoints}}" wx:for-index="sIdx" wx:for-item="sp" wx:key="sIdx">
+                    <view class="gbv-sell-dot" wx:if="{{o.salePrice||sIdx>0}}"></view>
+                    <view class="{{fns.goodsPointTxtIsBold(o,sp)?'new-goods-li-bold':''}}">{{sp.t}}</view>
+                </view>
+            </view>
+            <view class="gbv-arrow" wx:if="{{o.salePrice}}"></view>
+        </view>
+    </view>
+</template>
+
+<wxs module="fns" src="../page/mergeTrain/detail/revision/fns.wxs"/>

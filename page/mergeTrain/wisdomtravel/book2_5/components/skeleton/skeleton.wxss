@@ -1,0 +1,22 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.main-skeleton-top {
+    padding: 28rpx 32rpx
+}
+
+.main-skeleton-top .flex-v-center {
+    height: 50rpx
+}
+
+.main-skeleton-content {
+    padding: 36rpx 32rpx
+}
+
+.main-coupon {
+    margin: 43rpx 0 28rpx
+}
+
+.main-coupon .tc-skeleton {
+    height: 110rpx;
+    width: 206rpx
+}

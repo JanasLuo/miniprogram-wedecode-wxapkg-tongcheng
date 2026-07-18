@@ -1,0 +1,10 @@
+<view class="discount-container {{showVoucherTopBorder?'':'discount-container-no-mile'}}" hidden="{{hiddenReduceTemp}}">
+    <view class="mile-title flex-box v-flex-center" wx:if="{{showVoucherTopBorder}}">
+        <view class="tag">惠</view>
+        <view>里程优惠</view>
+    </view>
+    <set-menu-reduce bind:visibilityChange="onSetMenuReduceVisibility" id="setMenuReduce"></set-menu-reduce>
+    <vip-mile-subsidy bind:showVipMileRule="onShowVipMileRule" bind:vipMileageChange="onVipMileageChange" bind:vipToggleRequest="onVipToggleRequest" id="vipMileSubsidy"></vip-mile-subsidy>
+    <mileage-deduct bind:deductionToggleRequest="onDeductionToggleRequest" bind:setMileagePrice="onMileagePriceChange" bind:visibilityChange="onMileageDeductVisibility" id="mileageDeduct" totalPriceInfo="{{priceDetail}}"></mileage-deduct>
+    <voucher bind:voucherSelectRequest="onVoucherSelectRequest" bindvoucherChange="onVoucherChangeInner" bindvoucherDataChange="onVoucherDataChangeInner" id="voucher" showDiscountTopBorder="{{showVoucherTopBorder}}"></voucher>
+</view>

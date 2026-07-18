@@ -1,0 +1,46 @@
+.priceListItemLabels {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    max-height: 62rpx;
+    overflow: hidden;
+    padding-right: 16rpx
+}
+
+.priceListItemLabels .clabel {
+    align-items: center;
+    color: #444;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding-bottom: 18rpx;
+    position: relative
+}
+
+.priceListItemLabels .clabel .clabel-text {
+    padding-right: 8rpx
+}
+
+.priceListItemLabels .clabel .labels-icon {
+    height: 28rpx
+}
+
+.priceListItemLabels .clabel .labels-arrow {
+    height: 16rpx;
+    width: 9rpx
+}
+
+.priceListItemLabels .clabel .labels-line {
+    border-left: 1rpx solid #d8d8d8;
+    height: 18rpx;
+    width: 8rpx
+}
+
+.priceListItemLabels .clabel:last-of-type {
+    margin-right: 0
+}
+
+.priceListItemLabels .clabel:last-of-type::after {
+    display: none
+}

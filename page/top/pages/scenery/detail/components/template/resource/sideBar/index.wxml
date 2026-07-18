@@ -1,0 +1,17 @@
+<template name="sideBar">
+    <view class="resource-side-bar" style="position:sticky;top:{{'calc('+statusBarHeight+titleBarHeight+'px + '+(hotelCrossAbResult==='B'||hotelCrossAbResult==='C'?'76rpx + ':'34px + ')+filterHeight+'px + '+'20rpx)'}}">
+        <eventTrack selector=".resource-side-bar >>> .side-bar-item" trackData="{{[ [100113] ]}}">
+            <scroll-view scrollY class="side-bar-scroll" enhanced="{{true}}" scrollTop="{{sideBarScrollHeight}}" showScrollbar="{{false}}" style="max-height: {{'calc(100vh - '+statusBarHeight+titleBarHeight+'px - '+(hotelCrossAbResult==='B'||hotelCrossAbResult==='C'?'76rpx':'34px')+' - '+filterHeight+'px - 20rpx - 20px)'}}">
+                <template is="side-bar-pop" data="{{index:index,selectedSideBarIndex:selectedSideBarIndex,item:item,renderPriceList:renderPriceList,subScriptStyle:item.navigationBarId==='29909'&&sideBarHotelSubPop?sideBarHotelSubPop:item.styleInfo&&item.styleInfo.subScriptStyle}}" wx:for="{{renderPriceList}}" wx:key="index"></template>
+            </scroll-view>
+        </eventTrack>
+    </view>
+</template>
+<template name="side-bar-pop">
+    <view bindtap="setSelectedNavId" class="side-bar-item {{selectedSideBarIndex===index?index===0?'selected first-selected':'selected':''}}" data-index="{{index}}" data-item="{{item}}" data-track="{{({_key:item.navigationBarName+index,name:item.navigationBarName,id:item.navigationBarId,idx:index+1,jbiao:subScriptStyle&&subScriptStyle.name,num:renderPriceList.length,type:'侧边栏'})}}" id="{{'sideBar-'+index}}" mark:trackId="100114">
+        <view class="side-bar-item-tips" style="color:{{subScriptStyle.nameFontColor}};background-color:{{subScriptStyle.color}}" wx:if="{{subScriptStyle&&subScriptStyle.name}}">{{subScriptStyle.name}}</view>
+        <view class="side-bar-item-content">
+            <view class="side-bar-item-text {{selectedSideBarIndex===index?'selected':''}}">{{item.navigationBarName}}</view>
+        </view>
+    </view>
+</template>

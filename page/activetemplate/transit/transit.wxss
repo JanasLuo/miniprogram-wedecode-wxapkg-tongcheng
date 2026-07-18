@@ -1,0 +1,127 @@
+.contain,.urltext,page {
+    background: #fff
+}
+
+.urltext {
+    border-radius: 10px;
+    font-size: 30rpx;
+    height: 90rpx;
+    padding: 0 30rpx;
+    width: 90%
+}
+
+.radio {
+    flex: 1;
+    font-size: 30rpx;
+    text-align: center
+}
+
+.radio-group {
+    display: flex;
+    margin-top: 40rpx
+}
+
+.btn-link {
+    background: #09bb07;
+    color: #fff;
+    font-size: 32rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 40rpx auto 80rpx;
+    width: 80%
+}
+
+.logo {
+    height: 100rpx;
+    vertical-align: text-bottom;
+    width: 100rpx
+}
+
+.logo-area {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 40rpx;
+    text-align: center
+}
+
+.box {
+    left: 0;
+    position: absolute;
+    top: 5%;
+    width: 100%
+}
+
+.gaozhi {
+    color: #a8a8a8;
+    font-size: 24rpx;
+    margin-top: 40rpx;
+    text-align: center
+}
+
+.icon-clear {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2
+}
+
+.inp-area {
+    border: 1rpx solid #09bb07;
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    width: 90%
+}
+
+.input-marginbot {
+    margin-bottom: 20rpx
+}
+
+.urltext-place {
+    font-size: 24rpx
+}
+
+.navwrap {
+    background: #09bb07;
+    border-radius: 6px;
+    font-size: 32rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 5rpx auto 10rpx;
+    width: 80%
+}
+
+.modal-tip,.navwrap {
+    color: #fff;
+    text-align: center
+}
+
+.modal-tip {
+    background: rgba(0,0,0,.7);
+    border-radius: 10rpx;
+    bottom: -65rpx;
+    font-size: 28rpx;
+    left: 5%;
+    padding: 16rpx;
+    position: absolute;
+    z-index: 5
+}
+
+.modal-tip::after {
+    border-bottom: 22rpx solid rgba(0,0,0,.7);
+    border-left: 17rpx solid transparent;
+    border-right: 17rpx solid transparent;
+    content: "";
+    height: 0;
+    left: 50rpx;
+    position: absolute;
+    top: -22rpx;
+    width: 0
+}
+
+.box-wrap {
+    position: relative
+}

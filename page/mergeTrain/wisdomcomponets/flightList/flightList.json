@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"item-flight":"../itemForTab/itemFlight/itemFlight","solutionItem":"../itemForTab/solutionItem/solutionItem","nearFlight":"../itemForTab/nearFlight/nearFlight","crossFlightVoucher":"../voucherForTab/crossFlightVoucher/crossFlightVoucher","flightFilter":"../flightFilter/flightFilter","flightListTab":"../flightListTab/flightListTab"}}

@@ -1,0 +1,22 @@
+<template name="coupon">
+    <view class="ticket-list" wx:if="{{list&&list.length}}">
+        <view class="new-ticket-list ticket-list flex-center-between" wx:for="{{list}}" wx:key="index">
+            <view class="font-bold">{{item.title}}</view>
+            <view bind:tap="showflightCouponPop" class="amount right" data-type="{{item.type}}" style="{{ffNewPriceDetailAB?'margin-right: 40rpx;':''}}">
+                <text class="price-style {{ffNewPriceDetailAB?'org':''}}" wx:if="{{item.type=='ffOrderDiscount'&&item.total&&item.total>0}}">-¥{{item.total}}</text>
+                <text class="{{ffNewPriceDetailAB?'org':''}} {{item.type!=='flightVoucher'&&item.type!=='flightMiles'&&'price-style'}}" wx:else>-¥{{item.price}}</text>
+                <hxIcon class="arrow" name="arrow-right" wx:if="{{item.type==='flightVoucher'||item.type==='flightMiles'}}"></hxIcon>
+            </view>
+        </view>
+    </view>
+    <view bind:tap="showflightCouponPop" class="new-ticket-list ticket-list flex-center-between font-bold" data-type="{{data.type}}" wx:if="{{!show}}">
+        <view class="font-bold">{{data.typeName}}</view>
+        <view class="amount reduce-style" style="{{ffNewPriceDetailAB?'margin-right: 40rpx;':''}}" wx:if="{{data.price}}">
+            <view class="reduce-box">
+                <text class="use">待使用</text>
+                <view class="reduce-tag">{{data.subTitleA}}</view>
+            </view>
+            <hxIcon class="arrow" name="arrow-right"></hxIcon>
+        </view>
+    </view>
+</template>

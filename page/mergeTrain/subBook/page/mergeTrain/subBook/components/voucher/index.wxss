@@ -1,0 +1,206 @@
+@import "../../../../traincommon/style/common.wxss";
+
+.voucher-entry {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    height: 96rpx;
+    justify-content: space-between
+}
+
+.exchange-title {
+    width: fit-content
+}
+
+.exchange-title .tag {
+    background-color: #ff6b46;
+    border-radius: 6rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 700;
+    height: 28rpx;
+    line-height: 28rpx;
+    margin-right: 12rpx;
+    text-align: center;
+    width: 28rpx
+}
+
+.exchange-title .text {
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1
+}
+
+.voucher-entry-content {
+    align-items: center;
+    display: flex;
+    font-size: 26rpx
+}
+
+.voucher-entry-active {
+    color: #ff6a39
+}
+
+.voucher-entry-arrow {
+    color: #ccc;
+    display: inline-block;
+    font-size: 36rpx;
+    line-height: 1;
+    margin-left: 12rpx
+}
+
+.voucher-list.list {
+    padding-bottom: 20rpx
+}
+
+.voucher-list .card-container {
+    padding: 20rpx 20rpx 0
+}
+
+.voucher-list .no-use {
+    background: #fff;
+    border-radius: 20rpx;
+    height: 100rpx;
+    padding: 0 32rpx
+}
+
+.voucher-list .item {
+    background: #fff;
+    border-radius: 20rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.voucher-list .item .item-header {
+    line-height: 1;
+    padding: 36rpx 32rpx 10rpx 0
+}
+
+.voucher-list .item .item-header .money {
+    color: #ff7864;
+    text-align: center;
+    width: 160rpx
+}
+
+.voucher-list .item .item-header .money .cost {
+    font-size: 68rpx;
+    font-weight: 700;
+    line-height: 80rpx
+}
+
+.voucher-list .s-line {
+    height: 74rpx;
+    width: 1rpx
+}
+
+.voucher-list .item-detail {
+    padding-left: 44rpx;
+    padding-right: 26rpx;
+    text-align: justify
+}
+
+.voucher-list .item-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 50rpx
+}
+
+.voucher-list .item-explain {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    padding-top: 8rpx
+}
+
+.voucher-list .cut-line {
+    height: 30rpx;
+    overflow: hidden;
+    position: relative;
+    z-index: 1
+}
+
+.voucher-list .cut-line .line {
+    margin: 0 32rpx
+}
+
+.voucher-list .cut-line .thin-border-bottom:before {
+    border-style: dashed!important
+}
+
+.voucher-list .cut-line:before {
+    left: -15rpx
+}
+
+.voucher-list .cut-line:after,.voucher-list .cut-line:before {
+    background: #f1f4f9;
+    border-radius: 50%;
+    content: "";
+    height: 30rpx;
+    position: absolute;
+    top: 0;
+    width: 30rpx
+}
+
+.voucher-list .cut-line:after {
+    right: -15rpx
+}
+
+.voucher-list .cut-line .thin-border-bottom:before {
+    left: 15rpx;
+    right: 15rpx;
+    top: 15rpx;
+    width: auto
+}
+
+.voucher-list .item-limited {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    padding: 10rpx 30rpx 24rpx
+}
+
+.voucher-list .disabled,.voucher-list .disabled .expired,.voucher-list .disabled .money {
+    color: #999!important
+}
+
+.voucher-list .disabled .item {
+    background: #fff url("https://file.40017.cn/trainwechat/product/miniapp/grabbook/voucher-disabled.png") 100% 100%/166rpx 166rpx no-repeat!important
+}
+
+.voucher-none-content {
+    line-height: 1;
+    padding-bottom: 300rpx;
+    padding-top: 160rpx
+}
+
+.voucher-none-img {
+    display: block;
+    height: 288rpx;
+    margin: 0 auto;
+    width: 480rpx
+}
+
+.voucher-none-tip {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 1;
+    margin-top: 16rpx;
+    text-align: center
+}
+
+.voucher-none-tip .sub {
+    color: #999;
+    font-size: 26rpx;
+    font-weight: 400;
+    margin-top: 24rpx
+}
+
+.voucher-entry-arrow {
+    padding-left: 12rpx
+}
+
+.voucher-disable {
+    color: #999
+}

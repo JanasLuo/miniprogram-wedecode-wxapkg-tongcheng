@@ -1,0 +1,100 @@
+<template name="ticketInfo">
+    <template is="sceneInfo" data="{{sessionInfo:sessionInfo,priceCalendarList:priceCalendarList}}" wx:if="{{isSession}}"></template>
+    <template is="datesInfo" data="{{priceCalendarList:priceCalendarList,selectDate:selectDate,dateSrollLeft:dateSrollLeft,precastDescInfo:precastDescInfo,scrollId:scrollId,priceCalendarList:priceCalendarList,countryId:countryId,holidayDesSetting:holidayDesSetting,showLowest:showLowest,selectCouponTip:selectCouponTip,touristErrorAnimation:touristErrorAnimation}}" wx:elif="{{!isTermTicket}}"></template>
+    <eventTrack trackData="{{[100422]}}" wx:if="{{recommendPriceInfoList.length>1}}">
+        <view class="recommend-info flex-center-between">
+            <view bindtap="clickSelectPriceInfo" class="flex-center-start mr-50" data-index="{{index}}" data-track="{{({type:item.showName||''})}}" mark:trackId="100423" wx:for="{{recommendPriceInfoList}}" wx:key="index">
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png" wx:if="{{recommendPriceIndex==index}}"></image>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_select@2x.png" wx:else></image>
+                <text>{{item.showName}}</text>
+            </view>
+        </view>
+    </eventTrack>
+    <view bindtap="togglePrecastChecked" class="precast-info" wx:if="{{autoPrecastVisible}}">
+        <eventTrack trackData="{{[ 100403,{standbyType:basicInfo.uncertainTravelDay>0?'未出价预约抢':precastDescInfo.bookingBtnTxt} ]}}">
+            <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png" wx:if="{{precastChecked}}"></image>
+            <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_select@2x.png" wx:else></image>
+        </eventTrack>
+        <text>因景区场次变化，您选择的出游场次在抢票开始时可能会发生变化，是否允许系统自动预约临近场次</text>
+    </view>
+    <view class="limit-info" wx:if="{{(isTermTicket||basicInfo.usePeriodType===3)&&tips.length}}">
+        <view class="rows" wx:for="{{tips}}" wx:key="index">
+            <view bind:tap="showBookTipPop" class="text-with-icon" data-index="{{index}}">
+                <text class="{{item.showEllipsis?item.maxLines===1?'ellipsis':'multi-line':''}}">{{item.content}}</text>
+                <image class="icon" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/order/right_arr@2x.png" wx:if="{{showIconIndex===index}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="standby-info" wx:if="{{selectDate&&basicInfo.uncertainTravelDay>0&&precastDescInfo&&!isSession}}">
+        <text class="standby-txt">{{basicInfo.uncertainTravelDay===1001?'提示':precastDescInfo.bookingBtnTxt}}</text>
+        <text>{{basicInfo.uncertainTravelDay===1001?precastDescInfo.uncertainRemindTxt:precastDescInfo.uncertainBookTxt}}</text>
+    </view>
+    <block wx:elif="{{basicInfo.standByTicket===1}}">
+        <block wx:if="{{isSession}}">
+            <view class="precast-info-text">{{basicInfo.standByTicketWithInfo.endTime}}前告知候补结果</view>
+            <view bindtap="toggleStandByChecked" class="precast-info" wx:if="{{showid}}">
+                <eventTrack trackData="{{[ 100403,{standbyType:precastDescInfo.standByBtnTxt} ]}}">
+                    <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png" wx:if="{{basicInfo.standByTicketWithInfo.selected===1}}"></image>
+                    <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_select@2x.png" wx:else></image>
+                </eventTrack>
+                <text>平台将自动优先候补您选择的场次；若该场次无票，允许立即为您转候补当日其他临近场次。</text>
+            </view>
+        </block>
+        <view class="standby-info" wx:elif="{{selectDate&&precastDescInfo}}">
+            <text class="standby-txt">{{precastDescInfo.standByBtnTxt}}</text>
+            <text>{{precastDescInfo.standByDescTxt}}{{basicInfo.standByTicketWithInfo.endTime}}前告知候补结果。</text>
+        </view>
+    </block>
+</template>
+<template name="sceneInfo">
+    <eventTrack trackData="{{[ 100424,{selected:sessionInfo.length===1,type:'场次票'} ]}}">
+        <view class="scene-info bg-gray flex-center-between" wx:if="{{!sessionInfo.length&&!priceCalendarList.length}}"></view>
+        <view class="scene-info bg-red flex-center-between" wx:elif="{{!sessionInfo.length}}">
+            <view class="flex-center-start">
+                <image class="icon-schedule" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_schedule_orange.png"></image>
+                <view class="scene-info-txt">请选择场次</view>
+            </view>
+            <view bindtap="openSessionPop" class="scene-info-right" data-track="{{({type:'场次票',buttonType:'选择'})}}" mark:trackId="100425">
+                <text>选择</text>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_arr_orange.png"></image>
+            </view>
+        </view>
+        <view class="scene-info {{sessionInfo.length==1?'flex-center-between bg-gray':'flex-start-between'}}" wx:else>
+            <view class="flex-center-start" wx:if="{{sessionInfo.length==1}}">
+                <image class="icon-schedule" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_schedule.png"></image>
+                <view class="scene-info-txt">
+                    <rich-text nodes="{{sessionInfo[0].desc}}"></rich-text>
+                </view>
+            </view>
+            <view class="flex-center-start flex-1" wx:else>
+                <view class="flex-1" wx:for="{{sessionInfo}}" wx:key="index">
+                    <text class="scene-info-title">{{item.name}}</text>
+                    <view class="scene-info-txt gray">{{item.desc}}</view>
+                </view>
+            </view>
+            <view bindtap="openSessionPop" class="scene-info-right" data-track="{{({type:'场次票',buttonType:'修改'})}}" mark:trackId="100425">
+                <text>修改</text>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_arr_green.png"></image>
+            </view>
+        </view>
+    </eventTrack>
+</template>
+<template name="datesInfo">
+    <view class="dates-info {{scrollId=='schedule_picker'&&!selectDate?'dates-redbg':''}}" wx:if="{{priceCalendarList&&priceCalendarList.length>0}}">
+        <view class="flex-center-start">
+            <text class="sel-title">选择日期<text wx:if="{{countryId!==1}}">(当地时间)</text>
+            </text>
+            <view class="dates-tips {{touristErrorAnimation==='schedule_picker'?'shake-animation':''}}" wx:if="{{!selectDate}}">
+                <text>请选择使用日期</text>
+            </view>
+            <promotionTip selectCouponTip="{{selectCouponTip}}" style="overflow: hidden" wx:elif="{{selectCouponTip&&selectCouponTip.copyWriting!=''}}"></promotionTip>
+        </view>
+        <priceCalendar bind:handleDateListClick="handleSelectDate" calendarDes="{{precastDescInfo}}" countryId="{{countryId}}" dateTopBgColor="{{scrollId=='schedule_picker'?'#fff':''}}" fromType="calendarTicket" holidayDesc="{{holidayDesSetting}}" id="PriceCalendarScroll" moreDateTopBgColor="{{scrollId=='schedule_picker'?'#FFEDEF':'#fff'}}" priceList="{{priceCalendarList}}" selectedDate="{{selectDate}}"></priceCalendar>
+    </view>
+    <view class="dates-info" wx:else>
+        <view class="dates-skeleton-30"></view>
+        <view class="dates-skeleton">
+            <view wx:for="{{[1,2,3,4,5]}}" wx:key="index"></view>
+        </view>
+    </view>
+</template>

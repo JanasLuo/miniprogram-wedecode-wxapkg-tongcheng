@@ -1,0 +1,19 @@
+<pop-mask id="mask">
+    <view class="ld-content">
+        <view class="ld-tit">乘客<text>{{dishonestNames}}</text>已被法院限制高消费，只可购买以下车次/座席：</view>
+        <view class="ld-table flex-box thin-border-all">
+            <view class="flex1 thin-border-right">
+                <view class="flex thin-border-bottom tb-head type">车次类型</view>
+                <view class="flex thin-border-bottom tb-row">高铁G</view>
+                <view class="flex thin-border-bottom tb-row">动车D/城际C</view>
+                <view class="flex tb-row">普快K/特快/直达Z</view>
+            </view>
+            <view class="flex1">
+                <view class="flex thin-border-bottom tb-head">可购买的座席类型</view>
+                <view class="flex thin-border-bottom tb-row">—</view>
+                <view class="flex thin-border-bottom tb-row">二等座/无座</view>
+                <view class="flex tb-row">硬座/无座/硬卧</view>
+            </view>
+        </view>
+    </view>
+</pop-mask>

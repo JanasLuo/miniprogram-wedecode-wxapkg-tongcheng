@@ -1,0 +1,408 @@
+page {
+    background-color: #fff
+}
+
+.main {
+    height: 100%;
+    overflow-x: hidden;
+    padding-top: 40rpx;
+    width: 100%
+}
+
+wx-input::-webkit-input-placeholder {
+    color: #999;
+    font-size: 15px;
+    outline: 0
+}
+
+.newphone,.sourcephone {
+    padding-left: 20px;
+    padding-top: 40px
+}
+
+.sourcephone .validtitle .title {
+    color: #333;
+    display: block;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.subtitle {
+    color: #999;
+    display: block;
+    font-size: 14px;
+    margin-top: 5px
+}
+
+.sourcephone .validatepage {
+    color: #333;
+    font-size: 18px;
+    margin-top: 35px
+}
+
+.sourcephone .validatebody .mobilenumber {
+    border-bottom: 1px solid #e4e4e4;
+    height: 45px;
+    line-height: 45px;
+    width: calc(100% - 20px)
+}
+
+.sourcephone .validatebody .mobilenumber .input {
+    border: none;
+    color: #333;
+    font-size: 17px;
+    height: 20px;
+    line-height: 20px
+}
+
+.sourcephone .validatebody .validatecode {
+    border-bottom: 1px solid hsla(0,0%,89%,.6);
+    height: 45px;
+    line-height: 45px;
+    margin-top: 15px;
+    width: calc(100% - 20px)
+}
+
+.sourcephone .validatebody .validatecode wx-input {
+    border: none;
+    color: #333;
+    float: left;
+    font-size: 16px;
+    height: 18px;
+    line-height: 18px;
+    margin-top: 8px;
+    width: 160px
+}
+
+.sourcephone .validatebody .validatecode .getvalidatecode {
+    border: 1px solid #e4e4e4;
+    border-radius: 4px;
+    color: #666;
+    display: inline-block;
+    float: right;
+    font-size: 14px;
+    height: 30px;
+    line-height: 30px;
+    margin-top: 6px;
+    text-align: center;
+    width: 90px
+}
+
+.sourcephone .nextstep {
+    background-color: rgba(34,186,102,.4);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 18px;
+    height: 45px;
+    line-height: 45px;
+    margin-top: 25px;
+    text-align: center;
+    width: calc(100% - 20px)
+}
+
+.nogetcode {
+    margin-top: 20px;
+    text-align: center
+}
+
+.nogetcode wx-text {
+    color: #999;
+    font-size: 14px
+}
+
+.nogetcode .tousu {
+    color: #00a0ff
+}
+
+.lianxikefu {
+    bottom: 30rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.changewx,.lianxikefu {
+    color: #00a0ff;
+    font-size: 15px
+}
+
+.changewx {
+    float: right;
+    margin-top: -1px
+}
+
+.newphone .validatebody .validatecode .getvalidatecode.ontimerting,.sourcephone .validatebody .validatecode .getvalidatecode.ontimerting {
+    color: #999;
+    font-size: 12px;
+    width: 110px
+}
+
+.newphone .validatebody .validatenow.cannext,.sourcephone .nextstep.cannext {
+    background-color: #22ba66
+}
+
+.newphone .validtitle .title {
+    color: #333;
+    display: block;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.newphone .validatepage {
+    color: #333;
+    font-size: 18px;
+    margin-top: 50px;
+    position: relative
+}
+
+.newphone .validatebody .mobilenumber {
+    border-bottom: 1px solid #e4e4e4;
+    height: 45px;
+    line-height: 45px;
+    position: relative;
+    width: calc(100% - 20px)
+}
+
+.newphone .validatebody .dt {
+    float: left;
+    font: 18px Arial;
+    height: 45px;
+    line-height: 45px;
+    position: relative;
+    z-index: 99
+}
+
+.newphone .validatebody .dd {
+    height: 45px;
+    line-height: 45px;
+    position: relative;
+    z-index: 1
+}
+
+.newphone .validatebody .dd wx-input {
+    background-color: initial;
+    border: none;
+    color: #333;
+    flex: 1;
+    font: 18px Arial;
+    height: 19px;
+    margin-left: 20rpx;
+    padding: 0;
+    text-align: left
+}
+
+.newphone .validatebody .dt::after,.qudd::after {
+    background-image: url(https://file.40017.cn/touchweixinqq/weixin/pub/img/memberbind/icon_arrowdown.png);
+    background-size: 100% 100%;
+    content: "";
+    display: inline-block;
+    height: 3px;
+    margin-left: 2px;
+    margin-top: -2px;
+    vertical-align: middle;
+    width: 7px
+}
+
+.newphone .validatebody .dt.noarr::after {
+    display: none
+}
+
+.newphone .validatebody .validatecode {
+    border-bottom: 1px solid hsla(0,0%,89%,.6);
+    height: 45px;
+    line-height: 45px;
+    margin-top: 15px;
+    width: calc(100% - 20px)
+}
+
+.newphone .validatebody .validatecode wx-input {
+    border: none;
+    color: #333;
+    float: left;
+    font-size: 16px;
+    height: 18px;
+    line-height: 18px;
+    margin-top: 8px;
+    width: 160px
+}
+
+.newphone .validatebody .validatecode .getvalidatecode {
+    border: 1px solid #e4e4e4;
+    border-radius: 4px;
+    color: #666;
+    display: inline-block;
+    float: right;
+    font-size: 14px;
+    height: 30px;
+    line-height: 30px;
+    margin-top: 8px;
+    text-align: center;
+    width: 90px
+}
+
+.newphone .validatenow {
+    background-color: rgba(34,186,102,.4);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 18px;
+    height: 45px;
+    line-height: 45px;
+    margin-top: 25px;
+    text-align: center;
+    width: calc(100% - 20px)
+}
+
+#getuserphome {
+    display: inline
+}
+
+.logout {
+    padding: 0 70rpx 100rpx
+}
+
+.title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    padding: 50rpx 0 30rpx
+}
+
+.table {
+    border: 1rpx solid #e4e4e4;
+    text-align: center
+}
+
+.table-title {
+    background: #f8f8f8;
+    color: #666;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 70rpx
+}
+
+.table-title wx-view {
+    flex: 1;
+    height: 100%;
+    line-height: 70rpx
+}
+
+.table-title wx-view:nth-child(1) {
+    border-right: 1rpx solid #e4e4e4
+}
+
+.table-dd {
+    color: #333;
+    font-size: 28rpx;
+    height: 70rpx
+}
+
+.table-dd wx-view {
+    border-top: 1rpx solid #e4e4e4;
+    flex: 1;
+    height: 100%;
+    line-height: 70rpx
+}
+
+.table-dd wx-view:nth-child(1) {
+    border-right: 1rpx solid #e4e4e4
+}
+
+.res {
+    color: #333;
+    font-size: 28rpx
+}
+
+.res-p {
+    margin-bottom: 20rpx
+}
+
+.tip {
+    padding: 30rpx 0 70rpx
+}
+
+.restip wx-text {
+    color: #ff5346
+}
+
+.phone {
+    border: 1rpx solid #ccc;
+    border-radius: 10rpx;
+    color: #22ba66;
+    font-size: 32rpx;
+    height: 90rpx;
+    justify-content: center;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.phone wx-image {
+    display: block;
+    height: 31rpx;
+    margin-right: 8rpx;
+    width: 31rpx
+}
+
+.logotip {
+    padding: 80rpx 0 30rpx
+}
+
+.logoimg {
+    display: block;
+    height: 190rpx;
+    margin: 0 auto;
+    width: 190rpx
+}
+
+.title1 {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    text-align: center
+}
+
+.content {
+    color: #333;
+    font-size: 24rpx;
+    line-height: 1.5;
+    margin: 50rpx 0 70rpx
+}
+
+.mt20 {
+    margin-top: 20rpx
+}
+
+.content .h1 {
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.content .sub-tip {
+    color: #999
+}
+
+.tip {
+    margin: 0 auto;
+    width: 498rpx
+}
+
+.restip,.tip {
+    color: #999;
+    font-size: 24rpx
+}
+
+.restip {
+    padding: 30rpx 0 70rpx
+}
+
+.nextbtn {
+    background: #22ba66;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 40rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 80rpx auto 0;
+    text-align: center;
+    width: 610rpx
+}

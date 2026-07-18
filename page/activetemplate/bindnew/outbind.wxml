@@ -1,0 +1,73 @@
+<view class="outbind" wx:if="{{state==0}}">
+    <view class="header">
+        <text class="title">{{fromType==0?'解绑':'注销'}}确认提醒</text>
+        <view></view>
+        <text class="stitle">{{mobileShow}}绑定的微信账号包含以下资产</text>
+    </view>
+    <view class="content">
+        <view class="table">
+            <view class="table-dd flex">
+                <view>里程</view>
+                <view>{{MileBalance}}里程</view>
+            </view>
+            <view class="table-dd flex">
+                <view>酒店返现</view>
+                <view>{{ElongBalance}}元</view>
+            </view>
+            <view class="table-dd flex">
+                <view>会员等级</view>
+                <view>{{GradeName}}</view>
+            </view>
+            <view class="table-dd flex">
+                <view>付费会员</view>
+                <view>{{IsBlackCard==1?'黑鲸卡会员':'无'}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="bottomtip">
+        <text>{{fromType==0?'解绑':'注销'}}将会导致以下结果：</text>
+        <text wx:if="{{fromType==0}}">1、会员等级会按照各个渠道消费行为重新核算等级，可能导致等级降级 2、里程会全部归原微信账号，APP内里程会清空 3、酒店返现按照获得来源分别归于APP和微信账号内 4、黑鲸会员归于原微信账号</text>
+        <text wx:if="{{fromType==1}}">1、同程旅行旗下所有关联账户将全部注销、无法登录，包含同程旅行网站及APP账户、艺龙旅行网站及APP账户、同程旅行酒店机票火车票微信小程序账户等 , 2、会员个人信息被删除，无法修改或查询, 3、账户内剩余资产和虚拟资产将清空，如返现、旅游卡、红包抵用券等, 4、取消会员积分、等级及相关权益，含付费会员权益，如PLUS会员、黑鲸会员等, 5、订单记录将删除，无法查询、评价历史订单','6、账户注销后无法恢复，请谨慎操作</text>
+    </view>
+    <view bindtap="confirm" class="confirmoutbind" wx:if="{{fromType==0}}">确认解绑</view>
+    <view bindtap="confirm" class="confirmoutbind" wx:if="{{fromType==1}}">确认注销</view>
+</view>
+<view class="logmobilem" wx:if="{{isvalidateCode}}">
+    <view catchtap="hidemsgbox" class="mask"></view>
+    <view class="logmobilemcontent">
+        <text class="lmtitle">输入短信验证码{{fromType==0?'解绑':'注销'}}</text>
+        <image catchtap="hidemsgbox" class="greenclose" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/greenclose.png"></image>
+        <view class="validate">
+            <view class="mobile">
+                <input alwaysEmbed="true" disabled="{{true}}" maxlength="20" placeholderStyle="color:#a7a7a7" value="{{mobileShow}}"></input>
+            </view>
+            <view class="mobilecode">
+                <input alwaysEmbed="true" bindinput="codeInput" class="codeinput" placeholder="短信验证码" placeholderStyle="color:#a7a7a7" type="number" value="{{validateCode}}"></input>
+                <view bindtap="sendCode" class="getcode {{iscounting&&'iscounting'}}" wx:if="{{cangetCode}}">{{getCodeText}}</view>
+                <view class="getcode cannotgetcode {{iscounting&&'iscounting'}}" wx:else>{{getCodeText}}</view>
+            </view>
+        </view>
+        <view bindtap="submit" class="submitbtn" wx:if="{{cansubmit}}">{{fromType==0?'解绑':'注销'}}</view>
+        <view class="submitbtn cannotsubmit" wx:else>{{fromType==0?'解绑':'注销'}}</view>
+    </view>
+</view>
+<view class="outbindsuccess" wx:if="{{state==1}}">
+    <view class="sheader">
+        <image class="ssuccessicon" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfo/gou.png"></image>
+    </view>
+    <view class="suctitle">
+        <text wx:if="{{fromType==1}}">账号注销成功</text>
+        <text wx:if="{{fromType==0}}">账号解绑成功</text>
+    </view>
+    <view class="sycsubtitle">
+        <view wx:if="{{fromType==1}}">
+            <text>您{{mobileShow}}绑定的微信账号已注销</text>
+            <text>您可使用该手机号绑定当前微信</text>
+        </view>
+        <view wx:if="{{fromType==0}}">
+            <text>您{{mobileShow}}绑定的微信账号已解绑</text>
+            <text>您可使用该手机号绑定当前微信</text>
+        </view>
+    </view>
+    <view bindtap="rebindpage" class="confirmoutbind">重新绑定</view>
+</view>

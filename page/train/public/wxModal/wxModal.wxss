@@ -1,0 +1,206 @@
+@import "../../../traincommon/style/border.wxss";
+
+.popup-mask {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1200
+}
+
+.popup-mask.black {
+    background: rgba(0,0,0,.7)
+}
+
+.top-34 {
+    margin-top: -68rpx!important
+}
+
+.popup-box {
+    background-color: #fff;
+    border-radius: 20rpx;
+    padding-top: 50rpx;
+    position: relative;
+    width: 600rpx
+}
+
+.scroll-view {
+    -webkit-overflow-scrolling: touch;
+    margin: 32rpx 0 48rpx;
+    max-height: 600rpx
+}
+
+.icon-big {
+    display: block;
+    height: 72rpx;
+    margin: 0 auto;
+    width: 72rpx
+}
+
+.title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 50rpx
+}
+
+.content,.title {
+    text-align: center
+}
+
+.content {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    padding: 0 32rpx
+}
+
+.base-btn {
+    color: #00c777;
+    font-size: 36rpx;
+    height: 110rpx;
+    overflow: hidden;
+    text-align: center
+}
+
+.base-btn .flex1 {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    text-align: center
+}
+
+.close {
+    height: 74rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 74rpx
+}
+
+.close::after,.close::before {
+    background: #ccc;
+    border-radius: 8rpx;
+    content: "";
+    display: block;
+    height: 40rpx;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    width: 2rpx
+}
+
+.close::before {
+    transform: translate(-50%,-50%) rotate(-45deg)
+}
+
+.close::after {
+    transform: translate(-50%,-50%) rotate(45deg)
+}
+
+.flex-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.v-flex-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.h-flex-center {
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.flex1 {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1
+}
+
+.thin-border-all::before,.thin-border-bottom::before,.thin-border-right::before,.thin-border-top::before {
+    border-color: #ccc
+}
+
+.thin-border-left::before {
+    border-left-color: #f0f0f0
+}
+
+.icon-title {
+    display: block;
+    height: 48rpx;
+    margin-right: 12rpx;
+    width: 48rpx
+}
+
+.strong-btn {
+    height: 90rpx;
+    margin: 0 40rpx 50rpx;
+    width: auto
+}
+
+.strong-btn .flex1:not(:first-child) {
+    margin-left: 32rpx
+}
+
+.confirm-btn {
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    font-weight: 700
+}
+
+.cancel-btn {
+    color: #333
+}
+
+.cancel-btn::before {
+    border-radius: 90rpx
+}
+
+.cancel-btn.cancel-btn-light {
+    color: #00c777
+}
+
+.cancel-btn.cancel-btn-light::before {
+    border-color: #00c777
+}
+
+.link-btn {
+    color: #6e88d2;
+    font-size: 26rpx;
+    height: 26rpx;
+    line-height: 26rpx;
+    margin-bottom: 50rpx;
+    margin-top: -14rpx
+}
+
+.wm-btn {
+    border: none;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    width: 0
+}
+
+.skyline {
+    opacity: 0
+}
+
+.skyline.show {
+    opacity: 1
+}
+
+.skyline .bfc {
+    overflow: hidden
+}
+
+.skyline .scroll-view {
+    height: 10px
+}

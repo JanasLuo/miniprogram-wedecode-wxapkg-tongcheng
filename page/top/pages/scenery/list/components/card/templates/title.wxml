@@ -1,0 +1,24 @@
+<template name="title">
+    <view class="flex-start" style="margin-bottom: {{subTitle?4:14}}rpx">
+        <view class="card-title-row line-clamp-2">
+            <text class="">{{scenery.resourceName}}</text>
+            <view class="card-title-tag font-tc-currency" wx:if="{{titleTags.length>0}}">
+                <block wx:for="{{titleTags}}" wx:for-index="idx" wx:key="idx">
+                    <view class="card-title-tag-default" style="margin-left: {{idx===0?0:'8rpx'}}; {{!item.notFixedWidth&&item.tagWidth?'width: '+item.tagWidth+'rpx;':''}}" wx:if="{{item.type==='default'&&item.text}}">
+                        <view style="position: absolute;left: 0;text-align: center;height: 30rpx;line-height: 32rpx;{{!item.notFixedWidth&&item.tagWidth?'width: '+item.tagWidth+'rpx;':''}}">{{item.text}}</view>
+                    </view>
+                    <view class="card-title-tag-hot" style="margin-left: {{idx===0?0:'8rpx'}}" wx:if="{{item.type==='hot'&&item.text}}">
+                        <image class="icon" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/list/hot-score@2x.png"></image>
+                        <text class="font-tc-currency" wx:if="{{item.notFixedWidth}}">{{item.text}}</text>
+                        <view class="font-tc-currency card-title-tag-hot-before" data-content="{{item.text}}" wx:else></view>
+                    </view>
+                </block>
+                <view class="fix-ellipsis"></view>
+            </view>
+        </view>
+        <view class="title-ad" wx:if="{{scenery.topOrder===1&&!isRecommendNearby}}">广告</view>
+    </view>
+    <view class="subtitle-container ellipsis" wx:if="{{subTitle}}">
+        <text class="subtitle-text">{{subTitle}}</text>
+    </view>
+</template>

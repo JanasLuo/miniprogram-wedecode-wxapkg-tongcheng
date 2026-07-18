@@ -1,0 +1,26 @@
+page {
+    background: #fff;
+    padding: 0 20rpx
+}
+
+.h3 {
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 56rpx
+}
+
+.h3,.h4 {
+    color: #333
+}
+
+.h4 {
+    font-size: 26rpx;
+    line-height: 48rpx
+}
+
+.text {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 44rpx;
+    text-indent: 48rpx
+}

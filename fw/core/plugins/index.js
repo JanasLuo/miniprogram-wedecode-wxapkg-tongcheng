@@ -1,0 +1,1 @@
+require("./heroElementsCheck"), require("./basic/basicCheck"), require("./router/plugin"), require("./asyncBehavior"), require("./performance"), require("./methodProxy"), require("./hotFixCode"), require("./stayTime"), require("./store");

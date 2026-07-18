@@ -1,0 +1,57 @@
+<import src="./page/mergeTrain/detail/components/cancelMaxKp/cancelMaxKp.wxml"></import>
+<template name="otherTemp">
+    <view class="bus-panel {{!isBdPop?'bus-banner':''}} {{revision4&&'bus-panel-gaiban'}}" wx:if="{{plan._type=='bus'}}">
+        <view class="flex-box">
+            <view class="flex-box v-flex-center">
+                <view class="bus-c1">
+                    <view class="bus-deptime">{{plan.baseScheduleInfo.dptTime}}</view>
+                    <view class="bus-sub">{{plan.otherScheduleInfo.runTimeDesc}}</view>
+                </view>
+                <view class="bus-line"></view>
+                <view class="bus-c2 flex1">
+                    <view class="bus-dep">{{plan.baseScheduleInfo.dptStation}}</view>
+                    <view class="bus-arr">{{plan.baseScheduleInfo.arrStation}}</view>
+                </view>
+                <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{revision4?false:!isBdPop}}">{{plan.txtConfig.btnText}}</view>
+            </view>
+            <view class="bus-c3" wx:if="{{isBdPop}}">
+                <text class="bus-c4-em">¥</text>{{plan.baseScheduleInfo.ticketPrice}}</view>
+        </view>
+        <view class="bus-c4 flex-box v-flex-center" wx:if="{{!isBdPop}}">
+            <view class="flex1">
+                <text class="new-rev-tip" wx:if="{{revision4}}">保底出行</text>
+            </view>
+            <view class="bus-c4-price">
+                <text class="bus-c4-em">¥</text>{{plan.baseScheduleInfo.ticketPrice}}</view>
+            <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{revision4}}">{{plan.txtConfig.btnText}}</view>
+        </view>
+    </view>
+    <view class="bus-panel {{!isBdPop?'bus-banner':''}}" wx:elif="{{plan._type=='sfc'}}">
+        <view class="flex-box">
+            <view class="flex-box v-flex-center">
+                <view class="bus-c1">
+                    <view class="bus-deptime sfc-deptime">上门接送</view>
+                    <view class="bus-sub">04:00-23:59</view>
+                </view>
+                <view class="bus-line"></view>
+                <view class="bus-c2 flex1">
+                    <view class="bus-dep">{{plan.freeRidePlan.startCityName}} 自选上车点</view>
+                    <view class="bus-arr">{{plan.freeRidePlan.endCityName}} 自选下车点</view>
+                </view>
+                <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{!isBdPop}}">{{plan.txtConfig.btnText}}</view>
+            </view>
+            <view class="bus-c3" wx:if="{{isBdPop}}">
+                <text class="bus-c4-em">¥</text>{{plan.price}}<text class="bus-c4-24">起</text>
+            </view>
+        </view>
+        <view class="bus-c4 flex-box v-flex-center" wx:if="{{!isBdPop}}">
+            <view class="flex1"></view>
+            <view class="bus-c4-price">
+                <text class="bus-c4-em">¥</text>{{plan.price}}<text class="bus-c4-24">起</text>
+            </view>
+        </view>
+    </view>
+    <view class="bus-panel tt-banner" wx:elif="{{plan._type=='TT'}}">
+        <template is="hxTemp" data="{{item:plan.transferItem,isBdPop:isBdPop}}"></template>
+    </view>
+</template>

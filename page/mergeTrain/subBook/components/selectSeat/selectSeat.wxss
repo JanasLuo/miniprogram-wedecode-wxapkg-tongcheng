@@ -1,0 +1,54 @@
+.select-seat-box {
+    background: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    margin: 16rpx;
+    padding: 32rpx 28rpx
+}
+
+.select-seat-head {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 28rpx
+}
+
+.select-seat-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 28rpx
+}
+
+.select-seat-tip {
+    color: #999;
+    font-size: 24rpx
+}
+
+.select-seat-tip wx-em {
+    color: #333;
+    font-style: normal;
+    margin: 0 8rpx
+}
+
+.select-seat-sub-title {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 32rpx
+}
+
+.select-seat-list {
+    align-items: stretch;
+    display: flex;
+    margin-left: -16rpx
+}
+
+.select-seat-item {
+    flex: 1;
+    margin-left: 16rpx
+}
+
+.select-seat-spacing {
+    width: 16rpx
+}

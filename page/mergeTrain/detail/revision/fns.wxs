@@ -1,0 +1,101 @@
+var grabEntryEnum = ({
+  multipack: 8,
+  grabSpecially: 16,
+  qbp: 18,
+  normal: 19,
+  freeLight: 20,
+});
+module.exports = ({
+  getTagList: (function(tags) {
+    var list = [];
+    for (var i = 0; i < tags.length; i++) {
+      if (i % 2 === 0) {
+        list.push([tags[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))], tags[((nt_1 = (i + 1), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))]])
+      }
+    };
+    return (list)
+  }),
+  disabledBtn: (function(o, countEnd, nightObj, isWork, nightListToDetail) {
+    var disabled = countEnd;
+    var channel = ({
+      offical: 2,
+    });
+    if (o && (o.Type == channel.offical || o.attach12306)) {
+      disabled = countEnd || nightObj.disable12306 || !(isWork || nightListToDetail)
+    };
+    var classStr = countEnd ? 'new-goods-btn-disabled' : 'new-goods-btn-disabled-1th';
+    return (disabled ? classStr : '')
+  }),
+  grabChannel: (function(type) {
+    var channel = [grabEntryEnum.multipack, grabEntryEnum.grabSpecially, grabEntryEnum.qbp, grabEntryEnum.normal, grabEntryEnum.freeLight];
+    var res = false;
+    for (var i = 0; i < channel.length; i++) {
+      if (channel[((nt_2 = (i), null == nt_2 ? undefined : 'number' === typeof nt_2 ? nt_2 : "" + nt_2))] == type) {
+        res = true;
+        break
+      }
+    };
+    return (res)
+  }),
+  rateClass: (function(preRateLv) {
+    return (!preRateLv || preRateLv == '高' || preRateLv == '较高' ? 'pre-rob-light' : '')
+  }),
+  themeBg: (function(str) {
+    if (!str) {
+      return ('')
+    };
+    return ('background:' + str + ';')
+  }),
+  goodsPointTxtIsBold: (function(o, sp) {
+    if (sp.h) {
+      return (sp.h == 'bold')
+    };
+    return (sp.s == 'bold' || (sp.i && sp.s != 'nobold'))
+  }),
+  discountAmountToHtml: (function(tag, symbol) {
+    if (tag && symbol) {
+      var splitArr = tag.split(symbol);
+      if (splitArr.length === 2) {
+        return ('\x3cspan class\x3d\x22discount-text\x22\x3e' + splitArr[(0)] + '\x3c/span\x3e\x3cspan class\x3d\x22discount-amount\x22\x3e' + symbol + splitArr[(1)] + '\x3c/span\x3e')
+      }
+    };
+    return (tag)
+  }),
+  goodsPointTxt: (function(o, yxConfig) {
+    var price = +(o.salePriceAndSaleReduce || o.salePrice);
+    if (!price) {
+      return (o.mainTitle)
+    };
+    var str = '+¥' + price + o.mainTitle;
+    if (yxConfig.group == 'A') {
+      str = o.mainTitle + '+¥' + price
+    };
+    return (str)
+  }),
+  discountTotal: (function(o, symbol) {
+    var tags = o.marketingDetails && o.marketingDetails.tagsV2;
+    if (tags && tags.length) {
+      var total = 0;
+      for (var i = 0; i < tags.length; i++) {
+        var splitArr = tags[((nt_5 = (i), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))].split(symbol);
+        if (splitArr.length === 2) {
+          total += parseFloat(splitArr[(1)]) || 0
+        }
+      };
+      return (total)
+    };
+    if (o.identificationCode == 'trainXChannel' && o.saveMoneyAmount > 0) {
+      return (o.saveMoneyAmount || 0)
+    };
+    return (o.discountAmount || 0)
+  }),
+  discountMaxStyle: (function(ab) {
+    if (ab === 'A' || ab === 'B' || ab === 'C') {
+      return (1)
+    };
+    if (ab === 'D' || ab === 'E' || ab === 'F') {
+      return (2)
+    };
+    return (0)
+  }),
+});

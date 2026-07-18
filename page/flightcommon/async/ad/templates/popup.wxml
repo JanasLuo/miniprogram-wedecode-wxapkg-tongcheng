@@ -1,0 +1,13 @@
+<template name="popup">
+    <sis-popup catch:close="close" compatiblePosition="fixed" overlay="true" position="center" show="{{show}}" transitionStyle="background-color: rgba(0,0,0,0)" zIndex="{{popupzIndex}}">
+        <view class="ad-popup-overlay {{skyline?'skyline':''}}" slot="overlay">广告</view>
+        <view class="ad-popup-container">
+            <button catch:tap="onAction" data-actions="{{adItems[0]._actions}}" data-index="0" data-share-info="{{adItem[0]._shareInfo}}" openType="{{adItems[0]._buttonType}}">
+                <image mode="widthFix" src="{{adItems[0].BG_IMG_URL}}"></image>
+            </button>
+            <view catch:tap="close" class="ad-popup-close">
+                <view class="ad-popup-close-cross"></view>
+            </view>
+        </view>
+    </sis-popup>
+</template>

@@ -1,0 +1,20 @@
+function color(o) {
+  if (2 > o) return ("");;
+  var r = [({
+    color: "color: #516C97;",
+    bgColor: "background:linear-gradient(to right,#5b79b5,#7f9eca, #5b79b5);",
+  }), ({
+    color: "color: #927035;",
+    bgColor: "background:linear-gradient(to right,#AE8829,#CCA136, #AE8829);",
+  }), ({
+    color: "color: #8D5DAF;",
+    bgColor: "background:linear-gradient(to right,#8D5DAF,#AD6DDA, #8D5DAF);",
+  }), ({
+    color: "color: #DDC07A;",
+    bgColor: "background:linear-gradient(to right,#c4a246,#e7c983, #c4a246);",
+  })];
+  return (r[((nt_0 = (+o - 2), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+};
+module.exports = ({
+  color: color,
+});

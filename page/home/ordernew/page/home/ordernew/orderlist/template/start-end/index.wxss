@@ -1,0 +1,82 @@
+.start-end {
+    -webkit-box-flex: 1;
+    position: relative
+}
+
+.start-end .title-box,.start-end-trip .titles {
+    -webkit-box-pack: justify;
+    display: -webkit-box
+}
+
+.start-end .title-box {
+    -webkit-box-align: center;
+    overflow: hidden;
+    padding-bottom: 32rpx;
+    padding-left: 30rpx;
+    position: relative
+}
+
+.start-end .title-box .title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: #000;
+    display: block;
+    display: -webkit-box;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 44rpx;
+    margin-right: 16rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal
+}
+
+.start-end .title-box:last-child {
+    padding-bottom: 0
+}
+
+.start-end .title-box .cricle {
+    background: #e4e4e4;
+    border-radius: 50%;
+    display: block;
+    height: 10rpx;
+    left: 0;
+    position: absolute;
+    top: 17rpx;
+    width: 10rpx;
+    z-index: 2
+}
+
+.start-end .title-box:last-child .cricle {
+    background: #18b86e
+}
+
+.start-end .title-box .cricle::before {
+    background: #e4e4e4;
+    content: "";
+    display: block;
+    height: 100rpx;
+    left: 4.5rpx;
+    position: absolute;
+    width: 1rpx
+}
+
+.start-end .title-box:first-child .cricle::before {
+    top: 10rpx
+}
+
+.start-end .title-box:last-child .cricle::before {
+    bottom: 10rpx
+}
+
+.start-end-trip .desc {
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 26rpx;
+    margin-top: 27rpx
+}
+
+.start-end-trip.canceled .cricle {
+    background: #ccc!important
+}

@@ -1,0 +1,29 @@
+<template name="popfcMile">
+    <action-sheet bind:close="onClosePopfcMile" footer="slot" iconType="none" show="{{showPopfcMile}}" title="slot" transitionStyle="background: url('https://file.40017.cn/flightnew/mihawk/ad/popfc-mile-title.png') 0 0 / 100% 196rpx no-repeat, #FFFFFF;" zIndex="{{popupzIndex}}">
+        <view class="ad-popfc-mile-title" slot="title">
+            <rich-text nodes="{{adItems[0].TITLE}}"></rich-text>
+        </view>
+        <view class="ad-popfc-mile-content">
+            <view class="ad-popfc-mile-content-amount">
+                <view>立省</view>
+                <view>{{adItems[0].AMOUNT}}元</view>
+            </view>
+            <image class="ad-popfc-mile-content-image" src="https://file.40017.cn/flightnew/mihawk/ad/popfc-mile-bg.png"></image>
+            <view class="ad-popfc-mile-content-desc" wx:if="{{adItems[0].TEXT}}">{{adItems[0].TEXT}}</view>
+            <view class="ad-popfc-mile-content-countdown" wx:else>
+                <view class="ad-popfc-mile-content-countdown-container">
+                    <view class="ad-popfc-mile-content-countdown-item">{{adItems[0].hours}}</view>
+                    <view style="padding-bottom: 10rpx">:</view>
+                    <view class="ad-popfc-mile-content-countdown-item">{{adItems[0].minutes}}</view>
+                    <view style="padding-bottom: 10rpx">:</view>
+                    <view class="ad-popfc-mile-content-countdown-item">{{adItems[0].seconds}}.{{adItems[0].milliseconds}}</view>
+                </view>
+                <view class="ad-popfc-mile-content-countdown-text">后失效</view>
+            </view>
+        </view>
+        <view class="ad-popfc-mile-footer" slot="footer">
+            <view bind:tap="onClosePopfcMile" class="ad-popfc-mile-footer-btn" data-param="continue">继续预约</view>
+            <view bind:tap="onClosePopfcMile" class="ad-popfc-mile-footer-btn-cancel" data-param="cancel">放弃优惠</view>
+        </view>
+    </action-sheet>
+</template>

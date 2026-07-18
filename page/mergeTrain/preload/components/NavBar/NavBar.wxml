@@ -1,0 +1,16 @@
+<view style="height:{{totalTopHeight}}px"></view>
+<view class="nav-bar" style="color:{{color}};background:{{background}}">
+    <view style="height:{{statusBarHeight}}px"></view>
+    <view class="main-bar flex-box v-flex-center" style="height:{{titleBarHeight}}px">
+        <view class="{{isIPhone?'flex1 flex-box':''}}">
+            <view bindtap="handleBack" class="back-btn">
+                <image class="back-icon" src="{{image}}" style="{{size}}"></image>
+            </view>
+        </view>
+        <slot wx:if="{{isCustom}}"></slot>
+        <view class="bar-content {{isCareMode?'love-care':''}} {{isIPhone?'':'flex1'}}" style="text-align:{{isIPhone?'center':'left'}}" wx:else>{{title}}</view>
+        <view class="flex1">
+            <view class="right-part"></view>
+        </view>
+    </view>
+</view>

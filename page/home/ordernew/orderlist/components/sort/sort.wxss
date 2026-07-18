@@ -1,0 +1,56 @@
+.sort-box,.sort-box-invoice {
+    -webkit-box-align: center;
+    -webkit-box-pack: justify;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    display: flex;
+    height: 40px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 99
+}
+
+.sort-title {
+    -webkit-box-align: center;
+    display: -webkit-box;
+    font-size: 25rpx;
+    height: 76rpx;
+    line-height: 76rpx;
+    text-align: center
+}
+
+.sort-box .sort-choose {
+    color: #6554e0;
+    width: 40%
+}
+
+.sort-box .sort-nochoose {
+    color: #333;
+    width: 40%
+}
+
+.sort-box-invoice .sort-choose {
+    color: #6554e0;
+    width: 30%
+}
+
+.sort-box-invoice .sort-nochoose {
+    color: #333;
+    width: 30%
+}
+
+.sort-fliter {
+    color: #333;
+    text-align: right;
+    width: 20%;
+    z-index: 99
+}
+
+.sort-icon {
+    display: block;
+    height: 35rpx;
+    margin: 0 5px;
+    transform: translateY(2rpx);
+    width: 35rpx;
+    z-index: 99
+}

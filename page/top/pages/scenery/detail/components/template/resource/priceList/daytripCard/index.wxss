@@ -1,0 +1,190 @@
+@import "../../../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../../../page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/tagList/index.wxss";
+
+.daytrip-item {
+    display: flex;
+    padding: 26rpx 24rpx 0;
+    position: relative
+}
+
+.daytrip-item.dayTripCar {
+    padding-bottom: 20rpx
+}
+
+.daytrip-item.last-item.dayTripCar {
+    padding-bottom: 0
+}
+
+.daytrip-item.dayTripCar.hasLine::before {
+    border-bottom: 1rpx solid hsla(0,0%,84%,.4);
+    content: "";
+    left: 24rpx;
+    position: absolute;
+    right: 20rpx;
+    top: 0
+}
+
+.daytrip-item .img-box {
+    border-radius: 12rpx;
+    flex: none;
+    margin-right: 12rpx;
+    overflow: hidden;
+    position: relative;
+    width: 160rpx
+}
+
+.daytrip-item .img-box .departure {
+    background: linear-gradient(180deg,transparent 8%,rgba(0,0,0,.3) 33%,rgba(0,0,0,.8));
+    bottom: 0;
+    color: #fff;
+    font-size: 20rpx;
+    height: 56rpx;
+    left: 0;
+    line-height: 140%;
+    padding-bottom: 4rpx;
+    position: absolute;
+    width: 100%
+}
+
+.daytrip-item .ticket-wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden
+}
+
+.daytrip-item .ticket-name {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    color: #111;
+    display: -webkit-box;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 8rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.daytrip-item .first-row-label {
+    flex-wrap: wrap;
+    height: 31rpx;
+    margin-bottom: 12rpx;
+    overflow: hidden;
+    width: fit-content
+}
+
+.daytrip-item .first-row-label .item {
+    align-items: center;
+    color: #4247b3;
+    display: flex;
+    flex: none;
+    font-size: 22rpx;
+    line-height: 140%
+}
+
+.daytrip-item .first-row-label .item:not(:first-child)::before {
+    background: #d8d8d8;
+    content: "";
+    height: 18rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.daytrip-item .comment-emotional {
+    height: 31rpx;
+    margin-bottom: 12rpx;
+    width: fit-content
+}
+
+.daytrip-item .comment-emotional .score {
+    background: #f3fff8;
+    border-radius: 4rpx;
+    color: #00b075;
+    font-size: 24rpx;
+    height: 28rpx;
+    line-height: 24rpx;
+    margin-right: 6rpx;
+    padding: 0 6rpx
+}
+
+.daytrip-item .comment-emotional .phrase {
+    color: #444;
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.daytrip-item .btn-block {
+    align-items: center;
+    display: flex;
+    justify-content: flex-end;
+    position: relative
+}
+
+.daytrip-item .btn-block .book-price-node {
+    transition: margin-top .2s linear
+}
+
+.daytrip-item .price-box {
+    flex-direction: column
+}
+
+.daytrip-item .price-box.has-coupon {
+    align-items: flex-end;
+    padding-bottom: 30rpx
+}
+
+.daytrip-item .coupon-tip {
+    background: linear-gradient(270deg,#fdeae6,#fef6f5);
+    border-radius: 4rpx 4rpx 12rpx 4rpx;
+    bottom: 0;
+    height: 30rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    right: 90rpx
+}
+
+.daytrip-item .coupon-tip .coupon-tip-item {
+    color: #ff421c;
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.daytrip-item .coupon-tip .coupon-tip-item:not(:first-child)::before {
+    border-right: 1rpx solid #ff512e;
+    content: "";
+    display: inline-flex;
+    height: 18rpx;
+    margin: 0 6rpx;
+    transform: translateY(2rpx);
+    width: 1px
+}
+
+.daytrip-item .coupon-tip .coupon-tip-arrow {
+    height: 14rpx;
+    width: 14rpx
+}
+
+.daytrip-item .btn-info {
+    align-items: center;
+    background: linear-gradient(271deg,#00c180,#1bc76e 99%);
+    border-radius: 12rpx;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 80rpx;
+    justify-content: center;
+    margin-left: 10rpx;
+    margin-top: auto;
+    text-align: center;
+    width: 80rpx
+}

@@ -1,0 +1,22 @@
+<template name="plane">
+    <view class="plane-container" wx:if="{{planeData.itemList&&planeData.itemList.length>0}}">
+        <view class="plane-header">
+            <text>{{planeData.desc}}</text>
+        </view>
+        <view class="plane-card-container">
+            <view catch:tap="goPlane" class="plane-card {{index%2===1?'right':''}}" data-item="{{item}}" wx:for="{{planeData.itemList}}" wx:key="index">
+                <view class="info">
+                    <view class="title i-ellipsis">
+                        <text maxLines="{{1}}" overflow="ellipsis" style="flex-shrink: 0">{{item.extendData.startCityName}}</text>
+                        <image class="trip-gap" src="https://file.40017.cn/saiooc/wx-sky/icon/trip_arrow.svg"></image>
+                        <text maxLines="{{1}}" overflow="ellipsis" style="flex-shrink: 0">{{item.extendData.endCityName}}</text>
+                    </view>
+                    <view class="date">{{item.extendData.startDateFormat}} {{item.extendData.startWeek}}</view>
+                </view>
+                <view class="action">
+                    <text>去预订</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

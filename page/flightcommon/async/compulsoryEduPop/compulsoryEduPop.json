@@ -1,0 +1,1 @@
+{"component":true,"renderer":"skyline","componentFramework":"glass-easel","lazyCodeLoading":"requiredComponents","rendererOptions":{"skyline":{"defaultDisplayBlock":true}},"usingComponents":{"empty":"/page/flightcommon/components/empty/index","actionsheet":"/page/flightcommon/async/sky/siskin/actionsheet/index"},"componentPlaceholder":{"actionsheet":"empty"}}

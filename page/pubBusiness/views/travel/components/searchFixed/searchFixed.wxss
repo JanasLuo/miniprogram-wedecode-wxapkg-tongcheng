@@ -1,0 +1,53 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.search-fixed {
+    align-items: center;
+    background: #fff;
+    display: flex;
+    left: 0;
+    padding-left: 24rpx;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 99
+}
+
+.search-navbar-back {
+    background: rgba(0,0,0,.2) url("https://pic5.40017.cn/i/ori/1xZfNOf9izm.png") no-repeat 50%;
+    background-size: 16rpx;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 16rpx
+}
+
+.search-content {
+    align-items: center;
+    background: #f6f8fb;
+    border-radius: 44rpx;
+    display: flex;
+    padding-left: 24rpx;
+    width: 100%
+}
+
+.search-location {
+    fong-weight: 600;
+    background: url("https://pic5.40017.cn/i/ori/1xW43wbgN5m.png") no-repeat 100%;
+    background-size: 16rpx;
+    color: #333;
+    font-size: 28rpx;
+    max-width: 30%;
+    padding-right: 20rpx
+}
+
+.search-divider {
+    background: #ccc;
+    border-radius: 2rpx;
+    height: 32rpx;
+    margin: 0 16rpx;
+    width: 1rpx
+}
+
+.search-text {
+    color: #9e9e9e;
+    font-size: 24rpx
+}

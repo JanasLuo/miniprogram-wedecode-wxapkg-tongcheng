@@ -1,0 +1,41 @@
+<template name="newdetailComment">
+    <view style="width: 1rpx;height: 1rpx"></view>
+    <view class="newcomment detail_B" data-flag="newcomment" data-name="点评问答" id="newcomment" wx:if="{{commentsCount!=0}}">
+        <view bind:tap="jumpComment" class="title" data-index="{{2}}" data-labid="{{1}}" mark:item="用户点评-查看全部">
+            <view class="left">
+                <text>用户点评</text>
+                <text style="font-size: 36rpx;margin-left: 10rpx">{{'('+commentsCount+')'}}</text>
+            </view>
+            <view class="right">
+                <text>查看全部</text>
+                <image src="https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_arrow_grey.png"></image>
+            </view>
+        </view>
+        <view class="newcomment-scroll-warp">
+            <view bind:tap="jumpComment" class="newcomment-list-box" data-current="{{index}}" data-index="{{2}}" data-labid="{{1}}" style="padding-top: {{index==0?28:40}}rpx" wx:for="{{commentsList}}" wx:key="index">
+                <view class="comment-header-box">
+                    <image class="head" src="{{item.memberHeaderImgUrl}}"></image>
+                    <image class="level" src="{{'https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/detail_dplev_'+(item.DPUserLevel||1)+'.png'}}"></image>
+                    <view class="comment-header-name-box">
+                        <text>{{item.dpUserName}}</text>
+                        <text>{{date.dateFormat(item.dpDate,'MM-dd')}} {{item.DPLocation?'·发布于'+item.DPLocation:''}}</text>
+                    </view>
+                </view>
+                <text class="text">{{item.dpContent}}</text>
+                <view class="img-list-box">
+                    <mpImage catchtap="previewImage" data-current="{{index}}" data-pindex="{{pindex}}" data-url="{{item.bigDpImgUrl}}" myClass="" src="{{itemC}}" style="width: {{isIOS?201:199}}rpx;margin-right: {{pindex==2?0:5}}rpx" wx:if="{{pindex<3}}" wx:for="{{item.dpImgUrl}}" wx:for-index="pindex" wx:for-item="itemC" wx:key="index"></mpImage>
+                    <view class="more" wx:if="{{item.dpImgUrl.length>3}}">
+                        <image src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/icon_allimg.png"></image>
+                        <text>{{item.dpImgUrl.length}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bind:tap="jumpComment" class="allcomment">
+            <text>查看全部用户点评</text>
+            <image src="https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_arrow_grey.png"></image>
+        </view>
+    </view>
+</template>
+
+<wxs module="date" src="../../../../page/top/utils/date.wxs"/>

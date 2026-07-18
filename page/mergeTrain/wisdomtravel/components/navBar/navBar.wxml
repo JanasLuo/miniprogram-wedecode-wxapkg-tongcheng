@@ -1,0 +1,26 @@
+<view style="width:100%;height:{{totalTopHeight}}px"></view>
+<view class="hx-nav-bar" style="background:{{backgroundColor||'#fff'}}">
+    <image class="hx-nav-bg" mode="scaleToFill" src="https://file.40017.cn/wisdomtravel/hxmix/mini_head.png"></image>
+    <view style="height:{{statusBarHeight}}px"></view>
+    <view class="flex-center-between" style="height:{{titleBarHeight}}px;padding-right:{{menuRight}}px">
+        <view class="{{isIPhone&&!shareBtn?'hx-nav-list':''}}">
+            <view bindtap="handleBtnClick" class="hx-back-btn">
+                <image class="hx-home-icon" src="https://file.40017.cn/trainwechat/hx/icon-home.png" wx:if="{{firstPage}}"></image>
+                <image class="hx-back-icon" src="/image/Back.1eb73b.svg" wx:else></image>
+            </view>
+        </view>
+        <view class="hx-bar-content {{isIPhone&&!shareBtn?'':'hx-nav-list'}}" style="text-align:{{isIPhone&&!shareBtn?'center':'left'}}">
+            <block wx:if="{{!!title}}">{{title}}</block>
+            <slot wx:else></slot>
+        </view>
+        <block wx:if="{{shareBtn}}">
+            <button class="hx-share-btn-wrap" openType="share">
+                <image class="hx-share-btn hx-share-animate1" src="https://file.40017.cn/wisdomtravel/wisdom/minip/book15/hx-b15-share-wechat.png"></image>
+                <image class="hx-share-btn2 hx-share-animate2" src="https://file.40017.cn/wisdomtravel/wisdom/minip/book15/hx-b15-share-icon.png"></image>
+                <view class="hx-share-btn-border"></view>
+            </button>
+            <view style="width: {{menuWidth}}px"></view>
+        </block>
+        <view class="hx-nav-list" wx:else></view>
+    </view>
+</view>

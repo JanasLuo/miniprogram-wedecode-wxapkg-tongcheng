@@ -1,0 +1,34 @@
+<view class="booking-card-wrap {{!isMultiTab?'two-card-tab':''}} {{activeTab===0?'is-first':''}} {{activeTab===tabList.length-1?'is-last':''}}" wx:if="{{tabList.length}}">
+    <view class="tab-header">
+        <view bindtap="onTabChange" class="tab-item {{activeTab===index?'active':''}} {{activeTab-1===index?'prev-active hide-line':''}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{tabList}}" wx:key="mainTitle">
+            <view class="tab-item-content">
+                <view class="main-title">
+                    <view class="active-image" hidden="{{activeTab!==index}}">
+                        <image class="img" mode="heightFix" src="{{item.iconBottom}}"></image>
+                    </view>
+                    <view hidden="{{activeTab===index}}">{{item.mainTitle}}</view>
+                    <view class="tab-tip" hidden="{{item.tabType==='ai'||!item.tabTip||!item.tabTip.isShow}}">{{item.tabTip.tipText}}</view>
+                    <image class="tab-img" mode="aspectFit" src="{{item.img}}" wx:if="{{(item.tabType==='ai'||activeTab===index)&&item.img}}"></image>
+                </view>
+            </view>
+            <view class="tab-tag" hidden="{{activeTab!==index}}">{{item.subTitle}}</view>
+            <view class="tab-mask-line">
+                <view class="tab-active-line" wx:if="{{activeTab===index}}"></view>
+            </view>
+            <view class="tab-divider"></view>
+            <view class="tab-active-bg-left"></view>
+            <view class="tab-active-bg-right"></view>
+        </view>
+    </view>
+    <view class="tab-content-wrapper">
+        <view hidden="{{activeItem.tabType!=='ai'}}">
+            <aiMode activeItem="{{activeItem}}" activeTab="{{activeTab}}" locationCity="{{locationCity}}" questionRows="{{questionRows}}"></aiMode>
+        </view>
+        <view hidden="{{activeItem.tabType!=='tailor'}}">
+            <tailorCard bind:openDestPop="onOpenDestPop" bind:submit="onSubmit" config="{{activeItem}}" destCity="{{destCity}}" locationCity="{{locationCity}}" locationType="{{locationType}}" privateStrategy="{{privateStrategy}}"></tailorCard>
+        </view>
+        <view hidden="{{activeItem.tabType!=='dp'}}">
+            <flightHotelCard bind:submit="onSubmit" config="{{activeItem}}" isAgent="{{isAgent}}" locationCity="{{locationCity}}" locationType="{{locationType}}"></flightHotelCard>
+        </view>
+    </view>
+</view>

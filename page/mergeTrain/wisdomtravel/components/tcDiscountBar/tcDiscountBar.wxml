@@ -1,0 +1,11 @@
+<view bindtap="checkCoupon" class="flex-center-between coupon-bar">
+    <view class="coupon-title">同程优惠</view>
+    <view class="align-center coupon-info">
+        <block wx:if="{{enableCouponCount.length}}">
+            <text style="color: #ff6531">{{enableCouponCount}}张</text>
+            <text style="color: #999">可用</text>
+        </block>
+        <text style="{{!trainCoupon||!trainCoupon.price?'color: #999;':'color: #FF6A39;'}}" wx:else>{{showText}}</text>
+        <view class="info_icon"></view>
+    </view>
+</view>

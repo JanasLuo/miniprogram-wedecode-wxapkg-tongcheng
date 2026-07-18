@@ -1,0 +1,19 @@
+<popupBase bind:close="closeEditPop" data-clicktype="'取消'" visible="{{true}}">
+    <view class="touristPopContainer">
+        <view class="touristEditTitle">
+            <text class="titleText">{{type==='add'?'新增常旅':'编辑常旅'}}</text>
+            <mpImage bindtap="closeEditPop" data-clicktype="'取消'" mode="aspectFit" myClass="closeIcon" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></mpImage>
+        </view>
+        <view class="EditScroll">
+            <touristEditForm bind:openBookInfo="openBookingInfo" bind:updateFormVal="updateFormVal" formConfig="{{formConfig}}" formType="{{type}}" formVal="{{formVal}}" showBookInfoArrow="{{touristInfo.showBookInfoArrow}}"></touristEditForm>
+            <view class="userTip">
+                <text>我们会收集并储存上述信息，用于门票预订。</text>
+            </view>
+        </view>
+        <view bindtap="submit" class="safe-padding-bottom submitBtn">
+            <view class="text">保存</view>
+        </view>
+    </view>
+    <tipsPop bind:close="closeTipsPop" tipsPop="{{tipsPop}}" wx:if="{{tipsPop.show}}"></tipsPop>
+    <toast id="toast"></toast>
+</popupBase>

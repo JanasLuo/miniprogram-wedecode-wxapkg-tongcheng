@@ -1,0 +1,148 @@
+<navbar background="{{navbar.background}}" bind:navigateback="handleGoBack" color="{{navbar.color}}" image="{{navbar.image}}" isCareMode="{{loveCare}}" title="{{navbar.title}}"></navbar>
+<view class="page {{loveCare?'love-care':''}}">
+    <view class="auto-login-fail flex-box v-flex-center thin-border-top" wx:if="{{isPswError||isRefundLoginError||isChangeLoginError}}">
+        <view class="tip-icon"></view>
+        <view wx:if="{{isPswError}}">您的出票申请因12306账号密码错误无法继续进行，需重新登录12306账号申请出票</view>
+        <view wx:elif="{{isRefundLoginError||isChangeLoginError}}">您的{{isRefundLoginError&&'退票'||isChangeLoginError&&'改签'}}申请因12306账号密码错误导致{{isRefundLoginError&&'退票'||isChangeLoginError&&'改签'}}失败，请重新登录</view>
+    </view>
+    <view class="panel-box">
+        <view class="newui-head">
+            <view class="newui-title flex-box v-flex-center">请登录<image src="https://file.40017.cn/trainwechat/login-prom-12306.png?v1"></image>账号</view>
+            <view class="newui-subtitle"></view>
+        </view>
+        <view class="newui-top">
+            <view class="newui-train-icon"></view>
+            <loginPreferential prefInfo="{{preferentialInfo}}" wx:if="{{preferentialInfo.show}}"></loginPreferential>
+        </view>
+        <view class="panel {{loginCarUI?'new-car-ui-pannel':''}}">
+            <view class="kyfw-box">
+                <view class="list flex-box v-flex-center thin-border-bottom">
+                    <label class="kyfw-label kyfw-label-new {{loginStyle&&'kyfw-color'}}">账号</label>
+                    <view class="input-box flex1">
+                        <input alwaysEmbed="{{!0}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="userNameChange" class="li_input t-ellipsis" data-for-clear="hideNameClear" disabled="{{isPswError||isRefundLoginError||isChangeLoginError}}" focus="{{userNameFocus}}" maxlength="30" placeholder="{{loginStyle?'请输入12306用户名/手机/邮箱':'用户名/手机/邮箱'}}" placeholderClass="placeholder-class" type="text" value="{{userName}}"></input>
+                    </view>
+                    <icon bindtap="clearInput" class="text-clear mr" color="#ccc" data-for-prop="userName" hidden="{{hideNameClear!=false}}" size="20" type="clear"></icon>
+                    <view bindtap="historyMaskShow" class="history-toggle" wx:if="{{history.length&&!isPswError&&!(isRefundLoginError||isChangeLoginError)}}">切换</view>
+                </view>
+                <view class="list flex-box v-flex-center" wx:if="{{!loginStyle||loginStyle&&history.length||showPassWd}}">
+                    <label class="kyfw-label kyfw-label-new {{loginStyle&&'kyfw-color'}}">密码</label>
+                    <view class="input-box flex1">
+                        <input alwaysEmbed="{{!0}}" bindblur="inputBlur" bindfocus="inputFocus" bindinput="pswdChange" class="li_input" data-for-clear="hidePswdClear" focus="{{passwordFocus}}" maxlength="25" password="{{!showPswd}}" placeholder="请输入12306密码" placeholderClass="placeholder-class" value="{{pswd}}"></input>
+                    </view>
+                    <icon bindtap="clearInput" class="text-clear" color="#ccc" data-for-prop="pswd" hidden="{{hidePswdClear!=false}}" size="20" type="clear"></icon>
+                    <view bindtap="toggleShowPswd" class="eye-area {{showPswd?'eye-act':''}}">
+                        <i class="icon-main icon-eye"></i>
+                    </view>
+                </view>
+            </view>
+            <view class="link thin-border-top {{loginStyle&&!history.length&&!showPassWd&&'link-padding'}}">
+                <view class="link-btns" hidden="{{loginStyle&&!history.length&&!showPassWd}}">
+                    <agreement-checkbox bindagreementChange="agreementChange" id="agreementCheckbox" loveCare="{{loveCare}}" pageNameCode="{{pageNameCode}}"></agreement-checkbox>
+                    <view class="flex1"></view>
+                    <label bindtap="forgetPswd" class="forget-pswd" data-type="forgetPswd">{{loveCare?'':'一键'}}找回密码</label>
+                </view>
+            </view>
+            <block wx:if="{{loginStyle}}">
+                <view bindtap="login" class="train-btn login-btn" wx:if="{{history.length||showPassWd}}">
+                    <text class="flex-box v-flex-center newui-pref-btn" wx:if="{{preferentialInfo.btnTip||unPrefInfoBtnTip}}">{{preferentialInfo.btnTip||unPrefInfoBtnTip}}</text>登录12306</view>
+                <view bindtap="nextStep" class="train-btn login-btn" wx:else>
+                    <text class="flex-box v-flex-center newui-pref-btn" wx:if="{{preferentialInfo.btnTip||unPrefInfoBtnTip}}">{{preferentialInfo.btnTip||unPrefInfoBtnTip}}</text>下一步</view>
+            </block>
+            <view bindtap="login" class="train-btn login-btn" wx:else>
+                <text class="flex-box v-flex-center newui-pref-btn" wx:if="{{preferentialInfo.btnTip||unPrefInfoBtnTip}}">{{preferentialInfo.btnTip||unPrefInfoBtnTip}}</text>登录12306</view>
+            <view bindtap="regAccount" class="train-btn register-btn flex-box v-flex-center h-flex-center">
+                <view>
+                    <view>极速注册</view>
+                    <view class="register-btn-tip">仅需身份证号和手机号</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <block wx:if="{{!loginCarUI}}">
+        <view class="refuse-tip flex-box" wx:if="{{showZrqp||isShowInvitaion||openKp>=1}}">
+            <view class="tip-left-line"></view>
+            <view class="tip-text" wx:if="{{loginStyle&&history.length}}">不想登录当前账号？推荐以下方案</view>
+            <view class="tip-text" wx:elif="{{loginStyle&&!history.length}}">无12306账号？推荐以下方案</view>
+            <view class="tip-text" wx:else>不想登录？推荐以下方案</view>
+            <view class="tip-right-line"></view>
+        </view>
+    </block>
+    <block wx:if="{{loginCarUI}}">
+        <hxRecommand extLoginPageArgs="{{hxCarRecommandArgs}}" wx:if="{{hxCarRecommandArgs.ab=='B'}}"></hxRecommand>
+        <view class="new-kp-ui-container" wx:if="{{isShowInvitaion||hxFrom!='hx'&&openKp==1}}">
+            <view class="title-header-box">
+                <image class="icon-small-train" src="https://file.40017.cn/huochepiao/app-fe/tc/wx/login/icon-login-bottom-header-train.png"></image>
+                <view class="title">不想登录？推荐以下方案</view>
+            </view>
+            <view class="new-kp-shelf-box">
+                <kp bindbuyKp="buyKp" bindsetKp="setKp" id="kpTemp" isShowInvitaion="{{isShowInvitaion}}" loginCarUI="{{loginCarUI}}" loveCare="{{loveCare}}" wx:if="{{hxFrom!='hx'&&openKp==1}}"></kp>
+                <invitation invitaionConfig="{{invitaionConfig}}" loginCarUI="{{loginCarUI}}" loveCare="{{loveCare}}" sceneValue="{{sceneValue}}" wx:if="{{isShowInvitaion}}"></invitation>
+            </view>
+        </view>
+        <hxLoginKp bindhxNoticeBuy="hxNoticeBuy" bindsetHxShelf="setHxShelf" bindsetShelfEvt="setShelfEvt" bookType="{{hxBookType}}" from="{{from}}" id="hxLoginKp" isNewUI="{{loginCarUI}}" req12306ListFail="{{req12306ListFail}}" transferType="{{transferType}}" wx:if="{{isShowHXKP}}"></hxLoginKp>
+        <hxRecommand extLoginPageArgs="{{hxCarRecommandArgs}}" wx:if="{{hxCarRecommandArgs.ab=='A'}}"></hxRecommand>
+    </block>
+    <block wx:if="{{!loginCarUI}}">
+        <kp bindbuyKp="buyKp" bindsetKp="setKp" id="kpTemp" loveCare="{{loveCare}}" wx:if="{{hxFrom!='hx'&&openKp==1}}"></kp>
+    </block>
+    <zrqp bind:buyZrqp="buyZrqp" bind:setZrqp="setZrqp" bind:zrqpExplain="zrqpExplain" btnTxt="{{btnTxt}}" sku="{{currencyShelf}}" zrqpScene="{{zrqpScene}}" wx:if="{{isZrqp==1}}"></zrqp>
+    <hxLoginKp bindhxNoticeBuy="hxNoticeBuy" bindsetHxShelf="setHxShelf" bindsetShelfEvt="setShelfEvt" bookType="{{hxBookType}}" from="{{from}}" id="hxLoginKp" isNewUI="{{loginCarUI}}" req12306ListFail="{{req12306ListFail}}" transferType="{{transferType}}" wx:if="{{isShowHXKP&&!loginCarUI}}"></hxLoginKp>
+    <invitation bindinvitationTrack="invitationTrack" invitaionConfig="{{invitaionConfig}}" loveCare="{{loveCare}}" sceneValue="{{sceneValue}}" wx:if="{{isShowInvitaion&&!loginCarUI}}"></invitation>
+    <view class="{{isIphoneX?'bottombar':''}}"></view>
+</view>
+<confirmMsg catch:cancelEvent="goRegister" catch:confirmEvent="reLogin" confirmMsg="{{loginFailConfig}}" isShowConfirm="{{showLoginFail}}">
+    <view class="cs-title" slot="customConfirm-slotTitle">该手机号登录失败<view bindtap="closeLoginFail" class="close-icon"></view>
+    </view>
+    <view class="csi-box" slot="customConfirm-slotMsg">
+        <view class="cs-item">若您注册过12306账号，可尝试用<text class="csi-bold">用户名或邮箱</text>登录；</view>
+        <view class="cs-item">若您未注册过12306账号，可用该手机号进行注册。</view>
+    </view>
+</confirmMsg>
+<idverify id="idverify"></idverify>
+<popMask id="historyMask">
+    <passenger-account bindaddAccount="addAccount" bindremove="removePassenger" bindremovePassenger="removePassenger" bindtoggleAccount="toggleAccount" history="{{history}}" id="passengerAccount" showHistoryBottom="{{showHistoryBottom}}"></passenger-account>
+</popMask>
+<layerMask bgclose="true" custom="true" id="kpLayer" type="B">
+    <view class="fap-box">
+        <view class="fap-main">
+            <view class="fap-title">{{kp.Slogan}}</view>
+            <view class="fap-price">¥<text>{{kp.SalePrice}}</text>/张</view>
+            <view class="fap-infos" wx:if="{{kp._SubTitleTwo}}">
+                <view class="fap-detail">{{kp._SubTitleTwo}}</view>
+            </view>
+            <view wx:else>
+                <view class="fap-detail">含{{kp.SalePrice}}元免核验购票费用</view>
+            </view>
+        </view>
+        <view class="flex-box v-flex-center thin-border-top">
+            <view bindtap="cancelKp" class="fap-btn1 thin-border-right flex1">{{kp._LeftBtnText||'不需要'}}</view>
+            <view bindtap="acceptKp" class="fap-btn2 flex1">{{kp._RightBtnText||'继续购票'}}</view>
+        </view>
+    </view>
+</layerMask>
+<layerMask custom="true" id="noverify12306Model" type="B">
+    <view class="model-box">
+        <view class="model-top">
+            <view class="model-bg">
+                <view class="model-tip">
+                    <view class="tip-bold">当天无法12306购票</view>
+                    <view class="model-recommend">您已取消订单3次，根据铁路局规定今天已无法购票，推荐：</view>
+                </view>
+            </view>
+        </view>
+        <view class="model-main">
+            <view class="model-title">{{noVerify12306.mainTitle}}</view>
+            <view class="model-content">{{noVerify12306.subTitle}}</view>
+            <view class="lead-kp-guide-new flex-box">
+                <view class="lkgn-icon"></view>
+                <view class="lkgn-tips">{{noVerify12306.ContentDescTwo}}</view>
+            </view>
+            <view class="model-btn">
+                <view bindtap="noVerify12306Confirm" class="model-btn-confirm">{{noVerify12306.DownBtn}}</view>
+                <view bindtap="noVerify12306Cancel" class="model-btn-cancel">继续12306购票</view>
+            </view>
+            <image bindtap="noVerify12306Close" class="modal-close" src="https://file.40017.cn/trainwechat/miniapp/icon/verify-close-icon.png"></image>
+        </view>
+    </view>
+</layerMask>
+<wxModal id="wxModal"></wxModal>

@@ -1,0 +1,387 @@
+.caring-model .font-size-52 {
+    font-size: 52rpx!important
+}
+
+.caring-model .font-size-36 {
+    font-size: 36rpx
+}
+
+.caring-model .font-size-33 {
+    font-size: 33rpx
+}
+
+.caring-model .font-size-32 {
+    font-size: 32rpx
+}
+
+.caring-model .font-size-28 {
+    font-size: 28rpx
+}
+
+.caring-model .font-size-24 {
+    font-size: 24rpx
+}
+
+.caring-model .color3 {
+    color: #333
+}
+
+.caring-model #notice {
+    display: none
+}
+
+.caring-model .filter-bar-bottomtxt-new .line:first-child {
+    background: linear-gradient(90deg,hsla(0,0%,89%,0),#e4e4e4);
+    border-radius: 2rpx;
+    height: 4rpx;
+    width: 64rpx
+}
+
+.caring-model .filter-bar-bottomtxt-new .line:last-child {
+    background: linear-gradient(270deg,hsla(0,0%,89%,0),#e4e4e4);
+    border-radius: 2rpx;
+    height: 4rpx;
+    width: 64rpx
+}
+
+.caring-model .tab-content wx-span {
+    line-height: 100rpx
+}
+
+.caring-model .tab-content wx-span.active::before {
+    background-color: #06c584;
+    border-radius: 4rpx;
+    bottom: -3rpx;
+    height: 8rpx;
+    width: 70rpx
+}
+
+.caring-model .tab-content wx-span wx-text {
+    bottom: 16rpx
+}
+
+.caring-model .list-item-info {
+    padding-top: 36rpx
+}
+
+.caring-model .list-item-time {
+    padding-bottom: 36rpx
+}
+
+.caring-model .cross-center {
+    padding-left: 4rpx
+}
+
+.caring-model .crni-btn {
+    background-color: #06c584;
+    border-radius: 30rpx;
+    padding: 10rpx 18rpx
+}
+
+.caring-model .cross-left .thin-border-right::before {
+    border-right-width: 0
+}
+
+.caring-model .cc-station-img {
+    background-size: cover;
+    margin: 0 24rpx;
+    width: 120rpx
+}
+
+.caring-model .cp-num {
+    color: #ff6a39;
+    font-weight: 400
+}
+
+.caring-model .c-tag {
+    color: #ff6a39
+}
+
+.caring-model.font-size-36 {
+    font-size: 36rpx
+}
+
+.caring-model .trans-intr {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.caring-model .seat-btn .button {
+    font-size: 32rpx
+}
+
+.caring-model .seat-price-new .org-price {
+    color: #ff6a39
+}
+
+.caring-model .new-layout .item-price-detail {
+    align-items: baseline;
+    display: flex
+}
+
+.caring-model .seats-list .seat-btn {
+    flex: 1.1
+}
+
+.caring-model .seats-list .seat-price-new {
+    flex: 1.5
+}
+
+.caring-model .seats-list .seat-name {
+    flex: .8
+}
+
+.caring-model .seats-list .seat-num {
+    flex: .5
+}
+
+.caring-model .seats-list .seat-btn .button {
+    background-color: #06c584;
+    border-radius: 40rpx;
+    height: 68rpx;
+    line-height: 68rpx;
+    width: 168rpx
+}
+
+.caring-model .seats-list .seat-btn .button.btn-rob {
+    background-color: #ff6a39;
+    width: 168rpx
+}
+
+.caring-model .new-layout .item-price-detail::after,.caring-model .new-layout .item-price-detail::before {
+    font-size: 28rpx
+}
+
+.caring-model .new-layout-seats {
+    grid-row-gap: 8rpx;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 50% 50%;
+    height: 80rpx
+}
+
+.caring-model .new-layout {
+    margin-right: 24rpx
+}
+
+.caring-model .bespoke-rob {
+    color: #ff6a39;
+    padding-right: 0
+}
+
+.caring-model .train-seats-box {
+    align-items: center
+}
+
+.caring-model.loading,.caring-model.p-loading {
+    height: 220rpx
+}
+
+.caring-model .grab-ticket {
+    color: #ff6a39
+}
+
+.caring-model .item-row .train-no {
+    font-weight: 400
+}
+
+.caring-model .item-row .trainNo-arrow {
+    background-color: #e4e4e4;
+    width: 120rpx
+}
+
+.caring-model.train-item {
+    margin-top: 12rpx
+}
+
+.caring-model.train-item.visted {
+    background-color: #fff
+}
+
+.caring-model .seat-wrap {
+    border-bottom: 1rpx solid #e4e4e4
+}
+
+.caring-model .seat-wrap:last-child {
+    border-bottom: 0
+}
+
+.caring-model .newUI-more {
+    padding: 0
+}
+
+.caring-model .transfer-bottonm-detail {
+    align-items: flex-start;
+    flex-direction: column
+}
+
+.caring-model .transfer-bottonm-detail-wrap {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    overflow-x: initial
+}
+
+.caring-model .span-new.thin-border-all::before {
+    left: -8rpx;
+    top: -8rpx;
+    transform: scale(.7)
+}
+
+.caring-model .transfer-bottonm-detail .span-new {
+    font-size: 32rpx;
+    height: 30rpx;
+    margin-right: 26rpx;
+    width: 46rpx
+}
+
+.caring-model .first-trans {
+    margin-bottom: 18rpx
+}
+
+.caring-model .second-trans {
+    width: 318rpx
+}
+
+.caring-model .transfer-price {
+    margin-top: -8rpx;
+    width: auto
+}
+
+.caring-model .transfer-price .span {
+    color: #ff6a39;
+    font-size: 52rpx
+}
+
+.caring-model .transfer-location {
+    margin: 12rpx 0
+}
+
+.caring-model.tc-change .travel .tag {
+    text-align: center;
+    width: 64rpx
+}
+
+.caring-model.tc-change .travel wx-view {
+    font-size: 32rpx
+}
+
+.caring-model.tc-change .tips {
+    font-size: 28rpx
+}
+
+.caring-model.tc-change .tips .line {
+    font-weight: 400
+}
+
+.caring-model .item-price-detail:after {
+    color: #999;
+    content: "起";
+    font-size: 28rpx
+}
+
+.caring-model .item-price-detail:before {
+    content: "¥";
+    font-size: 28rpx;
+    padding-right: 0
+}
+
+.caring-model .item-price {
+    color: #ff6a39;
+    font-size: 52rpx;
+    position: relative
+}
+
+.caring-model .travel {
+    align-items: center
+}
+
+.caring-model .travel .item.trainno {
+    font-size: 32rpx
+}
+
+.caring-model .travel .item.trainno:nth-child(1) {
+    margin-bottom: 18rpx;
+    margin-left: 0
+}
+
+.caring-model .travel .item,.caring-model .travel .item.trainno {
+    margin-left: 0
+}
+
+.caring-model .travel .item .tag {
+    font-size: 32rpx;
+    margin-right: 22rpx
+}
+
+.caring-model .tag.thin-border-all::before {
+    left: 0;
+    top: -4rpx;
+    transform: scale(.7);
+    width: 150%
+}
+
+.caring-model .train-wrap .end-time,.caring-model .train-wrap .start-time {
+    font-size: 52rpx
+}
+
+.caring-model .train-wrap .from-city-new,.caring-model .train-wrap .to-city-new,.caring-model.tc-change .change-station {
+    font-size: 32rpx
+}
+
+.caring-model .travel.flex-box .item.flex-box:nth-child(2) {
+    margin-left: 0
+}
+
+.caring-model .travel.flex-box .item.flex-box:nth-child(1) {
+    margin-bottom: 18rpx
+}
+
+.caring-model .to-city.to-city-new {
+    max-width: none
+}
+
+.caring-model .flight-co-no {
+    justify-content: space-between
+}
+
+.caring-model.flight-panel .item-wrap {
+    padding-left: 24rpx;
+    padding-right: 24rpx
+}
+
+.caring-model.no-result-box .title {
+    font-size: 36rpx;
+    margin-bottom: 20rpx
+}
+
+.caring-model.no-result-box .subtitle {
+    font-size: 32rpx
+}
+
+.caring-model.no-result-box .title::before {
+    height: 4rpx;
+    left: 91rpx
+}
+
+.caring-model.no-result-box .title::after {
+    height: 4rpx;
+    right: 91rpx
+}
+
+.caring-model.font-size-32 {
+    font-size: 32rpx
+}
+
+.caring-model .item-wrap .add-day-tips,.caring-model .item-wrap .cross-day,.caring-model .train-wrap .cross-day {
+    right: -12rpx;
+    top: -18rpx
+}
+
+.caring-model.cross-flight-voucher {
+    font-size: 28rpx
+}
+
+.caring-model .train-taking {
+    white-space: nowrap
+}

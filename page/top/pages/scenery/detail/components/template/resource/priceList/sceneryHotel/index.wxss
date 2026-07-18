@@ -1,0 +1,251 @@
+@import "../../../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../../../page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/tagList/index.wxss";
+
+.scenery-hotel {
+    align-items: stretch;
+    display: flex;
+    padding: 24rpx 20rpx 0 24rpx;
+    position: relative
+}
+
+.scenery-hotel__image {
+    border-radius: 12rpx;
+    overflow: hidden;
+    position: relative;
+    width: 160rpx
+}
+
+.scenery-hotel__image-video {
+    height: 30rpx;
+    width: 30rpx
+}
+
+.scenery-hotel__image-mask {
+    border-radius: 0 0 12rpx 12rpx;
+    bottom: 0;
+    height: 56rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    width: 100%
+}
+
+.scenery-hotel__image-mask--gradient {
+    background: linear-gradient(180deg,transparent,rgba(0,0,0,.3) 47%,#000)
+}
+
+.scenery-hotel__image-mask-content {
+    align-items: flex-end;
+    bottom: 0;
+    flex-direction: column;
+    left: 0;
+    padding-bottom: 4rpx;
+    position: absolute
+}
+
+.scenery-hotel__image-mask-content,.scenery-hotel__image-video-wrap {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+    width: 100%
+}
+
+.scenery-hotel__image-video-wrap {
+    align-items: center;
+    margin-bottom: 6rpx;
+    padding-right: 10rpx
+}
+
+.scenery-hotel__image-distance {
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 20rpx;
+    line-height: 28rpx;
+    overflow: hidden;
+    padding: 0 10rpx;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.scenery-hotel__info {
+    flex: 1;
+    margin-left: 16rpx;
+    width: 0
+}
+
+.scenery-hotel__info .title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-bottom: 12rpx
+}
+
+.scenery-hotel__info .tags-line {
+    flex-wrap: wrap;
+    height: 36rpx;
+    overflow: hidden
+}
+
+.scenery-hotel__info .tags-item {
+    font-size: 22rpx;
+    line-height: 24rpx;
+    margin-bottom: 16rpx;
+    margin-right: 8rpx;
+    white-space: nowrap
+}
+
+.scenery-hotel__info .tags-item:not(:first-child)::before {
+    background-color: #d8d8d8;
+    content: "";
+    display: inline-block;
+    height: 18rpx;
+    margin-right: 8rpx;
+    width: 1rpx
+}
+
+.scenery-hotel__package-list {
+    padding-right: 28rpx;
+    position: relative
+}
+
+.scenery-hotel__package-item {
+    align-items: flex-start;
+    display: flex;
+    margin-bottom: 12rpx
+}
+
+.scenery-hotel__package-item:last-child {
+    margin-bottom: 0
+}
+
+.scenery-hotel__package-icon {
+    color: #00b075;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    font-weight: 600;
+    line-height: 30rpx
+}
+
+.scenery-hotel__package-content {
+    align-items: flex-start;
+    display: flex;
+    margin-left: 8rpx;
+    min-width: 0
+}
+
+.scenery-hotel__package-description {
+    color: #444;
+    flex-shrink: 1;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.scenery-hotel__package-count {
+    color: #444;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    margin-left: 10rpx
+}
+
+.scenery-hotel__package-arrow {
+    height: 10rpx;
+    position: absolute;
+    right: 0;
+    top: 50rpx;
+    transition: transform .3s ease-in-out;
+    width: 18rpx
+}
+
+.scenery-hotel__buy {
+    margin-top: 10rpx
+}
+
+.scenery-hotel__buy-price {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+.scenery-hotel__buy-price-original {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-right: 8rpx;
+    text-decoration: line-through
+}
+
+.scenery-hotel__buy-btn {
+    background: linear-gradient(271deg,#00c180,#1bc76e 99%);
+    border-radius: 12rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 80rpx;
+    margin-left: 10rpx;
+    width: 80rpx
+}
+
+.scenery-hotel__discount {
+    margin-top: 8rpx
+}
+
+.scenery-hotel__discount-left {
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 6rpx 0 0 6rpx;
+    box-sizing: border-box;
+    color: #ff421c;
+    font-size: 22rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-right: -1rpx;
+    padding: 0 6rpx
+}
+
+.scenery-hotel__discount-arrow {
+    flex-shrink: 0;
+    height: 30rpx;
+    width: 21rpx
+}
+
+.scenery-hotel__discount-right {
+    align-items: center;
+    background: linear-gradient(90deg,#ff5000,#f20);
+    border-radius: 0 6rpx 6rpx 0;
+    box-sizing: border-box;
+    display: flex;
+    height: 30rpx;
+    margin-left: -1rpx;
+    padding-right: 8rpx
+}
+
+.scenery-hotel__discount-save {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 500;
+    line-height: 30rpx;
+    margin-right: 6rpx
+}
+
+.scenery-hotel__discount-price {
+    margin-left: 2rpx
+}
+
+.scenery-hotel__discount-pop-arrow {
+    flex-shrink: 0;
+    height: 14rpx;
+    width: 8rpx
+}

@@ -1,0 +1,14 @@
+<view wx:if="{{showTeJiaImg&&hasItemList}}">
+    <image class="recomment-title" src="https://file.40017.cn/tcservice/wxapp/xcx/order/commend/recommend_title.png"></image>
+</view>
+<view class="recommend-main">
+    <view class="swiper-main" wx:if="{{viewBanner&&swipInfo.items&&swipInfo.items.length}}">
+        <swiper autoplay="{{swipInfo.autoplay}}" class="swiper" duration="{{swipInfo.duration}}" indicatorDots="{{swipInfo.indicatorDots}}" interval="{{swipInfo.interval}}">
+            <swiper-item wx:for="{{swipInfo.items}}">
+                <image bindtap="gotoBannerUrl" class="swiper-img" data-url="{{item.url}}" src="{{item.picurl}}"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <rcm-flight banner="{{jipiaoBanner}}" bindforward="gotoFlightItem" data-item="{{flightAnch}}" desc="{{flightData.desc}}" flightList="{{flightData.itemList}}" id="recomflight"></rcm-flight>
+    <rcm-hotel banner="{{jiudianBanner}}" bindforward="gotoHotelItem" data-item="{{hotelAnch}}" desc="{{hotelData.desc}}" hotelList="{{hotelData.itemList}}" id="recomhotel"></rcm-hotel>
+</view>

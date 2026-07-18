@@ -1,0 +1,79 @@
+<view catchtouchmove catchtap="closePop" class="hotelCashBack" wx:if="{{cashBackData&&showHotelCashBackPop}}">
+    <view catchtap class="content">
+        <image class="top-img" mode="" src="{{cashBackData.cashbackConfigMap.topBackgroundImgUrlV2}}"></image>
+        <view catchtap="closePop" class="close"></view>
+        <scroll-view class="contentInfo" scrollIntoView="{{scrollViewId}}" scrollWithAnimation="true" scrollY="true">
+            <view class="intro">
+                <image class="stepsImg" mode="" src="{{cashBackData.rflowImg2}}"></image>
+                <view class="introList">
+                    <view class="left">
+                        <view class="cont">
+                            <view class="txt {{item.status?'greyRight':'greyWrong'}} {{index!=0?'mt':''}}" wx:for="{{cashBackData.unfinishedAwardInfoList}}" wx:key="index">{{item.awardName}}</view>
+                        </view>
+                    </view>
+                    <view class="right">
+                        <view class="cont {{cashBackData.hasCouponAward?'':'center'}}">
+                            <view class="redBox {{small?'fz':''}}" style="background-image: {{cashBackData.finishedAwardInfoList[0].imgUrl}}" wx:if="{{!cashBackData.hasCouponAward}}">
+                                <view class="num">{{cashBackData.cashbackAmount}}</view>
+                                <view class="yuan">元</view>
+                            </view>
+                            <view class="txt {{item.status?'redRight':''}} {{index!=0?'mt':''}}" wx:for="{{cashBackData.finishedAwardInfoList}}" wx:key="index">
+                                <text class="finish-amount">{{item.amountV2}}</text>
+                                <text class="finish-unit">{{item.unitV2}}</text>
+                                <text>{{item.awardNameV2}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="intro {{!showMoreRule&&'pb'}}" id="hotelCashDesc">
+                <view class="title titleMargin">
+                    <text>活动规则</text>
+                </view>
+                <view class="row" wx:for="{{cashBackData.activityInfo}}" wx:key="index">
+                    <view class="stit rule-{{index}}">
+                        <image class="number" mode="" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/cash_num_{{index+1}}.png"></image>
+                        <text class="txt">{{item.title}}</text>
+                    </view>
+                    <view class="desc">
+                        <rich-text nodes="{{item.desc}}"></rich-text>
+                    </view>
+                </view>
+                <rich-text nodes="{{item}}" wx:for="{{cashBackData.activitRule}}" wx:key="index"></rich-text>
+                <block wx:if="{{showMoreRule}}">
+                    <view class="cont-stit">*详细规则：</view>
+                    <rich-text nodes="{{item}}" wx:for="{{cashBackData.detailRule}}" wx:key="index"></rich-text>
+                </block>
+                <view bindtap="showMoreRule" class="ruleBtn down" data-type="show" wx:if="{{!showMoreRule}}">查看更多</view>
+                <view bindtap="showMoreRule" class="ruleBtn up" data-type="hide" wx:else>收起</view>
+            </view>
+            <view style="height: 60rpx"></view>
+        </scroll-view>
+        <view class="contentBottom" wx:if="{{showBotton}}">
+            <view class="bottomWarp">
+                <view class="bLeft">
+                    <view class="pTopWrap">
+                        <text class="pTitle">实付</text>
+                        <text class="pPre">¥</text>
+                        <text class="pNum">{{cashBackData.allPrice}}</text>
+                        <text class="pDivide"></text>
+                        <text class="pTitle">{{cashBackData.isExcess?'额外返现':'返现后'}}</text>
+                        <text class="pPre">¥</text>
+                        <text class="pNum">{{cashBackData.isExcess?cashBackData.cashbackAmount:cashBackData.cashBackPrice}}</text>
+                    </view>
+                    <view class="pBottomWarp">
+                        <view class="pBottom" wx:if="{{cashBackData.discountPrice}}">
+                            <text>已减{{cashBackData.discountPrice}}元</text>
+                        </view>
+                        <view class="pBottom" wx:if="{{cashBackData.cashbackAmount}}">
+                            <image mode="" src="https://file.40017.cn/img140017cnproduct/cn/s/2024/1031/icon_rebate_red_pocket.png"></image>
+                            <text>完成任务后返{{cashBackData.cashbackAmount}}元</text>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="handleClickBtn" class="bRight">{{cashBackData.btnText||'预订'}}</view>
+            </view>
+            <view class="iphone-placeholder {{!isIOS&&'android_bottom'}}"></view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,12 @@
+<movable-area class="movable-del__wrapper" style="{{'height:'+height+'px;margin-bottom:'+gap+'px'}}">
+    <movable-view bindchange="change" class="movable-del__container" damping="{{damping}}" direction="horizontal" friction="{{friction}}" outOfBounds="{{true}}" style="{{'height:'+height+'px;width:'+width+';'}}" x="{{x}}" y="{{y}}">
+        <view class="movable-del__content">
+            <view bindtouchend="onTouchEnd" bindtouchstart="onTouchStart" class="movable-del__item">
+                <slot name="content"></slot>
+            </view>
+            <view catchtouchmove="noop" class="movable-del__btns" style="{{'height:'+height+'px'}}">
+                <slot name="btns"></slot>
+            </view>
+        </view>
+    </movable-view>
+</movable-area>

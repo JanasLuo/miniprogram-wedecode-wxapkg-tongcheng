@@ -1,0 +1,108 @@
+<root-portal>
+    <view animation="{{maskAnimation}}" bindtap="onClose" catchtouchmove="preventTouchMove" class="city-pop-mask" wx:if="{{show||animating}}"></view>
+    <view animation="{{popAnimation}}" class="city-pop" wx:if="{{show||animating}}">
+        <view class="city-pop-inner">
+            <view class="pop-header">
+                <view class="pop-title">{{title}}</view>
+                <view bindtap="onClose" class="pop-close">
+                    <image class="close-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1L5747OEu08_50x_02.png"></image>
+                </view>
+            </view>
+            <view class="search-input">
+                <image class="search-icon" mode="aspectFit" src="https://file.40017.cn/vacation_feresource/webapp/assets/icon-search@2x-I0LKgLxV.png"></image>
+                <input bindinput="onInput" class="input" confirmType="search" placeholder="城市/机场中英文或拼音" placeholderClass="placeholder-text" value="{{inputValue}}"></input>
+                <image bindtap="onClearInput" class="icon-delete" mode="aspectFit" src="https://file.40017.cn/vacation_feresource/webapp/assets/icon-delete@2x-CM5hzwvD.png" wx:if="{{inputValue}}"></image>
+            </view>
+            <view class="content-area" wx:if="{{!inputValue}}">
+                <scroll-view enhanced scrollY class="left-content" showScrollbar="{{false}}">
+                    <view bindtap="onLetterClick" class="letter-item {{capitalize=='default'?'letter-active':''}}" data-title="default">历史/热门</view>
+                    <view bindtap="onLetterClick" class="letter-item {{item==capitalize?'letter-active':''}}" data-title="{{item}}" wx:for="{{letter}}" wx:key="*this">{{item}}</view>
+                </scroll-view>
+                <scroll-view enhanced scrollY class="right-content" showScrollbar="{{false}}">
+                    <block wx:if="{{capitalize==='default'}}">
+                        <block wx:if="{{historyCity.length>0}}">
+                            <view class="flex-vc-hb">
+                                <text class="section-title fw6">历史</text>
+                                <text bindtap="onClear" class="clear-btn">清除历史</text>
+                            </view>
+                            <view class="item-box">
+                                <view bindtap="onCityClick" class="section-item city-item ellipsis1" data-item="{{item}}" wx:for="{{historyCity}}" wx:key="id">{{item.portName||item.name}}</view>
+                            </view>
+                        </block>
+                        <block wx:if="{{nearCities.length>0}}">
+                            <view class="section-title fw6">邻近城市/机场</view>
+                            <view class="item-box">
+                                <view bindtap="onCityClick" class="section-item near-item" data-item="{{item}}" wx:for="{{nearCities}}" wx:key="id">
+                                    <view class="ellipsis1">{{item.name}}({{utils.replaceAirport(item.portName)}})</view>
+                                    <view class="near-dist flex-1">{{item.distance}}km</view>
+                                </view>
+                            </view>
+                        </block>
+                        <view class="section-title fw6">热门</view>
+                        <view class="item-box">
+                            <view bindtap="onCityClick" class="section-item city-item" data-item="{{item}}" wx:for="{{hotCitys}}" wx:key="id">{{item.name}}</view>
+                        </view>
+                    </block>
+                    <block wx:if="{{capitalize!=='default'&&currentCityList.length>0}}">
+                        <view class="section-title fw6">{{capitalize}}</view>
+                        <view class="item-box">
+                            <view bindtap="onCityClick" class="section-item city-item" data-item="{{item}}" wx:for="{{currentCityList}}" wx:key="id">{{item.name}}</view>
+                        </view>
+                    </block>
+                </scroll-view>
+            </view>
+            <scroll-view enhanced scrollY class="result-wrapper" showScrollbar="{{false}}" wx:if="{{inputValue}}">
+                <view class="result-divider thin-border-b"></view>
+                <block wx:if="{{siteDatas.length>0}}">
+                    <view wx:for="{{siteDatas}}" wx:for-item="siteItem" wx:key="id">
+                        <view bindtap="onCityClick" class="result-item thin-border-b" data-item="{{siteItem}}">
+                            <view class="type-tag type-city" wx:if="{{siteItem.type==='city'}}">城市</view>
+                            <view class="type-tag type-airport" wx:if="{{siteItem.type==='airport'}}">机场</view>
+                            <rich-text class="result-name" nodes="{{utils.highLights(siteItem.name,inputValue)}}"></rich-text>
+                        </view>
+                        <view bindtap="onAirportClick" class="airport-sub-item thin-border-b" data-item="{{siteItem}}" data-sub="{{sub}}" wx:for="{{siteItem.airports}}" wx:for-item="sub" wx:key="portCode">
+                            <image class="airport-link-icon" mode="aspectFit" src="https://file.40017.cn/vacation_feresource/webapp/assets/icon-link@2x-BPuHM97W.png"></image>
+                            <rich-text nodes="{{utils.highLights(siteItem.name,inputValue)}}"></rich-text>
+                            <rich-text class="airport-sub-port" nodes="{{utils.highLights(sub.portName,inputValue)}}"></rich-text>
+                            <rich-text nodes="{{utils.highLights(sub.portCode,inputValue)}}"></rich-text>
+                        </view>
+                    </view>
+                </block>
+                <view class="no-result thin-border-b" wx:if="{{inputValue&&siteDatas.length===0}}">很抱歉，找不到相关信息</view>
+            </scroll-view>
+        </view>
+    </view>
+</root-portal>
+
+<wxs module="utils">
+function replaceAirport(str) {
+  if (!str) return ('');;
+  return (str.replace('机场', ''))
+};
+
+function escapeRegExp(string) {
+  return (string.replace(getRegExp('[.*+?^${}()|[\\x5c]\\\\x5c]', 'g'), '\\x5c$\x26'))
+};
+
+function wrapMatch(match) {
+  return ('\x3cspan style\x3d\x22color: #00A56C\x22\x3e' + match + '\x3c/span\x3e')
+};
+
+function highLights(title, inputValue) {
+  if (!title || !inputValue) return (title || '');;
+  var value = inputValue.toLocaleUpperCase();
+  var escapedInput = escapeRegExp(value);
+  var replaceReg = getRegExp(escapedInput, 'gi');
+  if (replaceReg.test(title.toLocaleUpperCase())) {
+    return (title.replace(getRegExp(escapedInput, 'gi'), wrapMatch))
+  };
+  var chars = escapedInput.split('');
+  var pattern = '(' + chars.join('|') + ')';
+  var regex = getRegExp(pattern, 'gi');
+  return (title.replace(regex, wrapMatch))
+};
+module.exports = ({
+  replaceAirport: replaceAirport,
+  highLights: highLights,
+});
+</wxs>

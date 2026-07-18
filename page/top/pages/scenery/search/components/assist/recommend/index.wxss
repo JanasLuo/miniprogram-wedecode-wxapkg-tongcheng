@@ -1,0 +1,3 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/assist/templates/assistSkeleton/index.wxss";

@@ -1,0 +1,10 @@
+<view class="pf dfc ad-popup{{isAnim?' ad-popup--anim':''}}" wx:if="{{showDialog}}">
+    <view animation="{{closeAnim}}" class="ad-popup__img">
+        <text>广告</text>
+        <image bind:load="onImageLoad" bind:tap="onPopPicClick" data-item="{{info}}" data-title="弹窗" data-type="notification" src="{{info.popPic}}" style="width: {{imageWidth}}rpx;height: {{imageHeight}}rpx"></image>
+    </view>
+    <image bind:tap="onClose" class="ad-popup__close" src="https://file.40017.cn/huochepiao/activity/20200928urbanization/images/close-icon.0106bf16.png"></image>
+</view>
+<view animation="{{iconAnim}}" bind:tap="onIconClick" class="pf ad-icon ad-icon--{{active?'show':'hide'}}" data-item="{{info}}" data-title="悬浮按钮" data-type="levitationbutton" wx:if="{{info.suspensionButtonShow==1}}">
+    <image src="{{info.suspensionButtonPic}}"></image>
+</view>

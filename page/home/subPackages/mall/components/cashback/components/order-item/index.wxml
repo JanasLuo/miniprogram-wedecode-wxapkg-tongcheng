@@ -1,0 +1,47 @@
+<view class="cb_block_li {{type==2?'cb_block_li2':''}}">
+    <block wx:if="{{n.hotel}}">
+        <view class="cb_b1_title">
+            <image class="cb_b1_title_icon hotel_icon" mode="widthFix" src="https://file.40017.cn/saiooc/wxordercenter/icons/v2/jiudian.png"></image>
+            <view>酒店</view>
+        </view>
+        <view class="cb_b1_p1 ellipsis">{{n.hotel.hotelName}}</view>
+        <view class="cb_b1_p2 ellipsis">{{n.hotel.checkInDate}}·入住 至 {{n.hotel.checkOutDate}}·离店 {{n.hotel.spanDays}}晚</view>
+        <view class="cb_b1_p3 ellipsis">{{n.hotel.roomTypeName}}</view>
+    </block>
+    <block wx:elif="{{n.flight}}">
+        <view class="cb_b1_title">
+            <image class="cb_b1_title_icon flight_icon" mode="widthFix" src="https://file.40017.cn/saiooc/wxordercenter/icons/v2/jipiao.png"></image>
+            <view>机票</view>
+        </view>
+        <view class="cb_b1_p1 ellipsis">{{n.flight.departureAirPort}}{{n.flight.departureTerminal}} - {{n.flight.arrivalAirPort}}{{n.flight.arrivalTerminal}}</view>
+        <view class="cb_b1_p2 ellipsis">{{n.flight.startDate}}起飞</view>
+        <view class="cb_b1_p3 ellipsis">航班号 {{n.flight.flightNo}}</view>
+    </block>
+    <block wx:elif="{{n.train}}">
+        <view class="cb_b1_title">
+            <image class="cb_b1_title_icon train_icon" mode="widthFix" src="https://file.40017.cn/saiooc/wxordercenter/icons/v2/huoche.png"></image>
+            <view>火车票</view>
+        </view>
+        <view class="cb_b1_p1 ellipsis">{{n.train.startStationName}} - {{n.train.endStationName}}</view>
+        <view class="cb_b1_p2 ellipsis">{{n.train.startDate}} 至 {{n.train.endDate}}</view>
+        <view class="cb_b1_p3 ellipsis">车次 {{n.train.trainNo}}</view>
+    </block>
+    <view class="cb_b2_right" wx:if="{{type==2}}">
+        <view class="cb_b2_money_box">
+            <text class="cb_b2_money">{{n.cash}}</text>
+            <text>元</text>
+        </view>
+        <view class="cb_b2_date" wx:if="{{n.recTime}}">{{n.recTime}}</view>
+    </view>
+    <block wx:else>
+        <view class="cb_b1_money flex" wx:if="{{n.state==1}}">
+            <image class="cb_b1_money_icon" mode="widthFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/icon_wechat.png"></image>
+            <text>可报{{n.cash}}元</text>
+        </view>
+        <view class="cb_b1_money flex" wx:if="{{n.state==2}}">
+            <image class="cb_b1_money_icon" mode="widthFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/icon_wechat.png"></image>
+            <text>最高报{{n.cashMax}}元</text>
+        </view>
+        <view bindtap="toTixian" class="cb_b1_btn {{n.state!=1?'cb_b1_btn2':''}} {{n.state==1?'cb_b1_btn_ani':''}}" data-item="{{n}}">{{btnText}}</view>
+    </block>
+</view>

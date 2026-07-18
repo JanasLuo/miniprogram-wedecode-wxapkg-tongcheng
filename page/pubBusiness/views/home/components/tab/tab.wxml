@@ -1,0 +1,31 @@
+<view class="tab-wrap flex-box v-flex-center" wx:if="{{!loading}}">
+    <view class="warp-item flex1" wx:for="{{tabList}}" wx:key="index">
+        <view catchtap="tabClick" class="warp-item relative flex-box flex-v v-flex-center h-flex-center {{item.type==='poster'&&posterWrapAni}}" data-index="{{index}}" data-item="{{item}}">
+            <view catchtap="backHandler" class="back-icon-wrap flex-center" wx:if="{{index==0&&pageFrom==='home'}}">
+                <image class="back-icon" mode="aspectFit" src="{{backIconData.icon}}"></image>
+            </view>
+            <view class="poster-icon-wrap" wx:elif="{{item.type==='poster'}}">
+                <view class="text-tip">找灵感</view>
+                <view class="light-wave-ani"></view>
+                <image class="pic-gif" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1JNfnSze9HO.gif"></image>
+            </view>
+            <image class="act-tabbar-icon" mode="widthFix" src="{{item.icon}}" wx:elif="{{item.type==='actIcon'}}"></image>
+            <block wx:else>
+                <view class="icon-wrap">
+                    <image class="item-icon" mode="aspectFit" src="{{item.icon}}"></image>
+                </view>
+                <view class="item-name">{{item.name}}</view>
+                <view class="un-read" wx:if="{{tool.checkMsgTabName(item.name)&&unRead>0}}">{{unRead}}</view>
+            </block>
+        </view>
+    </view>
+</view>
+
+<wxs module="tool">
+function checkMsgTabName(name) {
+  return (['消息中心', '消息'].indexOf(name) > -1)
+};
+module.exports = ({
+  checkMsgTabName: checkMsgTabName,
+});
+</wxs>

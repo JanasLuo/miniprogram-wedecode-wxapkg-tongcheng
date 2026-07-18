@@ -1,0 +1,938 @@
+.elite-task {
+    box-sizing: border-box;
+    display: block;
+    margin: 38rpx 0 23rpx;
+    position: relative
+}
+
+.elite-task.eliteIndex {
+    min-height: 321rpx
+}
+
+.elite-task.eliteIndex.unelite {
+    min-height: 290rpx
+}
+
+.elite-task.eliteIndex .elite-task-cell {
+    top: 25rpx
+}
+
+.elite-task-header {
+    align-items: baseline;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 38rpx 38rpx
+}
+
+.elite-task-title {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 700
+}
+
+.elite-task-title wx-text {
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin: 0 10rpx
+}
+
+.elite-tasks-mask {
+    align-items: center;
+    display: flex;
+    height: 200rpx;
+    justify-content: center;
+    overflow: hidden;
+    position: relative
+}
+
+.elite-tasks-mask.eliteIndex {
+    height: 200rpx
+}
+
+.elite-task-cell {
+    position: relative;
+    top: 10rpx
+}
+
+wx-elite-task.eliteIndex .elite-task-cell {
+    top: 10rpx
+}
+
+.elite-tasks-index-left {
+    color: #faddae;
+    font-size: 20rpx;
+    height: 50rpx;
+    position: absolute;
+    right: 0;
+    top: -40rpx;
+    width: 100rpx
+}
+
+.elite-task-qa {
+    display: flex;
+    position: relative
+}
+
+.elite-task-qa wx-image {
+    height: 24rpx;
+    margin: 0 5rpx;
+    position: relative;
+    top: 5rpx;
+    width: 24rpx
+}
+
+.elite-tasks {
+    display: flex;
+    height: inherit;
+    overflow-x: scroll;
+    white-space: nowrap
+}
+
+.elite-tasks.unlock {
+    -webkit-box-align: center;
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-inline-box;
+    overflow: hidden
+}
+
+.elite-tasks.unlock .elite-unlock-tasks-cell {
+    width: 185rpx
+}
+
+.elite-unlock-tasks-cell {
+    justify-content: center;
+    position: relative;
+    width: 180rpx
+}
+
+.elite-unlock-header {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 23rpx
+}
+
+.elite-unlock-tasks-cell .unlock-bg {
+    height: 182rpx;
+    position: absolute;
+    top: -36rpx;
+    width: 182rpx
+}
+
+.elite-unlock-header wx-image {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.elite-unlock-name {
+    opacity: .5
+}
+
+.elite-unlock-num {
+    color: #ff9e00;
+    font-size: 24rpx
+}
+
+.elite-unlock-night {
+    color: #ff9e00
+}
+
+.elite-unlock-bottom {
+    align-items: baseline;
+    color: #faddae;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: center;
+    text-align: center
+}
+
+.elite-unlock-name wx-image {
+    height: 24rpx;
+    margin-right: 10rpx;
+    width: 20rpx
+}
+
+.elite-tasks.center {
+    justify-content: center
+}
+
+.elite-cell,.elite-cell.uneliteIndex {
+    margin: 0 30rpx;
+    position: relative;
+    width: fit-content
+}
+
+.elite-cell.uneliteIndex {
+    border-radius: 12rpx;
+    box-shadow: 0 10rpx 20rpx 0 #aba19033;
+    height: 150rpx
+}
+
+.elite-cell.eliteIndex {
+    box-shadow: none
+}
+
+.elite-cell-bg {
+    background: linear-gradient(90deg,#7a4300 34%,#743928);
+    background-clip: padding-box,border-box;
+    border: 2rpx solid transparent;
+    border-radius: 49rpx;
+    height: 78rpx;
+    margin-top: 10rpx;
+    padding: 0 28rpx
+}
+
+.elite-cell-bg,.elite-cell-bg.uneliteIndex {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    width: 690rpx
+}
+
+.elite-cell-bg.uneliteIndex {
+    background: 0 0;
+    border-radius: 12rpx;
+    height: 140rpx;
+    padding: 0 30rpx 0 28rpx
+}
+
+.elite-tasks-cell {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-content: center;
+    position: relative
+}
+
+.elite-task-name.eliteIndex wx-view {
+    align-items: baseline;
+    color: #ffac20;
+    display: flex
+}
+
+.elite-check-award,.elite-task-name .elite-task-award {
+    color: #ffe4ae!important
+}
+
+.elite-check-award {
+    font-size: 20rpx;
+    margin: 0 10rpx
+}
+
+.elite-check-award wx-image {
+    height: 19rpx;
+    margin: 0 5rpx;
+    position: relative;
+    top: 2rpx;
+    width: 13rpx
+}
+
+.elite-tasks-header {
+    align-items: center;
+    background: url("https://pic5.40017.cn/i/ori/1AW4UvahSwM.png") 0 0/100% 100% repeat;
+    display: flex;
+    height: 117rpx;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    top: 28%;
+    transform: translate(-50%,-50%);
+    width: 102rpx
+}
+
+.eliteIndex .elite-tasks-header.active {
+    background: url("https://pic5.40017.cn/i/ori/1DLpWL6hkfm.png") 0 0rpx/100% 100% repeat
+}
+
+.elite-tasks-header.active {
+    background: url("https://pic5.40017.cn/i/ori/1AW4UvahSwM.png") 0 0/100% 100% repeat;
+    height: 130rpx;
+    width: 113rpx
+}
+
+.elite-tasks-bottom {
+    position: relative;
+    top: 20rpx
+}
+
+.a-bg {
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.a-bg .a-arrow {
+    display: block;
+    height: 10rpx;
+    position: relative;
+    top: 0;
+    width: 30rpx
+}
+
+.a-bg .a-arrow.eliteIndex.default-a {
+    margin-left: 306rpx;
+    position: relative;
+    top: 1rpx;
+    z-index: 1
+}
+
+.a-bg .a-line {
+    display: block;
+    height: 1rpx;
+    margin: 0 auto;
+    width: 580rpx
+}
+
+.a-bg .a-line.eliteIndex {
+    margin-left: 140rpx;
+    width: 670rpx
+}
+
+.a-bg .a-line.routate {
+    transform: rotate(180deg)
+}
+
+.eliteIndex .elite-tasks-header {
+    background: 0 0
+}
+
+.eliteIndex .elite-tasks-header.active {
+    background: 0 0;
+    height: 182rpx;
+    width: 182rpx
+}
+
+.eliteIndex .elite-tasks-header.highLight {
+    background: url("https://pic5.40017.cn/i/ori/1DLpWL6hkfm.png") 0 24rpx/100% 100% repeat;
+    height: 162rpx;
+    width: 162rpx
+}
+
+.eliteIndex .elite-tasks-bottom {
+    top: 45rpx
+}
+
+.elite-task-image {
+    height: 70rpx;
+    width: 70rpx
+}
+
+.eliteIndex .elite-task-image {
+    height: 75rpx;
+    width: 75rpx
+}
+
+.elite-task-image.active {
+    height: 90rpx;
+    width: 90rpx
+}
+
+.elite-tasks-header.end {
+    margin-bottom: 15rpx
+}
+
+.elite-tasks-icon {
+    align-items: center;
+    background-color: red;
+    border-radius: 13rpx;
+    color: #fff;
+    display: flex;
+    font-size: 20rpx;
+    height: 26rpx;
+    justify-content: center;
+    position: absolute;
+    right: 10rpx;
+    top: 25rpx;
+    width: 26rpx
+}
+
+.elite-unlock-header .unelite-unlock,.eliteIndex .elite-tasks-icon {
+    align-items: center;
+    background: url(http://pic5.40017.cn/i/ori/1DLEan8ycEg.png) 0/100% 100% repeat;
+    border-radius: 0;
+    display: flex;
+    height: 24rpx;
+    justify-content: center;
+    position: absolute;
+    right: 15rpx;
+    top: 20rpx;
+    width: 24rpx
+}
+
+.elite-unlock-header .unelite-unlock {
+    right: 10rpx;
+    top: -10rpx
+}
+
+.elite-empty {
+    align-items: center;
+    display: flex;
+    height: 182rpx;
+    justify-content: center;
+    left: -10rpx;
+    position: absolute;
+    top: -20rpx;
+    width: 182rpx
+}
+
+.elite-empty wx-image {
+    height: 160rpx;
+    width: 160rpx
+}
+
+.elite-middle-name,.elite-tasks-middle {
+    align-items: center;
+    display: flex
+}
+
+.elite-middle-name {
+    background-color: #ffebc8;
+    border-radius: 16rpx;
+    color: #925e00;
+    font-size: 20rpx;
+    height: 32rpx;
+    justify-content: center;
+    max-width: 180rpx;
+    min-width: 114rpx;
+    text-align: center
+}
+
+.elite-middle-name wx-text {
+    display: inline-block;
+    margin: 0 10rpx;
+    width: 145rpx
+}
+
+.eliteIndex .elite-middle-name wx-text {
+    width: 140rpx
+}
+
+.elite-middle-name.eliteIndex {
+    background: #522a10;
+    color: #faddae
+}
+
+.elite-left-line,.elite-right-line {
+    background-color: #ffebc8;
+    height: 12rpx;
+    width: 30rpx
+}
+
+.elite-left-line.eliteIndex,.elite-right-line.eliteIndex {
+    background: #522a10
+}
+
+.elite-left-line.eliteIndex {
+    position: relative
+}
+
+.elite-left-line.eliteIndex.line-l {
+    margin-right: -2rpx
+}
+
+.elite-right-line.eliteIndex.line-r {
+    margin-left: -2rpx
+}
+
+.elite-left-line.tranbg,.elite-right-line.tranbg {
+    background-color: initial
+}
+
+.elite-tasks-name {
+    align-items: baseline;
+    color: #522a10;
+    display: flex;
+    font-size: 20rpx;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    top: 10rpx
+}
+
+.elite-tasks-name.eliteIndex {
+    color: #faddae;
+    font-size: 24rpx
+}
+
+.elite-tasks-name wx-text {
+    font-size: 24rpx
+}
+
+.elite-tasks-name.eliteIndex wx-text {
+    color: #ff9e00;
+    font-size: 24rpx
+}
+
+.elite-tasks-name-small {
+    color: #ff9e00;
+    font-size: 24rpx!important
+}
+
+.elite-task-left {
+    flex: 1;
+    position: static;
+    top: 10rpx;
+    width: 500rpx
+}
+
+.elite-task-name {
+    align-items: center;
+    color: #522a10;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.elite-task-name.eliteIndex {
+    color: #faddae;
+    font-size: 32rpx;
+    font-weight: 400
+}
+
+.elite-task-left .task-qa {
+    height: 24rpx;
+    margin: 0 5rpx;
+    width: 24rpx
+}
+
+.elite-task-subtitle .lock {
+    height: 25rpx;
+    margin-right: 16rpx;
+    position: relative;
+    top: -3rpx;
+    width: 20rpx
+}
+
+.elite-task-btn {
+    align-items: center;
+    border-radius: 30rpx;
+    box-shadow: inset 0 1rpx 0 0 #fff2d8;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: bolder;
+    height: 60rpx;
+    justify-content: center;
+    position: relative;
+    right: -15rpx;
+    width: 160rpx
+}
+
+.elite-task-btn,.elite-task-btn.unable {
+    background: linear-gradient(270deg,#ff911c,#fd7228 50%,#ff7a28);
+    color: #fff
+}
+
+.elite-task-btn.unable {
+    box-shadow: none;
+    box-shadow: inset 0 1px 0 0 #fff2d8
+}
+
+.uneliteIndex.unable {
+    background: linear-gradient(90deg,#d8b161,#ffdda1,#ddb865);
+    opacity: .5!important
+}
+
+.elite-task-btn.light {
+    background: linear-gradient(270deg,#fe750b,#f44413);
+    box-shadow: none;
+    color: #fff
+}
+
+.elite-task-btn.unable {
+    opacity: .5
+}
+
+.elite-task-tips {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 33rpx;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    top: 45.5%;
+    transform: translate(-50%,-100%)
+}
+
+.elite-task-tips.home {
+    top: 0
+}
+
+.elite-task-tips.home,.elite-tips-content {
+    background: #f44413;
+    border-radius: 17rpx;
+    text-align: center
+}
+
+.elite-tips-content {
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 20rpx;
+    font-size: 22rpx;
+    font-weight: 400;
+    font-weight: 600;
+    height: 33rpx;
+    left: 50%;
+    padding: 1rpx 4rpx;
+    position: absolute;
+    top: 12%;
+    transform: translate(-50%,-100%);
+    width: 176rpx;
+    z-index: 1
+}
+
+.elite-task-tips::after {
+    background: url(http://pic5.40017.cn/i/ori/1Cf7LXuoHT2.png) no-repeat;
+    background-size: 100% auto;
+    content: "";
+    display: inline-block;
+    height: 7rpx;
+    left: 50%;
+    position: absolute;
+    top: 3rpx;
+    transform: translateX(-50%);
+    width: 15rpx
+}
+
+.elite-task-tips.home::after {
+    top: 33rpx
+}
+
+.elite-task-tips wx-text {
+    display: inline-block;
+    position: relative;
+    width: 170rpx
+}
+
+.q-name {
+    font-size: 26rpx
+}
+
+.arrow {
+    color: #333;
+    padding-right: 20rpx;
+    position: relative
+}
+
+.arrow::after {
+    content: "";
+    display: block;
+    height: 20rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12rpx
+}
+
+.arrowG::after {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/member/grayarrow.png) no-repeat;
+    background-size: 100% 100%
+}
+
+.elite-mask {
+    backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.8);
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: 3020
+}
+
+.elite-award,.elite-check-awardlist,.elite-cirle-award,.elite-task-rule {
+    box-sizing: border-box;
+    height: 560rpx;
+    left: 50%;
+    overflow: hidden;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 610rpx;
+    z-index: 9999
+}
+
+.elite-closed {
+    align-items: center;
+    display: flex;
+    height: 60rpx;
+    justify-content: center;
+    position: absolute;
+    right: 20rpx;
+    top: 20rpx;
+    width: 60rpx;
+    z-index: 1
+}
+
+.elite-award {
+    background: linear-gradient(0deg,#fff,#f5e2c9);
+    border-radius: 46rpx
+}
+
+.elite-award.eliteTab {
+    background: url("https://pic5.40017.cn/i/ori/1B3KnlhFsM8.png") 0 0/100% 100% repeat;
+    height: 722rpx;
+    width: 640rpx
+}
+
+.elite-closed wx-image {
+    height: 56rpx;
+    width: 56rpx
+}
+
+.elite-task-rule {
+    background-color: #fff;
+    border-radius: 46rpx;
+    box-sizing: border-box;
+    height: 900rpx;
+    overflow: hidden;
+    padding: 0 39rpx 0 50rpx
+}
+
+.elite-cirle-award {
+    background: url("https://pic5.40017.cn/i/ori/1AXvIHkVNQc.png") 0 0/100% 100% repeat;
+    height: 700rpx;
+    width: 700rpx
+}
+
+.elite-crile {
+    box-sizing: border-box;
+    height: 753rpx;
+    left: 50%;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 590rpx;
+    z-index: 3021
+}
+
+.award-popup-title {
+    display: flex;
+    flex-direction: column;
+    font-size: 48rpx;
+    font-weight: 900;
+    margin-top: 160rpx;
+    position: relative;
+    text-align: center
+}
+
+.elite-award-name {
+    bottom: 30%;
+    color: #faddae;
+    font-size: 36rpx;
+    font-weight: 700;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%,0)
+}
+
+.awrad-popup-middle {
+    align-items: center;
+    background: url(http://pic5.40017.cn/i/ori/1AXv1VJV1yo.png) 0 0/100% 100% repeat;
+    display: flex;
+    height: 180rpx;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 185rpx
+}
+
+.elite-award-img {
+    width: 130rpx
+}
+
+.elite-crile-header {
+    align-items: center;
+    background: url("https://pic5.40017.cn/i/ori/1BCDh8sDJsY.png") 0 0/100% 100% repeat;
+    display: flex;
+    flex-direction: column;
+    height: 754rpx;
+    justify-content: center;
+    text-align: center;
+    width: 590rpx
+}
+
+.task-rule-content {
+    font-size: 28rpx;
+    height: 78%;
+    text-align: left
+}
+
+.elite-crile-btn {
+    background: linear-gradient(270deg,#d8b161,#ffdda1 50%,#d8b161);
+    border-radius: 43rpx;
+    bottom: 18%;
+    box-shadow: 0 1rpx 0 0 #fff2d8;
+    color: #000;
+    font-weight: 900;
+    height: 86rpx;
+    left: 50%;
+    line-height: 86rpx;
+    position: absolute;
+    transform: translate(-50%,100%);
+    width: 435rpx
+}
+
+.elite-award-title,.task-rule-title {
+    font-size: 30rpx;
+    font-weight: 700;
+    margin: 42rpx 0 20rpx
+}
+
+.task-rule-bottom {
+    color: #10c06b;
+    font-size: 30rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.elite-award-list {
+    box-sizing: initial;
+    display: flex;
+    height: 280rpx;
+    justify-content: center;
+    overflow-x: scroll;
+    white-space: nowrap
+}
+
+.elite-award-cell {
+    align-items: center;
+    background: rgb(161,122,30,.2);
+    border-radius: 28rpx;
+    display: flex;
+    flex-direction: column;
+    height: 264rpx;
+    justify-content: center;
+    margin: 0 10rpx;
+    overflow: hidden;
+    position: relative;
+    width: 182rpx
+}
+
+.elite-award-cell.checkAward {
+    background: rgba(255,244,222,.3)
+}
+
+.award-choose {
+    height: 40rpx;
+    position: absolute;
+    right: 10rpx;
+    top: 10rpx;
+    width: 40rpx
+}
+
+.award-pic-bg {
+    background: url(http://pic5.40017.cn/i/ori/1AXv1VJV1yo.png) 0 0/100% 100% repeat;
+    height: 106rpx;
+    margin-top: 54rpx;
+    width: 110rpx
+}
+
+.elite-check-awardlist .award-pic-bg {
+    background: url(https://pic5.40017.cn/i/ori/1DLpWL6hkfm.png) 0 -13rpx/100% 100% repeat;
+    height: 160rpx;
+    margin-top: 54rpx;
+    width: 182rpx
+}
+
+.award-pic {
+    width: 82rpx
+}
+
+.award-name {
+    color: #000;
+    font-size: 22rpx;
+    font-weight: 600;
+    margin-top: 14rpx
+}
+
+.t-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.elite-check-awardlist .award-name {
+    box-sizing: border-box;
+    display: flex;
+    font-weight: 400;
+    margin-top: 0;
+    position: relative;
+    top: -20rpx
+}
+
+.award-name .check-awards {
+    word-wrap: break-word;
+    box-orient: vertical;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    height: 60rpx;
+    overflow: hidden;
+    text-align: justify;
+    text-overflow: ellipsis;
+    white-space: normal
+}
+
+.elite-award-btn {
+    background: linear-gradient(64deg,#ddb865,#ffdda1,#d8b161);
+    border-radius: 40rpx;
+    box-shadow: 0 1rpx 0 0 #fff2d8;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 0 170rpx;
+    text-align: center;
+    width: 280rpx
+}
+
+.elite-award-btn.checkAward {
+    background: rgba(0,0,0,.2);
+    border: 2rpx solid #ffe4ae;
+    box-shadow: none;
+    color: #ffe4ae;
+    line-height: 80rpx;
+    position: relative;
+    top: 10rpx
+}
+
+.check-awardlist-title {
+    color: #ffeed1;
+    font-size: 60rpx;
+    font-weight: 700;
+    padding-bottom: 40rpx
+}
+
+.check-awardlist-title wx-text {
+    color: #ffac20
+}
+
+.award-popup-title wx-text {
+    color: #ffeed1
+}
+
+.award-popup-title .mask-text {
+    color: #e9c888;
+    -webkit-mask-image: url(https://img13.360buyimg.com/imagetools/jfs/t1/9919/28/22658/25981/649bcea4Fb84b399e/db48ee98f525511b.png);
+    mask-image: url(https://img13.360buyimg.com/imagetools/jfs/t1/9919/28/22658/25981/649bcea4Fb84b399e/db48ee98f525511b.png);
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    position: absolute;
+    top: 0
+}

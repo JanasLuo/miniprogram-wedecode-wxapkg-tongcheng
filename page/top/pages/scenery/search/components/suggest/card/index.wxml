@@ -1,0 +1,35 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCostInfo.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCrowdRest.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopInstruction.wxml"></import>
+<view class="suggest-card flex">
+    <view class="suggest-card-left">
+        <mpImage mode="aspectFill" myClass="pic" src="{{resourceHeadImage}}"></mpImage>
+    </view>
+    <view class="suggest-card-right flex-1">
+        <view class="flex-center-between">
+            <view class="suggest-card-title flex-center-start flex-1 overflow-hidden">
+                <template is="search_suggest_title" data="{{title:resource.formatedTitle,isDayTrip:false}}"></template>
+                <template is="search_suggest_star" data="{{resource:resource}}" wx:if="{{resource.viewType==='scenery'}}"></template>
+            </view>
+            <mpImage myClass="icon-array" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_array_grey.png"></mpImage>
+        </view>
+        <view class="flex-end-between">
+            <view class="suggest-card-describe flex-1">
+                <view class="second-title-list-tag">
+                    <template is="search_suggest_tags" data="{{list:resource.fullMatchSecondTitleList}}" wx:if="{{resource.fullMatchSecondTitleList&&resource.fullMatchSecondTitleList.length}}"></template>
+                </view>
+                <view class="suggest-card-bang-dan" wx:if="{{resource.rankInfoShow&&resource.rankInfoShow.desc}}">
+                    <view class="pic flex-center">
+                        <mpImage myClass="icon-bang-dan" src="https://file.40017.cn/img140017cnproduct/mpwl/list/bangdan@2x.png?v=2.png"></mpImage>
+                    </view>
+                    <view class="text flex-center">{{resource.rankInfoShow.cityName}}{{resource.rankInfoShow.desc}}</view>
+                </view>
+                <template is="search_suggest_tags" data="{{list:resource.fullMatchThirdTitleList}}" wx:if="{{resource.fullMatchThirdTitleList&&resource.fullMatchThirdTitleList.length}}"></template>
+            </view>
+            <view class="suggest-card-price flex-end flex-col">
+                <search-suggest-price isCardWithOutDiscountLabel="{{!(resource.promotionLabelList&&resource.promotionLabelList.length)}}" prefix="{{resource.showPrice&&resource.showPrice.prefixDesc}}" priceDesc="{{resource.showPrice&&resource.showPrice.showDesc||resource.showPriceDesc}}" suffix="起"></search-suggest-price>
+                <template is="search_suggest_tags" data="{{list:resource.promotionLabelListStr}}" wx:if="{{resource.promotionLabelListStr&&resource.promotionLabelListStr.length}}"></template>
+            </view>
+        </view>
+    </view>
+</view>

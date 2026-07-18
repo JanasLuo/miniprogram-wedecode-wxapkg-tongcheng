@@ -1,0 +1,68 @@
+.home-wrap {
+    background: #edf1f7;
+    height: 100vh
+}
+
+.home-wrap,.swiper-wrap {
+    position: relative;
+    width: 100%
+}
+
+.swiper-wrap {
+    background: #f6f8fb;
+    height: 53.33vw
+}
+
+.swiper-wrap .swiper-img {
+    height: 100%;
+    position: relative;
+    width: 100%
+}
+
+.body-wrap {
+    padding: 12rpx 16rpx calc(104rpx + env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 1
+}
+
+.body-wrap .bg {
+    background-size: 100%;
+    background: linear-gradient(180deg,#fff 7%,#f6f8fb 18%,#edf1f7 47%);
+    bottom: 0;
+    height: 1224rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1
+}
+
+.footer {
+    background: url("https://pic5.40017.cn/i/ori/1vuXFPhF0sg.png") no-repeat 50%;
+    background-size: 100% auto;
+    height: 152rpx
+}
+
+.back-top-wrap {
+    align-items: center;
+    background: #fff;
+    border-radius: 96rpx;
+    bottom: 300rpx;
+    box-shadow: 0 8rpx 32rpx 0 rgba(0,0,0,.16);
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    font-size: 20rpx;
+    height: 96rpx;
+    justify-content: center;
+    position: fixed;
+    right: 24rpx;
+    width: 96rpx;
+    z-index: 1000
+}
+
+.back-top-icon {
+    height: 40rpx;
+    margin-bottom: 6rpx;
+    width: 40rpx
+}

@@ -1,0 +1,14 @@
+<import src="./page/flightcommon/components/siskin/template/footer.wxml"></import>
+<import src="./page/flightcommon/components/siskin/template/header.wxml"></import>
+<block wx:if="{{canHtml}}">
+    <template is="socketbridge" data="{{bridge_shareList:bridge_shareList,bridge_appList:bridge_appList,bridge_contactList:bridge_contactList,bridge_phoneInfo:bridge_phoneInfo,bridge_bannerInfo:bridge_bannerInfo,bridge_isShowAd:bridge_isShowAd,bridge_subscribeInfo:bridge_subscribeInfo}}"></template>
+    <template is="feedback" data="{{showFeedback:showFeedback}}"></template>
+    <web-view binderror="loaderror" bindload="webload" bindmessage="message" src="{{src}}" wx:if="{{src}}"></web-view>
+</block>
+<view class="tc" style="padding-top: 20%" wx:else>
+    <icon size="85" type="warn"></icon>
+    <view style="color:#999;font-size:28rpx;line-height:1.5;margin-top:30rpx">您的微信版本过低，请升级后访问</view>
+</view>
+<author id="__PrivacyAuthorization" isWeb="{{true}}"></author>
+<adSubscribe isWeb="{{true}}" wx:if="{{src}}"></adSubscribe>
+<h5RetainPop isFirstJump="{{isFirstJump}}" pageName="page/home/webview-ac/webview-ac" wx:if="{{isFirstJump}}"></h5RetainPop>

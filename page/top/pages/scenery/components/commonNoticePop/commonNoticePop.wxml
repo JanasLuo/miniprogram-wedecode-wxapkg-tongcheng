@@ -1,0 +1,50 @@
+<popup-base bind:close="closeCommonNoticePop" visible="{{showCommonNoticePop&&commonNoticeData}}">
+    <view class="bookPop">
+        <eventTrack trackData="{{fromType==='detail'?'100579':''}}">
+            <view class="noticeTitleBox {{commonNoticeData.noticeItems&&commonNoticeData.noticeItems.length>1?'noticeTitleBoxTab':''}}">
+                <text>{{fromType==='order'?'公告通知':'景区公告'}}</text>
+                <image bind:tap="closeCommonNoticePop" class="closeBtn" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></image>
+            </view>
+        </eventTrack>
+        <view class="noticeContentBox">
+            <scroll-view enablePassive scrollWithAnimation scrollX class="noticeTabScrollBox" scrollIntoView="item{{activeTabIndex}}" scrollIntoViewOffset="-15" wx:if="{{commonNoticeData.noticeItems&&commonNoticeData.noticeItems.length>1}}">
+                <view class="noticeTabBox">
+                    <view class="noticeTabList">
+                        <view bind:tap="changeTabFn" class="noticeTabItem {{index===activeTabIndex?'noticeTabItemActived':''}}" data-id="item{{index}}" data-index="{{index}}" id="item{{index}}" wx:for="{{commonNoticeData.noticeItems}}" wx:key="index">
+                            <view>{{item.noticeTitle}}</view>
+                        </view>
+                    </view>
+                    <view class="tabItemActive" style="transform: translateX({{activeTabTranslateX}}px)" wx:if="{{activeTabTranslateX!==0}}">
+                        <view class="tabActiveThumb"></view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="noticeDetailBoxScroll {{commonNoticeData.noticeItems&&commonNoticeData.noticeItems.length>1?'hasTabList':'hasNoTabList'}}" id="notice-scroll-box">
+                <scroll-view enablePassive scrollWithAnimation scrollY bindscroll="handleScroll" class="noticeDetailBox" scrollIntoView="{{scrollViewId}}" scrollIntoViewOffset="-15" style="height: {{scrollViewHeight?scrollViewHeight+'px':'auto'}}">
+                    <view class="{{commonNoticeData.noticeItems&&commonNoticeData.noticeItems.length>1?'noticeContentPadding':'noticeContentNoTabPadding'}}"></view>
+                    <view class="noticeDetailItemBox" wx:if="{{commonNoticeData.noticeItems&&commonNoticeData.noticeItems.length}}">
+                        <view class="noticeDetailItem {{commonNoticeData.noticeItems.length<2?'noticeDetailOneItem':''}}" data-id="item{{index}}" id="item{{index}}" wx:for="{{commonNoticeData.noticeItems}}" wx:key="index">
+                            <view class="noticeDetailItemTitle">
+                                <text class="noticeDetailItemTitleLeft" wx:if="{{item.noticeTitle}}">{{item.noticeTitle}}</text>
+                                <text class="noticeDetailItemTitleRight" wx:if="{{item.updateTime}}">{{item.updateTime}}</text>
+                            </view>
+                            <view class="noticeDetailItemContentBox">
+                                <view class="noticeDetailItemContent" wx:for="{{item.noticeContent}}" wx:for-index="nIndex" wx:for-item="nItem" wx:key="nIndex">
+                                    <rich-text class="noticeContentRich" nodes="{{nItem.content}}" wx:if="{{nItem.content}}"></rich-text>
+                                    <image bind:tap="handlePreview" class="noticeDetailItemImg" data-item="{{nItem.imageUrl}}" mode="widthFix" src="{{nItem.imageUrl}}" wx:if="{{nItem.imageUrl}}"></image>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="safe-bottom safe-padding-bottom {{showBtn?'safe-bottom-has-btn':''}}" wx:if="{{fromType==='detail'}}"></view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+        <view class="noticeBottom">
+            <view class="safe-padding-bottom notice-btn-box" wx:if="{{btnName}}">
+                <view bind:tap="closeCommonNoticePop" class="notice-btn">{{btnName}}</view>
+            </view>
+            <slot wx:else></slot>
+        </view>
+    </view>
+</popup-base>

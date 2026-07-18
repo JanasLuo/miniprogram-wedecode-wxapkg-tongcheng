@@ -1,0 +1,101 @@
+@import "../../../../../commonLibs/styles/special.wxss";
+
+.frequent-box {
+    margin-bottom: 60rpx
+}
+
+.frequent-box__header {
+    color: #000;
+    font-size: 30rpx;
+    font-weight: 600;
+    margin-bottom: 30rpx
+}
+
+.frequent-item {
+    border-radius: 20rpx;
+    display: flex
+}
+
+.frequent-item .item-image-box {
+    align-items: center;
+    border-radius: 15rpx;
+    display: flex;
+    flex-shrink: 0;
+    height: 136rpx;
+    margin-right: 20rpx;
+    position: relative;
+    width: 140rpx
+}
+
+.item-image {
+    border-radius: 15rpx;
+    height: 116rpx;
+    width: 140rpx
+}
+
+.frequent-item-content {
+    border-bottom: 1rpx solid #e4e4e4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 10rpx 0;
+    width: 530rpx
+}
+
+.frequent-item:last-child .frequent-item-content {
+    border-color: transparent
+}
+
+.item-info .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 36rpx
+}
+
+.item-foot {
+    justify-content: space-between
+}
+
+.item-foot,.item-foot .foot-left {
+    align-items: flex-end;
+    display: flex
+}
+
+.item-foot .price {
+    color: #ff2929;
+    flex-shrink: 0;
+    font-family: myfont,sans-serif;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 36rpx;
+    margin-right: 24rpx
+}
+
+.item-foot .price .symbol {
+    font-size: 24rpx;
+    font-weight: 700
+}
+
+.item-foot .count {
+    color: #444;
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.item-actions .book-btn {
+    align-items: center;
+    background: #ff4234;
+    border: none;
+    border-radius: 28rpx;
+    color: #fff;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 500;
+    height: 50rpx;
+    justify-content: center;
+    margin: 0;
+    padding: 0 20rpx;
+    width: 150rpx
+}

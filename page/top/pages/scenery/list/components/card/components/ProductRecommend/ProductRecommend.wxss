@@ -1,0 +1,74 @@
+@import "../../../../../../../page/top/styles/font.wxss";
+
+.recommend-content {
+    align-items: center;
+    background: linear-gradient(90deg,rgba(255,245,243,0),#fff5f3 43%,rgba(255,245,243,0));
+    display: flex;
+    height: 52rpx;
+    margin-top: 14rpx;
+    width: 100%
+}
+
+.discount-badge {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx;
+    border-bottom-right-radius: 10rpx;
+    color: #fc2e13;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    height: 34rpx;
+    justify-content: center;
+    margin-right: 10rpx;
+    width: 36rpx
+}
+
+.recommend-title {
+    color: #111;
+    flex: 1;
+    font-size: 24rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.recommend-price {
+    align-items: baseline;
+    color: #f30;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 32rpx;
+    margin-left: 10rpx
+}
+
+.currency {
+    font-size: 24rpx;
+    margin-right: 2rpx
+}
+
+.currency,.price-number {
+    font-family: DINAlternate-Bold,sans-serif
+}
+
+.recommend-skeleton {
+    border-radius: 4rpx;
+    overflow: hidden;
+    transition: height .3s,margin-top .3s
+}
+
+.recommend-skeleton.collapsed {
+    height: 0;
+    margin-top: 0
+}
+
+.recommend-skeleton.expanded {
+    height: 52rpx
+}
+
+.skeleton-placeholder {
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    background-color: #f7f7f7;
+    height: 100%;
+    width: 100%
+}

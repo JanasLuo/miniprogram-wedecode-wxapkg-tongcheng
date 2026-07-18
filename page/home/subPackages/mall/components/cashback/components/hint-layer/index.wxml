@@ -1,0 +1,8 @@
+<view catchtouchmove bindtap="hideLayer" class="layer"></view>
+<view catchtouchmove bindtap="hideLayer" class="box">
+    <image class="hint_icon {{state.icon==1?'hint_icon_hide':''}}" mode="widthFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/hint_icon.png"></image>
+    <image class="hint_bg {{state.bg==1?'hint_bg_hide':''}}" mode="widthFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/hint_bg.png"></image>
+    <view class="title flex {{state.title==1?'title_hide':''}}">
+        <text class="title_txt">{{hintLyaerTxt}}</text>
+    </view>
+</view>

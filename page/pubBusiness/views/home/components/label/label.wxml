@@ -1,0 +1,8 @@
+<view class="label-wrap flex-vc" wx:if="{{labelList.length}}">
+    <view catchtap="onClickMore" class="label-more flex-vc">
+        <image mode="heightFix" src="{{labelMore.icon}}"></image>
+    </view>
+    <view class="label-list flex-1 flex-vc scrollbar__hidden">
+        <view catchtap="onClick" class="label-item flex-none flex-vc" data-index="{{index}}" data-item="{{item}}" wx:for="{{labelList}}" wx:key="activityName">{{item.activityName}}</view>
+    </view>
+</view>

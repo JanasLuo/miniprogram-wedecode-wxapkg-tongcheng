@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"carRental":"/page/home/subPackages/finger/components/carRental/index","carOwner":"/page/newusecar/sfcIndex/components/carOwner/carOwner","busCard":"/page/home/subPackages/finger/components/busCard/busCard"},"componentPlaceholder":{"carRental":"view","carOwner":"view","busCard":"view"},"renderer":"skyline"}

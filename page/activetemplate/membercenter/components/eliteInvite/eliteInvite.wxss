@@ -1,0 +1,95 @@
+.invite {
+    height: 90rpx;
+    position: fixed;
+    right: 10rpx;
+    top: 400rpx;
+    width: 90rpx;
+    z-index: 100
+}
+
+.popPic-mask {
+    display: none;
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: 13051
+}
+
+.popPic {
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    height: 840rpx;
+    left: 50%;
+    overflow: hidden;
+    position: fixed;
+    top: 50%;
+    width: 640rpx;
+    z-index: 13052
+}
+
+.popPic wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.popPic-mask.show {
+    animation: popPic-mask-show .6s ease-in forwards;
+    background: #000;
+    display: block
+}
+
+.popPic.show {
+    transform: scale(1) translate(-50%,-50%)
+}
+
+.popPic-mask.noshow {
+    animation: popPic-mask .5s ease-in forwards
+}
+
+.popPic.noshow {
+    animation: popPic .2s linear forwards,popPic2 .3s ease-in .2s forwards;
+    transform: scale(1) translate(-50%,-50%)
+}
+
+@keyframes popPic-mask {
+    0% {
+        opacity: .6
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+@keyframes popPic {
+    0% {
+        transform: translate(-50%,-50%) scale(1)
+    }
+
+    100% {
+        transform: translate(-32%,-65%) scale(.85)
+    }
+}
+
+@keyframes popPic2 {
+    0% {
+        transform: translate(-32%,-65%) scale(.85)
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(5%,-95%) scale(0)
+    }
+}
+
+@keyframes popPic-mask-show {
+    0% {
+        opacity: 0
+    }
+
+    100% {
+        opacity: .6
+    }
+}

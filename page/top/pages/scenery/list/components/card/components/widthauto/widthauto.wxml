@@ -1,0 +1,6 @@
+<view class="card-part-width-auto overflow-hidden" style="width: {{rightWidth}}">
+    <view class="left-content {{compareNode&&isHidden&&hidden?'left-content-hidden':''}}">
+        <slot></slot>
+    </view>
+    <view class="skeleton-content" wx:if="{{compareNode&&isHidden&&hidden}}"></view>
+</view>

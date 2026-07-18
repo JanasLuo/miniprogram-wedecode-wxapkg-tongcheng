@@ -1,0 +1,755 @@
+wx-button::after {
+    border: none
+}
+
+.bookPop {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden
+}
+
+.bTicket {
+    align-items: flex-start;
+    background: #fff;
+    border-bottom: 1rpx solid #e4e4e4;
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 30rpx 38rpx 21rpx;
+    position: relative
+}
+
+.btMiddle {
+    flex: auto;
+    margin-right: 60rpx;
+    margin-top: -2rpx
+}
+
+.btMiddle .title {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 700;
+    line-height: 40rpx;
+    word-break: break-all
+}
+
+.btMiddle .txt {
+    color: #64646d;
+    font-size: 22rpx;
+    margin-top: 2rpx
+}
+
+.btMiddle .txt .t1 {
+    color: #b2b2b2;
+    margin: 0 10rpx
+}
+
+.btMiddle .txt .t2 {
+    color: #805ae9;
+    font-weight: 700
+}
+
+.btRight {
+    background: url(https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png) 50% no-repeat;
+    background-size: 40rpx 40rpx;
+    height: 80rpx;
+    position: absolute;
+    right: 10rpx;
+    top: 6rpx;
+    width: 80rpx
+}
+
+.scroll-box {
+    flex: 1;
+    height: 100%;
+    overflow: hidden
+}
+
+.margin30 {
+    margin: 0 30rpx
+}
+
+.bookBottom {
+    background: #fff;
+    box-sizing: border-box;
+    overflow: hidden
+}
+
+.bmBlock {
+    padding: 22rpx 0 0;
+    width: 690rpx
+}
+
+.bmBlock:last-child {
+    border-bottom: none
+}
+
+.bmBlock.pt0 {
+    padding-top: 0
+}
+
+.bmTitle {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 700;
+    margin: 0 0 30rpx
+}
+
+.bmTitle.mb16 {
+    margin-bottom: 16rpx
+}
+
+.bmTitle.mb0 {
+    margin-bottom: 0rpx
+}
+
+.bmTitle.mb6 {
+    margin-bottom: 6rpx
+}
+
+.bmLine {
+    display: flex;
+    margin-bottom: 20rpx
+}
+
+.bmLine:last-child {
+    margin: 0
+}
+
+.flex-row {
+    flex-direction: row
+}
+
+.rm-table-box {
+    border: 2rpx solid #f0f0f0;
+    border-radius: 12rpx;
+    flex: 1;
+    overflow: hidden
+}
+
+.rm-table-box .rm-added {
+    background-color: #fff;
+    border-top: 2rpx solid #f0f0f0;
+    padding: 12rpx 14rpx
+}
+
+.bmLabel {
+    color: #111;
+    flex: none;
+    font-size: 24rpx;
+    margin-right: 10rpx;
+    width: 132rpx
+}
+
+.bmLabel.label {
+    border: 1px solid #ff6b22;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #ff6b22;
+    font-size: 24rpx;
+    height: fit-content;
+    line-height: 36rpx;
+    margin-right: 52rpx;
+    min-height: 36rpx;
+    text-align: center
+}
+
+.shanruyuan .bmLabel.label,.tuiwuyou .bmLabel.label {
+    margin-right: 26rpx
+}
+
+.bmOrderTime {
+    margin-top: 30rpx
+}
+
+.shanruyuan,.tuiwuyou {
+    border: 1px solid #fff;
+    border-radius: 16rpx
+}
+
+.shanruyuan-hidden {
+    margin-bottom: 20rpx
+}
+
+.tuiwuyou {
+    border-color: #fef7f2
+}
+
+.shanruyuan {
+    border-color: #f4f2fe;
+    margin-bottom: 30rpx
+}
+
+.tuiwuyou .new-image-title {
+    background: #fef7f2
+}
+
+.shanruyuan .new-image-title {
+    background: #f4f2fe
+}
+
+.shanruyuan .body,.tuiwuyou .page {
+    padding: 26rpx 24rpx
+}
+
+.new-image-title {
+    align-items: center;
+    display: flex;
+    height: 70rpx;
+    padding: 0 26rpx
+}
+
+.new-image-title .image {
+    height: 32rpx;
+    width: 128rpx
+}
+
+.shanruyuan .label {
+    border: 1px solid #805ae9;
+    color: #805ae9
+}
+
+.bmCont {
+    color: #111;
+    flex: auto;
+    font-size: 26rpx;
+    line-height: 40rpx
+}
+
+.bmCont,.rm-table {
+    overflow: hidden
+}
+
+.rm-thead {
+    background-color: #f5f6fa;
+    display: flex
+}
+
+.rm-rows {
+    background-color: #fff;
+    border-top: 2rpx solid #f0f0f0;
+    display: flex
+}
+
+.rm-time-value {
+    flex: auto
+}
+
+.rm-charge-value,.rm-time-value {
+    color: #111;
+    font-size: 26rpx;
+    padding: 12rpx 14rpx
+}
+
+.rm-charge-value {
+    border-left: 2rpx solid #f0f0f0;
+    flex: none;
+    width: 200rpx
+}
+
+.rm-added-text {
+    line-height: 40rpx
+}
+
+.bm-text,.rm-added-text {
+    color: #111;
+    font-size: 26rpx
+}
+
+.bm-text {
+    word-break: break-all
+}
+
+.bm-text.bm-flex {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.bm-text.gray {
+    color: #666
+}
+
+.maxHeight1 {
+    max-height: 120rpx
+}
+
+.maxHeight2 {
+    max-height: 160rpx
+}
+
+.bookMaxHeight {
+    max-height: 120rpx
+}
+
+.btnBox {
+    align-items: center;
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.btnBox .t1 {
+    font-size: 30rpx;
+    line-height: 30rpx
+}
+
+.btnBox .t1,.btnBox .t2 {
+    color: #fc2e13;
+    font-weight: 700
+}
+
+.btnBox .t2 {
+    font-size: 40rpx;
+    line-height: 40rpx
+}
+
+.btnBox .t3 {
+    color: #fc2e13;
+    font-size: 24rpx;
+    font-weight: 700;
+    line-height: 24rpx;
+    margin-left: 4rpx;
+    transform: translateY(-2rpx)
+}
+
+.btnBox .t4 {
+    color: #666;
+    font-size: 24rpx
+}
+
+.btnBox .btn {
+    align-items: center;
+    background: linear-gradient(-90deg,#ff524e,#ff9c35);
+    border-radius: 40rpx;
+    color: #fff;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 600;
+    height: 76rpx;
+    justify-content: center;
+    margin: 20rpx 0;
+    text-align: center;
+    width: 250rpx
+}
+
+.iponex {
+    background: #fff;
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.btnBox .btn.yellow {
+    background-color: #ff9d47
+}
+
+.btnBox .btn.blue {
+    background: linear-gradient(88deg,#ff8935,#fa5d10 96%)
+}
+
+.btnBox .btn:after {
+    border: none
+}
+
+.btnBox .btn.disabled {
+    background: #bbb
+}
+
+.twrap .tc-price {
+    align-items: baseline;
+    display: flex
+}
+
+.twrap .price {
+    color: #666;
+    font-size: 26rpx;
+    margin-left: 10rpx;
+    text-decoration: line-through
+}
+
+.twrap .label {
+    align-items: center;
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/bg_detail_reduce.png) no-repeat;
+    background-size: 100% 100%;
+    border-radius: 4rpx;
+    bottom: 6rpx;
+    display: flex;
+    margin-left: 10rpx;
+    padding: 2rpx 10rpx;
+    position: relative
+}
+
+.label wx-image {
+    display: block;
+    height: 19rpx;
+    margin-right: 2rpx;
+    width: 19rpx
+}
+
+.label wx-text {
+    color: #ff4b0f;
+    display: block;
+    font-size: 20rpx;
+    margin-right: 4rpx
+}
+
+.promotion-label {
+    width: 169rpx
+}
+
+.bmLabel.hj {
+    align-items: center;
+    background: linear-gradient(90deg,#ffe6cb,#ffefdd 48%,#ffe1c1);
+    border: none;
+    border-radius: 6rpx;
+    display: flex;
+    height: 36rpx;
+    padding: 0 10rpx;
+    width: 136rpx
+}
+
+.bmLabel.hj wx-image {
+    height: 19rpx;
+    width: 27rpx
+}
+
+.bmLabel.hj wx-text {
+    color: #8a4916;
+    font-weight: 400
+}
+
+.bmLine .icon-image {
+    background: url(https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/icon_arrow_right.png) 100%/30% no-repeat;
+    height: 28rpx;
+    width: 40rpx
+}
+
+.promotion-more-btn {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 24rpx;
+    height: 44rpx;
+    justify-content: center;
+    line-height: 44rpx;
+    margin: 0 auto;
+    transform: translateX(35rpx);
+    width: 150rpx
+}
+
+.promotion-more-btn .arrow-down {
+    height: 10rpx;
+    margin-left: 6rpx;
+    width: 18rpx
+}
+
+.promotion-more-btn.rotate180 .arrow-down {
+    transform: rotateX(180deg)
+}
+
+.btnRow {
+    align-items: center;
+    display: flex;
+    justify-content: space-around;
+    margin: 29rpx 20rpx 40rpx
+}
+
+.btnRow .btn {
+    background: #fff;
+    border: 1rpx solid #bbbfc7;
+    border-radius: 16rpx;
+    color: #000;
+    flex: 1;
+    font-size: 28rpx;
+    height: 100rpx;
+    line-height: 100rpx;
+    margin: 0 9rpx
+}
+
+.btnRow .btn .content {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.btnRow .btn .icon {
+    height: 40rpx;
+    margin-right: 9rpx;
+    width: 40rpx
+}
+
+.secureBox {
+    background: hsla(0,0%,97%,.6);
+    border-radius: 16rpx;
+    padding: 50rpx 40rpx 30rpx
+}
+
+.secureBox .image {
+    height: 37rpx;
+    margin: 0 auto 30rpx;
+    width: 584rpx
+}
+
+.secureBox .iconList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around
+}
+
+.secureBox .iconList .iconItem {
+    align-items: center;
+    color: #949aa7;
+    display: flex;
+    font-size: 26rpx;
+    margin: 0 10rpx 12rpx
+}
+
+.secureBox .iconList .iconItem::before {
+    background: url(https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/icon_right.png) no-repeat 50%/100%;
+    content: "";
+    height: 32rpx;
+    margin-right: 8rpx;
+    width: 32rpx
+}
+
+.supplierInfosBox {
+    border-top-left-radius: 20rpx;
+    border-top-right-radius: 20rpx;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden
+}
+
+.supplierInfosBoxTitle {
+    color: #333;
+    font-size: 36rpx;
+    padding: 50rpx 0 60rpx;
+    text-align: center
+}
+
+.supplierInfosBoxContent {
+    flex: 1
+}
+
+.supplierInfosBoxContent .row {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15rpx
+}
+
+.supplierInfosBoxContent .telephone {
+    color: #00aa70;
+    font-size: 50rpx;
+    font-weight: 500;
+    height: 50rpx;
+    line-height: 50rpx
+}
+
+.supplierInfosBoxContent .telephoneBtn {
+    background: #00aa70;
+    border-radius: 17rpx;
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 34rpx;
+    margin-left: 10rpx;
+    text-align: center;
+    width: 66rpx
+}
+
+.supplierInfosBox .workTime {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 300;
+    margin-bottom: 55rpx;
+    text-align: center
+}
+
+.supplierInfosBox .cancelBtn {
+    border-top: 1px solid #eaeaea;
+    color: #333;
+    font-size: 36rpx;
+    height: 120rpx;
+    line-height: 120rpx;
+    text-align: center
+}
+
+.marginTop40 {
+    margin-top: 40rpx
+}
+
+.marginTop32 {
+    margin-top: 32rpx
+}
+
+.bmBlockWidth .bmLabel {
+    flex: 1;
+    padding-left: 20rpx
+}
+
+.bmBlockWidth .bmCont {
+    flex: 2.5
+}
+
+.sh-contain-project-title {
+    color: #666;
+    font-size: 24rpx;
+    padding-bottom: 19rpx
+}
+
+.sh-contain-project-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%
+}
+
+.sh-contain-project-txt {
+    align-items: center;
+    color: #333;
+    display: flex;
+    flex-direction: row;
+    font-size: 28rpx;
+    line-height: 46rpx
+}
+
+.sh-txt-width {
+    width: 540rpx
+}
+
+.bm-order {
+    background-color: #fffaf4;
+    border-radius: 16rpx;
+    color: #111;
+    font-size: 26rpx;
+    margin-top: 24rpx;
+    padding: 24rpx 26rpx
+}
+
+.btnBox .label {
+    align-items: center;
+    background: 0 0;
+    background-color: #ffe5e7;
+    background-size: 100% 100%;
+    border-radius: 4rpx;
+    display: flex;
+    line-height: 32rpx;
+    margin-left: 0;
+    padding: 0 6rpx;
+    position: relative
+}
+
+.btnBox .label .coupon-arrow {
+    height: 14rpx;
+    width: 14rpx
+}
+
+.btnBox .label wx-text {
+    color: #fc4413;
+    display: block;
+    font-size: 22rpx;
+    margin-right: 4rpx
+}
+
+.btnBox .label-box {
+    display: inline-block
+}
+
+.btnBox .detail {
+    color: #444cea;
+    font-size: 24rpx;
+    position: relative
+}
+
+.bn-table-box.mt {
+    margin-top: 28rpx
+}
+
+.bn-table {
+    border: 2rpx solid #f0f0f0;
+    border-radius: 16rpx;
+    overflow: hidden
+}
+
+.bn-thead {
+    background-color: #f5f6fa;
+    display: flex
+}
+
+.bn-rows {
+    background-color: #fff;
+    border-top: 2rpx solid #f0f0f0;
+    display: flex
+}
+
+.bn-th {
+    color: #111;
+    flex: 1;
+    font-size: 26rpx;
+    line-height: 40rpx
+}
+
+.bn-th.flex {
+    border-left: 2rpx solid #f0f0f0;
+    flex: 2.5
+}
+
+.bn-th>wx-view {
+    padding: 18rpx 20rpx
+}
+
+.bn-th .bold {
+    font-weight: 700
+}
+
+.bn-cols.center {
+    align-items: center;
+    display: flex;
+    height: 100%
+}
+
+.bn-cols.bb {
+    border-bottom: 2rpx solid #f0f0f0
+}
+
+.more-fix {
+    overflow: hidden;
+    position: relative
+}
+
+.more-fix.up {
+    padding-bottom: 2em
+}
+
+.other-more-btn {
+    align-items: center;
+    background: linear-gradient(270deg,#fff 55%,hsla(0,0%,100%,0));
+    bottom: 0;
+    color: #805ae9;
+    display: flex;
+    height: 2em;
+    justify-content: flex-end;
+    position: absolute;
+    right: 0;
+    width: 2.5em
+}
+
+.mb20 {
+    margin-bottom: 20rpx
+}
+
+.more-icon {
+    height: 10rpx;
+    transition: transform .3s;
+    width: 18rpx
+}
+
+.more-icon.active {
+    transform: rotate(180deg)
+}

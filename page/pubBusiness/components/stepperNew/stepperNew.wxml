@@ -1,0 +1,5 @@
+<view class="stepper-new" style="--step-color: {{color}}">
+    <view bindtap="onMinus" class="stepper-new__minus {{minusDisabled?'stepper-new__btn--disabled':''}}"></view>
+    <view class="stepper-new__input">{{value}}</view>
+    <view bindtap="onPlus" class="stepper-new__plus {{plusDisabled?'stepper-new__btn--disabled':''}}"></view>
+</view>

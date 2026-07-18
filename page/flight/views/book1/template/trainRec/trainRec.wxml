@@ -1,0 +1,6 @@
+<template name="trainRec">
+    <train-tabs activeTrainTab="{{activeTrainTab}}" bind:switchTab="switchTrainTab" id="trainTabs" isFixed="{{trainTabFixedState}}" offsetTop="{{scrollViewOffsetTop}}" trainTabList="{{trainTabList}}" wx:if="{{trainTabList.length>1}}"></train-tabs>
+    <view hidden="{{activeTrainTab!=='zd'&&activeTrainTab!=='zz'}}" wx:if="{{trains&&(showTrains.length||showTransfers.length)&&activeTrainTab}}">
+        <train-box activeTrainTab="{{activeTrainTab}}" bind:jumpTrainDetail="jumpTrainDetail" isShowTitle="{{!isShowCarpool&&(showTrains.length||showTransfers.length)&&!(showTrains.length&&showTransfers.length)}}" showTrainAb="{{showTrainAb}}" trains="{{showTrains}}" trainsTransit="{{showTransfers}}"></train-box>
+    </view>
+</template>

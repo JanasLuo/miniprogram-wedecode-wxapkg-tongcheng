@@ -1,0 +1,85 @@
+<view class="main {{senium?'senium':''}}">
+    <view class="search_box flex">
+        <view class="search_content flex flex-g-1">
+            <i class="search_icon"></i>
+            <view class="search_input_mod flex-g-1">
+                <input alwaysEmbed="{{true}}" bindinput="searchInput" class="search_city_input regular" placeholder="请输入城市名称" placeholderClass="search_city_input_placeholder regular" type="text" value="{{searchVal}}"></input>
+                <view bindtap="searchClear" class="clear_icon_box" hidden="{{!searchVal}}">
+                    <icon class="clear_icon" size="16" type="clear"></icon>
+                </view>
+            </view>
+        </view>
+    </view>
+    <scroll-view class="city_main" hidden="{{searchVal}}" scrollIntoView="{{toView}}" scrollTop="{{scrollTop}}" scrollY="true">
+        <view class="city_col">
+            <view class="city_list">
+                <view class="list_tittle semibold" id="xdj_location">当前位置</view>
+                <view class="loction_city">
+                    <view class="li common regular" wx:if="{{locationType==1}}">
+                        <text>定位中</text>
+                    </view>
+                    <view bindtap="tryAgain" class="li common regular" wx:if="{{locationType==3}}">
+                        <text class="location_error">定位失败，点击重试</text>
+                    </view>
+                    <view bindtap="selectCity" class="li flex curr_box common regular" data-type="location" data-val="{{gpsCity}}" wx:if="{{locationType==2}}">
+                        <i class="icon_location"></i>
+                        <text>{{gpsCity.cname}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="city_list" wx:if="{{historyList.length}}">
+                <view class="list_tittle semibold" id="xdj_history">历史</view>
+                <view class="city_list_box">
+                    <view bindtap="selectCity" class="li {{selectCity.cname&&(selectCity.cname==item.cname||selectCity.cname==item.name)?'selected':''}}" data-index="{{index}}" data-type="history" data-val="{{item}}" wx:for="{{historyList}}" wx:key="item">
+                        <view class="common regular item_box">
+                            <view>{{item.cname||item.name}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="city_list nearby_list" wx:if="{{locationType==2&&nearbyCities.length}}">
+                <view class="list_tittle semibold" id="xdj_nearby">邻近城市/机场</view>
+                <view class="city_list_box">
+                    <view bindtap="selectCity" class="li {{selectCity.cname&&selectCity.cname==item.cname?'selected':''}}" data-index="{{index}}" data-type="hot" data-val="{{item}}" wx:for="{{nearbyCities}}" wx:key="item">
+                        <view class="common regular item_box">
+                            <view class="">{{item.cname}}({{item.portName}})</view>
+                            <view class="distance">{{item.distance}}km</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="city_list">
+                <view class="list_tittle semibold" id="xdj_hot">热门</view>
+                <view class="city_list_box">
+                    <view bindtap="selectCity" class="li {{selectCity.cname&&selectCity.cname==item.cname?'selected':''}}" data-index="{{index}}" data-type="hot" data-val="{{item}}" wx:for="{{hotCitys}}" wx:key="item">
+                        <view class="common regular item_box">
+                            <view>{{item.cname}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="dest_list" wx:for="{{cities}}" wx:key="item">
+                <view class="list_letter semibold" id="{{item.title}}">{{item.title}}</view>
+                <view class="list_content">
+                    <view bindtap="selectCity" class="li regular border_t {{selectCity&&selectCity.cname==subItem.cname?'selected':''}}" data-type="more" data-val="{{subItem}}" wx:for="{{item.cityList}}" wx:for-item="subItem" wx:key="item">{{subItem.cname}}</view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+    <scroll-view class="result_content" scrollY="true" wx:if="{{noResult}}">
+        <view class="ul" wx:if="{{searchData.length}}">
+            <view bindtap="handleSite" class="li border_t" data-index="{{index}}" data-val="{{item}}" wx:for="{{searchData}}" wx:key="item">
+                <rich-text class="regular" nodes="{{item.lightName||item.cname}}"></rich-text>
+            </view>
+        </view>
+        <view class="tips regular" wx:else>
+            <view class="p">抱歉，没有找到相关城市</view>
+        </view>
+    </scroll-view>
+    <view class="side_letter flex" hidden="{{searchVal}}">
+        <view bindtap="handleLetter" class="side_letter_item regular {{swipeLetter==item&&'selected'}}" data-index="{{index}}" data-val="{{item}}" wx:for="{{rightLetters}}" wx:key="item">{{item}}</view>
+    </view>
+    <view class="swipe_letter" hidden="{{!swipeLetter}}">{{swipeLetter}}</view>
+    <author id="__PrivacyAuthorization"></author>
+    <poiNote bind:startGeo="startGeo" isShow="{{showPoiNote}}" noCityInfo="{{noCityInfo}}"></poiNote>
+</view>

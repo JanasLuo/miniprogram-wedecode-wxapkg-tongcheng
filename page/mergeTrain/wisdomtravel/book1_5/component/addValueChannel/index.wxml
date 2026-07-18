@@ -1,0 +1,70 @@
+<view class="tt-product-12306 {{channelTT12306ShowShelfList.length<=1&&'arrow'}}">
+    <block wx:for="{{channelTT12306ShowShelfList}}" wx:key="index">
+        <view class="rev-top-box" wx:if="{{index==0&&channelTT12306ShowShelfList.length>1&&item.configTextList&&item.configTextList.specialOffer}}">
+            <view class="rev-top-head">
+                <rich-text class="rev-top-title">{{item.productName}}</rich-text>
+                <span wx:if="{{item.salePrice}}">+¥{{item.salePrice}}{{item.unitPrice||''}}</span>
+                <hxIcon bindtap="showInfo" class="hx-information-line" data-item="{{item}}" name="information-line" wx:if="{{item.configTextList&&item.configTextList.productServiceDes||item.extendInfo&&item.extendInfo.insuranceIntroduce}}"></hxIcon>
+            </view>
+            <view class="rev-top-bg {{item.textLength<7?'rev-top-bg-low':'rev-top-bg-max-width'}} align-center" wx:if="{{item.configTextList&&item.configTextList.specialOffer}}">
+                <view class="rev-top-lbl-box">
+                    <view class="rev-top-lbl rev-top-lbl-maxw" wx:for="{{item.configTextList.specialOffer}}" wx:for-item="lbl" wx:key="index">
+                        <image class="rev-top-icon" src="{{lbl.i}}"></image>
+                        <view class="lbl-text">{{lbl.t}}</view>
+                    </view>
+                </view>
+                <view catchtap="bookType" class="flex-center book-btn-1 {{!isWorkTime?'book-btn-disable':''}}" data-attach12306="{{item.extendInfo.attach12306}}" data-currentshelf="{{item}}" data-id="{{index}}" data-isp13="{{true}}" data-product="{{item.productName}}" data-seating="{{seating}}" data-type="{{bookTypeEm[item.extendInfo.huiXingMutexCode]}}">
+                    <text>预订</text>
+                </view>
+            </view>
+        </view>
+        <view class="align-center book-type-box_tt" wx:else>
+            <view class="flex-1 left-container">
+                <view class="title-mr flex align-center">
+                    <view>{{item.productName}}</view>
+                    <view class="sub-price" wx:if="{{item.salePrice>0}}">+¥{{item.salePrice}}{{item.unitPrice||''}}</view>
+                    <hxIcon bindtap="showInfo" class="hx-information-line" data-item="{{item}}" name="information-line" wx:if="{{item.configTextList&&item.configTextList.productServiceDes||item.extendInfo&&item.extendInfo.insuranceIntroduce}}"></hxIcon>
+                </view>
+                <view class="fs-22 color-9 tt-ticket-price-info" wx:if="{{item.salePointSummaryRichArr}}">
+                    <rich-text nodes="{{item.salePointSummaryRichArr}}"></rich-text>
+                </view>
+            </view>
+            <view catchtap="bookType" class="flex-center book-btn-1 {{!isWorkTime?'book-btn-disable':''}}" data-attach12306="{{item.extendInfo.attach12306}}" data-currentshelf="{{item}}" data-id="{{index}}" data-isp13="{{true}}" data-product="{{item.productName}}" data-seating="{{seating}}" data-type="{{bookTypeEm[item.extendInfo.huiXingMutexCode]}}">
+                <text>{{item.configTextList.confirmRButton}}</text>
+            </view>
+        </view>
+    </block>
+</view>
+<popMask id="popMask">
+    <view class="pop-container {{compensateNoticeText&&'pop-container_new'}}">
+        <rich-text nodes="{{compensateNoticeText}}" wx:if="{{compensateNoticeText}}"></rich-text>
+        <parseHtml html="{{insuranceIntroduce}}"></parseHtml>
+        <parseHtml html="{{productServiceDes}}"></parseHtml>
+    </view>
+</popMask>
+<popMask class="addValueTTChange" id="addValueTTChange">
+    <view class="addvallue-s">
+        <view class="addvallue-s-t"></view>
+    </view>
+    <view class="addvallue-list">
+        <view class="addvallue-list-m thin-border-bottom {{index==0&&'addvallue-list-m-c'}}" wx:for="{{popShelf}}" wx:key="index">
+            <view class="m-left">
+                <view class="m-tit">
+                    <view class="m-tit-t">{{item.productName}}</view>
+                    <view class="m-tit-s" wx:if="{{item.salePrice}}">+¥{{item.salePrice}}</view>
+                    <hxIcon bindtap="showInfo" class="info-line" data-item="{{item}}" data-popType="pop" name="information-line" wx:if="{{item.configTextList&&item.configTextList.productServiceDes||item.extendInfo&&item.extendInfo.insuranceIntroduce}}"></hxIcon>
+                </view>
+                <view class="m-con" wx:if="{{item.configTextList&&item.configTextList.specialOffer}}">
+                    <view class="m-con-item" wx:for="{{item.configTextList.specialOffer}}" wx:for-item="lbl">
+                        <image class="rev-top-icon" src="{{lbl.i}}" wx:if="{{lbl.i}}"></image>
+                        <view class="m-pro-point flex-center" wx:else></view>
+                        <view class="m-pro-desc">{{lbl.t}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="m-right">
+                <view catchtap="bookType" class="m-btn flex-center {{!isWorkTime?'book-btn-disable':''}}" data-attach12306="{{item.extendInfo.attach12306}}" data-currentshelf="{{item}}" data-id="{{index}}" data-isp13="{{true}}" data-popType="pop" data-product="{{item.productName}}" data-seating="{{seating}}" data-type="{{bookTypeEm[item.extendInfo.huiXingMutexCode]}}">订</view>
+            </view>
+        </view>
+    </view>
+</popMask>

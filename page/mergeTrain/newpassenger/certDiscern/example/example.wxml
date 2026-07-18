@@ -1,0 +1,18 @@
+<cover-view class="wrap">
+    <cover-view class="tips">
+        <cover-view class="c-view">请确保：</cover-view>
+        <cover-view class="flex-box">
+            <cover-view class="dots"></cover-view>
+            <cover-view class="c-view">拍摄角度正对证件，无倾斜、无抖动</cover-view>
+        </cover-view>
+        <cover-view class="flex-box">
+            <cover-view class="dots"></cover-view>
+            <cover-view class="c-view">保证照片清晰，不要在昏暗或逆光下拍照</cover-view>
+        </cover-view>
+        <cover-view class="flex-box">
+            <cover-view class="dots"></cover-view>
+            <cover-view class="c-view">网络顺畅</cover-view>
+        </cover-view>
+    </cover-view>
+    <cover-view bind:tap="close" class="know">知道了({{sCount}}s)</cover-view>
+</cover-view>

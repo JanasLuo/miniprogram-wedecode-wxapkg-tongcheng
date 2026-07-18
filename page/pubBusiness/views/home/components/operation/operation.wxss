@@ -1,0 +1,93 @@
+.operation-wrap {
+    bottom: calc(114rpx + constant(safe-area-inset-bottom));
+    bottom: calc(114rpx + env(safe-area-inset-bottom));
+    height: 140rpx;
+    left: 50%;
+    margin-left: -140rpx;
+    position: fixed;
+    transform-origin: bottom center;
+    width: 280rpx;
+    z-index: 100
+}
+
+.operation-wrap.home {
+    bottom: calc(104rpx + constant(safe-area-inset-bottom));
+    bottom: calc(104rpx + env(safe-area-inset-bottom))
+}
+
+.operation-wrap.dest {
+    bottom: calc(114rpx + constant(safe-area-inset-bottom));
+    bottom: calc(114rpx + env(safe-area-inset-bottom))
+}
+
+.scroll-init {
+    animation: slideInit .3s ease-in-out forwards
+}
+
+@keyframes slideInit {
+    0% {
+        transform: translateY(100%)
+    }
+
+    100% {
+        transform: translateY(0)
+    }
+}
+
+.scroll-big {
+    animation: scrollBig .3s ease-in-out forwards
+}
+
+@keyframes scrollBig {
+    0% {
+        transform: translateY(0) scale(.7)
+    }
+
+    50% {
+        transform: translateY(100%) scale(1)
+    }
+
+    100% {
+        transform: translateY(0) scale(1)
+    }
+}
+
+.scroll-small {
+    animation: scrollSmall .3s ease-in-out forwards
+}
+
+@keyframes scrollSmall {
+    0% {
+        transform: translateY(0) scale(1)
+    }
+
+    50% {
+        transform: translateY(100%) scale(1)
+    }
+
+    100% {
+        transform: translateY(0) scale(.7)
+    }
+}
+
+.icon {
+    height: 100%;
+    width: 100%
+}
+
+.close-icon-wrap {
+    align-items: center;
+    display: flex;
+    height: 40rpx;
+    justify-content: center;
+    position: absolute;
+    right: -6rpx;
+    top: -6rpx;
+    width: 40rpx;
+    z-index: 1
+}
+
+.close-icon {
+    height: 28rpx;
+    width: 28rpx
+}

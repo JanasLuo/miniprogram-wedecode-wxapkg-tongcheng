@@ -1,0 +1,104 @@
+@import "../../../../../list/components/card/index.wxss";
+
+.hotelPackage {
+    align-items: stretch;
+    display: flex;
+    width: 100%
+}
+
+.imageBox {
+    background-color: #f7f7f7;
+    border-radius: 10rpx;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    width: 200rpx
+}
+
+.hotelImage {
+    height: 100%;
+    left: 0;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.hotelContent {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 5rpx 0 6rpx 20rpx;
+    width: 0
+}
+
+.card-title-tag-default {
+    background-color: #eaeef3;
+    border-radius: 4rpx;
+    color: #59758c;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 30rpx;
+    line-height: 30rpx;
+    padding: 0 6rpx;
+    position: relative;
+    text-align: center;
+    width: fit-content
+}
+
+.comment-card {
+    overflow: hidden
+}
+
+.tag-comment-wrapper {
+    background-image: linear-gradient(90deg,#f0f9f4,rgba(243,252,247,0) 12em);
+    max-width: 100%
+}
+
+.tag-comment-content {
+    color: #444;
+    flex: 1;
+    font-size: 24rpx;
+    margin-top: 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.tag-comment-score {
+    line-height: 30rpx
+}
+
+.combo {
+    align-items: center;
+    display: flex;
+    margin-bottom: 18rpx;
+    overflow: hidden;
+    width: 100%
+}
+
+.combo:last-child {
+    margin-bottom: 0
+}
+
+.comboImage {
+    flex-shrink: 0;
+    height: 24rpx;
+    margin-right: 8rpx;
+    width: 24rpx
+}
+
+.comboText {
+    color: #444;
+    flex: 1;
+    font-size: 24rpx;
+    line-height: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}

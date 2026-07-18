@@ -1,0 +1,29 @@
+<template name="newdetailTab">
+    <block wx:if="{{hotelCrossAbResult==='B'||hotelCrossAbResult==='C'}}">
+        <view class="top-tab flex-center" style="top:{{statusBarHeight+titleBarHeight}}px;opacity: {{showTitleNav?1:0}};pointer-events: {{showTitleNav?'auto':'none'}}" wx:if="{{renderPriceList.length>0||recommendTabLength>0||sceneryIntroList.length>0}}">
+            <view bind:tap="clickTabFn" class="top-tab-item flex-1 flex-center {{(tabIndex===-1?0:tabIndex)===index?'active':''}}" data-id="{{item.id}}" data-index="{{index}}" data-name="{{item.name}}" wx:for="{{tabItemList}}" wx:key="index">
+                <text>{{item.name}}</text>
+            </view>
+            <view class="top-tab-item-active" style="width: calc(100% / {{tabItemList.length}}); transform:translateX({{100/tabItemList.length*(tabIndex===-1?0:tabIndex)}}vw)">
+                <view class="top-tab-real-item flex-center" style="left:{{tabIndex===0||tabIndex===-1?'0':'-36rpx'}};width: calc(100% + {{tabIndex===0||tabIndex===-1||tabIndex===tabItemList.length-1?'36rpx':'72rpx'}})">
+                    <image class="icon-top-tab-side flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_tab_active_side.png" wx:if="{{tabIndex===0||tabIndex===-1}}"></image>
+                    <image class="icon-top-tab-center flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_tab_active_center.png" style="transform: scaleX(-1)" wx:else></image>
+                    <view class="icon-top-tab-wrap flex-1"></view>
+                    <image class="icon-top-tab-side flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_tab_active_side.png" style="transform: scaleX(-1)" wx:if="{{tabIndex===tabItemList.length-1}}"></image>
+                    <image class="icon-top-tab-center flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/top_tab_active_center.png" wx:else></image>
+                </view>
+                <image class="top-tab-item-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_top_tab_tip.png"></image>
+            </view>
+            <view id="TabBorder" style="width: 100%; height: 1rpx; position: absolute; bottom: 0; left: 0"></view>
+        </view>
+    </block>
+    <view class="newtab {{allProductListSideBar.length?'border':''}}" id="Tab" style="top:{{statusBarHeight+titleBarHeight}}px;opacity: {{showTitleNav?1:0}};pointer-events: {{showTitleNav?'auto':'none'}}" wx:elif="{{renderPriceList.length>0||recommendTabLength>0||sceneryIntroList.length>0}}">
+        <view bind:tap="clickTabFn" class="tab-item {{tabIndex==index?'active':''}}" data-id="{{item.id}}" data-index="{{index}}" data-name="{{item.name}}" wx:for="{{tabItemList}}" wx:key="index">
+            <text>{{item.name}}</text>
+        </view>
+        <view class="tab-item-active" style="width:{{100/tabItemList.length}}vw;transform:translateX({{100/tabItemList.length*tabIndex}}vw)" wx:if="{{tabIndex>=0}}">
+            <view class="activeTabThumb"></view>
+        </view>
+        <view id="TabBorder" style="width: 100%; height: 1rpx; position: absolute; bottom: 0; left: 0"></view>
+    </view>
+</template>

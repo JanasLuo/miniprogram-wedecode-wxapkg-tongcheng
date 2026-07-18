@@ -1,0 +1,82 @@
+<view class="main">
+    <block wx:if="{{state==0}}">
+        <view class="seat"></view>
+        <view class="edit-list">
+            <view class="edit-item border-bottom">
+                <picker bindchange="bindIdTypeChange" class="contacts-add-idtypes" range="{{cerNameArr}}">
+                    <label class="icon">{{showCerNameArr[certIndex]}}<image src="https://img1.40017.cn/touch/hb/c/wxapp/image/common/arrow_list_common_right.png"></image>
+                    </label>
+                </picker>
+                <input adjustPosition="true" alwaysEmbed="true" bindinput="inputChange" class="input icon" id="idNumber" maxlength="{{cerNumArr[certIndex]}}" placeholder="请输入证件号码" placeholderClass="placeholder" type="text" value="{{saveUserData.idNumber}}"></input>
+            </view>
+            <view class="edit-item border-bottom">
+                <label>英文姓</label>
+                <input alwaysEmbed="true" bindinput="inputChange" class="input" id="nameXin" maxlength="24" placeholder="如张三，填写ZHANG" placeholderClass="placeholder" type="text" value="{{saveUserData.nameXin}}"></input>
+            </view>
+            <view class="edit-item border-bottom">
+                <label>英文名</label>
+                <input alwaysEmbed="true" bindinput="inputChange" class="input" id="nameMing" maxlength="24" placeholder="如张三，填写SAN" placeholderClass="placeholder" type="text" value="{{saveUserData.nameMing}}"></input>
+            </view>
+            <view class="edit-item">
+                <label>中文姓名</label>
+                <input alwaysEmbed="true" bindinput="inputChange" class="input" id="name" maxlength="25" placeholder="选填，需与证件一致" placeholderClass="placeholder" type="text" value="{{saveUserData.name}}"></input>
+            </view>
+        </view>
+        <view class="servicetip">
+            <label class="radio" for="checkif">
+                <checkbox-group bindchange="checkchange">
+                    <checkbox checked="{{isagreeprotocal}}" id="checkif" value="agree"></checkbox>
+                </checkbox-group>
+                <text>我已阅读并同意</text>
+                <text catchtap="gotoserviceProtocal" class="protocal">《实名授权协议》</text>
+            </label>
+        </view>
+        <view bindtap="next" class="edit-btn">下一步，上传证件信息</view>
+    </block>
+    <block wx:if="{{state==1}}">
+        <view class="seat"></view>
+        <view class="update-box">
+            <view class="update-list flex">
+                <view bindtap="uploadIDCard" class="update-item flex" data-type="frontImageUrl">
+                    <image class="update-edit" src="{{saveUserData.frontImageUrl}}" wx:if="{{saveUserData.frontImageUrl}}"></image>
+                    <image class="update-add" src="https://file.40017.cn/touchweixinqq/wxapp/img/foreign/btn_add.png" wx:else></image>
+                </view>
+                <view class="update-item">
+                    <image class="update-example" src="https://file.40017.cn/touchweixinqq/wxapp/img/foreign/example1.png"></image>
+                    <view class="update-label">示例</view>
+                </view>
+            </view>
+            <view class="update-tips">
+                <text>*</text>请上传证件正面照（请确保照片清晰无反光）</view>
+        </view>
+        <view class="update-box" style="margin-bottom: 70rpx">
+            <view class="update-list flex">
+                <view bindtap="uploadIDCard" class="update-item flex" data-type="imageUrl">
+                    <image class="update-edit" src="{{saveUserData.imageUrl}}" wx:if="{{saveUserData.imageUrl}}"></image>
+                    <image class="update-add" src="https://file.40017.cn/touchweixinqq/wxapp/img/foreign/btn_add.png" wx:else></image>
+                </view>
+                <view class="update-item">
+                    <image class="update-example" src="https://file.40017.cn/touchweixinqq/wxapp/img/foreign/example2.png"></image>
+                    <view class="update-label">示例</view>
+                </view>
+            </view>
+            <view class="update-tips">
+                <text>*</text>请上传本人正面照（请确保是本人照片，清晰无反光）</view>
+        </view>
+        <view bindtap="save" class="edit-btn">立即认证</view>
+    </block>
+</view>
+<view class="dialog" wx:if="{{showRelase}}">
+    <view class="dialog-one">
+        <view class="dg-title">请勾选协议</view>
+        <view class="dg-subTitle">
+            <view>我们将严格保护您的个人信息安全</view>
+            <view>请您先阅读并同意<text catchtap="gotoserviceProtocal" class="protocal">《实名授权协议》</text>
+            </view>
+        </view>
+        <view class="dg-btns border-top">
+            <view bindtap="cancel" class="dg-btn-left">不同意</view>
+            <view bindtap="toRelase" class="dg-btn-right">同意并继续</view>
+        </view>
+    </view>
+</view>

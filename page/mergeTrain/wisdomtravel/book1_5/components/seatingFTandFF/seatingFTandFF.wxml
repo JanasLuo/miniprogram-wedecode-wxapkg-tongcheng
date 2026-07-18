@@ -1,0 +1,396 @@
+<view class="cabin-wrap {{item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount?'cabin-wrap-cash-back':''}}" wx:if="{{transferType==='FT'||transferType==='TF'}}" wx:for="{{combinationSeatsInfo}}" wx:key="index">
+    <view catch:tap="showCashBackPop" class="act-cash-back" data-amount="{{item.cashBackByAirActivity.cashBackAmount}}" wx:if="{{item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount}}">
+        <view class="act-cash-back-box">
+            <view class="act-cash-back-left"></view>
+            <view class="act-cash-back-right">
+                <view>
+                    <text>¥{{item.cashBackByAirActivity.cashBackAmount}}</text>
+                    <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="c-box c-box-first ft-seat flex {{item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount?'ft-seat-high':''}}">
+        <view class="ft-seat-left">
+            <view class="c1-i c1-cb font0 ft-seat-wrap {{item.cashDisplayClass+'-wrap'}} {{item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount||item.reduceAmount>0||!(item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount)&&flightProducts[index]&&flightProducts[index].length?'f-box f-special-box':'align-center'}}">
+                <view class="p-box p-padding ft-seat-wrap-pirce {{item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount?'p-box-tf':''}}">
+                    <text class="p-sign">¥</text>
+                    <text class="p" wx:if="{{isFromFlight=='1'&&item.reduceAmount}}">{{item.totalTicketPrice-item.reduceAmount}}</text>
+                    <text class="p" wx:else>{{item.totalTicketPrice}}</text>
+                    <view class="ff-o-price" wx:if="{{isFromFlight=='1'&&item.reduceAmount}}">¥{{item.totalTicketPrice}}</view>
+                    <view catchtap="initBaggageStatementUrl" class="label-tag-tfdeductInfo border-all label-tfdeductInfo-tags c-FF6A39" data-item="{{item}}" data-serviceinfo="{{item.deductInfo.deduction}}" data-serviceinfotag="marketingTag" data-tag="{{item.deductInfo}}" wx:if="{{item.deductInfo&&item.deductInfo.labelPrefix&&!ftButieganzhiAB}}">
+                        <view class="tfdeductInfo-tag-name">{{item.deductInfo.labelPrefix}}¥{{item.deductInfo.deduction}}<hxIcon class="deductInfo-icon" name="information-line"></hxIcon>
+                        </view>
+                    </view>
+                    <view catchtap="initBaggageStatementUrl" class="label-tag-tfdeductInfo_new" data-item="{{item}}" data-serviceinfo="{{item.deductInfo.deduction}}" data-serviceinfotag="marketingTag" data-tag="{{item.deductInfo}}" wx:elif="{{item.deductInfo&&item.deductInfo.labelPrefix&&ftButieganzhiAB}}">
+                        <view class="tfdeductInfo-tag-name">
+                            <view>{{item.deductInfo.labelPrefix}}¥{{item.deductInfo.deduction}}</view>
+                            <hxIcon class="deductInfo-icon" extendStyle="display: inline-flex; align-items: center; justify-content: center; font-size: 12rpx !important; line-height: 1; color: #FF6A39;" name="caret-right" newStyle="true"></hxIcon>
+                        </view>
+                    </view>
+                </view>
+                <view class="f-tag-box align-center">
+                    <view class="flex flex-end">
+                        <view catchtap="initBaggageStatementUrl" class="f-sale-tag label-tag in-b border-all" data-item="{{item}}" data-tag-price="{{item.totalTicketPrice-item.reduceAmount}}" wx:if="{{item.reduceAmount&&isFromFlight=='1'}}">
+                            <view>已优惠￥{{item.reduceAmount}}</view>
+                            <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                        </view>
+                        <view class="f-sale-tag label-tag ft-cash-box in-b border-all" wx:elif="{{item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount}}">
+                            <view class="ft-cash-box-text">返现后¥{{item.totalTicketPrice-item.cashBackByAirActivity.cashBackAmount}}</view>
+                        </view>
+                        <view catchtap="initBaggageStatementUrl" class="f-sale-tag label-tag in-b border-all" data-item="{{item}}" data-tag-price="{{item.totalTicketPrice-item.reduceAmount}}" wx:elif="{{item.reduceAmount>0}}">
+                            <view>优惠后￥{{item.totalTicketPrice-item.reduceAmount}}</view>
+                            <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                        </view>
+                        <block wx:elif="{{!(item.cashBackByAirActivity&&item.cashBackByAirActivity.cashBackAmount)&&flightProducts[index]&&flightProducts[index].length}}">
+                            <view catchtap="initBaggageStatementUrl" class="{{fItem.speciallyDisplayType===4?'f-sale-tag':'label-zx-tags'}} label-tag in-b border-all" data-flightproduct="{{flightProducts[index]}}" data-item="{{item}}" data-serviceinfo="{{item.tag}}" data-serviceinfotag="marketingTag" wx:for="{{flightProducts[index]||[]}}" wx:for-index="fpindex" wx:for-item="fItem">
+                                <view class="tag-name">{{fItem.tag}}</view>
+                                <hxIcon class="hx-arrow-right" name="arrow-right" wx:if="{{fItem.speciallyDisplayType===4}}"></hxIcon>
+                            </view>
+                        </block>
+                    </view>
+                    <view class="cash-show-list {{item.isShowCashShortLine?'':'cash-show-list-short'}} {{item.cashDisplayClass}}">
+                        <block wx:if="{{item.ancillaryActivities&&item.ancillaryActivities.length>0}}">
+                            <view catchtap="initBaggageStatementUrl" class="label-tag border-all label-zx-tags ver-t" data-item="{{item}}" data-serviceinfo="{{it.tag}}" data-serviceinfotag="marketingTag" data-tag="{{it}}" data-type="ancillaryActivities" wx:for="{{shelfBIndMarketingActivity.computeAncillaryActivitiesLabels(item.ancillaryActivities)}}" wx:for-item="it" wx:key="index">
+                                <view class="tag-name">{{it.activityName}}</view>
+                            </view>
+                        </block>
+                        <block wx:if="{{item.marketingActivitities&&item.marketingActivitities.length>0}}">
+                            <view catchtap="initBaggageStatementUrl" class="label-tag border-all label-zx-tags ver-t" data-item="{{item}}" data-serviceinfo="{{it.tag}}" data-serviceinfotag="marketingTag" data-tag="{{it}}" wx:if="{{it.activeType=='mz'}}" wx:for="{{item.marketingActivitities}}" wx:for-item="it" wx:key="index">
+                                <view class="tag-name">{{it.tag}}</view>
+                            </view>
+                        </block>
+                        <view catchtap="initBaggageStatementUrl" class="in-b cash-show-list-icon" data-item="{{item}}" data-tag="{{item}}" hidden="{{item.cashDisplayClass==='cash-show-list-single'}}"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="c2">
+                <view class="c2-1">
+                    <view catchtap="initBaggageStatementUrl" class="label-2 in-b {{serviceDescIndex==item.serviceDescArr.length-1?' last':''}}" data-item="{{item}}" data-serviceinfo="{{serviceDesc.text}}" data-serviceinfotag="{{serviceDescIndex===0&&'seats'||serviceDescIndex===1&&'refund'||serviceDescIndex===2&&'baggage'}}" wx:for="{{item.serviceDescArr}}" wx:for-index="serviceDescIndex" wx:for-item="serviceDesc" wx:key="text">
+                        <view class="in-b" style="{{serviceDesc.tss=='highlight'?'font-weight:bold;':''}}" wx:if="{{!serviceDesc.withIcon}}">{{serviceDesc.text}}</view>
+                        <block wx:else>
+                            <view class="in-b">
+                                <hxIcon class="icon-explain" name="explain-line"></hxIcon>
+                            </view>
+                            <view class="in-b" style="{{serviceDesc.tss=='highlight'?'font-weight:bold;':''}}">{{serviceDesc.text}}</view>
+                        </block>
+                        <view class="in-b" wx:if="{{serviceDescIndex==item.serviceDescArr.length-1}}">
+                            <hxIcon class="icon-arrow-grey" name="arrow-right"></hxIcon>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="c3" data-c="{{c}}" data-ci="{{ci}}" data-tab="0" wx:if="{{item.limitTags&&item.limitTags.length}}">
+                <view class="c3-i" wx:for="{{item.limitTags}}">{{item.tagDisplay}}：{{item.tagRemark}}</view>
+            </view>
+        </view>
+        <view catchtap="bookFT" class="ft-seat-right" data-flight="{{flightProducts[index]}}" data-item="{{item}}">
+            <template is="BOOKBTN_NORMAL" data="{{ item:item,actionName:'bookFT',ticketsNum:item.flightRest<10||item.trainRest<10?item.restMin:0,flight:flightProducts[index] }}"></template>
+        </view>
+    </view>
+</view>
+<view class="cabin-wrap" wx:if="{{(transferType==='FT'||transferType==='TF')&&minPriceFlightProduct&&minPriceFlightProduct.adultTicketPrice}}">
+    <view class="c-box c-box-first">
+        <view class="align-center c1 single-flight-wrap">
+            <view class="c1-i">
+                <view class="align-center c1-i-1">
+                    <view>
+                        <view class="only-flight-sgm color-3 fs-28 font-bold">不需要火车票？仅预订机票段</view>
+                        <view catchtap="initBaggageStatementUrl" class="bag-tip color-3 fs-22" data-item="{{minPriceFlightProduct}}" data-onlyflight="{{true}}">查看退改签及行李额<hxIcon name="arrow-right" style="color: #B4B1B4"></hxIcon>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view catchtap="bookOnlyFlight" class="book-btn-wrap" data-url="{{minPriceFlightProduct.redirectUrl}}">
+                <view class="flex-center book-btn">
+                    <text class="font36 font-bold">订</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<block wx:if="{{transferType==='FF'}}">
+    <view class="cabin-wrap" hidden="{{item.productGroupType!=activeType}}" wx:for="{{combinationFFSeats}}" wx:key="index">
+        <view class="c-box ff-combin-padding">
+            <view class="flex ff-combin-seat ff-combin-seat-new {{item.ffDeductInfo&&item.ffDeductInfo.labelPrefix||item.marketingSubsidy&&item.marketingSubsidy.tagPrefixText?'pt68':''}}">
+                <view class="ff-label-top-left">
+                    <view class="label-tag-top-left" wx:if="{{item.ffDeductInfo&&item.ffDeductInfo.labelPrefix}}">
+                        <view wx:for="{{item.ffDeductInfo.labelPrefix}}" wx:for-item="text" wx:key="index">{{text}}</view>
+                    </view>
+                    <view class="label-tag-top-left" wx:elif="{{item.marketingSubsidy&&item.marketingSubsidy.tagPrefixText}}">
+                        <view wx:for="{{item.marketingSubsidy.tagPrefixText}}" wx:for-item="text" wx:key="index">{{text}}</view>
+                    </view>
+                </view>
+                <view class="ff-seat-left font0 ff-seat-left-new">
+                    <view class="ff-price-tag-container no-wrap {{item.totalPreferentialPrice||item.avgTicketPriceAfterPreferential||item.trueUnionFlightFlag||!item.trueUnionFlightFlag&&item.packageSalePrice||item.totalDiscount||item.ticketPriceAfterPreferential&&item.totalTicketPrice>item.ticketPriceAfterPreferential?'f-box':'align-center'}}">
+                        <view class="p-box ff-price-box">
+                            <text class="p-child" wx:if="{{item.avgTicketPrice}}">人均</text>
+                            <text class="p-sign font-tc-currency-bold">¥</text>
+                            <text class="p font-tc-currency-bold" wx:if="{{item.avgTicketPrice}}">{{item.avgTicketPriceAfterPreferential||item.avgTicketPrice-item.totalPreferentialPrice}}</text>
+                            <text class="p font-tc-currency-bold" wx:elif="{{item.showDiscountStreng&&item.ticketPriceAfterPreferential}}">{{item.ticketPriceAfterPreferential}}</text>
+                            <text class="p font-tc-currency-bold" wx:else>{{item.totalTicketPrice}}</text>
+                            <view class="ff-o-price {{gnmxyhjgc1AB?'ff-o-price-deep':''}}" wx:if="{{item.ticketPriceAfterPreferential&&item.showDiscountStreng}}">¥{{item.avgTicketPrice||item.totalTicketPrice}}</view>
+                        </view>
+                        <view class="ff-label-tag-box ff-label-tag-box-new">
+                            <template is="{{gnmxyhjgc1AB?'YH_TAG_NEW':'YH_TAG_OLD'}}" data="{{item:item,text:airWarn.replaceYh(item.reduceAmountText,gnmxyhjgc1AB),showpop:'1'}}" wx:if="{{item.reduceAmountText}}"></template>
+                            <block wx:else>
+                                <template is="{{gnmxyhjgc1AB?'YH_TAG_NEW':'YH_TAG_OLD'}}" data="{{item:item,text:(gnmxyhjgc1AB?'可优惠约':'已优惠')+'￥'+item.avgPreferentialPrice,tagPrice:item.totalTicketPrice-item.avgPreferentialPrice}}" wx:if="{{item.showDiscountStreng&&item.avgPreferentialPrice>0}}"></template>
+                                <template is="{{gnmxyhjgc1AB?'YH_TAG_NEW':'YH_TAG_OLD'}}" data="{{item:item,text:(gnmxyhjgc1AB?'可优惠约':'已优惠')+'￥'+item.totalPreferentialPrice,tagPrice:item.totalTicketPrice-item.totalPreferentialPrice}}" wx:elif="{{item.showDiscountStreng&&item.totalPreferentialPrice>0}}"></template>
+                                <template is="{{gnmxyhjgc1AB?'YH_TAG_NEW':'YH_TAG_OLD'}}" data="{{item:item,text:'人均优惠后￥'+item.avgTicketPriceAfterPreferential,tagPrice:item.avgTicketPriceAfterPreferential}}" wx:elif="{{!item.showDiscountStreng&&item.avgTicketPriceAfterPreferential}}"></template>
+                                <template is="{{gnmxyhjgc1AB?'YH_TAG_NEW':'YH_TAG_OLD'}}" data="{{item:item,text:'优惠后￥'+(item.ticketPriceAfterPreferential||item.totalTicketPrice-item.totalDiscount),tagPrice:item.ticketPriceAfterPreferential||item.totalTicketPrice-item.reduceAmount}}" wx:elif="{{!item.showDiscountStreng&&(item.totalDiscount>0||item.ticketPriceAfterPreferential&&item.totalTicketPrice>item.ticketPriceAfterPreferential)}}"></template>
+                            </block>
+                        </view>
+                    </view>
+                    <view class="student-tip student-tip-new">
+                        <view wx:if="{{item.studentReduceAmount>0}}">学生再减<text class="icon-explain">¥{{item.studentReduceAmount}}</text>
+                        </view>
+                        <view wx:if="{{!item.avgTicketPrice&&item.childTicketPrice>0&&(fromPassengerType==1||fromPassengerType==3)}}">儿童<text class="icon-explain">¥{{item.childTicketPrice}}</text>
+                        </view>
+                        <view wx:if="{{!item.avgTicketPrice&&item.infantTicketPrice>0&&(fromPassengerType==2||fromPassengerType==3)}}">婴儿<text class="icon-explain">¥{{item.infantTicketPrice}}</text>
+                        </view>
+                    </view>
+                    <block wx:if="{{!kongkongB15service}}">
+                        <view catchtap="showAirChangeTips" class="change-free-context ff-seat-content ff-seat-content-new" data-item="{{item}}" data-origin="airChange" wx:if="{{airWarn.isAirChangeFreeRefund(item,flightProductSystem)}}"></view>
+                    </block>
+                </view>
+                <view class="ff-seat-right-new-wrap">
+                    <view class="ff-seat-right ff-seat-right-new">
+                        <view class="ff-seat-left ff-seat-mid-new">
+                            <view class="c2 c2-ff">
+                                <view class="flex" wx:for="{{item.seatAll}}" wx:for-index="ptssi" wx:for-item="seat" wx:key="ptssi">
+                                    <view class="ff-seat" wx:if="{{seat.td}}">
+                                        <view catchtap="initBaggageStatementUrl" class="c2-1-1" data-anchors="{{seat.tt}}" data-findex="{{index}}" data-item="{{item}}" data-serviceinfo="{{seatItem.td}}" data-sindex="{{ptssi}}">
+                                            <hxIcon class="information-line" name="explain-line" wx:if="{{seat.noneStyle}}"></hxIcon>
+                                            <view class="text {{!seat.noneStyle&&'c2-1-1_text'}}">
+                                                <text class="{{seat.tt==2&&'c2-1-1_td'}}" style="{{seat.tss=='highlight'?'font-weight:bold;':''}}">{{seat.td}}</text>
+                                                <text class="c2-1-1_cabin" wx:if="{{seat.tt==2}}">{{item.cabinDescriptionALL}}</text>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <block wx:if="{{seat.tds}}"></block>
+                                    <view class="ff-seat ff-seat-col">
+                                        <view catchtap="initBaggageStatementUrl" class="c2-1-1 {{(!tds.td||tds.td=='none')&&'c2-1-1_none'}}" data-anchors="{{seat.tt}}" data-findex="{{index}}" data-item="{{item}}" data-sindex="{{ptssi}}" wx:for="{{seat.tds}}" wx:for-item="tds">
+                                            <block wx:if="{{tds.td&&tds.td!='none'}}">
+                                                <hxIcon class="information-line" name="explain-line" wx:if="{{tds.noneStyle}}"></hxIcon>
+                                                <text class="text c2-1-1_stage {{!tds.noneStyle&&'c2-1-1_text'}} {{tds.transparentStyle&&'c2-1-1_trans'}}" style="{{tds.tss=='highlight'?'font-weight:bold;':''}}">{{index+1}}程 {{tds.td}}</text>
+                                            </block>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <template is="BOOKBTN_NORMAL" data="{{item:item,actionName:'bookFF',ticketsNum:item.numberOfTickets,transferType:'FF',showQJpick:item.showQJpick,id:index,showLCShelf:item.showLCShelf}}"></template>
+                        <view class="ff-package-list-new" wx:if="{{item.packageStatus}}">
+                            <view class="ff-package-list-new-con">
+                                <block wx:if="{{item.ancillaryActivities&&item.ancillaryActivities.length>0}}">
+                                    <view catchtap="initBaggageStatementUrl" class="ff-label-tag ff-label-padding {{(item.enjoyList&&item.enjoyList.length||item.marketingActivitities&&item.marketingActivitities.length>0||index!=shelfBIndMarketingActivity.computeAncillaryActivitiesLabels(item.ancillaryActivities).length-1)&&'ff-label-tag-line'}}" data-item="{{item}}" data-serviceinfo="{{it.tag||it.activityTag}}" data-serviceinfotag="marketingTag" data-tag="{{it}}" data-tagType="li" data-type="ancillaryActivities" wx:for="{{shelfBIndMarketingActivity.computeAncillaryActivitiesLabels(item.ancillaryActivities)}}" wx:for-item="it" wx:key="index">
+                                        <view class="tag-name">{{it.activityName}}</view>
+                                    </view>
+                                </block>
+                                <block wx:if="{{item.enjoyList&&item.enjoyList.length}}">
+                                    <view catchtap="initBaggageStatementUrl" class="ff-label-tag {{(item.marketingActivitities&&item.marketingActivitities.length>0||index!=item.enjoyList.length-1)&&'ff-label-tag-line'}}" data-item="{{item}}" data-list="{{item.enjoyList}}" data-tagType="li" data-type="marketingActivitities" wx:for="{{item.enjoyList}}" wx:for-item="label" wx:key="index">
+                                        <view class="tag-name">{{label.tagName}}</view>
+                                    </view>
+                                </block>
+                                <block wx:if="{{item.marketingActivitities&&item.marketingActivitities.length>0}}">
+                                    <view catchtap="initBaggageStatementUrl" class="ff-label-tag ff-label-padding {{index!=item.marketingActivitities.length-1&&'ff-label-tag-line'}}" data-item="{{item}}" data-serviceinfo="{{it.tag}}" data-serviceinfotag="marketingTag" data-tag="{{it}}" data-tagType="li" wx:for="{{item.marketingActivitities}}" wx:for-item="it" wx:key="index">
+                                        <view class="tag-name">{{it.tag}}</view>
+                                    </view>
+                                </block>
+                            </view>
+                            <hxIcon class="hx-arrow-right" name="arrow-right" wx:if="{{item.packageLen>20}}"></hxIcon>
+                        </view>
+                        <view catchtap="showAirChangeTips" class="ff-zz-box" data-item="{{item}}" data-origin="airChange" wx:if="{{airWarn.showAirChangeFreeTag(kongkongB15service,item,flightProductSystem)}}">
+                            <view class="ff-zz-tag">
+                                <view class="ff-zz-icon"></view>
+                                <view class="ff-zz-name">
+                                    <text class="colr">中转保障：</text>
+                                    <text>航变免费退改</text>
+                                    <hxIcon class="hx-i-icon" name="arrow-right"></hxIcon>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="ff-package-list-new ff-limit-list-new ff-limit-list-new-2" wx:if="{{item.limitTags&&item.limitTags.length>0}}">
+                            <view class="line-2">
+                                <text catchtap="initBaggageStatementUrl" class="ff-label-limit-tag ff-label-padding" data-findex="{{index}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{item.limitTags}}" wx:for-item="it" wx:key="index">
+                                    <text class="split-icon" wx:if="{{index>0}}"></text>{{it.tagDisplay}}</text>
+                            </view>
+                            <hxIcon class="hx-arrow-right" name="arrow-right" wx:if="{{item.limitTagsLen>40}}"></hxIcon>
+                        </view>
+                        <view catchtap="showAirChangeTips" class="c3-i-ff ff-c3" data-item="{{item}}" data-origin="airWarn" wx:if="{{airWarn.showAirWarnTag(item,transferServiceConfig)}}">
+                            <block wx:if="{{kongkongB15service}}">
+                                <view class="c3-i-ff-icon-new"></view>
+                                <view wx:if="{{airWarn.isAirChangeSelfPay(item)}}">航变退改自费</view>
+                                <view class="lineHB" wx:if="{{airWarn.showAirWarnDivider(item,transferServiceConfig)}}"></view>
+                                <view wx:if="{{airWarn.needReCheckIn(item,transferServiceConfig)}}">需重新办理值机</view>
+                                <view wx:if="{{airWarn.needReLuggage(item,transferServiceConfig)}}">{{airWarn.getReLuggagePrefix(item,transferServiceConfig)}}重新托运</view>
+                                <view wx:if="{{airWarn.showAirWarnFallback(item,transferServiceConfig)}}">一程航变，另一程退改将按退改签规则收费</view>
+                            </block>
+                            <block wx:else>
+                                <view class="c3-i-ff-icon"></view>一程航变，另一程退改将按退改签规则收费</block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view>
+                <template is="PACK_BLOCK_YOUX3" data="{{type:'yx',item:item,pros:item.packageList,index:index}}" wx:if="{{giftpackAb&&item.packageInfo}}"></template>
+                <template is="PACK_BLOCK_YOUX2" data="{{type:'yx',item:item,pros:item.packageList,index:index}}" wx:elif="{{item.packageList&&item.packageList.length&&!giftpackAb}}"></template>
+            </view>
+            <newPurchaseFF packageList="{{shelfFFInfo}}" seatInfo="{{item}}" wx:if="{{item.showQJpick&&packageSelectionAB}}"></newPurchaseFF>
+            <purchaseList1 packageList="{{shelfFFInfo}}" seatInfo="{{item}}" wx:elif="{{item.showQJpick}}"></purchaseList1>
+        </view>
+    </view>
+</block>
+<view class="feedback-wrap" wx:if="{{transferType=='FF'&&feedbackParams&&feedbackParams.source}}">
+    <feedback arrivalCity="{{feedbackParams.arrivalCity}}" arrivalCityCode="{{feedbackParams.arrivalCityCode}}" bind:showData="onFeedbackShow" departureCity="{{feedbackParams.departureCity}}" departureCityCode="{{feedbackParams.departureCityCode}}" flightNo="{{feedbackParams.flightNo}}" pageId="{{feedbackParams.pageId}}" source="{{feedbackParams.source}}" takeOffTime="{{feedbackParams.takeOffTime}}" tripType="{{feedbackParams.tripType}}"></feedback>
+</view>
+<view class="qatips-wrap" wx:if="{{flightBtmPriceDescribe.subContent&&flightBtmPriceDescribe.content&&flightBtmPriceDescribe.title}}">
+    <view catchtap="openDetail" class="qatips">
+        <view class="qatipsTitle">
+            <image class="titleIocn" src="https://file.40017.cn/wisdomtravel/smarttravel/icon/tipsIcon.png"></image>{{flightBtmPriceDescribe.title}}</view>
+        <view class="qatips-content">{{flightBtmPriceDescribe.subContent}}<view class="qatips-more">
+                <text>了解更多</text>
+                <hxIcon extendStyle="color:#5680E9;font-size:24rpx;" name="arrow-right"></hxIcon>
+            </view>
+        </view>
+    </view>
+    <view class="qatips-time">数据基于 {{flightBtmPriceDescribe.time}} 的搜索结果</view>
+</view>
+<cashBack id="cashBackPop"></cashBack>
+<airportSubsidies bind:airPortSubsidiesNextStep="airPortSubsidiesNextStep" id="airportSubsidiesPop"></airportSubsidies>
+<template name="PRO_LABEL">
+    <block wx:if="{{proLabel}}">
+        <view class="label-transfer-wrap" wx:if="{{transferType=='FT'||transferType=='TF'}}">
+            <text class="label-transfer-1">飞机+专车换乘+火车</text>
+            <text class="label-transfer-2">·专人专车接送 ·航班延误免费等待</text>
+        </view>
+    </block>
+</template>
+<template name="BOOKBTN_NORMAL">
+    <view class="book-btn-wrap">
+        <block wx:if="{{showLCShelf}}">
+            <view catchtap="{{actionName}}" class="btn-xg-expand" data-index="{{id}}" data-item="{{item}}" wx:if="{{showQJpick}}">
+                <view class="xg-expand-s">
+                    <text>收起</text>
+                    <i class="v-icon-arrow"></i>
+                </view>
+            </view>
+            <view catchtap="{{actionName}}" class="book-btn flex-center" data-index="{{id}}" data-item="{{item}}" wx:else>
+                <text class="font-bold font32">选购</text>
+                <i class="arrow-right xg-arrow"></i>
+            </view>
+            <block wx:if="{{ticketsNum&&ticketsNum!='A'&&!showQJpick}}">
+                <view class="ticket">余{{ticketsNum}}张</view>
+                <view class="ticket-tri"></view>
+            </block>
+        </block>
+        <block wx:else>
+            <view catchtap="{{actionName}}" class="flex-center book-btn" data-flight="{{flight}}" data-item="{{item}}">
+                <text class="font36 font-bold">订</text>
+            </view>
+            <block wx:if="{{ticketsNum&&ticketsNum!='A'}}">
+                <view class="ticket">余{{ticketsNum}}张</view>
+                <view class="ticket-tri"></view>
+            </block>
+        </block>
+    </view>
+</template>
+<template name="PACK_BLOCK_YOUX">
+    <view bindtap="showYxDetailEntry" class="align-center c4" data-info="{{item}}" data-scene="1">
+        <scroll-view class="scroll-view" scrollWithAnimation="true" scrollX="true">
+            <view class="scroll youx-scroll">
+                <block wx:for="{{pros}}" wx:for-index="pI" wx:for-item="p" wx:key="pI">
+                    <span class="icon" style="background:url({{p.image}});background-size:contain;background-repeat: no-repeat"></span>
+                    <view class="name{{pI===pros.length-1?' last':''}}">
+                        <text>{{p.title}}<block wx:if="{{p.count}}">{{p.count}}</block>
+                        </text>
+                    </view>
+                </block>
+            </view>
+        </scroll-view>
+        <view class="flex-center">
+            <span class="yx-arrow-right"></span>
+        </view>
+    </view>
+</template>
+<template name="PACK_BLOCK_YOUX2">
+    <view bindtap="showYxDetailEntry" class="v15-pack-box" data-info="{{item}}" data-scene="1">
+        <view class="pack-top">
+            <view class="n-p-l"></view>
+            <view class="n-p-m">
+                <view class="n-p-m-b">
+                    <view class="n-p-t">{{item.productName||'优享礼包'}}<span>+¥{{item.packageSalePrice}}</span>
+                    </view>
+                    <view catchtap="showMorePcks" class="n-p-change" data-c="{{c}}" data-ci="{{ci}}" data-index="{{index}}" data-info="{{item}}">更换<hxIcon class="hx-arrow-right" name="arrow-right" style="color:#FFCDBD;font-size:20rpx"></hxIcon>
+                    </view>
+                </view>
+            </view>
+            <view class="n-p-hj"></view>
+            <view class="n-p-r"></view>
+        </view>
+        <view class="pack-bottom align-center {{item.packageLabel?'pack-bottom-mut':''}}">
+            <view class="pack-bottom-m">
+                <scroll-view class="scroll-view align-center" scrollWithAnimation="true" scrollX="true">
+                    <view class="scroll">
+                        <span class="sub-n" wx:for="{{item.packagePointSummary}}" wx:for-index="pI" wx:for-item="p" wx:key="pI">
+                            <i class="icon" style="background:url({{p.packageIconUrl}});background-size:contain" wx:if="{{p.packageIconUrl}}"></i>
+                            <text>{{p.packageText}}</text>
+                        </span>
+                    </view>
+                </scroll-view>
+                <view class="n-p-point" wx:if="{{item.packageLabel}}">
+                    <view class="point-l">{{item.packageLabel}}</view>
+                    <view class="point-desc">{{item.recommendPoint}}</view>
+                </view>
+            </view>
+            <view class="p-f-layer-l"></view>
+            <view class="p-f-layer"></view>
+        </view>
+    </view>
+</template>
+<template name="PACK_BLOCK_YOUX3">
+    <view bindtap="showYxDetailEntry" class="vp3-box" data-info="{{item}}" data-scene="1">
+        <view class="vp3-tag">为您推荐</view>
+        <view class="vp3-body">
+            <view class="vp3-l">
+                <image class="vp3-l-title" mode="heightFix" src="{{item.packageInfo.packageDescription}}"></image>
+                <view catchtap="showMorePcks" class="vp3-l-change" data-c="{{c}}" data-ci="{{ci}}" data-index="{{index}}" data-info="{{item}}">
+                    <text class="vp3-l-price">+¥{{item.packageSalePrice}}</text>
+                    <text class="vp3-l-change-txt">更换</text>
+                    <hxIcon extendStyle="color:#D67758;font-size:18rpx;" name="arrow-right" newStyle="true"></hxIcon>
+                </view>
+            </view>
+            <view class="vp3-r">
+                <view class="vp3-r-row">
+                    <scroll-view class="vp3-r-scroll" enhanced="{{true}}" scrollWithAnimation="{{true}}" scrollX="{{true}}" showScrollbar="{{false}}">
+                        <view class="vp3-r-text">{{item.packageInfo&&item.packageInfo.packageSellingPoint||''}}</view>
+                    </scroll-view>
+                    <view class="vp3-r-mask"></view>
+                    <hxIcon class="vp3-r-arrow" extendStyle="color:#D67758;" name="arrow-right" newStyle="true"></hxIcon>
+                </view>
+                <view class="vp3-r-row vp3-r-row-2" wx:if="{{item.packageInfo.packageBenefits||item.packageInfo.packageRecommendedSellingPoint}}">
+                    <image class="vp3-r-label" mode="heightFix" src="{{item.packageInfo.packageBenefits}}" wx:if="{{item.packageInfo.packageBenefits}}"></image>
+                    <text class="vp3-r-text">{{item.packageInfo.packageRecommendedSellingPoint}}</text>
+                    <view class="vp3-r-mask"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="YH_TAG_OLD">
+    <view catchtap="initBaggageStatementUrl" class="yh-icon-wrap" data-item="{{item}}" data-showpop="{{showpop}}" data-tag-price="{{tagPrice}}">
+        <view class="yh-icon">{{text}}<hxIcon class="yh-icon-arrow" name="caret-right" newStyle="true"></hxIcon>
+        </view>
+    </view>
+</template>
+<template name="YH_TAG_NEW">
+    <view catchtap="initBaggageStatementUrl" class="yh-icon-wrap-new" data-item="{{item}}" data-showpop="{{showpop}}" data-tag-price="{{tagPrice}}">
+        <view class="yh-icon-wrap-arrow {{!item.ticketPriceAfterPreferential||!item.showDiscountStreng?'left40':''}} {{item.ticketPriceAfterPreferential>1000?'right12':'right40'}}"></view>
+        <view class="yh-icon-left"></view>
+        <view class="yh-icon-new">{{text}}<hxIcon class="yh-icon-arrow-new" name="caret-right" newStyle="true"></hxIcon>
+        </view>
+    </view>
+</template>
+
+<wxs module="shelfBIndMarketingActivity" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/shelfBIndMarketingActivity.wxs"/>
+<wxs module="airWarn" src="../../../page/mergeTrain/wisdomtravel/book1_5/components/seatingFTandFF/seatingFTandFF.wxs"/>

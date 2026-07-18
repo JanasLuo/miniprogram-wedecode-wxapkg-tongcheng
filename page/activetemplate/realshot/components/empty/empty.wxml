@@ -1,0 +1,6 @@
+<view class="empty">
+    <image class="empty-icon" src="https://pic5.40017.cn/i/ori/1Mn0o9qR5Jc.png"></image>
+    <view class="empty-title">{{title||'网络异常'}}</view>
+    <view class="empty-desc">{{desc||'请检查网络后重试'}}</view>
+    <view bindtap="onRetry" class="empty-btn">重新加载</view>
+</view>

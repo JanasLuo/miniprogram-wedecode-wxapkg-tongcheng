@@ -1,0 +1,286 @@
+.share-box {
+    background: rgba(0,0,0,.7);
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999
+}
+
+.share-canvas {
+    height: 390rpx;
+    margin-left: 54rpx;
+    margin-top: 496rpx;
+    width: 642rpx
+}
+
+.share-tip {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: center;
+    margin-top: 52rpx;
+    text-align: center
+}
+
+.share-tip .icon {
+    display: inline-block;
+    height: 24rpx;
+    margin-right: 12rpx;
+    vertical-align: top;
+    width: 24rpx
+}
+
+.share-tip .icon-check {
+    background: url(https://file.40017.cn/trainwechat/miniapp/detail/share/icon-checked.png) 0 0/100% no-repeat
+}
+
+.share-tip .icon-uncheck {
+    background: url(https://file.40017.cn/trainwechat/miniapp/detail/share/icon-check.png) 0 0/100% no-repeat
+}
+
+.share-bottom {
+    background-color: #fff;
+    border-radius: 32rpx 32rpx 0 0;
+    bottom: 0;
+    position: absolute;
+    width: 100%
+}
+
+.share-bottom .title {
+    font-size: 40rpx;
+    font-weight: 600;
+    height: 136rpx;
+    line-height: 136rpx;
+    text-align: center;
+    width: 100%
+}
+
+.btns {
+    justify-content: space-between;
+    padding: 40rpx 152rpx 123rpx
+}
+
+.btns,.btns .item {
+    align-items: center;
+    display: flex
+}
+
+.btns .item {
+    color: #222;
+    flex-direction: column;
+    position: relative;
+    width: 104rpx
+}
+
+.btns .item,.btns .item .tip {
+    font-size: 26rpx;
+    text-align: center
+}
+
+.btns .item .tip {
+    background: rgba(0,0,0,.7);
+    border-radius: 10rpx;
+    color: #fff;
+    height: 60rpx;
+    letter-spacing: 0;
+    line-height: 60rpx;
+    position: absolute;
+    right: 13rpx;
+    top: -80rpx;
+    width: 360rpx
+}
+
+.btns .item .tip .arrow {
+    height: 8rpx;
+    position: absolute;
+    right: 28rpx;
+    top: 60rpx;
+    width: 20rpx
+}
+
+.btns .item .text {
+    height: 37rpx;
+    line-height: 37rpx
+}
+
+.btn-hover {
+    color: transparent
+}
+
+.btns .icon {
+    height: 88rpx;
+    margin-bottom: 16rpx;
+    width: 88rpx
+}
+
+.icon-cross {
+    height: 32rpx;
+    position: absolute;
+    right: 28rpx;
+    top: 28rpx;
+    width: 32rpx
+}
+
+.icon-cross::before {
+    left: 50%;
+    -webkit-transform: translate(-50%,-50%) rotate(45deg);
+    transform: translate(-50%,-50%) rotate(45deg)
+}
+
+.icon-cross::after,.icon-cross::before {
+    background: #ccc;
+    border-radius: 2rpx;
+    content: "";
+    height: 40rpx;
+    position: absolute;
+    top: 50%;
+    width: 4rpx
+}
+
+.icon-cross::after {
+    right: 50%;
+    -webkit-transform: translate(50%,-50%) rotate(-45deg);
+    transform: translate(50%,-50%) rotate(-45deg)
+}
+
+.content {
+    height: 590rpx;
+    margin-left: 40rpx;
+    margin-top: 485rpx;
+    position: relative;
+    width: 670rpx
+}
+
+.content .bg {
+    height: 100%;
+    width: 100%
+}
+
+.content .close {
+    height: 48rpx;
+    position: absolute;
+    right: 8rpx;
+    top: -56rpx;
+    width: 48rpx
+}
+
+.content .mile-info {
+    color: #20341e;
+    font-size: 24rpx;
+    left: 40rpx;
+    position: absolute;
+    top: 100rpx
+}
+
+.content .train-info {
+    box-sizing: border-box;
+    color: #333;
+    font-size: 24rpx;
+    height: 212rpx;
+    left: 32rpx;
+    padding: 32rpx 48rpx;
+    position: absolute;
+    top: 262rpx;
+    width: 606rpx
+}
+
+.content .train-info .train-time {
+    height: 24rpx
+}
+
+.train-info .from-to {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28rpx;
+    position: relative
+}
+
+.train-info .from-to .new-day {
+    font-size: 20rpx;
+    font-weight: 700;
+    position: absolute;
+    right: -16rpx;
+    top: -16rpx
+}
+
+.train-info .from-to .icon {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+.train-info .from-to .train-code {
+    height: 24rpx;
+    line-height: 24rpx
+}
+
+.train-info .from-to .time {
+    font-family: tc_num;
+    font-size: 56rpx;
+    font-weight: 700;
+    height: 56rpx;
+    line-height: 56rpx
+}
+
+.train-info .from-to .name {
+    margin-top: 8rpx
+}
+
+.train-info .from-to .from .name {
+    text-align: left
+}
+
+.train-info .from-to .to .name {
+    text-align: right
+}
+
+.train-info .from-to .icon-arrive {
+    height: 10rpx;
+    margin-top: 4rpx;
+    width: 80rpx
+}
+
+.share-btn-wrap {
+    align-items: center;
+    background: url(https://file.40017.cn/trainwechat/miniapp/detail/share/sharebg-friend-btn.png) 0 0/100% no-repeat;
+    border-radius: 67.5rpx;
+    display: flex;
+    height: 88rpx;
+    justify-content: center;
+    margin: 36rpx auto;
+    overflow: visible;
+    position: relative;
+    width: 574rpx
+}
+
+.share-btn-wrap .icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.share-btn-wrap .share-btn {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-left: 8rpx
+}
+
+.share-btn-wrap .b-tip {
+    background: linear-gradient(94deg,#ffe4d5,#ffe7e3 94%);
+    border: 1rpx solid #ff9c83;
+    border-radius: 19rpx 19rpx 19rpx 4rpx;
+    box-sizing: border-box;
+    color: #ff4d4d;
+    font-size: 22rpx;
+    font-weight: 700;
+    height: 38rpx;
+    line-height: 38rpx;
+    position: absolute;
+    right: 28rpx;
+    top: -20rpx;
+    width: 219rpx
+}

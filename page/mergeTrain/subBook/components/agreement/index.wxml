@@ -1,0 +1,12 @@
+<view class="flex-box agreement-checkbox">
+    <view bindtap="changeEv" class="booking-icon">
+        <i class="icon {{isAgree?'checked':'uncheck'}}"></i>
+    </view>
+    <view class="flex1 agreement-txt">
+        <span>我已阅读并同意<block wx:if="{{crossAgree.length}}" wx:for="{{crossAgree}}" wx:key="index">
+                <span catchtap="bottomLinkEv" class="agreement-main" data-index="{{index}}" id="pdf">{{item.title}}</span>
+                <span>、</span>
+            </block>
+            <span catchtap="bottomLinkEv" class="agreement-main" id="rule">《火车票信息服务协议》</span>、 <span catchtap="bottomLinkEv" class="agreement-main" id="userRule">《用户违规行为与法律责任须知》</span>和 <span catchtap="bottomLinkEv" class="agreement-main" id="know">《火车票购票须知》</span> ， 系统将记住本次选择，有问题可 <span catchtap="bottomLinkEv" class="agreement-kf" id="server">联系客服</span> 。</span>
+    </view>
+</view>

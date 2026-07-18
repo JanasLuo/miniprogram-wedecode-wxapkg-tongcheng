@@ -1,0 +1,68 @@
+<view class="page">
+    <view class="wrap">
+        <view wx:if="{{showExample}}">
+            <example bind:closed="exampleClosed" id="example" isLogin="{{isLogin}}"></example>
+        </view>
+        <view wx:else>
+            <view class="preview-wrap">
+                <view class="certs-tabs flex" hidden="{{hideCertTabs}}">
+                    <view bindtap="toggleCerts" class="flex1 cct-item {{certType===certTypes.idcard&&'active'}}" data-type="{{certTypes.idcard}}">身份证</view>
+                    <view bindtap="toggleCerts" class="flex1 cct-item {{certType===certTypes.passport&&'active'}}" data-type="{{certTypes.passport}}">护照（中国大陆）</view>
+                </view>
+                <view class="preview-box {{certSize}}" wx:if="{{certImg}}">
+                    <image class="img {{certSize}}" mode="aspectFit" src="{{certImg}}"></image>
+                    <cover-image class="angle left-top" src="{{angleImg}}"></cover-image>
+                    <cover-image class="angle right-top" src="{{angleImg}}"></cover-image>
+                    <cover-image class="angle left-bottom" src="{{angleImg}}"></cover-image>
+                    <cover-image class="angle right-bottom" src="{{angleImg}}"></cover-image>
+                </view>
+                <view class="preview-box {{certSize}}" wx:else>
+                    <camera class="camera {{certSize}}" devicePosition="back" flash="{{flashlightFlag?'on':'off'}}" wx:if="{{hasAuthorize}}">
+                        <cover-image class="{{photoStyle}}" src="{{fromPage==1&&photoType==2?'https://file.40017.cn/trainwechat/miniapp/certDiscern/photo-1-0.png':'https://file.40017.cn/trainwechat/miniapp/certDiscern/photo.png'}}"></cover-image>
+                        <cover-image class="angle left-top" src="{{angleImg}}"></cover-image>
+                        <cover-image class="angle right-top" src="{{angleImg}}"></cover-image>
+                        <cover-image class="angle left-bottom" src="{{angleImg}}"></cover-image>
+                        <cover-image class="angle right-bottom" src="{{angleImg}}"></cover-image>
+                    </camera>
+                    <cover-view class="camera {{certSize}}" wx:if="{{!hasAuthorize}}">
+                        <cover-image class="{{photoStyle}}" src="{{fromPage==1&&photoType==2?'https://file.40017.cn/trainwechat/miniapp/certDiscern/photo-1-0.png':'https://file.40017.cn/trainwechat/miniapp/certDiscern/photo.png'}}"></cover-image>
+                        <cover-image class="angle left-top" src="{{angleImg}}"></cover-image>
+                        <cover-image class="angle right-top" src="{{angleImg}}"></cover-image>
+                        <cover-image class="angle left-bottom" src="{{angleImg}}"></cover-image>
+                        <cover-image class="angle right-bottom" src="{{angleImg}}"></cover-image>
+                    </cover-view>
+                </view>
+            </view>
+            <view class="tips">
+                <text wx:if="{{certType===certTypes.idcard}}">请将证件{{photoType==1?'人像':'国徽'}}面置于取景框内，并对齐边缘</text>
+                <text wx:elif="{{certType===certTypes.passport}}">请将护照个人资料页置于取景框内，并对齐边缘</text>
+            </view>
+            <view class="ctrl">
+                <view class="canvas-wrap" wx:if="{{showCanvas}}">
+                    <canvas canvasId="canvas" style="width:{{cWidth}}px; height:{{cHeight}}px"></canvas>
+                </view>
+                <block wx:if="{{certImg}}">
+                    <view bind:tap="cancel" class="cancel">{{fromAlbum?'取消':'重拍'}}</view>
+                    <view bind:tap="submit" class="submit">确认提交</view>
+                </block>
+                <block wx:else>
+                    <view bind:tap="toggleFlashlight" class="flashlight">
+                        <image hidden="{{flashlightFlag}}" src="https://file.40017.cn/trainwechat/miniapp/certDiscern/openFlashlight.png?v=1"></image>
+                        <image hidden="{{!flashlightFlag}}" src="https://file.40017.cn/trainwechat/miniapp/certDiscern/closeFlashlight.png?v=1"></image>
+                        <view class="lbl">闪光灯</view>
+                    </view>
+                    <view bind:tap="takePhoto" class="take-photo">
+                        <view class="box">
+                            <image src="https://file.40017.cn/trainwechat/miniapp/certDiscern/takePhoto.png"></image>
+                        </view>
+                    </view>
+                    <view bind:tap="openPhotoAlbum" class="photo-album">
+                        <image src="https://file.40017.cn/trainwechat/miniapp/certDiscern/photoAlbum.png"></image>
+                        <view class="lbl">相册</view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </view>
+</view>
+<author id="__PrivacyAuthorization"></author>

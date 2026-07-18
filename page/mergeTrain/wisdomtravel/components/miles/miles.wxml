@@ -1,0 +1,98 @@
+<import src="./page/mergeTrain/wisdomtravel/book2/components/combineBook/combineBook.wxml"></import>
+<block wx:if="{{coupon2MilesAB==='A'}}">
+    <view class="flex-center-between miles" wx:if="{{totalPrice&&(maxUseMileage||limitExecMiles||refreshedByBtn)}}">
+        <view class="title">
+            <text>里程抵扣</text>
+            <hxIcon catchtap="showMilsRulesPop" class="title-icon" name="information-line"></hxIcon>
+        </view>
+        <view catchtap="onCheck" class="align-center info" wx:if="{{maxUseMileage}}">
+            <block wx:if="{{!maxIsChecked}}">
+                <text>使用{{maxUseMileage}}里程抵扣</text>
+                <text style="color: rgba(255, 106, 57, 1)">{{maxDiscountMiles}}元</text>
+            </block>
+            <block wx:if="{{maxIsChecked}}">
+                <text>已抵扣</text>
+                <text style="color: rgba(255, 106, 57, 1)">{{maxDiscountMiles}}元</text>
+            </block>
+            <hxIcon class="miles-check" name="uncheck" wx:if="{{!maxIsChecked}}"></hxIcon>
+            <hxIcon class="miles-check checked" name="checked" wx:else></hxIcon>
+        </view>
+        <view catchtap="showC2MModal" class="align-center info" wx:if="{{!maxUseMileage&&!!limitExecMiles&&!couponToMilesExeced&&!refreshedByBtn}}">
+            <text>兑换里程最高可抵</text>
+            <text style="color: rgba(255, 106, 57, 1)">¥{{limitExecMilesToDiscount}}</text>
+            <view class="coupon-info_icon"></view>
+        </view>
+        <view catchtap="refreshRuleAndBalanceByBtn" class="align-center info exec-link" wx:if="{{couponToMilesExeced&&!refreshedByBtn&&!maxUseMileage}}">
+            <text>刷新查看里程</text>
+            <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/hx-c2m-trans-icon-250609.png"></image>
+        </view>
+        <view class="align-center info exec-none" wx:if="{{!maxUseMileage&&couponToMilesExeced&&refreshedByBtn}}">暂无可用里程</view>
+    </view>
+    <view class="exec" wx:if="{{maxUseMileage&&limitExecMiles&&limitExecMiles-maxUseMileage>0&&limitExecMilesToDiscount&&!couponToMilesExeced&&!refreshedByBtn}}">
+        <view class="exec-bg">
+            <view class="exec-content">
+                <text>里程兑换</text>
+                <hxIcon catchtap="showExecPop" class="title-icon exec-content_icon" name="information-line"></hxIcon>
+            </view>
+            <view catchtap="showC2MModal" class="exec-msg">
+                <text>再用优惠券兑换{{limitExecMiles-maxUseMileage}}里程，</text>
+                <text class="highlight">可抵¥{{limitExecMilesToDiscount}}</text>
+                <view class="coupon-info_icon"></view>
+            </view>
+        </view>
+    </view>
+</block>
+<block wx:if="{{coupon2MilesAB!=='A'}}">
+    <block wx:if="{{useSteps}}">
+        <template is="multi-steps" data="{{usedMiles:usedMiles,maxDiscountMiles:maxDiscountMiles}}" wx:if="{{totalUserMiles&&proportion&&totalUserMiles&&minUseMileage&&totalUserMiles>=minUseMileage&&maxUseMileage}}"></template>
+    </block>
+    <block wx:if="{{!useSteps}}">
+        <view class="flex-center-between miles" wx:if="{{totalUserMiles&&proportion&&totalUserMiles&&minUseMileage&&totalUserMiles>=minUseMileage&&maxUseMileage}}">
+            <view class="title">
+                <text>里程抵扣</text>
+                <hxIcon catchtap="showMilsRulesPop" class="title-icon" name="information-line"></hxIcon>
+            </view>
+            <view catchtap="onCheck" class="align-center info">
+                <block wx:if="{{!maxIsChecked}}">
+                    <text>使用{{maxUseMileage}}里程抵扣</text>
+                    <text style="color: rgba(255, 106, 57, 1)">{{maxDiscountMiles}}元</text>
+                </block>
+                <block wx:if="{{maxIsChecked}}">
+                    <text>已抵扣</text>
+                    <text style="color: rgba(255, 106, 57, 1)">{{maxDiscountMiles}}元</text>
+                </block>
+                <hxIcon class="miles-check" name="uncheck" wx:if="{{!maxIsChecked}}"></hxIcon>
+                <hxIcon class="miles-check checked" name="checked" wx:else></hxIcon>
+            </view>
+        </view>
+    </block>
+</block>
+<popMask id="rulesInfo">
+    <view class="deductableInfo-content" wx:if="{{milesRulesDetail.desc}}">
+        <rich-text nodes="{{milesRulesDetail.desc}}"></rich-text>
+    </view>
+</popMask>
+<popMask id="coupons2milesInfo" wx:if="{{couponsToMilesRules&&couponsToMilesRules.rule}}">
+    <view class="exec-info">
+        <parseHtml html="{{couponsToMilesRules.rule}}"></parseHtml>
+    </view>
+</popMask>
+<popMask id="multiMilesPop">
+    <view class="multi-miles">
+        <view class="multi-miles_top">里程余额：<text class="num">{{totalUserMiles}}</text>最高可使用{{maxUseMileage}}里程</view>
+        <view class="multi-miles_choose">
+            <view class="multi-miles_bg"></view>
+            <view class="multi-miles_content">
+                <picker-view immediateChange bindchange="onMultiMilesChange" indicatorClass="indicator-class" style="width: 100%; height: 276rpx;margin-top: 46rpx" value="{{multiMilesSelectIndex}}">
+                    <picker-view-column>
+                        <view class="multi-mile-item {{multiMilesSelectIndex[0]===index?'active':''}}" data-id="{{index}}" wx:for="{{multiMilesData}}" wx:key="{{index}}">{{multiMilesData[index]}}</view>
+                    </picker-view-column>
+                </picker-view>
+            </view>
+        </view>
+        <view class="multi-miles_bottom">
+            <block wx:if="{{multiMilesSelectIndex&&multiMilesSelectIndex.length}}">使用<text class="num">{{multiMilesData[ multiMilesSelectIndex[0] ]}}</text>里程抵扣<text class="num">{{curSelectDiscount}}元</text>
+            </block>
+        </view>
+    </view>
+</popMask>

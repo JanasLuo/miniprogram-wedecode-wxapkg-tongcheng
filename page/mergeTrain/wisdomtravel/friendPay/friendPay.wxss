@@ -1,0 +1,218 @@
+page {
+    background: #eff1f4
+}
+
+.container {
+    padding: 30rpx 30rpx env(safe-area-inset-bottom);
+    position: relative
+}
+
+.main {
+    background: #fff;
+    border-radius: 24rpx;
+    color: #333;
+    font-size: 28rpx;
+    padding: 40rpx 40rpx 36rpx;
+    text-align: center
+}
+
+.user-info {
+    font-size: 32rpx;
+    line-height: 1;
+    position: relative
+}
+
+.paid {
+    background: url("https://file.40017.cn/wisdomtravel/icon/wismini/icon-friend-paid.png") no-repeat 50%;
+    background-size: 100% 100%;
+    height: 120rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 120rpx
+}
+
+.avatar-icon {
+    border: 1rpx solid #e6e6e6;
+    border-radius: 80rpx;
+    height: 160rpx;
+    margin: 0 auto 16rpx;
+    width: 160rpx
+}
+
+.show-msg {
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 56rpx;
+    margin-top: 44rpx
+}
+
+.order-info {
+    background: #fafafa;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    line-height: 36rpx;
+    margin: 56rpx 0 40rpx;
+    padding: 32rpx 24rpx;
+    text-align: left
+}
+
+.order-info wx-view:first-child {
+    margin-bottom: 12rpx
+}
+
+.price-wrap {
+    border-top: 1rpx dashed #d1d1d1;
+    color: #999;
+    font-size: 28rpx;
+    padding-top: 40rpx
+}
+
+.price-wrap .price {
+    margin-top: 16rpx
+}
+
+.price-wrap .count {
+    color: #ff6a39;
+    font-size: 60rpx;
+    font-weight: 700
+}
+
+.price-wrap .sign {
+    color: #f63;
+    font-size: 40rpx;
+    padding-right: 6rpx
+}
+
+.timeout-box {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 32rpx;
+    justify-content: center;
+    margin: 0 auto;
+    padding-top: 44rpx
+}
+
+.timeout-box .cd-desc {
+    margin-right: 30rpx
+}
+
+.timeout-box .cd-count {
+    background: #d8d8d8;
+    border-radius: 8rpx;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-right: 10rpx;
+    margin-top: 3rpx;
+    text-align: center;
+    width: 30rpx
+}
+
+.timeout-box .center {
+    background: #fff;
+    width: 8rpx
+}
+
+.pay-bottom {
+    background-color: #fff;
+    bottom: 0;
+    color: #666;
+    font-size: 36rpx;
+    left: 0;
+    min-height: 130rpx;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    text-align: center;
+    width: 100%
+}
+
+.owner-note {
+    align-items: center;
+    background-color: #fef6f4;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    height: 68rpx;
+    padding: 0 28rpx
+}
+
+.owner-note wx-text {
+    color: #ff6a39;
+    margin-right: 10rpx
+}
+
+.btn-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 20rpx 30rpx
+}
+
+.btn-wrap wx-button,.btn-wrap wx-p {
+    background-color: #06c584;
+    border: none;
+    border-radius: 50rpx;
+    color: #fff;
+    font-weight: 700;
+    line-height: 90rpx;
+    text-align: center;
+    width: 100%
+}
+
+.pay-modal-container {
+    background-color: #fff;
+    border-radius: 20rpx;
+    width: 600rpx
+}
+
+.modal-message {
+    color: #333;
+    font-size: 30rpx;
+    line-height: 44rpx;
+    padding: 48rpx 40rpx;
+    text-align: center
+}
+
+.modal-btn-box {
+    color: #333;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 110rpx;
+    position: relative
+}
+
+.modal-btn-box::before {
+    border-top: 1rpx solid #f0f0f0;
+    content: "";
+    height: 0;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scaleY(.5);
+    width: 100%
+}
+
+.modal-btn-box::after {
+    border-left: 1rpx solid #f0f0f0;
+    content: "";
+    height: 100%;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    transform: scaleX(.5);
+    width: 0
+}
+
+.cancel-btn,.confirm-btn {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    justify-content: center
+}
+
+.confirm-btn {
+    color: #00c777
+}

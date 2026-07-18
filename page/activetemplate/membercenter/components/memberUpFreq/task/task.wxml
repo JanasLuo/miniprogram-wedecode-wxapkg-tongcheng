@@ -1,0 +1,47 @@
+<view class="task-norm" wx:if="{{showType==0}}">
+    <view class="title">
+        <block wx:if="{{diffGradeScore>0}}">还差 <span>{{diffGradeScore}}等级分</span> {{type==1?'升级':'保级'}}，预估还需：</block>
+        <block wx:else>下单即可{{type==1?'升级':'保级'}}，预估还需：</block>
+    </view>
+    <view class="ul">
+        <view bind:tap="clickGeneralTaskHotel" class="li" style="width:calc((100% - 10rpx) / {{2}})">
+            <view class="title">
+                <text class="omission1">住酒店</text>
+                <image src="http://pic5.40017.cn/i/ori/1JuYSlPXOVO.png"></image>
+            </view>
+            <view class="num">
+                <span>{{generalTask.hotelNum}}</span> 晚</view>
+            <view class="sub omission1">总金额约{{generalTask.hotelAmount}}元</view>
+            <view class="or">或</view>
+        </view>
+        <view bind:tap="clickGeneralTaskFlight" class="li" style="width:calc((100% - 10rpx) / {{2}})">
+            <view class="title">
+                <text class="omission1">订机票</text>
+                <image src="http://pic5.40017.cn/i/ori/1JuYSlPXOVO.png"></image>
+            </view>
+            <view class="num">
+                <span>{{generalTask.flightNum}}</span> 张</view>
+            <view class="sub omission1">总金额约{{generalTask.flightAmount}}元</view>
+        </view>
+    </view>
+</view>
+<view class="task-up" wx:if="{{showType==1}}">
+    <view class="title">{{challengeTask.subTitle}}<view class="times" wx:if="{{timeObj}}">倒计时： <span>{{timeObj.dayS}}</span> 天 <span>{{timeObj.hourS}}</span> 时 <span>{{timeObj.minuteS}}</span> 分 <span>{{timeObj.secondS}}</span> 秒</view>
+    </view>
+    <view class="task {{challengeTask.status!=1?'active':''}} {{challengeTask.status==3||challengeTask.status==5?'done':''}}">
+        <view class="left">
+            <view class="l-top" style="margin-left:{{taskStatusMarginLeft}}px;margin-right:{{taskPrizeMarginRight}}px">
+                <image class="sel" src="http://pic5.40017.cn/i/ori/1JL80otfzFK.png" wx:if="{{challengeTask.status==1}}"></image>
+                <image class="sel" src="http://pic5.40017.cn/i/ori/1JL7ZeogRxK.png" wx:else></image>
+                <view class="line line-l"></view>
+                <view class="line line-r"></view>
+                <image class="prize" src="{{challengeTask.prizeImg}}"></image>
+            </view>
+            <view class="r-top">
+                <view class="bot" id="taskStatus">{{challengeTask.taskStatus}}</view>
+                <view class="bot" id="taskPrize">{{challengeTask.taskPrize}}</view>
+            </view>
+        </view>
+        <view bind:tap="clickChallengeTask" class="btn">{{btnText}}</view>
+    </view>
+</view>

@@ -1,0 +1,22 @@
+<template name="tiploction">
+    <view bindtap="{{tipToLocation}}" class="bus_noloc_tip {{mt}}" data-toset="1" id="1" key="loc_3_{{locationState}}" wx:if="{{locationState==3}}">
+        <view class="bus_noloc_tip_bg"></view>
+        <view class="bus_noloc_tip_img flex_none"></view>
+        <view class="f_text" style="flex: 1">
+            <text>开启定位服务，获取城市站点推荐</text>
+        </view>
+        <view class="bus_noloc_tip_open f_00993D flex">
+            <text>去定位</text>
+        </view>
+    </view>
+    <view class="bus_noloc_tip {{mt}}" id="2" key="loc_2_{{locationState}}" wx:if="{{locationState==2}}">
+        <view class="bus_noloc_tip_bg"></view>
+        <view class="bus_noloc_loading_img"></view>
+        <view class="f_00993D f_text">正在定位中...</view>
+    </view>
+    <view class="bus_noloc_tip {{mt}}" id="3" key="loc_4_{{locationState}}" wx:if="{{locationState==4}}">
+        <view class="bus_noloc_tip_bg"></view>
+        <view class="bus_noloc_tip_img"></view>
+        <view class="f_00993D f_text">当前定位获取失败，可手动选择城市</view>
+    </view>
+</template>

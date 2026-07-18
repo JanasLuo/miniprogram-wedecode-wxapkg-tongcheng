@@ -1,0 +1,251 @@
+@import "../../page/top/styles/font.wxss";
+
+@import "../../page/top/styles/safeArea.wxss";
+
+.newCalendarContainerBox {
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+    overflow: hidden
+}
+
+.newCalendarHeaderBox {
+    flex-shrink: 0;
+    width: 100%
+}
+
+.newCalendarTitleBox {
+    box-sizing: border-box;
+    color: #111;
+    display: flex;
+    font-size: 34rpx;
+    font-weight: 500;
+    height: 125rpx;
+    justify-content: space-between;
+    padding: 30rpx
+}
+
+.headerTips {
+    height: 88rpx;
+    padding-bottom: 10rpx
+}
+
+.closeIcon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.newCalendarHeaderTipsBox {
+    background: #f7f8fb;
+    box-sizing: border-box;
+    color: #666;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    padding: 16rpx 30rpx;
+    width: 100%
+}
+
+.newCalendarTipsBtnText {
+    align-items: center;
+    background: #ff6b22;
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #fff;
+    display: inline-flex;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-right: 8rpx;
+    padding: 0 8rpx;
+    position: relative;
+    top: -2rpx
+}
+
+.newCalendarMonthListBox {
+    border-bottom: 1rpx solid #e4e4e4;
+    height: 51rpx;
+    overflow-x: scroll
+}
+
+.newCalendarMonthItemBox {
+    align-items: center;
+    display: inline-flex;
+    height: 51rpx;
+    justify-content: center;
+    margin-right: 139rpx;
+    position: relative;
+    width: 60rpx
+}
+
+.newCalendarMonthItemBox:first-child {
+    margin-left: 47rpx
+}
+
+.newCalendarMonthItemBox:last-child {
+    margin-right: 47rpx
+}
+
+.newCalendarMonthItem {
+    align-items: baseline;
+    color: #111;
+    display: flex
+}
+
+.newCalendarMonthItemSelectedLine {
+    background: linear-gradient(270deg,#00c180,#1bc76e 99%);
+    border-radius: 3rpx;
+    bottom: 0;
+    height: 6rpx;
+    left: 0;
+    position: absolute;
+    width: 60rpx
+}
+
+.newCalendarWeekListBox {
+    border-top: 1rpx solid #e4e4e4;
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    height: 59rpx;
+    justify-content: space-between;
+    padding: 0 25rpx
+}
+
+.newCalendarWeekItemBox {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: center;
+    width: 100rpx
+}
+
+.activeDay {
+    color: #00b075
+}
+
+.newCalendarContainer {
+    flex: 1;
+    position: relative
+}
+
+.newCalendarMonthTitleBox {
+    background: #f2f4f7;
+    box-sizing: border-box;
+    color: #000;
+    font-size: 30rpx;
+    font-weight: 500;
+    height: 60rpx;
+    line-height: 60rpx;
+    padding: 0 24rpx;
+    position: sticky;
+    top: 0;
+    z-index: 10
+}
+
+.newCalendarWeekContainer {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding: 12rpx 25rpx;
+    width: 100%
+}
+
+.weekItem {
+    display: flex;
+    justify-content: center
+}
+
+.h-126 {
+    height: 126rpx
+}
+
+.h-150 {
+    height: 150rpx
+}
+
+.MoreDateDayItemBigBox {
+    height: 126rpx
+}
+
+.MoreDateDayItemBigBox,.MoreDateDayItemBox {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100rpx
+}
+
+.MoreDateDayItemBox {
+    border-radius: 10rpx;
+    color: #111;
+    font-size: 20rpx;
+    height: 110rpx;
+    position: relative
+}
+
+.price-date-item {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 150rpx;
+    justify-content: center;
+    width: 100rpx
+}
+
+.price-date-item.disabled {
+    opacity: .3
+}
+
+.price-date-item-content {
+    align-items: center;
+    border-radius: 10rpx;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    font-size: 20rpx;
+    height: 124rpx;
+    width: 100rpx
+}
+
+.price-date-item-content .top-desc {
+    box-sizing: border-box;
+    font-size: 20rpx;
+    height: 32rpx;
+    line-height: 28rpx;
+    padding-top: 4rpx
+}
+
+.price-date-item-content .date-num {
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.price-date-item-content .date-price {
+    font-size: 24rpx;
+    height: 25rpx;
+    line-height: 25rpx
+}
+
+.price-date-item-content .bottom-desc {
+    font-size: 20rpx;
+    height: 28rpx;
+    line-height: 28rpx
+}
+
+.weekColor {
+    color: #00b075
+}
+
+.date-item-selected {
+    background: linear-gradient(271deg,#00c180 1%,#1bc76e 98%);
+    border-radius: 10rpx;
+    color: #fff
+}
+
+.area-date {
+    background-color: #f3fcf7;
+    border-radius: 0
+}

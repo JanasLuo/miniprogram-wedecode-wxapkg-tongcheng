@@ -1,0 +1,22 @@
+<import src="./sideBar/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/filter/index.wxml"></import>
+<view class="tab-filter">
+    <view class="filter-content {{isSticky?'filter-sticky':'filter-bg'}} {{!skeletonVisible&&!filters.length?'filter-content-none':''}}">
+        <template is="filter_skeleton" data wx:if="{{skeletonVisible&&!errorVisible}}"></template>
+        <scroll-view scrollWithAnimation scrollX class="filter-list" clip="{{false}}" enhanced="{{true}}" id="{{'filter_scroll_view_'+tabIndex}}" scrollLeft="{{scrollLeft}}" showScrollbar="{{false}}" type="list" wx:elif="{{filters.length}}">
+            <view class="flex-center-start">
+                <view bind:tap="toggleMenu" class="filter-item filter-item-menu" data-index="{{index}}" data-track="{{({content:item.name})}}" data-type="{{item.type}}" mark:trackId="100603" wx:for="{{filters}}" wx:key="index">
+                    <eventTrack trackData="{{[ 100602,{content:item.name} ]}}">
+                        <template is="filter_tag" data="{{title:item.title||item.name,selected:!!item.selected||item.type==='SORT',showArrow:true,selectCount:item.selectCount,selecting:activeMenuIndex===index}}"></template>
+                    </eventTrack>
+                </view>
+                <view bind:tap="selectFastTag" class="filter-item filter-item-fast" data-index="{{index}}" data-track="{{({content:item.name})}}" id="{{'fast_filter_'+index}}" mark:trackId="100605" wx:for="{{fastFilters}}" wx:key="value">
+                    <eventTrack trackData="{{[ 100604,{content:item.name} ]}}">
+                        <template is="filter_tag" data="{{title:item.name,selected:!!item.selected,isTag:true,icon:item.icon}}"></template>
+                    </eventTrack>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <filter-menu _filters="{{filters}}" _tabIndex="{{tabIndex}}" bind:close="closeMenu" menuIndex="{{activeMenuIndex}}" wx:if="{{activeMenuIndex>-1}}"></filter-menu>
+</view>

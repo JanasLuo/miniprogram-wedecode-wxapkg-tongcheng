@@ -1,0 +1,25 @@
+.card-list-container {
+    margin-bottom: 20rpx;
+    min-height: 310rpx;
+    padding: 0 20rpx;
+    position: relative;
+    width: 750rpx
+}
+
+.card-list {
+    bottom: 0rpx;
+    display: flex;
+    position: absolute
+}
+
+.card-bg {
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 750rpx
+}
+
+.card-list wx-image {
+    height: 148rpx;
+    width: 178rpx
+}

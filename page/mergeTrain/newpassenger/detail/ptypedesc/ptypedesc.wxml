@@ -1,0 +1,75 @@
+<view class="stu-desc {{loveCare&&'love-care'}}" wx:if="{{showStudent}}">
+    <view class="sd-title">学生票购买须知</view>
+    <view class="sd-list">
+        <view class="sd-item flex-box">
+            <view class="left">
+                <image class="l-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/icon/stu-location-icon.png"></image>
+            </view>
+            <view class="right">
+                <view class="main-title">乘车区间</view>
+                <view class="sub-title">必须与学生证优惠区间保持一致</view>
+            </view>
+        </view>
+        <view class="sd-item flex-box">
+            <view class="left">
+                <image class="l-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/icon/stu-discount-icon.png"></image>
+            </view>
+            <view class="right">
+                <view class="main-title">优惠次数</view>
+                <view class="sub-title">每年仅限于四次单程，当年未使用次数不能留至下年</view>
+            </view>
+        </view>
+        <view class="sd-item">
+            <view class="sub-title">*平台购票<text style="color:#FF7864">仅限持有学生优惠卡的大学生</text>（大一新生及中小学生请携带证件至车站售票口办理）</view>
+            <view class="sub-title st-pt">*预订2025年9月20日及之后出发的车次时，学生票在支持二等座/硬座/硬卧/无座的基础上，新增<text style="color:#FF7864">动卧和一等座</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="child-desc child-wrap {{loveCare&&'love-care'}}" wx:if="{{showChild}}">
+    <view class="child-tab-wrap flex-box" wx:if="{{childTabs.length>1}}">
+        <view bind:tap="toggleChildType" class="flex1 child-tab {{index<childTabs.length-1&&'tab-spliter'}}" data-type="{{item.type}}" wx:for="{{childTabs}}" wx:key="type">
+            <view class="{{currChildType===item.type&&'child-tab-checked'}}">{{item.text}}</view>
+            <view class="child-tab-checked-bar" wx:if="{{currChildType===item.type}}"></view>
+        </view>
+    </view>
+    <view hidden="{{currChildType!=='train'}}">
+        <view class="cross-child-tip" wx:if="{{crossCountryType==1}}"></view>
+        <view class="cd-icon new" wx:else></view>
+    </view>
+    <view hidden="{{currChildType!=='plane'}}">
+        <view class="child-plane-img"></view>
+    </view>
+</view>
+<view class="stu-desc {{loveCare&&'love-care'}}" wx:if="{{showCj}}">
+    <view class="sd-title">残军票购买须知</view>
+    <view class="sd-list">
+        <view class="sd-item flex-box">
+            <view class="left">
+                <image class="l-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/icon/cj-card-icon.png"></image>
+            </view>
+            <view class="right">
+                <view class="main-title">证件条件</view>
+                <view class="sub-title">凭“中华人民共和国残疾军人证”、“中华人民共和国伤残人民警察证”可以购买残疾军人优待票</view>
+            </view>
+        </view>
+        <view class="sd-item flex-box">
+            <view class="left">
+                <image class="l-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/icon/cj-discount-icon.png"></image>
+            </view>
+            <view class="right">
+                <view class="main-title">享受优惠</view>
+                <view class="sub-title">残军票可享受半价优惠，实际以12306实时票价为准</view>
+            </view>
+        </view>
+        <view class="sd-item flex-box">
+            <view class="left">
+                <image class="l-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/icon/cj-des-icon.png"></image>
+            </view>
+            <view class="right">
+                <view class="main-title">检票说明</view>
+                <view class="sub-title">请您务必携带“中华人民共和国残疾军人证”、“中华人民共和国伤残人民警察证”检票入站</view>
+            </view>
+        </view>
+    </view>
+</view>

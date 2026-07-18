@@ -1,0 +1,12 @@
+<template name="location">
+    <view class="mb-18 last">
+        <widthauto amountRects="{{amountRects}}" compareNode="{{positionRelationship.location}}" isHidden="{{scenery.isHidden}}">
+            <view class="list-location-box">
+                <view class="list-location-item {{idx>0||scenery.locationList.length===1?'ellipsis':'loc-flex-0'}}" style="display: flex" wx:if="{{idx<2}}" wx:for="{{scenery.locationList}}" wx:for-index="idx" wx:key="idx">
+                    <view class="list-location-divider" wx:if="{{idx!==0}}"></view>
+                    <text class="ellipsis">{{item}}</text>
+                </view>
+            </view>
+        </widthauto>
+    </view>
+</template>

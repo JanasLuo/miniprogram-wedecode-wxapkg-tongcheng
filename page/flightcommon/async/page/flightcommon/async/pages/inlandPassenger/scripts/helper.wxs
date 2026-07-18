@@ -1,0 +1,18 @@
+module.exports = ({
+  dateToChinese: (function(e) {
+    if (!e) return ("");;
+    var r = e;
+    return (e = getDate(Date.parse(e.replace(getRegExp("-", "g"), "/"))), e && (r = e.getFullYear() + "年" + (e.getMonth() + 1) + "月" + e.getDate() + "日"), r)
+  }),
+  certNoPlaceholder: (function(e, r) {
+    var t = "请保持与证件一致";
+    return (e && r ? (e.cert && (11 == e.cert.certType && (t = "请填写出生证明编号"), 12 == e.cert.certType && (t = "请输入公安身份证件编号")), t) : t)
+  }),
+  showEnglish: (function(e) {
+    return (e && e.englishXin && e.englishMing && (e.isEnglishNameRequired || !("edit" != e.type || e.error.englishXin && e.error.englishXin.text || e.error.englishMing && e.error.englishMing.text)) ? !0 : !1)
+  }),
+  splitID: (function(e) {
+    var r = "";
+    return (e && (r = e.substring(0, 6) + " " + e.substring(6, 14) + " " + e.substring(14, 18)), r)
+  }),
+});

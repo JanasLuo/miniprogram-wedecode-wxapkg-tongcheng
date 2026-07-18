@@ -1,0 +1,41 @@
+<view class="track-test">
+    <view bindtap="onClick" class="track-type" data-track="{{({type:'头部视频点击'})}}" mark:trackId="100012">头部视频点击</view>
+    <view bindtap="onClick" class="track-type" mark:trackId="100014">头部图片点击</view>
+    <eventTrack trackData="{{[ [100016],{type:'头部亮点曝光'} ]}}">头部亮点曝光</eventTrack>
+    <eventTrack selector=".new_detail >>> .__track" trackData="{{[100053]}}">
+        <view class="__track" data-track="{{({sid:99,index:18,_key:1})}}">list1</view>
+        <view class="__track" data-track="{{({sid:108,index:20,_key:2})}}">list2</view>
+    </eventTrack>
+    <eventTrack trackData="{{[ 100161,{type:'筛选栏-日期弹窗'} ]}}">
+        <view class="track-swipe">
+            <view class="list">
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+                <view class="item">2025-05-06</view>
+            </view>
+        </view>
+    </eventTrack>
+    <view style="margin-top:100rpx">
+        <eventTrack selector=".new_detail >>> .__list_track" trackData="{{[ [100226,100228],{type:'周边超值订-酒店套餐卡片'} ]}}">
+            <view class="track-swipe">
+                <view class="list">
+                    <view class="item __list_track" data-track="{{({sid:1,index:18,_key:1})}}">元素1</view>
+                    <view class="item __list_track" data-track="{{({sid:2,index:18,_key:2})}}">元素2</view>
+                    <view class="item __list_track" data-track="{{({sid:3,index:18,_key:3})}}">元素3</view>
+                    <view class="item __list_track" data-track="{{({sid:4,index:18,_key:4})}}">元素4</view>
+                    <view class="item __list_track" data-track="{{({sid:5,index:18,_key:5})}}">元素5</view>
+                    <view class="item __list_track" data-track="{{({sid:6,index:18,_key:6})}}">元素6</view>
+                    <view class="item __list_track" data-track="{{({sid:7,index:18,_key:7})}}">元素7</view>
+                    <view class="item __list_track" data-track="{{({sid:8,index:18,_key:8})}}">元素8</view>
+                    <view class="item __list_track" data-track="{{({sid:9,index:18,_key:9})}}">元素9</view>
+                    <view class="item __list_track" data-track="{{({sid:10,index:18,_key:10})}}">元素10</view>
+                </view>
+            </view>
+        </eventTrack>
+    </view>
+</view>

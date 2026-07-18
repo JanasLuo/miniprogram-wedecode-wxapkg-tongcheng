@@ -1,0 +1,158 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/template/cabin/index.wxss";
+
+.m-r-8 {
+    margin-right: 8rpx
+}
+
+.c-FF6A39 {
+    color: #ff6a39!important
+}
+
+.m-optional-seat {
+    margin: 16rpx
+}
+
+.optional-seat-box {
+    background: #fff;
+    border-radius: 16rpx
+}
+
+.optional-seat-box .m-connecting-seating::after {
+    width: 0
+}
+
+.u-optional-seat {
+    background: #fff;
+    border-radius: 20rpx;
+    color: #06c584;
+    font-size: 30rpx;
+    height: 100rpx;
+    line-height: 100rpx;
+    text-align: center
+}
+
+.tb-seating-top {
+    padding: 16rpx 0 12rpx
+}
+
+.combin-seat-str {
+    flex: 1
+}
+
+.combin-seat-str,.tb-price {
+    font-size: 28rpx;
+    height: 28rpx;
+    line-height: 28rpx
+}
+
+.tb-price {
+    color: #333;
+    padding-right: 40rpx
+}
+
+.cny {
+    font-size: 20rpx
+}
+
+.gray-select {
+    color: #999
+}
+
+.cabin-tabs-ttt {
+    margin-bottom: 76rpx;
+    padding: 0 16rpx
+}
+
+.cabin-ttt-box {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    padding: 32rpx 22rpx 32rpx 32rpx
+}
+
+.cabin-ttt-list {
+    align-items: flex-start;
+    display: flex;
+    flex: 1
+}
+
+.cabin-ttt-text {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 28rpx;
+    text-align: left
+}
+
+.cabin-ttt-seats {
+    color: #999;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    margin-top: 8rpx;
+    text-align: left
+}
+
+.cabin-ttt-plus {
+    background: #e5e5e5;
+    border-radius: 4rpx;
+    height: 28rpx;
+    margin: 0 24rpx;
+    position: relative;
+    width: 28rpx
+}
+
+.cabin-ttt-plus::before {
+    height: 4rpx;
+    left: 4rpx;
+    top: 12rpx;
+    width: 20rpx
+}
+
+.cabin-ttt-plus::after,.cabin-ttt-plus::before {
+    background: #fff;
+    border-radius: 12rpx;
+    content: "";
+    position: absolute
+}
+
+.cabin-ttt-plus::after {
+    height: 20rpx;
+    left: 12rpx;
+    top: 4rpx;
+    width: 4rpx
+}
+
+.cabin-ttt-btn {
+    align-items: center;
+    background: #f6fffc;
+    border-radius: 8rpx;
+    color: #06c584;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 56rpx;
+    justify-content: center;
+    line-height: 24rpx;
+    margin-top: -2rpx;
+    text-align: left;
+    width: 158rpx
+}
+
+.cabin-ttt-btn-text {
+    flex: 1;
+    padding-left: 20rpx;
+    text-align: left
+}
+
+.cabin-ttt-btn-icon {
+    padding-right: 18rpx
+}
+
+.icon-ttt-btn-icon {
+    font-size: 20rpx;
+    font-weight: 700
+}

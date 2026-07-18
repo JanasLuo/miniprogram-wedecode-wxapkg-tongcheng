@@ -1,0 +1,16 @@
+<popMask id="pickerMask">
+    <view class="tp-box">
+        <view class="tp-tips" wx:if="{{tips}}">
+            <view class="tp-tips-dot">*</view>
+            <view class="tp-tips-content">{{tips}}</view>
+        </view>
+        <picker-view bindchange="change" bindpickend="scrollEnd" bindpickstart="scrollStart" indicatorStyle="{{indicatorStyle}}" style="{{pvStyle}}" value="{{value}}">
+            <picker-view-column wx:for="{{rangeData}}" wx:for-index="colIdx" wx:for-item="column" wx:key="colIdx">
+                <view class="{{value[colIdx]===rowIdx?'selected':''}}" style="line-height:60px;text-align:center" wx:for="{{column}}" wx:for-index="rowIdx" wx:for-item="row" wx:key="year">
+                    <block wx:if="{{model==='date'}}">{{row.str}}</block>
+                    <block wx:else>{{rangeKey?row[rangeKey]:row}}</block>
+                </view>
+            </picker-view-column>
+        </picker-view>
+    </view>
+</popMask>

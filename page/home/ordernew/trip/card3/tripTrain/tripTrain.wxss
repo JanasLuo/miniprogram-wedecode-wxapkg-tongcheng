@@ -1,0 +1,203 @@
+@import "../../../page/home/ordernew/trip/card/template/general.wxss";
+
+.card-wrap {
+    border-radius: 16rpx
+}
+
+.cw2 {
+    padding-bottom: 24rpx
+}
+
+.ticket-main-container {
+    margin-top: -90rpx;
+    position: relative
+}
+
+.wrap-train {
+    overflow: hidden;
+    padding-bottom: 2rpx
+}
+
+.ticket-info {
+    padding: 20rpx 0
+}
+
+.project-tag {
+    height: 60rpx;
+    margin-right: 10rpx;
+    width: 60rpx
+}
+
+.ticket-check {
+    overflow: hidden;
+    white-space: nowrap
+}
+
+.ticket-checi {
+    display: inline-block;
+    padding-right: 10rpx;
+    position: relative;
+    z-index: 1
+}
+
+.ticket-main-container {
+    border-radius: 16rpx;
+    padding: 0 28rpx;
+    z-index: 1
+}
+
+.ticket-content {
+    border-radius: 12rpx;
+    flex-basis: 100px;
+    font-size: 0
+}
+
+.ticket-arr {
+    text-align: right
+}
+
+.ticket-center {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.ticket-time {
+    font-size: 52rpx;
+    line-height: 1.2;
+    margin-top: 15rpx
+}
+
+.ticket-time-abc {
+    margin-bottom: -6rpx;
+    margin-top: 0rpx
+}
+
+.ticket-time .span-day {
+    font-weight: 400
+}
+
+.jingting-info {
+    margin-top: -8rpx
+}
+
+.station-info {
+    border: 1px solid #ccc;
+    border-radius: 50rpx;
+    margin-top: 6rpx;
+    padding: 6rpx 14rpx;
+    position: relative
+}
+
+.station-info::before {
+    left: -20rpx
+}
+
+.station-info::after,.station-info::before {
+    background: #ccc;
+    content: "";
+    height: 2rpx;
+    position: absolute;
+    top: 50%;
+    width: 20rpx
+}
+
+.station-info::after {
+    right: -20rpx
+}
+
+.sta-arr {
+    height: 12rpx;
+    margin-left: 4rpx;
+    width: 9rpx
+}
+
+.ticket-station {
+    color: #010101;
+    margin-top: 16rpx
+}
+
+.ticket-content-wrap {
+    padding-bottom: 20rpx
+}
+
+.psg-seat {
+    margin-left: 15rpx
+}
+
+.tikt-vc-card {
+    background: #f8f8f8;
+    border-radius: 8rpx;
+    display: flex;
+    margin: 0 28rpx;
+    padding: 20rpx 10rpx
+}
+
+.psg {
+    display: flex;
+    margin-top: 16rpx
+}
+
+.tk-vc-tit {
+    white-space: nowrap;
+    width: 82rpx
+}
+
+.tk-vc-ck {
+    align-items: center;
+    display: inline-flex;
+    width: 100%
+}
+
+.tk-vc-val {
+    display: inline-block;
+    margin-left: 30rpx;
+    max-width: 396rpx
+}
+
+.tk-vc-tip {
+    flex-shrink: 0;
+    margin-left: 10rpx;
+    padding-top: 2rpx
+}
+
+.tk-vc-it-psg {
+    margin-left: 20rpx;
+    max-width: 522rpx
+}
+
+.psg-it {
+    padding-top: 20rpx
+}
+
+.psg-lf-1 {
+    max-width: 416rpx
+}
+
+.psg-lf-2 {
+    max-width: 522rpx
+}
+
+.psg-all {
+    padding: 22rpx 82rpx 0 0
+}
+
+.psg-all-arr {
+    height: 10rpx;
+    margin-left: 10rpx;
+    width: 18rpx
+}
+
+.ride-code {
+    margin-left: 20rpx;
+    padding: 2rpx 0
+}
+
+.rc-img {
+    height: 24rpx;
+    width: 24rpx
+}
+
+.rc-txt {
+    color: #45cc6d;
+    margin-left: 4rpx
+}

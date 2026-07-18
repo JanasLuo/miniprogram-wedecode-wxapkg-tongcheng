@@ -1,0 +1,7 @@
+<root-portal enable="{{isDev?!disableRoot:true}}">
+    <page-container bind:afterleave="afterleave" duration="0" overlay="{{false}}" show="{{visible}}" wx:if="{{mountPageContainer}}"></page-container>
+    <view bind:tap="close" class="overlay" data-close-type="overlay" hidden="{{!delayVisible}}" style="z-index: {{isSkyline?0:9999+leven}}" wx:if="{{!hideContent}}"></view>
+    <view class="content" hidden="{{!delayVisible}}" style="z-index: {{isSkyline?0:9999+leven}}" wx:if="{{destroyOnClose?delayVisible:true}}">
+        <slot></slot>
+    </view>
+</root-portal>

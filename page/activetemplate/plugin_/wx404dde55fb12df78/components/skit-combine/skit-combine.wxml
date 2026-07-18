@@ -1,0 +1,39 @@
+<expose-wrapper bind:expose="onCombineExpose" class="skit-combine">
+    <view class="header">
+        <image class="logo" src="../../images/skit-logo.svg"></image>
+        <view class="title">短剧</view>
+        <view class="tips ellipsis">
+            <text class="tips-text ellipsis" maxLines="{{1}}" overflow="ellipsis">全网口碑免费好剧</text>
+        </view>
+        <image class="arrow" src="{{theme==='dark'?'../../images/arrow-right-dark.svg':'../../images/arrow-right.svg'}}"></image>
+        <view bind:tap="onCombineTap" class="navigator" wx:if="{{mode===2}}"></view>
+        <navigator appId="wx404dde55fb12df78" bind:complete="onCombineTap" class="navigator" hoverClass="none" path="/pages/index/index" target="miniProgram" wx:else></navigator>
+    </view>
+    <view class="content">
+        <view class="loading-cnt" wx:if="{{status==='loading'}}">
+            <image class="loading" src="../../images/loading.svg"></image>
+        </view>
+        <view class="tips-cnt" wx:elif="{{status==='error'}}">
+            <text>获取列表异常，</text>
+            <text bind:tap="retry" class="tips-link">轻触重试</text>
+        </view>
+        <view class="tips-cnt" wx:elif="{{list.length===0}}">
+            <text>暂无记录</text>
+            <navigator appId="wx404dde55fb12df78" bind:complete="onCombineTap" class="tips-link add-margin-left" hoverClass="none" path="/pages/index/index" target="miniProgram">去观看热门剧集</navigator>
+        </view>
+        <block wx:else>
+            <expose-wrapper needValidExpose bind:expose="onSkitExpose" bind:validExpose="onSkitExpose" class="card" data-index="{{index}}" data-item="{{item}}" wx:for="{{list}}" wx:key="drama_id">
+                <view class="avatar">
+                    <image class="image" mode="aspectFill" src="{{item.coverurl}}?imageMogr2/thumbnail/240x"></image>
+                </view>
+                <view class="info">
+                    <text class="title" maxLines="{{1}}" overflow="ellipsis">{{item.drama_name}}</text>
+                    <text class="extra {{item.descType}}" maxLines="{{1}}" overflow="ellipsis" wx:if="{{item.showDesc}}">{{item.showDesc}}</text>
+                </view>
+                <view bind:tap="onSkitTap" class="navigator" data-index="{{index}}" data-item="{{item}}" wx:if="{{mode===2}}"></view>
+                <navigator appId="wx404dde55fb12df78" bind:complete="onCombineTap" class="navigator" hoverClass="none" path="/pages/index/index" target="miniProgram" wx:elif="{{needJumpIndex}}"></navigator>
+                <navigator appId="wx404dde55fb12df78" bind:complete="onSkitTap" class="navigator" data-index="{{index}}" data-item="{{item}}" hoverClass="none" path="plugin-private://wx94a6522b1d640c3b/pages/playlet/playlet?dramaId={{item.drama_id}}&srcAppid={{item.src_appid}}" target="miniProgram" wx:else></navigator>
+            </expose-wrapper>
+        </block>
+    </view>
+</expose-wrapper>

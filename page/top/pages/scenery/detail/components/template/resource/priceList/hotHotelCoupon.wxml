@@ -1,0 +1,31 @@
+<template name="hot_hotel_coupon">
+    <view class="hot-hotel-coupon">
+        <eventTrack style="width: 100%" trackData="{{[101094,hotelCouponRightsInfo]}}">
+            <view class="hot-hotel-coupon__list">
+                <block wx:if="{{hotelCouponRightsInfo.couponList&&hotelCouponRightsInfo.couponList.length}}">
+                    <view bindtap="handleCouponClick" class="hot-hotel-coupon__item" data-track="{{hotelCouponRightsInfo}}" data-url="{{item.popularHotelUrl}}" mark:trackId="101095" wx:for="{{hotelCouponRightsInfo.couponList}}" wx:for-index="couponIndex" wx:key="*this">
+                        <view class="hot-hotel-coupon__item-content">
+                            <view class="hot-hotel-coupon__amount font-tc-currency">¥{{item.amount}}</view>
+                            <view class="hot-hotel-coupon__split-line"></view>
+                            <view class="hot-hotel-coupon__name">{{item.couponNameV2}}</view>
+                            <view class="hot-hotel-coupon__dot hot-hotel-coupon__dot--left"></view>
+                            <view class="hot-hotel-coupon__dot hot-hotel-coupon__dot--right"></view>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{hotelCouponRightsInfo.rights&&hotelCouponRightsInfo.rights.length}}">
+                    <view bindtap="handleCouponClick" class="hot-hotel-coupon__item" data-track="{{hotelCouponRightsInfo}}" data-url="{{item.popularHotelUrl}}" mark:trackId="101095" wx:for="{{hotelCouponRightsInfo.rights}}" wx:for-index="couponIndex" wx:key="*this">
+                        <view class="hot-hotel-coupon__item-content">
+                            <view class="hot-hotel-coupon__name">{{item.title}}</view>
+                            <view class="hot-hotel-coupon__dot hot-hotel-coupon__dot--left"></view>
+                            <view class="hot-hotel-coupon__dot hot-hotel-coupon__dot--right"></view>
+                        </view>
+                    </view>
+                </block>
+            </view>
+        </eventTrack>
+        <view bindtap="handleCouponClick" class="hot-hotel-coupon__action-wrap" data-info="{{hotelCouponRightsInfo}}" data-track="{{hotelCouponRightsInfo}}" mark:trackId="101095">
+            <view class="hot-hotel-coupon__action">去使用</view>
+        </view>
+    </view>
+</template>

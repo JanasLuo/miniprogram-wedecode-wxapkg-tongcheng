@@ -1,0 +1,1 @@
+{"component":true,"disableScroll":true,"usingComponents":{"tab":"./components/tab/tab","myLabel":"./components/label/label","customizers":"./components/customizers/customizers","feeds":"./components/feeds/feeds"}}

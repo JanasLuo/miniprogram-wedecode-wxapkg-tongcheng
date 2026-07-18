@@ -1,0 +1,41 @@
+<view class="filter flex-box {{isIphoneX?'filter-iphonex':''}}" hidden="{{!(listLen>4||checkedNum)}}" wx:if="{{!listUIAB}}">
+    <view bindtap="sortTrain" class="filter-item flex1 {{item.checked?'active':''}} font-size-28" data-index="{{i}}" wx:for="{{filterSort}}" wx:for-index="i" wx:key="i">{{item.type[item.index]}}</view>
+    <view bindtap="openFilterPop" class="filter-item flex1 {{checkedNum?'active':''}}">
+        <view class="filter-text font-size-28">高级筛选<view class="filter-text-tag" wx:if="{{checkedNum}}">{{checkedNum}}</view>
+        </view>
+    </view>
+</view>
+<view class="filter uiv1 flex-box {{isIphoneX?'filter-iphonex':''}}" hidden="{{!(listLen>4||checkedNum)}}" wx:else>
+    <view bindtap="sortTrain" class="filter-item flex1 {{item.checked?'active':''}}" data-index="{{i}}" wx:for="{{filterSort}}" wx:for-index="i" wx:key="i">
+        <view class="icon-{{item.name}}"></view>
+        <view class="sort-txt">{{item.type[item.index]}}</view>
+    </view>
+    <view bindtap="openFilterPop" class="filter-item flex1 {{checkedNum?'active':''}}">
+        <view class="icon-filter">
+            <view class="filter-text-tag" wx:if="{{checkedNum}}">{{checkedNum}}</view>
+        </view>
+        <view class="sort-txt">高级筛选</view>
+    </view>
+</view>
+<popMask id="filterPop">
+    <view class="filter-main thin-border-top">
+        <view class="czw"></view>
+        <scroll-view scrollY class="left-part" scrollTop="{{scrollTop}}">
+            <view class="type-list">
+                <view bindtap="selectType" class="type-list-item {{index==checkedIndex?'active':''}}" data-index="{{index}}" data-key="{{item.key}}" wx:for="{{filterList}}" wx:key="index">
+                    <view class="item-txt {{item.num?'light':''}}">{{item.name}}</view>
+                </view>
+            </view>
+        </scroll-view>
+        <scroll-view scrollWithAnimation scrollY class="right-part" scrollIntoView="{{scrollIntoView}}" scrollTop="{{scrollTop}}">
+            <view class="s-head"></view>
+            <block wx:for="{{filterList}}" wx:key="index">
+                <view class="detail-title" data-index="{{index}}" id="{{item.key}}">{{item.name}}</view>
+                <view class="detail-list">
+                    <view bindtap="selectCondition" class="list-item {{fItem.checked?'active':''}}" data-index="{{idx}}" data-key="{{item.key}}" wx:for="{{filter[item.key]}}" wx:for-index="idx" wx:for-item="fItem" wx:key="idx">{{fItem.showName||fItem.name}}</view>
+                </view>
+            </block>
+            <view class="s-foot"></view>
+        </scroll-view>
+    </view>
+</popMask>

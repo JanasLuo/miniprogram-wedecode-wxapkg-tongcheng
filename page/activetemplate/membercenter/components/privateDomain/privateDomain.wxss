@@ -1,0 +1,104 @@
+.butler {
+    background: linear-gradient(90deg,#f0e8d2,#f8e8d2 14%,#fff6e9 44%);
+    border-radius: 12rpx;
+    box-shadow: 0 5px 20px 0 hsla(38,14%,62%,.2);
+    color: #b78e48;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 140rpx;
+    margin: 13prx 0 0 -10rpx;
+    padding-top: 6rpx;
+    position: relative;
+    text-align: center
+}
+
+.butler,.butler .right {
+    align-items: center;
+    display: flex
+}
+
+.butler .right {
+    flex: 1;
+    padding-left: 25rpx;
+    padding-right: 30rpx
+}
+
+.butler .right .r {
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.butler .right .r wx-image {
+    height: 28rpx;
+    margin-left: 10rpx;
+    width: 28rpx
+}
+
+.butler .right .r.wx wx-image {
+    width: 32rpx
+}
+
+.butler .right wx-image.cir {
+    flex-shrink: 0;
+    height: 25rpx;
+    width: 25rpx
+}
+
+.butler .other {
+    border-right: 1rpx solid hsla(35,43%,66%,.5);
+    flex-shrink: 0;
+    width: 190rpx
+}
+
+.butler .other .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 900;
+    justify-content: center
+}
+
+.butler .name,.butler .other .title {
+    align-items: center;
+    display: flex;
+    margin-bottom: 8rpx
+}
+
+.butler .tips {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    color: #000;
+    display: -webkit-box;
+    font-size: 28rpx;
+    font-weight: 900;
+    margin-right: 4rpx;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis
+}
+
+.butler .tips .tt {
+    font-weight: 400
+}
+
+.butler .time {
+    align-items: center;
+    display: flex
+}
+
+.butler wx-image {
+    height: 28rpx;
+    margin-right: 4rpx;
+    width: 28rpx
+}
+
+.butler .time wx-image {
+    height: 24rpx;
+    width: 24rpx
+}
+
+.butler wx-image.head {
+    border-radius: 50%;
+    height: 100rpx;
+    margin-right: 10rpx;
+    width: 100rpx
+}

@@ -1,0 +1,48 @@
+<view class="share-box" wx:if="{{showShareMask}}">
+    <canvas class="share-canvas" id="shareCanvas" type="2d"></canvas>
+    <view class="share-tip">
+        <view catchtap="handleCheck" class="icon {{checked?'icon-check':'icon-uncheck'}}"></view>今日不再提醒</view>
+    <view class="share-bottom">
+        <view class="title">分享到</view>
+        <view catchtap="handleCloseShareMask" class="icon-cross"></view>
+        <view class="btns">
+            <button catchtap="handleShare" class="item" data-sharetype="cutscreen" hoverClass="btn-hover" openType="share">
+                <image class="icon" src="https://file.40017.cn/trainwechat/miniapp/detail/share/wechat.png"></image>
+                <view class="text">微信好友</view>
+            </button>
+            <view catchtap="handleSaveImg" class="item">
+                <image class="icon" src="https://file.40017.cn/trainwechat/miniapp/detail/share/download.png"></image>
+                <view class="text">保存图片</view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="share-box" wx:if="{{showActiveMask}}">
+    <view class="content">
+        <image class="bg" src="https://file.40017.cn/trainwechat/miniapp/detail/share/sharebg-friend-v2.png"></image>
+        <image catchtap="handleCloseShareMask" class="close" src="https://file.40017.cn/trainwechat/miniapp/detail/share/icon-close.png"></image>
+        <view class="train-info">
+            <view class="train-time">{{trainData.fromDateTime}}</view>
+            <view class="from-to">
+                <view class="from">
+                    <view class="time">{{trainData.fromTime}}</view>
+                    <view class="name">{{trainData.fromName}}</view>
+                </view>
+                <view class="icon">
+                    <view class="train-code">{{trainData.trainCode}}</view>
+                    <image class="icon-arrive" src="https://file.40017.cn/trainwechat/miniapp/detail/share/icon-arrive-v2.png"></image>
+                </view>
+                <view class="to">
+                    <view class="time">{{trainData.toTime}}</view>
+                    <view class="name">{{trainData.toName}}</view>
+                </view>
+                <view class="new-day" wx:if="{{trainData.arrivalDays>0}}">+{{trainData.arrivalDays}}</view>
+            </view>
+        </view>
+    </view>
+    <button class="share-btn-wrap" data-sharetype="share_friend" openType="share">
+        <image class="icon" src="https://file.40017.cn/trainwechat/miniapp/detail/share/icon-wechat.png"></image>
+        <view class="share-btn">邀亲友，坐一起回家</view>
+        <view class="b-tip">不连座补偿1000里程</view>
+    </button>
+</view>

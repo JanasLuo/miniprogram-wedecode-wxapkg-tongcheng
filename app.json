@@ -1,0 +1,1611 @@
+{
+  "entryPagePath": "page/home/index/index",
+  "pages": [
+    "page/home/index/index",
+    "page/home/care/index",
+    "page/home/order/order",
+    "page/home/mall/mall",
+    "page/home/myinfonew/myinfonew",
+    "page/home/destination/destination",
+    "page/home/transfer/transfer",
+    "page/home/order/trip/ugc/ugc",
+    "page/home/order/trip/ugc/shareTemplate/shareTemplate",
+    "page/home/order/trip/shareDown/shareDown",
+    "page/home/myinfonew/more",
+    "page/home/agreement/agreement",
+    "page/home/webview/webview",
+    "page/home/webview-ac/webview-ac",
+    "page/home/userInfo/userInfo",
+    "page/home/shadow/index",
+    "pages/payment/index",
+    "page/home/helpcenter/openfile/index"
+  ],
+  "debug": false,
+  "permission": {
+    "scope.userLocation": {
+      "desc": "为了给您提供身边的酒店、机场、车站等信息，需要获取位置信息"
+    }
+  },
+  "networkTimeout": {
+    "request": 9000,
+    "downloadFile": 60000
+  },
+  "plugins": {},
+  "tabBar": {
+    "custom": true,
+    "color": "#606b72",
+    "selectedColor": "#7b24db",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "text": "首页",
+        "pagePath": "page/home/index/index",
+        "iconPath": "image/home/home_tab_sy.png",
+        "selectedIconPath": "image/home/home_tab_sy_down.png"
+      },
+      {
+        "text": "里程商城",
+        "pagePath": "page/home/mall/mall",
+        "iconPath": "image/home/home_tab_sc.png",
+        "selectedIconPath": "image/home/home_tab_sc_down.png"
+      },
+      {
+        "text": "订单",
+        "pagePath": "page/home/order/order",
+        "iconPath": "image/home/home_tab_dd.png",
+        "selectedIconPath": "image/home/home_tab_dd_down_re.png"
+      },
+      {
+        "text": "我的",
+        "pagePath": "page/home/myinfonew/myinfonew",
+        "iconPath": "image/home/home_tab_wd.png",
+        "selectedIconPath": "image/home/home_tab_wd_down.png"
+      },
+      {
+        "text": "定制游",
+        "pagePath": "page/home/destination/destination",
+        "iconPath": "image/home/home_tab_mdd.png",
+        "selectedIconPath": "image/home/home_tab_mdd_down.png"
+      }
+    ]
+  },
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true
+    }
+  },
+  "preloadRule": {
+    "page/AC/sign/msindex/msindex": {
+      "network": "all",
+      "packages": [
+        "page/home/mallassist/",
+        "page/activetemplate/"
+      ]
+    },
+    "page/common/search/search": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/inlandnew/vitalviews/detail/"
+      ]
+    },
+    "page/flight/views/book1/book1": {
+      "network": "all",
+      "packages": [
+        "page/flight/order/",
+        "page/flight/asyncpkgs/pkga/"
+      ]
+    },
+    "page/flight/views/frbook1/frbook1": {
+      "network": "all",
+      "packages": [
+        "page/flight/order/",
+        "page/flight/asyncpkgs/pkga/"
+      ]
+    },
+    "page/flight/sky/pages/frbook1/frbook1": {
+      "network": "all",
+      "packages": [
+        "page/flight/order/"
+      ]
+    },
+    "page/flight/order/views/nbook1_5/nbook1_5": {
+      "network": "all",
+      "packages": [
+        "page/flightcommonPages/",
+        "page/flight/pay/"
+      ]
+    },
+    "page/flight/order/views/vbook1_5/vbook1_5": {
+      "network": "all",
+      "packages": [
+        "page/flight/previews/"
+      ]
+    },
+    "page/flight/order/views/nbook2/nbook2": {
+      "network": "all",
+      "packages": [
+        "page/flightcommonPages/",
+        "page/home/my/",
+        "page/home/ordernew/",
+        "page/flight/pay/"
+      ]
+    },
+    "page/flight/previews/views/vbook2/vbook2": {
+      "network": "all",
+      "packages": [
+        "page/flightcommonPages/",
+        "page/home/my/",
+        "page/home/ordernew/",
+        "page/flight/pay/"
+      ]
+    },
+    "page/flight/previews/views/v2book2/index": {
+      "network": "all",
+      "packages": [
+        "page/flightcommonPages/",
+        "page/home/my/",
+        "page/home/ordernew/",
+        "page/flight/pay/"
+      ]
+    },
+    "page/flight/previews/views/v3book2/index": {
+      "network": "all",
+      "packages": [
+        "page/flightcommonPages/",
+        "page/home/my/",
+        "page/home/ordernew/",
+        "page/flight/pay/"
+      ]
+    },
+    "page/flight/previews/views/frbook2/index": {
+      "network": "all",
+      "packages": [
+        "page/flightcommonPages/",
+        "page/home/my/",
+        "page/home/ordernew/",
+        "page/flight/pay/"
+      ]
+    },
+    "page/home/index/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/list/",
+        "page/mergeTrain/preload/",
+        "page/common/",
+        "page/flight/views/"
+      ]
+    },
+    "page/home/care/index": {
+      "network": "all",
+      "packages": [
+        "page/home/subPackages/care/",
+        "page/common/"
+      ]
+    },
+    "page/home/subPackages/care/home/index": {
+      "network": "all",
+      "packages": [
+        "page/common/",
+        "page/mergeTrain/preload/"
+      ]
+    },
+    "page/home/my/my": {
+      "network": "all",
+      "packages": [
+        "page/AC/",
+        "page/activetemplate/",
+        "page/home/news/"
+      ]
+    },
+    "page/home/ordernew/order": {
+      "network": "all",
+      "packages": [
+        "page/home/my/",
+        "page/home/mallassist/",
+        "page/hotel/pages/sky/orderdetail/"
+      ]
+    },
+    "page/home/mallassist/mallhome/mall": {
+      "network": "all",
+      "packages": [
+        "page/home/my/",
+        "page/AC/",
+        "page/activetemplate/"
+      ]
+    },
+    "page/hotel/pages/inlandnew/vitalviews/newlist/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/common/",
+        "page/hotel/pages/sky/list/"
+      ]
+    },
+    "page/hotel/pages/sky/list/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/common/",
+        "page/hotel/pages/sky/detail/"
+      ]
+    },
+    "page/hotel/pages/promotions/limiter/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/list/"
+      ]
+    },
+    "page/hotel/pages/sky/detail/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/booking/",
+        "page/hotel/pages/sky/myhotel/"
+      ]
+    },
+    "page/hotel/pages/sky/booking/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/inland/",
+        "page/hotel/pages/sky/orderdetail/",
+        "page/hotel/pages/sky/orderresult/"
+      ]
+    },
+    "page/hotel/pages/sky/booking-cart/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/inland/",
+        "page/hotel/pages/sky/orderdetail/",
+        "page/hotel/pages/sky/orderresult/"
+      ]
+    },
+    "page/hotel/pages/inlandnew/vitalviews/detail/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/common/",
+        "page/hotel/pages/sky/detail/"
+      ]
+    },
+    "page/hotel/pages/inlandnew/booking/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/inland/",
+        "page/hotel/pages/sky/orderdetail/",
+        "page/hotel/pages/sky/sug/"
+      ]
+    },
+    "page/hotel/pages/sweepcode/sweepcode/index": {
+      "network": "all",
+      "packages": [
+        "__APP__"
+      ]
+    },
+    "page/hotel/pages/inland/orderdetail/index": {
+      "network": "all",
+      "packages": [
+        "page/home/ordernew/",
+        "page/home/my/"
+      ]
+    },
+    "page/hotel/pages/inland/neworderdetail/index": {
+      "network": "all",
+      "packages": [
+        "page/home/ordernew/",
+        "page/home/my/"
+      ]
+    },
+    "page/hotel/pages/common/hotel-city-selector/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/detail/"
+      ]
+    },
+    "page/hotel/pages/common/hotel-keyword/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/detail/"
+      ]
+    },
+    "page/hotel/pages/sky/sug/city-selector/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/detail/"
+      ]
+    },
+    "page/hotel/pages/sky/sug/keyword/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/detail/"
+      ]
+    },
+    "page/hotel/pages/sky/sugs/index": {
+      "network": "all",
+      "packages": [
+        "page/hotel/pages/sky/hotel-list-sse/"
+      ]
+    },
+    "page/iflight/bookSkyline/pages/book2/index": {
+      "network": "all",
+      "packages": [
+        "page/iflight/views/"
+      ]
+    },
+    "page/iflight/flightList/pages/book1/book1": {
+      "network": "all",
+      "packages": [
+        "page/iflight/productList/"
+      ]
+    },
+    "page/iflight/productList/book15/index": {
+      "network": "all",
+      "packages": [
+        "page/iflight/bookSkyline/"
+      ]
+    },
+    "page/iflight/flightList/pages/roundTrip/roundTrip": {
+      "network": "all",
+      "packages": [
+        "page/iflight/productList/"
+      ]
+    },
+    "page/independent/webview/webview": {
+      "network": "all",
+      "packages": [
+        "__APP__"
+      ]
+    },
+    "page/independent/shake/index": {
+      "network": "all",
+      "packages": [
+        "__APP__"
+      ]
+    },
+    "page/mergeTrain/preload/list/list": {
+      "network": "all",
+      "packages": [
+        "page/mergeTrain/webapp/",
+        "page/mergeTrain/wisdomsky/"
+      ]
+    },
+    "page/mergeTrain/wisdomtravel/book1_5/book1_5": {
+      "network": "all",
+      "packages": [
+        "page/mergeTrain/wisdomcomponets/",
+        "page/mergeTrain/wisdomsub/",
+        "page/mergeTrain/wisdomnew/pay/"
+      ]
+    },
+    "page/mergeTrain/wisdomtravel/book2/book2": {
+      "network": "all",
+      "packages": [
+        "page/mergeTrain/wisdomnew/pay/"
+      ]
+    },
+    "page/mergeTrain/wisdomnew/pay/beforePay/beforePay": {
+      "network": "all",
+      "packages": [
+        "page/mergeTrain/wisdomcomponets/"
+      ]
+    },
+    "page/mergeTrain/wisdomsky/views/tb/book15/book15": {
+      "network": "all",
+      "packages": [
+        "page/flightcommon/async/"
+      ]
+    },
+    "page/train/preload/list/list": {
+      "network": "all",
+      "packages": [
+        "page/train/webapp/"
+      ]
+    }
+  },
+  "supportedMaterials": [
+    {
+      "materialType": "image/*",
+      "name": "用${nickname}打开",
+      "desc": "识别酒店、交通、景点、度假等旅行产品",
+      "path": "page/independent/chatmaterials/chatmaterials"
+    }
+  ],
+  "embeddedAppIdList": [
+    "wxb9034f7dd5f72f1b",
+    "wx0d619ddf7b26e48d",
+    "wx5146b2922b7e6d93"
+  ],
+  "renderer": "webview",
+  "requiredPrivateInfos": [
+    "choosePoi",
+    "chooseLocation",
+    "chooseAddress",
+    "startLocationUpdate",
+    "onLocationChange",
+    "getLocation"
+  ],
+  "appBar": {
+    "custom": true
+  },
+  "agent": {
+    "pageMetadata": "page/agent/page-meta.json",
+    "skills": [
+      {
+        "name": "privacy",
+        "description": "隐私协议：检查隐私协议同意状态",
+        "path": "page/agent/agentSearch/skills/privacy"
+      },
+      {
+        "name": "activity-search",
+        "description": "营销活动查询",
+        "path": "page/agent/agentSearch/skills/activity-search"
+      },
+      {
+        "name": "order-search",
+        "description": "订单查询",
+        "path": "page/agent/agentSearch/skills/order-search"
+      },
+      {
+        "name": "scenery",
+        "description": "旅游/景区技能：查询景区详情、门票价格、开放时间",
+        "path": "page/agent/agentTravel/skills/scenery"
+      },
+      {
+        "name": "vacation",
+        "description": "度假线路搜索：跟团游、出境游、国内游、主题游等度假产品查询与展示",
+        "path": "page/agent/agentTravel/skills/vacation"
+      },
+      {
+        "name": "plan",
+        "description": "行程规划",
+        "path": "page/agent/agentTravel/skills/plan"
+      },
+      {
+        "name": "hotel",
+        "description": "酒店搜索与详情：搜索酒店、查看酒店详情、房型价格、酒店问答",
+        "path": "page/agent/agentHotel/skills/hotel"
+      },
+      {
+        "name": "train-book",
+        "description": "火车下单",
+        "path": "page/agent/agentTrain/skills/train"
+      },
+      {
+        "name": "train-search",
+        "description": "火车票查询",
+        "path": "page/agent/agentSearch/skills/train-search"
+      },
+      {
+        "name": "flight-book",
+        "description": "机票预订",
+        "path": "page/agent/agentFlight/skills/flight"
+      },
+      {
+        "name": "flight-search",
+        "description": "机票查询",
+        "path": "page/agent/agentSearch/skills/flight-search"
+      },
+      {
+        "name": "hotel-book",
+        "description": "酒店预订：创建订单、支付、订单查询、取消订单",
+        "path": "page/agent/agentHotel/skills/book"
+      }
+    ],
+    "detailPagePackages": [
+      {
+        "root": "page/agent/agentHotel/pages/"
+      },
+      {
+        "root": "page/agent/agentSearch/pages/"
+      },
+      {
+        "root": "page/agent/agentTrain/pages/"
+      },
+      {
+        "root": "page/agent/agentFlight/pages/"
+      },
+      {
+        "root": "page/agent/agentTravel/pages/"
+      }
+    ]
+  },
+  "componentFramework": "exparser",
+  "window": {
+    "backgroundTextStyle": "dark"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "subPackages": [
+    {
+      "root": "page/AC/",
+      "plugins": {},
+      "pages": [
+        "sign/msindex/msindex",
+        "sign/paysuccess/paysuccess",
+        "sign/mall/prizedh/prizedh",
+        "sign/mall/prizeaddress/prizeaddress",
+        "hjEquityDetail/hjEquityDetail",
+        "microCrowd/microCrowd",
+        "oa/publish/publish",
+        "oa/success/success",
+        "whalePay/whalePay",
+        "whalePayMP/whalePayMP",
+        "payment/index",
+        "aiAssistant/index",
+        "paymentCenter/paymentCenter",
+        "premiumPay/premiumPay"
+      ]
+    },
+    {
+      "root": "page/activetemplate/",
+      "plugins": {},
+      "pages": [
+        "commonIndex/commonIndex",
+        "commonAdd/invoice/add",
+        "commonAdd/choNative/national",
+        "commonAdd/address/add",
+        "commonAdd/contact/add",
+        "middlepage/middlepage",
+        "checkstand/checkstand",
+        "transit/transit",
+        "modmobile/index",
+        "modmobile/tousu",
+        "modmobile/selectquhao",
+        "modmobile/unbundling",
+        "logout/logout",
+        "travelgo/flightpay/payTransfers",
+        "bindnew/index",
+        "travelgo/loungepay/payTransfers",
+        "bindnew/hasbindfail",
+        "bindnew/outbind",
+        "bindnew/logoutpre",
+        "center/center",
+        "center/detail",
+        "commonprize/prizelist/prizelist",
+        "commonprize/prizedetail/prizedetail",
+        "addDesktop/sendMileage/index",
+        "addMyMiniapp/sendMileage/index",
+        "membercenter/home/index",
+        "videoNumber/index",
+        "easyCheck/index/index",
+        "easyCheck/bookSuc/index",
+        "realshot/realshot",
+        "realshot/history/history"
+      ]
+    },
+    {
+      "root": "page/agent/agentSearch/pages/",
+      "independent": true,
+      "pages": [
+        "order-list/index",
+        "train-detail/index",
+        "flight-detail/index",
+        "common/calendarPage/index"
+      ]
+    },
+    {
+      "root": "page/agent/agentFlight/pages/",
+      "independent": true,
+      "pages": [
+        "book15/index",
+        "book2/fillPhone/index",
+        "book2/passengerList/index",
+        "book2/protocol/index",
+        "passenger/passenger",
+        "book2/priceDesc/index"
+      ]
+    },
+    {
+      "root": "page/agent/agentHotel/pages/",
+      "name": "agentHotelPages",
+      "independent": true,
+      "componentFramework": "glass-easel",
+      "renderer": "skyline",
+      "pages": [
+        "hotel-list/index",
+        "hotel-detail/index",
+        "order-detail/index",
+        "order-confirm/guest-tips-info/index",
+        "order-confirm/price-info/index",
+        "order-confirm/guest-info/index"
+      ]
+    },
+    {
+      "root": "page/agent/agentTrain/pages/",
+      "independent": true,
+      "pages": [
+        "concat-list/index",
+        "login-form/index",
+        "ticket-passenger/index",
+        "price-detail/index",
+        "contact-phone/index",
+        "seat-list/index",
+        "price-detail-book/index",
+        "protocol-detail/index"
+      ]
+    },
+    {
+      "root": "page/agent/agentTravel/pages/",
+      "independent": true,
+      "pages": [
+        "plan-list/index",
+        "scenery/scenery-list/index"
+      ]
+    },
+    {
+      "root": "page/bus/",
+      "pages": [
+        "webapp/fullList/fullList",
+        "webapp/webview/webview",
+        "webapp/book/book",
+        "webapp/bookPre/bookPre",
+        "webapp/midPay/midPay",
+        "webapp/orderdetail/orderdetail",
+        "linebus/webview/webview",
+        "app/views/midPay/index",
+        "app/views/schedule/index",
+        "app/views/booking/index",
+        "app/views/webview/index",
+        "app/views/bookPreWeb/bookPreWeb",
+        "app/views/orderdetail/index"
+      ]
+    },
+    {
+      "root": "page/common/",
+      "pages": [
+        "realname/index",
+        "foreign/index",
+        "cityflight/cityflight",
+        "citytrain/citytrain",
+        "calendar/calendar",
+        "flightcalendar/calendar",
+        "search/search"
+      ]
+    },
+    {
+      "root": "page/flight/views/",
+      "pages": [
+        "book1/book1",
+        "frbook1/frbook1",
+        "book3/book3"
+      ]
+    },
+    {
+      "root": "page/flight/sky/",
+      "pages": [
+        "pages/frbook1/frbook1",
+        "pages/friendpay/friendpay",
+        "pages/book1/book1",
+        "pages/h5webview/h5webview",
+        "pages/obook1/book1",
+        "pages/frbook25/frbook25"
+      ]
+    },
+    {
+      "root": "page/flight/previews/",
+      "pages": [
+        "views/vbook2/vbook2",
+        "views/v2book2/index",
+        "views/v3book2/index",
+        "views/frbook2/index"
+      ]
+    },
+    {
+      "root": "page/flight/order/",
+      "pages": [
+        "views/nbook2/nbook2",
+        "views/book2_5/book2_5",
+        "views/emptycabin/emptycabin",
+        "views/friendpay/friendpay",
+        "views/book3/book3",
+        "views/book1_5/book1_5",
+        "views/nbook1_5/nbook1_5",
+        "views/vbook1_5/vbook1_5",
+        "views/wbook15/wbook15",
+        "views/h5webview/h5webview",
+        "views/passList/index",
+        "views/passEdit/index"
+      ]
+    },
+    {
+      "root": "page/flight/pay/",
+      "pages": [
+        "views/book2_5/book2_5",
+        "views/nbook2_5/nbook2_5",
+        "views/book3/book3",
+        "views/nbook3/nbook3",
+        "views/friendpay/friendpay"
+      ]
+    },
+    {
+      "root": "page/flight/asyncpkgs/pkga/",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "page/flight/asyncpkgs/pkgc/",
+      "pages": [
+        "pages/index"
+      ]
+    },
+    {
+      "root": "page/flightcommon/components/business/pages/",
+      "pages": [
+        "cashier/cashier",
+        "video/video"
+      ]
+    },
+    {
+      "root": "page/flightcommon/async/",
+      "pages": [
+        "pages/index/index",
+        "pages/passenger/edit/edit",
+        "pages/passenger/passportScan/passportScan",
+        "pages/passenger/idScan/idScan",
+        "pages/inlandPassenger/edit/edit",
+        "pages/inlandPassenger/certScan/certScan"
+      ]
+    },
+    {
+      "root": "page/flightcommon/hometab/",
+      "pages": [
+        "pages/index/index"
+      ]
+    },
+    {
+      "root": "page/flightcommonPages/",
+      "pages": [
+        "pages/giftlist/giftlist",
+        "pages/h5webview/h5webview",
+        "pages/payment/checkinpay/checkinpay",
+        "pages/payment/luggagepay/luggagepay",
+        "pages/payment/orderpay/orderpay",
+        "pages/payment/insurancetransfer/insurancetransfer",
+        "pages/passenger/idScan/idScan"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/pub/",
+      "plugins": {},
+      "pages": [
+        "verify/student",
+        "diagnosis/network",
+        "author/author",
+        "plugin_/wx82e6ae1175f264fa/pages/index/index",
+        "plugin_/wxfe70b3f986aad2fb/pages/challenge/index"
+      ]
+    },
+    {
+      "root": "page/home/miniTransit/",
+      "plugins": {},
+      "pages": [
+        "miniTransit",
+        "subscription"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/finger/",
+      "plugins": {},
+      "pages": [
+        "index",
+        "chengxin/pages/index/index",
+        "sendCoupon/index",
+        "walletPullDownTransfer/index"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/businessCard/",
+      "pages": [
+        "pages/index/index",
+        "pages/editCard/index"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/care/",
+      "pages": [
+        "home/index"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/wxinvoice/",
+      "plugins": {},
+      "pages": [
+        "wxinvoice"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/mall/",
+      "pages": [
+        "pages/index/index",
+        "pages/membergather/index"
+      ]
+    },
+    {
+      "root": "page/home/mallstore/",
+      "pages": [
+        "shop/index",
+        "product/detail",
+        "components/order/order"
+      ]
+    },
+    {
+      "root": "page/home/my/",
+      "pages": [
+        "my"
+      ]
+    },
+    {
+      "root": "page/home/mallhome/",
+      "pages": [
+        "mall"
+      ]
+    },
+    {
+      "root": "page/home/ordernew/",
+      "pages": [
+        "order",
+        "airlines/invoice/invoice",
+        "trip/ugc/ugc",
+        "trip/ugc/shareTemplate/shareTemplate",
+        "trip/shareDown/shareDown",
+        "indents/mineindent/mineindent",
+        "indents/projects/projects",
+        "indents/filtrate/filtrate",
+        "indents/search/search",
+        "oldAgeEdition/index",
+        "care-old/index",
+        "sky/pages/my-order/my-order",
+        "sky/pages/project-order/project-order",
+        "sky/pages/search-order/search-order",
+        "sky/pages/middle-page/middle-page"
+      ]
+    },
+    {
+      "root": "page/home/mallassist/",
+      "pages": [
+        "mallproduct/productdetail",
+        "mallorder/productorder",
+        "mallhome/mall"
+      ]
+    },
+    {
+      "root": "page/home/mallshop/",
+      "pages": [
+        "store/index",
+        "detail/detail"
+      ]
+    },
+    {
+      "root": "page/home/feedback/",
+      "pages": [
+        "more"
+      ]
+    },
+    {
+      "root": "page/home/news/",
+      "pages": [
+        "index/index",
+        "detail/detail",
+        "setup/setup",
+        "sdetail/sdetail",
+        "member/member",
+        "serviceMessageList/serviceMessageList",
+        "aiIndex/aiIndex"
+      ]
+    },
+    {
+      "root": "page/home/subPackages/gift/",
+      "pages": [
+        "pages/giftList/giftList"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/customerservice/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/vitalviews/newlistfuture/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/transform/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/asyncmod/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/webcore/",
+      "pages": [
+        "commentvideo-upload/index",
+        "index",
+        "assist",
+        "cpc"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/webview/",
+      "pages": [
+        "commentvideo-upload/index",
+        "webview-0"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/pay/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/map/",
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/common/",
+      "pages": [
+        "hotel-city-selector/index",
+        "hotel-keyword/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/sug/",
+      "pages": [
+        "city-selector/index",
+        "keyword/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/sugs/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/vitalviews/newlist/",
+      "pages": [
+        "index",
+        "listmap/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/list/",
+      "pages": [
+        "index",
+        "index2"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/listmap/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/listmapv2/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/commonlist/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/detail/",
+      "pages": [
+        "index",
+        "index2"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/myhotel/",
+      "pages": [
+        "index",
+        "subpages/similarroom/index",
+        "subpages/similarHotel/index",
+        "subpages/routerplan/index",
+        "subpages/routerplan-transit/index",
+        "subpages/albumList/index",
+        "subpages/albumView/index",
+        "subpages/privateTravel/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/brand-filter/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/vitalviews/newlistmap/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/vitalviews/list/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/vitalviews/detail/",
+      "pages": [
+        "index",
+        "routerplan/index",
+        "skyline-image-viewer/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inlandnew/booking/",
+      "pages": [
+        "index",
+        "secondarypage/hbList/index",
+        "secondarypage/invo-history/index",
+        "secondarypage/add-invo/index",
+        "secondarypage/discountlist/index",
+        "secondarypage/identifyidcard/index",
+        "secondarypage/sharebooking/index",
+        "secondarypage/hbListNew/index",
+        "secondarypage/select-users/index",
+        "secondarypage/add-users/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/booking/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/booking-cart/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/inland/",
+      "pages": [
+        "detail/index",
+        "list/index",
+        "grouphotel/index",
+        "orderdetail/index",
+        "neworderdetail/index",
+        "orderdetail/orderprogress/index",
+        "orderdetail/comment/index",
+        "orderdetail/cashback/index",
+        "orderdetail/feedback/index",
+        "middlewaregeo/index",
+        "redirect/searchwidget",
+        "_devtools/index",
+        "_devtools/timezone_util_test",
+        "_devtools/change-ab",
+        "sharepage/index",
+        "orderdetail/transferpage/index",
+        "sweepcodeh5/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/promotions/",
+      "pages": [
+        "allhotelcross/index",
+        "bargain/index",
+        "hotelsale88/index",
+        "limiter/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/outland/",
+      "pages": [
+        "list/index",
+        "detail/index",
+        "orderdetail/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/feifang/",
+      "pages": [
+        "share/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sweepcode/",
+      "independent": true,
+      "pages": [
+        "sweepcode/index",
+        "authorize/index",
+        "webview/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/orderdetail/",
+      "pages": [
+        "index",
+        "subpages/instoreorder/index",
+        "subpages/orderprogress/index",
+        "subpages/orderprogresslowcode/index",
+        "subpages/comment/index",
+        "subpages/commentsucess/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/orderpages/",
+      "pages": [
+        "invoice-history/index",
+        "invioce-add/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/orderresult/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/aiassistant/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/ai/",
+      "pages": [
+        "image-preview/index",
+        "image-dress/index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/privatelist/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/interestmap/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/hotel/pages/sky/hotel-list-sse/",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "page/iflight/flightList/",
+      "pages": [
+        "pages/book1/book1",
+        "pages/roundTrip/roundTrip",
+        "pages/multiList/index",
+        "pages/odSwitch/index"
+      ]
+    },
+    {
+      "root": "page/iflight/productList/",
+      "pages": [
+        "book15/index"
+      ]
+    },
+    {
+      "root": "page/iflight/views/",
+      "pages": [
+        "book15/book15",
+        "payModule/pay/pay",
+        "webViewModule/setTimesPay/setTimesPay",
+        "webViewModule/webView/webView",
+        "areaCodeNew/areaCode",
+        "webViewModule/customization/customization",
+        "book25/book25",
+        "supplierCheckIn/index",
+        "seatReservation/index",
+        "book3/book3",
+        "friendPay/index",
+        "webViewModule/addressPoi/addressPoi",
+        "pickDrop/index"
+      ]
+    },
+    {
+      "root": "page/iflight/bookSkyline/",
+      "pages": [
+        "pages/book2/index",
+        "pages/book3/index",
+        "pages/passenger/list/index",
+        "pages/passInland/list/index",
+        "pages/book25/index"
+      ]
+    },
+    {
+      "root": "page/independent/",
+      "independent": true,
+      "pages": [
+        "index/index",
+        "webview/webview",
+        "useCarWebview/webview",
+        "chatmaterials/chatmaterials",
+        "shake/index"
+      ]
+    },
+    {
+      "root": "page/intercity/page/",
+      "pages": [
+        "intercitycar/index/index",
+        "intercitycar/orders/orders",
+        "intercitybus/book/book",
+        "intercitybus/list/list"
+      ]
+    },
+    {
+      "root": "page/intercity/pay/",
+      "pages": [
+        "paying/paying"
+      ]
+    },
+    {
+      "root": "page/live/",
+      "plugins": {},
+      "pages": [
+        "list/list",
+        "plugin_/wx2b03c6e691cd7370/pages/live-player-plugin",
+        "plugin_/wx2b03c6e691cd7370/wxlive-components/ext-player/address-preview/address-preview",
+        "plugin_/wx2b03c6e691cd7370/wxlive-components/ext-player/complaint-comment/complaint-comment",
+        "plugin_/wx2b03c6e691cd7370/wxlive-components/ext-player/complaint-room/complaint-room"
+      ]
+    },
+    {
+      "root": "page/marketing/aeView/",
+      "independent": true,
+      "pages": [
+        "rta/index"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/wisdomsky/",
+      "pages": [
+        "views/tb/book15/book15",
+        "views/tb/book2/book2",
+        "views/ff/beforePay/beforePay",
+        "views/webview/webview"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/webapp/",
+      "pages": [
+        "list/list",
+        "transfer/pages/webview/webview",
+        "transfer/pages/transferIntr/index",
+        "forceKp/forceKp",
+        "newpassenger/list/list",
+        "bookFirst/bookFirst",
+        "bookSecond/bookSecond",
+        "h5webview/h5webview",
+        "carWebview/carWebview",
+        "newpassenger/statusTip/statusTip",
+        "leadApp/leadApp",
+        "transfer/pages/webviewNew/webviewNew",
+        "grabGuarantee/grabGuarantee",
+        "grab/book/book",
+        "payNewSys/payNewSys",
+        "transferPage/index",
+        "jumpApp/jumpApp",
+        "payIntl/payIntl"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/detail/",
+      "pages": [
+        "detail"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/baodi/",
+      "pages": [
+        "grabBaodiPlan/grabBaodiPlan",
+        "grabBdpTrainList/grabBdpTrainList",
+        "paySys/paySys",
+        "rentCarPay/rentCarPay"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/subBook/",
+      "pages": [
+        "index/index"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/subGrab/",
+      "pages": [
+        "grab/book/book",
+        "grabGuarantee/grabGuarantee"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/skyline/grab/",
+      "pages": [
+        "book/book",
+        "book/trainList/trainList",
+        "confirm/confirm",
+        "monthCard/monthCard"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/skyline/guarantee/",
+      "pages": [
+        "guaranteeBook/guaranteeBook",
+        "guaranteeList/guaranteeList"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/wisdomcomponets/",
+      "pages": [
+        "index/index"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/newpassenger/",
+      "pages": [
+        "detail/detail",
+        "certDiscern/certDiscern",
+        "choosePage/choosePage",
+        "assigneedetail/assigneedetail"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/12306/",
+      "pages": [
+        "login/login",
+        "forgetpswd/forgetpswd",
+        "setNewPassword/setNewPassword"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/activity/",
+      "pages": [
+        "20180416helpGrab/index",
+        "helpGrab12306/index",
+        "coinRecords/index"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/preload/",
+      "pages": [
+        "list/list",
+        "wistrain/hhlist/hhlist"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/subtrain/",
+      "pages": [
+        "travelTogether/travelTogether",
+        "skyline/preBookTrainList/preBookTrainList",
+        "skyline/preBook/preBook"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/wisdomtravel/",
+      "pages": [
+        "book1_5/book1_5",
+        "book2/book2",
+        "book2_5/index",
+        "pay/pay",
+        "friendPay/friendPay",
+        "beforePay/beforePay",
+        "webview/webview",
+        "jumpApp/jumpApp",
+        "map/map"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/wisdomnew/pay/",
+      "pages": [
+        "beforePay/beforePay"
+      ]
+    },
+    {
+      "root": "page/mergeTrain/wisdomsub/",
+      "pages": [
+        "index/index",
+        "views/ffPassEdit/ffPassEdit",
+        "views/ffPassList/ffPassList"
+      ]
+    },
+    {
+      "root": "page/newbus/",
+      "pages": [
+        "src/pages/book1/book1",
+        "src/pages/book2/book2",
+        "src/pages/book15/book15",
+        "src/pages/webview/webview",
+        "src/pages/pay/pay",
+        "src/pages/book25/book25",
+        "src/pages/discounts/discounts",
+        "src/pages/camera/camera"
+      ]
+    },
+    {
+      "root": "page/newusecar/",
+      "pages": [
+        "webview/webview",
+        "index/index",
+        "selectTime/selectTime",
+        "selectPerson/selectPerson",
+        "selectCar/selectCar",
+        "immediateCar/immediateCar",
+        "appendPay/appendPay",
+        "sfcIndex/sfcIndex",
+        "sfcBook/sfcBook",
+        "selectAddress/index",
+        "scorepayTransfer/index",
+        "sfcShareIndex/index",
+        "carRentalPay/carRentalPay",
+        "merchantTransfer/merchantTransfer",
+        "skySelectAddress/index",
+        "carRentalFreeze/index",
+        "carRentalWebView/carRentalWebView"
+      ]
+    },
+    {
+      "root": "page/oldPage/",
+      "pages": [
+        "city/city",
+        "shipVoyageNew/shipVoyageNew"
+      ]
+    },
+    {
+      "root": "page/pubBusiness/",
+      "plugins": {},
+      "pages": [
+        "setting/setting",
+        "setting/usersafe",
+        "setting/privacysetting",
+        "views/indents/mineindent/mineindent",
+        "views/indents/projects/projects",
+        "views/webview_black/webview_black",
+        "views/giftcard/index",
+        "views/giftcard/bindnew",
+        "views/giftcard/modpassword",
+        "views/callctrippay/callctrippay",
+        "views/home/home",
+        "views/travel/travel",
+        "views/dep/dep",
+        "views/customerservice/customerservice",
+        "views/tcright/index",
+        "views/destsearch/destsearch",
+        "views/sph/sph"
+      ]
+    },
+    {
+      "root": "page/scenery/",
+      "pages": [
+        "localactivity/transfer/transfer",
+        "multiTicket/multiTicket",
+        "localactivity/list/list",
+        "localactivity/detail/detail",
+        "travelaround/index/index",
+        "checkstand/index"
+      ]
+    },
+    {
+      "root": "page/ship/",
+      "pages": [
+        "pages/list/list"
+      ]
+    },
+    {
+      "root": "page/techcenter/",
+      "pages": [
+        "sub/pages/shareAndGain/shareAndGain",
+        "sub/pages/shareGainMiddile/shareGainMiddile",
+        "sub/customerService/index/index",
+        "sub/checkout/index/index",
+        "sub/checkout/friendPay/index/index",
+        "sub/sweepCode/index",
+        "sub/checkout/index/bankCard/index",
+        "sub/checkout/index/cardPayNew/index",
+        "sub/toca/toca",
+        "sub/deepTrip-trans/index/index",
+        "sub/deepTrip-trans/chat/index",
+        "sub/deepTrip-trans/shareLand/shareLand",
+        "sub/deepTrip-trans/land/land",
+        "sub/deepTrip-trans/hotTrip/index",
+        "sub/deepTrip-trans/webview/webview",
+        "sub/deepTrip-trans/strategyDetail/strategyDetail"
+      ]
+    },
+    {
+      "root": "page/top/",
+      "pages": [
+        "pages/scenery/search/search",
+        "pages/scenery/citySelect/citySelect",
+        "pages/scenery/list/list",
+        "pages/scenery/detail/detail",
+        "pages/scenery/order/order",
+        "pages/scenery/lporder/order",
+        "pages/scenery/orderDetail/orderDetail",
+        "pages/scenery/freeOrderSelf/freeOrderSelf",
+        "pages/tickets/addCommon/addCommon",
+        "pages/tickets/commonLink/commonLink",
+        "pages/tickets/updateCommon/updateCommon",
+        "pages/webview/webview",
+        "pages/scenery/idScan/idScan",
+        "pages/scenery/adPortal/adPortal"
+      ]
+    },
+    {
+      "root": "page/train/webapp/",
+      "pages": [
+        "list/list",
+        "grabOrderDetail/grabOrderDetail",
+        "webView/webView",
+        "neworderdetail/neworderdetail",
+        "h5webview/h5webview"
+      ]
+    },
+    {
+      "root": "page/train/detail/",
+      "pages": [
+        "detail"
+      ]
+    },
+    {
+      "root": "page/train/12306/",
+      "pages": [
+        "setNewPassword/setNewPassword"
+      ]
+    },
+    {
+      "root": "page/train/preload/",
+      "pages": [
+        "list/list",
+        "detail/detail"
+      ]
+    },
+    {
+      "root": "page/train/numbersearch/",
+      "pages": [
+        "index/index"
+      ]
+    },
+    {
+      "root": "page/train/subtrain/",
+      "pages": [
+        "transfer/pages/withhold/index",
+        "transfer/pages/webviewNew/webviewNew"
+      ]
+    },
+    {
+      "root": "page/usecar/",
+      "pages": [
+        "webview/webview",
+        "index/index",
+        "selectTime/selectTime",
+        "selectPerson/selectPerson",
+        "address/address",
+        "selectCar/selectCar",
+        "immediateCar/immediateCar",
+        "sfcIndex/sfcIndex",
+        "sfcBook/sfcBook",
+        "scorepayTransfer/index"
+      ]
+    },
+    {
+      "root": "__wx__/",
+      "independent": true,
+      "pages": [
+        "functional-page",
+        "open-api-redirecting-page",
+        "choose-wifi-credential-page"
+      ]
+    }
+  ],
+  "workers": "workers/hotel/compress/"
+}

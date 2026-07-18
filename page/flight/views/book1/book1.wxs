@@ -1,0 +1,96 @@
+function getPassengerCount(e, n) {
+  var t = "";
+  if (e.an) {
+    var r = getCnBabyNum(e.cn, e.baby);
+    r ? t = e.an + "大" + getCnBabyNum(e.cn, e.baby) + "小均价" : 1 == n && (t = "成人价")
+  } else if (e.takeChildOrBaby) {
+    var r = 1 == e.takeChildOrBaby || 2 == e.takeChildOrBaby ? 1 : 2;
+    r ? t = "1大" + r + "小均价" : 1 == n && (t = "成人价")
+  };
+  return (t)
+};
+
+function showAvPriceTips(e, n, t, r, a) {
+  if (a = a || [], !a.length || !e) return (!1);;
+  var s = n.cn || n.baby;
+  return (t.passengerAB && !r.show ? !0 : !s || t.passengerAB && r.show ? !1 : !0)
+};
+
+function showHightStyle(e) {
+  var n = e && e.checks || [];
+  var t = !1;
+  return (n.forEach((function(e) {
+    2 == e.fc && 3 == e.ft && (t = !0)
+  })), t)
+};
+var getAssignPos = (function(e, n, t, r) {
+  var a = !0;
+  return (e && e.length ? e.filter((function(e) {
+    return (a = "BTOP" == n ? "B" == e.pos && 0 == e.num : "B" == n ? "B" == e.pos && 0 != e.num : e.pos == n, a && t && (a = -1 == r.indexOf(e.name)), a)
+  })) : [])
+});
+var validTabs = (function(e, n, t, r, a, s) {
+  var i = [];
+  var o = e.seq || [];
+  return (o.length > 0 && o.forEach((function(s) {
+    switch (s) {
+      case "kk":
+        n > 0 && i.push(s);
+        break;
+      case "lj":
+        (e.ljP > 0 || e.rdP > 0) && e.showNearAndRecent && i.push(s);
+        break;
+      case "kt":
+        t > 0 && i.push(s);
+        break;
+      case "hc":
+        r > 0 && i.push(s);
+        break;
+      case "hh":
+        a > 0 && i.push(s);
+    }
+  })), i)
+});
+var isShowNavBarHome = (function(e, n) {
+  var t = "1053" == e.sceneCode;
+  var r = ["wx_stu", "wx_fam", "ad", "wx_top"].indexOf(n.frompage) > -1;
+  return (t || r)
+});
+var isFirstShowNavBarHome = (function(e) {
+  var n = ["1486387558"].indexOf(e.refid) > -1;
+  return (n)
+});
+var getPassStr = (function(e, n, t) {
+  return ((parseInt(e) ? "成人" : "") + (parseInt(n) ? "+儿童" : "") + (parseInt(t) ? "+婴儿" : ""))
+});
+var getCnBabyNum = (function(e, n) {
+  return (Number)(e) + Number(n)
+});
+module.exports = ({
+  getPosB: (function(e, n, t, r, a, s) {
+    var i = getAssignPos(e, "B", n, t);
+    return (i && i.length && (i = i.filter((function(e) {
+      return (e.num == r * s + a)
+    }))), i.length > 0 ? i[(0)] : null)
+  }),
+  checkTimesFilter: (function(e) {
+    var n = !0;
+    if (e && e.filterData) {
+      var t = e.filterData.flyTimes || [];
+      n = !(t && t.length > 0)
+    };
+    return (n)
+  }),
+  parseInt: (function(e) {
+    return (parseInt(e))
+  }),
+  getAssignPos: getAssignPos,
+  validTabs: validTabs,
+  isShowNavBarHome: isShowNavBarHome,
+  isFirstShowNavBarHome: isFirstShowNavBarHome,
+  getCnBabyNum: getCnBabyNum,
+  getPassStr: getPassStr,
+  getPassengerCount: getPassengerCount,
+  showAvPriceTips: showAvPriceTips,
+  showHightStyle: showHightStyle,
+});

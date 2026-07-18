@@ -1,0 +1,53 @@
+<view class="rcm-hotel-main" wx:if="{{hotelList&&hotelList.length}}">
+    <view class="rcm-hotel-title">
+        <text>{{desc}}</text>
+        <image bindtap="bannerLink" class="rightadvert" src="{{banner.picurl}}" wx:if="{{banner.viewBanner}}"></image>
+    </view>
+    <view bindtap="hotelLink" class="rcm-hotel-card" data-index="{{index+1}}" data-item="{{item}}" wx:for="{{hotelList}}" wx:key="index">
+        <view class="card-img-container">
+            <image class="card-img-container-img" src="{{item.img}}"></image>
+            <view class="card-img-ad" wx:if="{{item.ad==='1'}}">
+                <text>广告</text>
+            </view>
+        </view>
+        <view class="card-content">
+            <view class="card-desc">
+                <view class="card-price">
+                    <text style="font-size:12px" wx:if="{{item.price}}">￥</text>
+                    <text style="font-size:15px" wx:if="{{item.price}}">{{item.price}}</text>
+                </view>
+                <view class="card-desc-left">
+                    <view class="card-title">{{item.name}}</view>
+                    <view class="card-palce">{{hotelfs.areaView(item)}}</view>
+                    <view class="card-levels">
+                        <text class="card-levels-text" wx:if="{{item.extendData.level}}">{{item.extendData.level}}</text>
+                        <text class="card-levels-text" wx:if="{{item.extendData.all}}">评论数：{{item.extendData.all}}</text>
+                        <text class="card-levels-text" wx:if="{{item.extendData.resScore&&item.extendData.resScore!='0'}}">评分：{{item.extendData.resScore}}</text>
+                    </view>
+                </view>
+                <view style="clear:both"></view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="hotelfs">
+var fn1 = (function(item) {
+  var res = "";
+  if (item.extendData.cityName) {
+    res = res + item.extendData.cityName
+  };
+  if (item.extendData.countyName) {
+    if (res != "") {
+      res = res + "-"
+    };
+    res = res + item.extendData.countyName
+  };
+  if (item.extendData.bDistrict) {
+    if (res != "") res = res + "-";;
+    res = res + item.extendData.bDistrict
+  };
+  return (res)
+});
+module.exports.areaView = fn1;
+</wxs>

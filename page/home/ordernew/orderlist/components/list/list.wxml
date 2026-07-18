@@ -1,0 +1,122 @@
+<view class="list">
+    <block wx:if="{{!noticeShow}}">
+        <view class="bannerCon {{isNewAB&&'newBannerCon'}}" style="{{headerBanner.conStyle}}" wx:if="{{headerBanner&&headerBanner.iconUrl}}">
+            <image catchtap="bannerJump" class="bannerImg {{isNewAB&&'newBannerImg'}}" data-item="{{headerBanner}}" mode="widthFix" src="{{headerBanner.iconUrl}}" style="{{headerBanner.imgStyle}}"></image>
+        </view>
+    </block>
+    <view class="loading" wx:if="{{loading}}">
+        <image class="loading_icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/cyc.png"></image>
+    </view>
+    <block wx:if="{{!loading}}">
+        <block wx:if="{{resErr||empty}}">
+            <view class="error" wx:if="{{resErr}}">
+                <image class="error_icon" src="https://file.40017.cn/tcservice/wxapp/chat/image/data_error.png"></image>
+                <text class="null_txt">暂未获取到您的订单哟~</text>
+                <text class="null_txt">请稍后再试~</text>
+            </view>
+            <view class="null" wx:else>
+                <block wx:if="{{caller==='mineIndent'||caller==='allIndent'||caller==='search'}}">
+                    <block wx:if="{{status=='0'}}">
+                        <view class="null_content">
+                            <image class="{{caller==='search'?'null_icon_center':'null_icon'}}" src="https://file.40017.cn/tcservice/wxapp/xcx/order/no_order.png"></image>
+                            <view class="consult_null_con">
+                                <text class="consult_null_txt" wx:if="{{caller==='search'}}">您还没有相关的订单</text>
+                                <text class="consult_null_txt" wx:else>暂无一年内的订单</text>
+                                <text catchtap="goConsult" class="consult_null">订单咨询</text>
+                            </view>
+                            <view class="consult_null_con" wx:if="{{caller!=='search'}}">
+                                <text catchtap="gohistory" class="his-order-btn">查看一年前的订单</text>
+                            </view>
+                        </view>
+                        <rcm-ad caller="{{caller}}" sourceType="{{1}}" status="{{status}}" wx:if="{{askOpt==false&&refreshOpt==false}}"></rcm-ad>
+                    </block>
+                    <block wx:else>
+                        <view class="null_content">
+                            <image class="null_icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/no_order.png"></image>
+                            <view class="consult_null_con">
+                                <text class="consult_null_txt">暂无{{transformNum.tabText(status)}}订单</text>
+                                <text catchtap="goConsult" class="consult_null">订单咨询</text>
+                            </view>
+                            <view class="consult_null_con">
+                                <text catchtap="goAllOrder" class="his-order-btn">查看全部订单</text>
+                            </view>
+                        </view>
+                        <rcm-ad caller="{{caller}}" sourceType="{{1}}" status="{{status}}"></rcm-ad>
+                    </block>
+                </block>
+                <block wx:if="{{caller==='projects'}}">
+                    <image class="null_three_icon" src="https://file.40017.cn/tcservice/wxapp/chat/image/indent_null.png"></image>
+                    <text class="null_txt" style="margin-bottom: 30rpx">暂无一年内的订单哟~</text>
+                    <view bindtap="goBack" class="null_btn" wx:if="{{!hidBackBtn}}">返回</view>
+                    <view class="consult_null_con">
+                        <text catchtap="goConsult" class="consult_null">订单咨询</text>
+                        <text class="consult_null" style="color:#8b939e">·</text>
+                        <text catchtap="gohistory" class="consult_null">查看一年前的订单</text>
+                    </view>
+                </block>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="card_list">
+                <block wx:for="{{indent.list}}" wx:for-index="id" wx:for-item="info" wx:key="SerialNo">
+                    <view bindtap="tapTime" class="time-box" wx:if="{{info.CardType&&info.CardType=='axis'}}">
+                        <text class="time-content" wx:if="{{!!info.Time}}">
+                            <text class="tag"></text>{{info.Time}}</text>
+                    </view>
+                    <view class="cuttingLine" style="padding-bottom: {{caller==='projects'?'20rpx':'0'}}" wx:elif="{{info.CardType=='cuttingLine'}}">
+                        <text class="cuttingtext">以下是{{transformNum.fn(pageSetting.normalMonths)}}个月前的订单哦</text>
+                    </view>
+                    <indent-card aiSwitch="{{appSwitch.aiChatRobotSwitch}}" bindcardHandle="cardHandle" bindopenSharePanel="openSharePanel" caller="{{caller}}" cancelReasonProjects="{{pageSetting.cancelReasonProjects}}" cardId="{{info.CardId}}" currentCard="{{currentCard}}" currentTime="{{currentTime}}" id="{{info.CardId}}" info="{{info}}" isLastCard="{{id===indent.list.length-1}}" position="{{id}}" wx:else></indent-card>
+                </block>
+            </view>
+            <view class="load_more" wx:if="{{allDone}}">
+                <block wx:if="{{caller==='mineIndent'&&status!=='0'}}">
+                    <view class="load_more_txt">到底啦，已展示最近一年的订单，没有更多了~</view>
+                    <view class="consult_con">
+                        <text catchtap="goConsult" class="consult_null">订单咨询</text>
+                        <text class="consult_null" style="color:#8b939e">·</text>
+                        <text catchtap="goAllOrder" class="consult_null">查看全部订单</text>
+                    </view>
+                </block>
+                <view class="load_more_txt" wx:elif="{{caller==='search'}}">
+                    <text>已经为您加载完毕</text>
+                    <text class="consult_null" style="color:#8b939e">·</text>
+                    <text catchtap="goConsult" class="consult_null">订单咨询</text>
+                </view>
+                <block wx:else>
+                    <text class="load_more_txt">已展示最近一年的订单，没有更多了~</text>
+                    <view class="consult_con">
+                        <text catchtap="goConsult" class="consult_null">订单咨询</text>
+                        <text class="consult_null" style="color:#8b939e">·</text>
+                        <text catchtap="gohistory" class="consult_null">查看一年前的订单</text>
+                    </view>
+                </block>
+                <view class="recommendList" wx:if="{{caller!=='projects'&&status==='0'}}">
+                    <rcm-ad caller="{{caller}}" showTeJiaImg="{{true}}" sourceType="{{5}}" status="{{status}}"></rcm-ad>
+                </view>
+            </view>
+            <view class="load_more_warp" style="{{caller=='mineIndent'&&status=='0'?'padding-bottom:208rpx':''}}" wx:else>
+                <image class="load_more_image" src="https://file.40017.cn/ddjapp/wxService/orderlist/load_dot.gif"></image>
+                <text>正在加载订单数据</text>
+            </view>
+        </block>
+    </block>
+</view>
+<view bindtap="toAppHbTab" class="order2app_hb {{toappicon.state===2?'order2app_hb_2':''}}" wx:if="{{isVtoappicon}}">
+    <image class="order2app_hb_img" src="https://file.40017.cn/tcservice/wxapp/xcx/order/icon/hongbao2.png"></image>
+</view>
+
+<wxs module="transformNum">
+var t = (function(n) {
+  var num = parseInt(n);
+  var arr = ["零", "一", '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+  return (arr[((nt_0 = (num), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+});
+var tabText = (function(n) {
+  var numStaus = parseInt(n);
+  var texts = ["全部订单", "待付款", "待出行", "待点评"];
+  return (texts[((nt_1 = (numStaus), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))])
+});
+module.exports.fn = t;
+module.exports.tabText = tabText;
+</wxs>

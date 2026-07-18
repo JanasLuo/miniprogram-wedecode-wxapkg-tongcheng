@@ -1,0 +1,85 @@
+.pr {
+    float: none;
+    position: relative
+}
+
+.pa {
+    position: absolute
+}
+
+.pf {
+    position: fixed
+}
+
+.df {
+    display: flex;
+    flex-direction: row
+}
+
+.dif {
+    display: inline-flex
+}
+
+.df1 {
+    flex: 1
+}
+
+.dft {
+    align-items: flex-start
+}
+
+.dfm {
+    align-items: center
+}
+
+.dfb {
+    align-items: flex-end
+}
+
+.dbe {
+    align-items: baseline
+}
+
+.dfl {
+    justify-content: flex-start
+}
+
+.dfr {
+    justify-content: flex-end
+}
+
+.dfc {
+    justify-content: center
+}
+
+.dfsb {
+    justify-content: space-between
+}
+
+.dfdc {
+    flex-direction: column
+}
+
+.dfae {
+    align-self: flex-end
+}
+
+.dfwp {
+    flex-wrap: wrap
+}
+
+.db {
+    display: block
+}
+
+.dbi {
+    display: inline-block
+}
+
+.dn {
+    display: none
+}
+
+.oh,body .oh {
+    overflow: hidden
+}

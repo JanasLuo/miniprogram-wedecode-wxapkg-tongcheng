@@ -1,0 +1,6 @@
+<view class="card-list-container" wx:if="{{aBannerList.length==4}}">
+    <image bind:tap="topJump" class="card-bg" mode="widthFix" src="{{bannerBg[0].lightImgUrl}}"></image>
+    <view class="card-list">
+        <image bind:tap="bannerJump" data-index="{{index}}" data-item="{{item}}" src="{{item.lightImgUrl}}" wx:if="{{item.lightImgUrl&&item.jumpUrl}}" wx:for="{{aBannerList}}" wx:key="index"></image>
+    </view>
+</view>

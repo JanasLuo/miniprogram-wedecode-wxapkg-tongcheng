@@ -1,0 +1,67 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.box-label {
+    display: block;
+    margin: 0 10rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.box-item {
+    color: #00c777;
+    height: 54rpx;
+    line-height: 54rpx;
+    position: relative;
+    text-align: center;
+    width: 34rpx
+}
+
+.box-item::before {
+    background: #333;
+    bottom: 0;
+    content: "";
+    height: 1px;
+    left: 50%;
+    margin-left: -10rpx;
+    position: absolute;
+    width: 20rpx
+}
+
+.box-item.box-cur::before {
+    background: #00c777
+}
+
+.box-item.box-cur::after {
+    animation: blink 1s step-start infinite;
+    content: "";
+    height: 32rpx;
+    left: 50%;
+    margin: -16rpx 0 0 -2rpx;
+    position: absolute;
+    top: 50%;
+    width: 4rpx
+}
+
+@keyframes blink {
+    0% {
+        background-color: transparent
+    }
+
+    50% {
+        background-color: #00c777
+    }
+
+    100% {
+        background-color: transparent
+    }
+}
+
+.input-main {
+    border: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    width: 0
+}

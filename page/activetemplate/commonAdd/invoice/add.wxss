@@ -1,0 +1,201 @@
+page {
+    background: #edf0f5;
+    font-family: Arial
+}
+
+.invoice-add-page {
+    height: 100%;
+    padding: 20rpx
+}
+
+.toast {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 40rpx;
+    padding: 0 15px
+}
+
+.invoice-input {
+    color: #ccc
+}
+
+.invoice-type {
+    display: -webkit-box;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px
+}
+
+.invoice-type>wx-text {
+    color: #666;
+    display: block;
+    height: 50px;
+    line-height: 50px;
+    width: 60px
+}
+
+.invoice-company {
+    white-space: nowrap
+}
+
+.company-radio {
+    height: 18px;
+    margin: 16px 40rpx 16px 0;
+    width: 18px
+}
+
+.company-radio>wx-radio {
+    color: #333;
+    font-size: 34rpx;
+    transform: scale(.9)
+}
+
+.invoice-line-horizontal {
+    border-bottom: 1px solid #dcdcdc
+}
+
+.invoice-info {
+    display: -webkit-box;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px;
+    position: relative
+}
+
+.invoice-info>wx-text {
+    color: #666;
+    display: block;
+    width: 100px
+}
+
+.invoice-info>wx-text.color1 {
+    color: #ff6255
+}
+
+.invoice-info>wx-input {
+    -webkit-box-flex: 1;
+    color: #333;
+    height: 50px;
+    line-height: 50px
+}
+
+.invoice-info>wx-input::-moz-placeholder {
+    color: #ccc
+}
+
+.image-delete {
+    height: 50px;
+    position: relative;
+    width: 30px
+}
+
+.image-delete>wx-image {
+    height: 17px;
+    position: absolute;
+    top: 16px;
+    width: 17px
+}
+
+.invoice-title-list {
+    background: #fff;
+    left: 0;
+    max-height: 360px;
+    position: absolute;
+    top: 50px;
+    z-index: 3
+}
+
+.invoice-title-item {
+    color: #333;
+    height: 45px;
+    line-height: 45px;
+    margin: auto 0 auto 15px
+}
+
+.invoice-title-item>wx-text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.invoice-info-identno {
+    display: -webkit-box;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px
+}
+
+.invoice-info-identno>wx-text {
+    color: #666;
+    display: block;
+    width: 100px
+}
+
+.invoice-info-identno>wx-input {
+    -webkit-box-flex: 1;
+    color: #333;
+    height: 50px;
+    line-height: 50px
+}
+
+.invoice-info-identno>wx-input::-moz-placeholder {
+    color: #ccc
+}
+
+.invoice-submit {
+    background: #0dd66c;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 18px;
+    height: 45px;
+    line-height: 45px;
+    text-align: center;
+    width: 100%
+}
+
+.invoice-submit-gray {
+    opacity: .5
+}
+
+.invoice-more {
+    background-color: #fff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 40rpx;
+    padding: 0 15px
+}
+
+.invoice-title-info {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.invoice-title {
+    color: #333;
+    font-size: 14px;
+    justify-content: space-between;
+    margin: 41rpx 0 40rpx 0rpx
+}
+
+.invice-content {
+    display: flex;
+    flex-direction: column
+}
+
+.icon-arrow {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/common/icon/icon-arrow-rigth.png") 50%;
+    background-size: 24rpx 24rpx;
+    height: 20rpx;
+    width: 12rpx
+}
+
+.icon-arrow-up {
+    transform: rotate(-90deg)
+}
+
+.icon-arrow-down {
+    transform: rotate(90deg)
+}

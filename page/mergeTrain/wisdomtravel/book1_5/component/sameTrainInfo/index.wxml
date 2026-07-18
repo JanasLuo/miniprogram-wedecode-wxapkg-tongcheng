@@ -1,0 +1,99 @@
+<view class="hx-grab-more" wx:if="{{tcDuomaiInfo&&tcDuomaiInfo.buyMoreSegment&&si==0}}">
+    <view class="hx-grab-pre" wx:if="{{tcDuomaiInfo.buyMoreSegment==1}}">
+        <view class="hx-more-buynum hxGrab">多买{{tcDuomaiInfo.buyMoreStep}}站</view>
+        <view class="hx-more-time pre">{{fs[sIndex].fromTime}}</view>
+        <view class="hx-more-station pre">{{tcDuomaiInfo.buyMoreStation}}站</view>
+    </view>
+    <view class="hx-more-start hx-grab">上车<view class="addTimes left" wx:if="{{tcDuomaiInfo.addDay1}}">{{date.getDateWeeK(tcDuomaiInfo.addDay1)}}</view>
+        <view class="hx-more-time">{{tcDuomaiInfo.onStationTime}}</view>
+        <view class="hx-more-station">{{tcDuomaiInfo.onStation}}站</view>
+    </view>
+    <view class="hx-more-line"></view>
+    <view class="transfer">换座<view class="addTimes center" wx:if="{{tcDuomaiInfo.addDay2}}">{{date.getDateWeeK(tcDuomaiInfo.addDay2)}}</view>
+        <view class="hx-more-time">{{fs[sIndex].toTime}}</view>
+        <view class="hx-more-station">{{tcDuomaiInfo.transferStation}}站</view>
+    </view>
+    <view class="hx-more-line"></view>
+    <view class="tiptag">
+        <view class="hx-more-end hx-grab">下车<view class="addTimes right" wx:if="{{tcDuomaiInfo.addDay3}}">{{date.getDateWeeK(tcDuomaiInfo.addDay3)}}</view>
+            <view class="hx-more-time">{{tcDuomaiInfo.offStationTime}}</view>
+            <view class="hx-more-station">{{tcDuomaiInfo.offStation}}站</view>
+        </view>
+    </view>
+    <view class="hx-more-next" wx:if="{{tcDuomaiInfo.buyMoreSegment==2}}">
+        <view class="hx-more-buynum">多买{{tcDuomaiInfo.buyMoreStep}}站</view>
+        <view class="hx-more-time back">{{fs[sIndex+1].toTime}}</view>
+        <view class="hx-more-station back">{{tcDuomaiInfo.buyMoreStation}}站</view>
+    </view>
+</view>
+<view class="traffic-wrapper{{( date.showAddDay(day1,fs[sIndex].fromDateTime)||date.showAddDay(day1,fs[sIndex+1].toDateTime) )!=false?' less-padding-top':''}}" wx:elif="{{s.routeType=='T'&&si==sIndex&&!planInfo.isT_TG}}">
+    <view class="flex across-day" wx:if="{{date.showAddDay(day1,fs[sIndex].fromDateTime)||date.showAddDay(day1,fs[sIndex+1].toDateTime)}}">
+        <view class="across-day-left">{{date.showAddDay(day1,fs[sIndex].fromDateTime)?date.getMD(fs[sIndex].fromDateTime)+' '+date.getWeek(fs[sIndex].fromDateTime):''}}</view>
+        <view class="across-day-middle"></view>
+        <view class="across-day-left tr">{{date.showAddDay(day1,fs[sIndex+1].toDateTime)?date.getMD(fs[sIndex+1].toDateTime)+' '+date.getWeek(fs[sIndex+1].toDateTime):''}}</view>
+    </view>
+    <view class="traffic-info flex">
+        <view class="station-info">
+            <view class="time">{{fs[sIndex].fromTime}}</view>
+            <view class="station">{{fs[sIndex].fromStation}}站</view>
+        </view>
+        <view class="stopover-info">
+            <view class="stopover-station-wrapper">
+                <view class="taketime" wx:if="{{fromSource==1}}">{{fs[sIndex].toTime}}{{fs[0]&&fs[1]&&fs[0].trafficNo!==fs[1].trafficNo?' 换座':''}}</view>
+                <view class="taketime" wx:if="{{fromSource==2}}">
+                    <block wx:if="{{transferType=='TT'&&fs[0].trainCode==fs[sIndex+1].trainCode}}">{{fs[sIndex].toTime}} 换座</block>
+                    <block wx:elif="{{transferType=='TT'&&fs[0]&&fs[1]&&fs[0].sameTrain&&fs[0].trafficNo!==fs[1].trafficNo}}">{{fs[sIndex].toTime}} 换座</block>
+                    <block wx:else>耗时{{date.intMToHM(date.timeDiff(fs[sIndex].fromDateTime,fs[sIndex+1].toDateTime),'ch')}}</block>
+                </view>
+                <view class="stopover-arrow"></view>
+                <view catchtap="trainStopClick" class="stopover-station-tip{{fromSource==2?' normal-text':''}}">
+                    <view class="stop-text">{{fs[sIndex+1].fromStation}}站 换座</view>
+                </view>
+                <view class="train-no-wrapper">
+                    <view bindtap="showpullInByIdCard" class="train-no" data-source="{{fromSource}}">{{fs[sIndex]&&fs[sIndex+1]&&fs[sIndex].trafficNo!==fs[sIndex+1].trafficNo?fs[sIndex].trafficNo+'·'+fs[sIndex+1].trafficNo:s.trafficNo}}</view>
+                    <view bindtap="showpullInByIdCard" class="id-card {{showpullInByIdCardFlag?'active':''}}" data-source="{{fromSource}}" wx:if="{{!(fromSource==1&&fs[sIndex]&&fs[sIndex+1]&&fs[sIndex].trafficNo!==fs[sIndex+1].trafficNo)}}"></view>
+                </view>
+            </view>
+        </view>
+        <view class="station-info tr">
+            <view class="time">{{fs[sIndex+1].toTime}}</view>
+            <view class="station">{{fs[sIndex+1].toStation}}站</view>
+        </view>
+    </view>
+    <view class="bottomText" wx:if="{{fromSource==2&&fs[sIndex]&&fs[sIndex+1]&&fs[sIndex].trafficNo!==fs[sIndex+1].trafficNo}}">列车抵达「{{fs[sIndex+1].fromStation}}站」后车次号变更为{{fs[sIndex+1].trafficNo}}，无需换车，仅需在车内换个座</view>
+    <view class="bottomText" wx:elif="{{fromSource==2}}">当前行程分两段 需在「{{fs[sIndex+1].fromStation}}站」换座</view>
+</view>
+<block wx:elif="{{si==0&&fromSource==2&&planInfo.isT_TG}}">
+    <view class="hx-tg">
+        <view class="tg-time">
+            <view class="tg-fromTime flex1">{{fs[sIndex].fromTime}}</view>
+            <view class="tg-transferTime">{{date.crossDay(fs[sIndex].fromDateTime,fs[sIndex].toDateTime)?date.getMD(fs[sIndex].toDateTime):''}}{{fs[sIndex].toTime}}</view>
+            <view class="tg-toTime flex1 txtright">{{date.crossDay(fs[sIndex].fromDateTime,fs[sIndex+1].toDateTime)?date.getMD(fs[sIndex+1].toDateTime):''}}{{fs[sIndex+1].toTime}}</view>
+        </view>
+        <view class="tg-action">
+            <view class="tg-getOn">上车</view>
+            <view class="tg-line{{tg_Type=='TG_T'?' grab-line':''}}">
+                <view class="tg-seat{{tg_Type=='TG_T'?' grab-seat':''}}">{{fs[sIndex].seating.seatName}}<text wx:if="{{tg_Type=='TG_T'}}">·抢票<text wx:if="{{fs[sIndex].stopoverSize>-1}}">{{fs[sIndex].stopoverSize+1}}站</text>
+                    </text>
+                </view>
+            </view>
+            <view class="tg-transfer">车内换座</view>
+            <view class="tg-line{{tg_Type!='TG_T'?' grab-line':''}}">
+                <view class="tg-seat{{tg_Type!='TG_T'?' grab-seat':''}}">{{fs[sIndex+1].seating.seatName}}<text wx:if="{{tg_Type!='TG_T'}}">·抢票<text wx:if="{{planInfo.secondGrabStep}}">{{planInfo.secondGrabStep}}站</text>
+                        <text wx:if="{{fs[sIndex].stopoverSize>-1}}">{{fs[sIndex].stopoverSize+1}}站</text>
+                    </text>
+                </view>
+            </view>
+            <view class="tg-getOff">下车</view>
+        </view>
+        <view class="tg-station">
+            <view class="tg-fromStation flex1">{{fs[sIndex].fromStation}}</view>
+            <view class="tg-transferStation">{{fs[sIndex].toStation}}</view>
+            <view class="tg-toStation flex1 txtright">{{fs[sIndex+1].toStation}}</view>
+        </view>
+    </view>
+    <view class="tg-btm">当前订单{{tg_Type=='TG_T'?'第1程':'第2程'}}为抢票，若抢票成功，在{{fs[0].toStation}}站换个座位；若抢票失败，上车后找列车员协商补票</view>
+</block>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/sameTrainInfo/index.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

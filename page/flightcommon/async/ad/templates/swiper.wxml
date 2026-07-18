@@ -1,0 +1,13 @@
+<template name="swiper">
+    <view wx:if="{{adItems.length===1&&adItems[0].type==='WX'}}">
+        <ad unitId="{{adItems[0].wxAdCode}}"></ad>
+    </view>
+    <swiper autoplay="{{true}}" circular="{{true}}" duration="{{500}}" id="ad-swiper" indicatorColor="{{adItems[0].DOTS_COLOR}}" indicatorDots="{{adItems.length>1}}" interval="{{3000}}" style="height: {{imgMaxHeight.text}}" wx:else>
+        <swiper-item wx:for="{{adItems}}" wx:key="index">
+            <ad unitId="{{item.wxAdCode}}" wx:if="{{item.type==='WX'}}"></ad>
+            <button catch:tap="onAction" data-actions="{{item._actions}}" data-index="{{index}}" data-share-info="{{item._shareInfo}}" hoverClass="none" openType="{{item._buttonType}}" wx:else>
+                <image bind:load="imageLoad" class="ad-swiper-image" data-actions="{{item._actions}}" data-index="{{index}}" mode="widthFix" src="{{item.IMG}}"></image>
+            </button>
+        </swiper-item>
+    </swiper>
+</template>

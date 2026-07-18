@@ -1,0 +1,42 @@
+var replaceYh = (function(e, r) {
+  return (e && r ? e.replace("已优惠", "可优惠约") : e)
+});
+var isAirChangeFreeRefund = (function(e, r) {
+  return (e = e || ({}), e.trueUnionFlightFlag ? !0 : e.trueUnionFlightFlag || 2 != r || 2 != e.saleModel ? !e.trueUnionFlightFlag && e.packageSalePrice ? !0 : !1 : !0)
+});
+var showAirChangeFreeTag = (function(e, r, a) {
+  return (e ? isAirChangeFreeRefund(r, a) : !1)
+});
+var isAirChangeSelfPay = (function(e) {
+  return (e = e || ({}), !e.trueUnionFlightFlag && !e.packageSalePrice)
+});
+var needReCheckIn = (function(e, r) {
+  return (e = e || ({}), r = r || ({}), !e.partHasCheckService && r.partHasCheckService && !r.hasCheckService)
+});
+var needReLuggage = (function(e, r) {
+  return (e = e || ({}), r = r || ({}), !e.partHasLuggageService && r.partHasLuggageService && !r.hasLuggageService)
+});
+var showAirWarnTag = (function(e, r) {
+  return (e = e || ({}), r = r || ({}), isAirChangeSelfPay(e) ? !0 : !e.partHasCheckService && r.hasCheckService ? !0 : !e.partHasLuggageService && r.hasLuggageService ? !0 : !1)
+});
+var showAirWarnDivider = (function(e, r) {
+  return (isAirChangeSelfPay(e) && (needReCheckIn(e, r) || needReLuggage(e, r)))
+});
+var getReLuggagePrefix = (function(e, r) {
+  return (needReCheckIn(e, r) ? "，" : "需")
+});
+var showAirWarnFallback = (function(e, r) {
+  return (!isAirChangeSelfPay(e) && !needReCheckIn(e, r) && !needReLuggage(e, r))
+});
+module.exports = ({
+  replaceYh: replaceYh,
+  isAirChangeFreeRefund: isAirChangeFreeRefund,
+  showAirChangeFreeTag: showAirChangeFreeTag,
+  isAirChangeSelfPay: isAirChangeSelfPay,
+  needReCheckIn: needReCheckIn,
+  needReLuggage: needReLuggage,
+  showAirWarnTag: showAirWarnTag,
+  showAirWarnDivider: showAirWarnDivider,
+  getReLuggagePrefix: getReLuggagePrefix,
+  showAirWarnFallback: showAirWarnFallback,
+});

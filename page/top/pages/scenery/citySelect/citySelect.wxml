@@ -1,0 +1,17 @@
+<networkError bind:refresh="initPageFetch" navBarHeight="{{navBarHeight}}" requestStatus="{{requestStatus}}" statusBarHeight="{{statusBarHeight}}" wx:if="{{requestStatus!==ApiRequestStatus.DEFAULT}}"></networkError>
+<view class="city-body" wx:else>
+    <header-navbar bind:trackBackClick="trackBackClick" isDarkBtn="{{true}}" path="page/top/pages/scenery/citySelect/citySelect" title="城市选择"></header-navbar>
+    <view class="search" style="margin-top: {{statusBarHeight+navBarHeight}}px">
+        <view class="search-main flex flex-col">
+            <search-header class="search-header"></search-header>
+            <search-suggest bind:useCitySug="useCitySug" cityId="{{cityId}}" cityName="{{cityName}}" citySelectFrom="{{fromPage}}" class="search-suggest" keyword="{{keyword}}" offsetTop="{{searchHeaderHeight}}" wx:if="{{searchHeaderHeight}}"></search-suggest>
+        </view>
+    </view>
+    <view class="city-select-main {{keyword&&'invisible'}}" style="height: calc(100vh - {{statusBarHeight+navBarHeight}}px)">
+        <city-tabs bind:change="changeCountryTab" cityId="{{cityId}}" locationCity="{{locationCity}}" tabIndex="{{tabIndex}}" tabs="{{tabs}}"></city-tabs>
+        <view class="flex-start" style="height: calc(100% - 90rpx)">
+            <city-select-sidebar bind:setSideBarIndex="setSideBarIndex" class="select-sidebar" isScrolling="{{isScrolling}}" sideBarId="{{sideBarId}}" sideBarList="{{sideBarList}}" sidebarScrollTop="{{sidebarScrollTop}}"></city-select-sidebar>
+            <city-select-resource bind:refreshLocation="refreshLocation" bind:selectCity="selectCity" cityId="{{cityId}}" class="select-resource flex-1" locationCity="{{locationCity}}" regionCitiesData="{{regionCitiesData}}" resourceIntoView="{{resourceIntoView}}" resourceScrollTop="{{resourceScrollTop}}" sideBarId="{{sideBarId}}" tabIndex="{{tabIndex}}" tabs="{{tabs}}"></city-select-resource>
+        </view>
+    </view>
+</view>

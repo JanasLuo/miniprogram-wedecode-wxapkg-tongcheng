@@ -1,0 +1,8 @@
+<eventTrack trackData="{{[100616,notice]}}">
+    <view bindtap="openNoticePop" class="tip-container" data-track="{{notice}}" mark:trackId="100617">
+        <mpImage myClass="notice-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/notice_icon.png"></mpImage>
+        <view class="notice-text">{{notice}}</view>
+        <mpImage myClass="arrow-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/notice_arrow.png"></mpImage>
+    </view>
+</eventTrack>
+<textPop bind:close="closeNoticePop" textPopObj="{{textPopObj}}" wx:if="{{noticePopVisible}}"></textPop>

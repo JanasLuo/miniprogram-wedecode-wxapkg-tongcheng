@@ -1,0 +1,5 @@
+<root-portal>
+    <view class="loading-circle">
+        <view class="loading-spinner"></view>
+    </view>
+</root-portal>

@@ -1,0 +1,13 @@
+<view class="tabs_flow">
+    <view class="tabs tabsBar {{isFixed?'fixed':''}}" id="tabs-bar" style="top: {{isFixed?offsetTop+'px':'unset'}}">
+        <view class="tab-list color-3">
+            <view catchtap="switchTab" class="tab-item tab-item_{{index}} {{item.t==activeTrainTab?'tab-check':''}}" data-index="{{index}}" data-type="{{item.t}}" wx:if="{{item.p}}" wx:for="{{trainTabList}}" wx:key="index">
+                <view class="name">{{item.n}}</view>
+                <view class="price">¥{{item.p}}起</view>
+            </view>
+        </view>
+        <view class="item-bg {{isFixed?'fixed':''}}" style="left:{{wxs.getL(trainTabList.length,cIndex)}}rpx;width:{{wxs.getW(trainTabList.length,cIndex)}}rpx"></view>
+    </view>
+</view>
+
+<wxs module="wxs" src="../../../page/flight/views/book1/component/trainTabs/index.wxs"/>

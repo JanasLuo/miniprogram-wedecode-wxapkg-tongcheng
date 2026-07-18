@@ -1,0 +1,185 @@
+.flex {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center
+}
+
+.top_search {
+    background: #45cd6d;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    padding: 0 16rpx;
+    width: 100%
+}
+
+.searchTop {
+    flex: 1
+}
+
+.mg30 {
+    margin-right: 30rpx
+}
+
+.searchBox {
+    background: #fff;
+    border-radius: 60rpx;
+    color: #666;
+    font-size: 28rpx;
+    height: 60rpx;
+    padding: 0 20rpx;
+    position: relative;
+    text-align: center;
+    width: 95.2vw
+}
+
+.wdweb {
+    transition: width .3s ease
+}
+
+.wd1 {
+    width: 80%
+}
+
+.searchTop .text {
+    flex: 1;
+    height: 60rpx
+}
+
+.search-top-placeholder {
+    margin-left: 16rpx;
+    max-width: 630rpx
+}
+
+.search-top-placeholder1 {
+    max-width: 350rpx
+}
+
+.t-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.search-top-icon {
+    background-image: url("https://file.40017.cn/touchweixinqq/wxapp/img/home/icon_search.png");
+    background-size: 100% 100%;
+    flex: none;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.swiper {
+    border-radius: 14rpx;
+    height: 60rpx;
+    margin: auto;
+    overflow: hidden;
+    position: relative
+}
+
+.swiper_tip_cover {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1
+}
+
+.search-ai {
+    position: relative;
+    right: 0;
+    top: 0;
+    transition: all .3s;
+    z-index: 10
+}
+
+.search-ai1 {
+    color: #fff;
+    flex-direction: column;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    height: 32px;
+    line-height: 1;
+    margin-left: 6rpx;
+    text-align: center;
+    white-space: nowrap;
+    width: 40px
+}
+
+.search-ai1 .ai_img {
+    display: block;
+    height: 19px;
+    margin-bottom: 2rpx;
+    margin-right: 4rpx;
+    width: 19px
+}
+
+.search-ai2 {
+    background: url(https://file.40017.cn/xcxpub/xcx/home/search/search_ai_small.png) no-repeat;
+    background-size: 100% 100%;
+    height: 22px;
+    right: 16rpx;
+    width: 22px
+}
+
+.search-aiopacity {
+    opacity: 0
+}
+
+.mark_red {
+    background: #ff3600;
+    border-radius: 50%;
+    height: 12rpx;
+    left: 50%;
+    margin-left: 20rpx;
+    width: 12rpx
+}
+
+.mark_img,.mark_red {
+    position: absolute;
+    top: 1px
+}
+
+.mark_img {
+    height: 29rpx;
+    left: 62%;
+    width: 54rpx
+}
+
+.search-btn {
+    background: linear-gradient(-90deg,#dbfce6,#ecfef2);
+    border-radius: 24rpx;
+    color: #0f9536;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 48rpx;
+    line-height: 48rpx;
+    position: absolute;
+    right: 8rpx;
+    text-align: center;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 108rpx;
+    z-index: 10
+}
+
+.search-fadeIn {
+    animation: fadeIn .3s linear both
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0
+    }
+
+    100% {
+        opacity: 1
+    }
+}
+
+.new_home_2025 .top_search {
+    background: #45cc6d
+}

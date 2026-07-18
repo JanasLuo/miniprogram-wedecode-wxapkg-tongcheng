@@ -1,0 +1,7 @@
+<template name="search_suggest_category">
+    <view class="search-suggest-category">
+        <view catch:tap="categoryItemClick" class="category-item flex-center" data-index="{{index}}" data-resource="{{resource}}" wx:for="{{resource.hotDestLabels}}" wx:for-item="tag" wx:key="index">
+            <text class="ellipsis">{{tag}}</text>
+        </view>
+    </view>
+</template>

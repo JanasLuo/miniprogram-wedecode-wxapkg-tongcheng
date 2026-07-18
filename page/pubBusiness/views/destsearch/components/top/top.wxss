@@ -1,0 +1,150 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.top-wrap {
+    background: #fff
+}
+
+.tailor-tip {
+    align-items: center;
+    background-color: #fff9f2;
+    border-radius: 16rpx;
+    display: flex;
+    justify-content: center;
+    margin: 0 24rpx 16rpx;
+    padding: 8rpx 16rpx
+}
+
+.tailor-tip-txt {
+    color: #bb7848;
+    font-size: 24rpx;
+    margin: 0 16rpx
+}
+
+.tip-left-icon {
+    height: 32rpx;
+    min-width: 32rpx;
+    width: 32rpx
+}
+
+.tip-right-icon {
+    height: 24rpx;
+    min-width: 24rpx;
+    width: 24rpx
+}
+
+.history-v {
+    background-color: #fff;
+    border-bottom: 2rpx solid #f6f8fc;
+    box-sizing: border-box;
+    padding: 0 0rpx 16rpx 24rpx;
+    width: 100%
+}
+
+.history-t {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding-right: 24rpx
+}
+
+.history-t-p1 {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 400
+}
+
+.history-t .img {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.history-list {
+    margin-top: 20rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.history-item {
+    background: #f5f5f5;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #666;
+    display: inline-block;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 48rpx;
+    line-height: 48rpx;
+    margin-right: 16rpx;
+    padding: 0rpx 16rpx;
+    text-align: center
+}
+
+.private-top {
+    background: linear-gradient(270deg,#e9e6fc,#f1f0ff),linear-gradient(270deg,#f0f0fd,#fff);
+    height: 72rpx;
+    padding: 0 24rpx
+}
+
+.private-top.joined .go-btn {
+    color: #6554e0
+}
+
+.private-top.joined .go-btn .arrow-icon {
+    filter: none
+}
+
+.private-top .nickname {
+    color: #6554e0;
+    margin: 0 4rpx
+}
+
+.private-top .avatar {
+    border-radius: 50%;
+    height: 56rpx;
+    margin-right: 16rpx;
+    width: 56rpx
+}
+
+.private-top .arrow-icon {
+    filter: brightness(0) saturate(100%);
+    height: 16rpx;
+    margin-left: 6rpx;
+    width: 10rpx
+}
+
+.tailor-wrap {
+    background: linear-gradient(270deg,#e5fdef,#e8fdf1cc);
+    color: #222;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 72rpx;
+    overflow: hidden;
+    padding: 0 24rpx;
+    position: relative
+}
+
+.tailor-wrap::before {
+    background: linear-gradient(45.3deg,rgba(63,224,156,.05),rgba(6,197,132,.3));
+    border-radius: 50%;
+    content: "";
+    height: 86rpx;
+    opacity: .8;
+    position: absolute;
+    right: 142rpx;
+    top: -62rpx;
+    width: 86rpx
+}
+
+.avatar {
+    border-radius: 50%;
+    height: 56rpx;
+    margin-right: 16rpx;
+    width: 56rpx
+}
+
+.arrow-icon {
+    filter: brightness(0) saturate(100%);
+    height: 16rpx;
+    margin-left: 10rpx;
+    width: 10rpx
+}

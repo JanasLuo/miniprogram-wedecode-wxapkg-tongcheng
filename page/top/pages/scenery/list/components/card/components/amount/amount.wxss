@@ -1,0 +1,105 @@
+@import "../../../../../../../page/top/styles/font.wxss";
+
+.amount-container {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+.amount-box-title {
+    color: #444;
+    font-size: 25rpx;
+    line-height: 1;
+    margin-bottom: 3rpx
+}
+
+.amount-box-small,.amount-point-box {
+    display: flex;
+    justify-content: flex-end
+}
+
+.amount-point-box {
+    align-items: baseline;
+    color: #f30;
+    width: fit-content
+}
+
+.amount-point-prefix {
+    color: #444;
+    font-size: 22rpx;
+    line-height: 1;
+    margin-right: 1rpx
+}
+
+.amount-point-line-price {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    margin-right: 4rpx;
+    text-decoration: line-through
+}
+
+.amount-point-price-box {
+    align-items: baseline;
+    bottom: -2rpx;
+    display: flex;
+    position: relative
+}
+
+.amount-point-price-label {
+    font-size: 24rpx;
+    line-height: 20rpx
+}
+
+.amount-point-price-big {
+    font-size: 40rpx;
+    line-height: 30rpx;
+    transform: translateY(0rpx)
+}
+
+.amount-point-price-small {
+    font-size: 28rpx;
+    line-height: 1rpx
+}
+
+.amount-point-price-qi {
+    font-size: 22rpx;
+    line-height: 1
+}
+
+.red-package-container {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.2));
+    border-radius: 4rpx;
+    border-bottom-right-radius: 10rpx;
+    color: #f30;
+    display: flex;
+    height: 34rpx;
+    margin-top: 4rpx
+}
+
+.separator {
+    background-color: rgba(255,81,46,.3);
+    width: 1rpx
+}
+
+.separator.short {
+    height: 18rpx
+}
+
+.separator:not(.short) {
+    height: 100%
+}
+
+.changyou-img {
+    height: 20rpx;
+    margin: 0 8rpx;
+    width: 60rpx
+}
+
+.red-package-text {
+    font-size: 22rpx;
+    margin-top: 1rpx;
+    padding: 0 8rpx;
+    white-space: nowrap
+}

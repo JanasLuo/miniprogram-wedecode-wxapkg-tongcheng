@@ -1,0 +1,134 @@
+@import "../../../../page/home/subPackages/mall/components/cashback/com.wxss";
+
+.hb_box {
+    height: 340rpx;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    width: 600rpx;
+    z-index: 1
+}
+
+.progress_bar {
+    background: #f0d1ad;
+    width: 100%
+}
+
+.progress_bar,.progress_bar_red {
+    border-radius: 5rpx;
+    height: 10rpx;
+    left: 0;
+    position: absolute;
+    top: 260rpx;
+    transform: translateY(-50%)
+}
+
+.progress_bar_red {
+    background: #ff220a;
+    width: 200rpx
+}
+
+.hb_ul_box {
+    height: 400rpx;
+    overflow: hidden;
+    position: relative;
+    width: 600rpx;
+    z-index: 5
+}
+
+.hb_ul_content {
+    display: flex;
+    transform: translate3d(0,0,0);
+    transition: .3s
+}
+
+.hb_li {
+    flex: none;
+    height: 260rpx;
+    width: 200rpx
+}
+
+.hb_img_box {
+    bottom: 30rpx;
+    height: 170rpx;
+    left: 50%;
+    position: absolute;
+    transform: translate3d(-50%,0,0);
+    transition: .2s;
+    width: 150rpx
+}
+
+.hb_img_box_big {
+    transform: translate3d(-50%,0,0) scale(1.2);
+    transform-origin: center bottom
+}
+
+.hb_img {
+    display: block;
+    height: 100%;
+    width: 100%
+}
+
+.hb_img_2 {
+    opacity: .6
+}
+
+.money {
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    left: 0;
+    line-height: 1;
+    text-align: center;
+    top: 30%;
+    width: 100%
+}
+
+.hb_state,.money {
+    position: absolute
+}
+
+.hb_state {
+    right: -30rpx;
+    top: -30rpx;
+    width: 100rpx
+}
+
+.money_1,.money_2 {
+    font-size: 70rpx;
+    top: 15%
+}
+
+.money_3 {
+    font-size: 48rpx;
+    top: 26%
+}
+
+.money_4 {
+    font-size: 42rpx;
+    top: 26%
+}
+
+.money_yuan {
+    font-size: 22rpx
+}
+
+.hb_li_icon {
+    bottom: 0;
+    height: 36rpx;
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%,50%);
+    width: 36rpx
+}
+
+.hb_li_text {
+    bottom: -50rpx;
+    color: #de7000;
+    font-size: 20rpx;
+    left: 0;
+    line-height: 28rpx;
+    position: absolute;
+    right: 0;
+    text-align: center
+}

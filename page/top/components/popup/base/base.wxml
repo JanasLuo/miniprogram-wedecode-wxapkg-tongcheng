@@ -1,0 +1,19 @@
+<page-container bind:afterleave="afterleave" bind:close="close" bind:closeAndUnmount="closeAndUnmount" destroyOnClose="{{destroyOnClose}}" disableRoot="{{disableRoot}}" visible="{{visible}}">
+    <view class="container" hidden="{{!delayVisible}}" style="min-height: {{minHeight}};max-height: {{maxHeight}};height: {{heightFull?maxHeight:height}};{{containerStyle}}" wx:if="{{destroyOnClose?delayVisible:true}}">
+        <image bind:tap="close" class="icon" data-close-type="icon" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png" wx:if="{{closeIcon}}"></image>
+        <view class="shrink-0 {{titleSlot?'':'title'}} {{titleBorder?'title-border':''}}" wx:if="{{title||titleSlot}}">
+            <slot name="title" wx:if="{{titleSlot}}"></slot>
+            <text wx:else>{{title}}</text>
+        </view>
+        <view class="content {{!footerSlot&&!scrollAuto?safeAreaClass:''}}" id="content" style="{{contentStyle}}">
+            <scroll-view scrollY bind:scroll="scroll" bounces="{{bounces}}" enhanced="{{enhanced}}" scrollTop="{{scrollTop?scrollTop:undefined}}" showScrollbar="{{showScrollbar}}" style="height: {{contentHeight?contentHeight+'px':'auto'}}" wx:if="{{scrollAuto}}">
+                <slot></slot>
+                <view class="{{safeAreaClass}}" wx:if="{{!footerSlot}}"></view>
+            </scroll-view>
+            <slot wx:else></slot>
+        </view>
+        <view class="shrink-0 {{safeAreaClass}}" wx:if="{{footerSlot}}">
+            <slot name="footer"></slot>
+        </view>
+    </view>
+</page-container>

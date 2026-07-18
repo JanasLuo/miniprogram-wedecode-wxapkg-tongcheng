@@ -1,0 +1,135 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/font.wxss";
+
+.policy-item {
+    margin: 0 30rpx;
+    padding-bottom: 24rpx
+}
+
+.policy-item.pt {
+    padding-top: 30rpx
+}
+
+.policy-item.bt {
+    border-top: 1rpx solid #f0f0f0
+}
+
+.policy-name {
+    color: #111;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-right: 30rpx
+}
+
+.policy-name.mr {
+    margin-right: 20rpx
+}
+
+.policy-price {
+    color: #f30;
+    font-size: 25rpx;
+    font-weight: 500;
+    line-height: 34rpx;
+    margin-right: 16rpx
+}
+
+.fz-28 {
+    font-size: 28rpx
+}
+
+.fz-38 {
+    font-size: 38rpx
+}
+
+.mt-15 {
+    margin-top: 15rpx
+}
+
+.num-icon,.num-icon wx-image {
+    height: 46rpx;
+    width: 46rpx
+}
+
+.input-view {
+    margin: 0 8rpx;
+    position: relative;
+    width: 60rpx
+}
+
+.num-input {
+    color: #222;
+    font-size: 32rpx;
+    text-align: center;
+    width: 60rpx
+}
+
+.input-view .input-bg {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2
+}
+
+.policy-disabled {
+    color: #999;
+    font-size: 30rpx
+}
+
+.policy-labels {
+    color: #666;
+    flex-wrap: wrap;
+    font-size: 26rpx
+}
+
+.policy-line {
+    background: #b2b2b2;
+    display: inline-block;
+    height: 20rpx;
+    margin: 0 10rpx;
+    width: 2rpx
+}
+
+.arrow-left {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.policy-stock {
+    color: #f30;
+    font-size: 26rpx;
+    margin-left: 20rpx
+}
+
+.policy-limit {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 8rpx
+}
+
+.icon-limit {
+    height: 22rpx;
+    margin-right: 8rpx;
+    position: relative;
+    top: 3rpx;
+    width: 22rpx
+}
+
+.policy-countdown {
+    background: linear-gradient(90deg,rgba(255,236,226,.02),rgba(255,236,226,.738) 33%,rgba(255,236,226,0));
+    color: #ff6b22;
+    font-size: 24rpx;
+    margin-top: 8rpx;
+    padding: 4rpx 0;
+    width: 450rpx
+}
+
+.icon-time {
+    height: 28rpx;
+    margin-right: 6rpx;
+    position: relative;
+    top: 5rpx;
+    width: 28rpx
+}

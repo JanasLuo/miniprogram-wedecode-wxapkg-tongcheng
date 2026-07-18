@@ -1,0 +1,19 @@
+<view class="tab" wx:if="{{tabInfoList.length>2}}">
+    <view class="tab-main {{tabInfoList.length>3?'flex-center-start tab-main-more':'tab-main-less'}} {{isSticky?'tab-main-stick':'tab-main-top'}}">
+        <view bind:tap="handleChangeTab" class="tab-item flex-1 {{tabInfoList.length>3?'tab-item-more':'tab-item-less'}} tab-item-{{tab.tabId}}" data-tab-id="{{tab.tabId}}" data-track="{{({tabName:tab.tabName})}}" mark:trackId="100594" wx:for="{{tabInfoList}}" wx:for-item="tab" wx:key="index">
+            <eventTrack trackData="{{[ 100593,{tabName:tab.tabName} ]}}">
+                <template is="tab-item" data="{{title:tab.tabName,subtitle:tab.tabSubName,selected:tab.tabId===activeTab,isSticky:isSticky}}"></template>
+            </eventTrack>
+        </view>
+        <view class="tab-pointer {{isSticky&&'stick'}} {{enableTransition?'enable-transition':'disable-transition'}}" style="width: {{tabItemWidth}}; transform: {{tabItemTransform}}" wx:if="{{tabItemWidth}}">
+            <view class="tab-pointer-stick" wx:if="{{!isSticky}}"></view>
+            <view class="tab-pointer-line" wx:else></view>
+        </view>
+    </view>
+</view>
+<template name="tab-item">
+    <view class="tab-content {{selected&&!isSticky?'selected':'default'}}">
+        <view class="tab-content-title ellipsis {{selected?'selected':'default'}}">{{title}}</view>
+        <view class="tab-content-subtitle ellipsis {{selected?'selected':'default'}} {{isSticky&&'hidden'}}" wx:if="{{subtitle}}">{{subtitle}}</view>
+    </view>
+</template>

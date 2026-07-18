@@ -1,0 +1,38 @@
+<view class="main">
+    <view class="search-header">
+        <view class="search-input">
+            <text class="iconfont icon-search"></text>
+            <input alwaysEmbed="{{true}}" bindconfirm="inputConfirm" bindfocus="onSearchfocus" bindinput="input" class="text-input" confirmType="search" focus="{{focus}}" maxlength="50" placeholder="搜索您一年内的订单" type="text" value="{{words}}"></input>
+            <text catch:tap="onSclear" class="iconfont icon-close" wx:if="{{words}}"></text>
+        </view>
+        <view class="search-action">
+            <text catch:tap="onSearchTap" class="search-btn">搜索</text>
+            <view catch:tap="onOpenFilter" class="filter-btn" wx:if="{{!closeFilter}}">
+                <image class="btn-icon" src="{{useFilter?filterIconSelected:filterIcon}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="sbody">
+        <view class="s-his-area" wx:if="{{viewHis&&hisArr&&hisArr.length}}">
+            <view class="s-his-up">
+                <view class="s-his-h">
+                    <view class="s-his-h-l">搜索历史</view>
+                    <text bindtap="onclearHis" class="s-his-h-r"></text>
+                </view>
+            </view>
+            <view class="s-his-down">
+                <view bindtap="hisBtnTab" class="s-his-btn" data-item="{{item}}" wx:for="{{hisArr}}">{{item}}</view>
+            </view>
+        </view>
+        <indent-list bind:listenFilterBox="listenFilterBox" caller="search" cancelReasonProjects="{{pageSetting.cancelReasonProjects}}" class="listnode" fromPage="{{fromPage}}" historyUrl="{{historyUrl}}" isSingle="{{isSingle}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" queryString="{{queryString}}" refPlat="{{refPlat}}" status="0" wx:if="{{!viewHis}}"></indent-list>
+        <block wx:else>
+            <view>
+                <changgou caller="search" sourceType="{{6}}"></changgou>
+            </view>
+            <view style="z-index: 10" wx:if="{{isViewRcm}}">
+                <rcm-ad caller="search" sourceType="{{6}}"></rcm-ad>
+            </view>
+        </block>
+    </view>
+</view>
+<filter-box bind:close="closeFilter" bind:confirm="handleConfirm" disabled="{{disabled}}" show="{{filterToggle}}"></filter-box>

@@ -1,0 +1,32 @@
+<popupBase closeIcon safeArea titleBorder bind:close="closePop" title="价格/星级" visible="{{true}}">
+    <view class="container">
+        <view class="filter">
+            <view class="priceTitle">
+                <text class="moduleTitle">价格</text>
+                <text class="moduleTitle greenTitle">{{showPriceText}}</text>
+            </view>
+            <view class="sliderBox">
+                <view class="blockView"></view>
+                <view class="slider">
+                    <doubleSlider bind:change="onSliderChange" bind:changeend="onSliderChange" max="{{max}}" maxValue="{{maxValue}}" min="{{min}}" minValue="{{minValue}}" step="{{50}}"></doubleSlider>
+                </view>
+            </view>
+            <block wx:if="{{starsInfo&&starsInfo.length}}">
+                <view class="starTitle">
+                    <text class="moduleTitle">星级</text>
+                </view>
+                <view class="starList">
+                    <view catchtap="selectedStar" class="starItem {{starItem.isSelected?'selected':'default'}}" data-index="{{index}}" wx:for="{{starsInfo}}" wx:for-item="starItem" wx:key="index">
+                        <view class="starItemTitle {{starItem.isSelected?'selectedText':''}}">{{starItem.title}}</view>
+                        <view class="starSubTitle {{starItem.isSelected?'selectedText':''}}">{{starItem.subTitle}}</view>
+                        <mpImage myClass="selectedIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/tag-selected@2x.png" wx:if="{{starItem.isSelected}}"></mpImage>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="footerBox">
+            <view catchtap="resetData" class="reset">重置</view>
+            <view catchtap="toView" class="view">查看</view>
+        </view>
+    </view>
+</popupBase>

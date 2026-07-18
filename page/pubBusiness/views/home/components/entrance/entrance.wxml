@@ -1,0 +1,14 @@
+<view class="entrance-wrap" wx:if="{{entranceList.length}}">
+    <view catchtap="onClick" class="entrance-item" data-index="{{index}}" data-item="{{item}}" wx:for="{{entranceList}}" wx:key="activityName">
+        <view class="icon-wrap">
+            <image class="icon" mode="aspectFit" src="{{item.icon}}"></image>
+            <view class="tip {{item.brief==='1'&&'tip-1'}}" wx:if="{{item.brief}}">
+                <view class="tip-box">
+                    <view class="tip-text">{{item.brief}}</view>
+                    <image class="tip-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1HRGq6M4I2Q.png" wx:if="{{item.brief!=='1'}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="name">{{item.activityName}}</view>
+    </view>
+</view>

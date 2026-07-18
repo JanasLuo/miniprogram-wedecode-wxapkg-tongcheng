@@ -1,0 +1,26 @@
+<view class="{{shelfETicketSeat.routeIndex===1||shelfETicketSeatShowLength==1?'route-container':'route-container1'}}">
+    <view class="route-title-container">
+        <view class="route-title-info">
+            <view wx:if="{{!hideRoute}}">第{{shelfETicketSeat.routeIndex}}程</view>
+            <view class="marL8">{{shelfETicketSeat.seating.seatName}}</view>
+            <view class="title-tag {{shelfETicketSeat.seating.berthSelectable?'title-tag-free':''}}" wx:if="{{recommendPoint}}">{{recommendPoint}}</view>
+        </view>
+        <view class="route-nb">已选 <span class="active-nb">{{choosedNum}}</span>/{{total}}</view>
+    </view>
+    <view class="pu-item-container">
+        <view class="pu-item" wx:if="{{item.shelfCode!=='HX-WECHAT-CX-HX-DDTX-P8'&&item.shelfCode!=='HX-WECHAT-CX-HX-DDTX-P20'}}" wx:for="{{shelfETicketSeat.shelfInfo}}" wx:for-index="key" wx:key="key">
+            <view class="seat-class">
+                <view class="seat-title">{{item.productName}}</view>
+                <view class="seat-price" hidden="{{shelfETicketSeat.seating.berthSelectable||item.salePrice==0}}">¥<text class="font-bold">{{item.salePrice}}</text>/{{item.unit}}</view>
+            </view>
+            <view class="seat-nb-content">
+                <view class="seat-nb-container">
+                    <hxIcon bind:tap="sub" class="{{item.num?'seat-active':'seat-grey'}}" extendStyle="font-size: 20rpx !important" id="{{key}}" name="reduce"></hxIcon>
+                    <view class="seat-number">{{item.num||0}}</view>
+                    <hxIcon bind:tap="add" class="{{canAdd?'seat-active':'seat-grey'}}" extendStyle="font-size: 20rpx !important" id="{{key}}" name="plus1"></hxIcon>
+                </view>
+            </view>
+        </view>
+    </view>
+    <mzTips acceptOtherSeat="{{acceptOtherSeat}}" allFree="{{freeXp}}" bind:acceptOtherSeat="handleAcceptOtherSeat" hideCheck="{{hideRoute}}" isFree="{{isFree}}" mzTipsList="{{mzTipsArr}}" wx:if="{{showMZ&&showMZTips}}"></mzTips>
+</view>

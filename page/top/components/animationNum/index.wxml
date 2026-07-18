@@ -1,0 +1,8 @@
+<view class="price-container">
+    <view class="pre">¥</view>
+    <view class="scroll-wrapper">
+        <view class="price-list {{animationClass}}" style="transform: translateY({{currentOffset}}rpx);--translate-offset: {{translateOffset}}rpx;--animation-duration: {{duration}}ms">
+            <view class="font-tc-currency" wx:for="{{pList}}" wx:key="index">{{item}}</view>
+        </view>
+    </view>
+</view>

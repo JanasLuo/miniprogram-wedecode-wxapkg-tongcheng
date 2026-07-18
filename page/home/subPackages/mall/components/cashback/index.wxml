@@ -1,0 +1,21 @@
+<view class="cashback_page" wx:if="{{showPage}}">
+    <image class="top_title" mode="widthFix" src="https://pic5.40017.cn/i/ori/1K5aXJguO8o.png"></image>
+    <view bindtap="toRulePage" class="rule_area"></view>
+    <view class="tixian_box">
+        <view bindtap="toList" class="tixian_money_box">
+            <view class="tixian_t1">{{totalAmount||'-'}}</view>
+            <view class="tixian_t2">元现金</view>
+            <view class="tixian_t3"></view>
+        </view>
+        <countdown countDownObj="{{countDownObj}}"></countdown>
+        <hong-bao-box orderTrackList="{{orderTrackList}}" realOrderNum="{{realOrderNum}}" xObj="{{xObj}}" wx:if="{{orderTrackList.length}}"></hong-bao-box>
+        <card-list cardInfo="{{cardHash[xObj.x]}}" xObj="{{xObj}}" wx:if="{{orderTrackList.length&&cardHash[xObj.x]}}"></card-list>
+        <view class="tixian_btn tixian_btn_2 flex" wx:if="{{actState!==0}}">敬请期待下次活动</view>
+        <view bindtap="toXcxHome" class="tixian_btn flex" wx:else>去下单</view>
+    </view>
+    <order-list orderDetailList="{{orderDetailList}}" wx:if="{{orderDetailList.length}}"></order-list>
+</view>
+<hint-layer hintLyaerTxt="{{hintLyaerTxt}}" wx:if="{{ajaxIsOk&&!cardLayerIsShow&&hintLyaerIsShow}}"></hint-layer>
+<confirm-layer tixianOrder="{{tixianOrder}}" wx:if="{{confirmLayerIsShow}}"></confirm-layer>
+<success-layer tixianOrder="{{tixianOrder}}" wx:if="{{successLayerIsShow}}"></success-layer>
+<card-layer newCardList="{{newCardList}}" wx:if="{{ajaxIsOk&&cardLayerIsShow&&newCardList.length}}"></card-layer>

@@ -1,0 +1,18 @@
+<view class="tile-wrap">
+    <block wx:for="{{taskList}}" wx:for-item="task" wx:key="taskType">
+        <view class="tile-item private ellipsis1" wx:if="{{task.taskType==='private'}}">
+            <private bind:getInfo="getInfo" position="homeTileTask" privateStrategy="{{privateStrategy}}">
+                <privateContent bindtap="onClick" class="private-common" data="{{task}}" data-task="{{task}}" info="{{joinedInfo}}" wx:if="{{!joinedInfo.joined&&joinedInfo.joined!==undefined}}"></privateContent>
+            </private>
+            <private bind:getInfo="getInfoWeal" popupStyleType="weal" position="homeTileTaskWeal" privateStrategy="{{privateStrategy}}" wx:if="{{joinedInfo.joined}}">
+                <privateContent bindtap="onClick" class="private-weal" data="{{wealData}}" data-task="{{wealData}}" info="{{joinedInfoWeal}}"></privateContent>
+            </private>
+        </view>
+        <view bindtap="onClick" class="tile-item other-task-{{index}} ellipsis1" data-task="{{task}}" wx:else>
+            <view class="main-title ellipsis1">{{task.mainTitle}}</view>
+            <view class="flex-center">
+                <image class="tile-pic" mode="aspectFill" src="{{task.pic}}"></image>
+            </view>
+        </view>
+    </block>
+</view>

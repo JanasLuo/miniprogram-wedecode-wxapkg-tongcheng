@@ -1,0 +1,35 @@
+<template name="editLoading">
+    <view class="ssel">
+        <view class="card">
+            <view class="item setself">
+                <view class="label"></view>
+                <view class="right"></view>
+            </view>
+            <view class="basic">
+                <view class="item" wx:for="{{2}}" wx:key="index">
+                    <view class="label"></view>
+                    <view class="right"></view>
+                </view>
+            </view>
+            <view class="certificate">
+                <view class="cert-info">
+                    <view class="item" wx:for="{{2}}" wx:key="index">
+                        <view class="label"></view>
+                        <view class="right"></view>
+                    </view>
+                </view>
+                <view class="add-cert">
+                    <view class="add-btn"></view>
+                </view>
+            </view>
+        </view>
+        <view class="card">
+            <view class="sub-info">
+                <view class="item" wx:for="{{3}}" wx:key="index">
+                    <view class="label"></view>
+                    <view class="right"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

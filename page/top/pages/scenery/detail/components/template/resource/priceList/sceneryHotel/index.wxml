@@ -1,0 +1,62 @@
+<view catch:tap="goSceneryHotel" class="scenery-hotel">
+    <view class="scenery-hotel__image flex-none" style="background: url({{utils.setImageSize(sceneryHotelInfo.hotelImageUrl,'320x',isSupportWebp)}}) center/cover no-repeat; height: {{imageHeight?imageHeight:'unset'}}">
+        <view class="scenery-hotel__image-mask {{sceneryHotelInfo.distanceScenery&&sceneryHotelInfo.distanceScenery.length<=10?'scenery-hotel__image-mask--gradient':''}}" wx:if="{{sceneryHotelInfo.distanceScenery&&sceneryHotelInfo.distanceScenery.length<=10||sceneryHotelInfo.hotelVideoUrl}}">
+            <view class="scenery-hotel__image-mask-content">
+                <view class="scenery-hotel__image-video-wrap" wx:if="{{sceneryHotelInfo.hotelVideoUrl}}">
+                    <mpImage myClass="scenery-hotel__image-video" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-detail-sh-video.png"></mpImage>
+                </view>
+                <view class="scenery-hotel__image-distance" wx:if="{{sceneryHotelInfo.distanceScenery&&sceneryHotelInfo.distanceScenery.length<=10}}">{{sceneryHotelInfo.distanceScenery}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="scenery-hotel__info">
+        <view class="title line-clamp-2">{{sceneryHotelInfo.mealName}}</view>
+        <view class="tags-line flex-center-start">
+            <view class="tags-item flex-center" wx:for="{{sceneryHotelInfo.policyLabelList}}" wx:key="index">
+                <text style="color: {{item.colorStyle}}">{{item.labelName}}</text>
+            </view>
+        </view>
+        <view catch:tap="toggleExpand" class="scenery-hotel__package-list" wx:if="{{sceneryHotelInfo.packageItems&&sceneryHotelInfo.packageItems.length}}">
+            <view class="scenery-hotel__package-item" wx:if="{{expand||index<2}}" wx:for="{{sceneryHotelInfo.packageItems}}" wx:key="index">
+                <view class="scenery-hotel__package-icon">{{item.iconName||''}}</view>
+                <view class="scenery-hotel__package-content">
+                    <view class="scenery-hotel__package-description">{{item.description||''}}</view>
+                    <view class="scenery-hotel__package-count">{{item.count||''}}</view>
+                </view>
+            </view>
+            <eventTrack trackData="{{[ 101276,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:sceneryHotelInfo,policyIndex:sceneryHotelIndex} ]}}">
+                <mpImage catch:tap="toggleExpand" data-track="{{({resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:sceneryHotelInfo,policyIndex:sceneryHotelIndex})}}" mark:trackId="101277" myClass="scenery-hotel__package-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/sceneryhotel/icon_scenery_card_arrow.png" style="transform: {{expand?'rotate(0deg)':'rotate(180deg)'}}" wx:if="{{sceneryHotelInfo.packageItems.length>2}}"></mpImage>
+            </eventTrack>
+        </view>
+        <view class="scenery-hotel__buy flex-end">
+            <view class="scenery-hotel__buy-price">
+                <view class="flex-end">
+                    <view class="scenery-hotel__buy-price-original" wx:if="{{sceneryHotelInfo.lowestAmount&&sceneryHotelInfo.reduceAmount}}">¥{{sceneryHotelInfo.lowestAmount}}</view>
+                    <eventTrack trackData="{{[ sceneryHotelInfo.reduceAmount>0?100151:100149,{productItem:productItem,policyInfo:sceneryHotelInfo} ]}}">
+                        <mutiPrice price="{{sceneryHotelInfo.focusAmount}}" styleConfig="{{detailPriceStyle}}"></mutiPrice>
+                    </eventTrack>
+                </view>
+                <view catch:tap="openDiscountInfoPop" class="scenery-hotel__discount flex-center-start" data-track="{{({resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:sceneryHotelInfo,policyIndex:sceneryHotelIndex})}}" mark:trackId="101279" wx:if="{{sceneryHotelInfo.reduceAmount}}">
+                    <eventTrack trackData="{{[ 101278,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:sceneryHotelInfo,policyIndex:sceneryHotelIndex} ]}}">
+                        <view class="scenery-hotel__discount-left">景酒特惠</view>
+                    </eventTrack>
+                    <mpImage myClass="scenery-hotel__discount-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-sh-discount-arrow.png"></mpImage>
+                    <view class="scenery-hotel__discount-right">
+                        <view class="scenery-hotel__discount-save">
+                            <text>省</text>
+                            <text class="scenery-hotel__discount-price font-tc-currency">¥{{sceneryHotelInfo.reduceAmount}}</text>
+                        </view>
+                        <mpImage myClass="scenery-hotel__discount-pop-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-sh-discount-arrow-white.png"></mpImage>
+                    </view>
+                </view>
+            </view>
+            <eventTrack trackData="{{[ 100143,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:sceneryHotelInfo,policyIndex:sceneryHotelIndex,btnName:'订'} ]}}">
+                <view catch:tap="goSceneryHotel" class="scenery-hotel__buy-btn flex-center" data-clicktype="{{'订'}}">
+                    <text>订</text>
+                </view>
+            </eventTrack>
+        </view>
+    </view>
+</view>
+
+<wxs module="utils" src="../../../../../../../../page/top/utils/util.wxs"/>

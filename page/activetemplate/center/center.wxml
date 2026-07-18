@@ -1,0 +1,148 @@
+<import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+<template is="loadding" data="{{loadingShow:loadingShow}}"></template>
+<navbar background="linear-gradient(168deg,rgba(239,227,209,1),rgba(235,222,201,1));" bindnavigateback="navigateBack" customBack="{{true}}" isDarkBtn="{{true}}" path="page/activetemplate/center/center" showHome="{{true}}" title="活动中心"></navbar>
+<view class="home">
+    <view class="head">
+        <view class="head_title">
+            <view class="head_main">我的财富</view>
+            <view class="head_sub">常回来看看，好玩的内容都在这里！</view>
+        </view>
+        <view class="head_entrance">
+            <view bindtap="goAc" class="en_item" data-kind="1" data-name="签到天数" data-num="{{homeData.totalSignDays}}" data-url="/page/AC/sign/msindex/msindex?wxrefid=1057607310">
+                <view class="en_icon">
+                    <image src="https://file.40017.cn/touchweixinqq/wxapp/img/center/en1.png"></image>
+                </view>
+                <view class="en_num">{{homeData.totalSignDays}}</view>
+                <view class="en_name">签到天数</view>
+            </view>
+            <view bindtap="goAc" class="en_item" data-kind="1" data-name="我的金砖" data-num="{{homeData.totalGold}}" data-url="/page/home/miniTransit/miniTransit?ActivityId=tc61dbf2d87021ub374f&jumptype=0">
+                <view class="en_icon">
+                    <image src="https://file.40017.cn/touchweixinqq/wxapp/img/center/en2.png"></image>
+                </view>
+                <view class="en_num">{{homeData.totalGold>1000000?'100w+':homeData.totalGold}}</view>
+                <view class="en_name">我的金砖</view>
+            </view>
+            <view bindtap="goAc" class="en_item" data-kind="1" data-name="我的里程" data-num="{{homeData.totalMileage}}" data-url="/page/home/webview/webview?wxrefid=925507337&needwrap=1&src=https%3A%2F%2Fwx.17u.cn%2Fmemberlc%2Fmileageshop%2FcoinDetail&hideShare=1">
+                <view class="en_icon">
+                    <image src="https://file.40017.cn/touchweixinqq/wxapp/img/center/en3.png"></image>
+                </view>
+                <view class="en_num">{{homeData.totalMileage>1000000?'100w+':homeData.totalMileage}}</view>
+                <view class="en_name">我的里程</view>
+            </view>
+        </view>
+    </view>
+    <view class="myActive1 content-wrap--square" wx:if="{{acList.length>0}}">
+        <view class="ac_main">精彩活动</view>
+        <view class="content-wrapper">
+            <view class="active-item" wx:for="{{acList}}" wx:key="index">
+                <appjump appid="{{item.appinfo.appid}}" appinfo="{{item.appinfo}}" bindfail="onActJumpFail" bindsuccess="onActJumpSuccess" bindtap="onAppTap" data-index="{{index}}" path="{{item.appinfo.path}}" version="{{item.appinfo.version}}" wx:if="{{item.appId}}">
+                    <template is="actItem" data="{item}"></template>
+                </appjump>
+                <view bindtap="onActTap" data-index="{{index}}" wx:else>
+                    <template is="actItem" data="{item}"></template>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="ac" wx:if="{{homeData&&homeData.hotActList.length>0}}">
+        <view class="ac_title">
+            <view class="ac_main">热门活动</view>
+            <view class="ac_sub">{{homeData.joinDesc}}</view>
+        </view>
+        <view class="ac_content">
+            <view class="ac_item" wx:for="{{homeData.hotActList}}" wx:key="index">
+                <appjump appid="{{item.appId}}" bindfail="appFail" bindsuccess="appSuccess" bindtap="appTap" data-name="{{item.mainTitle}}" path="{{item.redirectUrl}}" wx:if="{{item.appId}}">
+                    <image src="{{item.imageUrl}}"></image>
+                </appjump>
+                <image bindtap="goAc" data-kind="2" data-name="{{item.mainTitle}}" data-url="{{item.redirectUrl}}" src="{{item.imageUrl}}" wx:else></image>
+            </view>
+        </view>
+    </view>
+</view>
+<view bindtap="switchList" catchtouchmove="a" class="mask" wx:if="{{isList}}"></view>
+<view class="my_award {{awardClass}}" style="overflow:{{isList?'inherit':'hidden'}}">
+    <view bindtap="switchList" class="title">
+        <view class="title_icon"></view>
+        <view class="title_t1">我的奖励</view>
+        <view class="bill {{isList?'bill_down':'bill_up'}}">{{isList==1?'收起':'展开'}}</view>
+    </view>
+    <view class="tab_wrap">
+        <view bindtap="switchTab" class="tab_item" data-index="{{index}}" data-name="{{item.belongName}}" wx:for="{{categoryList}}" wx:key="index">{{item.belongName}}</view>
+        <view class="active" style="{{tabStyle}}">{{categoryList[activeIndex].belongName}}</view>
+    </view>
+    <view hidden="{{activeIndex!=0}}">
+        <scroll-view scrollY bindscrolltolower="reachBot" class="award_list" wx:if="{{fingerObj[0].prizeList.length>0}}">
+            <view bindtap="goDetail" class="award_item" data-aid="{{item.activityId}}" data-belong="{{item.markName}}" data-name="{{item.prizeTitle}}" data-pid="{{item.prizeId}}" data-state="{{item.state}}" wx:for="{{fingerObj[0].prizeList}}" wx:key="index">
+                <view class="award_img">
+                    <image class="aimg" mode="aspectFit" src="{{item.prizeImage}}"></image>
+                    <view class="{{item.state==1?'award_icon1':item.state==2?'award_icon':'award_icon2'}} flex">
+                        <view class="icon_txt">{{item.stateDesc}}</view>
+                        <view class="icon_bel flex" wx:if="{{item.markName}}">
+                            <view>{{item.markName}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="award_title ellipsis_2">{{item.prizeTitle}}</view>
+                <view class="award_btn {{item.state==3?'gray':''}}">查看详情</view>
+            </view>
+        </scroll-view>
+        <view class="empty" wx:else>
+            <view class="donimg"></view>
+            <view class="donetxt">还没有获得奖品哦，去抽奖试试看～</view>
+            <view bindtap="goOther" class="donebtn" data-kind="1">立即抽奖</view>
+        </view>
+    </view>
+    <view hidden="{{activeIndex!=1}}">
+        <scroll-view scrollY bindscrolltolower="reachBot" class="award_list" wx:if="{{fingerObj[1].prizeList.length>0}}">
+            <view bindtap="goDetail" class="award_item" data-aid="{{item.activityId}}" data-belong="{{item.markName}}" data-name="{{item.prizeTitle}}" data-pid="{{item.prizeId}}" data-state="{{item.state}}" wx:for="{{fingerObj[1].prizeList}}" wx:key="index">
+                <view class="award_img">
+                    <image class="aimg" mode="aspectFit" src="{{item.prizeImage}}"></image>
+                    <view class="{{item.state==1?'award_icon1':item.state==2?'award_icon':'award_icon2'}} flex">
+                        <view class="icon_txt">{{item.stateDesc}}</view>
+                        <view class="icon_bel flex" wx:if="{{item.markName}}">
+                            <view>{{item.markName}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="award_title ellipsis_2">{{item.prizeTitle}}</view>
+                <view class="award_btn {{item.state==3?'gray':''}}">查看详情</view>
+            </view>
+        </scroll-view>
+        <view class="empty" wx:else>
+            <view class="donimg"></view>
+            <view class="donetxt">签到奖励还在搬家中哦~</view>
+            <view bindtap="goOther" class="donebtn" data-kind="2">查看签到奖励</view>
+        </view>
+    </view>
+    <view hidden="{{activeIndex!=2}}">
+        <scroll-view scrollY bindscrolltolower="reachBot" class="award_list" wx:if="{{fingerObj[2].prizeList.length>0}}">
+            <view bindtap="goDetail" class="award_item" data-aid="{{item.activityId}}" data-belong="{{item.markName}}" data-name="{{item.prizeTitle}}" data-pid="{{item.prizeId}}" data-state="{{item.state}}" wx:for="{{fingerObj[2].prizeList}}" wx:key="index">
+                <view class="award_img">
+                    <image class="aimg" mode="aspectFit" src="{{item.prizeImage}}"></image>
+                    <view class="{{item.state==1?'award_icon1':item.state==2?'award_icon':'award_icon2'}} flex">
+                        <view class="icon_txt">{{item.stateDesc}}</view>
+                        <view class="icon_bel flex" wx:if="{{item.markName}}">
+                            <view>{{item.markName}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="award_title ellipsis_2">{{item.prizeTitle}}</view>
+                <view class="award_btn {{item.state==3?'gray':''}}">查看详情</view>
+            </view>
+        </scroll-view>
+        <view class="empty" wx:else>
+            <view class="donimg"></view>
+            <view class="donetxt">还没有获得奖品哦，去抽奖试试看～</view>
+            <view bindtap="goOther" class="donebtn" data-kind="3">立即抽奖</view>
+        </view>
+    </view>
+</view>
+<template name="actItem">
+    <view class="active-right">
+        <image class="active-img" src="{{imageUrl}}"></image>
+    </view>
+    <view class="active-left">
+        <view class="active-maintitle">{{mainTitle}}</view>
+        <view class="active-subtitle">{{subTitle}}</view>
+    </view>
+</template>

@@ -1,0 +1,14 @@
+<navbar bindnavigateback="navigateBack" customBack="{{false}}" path="{{__nav_use_route}}" showHome="{{true}}" title="{{__title}}"></navbar>
+<author id="__PrivacyAuthorization"></author>
+<view class="ugc_bg {{iphoneX}}">
+    <view class="ugc-choose_box">
+        <view class="choose_box">
+            <view catchtap="choosePhoto" class="choose_photo">
+                <image src="https://file.40017.cn/travelassistant/static/miniProgram/ugc_icon_photo.png"></image>
+                <text class="choose_name">照片</text>
+                <text class="choose_info">（多图+旅行故事）</text>
+            </view>
+        </view>
+        <text class="ugc-tit">记录旅行故事</text>
+    </view>
+</view>

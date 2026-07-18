@@ -1,0 +1,3 @@
+.care-mode .cal-wrap .cal-item .day {
+    font-size: 28rpx
+}

@@ -1,0 +1,78 @@
+page {
+    background-color: #f8f8f8
+}
+
+.title {
+    color: #000;
+    font-size: 40rpx;
+    margin-bottom: 20rpx
+}
+
+.suntitle,.title {
+    font-weight: 700;
+    text-align: center
+}
+
+.suntitle {
+    font-size: 30rpx
+}
+
+.header {
+    background-color: #fff;
+    height: 500rpx;
+    position: relative;
+    text-align: center
+}
+
+.icon {
+    height: 200rpx;
+    top: 104rpx;
+    width: 200rpx
+}
+
+.icon,.tt {
+    left: 50%;
+    position: absolute;
+    transform: translate(-50%,0)
+}
+
+.tt {
+    margin: auto;
+    top: 340rpx;
+    width: 100%
+}
+
+.sole {
+    box-sizing: border-box;
+    padding: 60rpx
+}
+
+.stitle {
+    color: #999;
+    font-size: 24rpx
+}
+
+.soleitem {
+    color: #333;
+    font-size: 28rpx;
+    margin-top: 50rpx
+}
+
+.arrow {
+    height: 18rpx;
+    margin-left: 10rpx;
+    width: 10rpx
+}
+
+.suggest {
+    border: 1rpx solid #22ba66;
+    border-radius: 6rpx;
+    color: #22ba66;
+    display: inline-block;
+    font-size: 18rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-left: 20rpx;
+    text-align: center;
+    width: 50rpx
+}

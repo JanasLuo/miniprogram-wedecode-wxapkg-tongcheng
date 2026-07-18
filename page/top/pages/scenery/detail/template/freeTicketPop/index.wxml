@@ -1,0 +1,19 @@
+<template name="freeTicketPop">
+    <popup-base bind:close="closeFreeTicketPop" visible="{{freeTicketVisible}}">
+        <view class="commonInfo freeTicket">
+            <mpImage bindtap="closeFreeTicketPop" myClass="close" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></mpImage>
+            <view class="title">免费政策说明</view>
+            <scroll-view class="scroll-content">
+                <view class="info-view" wx:if="{{freeTicketData.length}}">
+                    <view class="info" wx:for="{{freeTicketData}}" wx:key="index">
+                        <view class="stitle">{{item.ticketName}}</view>
+                        <view class="desc">适用条件:{{item.limitDesc}}</view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view class="bottom-bar safe-padding-bottom">
+                <view bindtap="closeFreeTicketPop" class="bottom-bar-btn">返回预订</view>
+            </view>
+        </view>
+    </popup-base>
+</template>

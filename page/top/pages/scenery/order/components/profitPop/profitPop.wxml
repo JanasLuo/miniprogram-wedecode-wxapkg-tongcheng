@@ -1,0 +1,8 @@
+<popupBase closeIcon safeArea bind:close="onClose" title="可用权益" visible="{{showProfitPop}}">
+    <view style="padding-left: 36rpx; padding-right: 36rpx; padding-bottom: 60rpx; word-break: break-all">
+        <view style="padding-top: 30rpx" wx:for="{{descAssetsInfo}}" wx:key="index">
+            <text style="font-size: 32rpx; font-weight: 600; margin-bottom: 16rpx; line-height: 1">{{item.leftList[0].content}}</text>
+            <rich-text nodes="{{item.descInfo}}" style="color: #666666; font-size: 28rpx"></rich-text>
+        </view>
+    </view>
+</popupBase>

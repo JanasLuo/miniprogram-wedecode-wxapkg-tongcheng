@@ -1,0 +1,10 @@
+
+<wxs module="citytrain">
+var getTop3Item = (function(ary) {
+  var sr = ary || [];
+  return (sr.slice(0, 3))
+});
+module.exports = ({
+  getTop3Item: getTop3Item,
+});
+</wxs>

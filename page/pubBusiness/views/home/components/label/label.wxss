@@ -1,0 +1,49 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.label-wrap {
+    margin-bottom: 16rpx;
+    overflow: hidden;
+    width: calc(100% + 16rpx)
+}
+
+.label-more {
+    background: #fff;
+    border-radius: 30rpx;
+    padding: 16rpx 20rpx;
+    position: relative
+}
+
+.label-more wx-image {
+    display: block;
+    height: 28rpx;
+    width: 122rpx
+}
+
+.label-more::after {
+    background: url("https://pic5.40017.cn/i/ori/1DNkAL9dZ3a.png") no-repeat 50%/100%;
+    content: "";
+    display: block;
+    height: 12rpx;
+    margin-left: 6rpx;
+    transform: rotate(-90deg);
+    width: 16rpx
+}
+
+.label-list {
+    margin: 0 0 0 8rpx;
+    overflow-x: auto
+}
+
+.label-item {
+    background: #fff;
+    border-radius: 30rpx;
+    color: #222;
+    font-size: 28rpx;
+    height: 60rpx;
+    margin: 0 8rpx 0 0;
+    padding: 0 18rpx
+}
+
+.label-item:last-child {
+    margin-right: 16rpx
+}

@@ -1,0 +1,10 @@
+var isShowReimburse = (function(e) {
+  return (e.indexOf("F") > -1)
+});
+var isShowNextStep = (function(e, i, o, t, r, s) {
+  return (!("TT" !== e && "T" !== e || i || "prebook" === o || t || r || s))
+});
+module.exports = ({
+  isShowReimburse: isShowReimburse,
+  isShowNextStep: isShowNextStep,
+});

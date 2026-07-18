@@ -1,0 +1,5 @@
+<template name="search_suggest_tags">
+    <view class="search-suggest-tags flex flex-wrap">
+        <rich-text class="suggest-tags-item {{index>0&&'with-divider more'}}" nodes="{{item}}" wx:for="{{list}}" wx:key="index"></rich-text>
+    </view>
+</template>

@@ -1,0 +1,13 @@
+module.exports = ({
+  mutipleCheck: (function(n, t) {
+    return (n && n.map((function(n) {
+      return (n.content)
+    })).indexOf(t) > -1)
+  }),
+  contentCheck: (function(n, t) {
+    return (n && n[(0)] && n[(0)].content === t)
+  }),
+  contentCheckGreat: (function(n, t) {
+    return (n && n[(0)] && n[(0)].content >= t)
+  }),
+});

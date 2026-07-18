@@ -1,0 +1,11 @@
+var getLabelByRate = (function(e, t) {
+  var r = e || 50;
+  var a = t;
+  if (!a || !a.length) return ("较高");;
+  for (var l = 0; l < a.length; l++)
+    if (r <= a[((nt_0 = (l), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].rate) return (a[((nt_1 = (l), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))].level);;
+  return ("较高")
+});
+module.exports = ({
+  getLabelByRate: getLabelByRate,
+});

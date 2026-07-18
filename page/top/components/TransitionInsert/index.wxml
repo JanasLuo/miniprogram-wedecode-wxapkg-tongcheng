@@ -1,0 +1,5 @@
+<view class="transition-insert overflow-hidden" style="height: {{height}}px">
+    <view class="content-wrapper" id="content-wrapper" wx:if="{{visible}}">
+        <slot></slot>
+    </view>
+</view>

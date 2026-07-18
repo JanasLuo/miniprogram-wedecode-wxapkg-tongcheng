@@ -1,0 +1,13 @@
+<popMask id="grabDeadlinePicker">
+    <view class="grab-deadline-title" slot="head">抢票截止时间选择</view>
+    <view class="grab-deadline-body">
+        <view class="grab-deadline-desc">{{content||'选择最晚截止时间，到期未抢到票订单自动取消'}}</view>
+        <view bind:tap="handleSelect" class="grab-deadline-item {{selectedValue===item.value?'active':''}}" data-value="{{item.value}}" wx:for="{{visibleOptions}}" wx:key="value">
+            <view class="grab-deadline-label">{{item.label}}</view>
+            <view class="grab-deadline-check {{selectedValue===item.value?'active':''}}"></view>
+        </view>
+    </view>
+    <view class="grab-deadline-footer" slot="foot">
+        <view bind:tap="handleConfirm" class="grab-deadline-btn">{{confirmText}}</view>
+    </view>
+</popMask>

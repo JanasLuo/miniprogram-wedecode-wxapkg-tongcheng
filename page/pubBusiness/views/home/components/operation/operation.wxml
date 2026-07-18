@@ -1,0 +1,6 @@
+<view class="operation-wrap {{aniClass}} {{page}}" wx:if="{{config.icon&&isShow}}">
+    <image bindtap="onClick" class="icon" mode="aspectFit" src="{{config.icon}}"></image>
+    <view catchtap="close" class="close-icon-wrap" wx:if="{{!isScrolling}}">
+        <image class="close-icon" src="https://pic5.40017.cn/i/ori/1EQnOLxUQfu.png"></image>
+    </view>
+</view>

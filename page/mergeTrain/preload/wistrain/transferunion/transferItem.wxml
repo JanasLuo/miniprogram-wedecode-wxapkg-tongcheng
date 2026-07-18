@@ -1,0 +1,246 @@
+<template name="transferItemForQuickFilter">
+    <view class="tranfer-label_box" wx:if="{{item.newLabelWithDesc&&item.newLabelWithDesc.length>0&&!isCareMode}}">
+        <view catchtap="showtip" class="tranfer-label {{label.name=='同车换座'&&'sm-label'}} {{label.tagType==='2'&&'active'}}" data-desc="{{label.desc}}" data-index="{{ind+'_'+labelIndex}}" data-item="{{item}}" data-name="{{label.name}}" wx:for="{{item.newLabelWithDesc}}" wx:for-index="labelIndex" wx:for-item="label" wx:key="labelIndex">
+            <view class="tranfer-label_content">
+                <view class="tranfer-label_name">{{label.name}}</view>
+                <view class="tranfer-label_desc" wx:if="{{!!label.desc}}">{{label.desc}}</view>
+                <image class="i-r" src="https://file.40017.cn/trainwechat/hx/icon-ri2-v2.png" wx:if="{{label.name=='同车换座'}}"></image>
+            </view>
+        </view>
+    </view>
+    <block wx:if="{{item.v_type!='1'}}">
+        <block wx:if="{{item.transferType=='F'}}">
+            <view class="list-item-info single-trans {{item.newLabelWithDesc&&item.newLabelWithDesc.length>0?'pd-16':'pd-28'}} {{item.baseTransferPlanType==1&&item.preGrabCount!=1?'can-not-sale':''}}">
+                <view class="station-block">
+                    <view class="f-time">{{item.transferDtos[0].fromTime}}</view>
+                    <view class="f-station font-size-32">{{item.transferDtos[0].originAirportShortName||item.transferDtos[0].fromStation}}</view>
+                </view>
+                <view class="middle-card flex-sh0">
+                    <view class="trans-icon">
+                        <image class="trans-img {{'trans-img-'+(item.transferDtos[0].transferType||item.transferDtos[0].trafficType)}}" src="https://file.40017.cn/wisdomtravel/icon/minip/{{iconImg[item.transferDtos[0].transferType||item.transferDtos[0].trafficType]}}?v=1"></image>
+                    </view>
+                    <view class="flex-box v-flex-center m-line-wrap">
+                        <view class="mc-circ"></view>
+                        <view class="mc-line"></view>
+                        <view class="mc-circ"></view>
+                    </view>
+                    <view class="along-time">{{item.totalTimeStr}}</view>
+                </view>
+                <view class="station-block t-right flex-end">
+                    <view class="f-time">{{item.transferDtos[0].toTime}}</view>
+                    <view class="f-station font-size-32">{{item.transferDtos[0].arriveAirportShortName||item.transferDtos[0].toStation}}</view>
+                    <view class="span add-day" wx:if="{{item.transferDtos[0].addDay>0}}">+{{item.transferDtos[0].addDay}}</view>
+                </view>
+                <view class="transfer-price flex-sh0 font-size-28">
+                    <view>
+                        <view class="em font-size-28">¥</view>
+                        <view class="span font-size-52">{{item.totalPrice}}<text style="font-size: 20rpx; color: #999;font-weight: 400">起</text>
+                        </view>
+                    </view>
+                    <view class="tp-flight" wx:if="{{item.transferType=='F'}}">{{item.transferDtos[0].mLp[0].roomDes}}</view>
+                    <view class="tp-price font-size-28" wx:else>全程总价</view>
+                </view>
+            </view>
+            <view class="list-item-time" wx:if="{{item.transferType=='F'}} {{item.baseTransferPlanType==1&&item.preGrabCount!=1?'can-not-sale':''}}">
+                <view class="transfer-bottonm-detail-wrap">
+                    <view class="transfer-bottonm-detail">
+                        <view class="span" style="padding-right:10rpx">{{item.transferDtos[0].airCompanyName}} {{item.transferDtos[0].flightNo}}</view>
+                        <view class="span acp-type">{{item.transferDtos[0].aCPlaneType}}</view>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="list-item-info transfer-card {{item.sameTrainPlan&&item.typeCode==='TTT'&&'ttt-item'}} {{item.newLabelWithDesc&&item.newLabelWithDesc.length>0?'pd-16':'pd-28'}} {{item.day>0?'list-item-info-day':''}} {{item.baseTransferPlanType==1&&item.preGrabCount!=1?'can-not-sale':''}} {{position==='top'&&'info_position_top'}}">
+                <view class="flex1 list-item-flex1-new">
+                    <view class="list-item-info-wrap list-item-info-wrap-t">
+                        <view class="f-time start-time font-size-52">{{item.transferDtos[0].fromTime}}</view>
+                        <view class="mTotalTime total-time-transfer font-size-32" wx:if="{{item.transferType=='TT'&&item.transferDtos[0].trainNo==item.transferDtos[1].trainNo}}">{{item.waitTimeStr}}</view>
+                        <view class="mTotalTime total-time-transfer font-size-32" wx:elif="{{item.transferType=='TH'||item.transferType=='HT'}}">{{item.transferType==='TH'?item.transferDtos[0].trainNo:item.transferDtos[1].trainNo}}</view>
+                        <view class="mTotalTime cost-time total-time-transfer font-size-32" hidden="{{item.transferType=='TTT'}}" wx:else>{{item.waitTimeStr}}</view>
+                        <view class="f-time t-right font-size-52">{{item.transferType=='TTT'?item.transferDtos[2].toTime:item.transferDtos[1].toTime}}<view class="span add-day" wx:if="{{item.day>0}}">+{{item.day}}</view>
+                        </view>
+                    </view>
+                    <view class="transfer-line-new">
+                        <block wx:for="{{item.transferDtos}}" wx:for-index="itraIndex" wx:for-item="itra" wx:key="itraIndex">
+                            <view class="transfer-location transfer-location-new" wx:if="{{(item.transferType=='TTT'||item.transferDtos.length!=3)&&itraIndex==0}}">
+                                <view catchtap="showFullStation" class="transfer-location-first-c" data-ind="{{ind}}" data-index="0" data-item="{{item.transferStation}}" data-type="{{listType}}" wx:if="{{item.transferType=='TTT'?item.sameTrainPlan:true}}">
+                                    <view class="tri-angle" wx:if="{{item.showFullName1}}">
+                                        <view class="full-station-c">
+                                            <view class="full-station" style="width:{{20*(item.transferStation.length+1)+60}}rpx">
+                                                <view class="full-station-tab">换乘站</view>
+                                                <view style="display: inline-block">{{item.transferStation}}</view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <view class="span transfer-location-first font-size-28">{{item.transferStation||item.transferCity}}<text wx:if="{{item.isTongCheLabel}}">换座</text>
+                                        <text wx:else>转</text>
+                                    </view>
+                                </view>
+                                <view catchtap="showFullStation" class="transfer-location-second-c" data-ind="{{ind}}" data-index="1" data-item="{{item.transferStation2}}" data-type="{{listType}}" wx:if="{{item.transferType=='TTT'?item.sameTrainPlan&&item.transferStation2:item.transferStation2}}">
+                                    <view class="tri-angle" wx:if="{{item.showFullName2}}">
+                                        <view class="full-station-c">
+                                            <view class="full-station" style="width:{{20*(item.transferStation2.length+1)+60}}rpx">
+                                                <view class="full-station-tab">换乘站</view>
+                                                <view style="display: inline-block">{{item.transferStation2}}</view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <view class="span transfer-location-second font-size-28">{{item.transferStation2}}<text wx:if="{{item.isTongCheLabel}}">换座</text>
+                                        <text wx:else>转</text>
+                                    </view>
+                                </view>
+                                <view class="transfer-location-first-c" wx:if="{{item.transferType==='TTT'&&!item.sameTrainPlan}}">
+                                    <view class="span transfer-location-first font-size-28">需换乘2次</view>
+                                </view>
+                            </view>
+                            <view class="transfer-location" wx:if="{{item.transferType!=='TTT'&&item.transferDtos.length==3&&itraIndex!=2}}">
+                                <view catchtap="showFullStation" class="transfer-location-first-c" data-ind="{{ind}}" data-index="{{ind}}" data-item="{{item.transferStation}}" data-type="{{listType}}">
+                                    <view class="span transfer-location-first font-size-28">{{itraIndex==0?item.transferStation:item.transferStation3}}<text>转</text>
+                                    </view>
+                                </view>
+                            </view>
+                        </block>
+                    </view>
+                    <view class="list-item-info-wrap list-item-info-wrap-b">
+                        <view class="f-station font-size-32" style="margin-top:0">{{item.fromStation}}{{item.transferDtos[0].transferType=='T'&&!isLbyGaibanV2?'站':''}}</view>
+                        <view class="mTotalTime font-size-32" wx:if="{{item.transferDtos.length!=3||item.transferType==='TTT'}}">{{item.totalTimeStr}}</view>
+                        <view class="f-station text-right font-size-32" style="margin-top:0">{{item.toStation}}{{item.transferDtos[1].transferType=='T'&&!isLbyGaibanV2?'站':''}}</view>
+                    </view>
+                </view>
+                <view class="flex-sh0" wx:if="{{!isCareMode}}">
+                    <view class="transfer-price">
+                        <view class="em">¥</view>
+                        <view class="span">{{item.totalPrice}}<text style="{{gaibanAB?'font-size: 20rpx;color: #FF6A39;font-weight: 400;margin-bottom: 4rpx;transform: translateY(-2rpx);display: inline-block;':'font-size: 20rpx; color: #999;font-weight: 400;'}}">起</text>
+                        </view>
+                    </view>
+                    <view class="discount-tag-box" wx:if="{{hxDiscountTags&&hxDiscountTags[item.transferPlanId]&&hxDiscountTags[item.transferPlanId].maxDiscountAmount}}">
+                        <view catchtap="showDiscoutGuide" class="thin-border-all discount-tag" data-index="{{ind}}" data-info="{{item}}" data-type="{{listType}}">可优惠¥{{hxDiscountTags[item.transferPlanId].maxDiscountAmount}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="list-item-time list-item-time-new {{item.baseTransferPlanType==1&&item.preGrabCount!=1?'can-not-sale':''}} {{position==='top'&&'list-item-time_top'}}">
+                <view class="transfer-bottonm-detail-wrap">
+                    <view class="transfer-bottonm-detail transfer-bottonm-detail-new">
+                        <view class="transfer-type">{{item.lineSeatsLabel}}</view>
+                        <view class="transfer-split"></view>
+                        <view class="first-trans flex-box v-flex-center font-size-32">
+                            <view class="segment-index">1</view>
+                            <view class="span" style="{{item.isYs=='1'&&item.transferDtos[0].isYuYue?'color:#ff6540;':''}}" wx:if="{{item.transferType=='TT'||item.transferType=='TTT'||item.transferType=='TF'||item.transferType=='TB'||item.transferType=='TC'||item.transferType=='TD'||item.transferType=='TH'}}">
+                                <block wx:if="{{!item.transferDtos[0].isYuYue}}">{{filter.simplifySeatNme(item.transferDtos[0].ticket.seatName||item.transferDtos[0].ticket.seatName,gaibanAB)}}<block wx:if="{{item.transferDtos[0].ticket.flagDesc}}">({{item.transferDtos[0].ticket.flagDesc}})</block>
+                                    <block wx:if="{{item.transferDtos[0].ticket.seats>20}}">
+                                        <block wx:if="{{isCareMode}}">有</block>
+                                        <block wx:elif="{{!isCareMode}}">
+                                            <block wx:if="{{!gaibanAB}}">{{isLbyGaibanV2?'有票':' 有票'}}</block>
+                                            <text style="color: #00B678" wx:if="{{gaibanAB}}">{{isLbyGaibanV2?'有票':' 有票'}}</text>
+                                        </block>
+                                    </block>
+                                    <block wx:elif="{{item.transferDtos[0].ticket.seats==0}}">
+                                        <text class="i" style="color:#ff6540;font-weight:normal" wx:if="{{item.transferType=='TT'&&tailValue}}">({{tailValue}})</text>
+                                        <block wx:elif="{{item.transferType!='TT'}}">{{isLbyGaibanV2?'无票':' 无票'}}</block>
+                                    </block>
+                                    <text style="{{gaibanAB?'color: #05B278;':'color:#ff6a39;'}}" wx:else>{{(isLbyGaibanV2?'':' ')+item.transferDtos[0].ticket.seats}}张</text>
+                                </block>
+                            </view>
+                            <view class="span" wx:elif="{{item.transferType=='BT'||item.transferType=='DT'||item.transferType=='AF'||item.transferType=='BB'}}">{{item.transferDtos[0].ticket.seatType||item.transferDtos[0].ticket.seatName}}<block wx:if="{{item.transferDtos[0].ticket.ticketNum>4||item.transferDtos[0].ticket.seats>4}}">
+                                    <block wx:if="{{!gaibanAB}}">有票</block>
+                                    <text style="color: #05B278" wx:if="{{gaibanAB}}">{{isLbyGaibanV2?'有票':' 有票'}}</text>
+                                </block>
+                                <block wx:elif="{{!(item.transferDtos[0].ticket.ticketNum||item.transferDtos[0].ticket.seats)}}">{{' 无票'}}</block>
+                                <text style="{{gaibanAB?'color: #05B278;':'color:#ff6a39;'}}" wx:else>{{isLbyGaibanV2?'':' '}}{{item.transferDtos[0].ticket.ticketNum||item.transferDtos[0].ticket.seats}}张</text>
+                            </view>
+                            <view class="span" wx:elif="{{item.transferType=='FT'||item.transferType=='FF'||item.transferType=='FA'}}">
+                                <block wx:if="{{item.transferType!='FF'&&(item.transferDtos[0].airCompanyShorterName||item.transferDtos[0].airCompanyName)}}">{{item.transferDtos[0].airCompanyShorterName||item.transferDtos[0].airCompanyName}}{{item.transferDtos[0].flightNo}}</block>
+                                <block wx:else>{{item.transferDtos[0].ticket.roomStr||item.transferDtos[0].ticket.seatName}}<block wx:if="{{item.transferDtos[0].ticket.ticketsNum>0||item.transferDtos[0].ticket.ticketsNum=='A'||item.transferDtos[0].ticket.seats>0||item.transferDtos[0].ticket.seats=='A'}}">有票</block>
+                                    <block wx:elif="{{!(item.transferDtos[0].ticket.ticketsNum||item.transferDtos[0].ticket.seats)}}">无票</block>
+                                    <text style="color:#ff6a39" wx:else>{{item.transferDtos[0].ticket.ticketsNum||item.transferDtos[0].ticket.seats}}张</text>
+                                </block>
+                            </view>
+                            <view class="span" wx:elif="{{item.transferType=='HT'}}">{{item.transferDtos[0].ticket.seatType}}</view>
+                            <view class="span" style="color:#ff6540;{{isLbyGaibanV2?'':'margin-left:5px;'}}" wx:if="{{!!item.transferDtos[0].presellText&&item.transferDtos[0].isYuYue}}">
+                                <block wx:if="{{isLbyGaibanV2}}">
+                                    <text style="color:#666">{{filter.simplifySeatNme(item.firRecSeatType,gaibanAB)}}</text>预约</block>
+                                <block wx:else>{{item.transferDtos[0].presellText}}</block>
+                            </view>
+                            <view class="segment-last-space"></view>
+                        </view>
+                        <view class="second-trans font-size-32 flex-box v-flex-center">
+                            <view class="segment-index">2</view>
+                            <view class="span" style="{{item.isYs=='1'&&item.transferDtos[1].isYuYue?'color:#ff6540;':''}}" wx:if="{{item.transferType=='FT'||item.transferType=='TT'||item.transferType=='TTT'||item.transferType=='BT'||item.transferType=='DT'||item.transferType=='HT'}}">
+                                <block wx:if="{{!item.transferDtos[1].isYuYue}}">{{filter.simplifySeatNme(item.transferDtos[1].ticket.seatName,gaibanAB)}}<block wx:if="{{item.transferDtos[1].ticket.flagDesc}}">({{item.transferDtos[1].ticket.flagDesc}})</block>
+                                    <block wx:if="{{item.transferDtos[1].ticket.seats>20}}">
+                                        <block wx:if="{{isCareMode}}">{{' 有'}}</block>
+                                        <block wx:if="{{!isCareMode}}">
+                                            <block wx:if="{{!gaibanAB}}">{{' 有票'}}</block>
+                                            <text style="color: #00B678" wx:if="{{gaibanAB}}">{{isLbyGaibanV2?'有票':' 有票'}}</text>
+                                        </block>
+                                    </block>
+                                    <block wx:elif="{{item.transferDtos[1].ticket.seats==0}}">
+                                        <text class="i" style="color:#ff6540;font-weight:normal" wx:if="{{item.transferType=='TT'&&tailValue}}">({{tailValue}})</text>
+                                        <block wx:elif="{{item.transferType!='TT'}}">无票</block>
+                                    </block>
+                                    <text style="{{gaibanAB?'color: #05B278;':'color:#ff6a39;'}}" wx:else>{{(isLbyGaibanV2?'':' ')+item.transferDtos[1].ticket.seats}}张</text>
+                                </block>
+                            </view>
+                            <view class="span" wx:elif="{{item.transferType=='TF'||item.transferType=='FF'||item.transferType=='AF'}}">
+                                <block wx:if="{{item.transferType!='FF'&&(item.transferDtos[1].airCompanyShorterName||item.transferDtos[1].airCompanyName)}}">{{item.transferDtos[1].airCompanyShorterName||item.transferDtos[1].airCompanyName}}{{item.transferDtos[1].flightNo}}</block>
+                                <block wx:else>{{item.transferDtos[1].ticket.roomStr||item.transferDtos[1].ticket.seatName}}<block wx:if="{{item.transferDtos[1].ticket.ticketsNum>0||item.transferDtos[1].ticket.ticketsNum=='A'||item.transferDtos[1].ticket.seats>0||item.transferDtos[1].ticket.seats=='A'}}">有票</block>
+                                    <block wx:elif="{{!(item.transferDtos[1].ticket.ticketsNum||item.transferDtos[1].ticket.seats)}}">无票</block>
+                                    <text style="color:#ff6a39" wx:else>{{item.transferDtos[1].ticket.ticketsNum||item.transferDtos[1].ticket.seats}}张</text>
+                                </block>
+                            </view>
+                            <view class="span" wx:elif="{{item.transferType=='TB'||item.transferType=='TD'||item.transferType=='FA'||item.transferType=='BB'}}">{{item.transferDtos[1].ticket.seatType||item.transferDtos[1].ticket.seatName}}<block wx:if="{{item.transferDtos[1].ticket.ticketNum>4||item.transferDtos[1].ticket.seats>4}}">
+                                    <block wx:if="{{!gaibanAB}}">有票</block>
+                                    <text style="color: #05B278" wx:if="{{gaibanAB}}">{{isLbyGaibanV2?'有票':' 有票'}}</text>
+                                </block>
+                                <block wx:elif="{{!(item.transferDtos[1].ticket.ticketNum||item.transferDtos[1].ticket.seats)}}">{{' 无票'}}</block>
+                                <text style="{{gaibanAB?'color: #05B278;':'color:#ff6a39;'}}" wx:else>{{isLbyGaibanV2?'':' '}}{{item.transferDtos[1].ticket.ticketNum||item.transferDtos[1].ticket.seats}}张</text>
+                            </view>
+                            <view class="span" wx:elif="{{item.transferType=='TH'}}">{{item.transferDtos[1].ticket.seatType}}</view>
+                            <view class="span" wx:elif="{{item.transferType=='TC'}}">跨城拼车</view>
+                            <view class="span" style="color:#ff6540; {{isLbyGaibanV2?'':'margin-left:5px;'}}" wx:if="{{!!item.transferDtos[1].presellText}}">
+                                <block wx:if="{{isLbyGaibanV2}}">
+                                    <text style="color:#666">{{filter.simplifySeatNme(item.secRecSeatType,gaibanAB)}}</text>预约</block>
+                                <block wx:else>{{item.transferDtos[1].presellText}}</block>
+                            </view>
+                        </view>
+                        <view class="third-trans font-size-32 flex-box v-flex-center" wx:if="{{item.transferDtos.length==3&&item.transferType=='TTT'}}">
+                            <view class="segment-last-space"></view>
+                            <view class="segment-index">3</view>
+                            <view class="span" style="{{item.isYs=='1'?'color:#ff6540;':''}}">{{filter.simplifySeatNme(item.transferDtos[2].ticket.seatName,gaibanAB)}}<block wx:if="{{item.transferDtos[2].ticket.flagDesc}}">({{item.transferDtos[2].ticket.flagDesc}})</block>
+                                <block wx:if="{{item.transferDtos[2].ticket.seats>20}}">
+                                    <block wx:if="{{isCareMode}}">有票</block>
+                                    <block wx:if="{{!isCareMode}}">
+                                        <block wx:if="{{!gaibanAB}}">{{' 有票'}}</block>
+                                        <text style="color: #00B678" wx:if="{{gaibanAB}}">{{isLbyGaibanV2?'有票':' 有票'}}</text>
+                                    </block>
+                                </block>
+                                <block wx:elif="{{item.transferDtos[2].ticket.seats==0}}">
+                                    <text class="i" style="color:#ff6540;font-weight:normal" wx:if="{{(item.transferType=='TT'||item.transferType=='TTT')&&tailValue}}">({{tailValue}})</text>
+                                    <block wx:elif="{{item.transferType!='TT'&&item.transferType!='TTT'}}">无票</block>
+                                </block>
+                                <text style="{{gaibanAB?'color: #05B278;':'color:#ff6a39;'}}" wx:else>{{(isLbyGaibanV2?'':' ')+item.transferDtos[2].ticket.seats}}张</text>
+                            </view>
+                            <view class="span" style="color:#ff6540;margin-left:5px">{{item.transferDtos[2].presellText}}</view>
+                        </view>
+                        <view class="tfDeductInfo" wx:if="{{(item.transferType=='FT'||item.transferType=='TF')&&item.extInfo&&item.extInfo.tfDeductPrice&&item.extInfo.tfDeductPrice.display}}">
+                            <view catchtap="tfDeductInfoClick" class="hh-filter-icon" data-info="{{item}}" wx:if="{{item.extInfo.tfDeductPrice.deductRemark}}"></view>
+                            <view class="tfDeductInfo-text">{{item.extInfo.tfDeductPrice.display}}</view>
+                        </view>
+                    </view>
+                    <view class="transfer-price flex-sh0 font-size-28" wx:if="{{isCareMode}}">
+                        <view>
+                            <view class="em font-size-28">¥</view>
+                            <view class="span font-size-52">{{item.totalPrice}}</view>
+                            <text style="font-size: 20rpx; color: #999;font-weight: 400">起</text>
+                            <text wx:if="{{isCareMode}}"></text>
+                        </view>
+                        <view class="tp-price font-size-28">全程总价</view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </block>
+</template>
+
+<wxs module="filter" src="../../page/mergeTrain/preload/wistrain/transferunion/filter.wxs"/>

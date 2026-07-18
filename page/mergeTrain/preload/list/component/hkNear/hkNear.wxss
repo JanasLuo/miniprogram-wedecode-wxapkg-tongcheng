@@ -1,0 +1,203 @@
+@import "../../../page/traincommon/style/common.wxss";
+
+.flight-panel {
+    margin: 0 0 100rpx;
+    padding-bottom: 250rpx
+}
+
+.flight-item {
+    background: #fff;
+    margin-top: 8rpx
+}
+
+.item-wrap {
+    padding: 32rpx 20rpx;
+    position: relative
+}
+
+.item-row {
+    color: #333;
+    line-height: 1;
+    padding: 0 0 15px
+}
+
+.text-right {
+    text-align: right
+}
+
+.text-center {
+    text-align: center
+}
+
+.col-3c6 {
+    color: #00c777
+}
+
+.from-city,.to-city {
+    font-size: 14px
+}
+
+.from-city-new,.to-city-new {
+    font-size: 15px;
+    max-width: 200rpx
+}
+
+.end-time,.from-city-new,.start-time,.to-city-new {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.end-time,.start-time {
+    font-size: 40rpx;
+    margin-bottom: 10px;
+    position: relative
+}
+
+.start-time {
+    font-size: 22px;
+    font-weight: bolder
+}
+
+.flight-co-no {
+    color: #666;
+    font-size: 22rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    position: relative
+}
+
+.item-price {
+    font-size: 18px;
+    padding: 10rpx 0 0;
+    position: relative
+}
+
+.item-price-detail:after {
+    color: #999;
+    content: "起";
+    font-size: 10px
+}
+
+.item-price-detai.no-price:after {
+    display: none
+}
+
+.item-price-detail:before {
+    content: "¥";
+    font-size: 10px;
+    padding-right: 0
+}
+
+.lable-common {
+    display: inline-block;
+    height: 11px;
+    margin-right: 5px;
+    width: 11px
+}
+
+.flightNo-arrow {
+    background-color: #e8e8e8;
+    height: 1px;
+    margin: 6px auto;
+    position: relative;
+    width: 120rpx
+}
+
+.flightNo-arrow:after,.flightNo-arrow:before {
+    border: 1px solid #e8e8e8;
+    border-radius: 50%;
+    content: "";
+    display: block;
+    height: 5px;
+    position: absolute;
+    top: -3px;
+    width: 5px
+}
+
+.flightNo-arrow:before {
+    left: -6px
+}
+
+.flightNo-arrow:after {
+    right: -6px
+}
+
+.no-result {
+    color: #666;
+    padding-bottom: 88px;
+    text-align: center
+}
+
+.no-result-icon {
+    background: url(https://file.40017.cn/trainwechat/product/img/multitap-no-result.png) no-repeat 50%;
+    background-size: contain;
+    height: 240rpx;
+    margin-top: 124rpx
+}
+
+.no-result-text {
+    color: #333;
+    font-style: 36rpx;
+    font-weight: 700;
+    height: 50rpx;
+    line-height: 50rpx;
+    margin-top: 51rpx
+}
+
+.no-result-subtext {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin-top: 20rpx;
+    text-align: center
+}
+
+.no-result-subtext wx-text {
+    color: #6e88d1
+}
+
+.hk-near {
+    padding: 0 24rpx;
+    position: relative
+}
+
+.hk-near .bg-img {
+    background: url("https://file.40017.cn/trainwechat/product/img/img_head.png") 50%/contain no-repeat;
+    height: 306rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: -2rpx;
+    z-index: -1
+}
+
+.hk-near .title {
+    padding: 0 16rpx
+}
+
+.hk-near .title-1 {
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 36rpx;
+    padding-top: 48rpx
+}
+
+.hk-near .light {
+    color: #fff44a
+}
+
+.hk-near .title-2 {
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    padding-top: 16rpx
+}
+
+.hk-near .content {
+    background-color: #fff;
+    border-radius: 20rpx;
+    margin: 40rpx 0 60rpx;
+    overflow: hidden
+}

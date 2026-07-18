@@ -1,0 +1,38 @@
+.nav-bar {
+    flex: none;
+    padding-bottom: 25rpx
+}
+
+.navbar-cont {
+    align-items: center;
+    display: flex;
+    margin-top: 8rpx;
+    padding-left: 24rpx;
+    padding-right: 96rpx;
+    width: 100%
+}
+
+.navbar-cont .nav-img {
+    display: block;
+    height: 72rpx;
+    width: 72rpx
+}
+
+.navbar-cont .home-btn {
+    height: 60rpx;
+    width: 60rpx
+}
+
+.navbar-cont wx-text {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    color: #111;
+    display: -webkit-box;
+    flex: 1;
+    font-size: 32rpx;
+    font-weight: 600;
+    overflow: hidden;
+    padding: 0 100rpx;
+    text-align: center;
+    text-overflow: ellipsis
+}

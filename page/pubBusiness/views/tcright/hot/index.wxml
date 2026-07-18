@@ -1,0 +1,20 @@
+<view class="h pr ohide">
+    <text class="h-title">热门权益</text>
+    <view class="h-list df">
+        <view bind:tap="click" class="h-item df pr" data-index="{{index}}" data-item="{{item}}" data-title="热门权益" data-type="popularinterest" wx:for="{{data}}">
+            <view class="h-pic ohide">
+                <image src="{{item.picture}}"></image>
+            </view>
+            <view class="h-main">
+                <text class="h-name ohide">{{item.skuTitle}}</text>
+                <text class="h-desc ohide">{{item.skuDescription}}</text>
+                <view class="h-price" wx:if="{{item.isPrice}}">¥<text>{{item.skuPrice}}</text>
+                </view>
+                <view class="h-price-text" wx:else>{{item.skuPrice}}</view>
+            </view>
+            <button class="h-btn">{{item.buttonCopy}}</button>
+            <view class="h-quota pa tac" wx:if="{{hotIsShowRemain&&item.quota}}">剩余名额<text>{{item.quota}}%</text>
+            </view>
+        </view>
+    </view>
+</view>

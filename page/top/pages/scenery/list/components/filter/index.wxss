@@ -1,0 +1,15 @@
+@import "../../../../../page/top/pages/scenery/list/components/filter/templates/skeleton/index.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+.filter-skeleton-container,.list-filter {
+    margin-top: -2rpx
+}
+
+.filter-skeleton-container {
+    backdrop-filter: blur(10rpx);
+    background: linear-gradient(0deg,#fff 83%,hsla(0,0%,100%,.8));
+    border-radius: 30rpx 30rpx 0 0;
+    padding: 20rpx 0;
+    width: 100%
+}

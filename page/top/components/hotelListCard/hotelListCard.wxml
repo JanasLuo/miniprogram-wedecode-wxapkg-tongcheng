@@ -1,0 +1,13 @@
+<view class="hotel-wrap hotel-class">
+    <view class="hotel-title">
+        <view class="title">
+            <view class="sceneryName">{{sceneryTitle}}</view>
+            <view class="text">附近酒店</view>
+        </view>
+        <view bindtap="goList" class="more" wx:if="{{hotelListUrl}}">
+            <text>查看更多</text>
+            <image class="iconArr" src="https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_arr_grey@2x.png"></image>
+        </view>
+    </view>
+    <sourceList bind:expose="handleExposeTrack" bind:jump="handleJump" listData="{{listData}}" size="{{size}}" type="horizontal"></sourceList>
+</view>

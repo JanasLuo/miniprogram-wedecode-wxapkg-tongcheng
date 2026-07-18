@@ -1,0 +1,343 @@
+<template name="airport-pickup">
+    <view class="pickup__line">
+        <view bindtap="onFPickupSelect" class="pickup__content" data-airport-name="{{order.marker?order.endAddress:order.startAddress}}">
+            <block wx:if="{{order}}">
+                <view class="pickup__text">
+                    <view class="pickup__text--big" wx:if="{{order.flt}}">{{order.flt}}</view>
+                    <view class="pickup__text--small">
+                        <text overflow="ellipsis">{{order.marker?order.endAddress:order.startAddress}}</text>
+                    </view>
+                </view>
+                <view class="pickup__text--light" wx:if="{{order.flightArrDate}}">
+                    <text overflow="ellipsis">预计{{order&&order.international?'当地时间':''}}{{format.time(order.flightArrDate)}}到达</text>
+                </view>
+            </block>
+            <view class="pickup__placeholder" wx:else>请选择接机航班</view>
+        </view>
+        <view bindtap="clickMyOrder" class="pickup__myorder" data-callback="sFlightBack" data-flight-code="{{order&&order.flt}}" data-i="0" data-j="1" data-order-id="{{order&&order.orderId}}" data-product-id="12" data-station-name="{{order.marker?order.endAddress:order.startAddress}}">我的航班</view>
+    </view>
+    <view class="pickup__line">
+        <view bindtap="onFPickupLocationSelect" class="pickup__content" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="0" data-j="1" data-product-id="12">
+            <view wx:if="{{poi&&poi.endAddress}}">{{poi.endAddress}}</view>
+            <view class="pickup__placeholder" wx:else>请选择送达地</view>
+            <view catchtap="setSiteTips" class="site_tips flex" wx:if="{{siteTips}}">
+                <view class="site_tips_text">
+                    <text overflow="ellipsis">{{siteTips.endAddress}}</text>
+                </view>
+                <view catchtap="closeSiteTips" class="site_tips_close"></view>
+            </view>
+        </view>
+    </view>
+    <view class="pickup__line" wx:if="{{order&&order.international||poi&&poi.endinternational}}">
+        <view bindtap="onFPickupSelectPerson" class="pickup__content" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="0" data-j="1" data-product-id="12">
+            <view class="flex" wx:if="{{selectPerson}}">
+                <view>{{selectPerson.adultsNum}}成人 {{selectPerson.childrenNum}}儿童</view>
+                <view wx:if="{{selectPerson.max}}">(≤ {{selectPerson.max}}岁)</view>
+            </view>
+            <view class="pickup__placeholder" wx:else>请填写乘车人数</view>
+        </view>
+    </view>
+</template>
+<template name="airport-dropoff">
+    <view class="pickup__line">
+        <view bindtap="onFDropoffLocationSelect" class="pickup__content" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="0" data-j="0" data-product-id="13">
+            <view wx:if="{{isLoaction}}">正在获取您的定位..</view>
+            <view wx:elif="{{poi&&poi.startAddress}}">{{poi.startAddress}}</view>
+            <view class="pickup__placeholder" wx:else>请选择出发地</view>
+            <view catchtap="setSiteTips" class="site_tips flex" wx:if="{{siteTips}}">
+                <view class="site_tips_text">
+                    <text overflow="ellipsis">{{siteTips.startAddress}}</text>
+                </view>
+                <view catchtap="closeSiteTips" class="site_tips_close"></view>
+            </view>
+        </view>
+        <view bindtap="onMyPosLocate" class="pickup__myorder" data-i="0" data-j="0" data-order-id="{{order&&order.orderId}}" data-product-id="13" data-toset="1">当前位置</view>
+    </view>
+    <view class="pickup__line">
+        <view bindtap="onFDropoffSelect" class="pickup__content" data-show-name="{{order.marker?order.startAddress:order.endAddress}}">
+            <block wx:if="{{order}}">
+                <block wx:if="{{order.marker}}">
+                    <view class="pickup__text">
+                        <view class="pickup__text--big" wx:if="{{order.flt}}">{{order.flt}}</view>
+                        <view class="pickup__text--small" wx:if="{{order.startAddress}}">
+                            <text overflow="ellipsis">{{order.startAddress}}</text>
+                        </view>
+                    </view>
+                    <view class="pickup__text--light" wx:if="{{order._startUseTimeText}}">
+                        <text overflow="ellipsis">{{order._startUseTimeText}}</text>
+                    </view>
+                </block>
+                <block wx:else>
+                    <view wx:if="{{order.endAddress}}">
+                        <text>{{order.endAddress}}</text>
+                    </view>
+                </block>
+            </block>
+            <view class="pickup__placeholder" wx:else>
+                <text>请选择航站楼</text>
+            </view>
+        </view>
+        <view bindtap="clickMyOrder" class="pickup__myorder" data-callback="sFlightBack" data-flight-code="{{order&&order.flt}}" data-i="0" data-j="0" data-order-id="{{order&&order.orderId}}" data-product-id="13" data-station-name="{{order.marker?order.startAddress:order.endAddress}}">我的航班</view>
+    </view>
+    <view class="pickup__line" wx:if="{{poi&&order&&format.isShowTime(poi,order,'sj')}}">
+        <view bindtap="clickTimeSelect" class="pickup__content" data-i="0" data-init-date="{{time.startUseTime||time.useTime}}" data-j="0" data-product-id="13">
+            <view wx:if="{{time.useTime}}">
+                <text>{{format.time(time.useTime,time.recent)}} 用车</text>
+            </view>
+            <view class="pickup__placeholder" wx:else>
+                <text>请选择出发时间</text>
+            </view>
+        </view>
+    </view>
+    <view class="pickup__line" wx:if="{{order&&order.international||poi&&poi.startinternational}}">
+        <view bindtap="onFPickupSelectPerson" class="pickup__content" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="0" data-j="0" data-product-id="12">
+            <view class="flex" wx:if="{{selectPerson}}">
+                <view>{{selectPerson.adultsNum}}成人 {{selectPerson.childrenNum}}儿童</view>
+                <view wx:if="{{selectPerson.max}}">(≤ {{selectPerson.max}}岁)</view>
+            </view>
+            <view class="pickup__placeholder" wx:else>请填写乘车人数</view>
+        </view>
+    </view>
+</template>
+<template name="railway-dropoff">
+    <view class="pickup__line">
+        <view bindtap="onTDropoffLocationSelect" class="pickup__content" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="1" data-j="0" data-product-id="15">
+            <view wx:if="{{isLoaction}}">正在获取您的定位..</view>
+            <view wx:elif="{{poi&&poi.startAddress}}">
+                <text>{{poi.startAddress}}</text>
+            </view>
+            <view class="pickup__placeholder" wx:else>
+                <text>请选择出发地</text>
+            </view>
+            <view catchtap="setSiteTips" class="site_tips flex" wx:if="{{siteTips}}">
+                <view class="site_tips_text">
+                    <text overflow="ellipsis">{{siteTips.startAddress}}</text>
+                </view>
+                <view catchtap="closeSiteTips" class="site_tips_close"></view>
+            </view>
+        </view>
+        <view bindtap="onMyPosLocate" class="pickup__myorder" data-i="1" data-j="0" data-product-id="15" data-toset="1">当前位置</view>
+    </view>
+    <view class="pickup__line">
+        <view bindtap="clickTrainStation" class="pickup__content" data-i="1" data-j="0" data-product-id="15" data-station-code="{{order.trainNum}}" data-station-name="{{order.marker?order.startAddress:order.endAddress}}">
+            <block wx:if="{{order}}">
+                <view class="pickup__text--big">{{order.marker?order.startAddress:order.endAddress}}</view>
+                <view class="pickup__text--light" wx:if="{{order.trainNum&&order.trainDepDate}}">
+                    <text overflow="ellipsis">{{order.trainNum}} 预计{{format.time(order.trainDepDate)}}出发</text>
+                </view>
+            </block>
+            <view class="pickup__placeholder" wx:else>请选择火车站</view>
+        </view>
+        <view bindtap="clickMyOrder" class="pickup__myorder" data-callback="sTrainBack" data-i="1" data-j="0" data-order-id="{{order&&order.orderId}}" data-product-id="15" data-station-code="{{order.trainNum}}" data-station-name="{{order.marker?order.startAddress:order.endAddress}}">我的车次</view>
+    </view>
+    <view class="pickup__line" wx:if="{{poi&&order&&format.isShowTime(poi,order,'sj')}}">
+        <view bindtap="clickTimeSelect" class="pickup__content" data-i="1" data-init-date="{{time.startUseTime||time.useTime}}" data-j="0" data-product-id="15">
+            <view wx:if="{{time.useTime}}">
+                <text>{{format.time(time.useTime,time.recent)}} 用车</text>
+            </view>
+            <view class="pickup__placeholder" wx:else>
+                <text>请选择出发时间</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="railway-pickup">
+    <view class="pickup__line">
+        <view bindtap="clickTrainStation" class="pickup__content" data-i="1" data-j="1" data-product-id="14" data-station-code="{{order.trainNum}}" data-station-name="{{order.marker?order.endAddress:order.startAddress}}">
+            <block wx:if="{{order}}">
+                <view class="pickup__text--big">{{order.marker?order.endAddress:order.startAddress}}</view>
+                <view class="pickup__text--light" wx:if="{{order.trainNum&&order.trainArrDate}}">
+                    <text overflow="ellipsis">{{order.trainNum}} 预计{{format.time(order.trainArrDate)}}到达</text>
+                </view>
+            </block>
+            <view class="pickup__placeholder" wx:else>请选择火车站</view>
+        </view>
+        <view bindtap="clickMyOrder" class="pickup__myorder" data-callback="sTrainBack" data-i="1" data-j="1" data-order-id="{{order&&order.orderId}}" data-product-id="14" data-station-code="{{order.trainNum}}" data-station-name="{{order.marker?order.endAddress:order.startAddress}}">我的车次</view>
+    </view>
+    <view class="pickup__line">
+        <view bindtap="onTPickupLocationSelect" class="pickup__content" data-i="1" data-j="1" data-product-id="14">
+            <view wx:if="{{poi&&poi.endAddress}}">
+                <text>{{poi.endAddress}}</text>
+            </view>
+            <view class="pickup__placeholder" wx:else>
+                <text>请选择送达地</text>
+            </view>
+            <view catchtap="setSiteTips" class="site_tips flex" wx:if="{{siteTips}}">
+                <view class="site_tips_text">
+                    <text overflow="ellipsis">{{siteTips.endAddress}}</text>
+                </view>
+                <view catchtap="closeSiteTips" class="site_tips_close"></view>
+            </view>
+        </view>
+    </view>
+    <view class="pickup__line" wx:if="{{poi&&order&&format.isShowTime(poi,order,'jz')}}">
+        <view bindtap="clickTimeSelect" class="pickup__content" data-i="1" data-init-date="{{time.endUseTime||time.useTime}}" data-j="1" data-product-id="14">
+            <view wx:if="{{time.useTime}}">
+                <text>{{format.time(time.useTime,time.recent)}} 用车</text>
+            </view>
+            <view class="pickup__placeholder" wx:else>
+                <text>请选择出发时间</text>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="taxi">
+    <view class="wait-book-car" wx:if="{{waitCardList&&waitCardList.length>0}}">
+        <view class="w-c-c-box">
+            <image class="w-c-icon" src="https://file.40017.cn/xcxpub/xcx/home/usercar/home_wait_book1.png"></image>
+            <scroll-view bounces="{{false}}" class="s-w-c-c" scrollX="{{true}}" showScrollbar="{{false}}" type="list">
+                <view class="w-c-card">
+                    <view catchtap="chooseWaitCard" class="w-cc-item" data-index="{{cardIndex}}" wx:for="{{waitCardList}}" wx:for-index="cardIndex" wx:for-item="ci" wx:key="cardIndex">
+                        <view class="w-cc-left">
+                            <view class="w-cc-i-ttl">{{ci.title}}<text wx:if="{{ci.tagText}}">{{ci.tagText}}</text>
+                            </view>
+                            <view class="w-cc-i-tc {{ci.useCarWay==1?'':'text6'}}">{{ci.formatTime||''}}<text class="w-cc-i-c {{ci.useCarType==1?'act':''}}">{{ci.fromLbsInfo&&( ci.useCarWay==1?ci.fromLbsInfo.short_city:format.clip6(ci.fromLbsInfo.address) )}}</text>-<text class="w-cc-i-c {{ci.useCarType==2?'act':''}}">{{ci.toLbsInfo&&( ci.useCarWay==1?ci.toLbsInfo.short_city:format.clip6(ci.toLbsInfo.address) )}}</text>
+                            </view>
+                        </view>
+                        <view class="w-cc-circle {{curCardIndex==cardIndex?'act':''}}"></view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="w-mask"></view>
+    </view>
+    <view class="pickup__line newc" wx:if="{{j==1}}">
+        <view bindtap="clickTimeSelect" class="pickup__content newc" data-i="2" data-init-date="{{time.useTime}}" data-j="1" data-product-id="{{productId}}">
+            <image class="time-img" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_time.png"></image>
+            <view wx:if="{{time.useTime}}">{{format.time(time.useTime,time.recent)}} 出发</view>
+            <view class="pickup__placeholder newc" wx:else>出发时间</view>
+            <image class="rt-arr" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_arrow.png"></image>
+        </view>
+    </view>
+    <view class="pickup__line newa flex-column {{j==0?'pd-top':''}}">
+        <view bindtap="onTaxiPickupLocationStart" class="pickup__content newa" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="2" data-j="{{j}}" data-product-id="{{productId}}">
+            <view class="dot"></view>
+            <view wx:if="{{isLoaction}}">正在获取您的定位..</view>
+            <view wx:elif="{{tab.data.poi&&tab.data.poi.startAddress}}">
+                <view style="display:flex;align-items: center">
+                    <view>您从</view>
+                    <view class="sta-poi">{{format.clip5(tab.data.poi.startAddress)}}</view>
+                    <view>出发</view>
+                    <image class="rt-arr {{isAndroid?'rt-arr-and':''}}" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_arrow.png"></image>
+                </view>
+            </view>
+            <view class="pickup__placeholder newa" wx:else>定位失败，请输入上车点</view>
+            <view catchtap="onMyPosLocate" class="pick_no_loc" data-i="2" data-j="{{j}}" data-product-id="{{productId}}" data-toset="1" wx:if="{{carRentalLoc&&carRentalLoc.locationFail&&!isLoaction&&!(tab.data.poi&&tab.data.poi.startAddress)}}">
+                <image src="https://pic5.40017.cn/i/ori/1HSYDHZMErC.png"></image>去定位</view>
+        </view>
+        <block wx:if="{{!isLoaction&&tab.data.poi&&tab.data.poi.startAddress}}">
+            <view bindtap="onBestPointStart" class="pickup__bestPoint" wx:if="{{tab.data.bestPoint}}">
+                <view class="point_loc">
+                    <image src="https://file.40017.cn/xcxpub/xcx/home/usercar/home_s_icon5.gif"></image>
+                </view>
+                <view class="point_text">{{tab.data.bestPoint.pop_txt||'推荐在此上车'}}:</view>
+                <view class="point_poi">{{format.clip5(tab.data.bestPoint.startAddress)}}</view>
+                <view class="point_btn">
+                    <image src="https://file.40017.cn/xcxpub/xcx/home/usercar/home_s_icon1.png"></image>
+                </view>
+            </view>
+            <view class="pickup__text--light pickup__text--left" style="color: {{tab.data.poi.tipsColor}}" wx:elif="{{tab.data.poi.pointShowText}}">
+                <text overflow="ellipsis">{{tab.data.poi.pointShowText}}</text>
+            </view>
+        </block>
+    </view>
+    <view class="pickup__line newb pickup__line_new {{curCardIndex>-1&&tab.data.poi&&tab.data.poi.endAddress?'wait-line':''}}">
+        <view bindtap="onTaxiPickupLocationEnd" class="pickup__content newb" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="2" data-j="{{j}}" data-product-id="{{productId}}">
+            <view style="display:flex; align-items: center">
+                <view class="dot"></view>
+                <view class="end-poi" wx:if="{{tab.data.poi&&tab.data.poi.endAddress}}">
+                    <block wx:if="{{!isLoaction&&tab.data.siteTips}}">{{format.clip4(tab.data.poi.endAddress)}}</block>
+                    <block wx:else>{{format.clip3(tab.data.poi.endAddress)}}</block>
+                </view>
+                <view class="pickup__placeholder newb" wx:else>您想去哪儿？</view>
+            </view>
+        </view>
+    </view>
+    <view class="w-time-box pickup__line newb" wx:if="{{curCardIndex>-1&&tab.data.poi&&tab.data.poi.endAddress&&tab.data.poi.startAddress}}">
+        <image class="w-t-icon" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_time.png"></image>
+        <view bindtap="clickTimeSelect" class="w-t-time pickup__placeholder newb" data-i="2" data-init-date="{{time.useTime}}" data-j="0" data-product-id="{{11}}">{{time.useTime?format.time(time.useTime,time.recent)+' 出发':'请选择用车时间'}}</view>
+    </view>
+</template>
+<template name="lift">
+    <view class="pickup__line newa pd-top flex-column">
+        <view bindtap="onTaxiPickupLocationStart" class="pickup__content newa" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="3" data-product-id="{{productId}}">
+            <view class="dot"></view>
+            <view wx:if="{{isLoaction}}">正在获取您的定位..</view>
+            <view wx:elif="{{tab.data.poi&&tab.data.poi.startAddress}}">
+                <view style="display:flex;align-items: center">
+                    <view>您从</view>
+                    <view class="sta-poi">{{format.clip5(tab.data.poi.startAddress)}}</view>
+                    <view>出发</view>
+                    <image class="rt-arr {{isAndroid?'rt-arr-and':''}}" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_arrow.png"></image>
+                </view>
+            </view>
+            <view class="pickup__placeholder newa" wx:else>定位失败，请输入上车点</view>
+            <view catchtap="onMyPosLocate" class="pick_no_loc" data-i="3" data-j="0" data-product-id="{{productId}}" data-toset="1" wx:if="{{carRentalLoc&&carRentalLoc.locationFail&&!isLoaction&&!(tab.data.poi&&tab.data.poi.startAddress)}}">
+                <image src="https://file.40017.cn/newcar/xcx/home/icon-loc.png"></image>去定位</view>
+        </view>
+        <block wx:if="{{!isLoaction&&tab.data.poi&&tab.data.poi.startAddress}}">
+            <view bindtap="onBestPointStart" class="pickup__bestPoint" wx:if="{{tab.data.bestPoint}}">
+                <view class="point_loc">
+                    <image src="https://file.40017.cn/xcxpub/xcx/home/usercar/home_s_icon5.gif"></image>
+                </view>
+                <view class="point_text">{{tab.data.bestPoint.pop_txt||'推荐在此上车'}}:</view>
+                <view class="point_poi">{{format.clip5(tab.data.bestPoint.startAddress)}}</view>
+                <view class="point_btn">
+                    <image src="https://file.40017.cn/xcxpub/xcx/home/usercar/home_s_icon1.png"></image>
+                </view>
+            </view>
+            <view class="pickup__text--light pickup__text--left" style="color: {{tab.data.poi.tipsColor}}" wx:elif="{{tab.data.poi.pointShowText}}">
+                <text overflow="ellipsis">{{tab.data.poi.pointShowText}}</text>
+            </view>
+        </block>
+    </view>
+    <view class="pickup__line newb">
+        <view bindtap="onTaxiPickupLocationEnd" class="pickup__content newb" data-city-id="{{startCityId}}" data-city-name="{{startCityName}}" data-i="3" data-product-id="{{productId}}" style="width: 100%">
+            <view class="sf_new" style="display:flex; align-items: center">
+                <view class="dot"></view>
+                <view class="end-poi end-poi-new" wx:if="{{tab.data.poi&&tab.data.poi.endAddress}}">
+                    <text>{{tab.data.poi.endAddress}}</text>
+                </view>
+                <view class="pickup__placeholder newb" wx:else>您想去哪儿？</view>
+                <view class="coupon_lable" wx:if="{{sfCouponInfo}}">
+                    <text>{{sfCouponInfo}}</text>
+                </view>
+            </view>
+            <view catchtap="setSiteTips" class="site_tips newb" wx:if="{{!isLoaction&&tab.data.siteTips}}">去：<view class="stiptxt">{{format.clip(tab.data.siteTips.endAddress)}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="ucmap">
+    <view class="map-wrap" id="mapwrap">
+        <map bindregionchange="onRegionChange" bindtap="onMapTap" class="uc-map" enableZoom="{{false}}" id="ucMap" latitude="{{_lat||latitude||39.908406}}" longitude="{{_lng||longitude||116.397528}}" scale="{{16}}" style="height:{{isAndroid?'336rpx':'286rpx'}}" subkey="VPQBZ-WKRCP-MMIDC-LP7UT-P27UJ-JEFVN"></map>
+        <cover-view style="position: absolute;bottom: -26rpx;left: 0;width: 100%;height: 30rpx"></cover-view>
+        <view class="poiMarker pending{{mrkPding}}" style="top:{{isAndroid?'70%':'65%'}}">
+            <view bindtap="onPoiMarkerTap" class="recPoiMarker pending{{mrkPding}}" wx:if="{{pickupSpot||poiName}}">
+                <view class="recPoiShowBox" wx:if="{{poi.nearbyCar&&j==0||poi.pointShowText&&i==2&&j==0}}">
+                    <view class="recPoiShowText" wx:if="{{poi.nearbyCar&&j==0}}">
+                        <rich-text nodes="{{poi.nearbyCar}}"></rich-text>
+                    </view>
+                    <view class="recPoiShowText" wx:elif="{{poi.pointShowText&&i==2&&j==0}}">{{poi.pointShowText}}</view>
+                </view>
+                <view class="recPoiContent {{poi.nearbyCar&&j==0||poi.pointShowText&&i==2&&j==0?'recPoiContent2':''}}">
+                    <view class="recPoiTxt">{{format.clip5(pickupSpot||poiName)}}</view>
+                    <image class="recPoiMarkerArrow" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/arrow_gray.png"></image>
+                </view>
+            </view>
+            <view class="reCircle">
+                <view class="reCircleInner pending{{mrkPding}}"></view>
+            </view>
+            <view class="recMarkerZhu"></view>
+            <view class="recMarkerDot"></view>
+        </view>
+        <view bindtap="onMapdetail" class="map-btn map-detl">
+            <image class="map-up-img" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_detl1.png"></image>
+        </view>
+        <view bindtap="onReLocation" class="map-btn map-loc">
+            <image class="map-up-img" src="https://file.40017.cn/travelassistant/weixin/usecar/uc_loc1.png"></image>
+        </view>
+    </view>
+</template>
+
+<wxs module="format" src="../components/pickup/format.wxs"/>

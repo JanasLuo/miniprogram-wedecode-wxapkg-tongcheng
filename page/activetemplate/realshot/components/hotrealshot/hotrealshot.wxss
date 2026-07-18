@@ -1,0 +1,64 @@
+.hot-realshot {
+    background: #fff
+}
+
+.hot-realshot-hide {
+    height: 0;
+    opacity: 0;
+    overflow: hidden
+}
+
+.hot-realshot-show {
+    height: auto;
+    opacity: 1;
+    transition: opacity .3s ease
+}
+
+.hot-realshot-tilte {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-weight: 700;
+    padding: 33rpx 38rpx
+}
+
+.hot-realshot-tilte wx-image {
+    height: 50rpx;
+    margin-right: 10rpx;
+    width: 47rpx
+}
+
+.hot-realshot .empty,.hot-realshot .end,.hot-realshot .loading {
+    color: #666;
+    font-size: 28rpx;
+    padding: 50rpx 0;
+    text-align: center
+}
+
+.hot-skeleton {
+    padding: 0 30rpx 30rpx
+}
+
+.hot-skeleton .skeleton-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20rpx
+}
+
+.hot-skeleton .skeleton-item {
+    animation: skeleton-breathe 1.5s ease-in-out infinite;
+    background-color: #f0f0f0;
+    border-radius: 16rpx;
+    height: 360rpx;
+    width: 48%
+}
+
+@keyframes skeleton-breathe {
+    0%,100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: .5
+    }
+}

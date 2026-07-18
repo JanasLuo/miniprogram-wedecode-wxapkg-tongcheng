@@ -1,0 +1,6 @@
+<view class="custom-input">
+    <input bindblur="onBlur" bindfocus="onFocus" bindinput="onInput" class="input" maxlength="{{maxlength}}" placeholder="{{placeholder}}" placeholderClass="my-placeholder" type="{{type}}" value="{{value}}"></input>
+    <view bindtap="onClear" class="closeBtn" wx:if="{{value&&isFocused}}">
+        <mpImage myClass="clear-icon" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></mpImage>
+    </view>
+</view>

@@ -1,0 +1,25 @@
+<view class="assist-list">
+    <view class="flex-center-between">
+        <view class="assist-list-title flex-1 ellipsis">{{title}}</view>
+        <view bind:tap="clear" class="assist-list-clear flex-center" mark:trackId="100768" wx:if="{{clearable}}">
+            <mpImage myClass="assist-list-clear-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_clear.png"></mpImage>
+            <eventTrack trackData="100767">清空</eventTrack>
+        </view>
+    </view>
+    <view class="assist-list-content flex flex-wrap {{!inited||expandVisible&&!expand?'maxed':''}} {{!inited&&'invisible'}}">
+        <eventTrack style="margin-right: 20rpx" trackData="{{[ clearable?100765:100775,{item:item,index:index} ]}}" wx:if="{{!expandVisible||index<=maxIndex}}" wx:for="{{list}}" wx:key="__uniqueKey">
+            <view bind:tap="onClickItem" class="assist-list-item flex-center" data-index="{{index}}" data-track="{{({item:item,index:index})}}" mark:trackId="{{clearable?100766:100776}}">
+                <mpImage myClass="icon" src="{{item.icon}}" wx:if="{{item.icon}}"></mpImage>
+                <text class="flex-1 ellipsis">{{item.title}}</text>
+            </view>
+        </eventTrack>
+        <view bind:tap="toggleExpand" class="expand flex-center {{!inited&&'invisible'}}" wx:if="{{!inited||expandVisible}}">
+            <eventTrack trackData="{{clearable?100773:100779}}" wx:if="{{expand}}">
+                <mpImage mark:trackId="{{clearable?100766:100776}}" myClass="icon down" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_array_down.png"></mpImage>
+            </eventTrack>
+            <eventTrack trackData="{{clearable?100771:100777}}" wx:else>
+                <mpImage myClass="icon" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_array_down.png"></mpImage>
+            </eventTrack>
+        </view>
+    </view>
+</view>

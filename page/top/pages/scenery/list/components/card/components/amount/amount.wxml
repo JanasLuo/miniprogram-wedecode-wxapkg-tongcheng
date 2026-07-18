@@ -1,0 +1,23 @@
+<view class="amount-container">
+    <view class="amount-box-title" wx:if="{{isFree&&freeText}}">{{freeText}}</view>
+    <block wx:else>
+        <view class="amount-point-box" wx:if="{{point}}">
+            <text class="amount-point-prefix" wx:if="{{prefix}}">{{prefix}}</text>
+            <view class="amount-point-line-price" wx:if="{{linePrice}}">{{linePrice}}</view>
+            <view class="amount-point-price-box">
+                <text class="amount-point-price-label">¥</text>
+                <text class="font-tc-currency-bold amount-point-price-big">{{integerPart}}</text>
+                <text class="font-tc-currency-bold amount-point-price-small" wx:if="{{decimalPart}}">.{{decimalPart}}</text>
+            </view>
+            <text class="amount-point-price-qi">起</text>
+        </view>
+        <view class="red-package-container" wx:if="{{texts.length}}">
+            <block wx:for="{{texts}}" wx:for-index="idx" wx:for-item="text" wx:key="idx">
+                <view class="separator {{texts.length>2&&idx===shortIndex?'short':''}}" wx:if="{{idx!==0}}"></view>
+                <mpImage myClass="changyou-img" src="https://file.40017.cn/img140017cnproduct/mpwl/changyou/chaosheng_text_v2.png" wx:if="{{text==='超省卡'}}"></mpImage>
+                <mpImage myClass="changyou-img" src="https://file.40017.cn/img140017cnproduct/mpwl/changyou/changyou_text_v2.png" wx:elif="{{text==='畅游卡'}}"></mpImage>
+                <text class="red-package-text" wx:else>{{text}}</text>
+            </block>
+        </view>
+    </block>
+</view>

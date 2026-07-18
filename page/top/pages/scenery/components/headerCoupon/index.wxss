@@ -1,0 +1,407 @@
+@import "../../../../page/top/styles/font.wxss";
+
+@import "../../../../page/top/styles/flex.wxss";
+
+@import "../../../../page/top/styles/ellipsis.wxss";
+
+.coupon-tip {
+    animation-duration: .4s;
+    animation-fill-mode: forwards;
+    animation-timing-function: cubic-bezier(.42,-.18,.25,1.32);
+    background: linear-gradient(270deg,#fff 2%,#fff 97%);
+    border: 1rpx solid #ffe6da;
+    border-radius: 10rpx;
+    box-shadow: 0rpx 4rpx 14rpx 0rpx hsla(0,0%,74%,.5);
+    display: flex;
+    left: 15rpx;
+    padding: 0 24rpx 0 34rpx;
+    position: fixed;
+    width: 720rpx;
+    z-index: 20001
+}
+
+.coupon-tip.new {
+    border-radius: 20rpx;
+    padding: 10rpx
+}
+
+.new .coupon {
+    height: 116rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.new .coupon .left {
+    background: #fee;
+    border: 2rpx solid #fde6e6;
+    border-radius: 16rpx 0 0 16rpx;
+    border-right: none;
+    color: #fc2e13;
+    height: 100%;
+    width: 150rpx
+}
+
+.new .coupon .left .price-content {
+    transform: translateX(7rpx)
+}
+
+.new .coupon .left .price {
+    font-family: tc-currency
+}
+
+.new .coupon .left .yuan {
+    font-size: 36rpx;
+    font-weight: 500;
+    margin-left: 4rpx
+}
+
+.new .coupon .right {
+    background: #fee;
+    border: 2rpx solid #fde6e6;
+    border-left: none;
+    border-radius: 0 16rpx 16rpx 0;
+    height: 100%;
+    padding: 0 30rpx 0 44rpx
+}
+
+.new .coupon .right .desc .title {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 30rpx;
+    margin-bottom: 9rpx;
+    transform: translateY(5rpx)
+}
+
+.new .countdown {
+    transform: translateY(4rpx)
+}
+
+.new .countdown .num-box {
+    background: #fde8ea;
+    border-radius: 4rpx;
+    color: #f30;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 36rpx;
+    line-height: 26rpx;
+    width: 30rpx
+}
+
+.new .countdown .num-colon {
+    display: flex;
+    flex-direction: column;
+    height: 11rpx;
+    justify-content: space-between;
+    margin: 0 3rpx
+}
+
+.new .countdown .num-colon .cir {
+    background-color: #f30;
+    border-radius: 50%;
+    height: 3rpx;
+    width: 3rpx
+}
+
+.new .countdown .countdown-desc {
+    margin-left: 3rpx
+}
+
+.new .countdown .countdown-desc,.new .time-desc {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.new .coupon .right .button {
+    background: linear-gradient(90deg,#ff8929,#ff3514);
+    border-radius: 32.5rpx;
+    color: #fff;
+    font-size: 28rpx;
+    font-weight: 500;
+    height: 64rpx;
+    width: 150rpx
+}
+
+.new .coupon .circle {
+    background-color: #fff;
+    border: 2rpx solid #fde6e6;
+    border-radius: 50%;
+    height: 26rpx;
+    left: 150rpx;
+    position: absolute;
+    width: 26rpx;
+    z-index: 100
+}
+
+.new .coupon .circle.top {
+    top: -13rpx
+}
+
+.new .coupon .circle.bottom {
+    bottom: -13rpx
+}
+
+.new .coupon .line {
+    background: #fde6e6;
+    bottom: 0;
+    height: 70rpx;
+    left: 161rpx;
+    margin: auto;
+    position: absolute;
+    top: 0;
+    width: 2rpx
+}
+
+.new .more-icon {
+    height: 29rpx;
+    left: -1rpx;
+    position: absolute;
+    top: -1rpx;
+    width: 69rpx
+}
+
+.coupon-tip.in-down {
+    animation-name: in-down
+}
+
+.coupon-tip.out-up {
+    animation-name: out-up
+}
+
+.coupon-tip.out-left {
+    animation-name: out-left
+}
+
+.coupon-tip.out-right {
+    animation-name: out-right
+}
+
+@keyframes in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-100%)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes out-up {
+    from {
+        opacity: 1;
+        transform: translateY(0)
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-100%)
+    }
+}
+
+@keyframes out-left {
+    from {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-100%)
+    }
+}
+
+@keyframes out-right {
+    from {
+        opacity: 1;
+        transform: translateX(0)
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%)
+    }
+}
+
+.coupon-info {
+    align-items: center;
+    display: flex;
+    height: 110rpx
+}
+
+.coupon-left {
+    display: flex;
+    flex-direction: column;
+    margin-right: 23rpx;
+    text-align: center
+}
+
+.coupon-discount {
+    align-items: baseline;
+    display: flex;
+    justify-content: center;
+    line-height: 1
+}
+
+.discount-value {
+    color: #fc2e13;
+    font-size: 50rpx;
+    font-weight: 500
+}
+
+.discount-unit {
+    color: #fc2e13;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.coupon-condition {
+    color: #fc2e13;
+    font-size: 20rpx
+}
+
+.coupon-right {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: 8rpx
+}
+
+.coupon-message {
+    font-size: 30rpx;
+    line-height: 30rpx;
+    margin-bottom: 8rpx
+}
+
+.message-text {
+    color: #111;
+    font-size: 30rpx
+}
+
+.highlight {
+    color: #fc2e13
+}
+
+.coupon-validity {
+    color: #666;
+    font-size: 24rpx
+}
+
+.coupon-image {
+    height: 94rpx;
+    margin: auto 0 0 auto;
+    width: 87rpx
+}
+
+.coupon-count {
+    align-items: center;
+    background: linear-gradient(116deg,#ff5c1b 7%,#fa2f4a 94%);
+    border-radius: 10rpx 2rpx 10rpx 2rpx;
+    display: flex;
+    height: 29rpx;
+    justify-content: center;
+    left: -1rpx;
+    position: absolute;
+    top: -1rpx;
+    width: 69rpx
+}
+
+.count-text,.coupon-count {
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 500
+}
+
+.message-view {
+    color: #111;
+    display: flex;
+    font-weight: 500
+}
+
+.multiple-list {
+    width: 100%
+}
+
+.multiple-list .circle-icon {
+    background: #ffeaea;
+    border: 2rpx solid #fff;
+    border-radius: 50%;
+    height: 34rpx;
+    left: 0;
+    margin: 0 auto;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34rpx
+}
+
+.multiple-list .circle-icon .cir-icon {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.new .coupon.multiple:first-child {
+    margin-right: 8rpx
+}
+
+.new .coupon.multiple {
+    position: relative
+}
+
+.new .coupon.multiple .left {
+    width: 110rpx
+}
+
+.new .coupon.multiple .circle {
+    left: 110rpx
+}
+
+.new .coupon.multiple .line {
+    left: 121rpx
+}
+
+.new .coupon.multiple .left .yuan {
+    font-size: 26rpx;
+    margin-left: 0
+}
+
+.new .coupon.multiple .right {
+    padding: 0 20rpx 0 30rpx;
+    width: 0
+}
+
+.new .coupon.multiple .right .desc {
+    width: 100%
+}
+
+.new .coupon.multiple .right .desc .title {
+    font-size: 26rpx;
+    line-height: 26rpx;
+    margin-bottom: 12rpx
+}
+
+.new .multiple .countdown .num-box {
+    font-size: 24rpx;
+    height: 32rpx;
+    line-height: 24rpx;
+    width: 28rpx
+}
+
+.new .multiple .countdown .countdown-desc {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.new .multiple .time-desc {
+    font-size: 22rpx;
+    line-height: 31rpx
+}
+
+.new .multiple .more-icon {
+    left: 0;
+    top: 0
+}

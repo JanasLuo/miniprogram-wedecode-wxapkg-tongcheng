@@ -1,0 +1,130 @@
+wx-button::after {
+    border: none
+}
+
+.errView {
+    background-color: #626264;
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: 277rpx;
+    width: 100%
+}
+
+.errView .panel {
+    background: #fff;
+    border-radius: 24px;
+    box-sizing: border-box;
+    color: #333;
+    height: 360rpx;
+    margin: 0 auto;
+    padding: 50rpx;
+    text-align: center;
+    width: 560rpx
+}
+
+.errView .panel wx-image {
+    display: block;
+    height: 100rpx;
+    margin: 0 auto;
+    width: 100rpx
+}
+
+.errView .panel .tip {
+    display: block;
+    font-size: 40rpx;
+    font-weight: 700;
+    margin: 30rpx 0;
+    width: 100%
+}
+
+.errView .panel .subTip {
+    display: block;
+    font-size: 32rpx;
+    width: 100%
+}
+
+.errView>wx-image {
+    display: block;
+    height: 92rpx;
+    margin: 44rpx auto;
+    width: 92rpx
+}
+
+.layout {
+    background-color: #626264;
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: 185rpx;
+    position: relative;
+    width: 100%
+}
+
+.layout wx-text {
+    color: #fff;
+    display: block;
+    font-size: 24rpx;
+    text-align: center
+}
+
+.camera {
+    border: 6rpx solid #11c47a;
+    border-radius: 10px;
+    height: 404rpx;
+    margin: 40rpx auto;
+    position: relative;
+    width: 640rpx
+}
+
+.cover-view {
+    height: 260rpx;
+    position: absolute;
+    right: 21rpx;
+    top: 53rpx;
+    width: 260rpx
+}
+
+.cover-view wx-cover-image {
+    display: block;
+    height: 100%;
+    width: 100%
+}
+
+.oprateBox {
+    bottom: 207rpx;
+    height: 176rpx;
+    justify-content: center;
+    position: absolute;
+    width: 100%
+}
+
+.album,.flash,.oprateBox {
+    align-items: center;
+    display: flex
+}
+
+.album,.flash {
+    background: 0 0;
+    color: #fff;
+    flex-direction: column;
+    font-size: 20rpx;
+    height: 120rpx;
+    line-height: 20rpx;
+    text-align: center
+}
+
+.album wx-image,.flash wx-image {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.takephoto {
+    background: 0 0;
+    height: 176rpx;
+    margin: 0 123rpx;
+    width: 176rpx
+}
+
+.takephoto wx-image {
+    height: 100%;
+    width: 100%
+}

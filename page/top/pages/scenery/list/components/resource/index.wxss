@@ -1,0 +1,55 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/pages/scenery/list/components/resource/templates/skeleton/index.wxss";
+
+.error-container {
+    padding: 160rpx 0
+}
+
+.list-finished {
+    color: #444;
+    font-size: 24rpx;
+    line-height: 1.5;
+    padding: 16rpx 20rpx 0
+}
+
+.list-finished-line {
+    background-color: rgba(199,204,218,.3);
+    height: 1rpx;
+    width: 100%
+}
+
+.list-finished-text {
+    padding: 0 21rpx
+}
+
+.list-loading {
+    color: #969799
+}
+
+.list-loading-icon {
+    height: 32rpx;
+    margin-right: 8rpx;
+    width: 32rpx
+}
+
+.recommend-title-container {
+    align-items: center;
+    background: #fff;
+    box-sizing: border-box;
+    display: flex;
+    padding: 12rpx 20rpx 26rpx;
+    width: 100%
+}
+
+.recommend-img {
+    height: 28rpx;
+    margin-right: 10rpx;
+    width: 28rpx
+}
+
+.recommend-title {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 1
+}

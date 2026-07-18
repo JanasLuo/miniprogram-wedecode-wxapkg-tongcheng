@@ -1,0 +1,12 @@
+<view class="joint-act {{page=='BOOK3'?'book3':''}}" style="{{extendStyle}}" wx:if="{{actInfo}}">
+    <view bind:tap="showLayer" class="joint-act-title">
+        <view class="joint-act-title-bg"></view>
+        <view class="joint-act-title-desc">机票·酒店·火车·用车等消费可累计</view>
+        <sis-icon class="joint-act-title-arrow-right" name="arrow-right"></sis-icon>
+    </view>
+    <view class="joint-act-process">
+        <view class="joint-act-process-inner" style="width: {{barWidth}}px"></view>
+        <view class="joint-act-process-inner-text" style="left: {{barWidth+5}}px">{{barText}}</view>
+        <view class="target" wx:if="{{actInfo.paymentAmount+(orderFee||0)<actInfo.targetAmount}}">¥{{actInfo.targetAmount}}</view>
+    </view>
+</view>

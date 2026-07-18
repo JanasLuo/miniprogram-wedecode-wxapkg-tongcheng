@@ -1,0 +1,125 @@
+<view class="m-coupons m-coupons-{{transferType}} {{isShowCoupons?'m-coupons-show':''}}" hidden="{{passengersLength<1&&(transferType=='FF'||transferType=='TF'||transferType=='FT')||blockByCashBack||blockCouponByCashBack&&!showTCMile}}">
+    <view class="flex u-title-f">
+        <view class="flex-1 tit">
+            <image class="icon-reduce" mode="widthFix" src="https://file.40017.cn/trainwechat/hxicons/flight-reduce-icon.png"></image>·本单优惠</view>
+        <view catchtap="couponChange" class="flex-1 tit-r">共优惠<text class="total-price">¥{{totalDiscount+ffTotalDiscount+choiceMilePirce+deduction*ffDiscountNum+iflightActPrice}}</text>
+            <hxIcon class="flex-1 hx-arrow-down" extendStyle="color:#999999;" name="{{isShowCoupons?'arrow-up':'arrow-down'}}"></hxIcon>
+        </view>
+    </view>
+    <view class="coupons-body" style="display: {{isShowCoupons?'block':'none'}}">
+        <view class="u-discount" wx:if="{{totalReduceAmount+ffTotalDiscount>0||currentDeductInfo&&currentDeductInfo.deduction}}">
+            <view class="flex" wx:if="{{totalReduceAmount+ffTotalDiscount>0}}">
+                <text class="lable-1">减</text>
+                <text class="lable-2">下单立减</text>
+                <view class="flex-1 discount-r">
+                    <text class="c-FF6A39 discount-price">-¥{{totalReduceAmount+ffTotalDiscount}}</text>
+                </view>
+            </view>
+            <view class="flex {{totalReduceAmount+ffTotalDiscount>0&&'label-deduction-padding'}}" wx:if="{{currentDeductInfo&&currentDeductInfo.deduction}}">
+                <text class="lable-1 mr16" wx:if="{{currentDeductInfo.type=='TF'}}">减</text>
+                <text class="lable-deduction">{{currentDeductInfo.labelPrefix}}</text>
+                <view class="flex-1 discount-r">
+                    <text class="c-FF6A39 discount-price">-¥{{currentDeductInfo.deduction*ffDiscountNum}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="{{!flightCouponStatus&&'u-discount'}}">
+            <view class="flex u-discount-f" wx:if="{{!flightCouponStatus&&!(transferType==='TI'||transferType==='IT')}}">
+                <text class="lable-1">券</text>
+                <text class="lable-2">{{transferType=='FF'?'代金券':'机票代金券'}}</text>
+                <view catchtap="openVoucher" class="flex-1 discount-r" data-transportType="F">
+                    <block wx:if="{{transferType=='FF'}}">
+                        <text class="fs-28 {{flightCoupon!==''?'c-FF6A39':'color-9'}}" wx:if="{{flightCouponCount>0&&flightCoupon}}">{{flightShowText}}</text>
+                        <block wx:elif="{{flightCouponCount>0&&!flightCoupon}}">
+                            <text class="fs-28 c-FF6A39">{{flightCouponCount}}张</text>
+                            <text class="fs-28 color-9">可用</text>
+                        </block>
+                        <text class="fs-28 {{flightCoupon!==''?'c-FF6A39':'color-9'}}" wx:else>暂无可用</text>
+                    </block>
+                    <text class="fs-28 {{flightCoupon!==''?'c-FF6A39':'color-9'}}" wx:else>{{flightShowText}}</text>
+                    <hxIcon class="flex-1 hx-arrow-right" extendStyle="color:#b2b2b2;font-size:28rpx !important;" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+            <view class="u-discount-f" wx:if="{{!(transferType==='TI'||transferType==='IT')}}">
+                <flightVoucher bind:canusenum="canusenum" bind:getmaximumvoucher="getFlightMaxVoucher" bindtogglevouchercheck="onMyEvent1" class="flight_voucher" flight="{{flightCouponParams.flight}}" from="hx" hxStyleAB="{{'A'}}" id="flightVoucher" isNewStyle="{{isNewStyle}}" passengerList="{{flightCouponParams.passengerList}}" projectNo="{{flightCouponParams.projectNo}}" queryInfo="{{flightCouponParams.queryInfo}}" serialId="{{flightCouponParams.serialId}}" source="{{flightCouponParams.source}}" title="{{flightCouponParams.title}}" traceId="{{flightCouponParams.traceId}}" wx:if="{{flightCouponParams&&flightCouponStatus&&(!tfCashBackInfo||tfCashBackInfo&&!tfCashBackInfo.blockCoupon)}}">
+                    <text class="lable-1 flight-label-1" wx:if="{{flightVoucherTitle}}">券</text>
+                </flightVoucher>
+            </view>
+            <view class="u-discount-f p-t-30 u-discount-tf" wx:if="{{transferType==='TI'||transferType==='IT'}}">
+                <iflightVoucher bind:canusenum="canusenum" bind:getmaximumvoucher="getFlightMaxVoucher" bindtogglevouchercheck="onMyEvent1" class="flight_voucher" flight="{{flightCouponParams.flight}}" flightIntOrderInfo="{{flightCouponParams.flightIntOrderInfo}}" from="hx" id="flightVoucher" isMaxCheck="{{true}}" isNewStyle="{{isNewStyle}}" passengerList="{{flightCouponParams.passengerList}}" projectNo="{{flightCouponParams.projectNo}}" queryInfo="{{flightCouponParams.queryInfo}}" serialId="{{flightCouponParams.serialId}}" source="{{flightCouponParams.source}}" title="{{flightCouponParams.title}}" traceId="{{flightCouponParams.traceId}}" wx:if="{{flightCouponParams&&flightCouponStatus&&(!tfCashBackInfo||tfCashBackInfo&&!tfCashBackInfo.blockCoupon)}}">
+                    <view class="i-flight-dicount-box" slot="title">
+                        <text class="lable-1">券</text>
+                        <text class="lable-2" wx:if="{{flightCouponParams.title}}">{{flightCouponParams.title}}</text>
+                    </view>
+                </iflightVoucher>
+            </view>
+            <view class="flex u-discount-f p-t-30 {{!(!showTCMile||tfCashBackInfo&&tfCashBackInfo.blockMileage)||tiDiscountShow?'u-discount-tf':''}}" hidden="{{isCloseCoupon||transferType=='FF'||tfCashBackInfo&&tfCashBackInfo.blockTrainCoupon}}">
+                <text class="lable-1">券</text>
+                <text class="lable-2">火车代金券</text>
+                <view catchtap="openVoucher" class="flex-1 discount-r" data-transportType="T">
+                    <block wx:if="{{enableCouponCount}}">
+                        <text class="fs-28 c-FF6A39">{{enableCouponCount}}张</text>
+                        <text class="fs-28 color-9">可用</text>
+                    </block>
+                    <text class="fs-28 {{trainCoupon!==''?'c-FF6A39':'color-9'}}" wx:else>{{trainShowText}}</text>
+                    <hxIcon class="flex-1 hx-arrow-right" extendStyle="color:#b2b2b2;font-size:28rpx !important;" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+            <view class="u-discount" wx:if="{{ifilightActiveList&&ifilightActiveList.length>0&&(transferType==='TI'||transferType=='IT')}}">
+                <view class="flex">
+                    <text class="lable-1">减</text>
+                    <text class="lable-2">限时立减</text>
+                    <view class="flex-1 discount-r">
+                        <text class="c-FF6A39 discount-price">-¥{{ifilightActiveList[0].discountPrice}}</text>
+                    </view>
+                </view>
+                <view class="flex ti-discount-sub">
+                    <text class="lable-deduction lable-deduction_max ft24">{{ifilightActiveList[0].actOuterTitle}}</text>
+                    <view class="flex-1 discount-r">
+                        <text class="discount-price ft24">-¥{{ifilightActiveList[0].discountPrice}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="u-discount u-discount-f" wx:if="{{!(!showTCMile||tfCashBackInfo&&tfCashBackInfo.blockMileage)}}">
+            <view class="flex flight-dicount-box">
+                <text class="lable-1">抵</text>
+                <text class="lable-2">同程里程抵现</text>
+                <hxIcon catchtap="openDeductableInfo" class="hx-doubt-line" name="information-line"></hxIcon>
+                <view catchtap="openDeductableSelect" class="flex-1 discount-r">
+                    <text class="c-666 fs-28" wx:if="{{choiceMilePirce}}">-￥{{choiceMilePirce}}</text>
+                    <view class="reduce-box" wx:else>
+                        <view class="use">待使用</view>
+                        <view class="reduce-tag">
+                            <text>可抵￥{{maxUseMilesPirce}}</text>
+                        </view>
+                    </view>
+                    <hxIcon class="hx-arrow-right hx-arrow-mile" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<popMask id="deductableInfo">
+    <view class="deductableInfo-content" wx:if="{{milesRulesDetail.desc}}">
+        <rich-text nodes="{{milesRulesDetail.desc}}"></rich-text>
+    </view>
+</popMask>
+<popMask id="deductableSelect">
+    <view>
+        <view class="user-miles">里程余额：<text class="user-miles-balance">{{userMiles.balance}}</text>最多可使用{{maxUseMiles}}里程</view>
+        <picker-view bindchange="milesChange" bindpickend="milesChangeEnd" immediateChange="true" indicatorStyle="height: 40px;" style="width: 100%; height: 400rpx" value="{{1}}">
+            <picker-view-column>
+                <view style="line-height: 40px;text-align:center;color:#333;font-size:34rpx;font-weight:bold" wx:for="{{mileageSteps}}" wx:key="index">{{item}}</view>
+            </picker-view-column>
+        </picker-view>
+        <view class="rule-content">使用<span class="c-FF6A39">{{choiceMile}}</span>里程抵扣<span class="c-FF6A39">¥{{choiceMilePirce}}</span>
+        </view>
+    </view>
+</popMask>
+<template name="checkBox">
+    <view bind:tap="toggleChecked" class="reduce-check {{type==='flightMiles'&&'reduce-check-box'}}" data-checked="{{checked}}" data-type="{{type}}">
+        <view class="left">{{title}}</view>
+        <hxIcon class="agreement-icon {{checked?'checked':''}}" name="{{checked?'enjoy':'uncheck'}}"></hxIcon>
+    </view>
+</template>

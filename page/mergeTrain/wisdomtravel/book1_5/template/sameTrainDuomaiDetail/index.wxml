@@ -1,0 +1,10 @@
+<template name="sameTrainDuomaiDetail">
+    <popMask id="sameTrainDuomaiDetail">
+        <view class="stdd-header" slot="head">
+            <view class="stdd-header-title" style="background-image:url({{detailImages[0]}})"></view>
+        </view>
+        <view class="stdd-wrap">
+            <image class="stdd-image" mode="widthFix" src="{{item}}" wx:if="{{index>0}}" wx:for="{{detailImages}}" wx:key="index"></image>
+        </view>
+    </popMask>
+</template>

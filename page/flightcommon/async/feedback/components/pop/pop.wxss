@@ -1,0 +1,69 @@
+.feedbackwrap.hasaward {
+    margin-top: -16rpx
+}
+
+.close {
+    right: 24rpx;
+    top: 18rpx;
+    z-index: 1111
+}
+
+.close,.progress {
+    position: absolute
+}
+
+.progress {
+    display: flex;
+    left: 0;
+    top: 0;
+    width: 100%
+}
+
+.progress .span {
+    background: #e4e4e4;
+    flex-grow: 1;
+    height: 6rpx;
+    margin-right: 4rpx
+}
+
+.progress .span.active {
+    background: #06c584
+}
+
+.bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20rpx 28rpx
+}
+
+.bottom,.btn {
+    align-items: center;
+    display: flex
+}
+
+.btn {
+    background: #06c584;
+    border-radius: 46rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 80rpx;
+    justify-content: center;
+    width: 50%
+}
+
+.btn-plain {
+    background: #fff;
+    border: 1rpx solid #b2b2b2;
+    color: #666;
+    font-weight: 400;
+    margin-right: 28rpx
+}
+
+.btn.big {
+    width: 100%
+}
+
+.btn.disabled {
+    opacity: .5
+}

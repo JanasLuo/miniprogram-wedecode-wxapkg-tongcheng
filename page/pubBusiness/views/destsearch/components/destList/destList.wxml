@@ -1,0 +1,32 @@
+<view class="flex-box flex1" id="content-wrap">
+    <scroll-view scrollWithAnimation class="content-v-left" enhanced="true" scrollTop="{{scrollTopLeft}}" scrollY="true" showScrollbar="{{false}}" style="height: {{scrollBoxHeight}}px; padding-bottom: {{paddingBottom}}px">
+        <view bindtap="changeLeftTab" class="content-v-item flex-center {{tabIndex===index?'active':''}} {{categoryItem.sort==1?'is-first':''}} {{categoryItem.belong==2?'is-domestic':''}} {{categoryItem.belong==1?'is-abroad':''}}" data-index="{{index}}" data-item="{{categoryItem}}" id="leftTab_{{index}}" wx:for="{{categoryList}}" wx:for-item="categoryItem" wx:key="id">
+            <view class="tab-icon"></view>
+            <view class="tab-name ellipsis1">{{categoryItem.name}}</view>
+        </view>
+    </scroll-view>
+    <scroll-view scrollWithAnimation bind:scroll="handleRightScroll" class="content-v-right" enhanced="true" scrollTop="{{scrollTopRight}}" scrollY="true" showScrollbar="{{false}}" style="height: {{scrollBoxHeight}}px; padding-bottom: {{paddingBottom}}px">
+        <view id="anchor_{{index}}" wx:for="{{categoryList}}" wx:key="id">
+            <view class="dest-type1-v" wx:for="{{item.subList}}" wx:for-item="subItem" wx:key="id">
+                <view class="dest-r-t">{{subItem.name}}</view>
+                <view class="dest-item1-list" wx:if="{{subItem.subList[0].picture}}">
+                    <view bindtap="choose" class="dest-item1" data-item="{{subItem_2}}" wx:for="{{subItem.subList}}" wx:for-item="subItem_2" wx:key="id">
+                        <view class="dest-item1-imgv">
+                            <view class="hot-tag flex-vc" wx:if="{{subItem.extra.isHotTag||subItem.extra.isVisaExemption||subItem.extra.isVisaOnArrival}}">
+                                <image class="icon-hot" src="https://pic5.40017.cn/i/ori/1Kakyn9ERKo.png" wx:if="{{subItem.extra.isHotTag&&(subItem.extra.isVisaExemption||subItem.extra.isVisaOnArrival)}}"></image>
+                                <view class="tag-name" wx:if="{{subItem.extra.isHotTag&&!(subItem.extra.isVisaExemption||subItem.extra.isVisaOnArrival)}}">热门</view>
+                                <view class="tag-name" wx:if="{{subItem.extra.isVisaExemption}}">免签</view>
+                                <view class="tag-name" wx:if="{{subItem.extra.isVisaOnArrival}}">落地签</view>
+                            </view>
+                            <image class="img" mode="aspectFill" src="{{subItem_2.picture?subItem_2.picture:''}}"></image>
+                        </view>
+                        <view class="dest-item1-name ellipsis1">{{subItem_2.name}}</view>
+                    </view>
+                </view>
+                <view class="dest-item2-list" wx:else>
+                    <view bindtap="choose" class="dest-item2-name ellipsis1" data-item="{{subItem_2}}" wx:for="{{subItem.subList}}" wx:for-item="subItem_2" wx:key="id">{{subItem_2.name}}</view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</view>

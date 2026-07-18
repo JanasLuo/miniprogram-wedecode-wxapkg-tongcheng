@@ -1,0 +1,8 @@
+<view bindtap="onToggle" class="vip-mile-subsidy flex-box v-flex-center" wx:if="{{visible}}">
+    <view>{{vipMileage.name}}</view>
+    <view catchtap="onShowRule" class="mile-tag thin-border-all" wx:if="{{vipMileage.rule}}">{{ruleTagText}}</view>
+    <view class="flex1 mile-des">赠{{vipMileage.mileage}}里程，<text wx:if="{{!vipMileage.checked}}">可</text>
+        <text wx:else>已</text>抵<text class="red-color">{{vipMileage.amount}}元</text>
+    </view>
+    <view class="mile-train-radio train-radio {{vipMileage.checked?'checked':''}}"></view>
+</view>

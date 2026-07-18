@@ -1,0 +1,289 @@
+<view class="add-edit-page {{isIphx&&'pad-b-174'}} {{loveCare&&'love-care'}}">
+    <view class="flex-box v-flex-center top-notice" wx:if="{{topNotice}}">
+        <image src="https://file.40017.cn/trainwechat/miniapp/icon-notice-hollow.png"></image>{{topNotice}}</view>
+    <view class="invitation-tips" wx:if="{{from=='invitation'}}">
+        <view class="invitation-tips-title flex-box v-flex-center">新增乘客后给TA买票</view>
+        <view class="invitation-tips-desc flex-box v-flex-center">
+            <view>{{showTrain.fromDate}}</view>
+            <view class="split"></view>
+            <view>{{showTrain.fromTime}}{{showTrain.fromName}}-{{showTrain.toTime}}<block wx:if="{{showTrain.crossDay>0}}">(跨天)</block>{{showTrain.toName}}</view>
+            <view class="split"></view>
+            <view>¥{{showTrain.seatPrice}}/张</view>
+            <view class="split"></view>
+            <view>{{showTrain.trainNo}} {{showTrain.seatName}}</view>
+        </view>
+    </view>
+    <view class="tab-list">
+        <view bindtap="checkCameraAuth" class="identify-cert flex1" wx:if="{{showCertDiscern}}">
+            <view class="ic-main flex-center">
+                <view class="ii-icon"></view>
+                <view class="ii-text">证件便捷添加</view>
+            </view>
+        </view>
+    </view>
+    <view class="main-info-top">
+        <view class="pass-type">
+            <view class="pt-main flex-box">
+                <view class="pt-label flex-y-center">乘客类型</view>
+                <view class="pt-content flex1 flex-y-center">
+                    <block wx:if="{{isLogin&&(!(hx&&hx.flag)||hx&&hx.flag&&hx.isSupportCJ)}}">
+                        <view catchtap="toggleSelectedPassType" class="pt-item-new thin-border-all {{selectedPassType.id==item.id?'pt-item-new-checked':''}}" data-index="{{item.id}}" wx:for="{{passType}}" wx:key="id">{{item.text}}{{from!='appendChild'?'票':''}}</view>
+                    </block>
+                    <block wx:else>
+                        <view catchtap="toggleSelectedPassType" class="pt-item-new thin-border-all {{selectedPassType.id==item.id?'pt-item-new-checked':''}}" data-index="{{item.id}}" wx:if="{{item.id!=ptUtil.cj}}" wx:for="{{passType}}" wx:key="id">{{item.text}}票</view>
+                    </block>
+                </view>
+            </view>
+        </view>
+        <view class="pass-name {{nameTips?'add-name-tips':''}} {{textareaStyle?'textarea-overline':''}} {{nameTips&&textareaStyle?'nametips-textareaoverline':''}}">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>乘客姓名</text>
+                    <view bindtap="showUsernameMask" class="icon-1th icon-explain v-middle self"></view>
+                </view>
+                <view animation="{{backEditAni}}" class="pn-content flex1 flex-y-center">
+                    <textarea alwaysEmbed="{{!0}}" autoHeight="{{!textareaStyle}}" bindblur="nameBlur" bindfocus="nameFocus" bindinput="nameChange" bindlinechange="onLineChange" class="{{lockEdit&&'unabel-edit'}} input-val mar-t-4 name-ipt" disabled="{{lockEdit}}" focus="{{nameAutoFocus}}" maxlength="{{66}}" placeholder="{{namePlaceholderText||'与乘客证件姓名一致'}}" placeholderClass="holder-style" style="{{textareaStyle}}" value="{{name}}"></textarea>
+                    <view class="name-type-deal"></view>
+                    <view class="name-tips" wx:if="{{nameTips}}">{{nameTips}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="pass-name-en" wx:if="{{(!newETStyle||newETStyle&&etStyle.enName)&&shownList.enname}}">
+            <view class="pne-main thin-border-top flex-box">
+                <view class="pne-label flex-y-center">
+                    <view>
+                        <view>英文姓</view>
+                        <view class="en-explain">Surname</view>
+                    </view>
+                </view>
+                <view class="pne-content flex1 flex-y-center">
+                    <input alwaysEmbed="{{!0}}" bindblur="enXingBlur" bindinput="enXingChange" placeholder="如：ZHENG" placeholderClass="holder-style" type="text" value="{{enXing}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="pass-name-en" wx:if="{{(!newETStyle||newETStyle&&etStyle.enName)&&shownList.enname}}">
+            <view class="pne-main thin-border-top flex-box">
+                <view class="pne-label flex-y-center">
+                    <view>
+                        <view>英文名</view>
+                        <view class="en-explain">Given name</view>
+                    </view>
+                </view>
+                <view class="pne-content flex1 flex-y-center">
+                    <input alwaysEmbed="{{!0}}" bindblur="enMingBlur" bindinput="enMingChange" placeholder="如：SAN" placeholderClass="holder-style" type="text" value="{{enMing}}"></input>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{isLogin}}">
+            <view class="pass-type-picker">
+                <view class="ptp-main thin-border-top flex-box">
+                    <view class="ptp-label flex-y-center">
+                        <text>证件类型</text>
+                    </view>
+                    <view bindtap="addOtherCert" class="ptp-content flex1 flex-y-center">
+                        <view class="{{(certChangeLock||lockEdit)&&crossCountryType!=CrossCtryTypes.laos&&'unabel-edit'}} text-val">{{certText}}<view catchtap="showExplain" class="special icon-1th icon-explain" wx:if="{{isUnIdCardChinaPassport}}"></view>
+                        </view>
+                        <view class="arrow icon-1th icon-arrow-rigth"></view>
+                    </view>
+                </view>
+            </view>
+            <certLists12306 bind:certNoChange="certNoChange" bind:handleNationSelect="handleNationSelect" bind:idCardNoCorrect="idCardNoCorrect" bind:idCardNoError="idCardNoError" canEditCertActiveTime="{{passenger.canEditCertActiveTime}}" certNoTips="{{certNoTips}}" hx="{{hx}}" id="certLists" isLogin="{{isLogin}}" letIdCardGo="{{letIdCardGo}}" lockEdit="{{lockEdit}}" lockTcEdit="{{lockTcEdit}}" loveCare="{{loveCare}}" realSelfMap="{{realSelfMap}}" selectedPassType="{{selectedPassType}}"></certLists12306>
+        </block>
+        <block wx:else>
+            <view class="pass-type-picker">
+                <view class="ptp-main thin-border-top flex-box">
+                    <view class="ptp-label flex-y-center">
+                        <text>证件类型</text>
+                    </view>
+                    <view bindtap="addOtherCert" class="ptp-content flex1 flex-y-center">
+                        <view class="{{certChangeLock&&'unabel-edit'}} text-val">{{certText}}<view catchtap="showExplain" class="special icon-1th icon-explain" wx:if="{{isUnIdCardChinaPassport}}"></view>
+                        </view>
+                        <view class="arrow icon-1th icon-arrow-rigth"></view>
+                    </view>
+                </view>
+            </view>
+            <certListsTc bind:certNoChange="certNoChange" bind:handleNationSelect="handleNationSelect" bind:idCardNoCorrect="idCardNoCorrect" bind:idCardNoError="idCardNoError" certNoTips="{{certNoTips}}" hx="{{hx}}" id="certLists" isLogin="{{isLogin}}" isPerfect="{{isPerfect}}" lockEdit="{{lockEdit}}" lockTcEdit="{{lockTcEdit}}" loveCare="{{loveCare}}" realSelfMap="{{realSelfMap}}" selectedPassType="{{selectedPassType}}"></certListsTc>
+        </block>
+        <view class="pass-sex">
+            <view class="ps-main thin-border-top flex-box">
+                <view class="ps-label flex-y-center">性别</view>
+                <view class="ps-content flex1 flex-y-center">
+                    <view catchtap="toggleSelectedSexType" class="pt-item-new thin-border-all {{(addLock||lockEdit||1)&&'unabel-edit'}} {{selectedSexType.id==item.id?'pt-item-new-checked':''}}" data-index="{{item.id}}" wx:for="{{sexType}}" wx:key="id">{{item.text}} </view>
+                </view>
+            </view>
+        </view>
+        <view class="pass-born-year" wx:if="{{(!newETStyle||newETStyle&&etStyle.bDate)&&shownList.bdate}}">
+            <view class="pby-main thin-border-top flex-box">
+                <view class="pby-label flex-y-center">
+                    <text>出生日期</text>
+                </view>
+                <view bindtap="openTcPickerBornDate" class="pby-content flex1 flex-y-center">
+                    <text class="holder-style" wx:if="{{!bornDate}}">请选择出生日期</text>
+                    <text class="{{(addLock||lockEdit&&!passenger.canEditBornDate)&&'unabel-edit'}} picker-val" wx:else>{{bornDate}}</text>
+                    <view class="arrow icon-1th icon-arrow-rigth"></view>
+                </view>
+            </view>
+        </view>
+        <view animation="{{countryEditAni}}" class="pass-country {{countryTips&&'add-country-tips'}}" wx:if="{{(!newETStyle||newETStyle&&etStyle.bCountry)&&shownList.bcountry}}">
+            <view class="pc-main thin-border-top flex-box">
+                <view class="pc-label flex-y-center">
+                    <text>国家/地区</text>
+                </view>
+                <view class="pc-content flex1 flex-y-center" wx:if="{{lockedCountry}}">
+                    <text class="country-name unabel-edit text-val">{{ctyName}}</text>
+                </view>
+                <view bindtap="selectCountry" class="pc-content flex1 flex-y-center" wx:else>
+                    <text class="country-name" wx:if="{{ctyName}}">{{ctyName}}</text>
+                    <text class="holder-style" wx:else>选择国家/地区</text>
+                    <view class="arrow icon-1th icon-arrow-rigth"></view>
+                    <view class="name-tips" wx:if="{{countryTips}}">{{countryTips}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="pass-name">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>手机号码</text>
+                </view>
+                <view class="pn-content flex1 flex-y-center">
+                    <span class="phone-text">(+86)</span>
+                    <input alwaysEmbed="{{!0}}" bindblur="focusInputBlur" bindfocus="phoneInputFocus" bindinput="phoneChange" class="input-val mar-t-4 {{isLogin&&passenger.isOwner&&'unabel-edit'}}" data-focus-prop="phoneFocus" disabled="{{isLogin&&passenger.isOwner}}" focus="{{phoneFocus}}" maxlength="11" placeholder="请准确填写手机号" placeholderClass="holder-style" type="number" value="{{newPhone}}"></input>
+                </view>
+                <view catchtap="gotoVerifyPassenger" class="phone-uncheck flex-y-center" data-passenger="{{passenger}}" wx:if="{{passenger.mobile&&pubWxs.getPassMobStatus(mobileStatus,noVerifyAb,isLogin)==-1}}">去核验</view>
+            </view>
+        </view>
+        <view class="pass-name" wx:if="{{!hasIdcard&&!hasIdcard1th&&!hasFjlz&&!hasGatjzz&&(!passPortChina||passPortChina&&!isPassportCert)}}">
+            <view class="pn-main thin-border-top flex-box">
+                <view class="pn-label flex-y-center">
+                    <text>电子邮箱</text>
+                </view>
+                <view class="pn-content flex1 flex-y-center">
+                    <input alwaysEmbed="{{!0}}" bindinput="emailChange" class="input-val mar-t-4 {{passenger.isOwner&&'unabel-edit'}}" disabled="{{passenger.isOwner}}" placeholder="请准确填写邮箱地址" placeholderClass="holder-style" type="text" value="{{email}}"></input>
+                </view>
+            </view>
+        </view>
+        <view class="user-tips">
+            <view class="ut-txt">
+                <view wx:if="{{isPassportCert}}"> *温馨提示：大陆或外籍护照购票请携带护照原件至人工窗口取票；<text style="color:#FF6A39">港澳台护照无法取票</text>。（港澳同胞请使用港澳居民往来内地通行证购票，台湾同胞请使用台湾居民往来大陆通行证购票） </view>
+                <block wx:if="{{!hasIdcard&&!hasIdcard1th&&!hasFjlz&&!hasGatjzz&&(!passPortChina||passPortChina&&!isPassportCert)}}">*铁路局最新规定，铁路乘客购票需提供本人手机号<block wx:if="{{!hasGatxz&&!hasTwtxz}}">。<block wx:if="{{!isPassportCert}}">港澳台、</block>外籍旅客可提供<text style="color:#FF7864">邮箱或手机号（选填一项）</text>
+                    </block>
+                </block>
+                <block wx:else>*铁路局最新规定，铁路乘客购票需提供<text style="color:#FF6A39">本人手机号</text>
+                </block>
+                <block wx:if="{{selectedPassType.id===ptUtil.children}}"> ，儿童可提供<text style="color:#FF6A39">监护人的手机号</text>
+                </block>
+                <block wx:else> ，老人或无手机号的乘客，可填写亲友手机号。 </block>
+            </view>
+        </view>
+    </view>
+    <view class="main-info-tip" wx:if="{{isLogin}}">*12306规定已通过核验的常用乘客在添加后30天内不可删除；每个账号最多添加{{loginAddUpperLimit}}个常用乘客</view>
+    <ptypedesc childNewPolicy="{{childNewPolicy}}" crossCountryType="{{crossCountryType}}" hx="{{hx}}" isGrab="{{isGrab}}" loveCare="{{loveCare}}" showChild="{{selectedPassType.id===ptUtil.children}}" showCj="{{selectedPassType.id===ptUtil.cj}}" showStudent="{{selectedPassType.id===ptUtil.student}}"></ptypedesc>
+    <view bindtap="deletePassenger" class="delete-pass flex-center" wx:if="{{operat==='2'}}">
+        <view class="icon-del {{passenger.isOwner&&'icon-del-dis'}}"></view>
+        <view class="text-del {{isLogin&&passenger.isOwner&&'unabel-edit'}}">删除乘客</view>
+    </view>
+</view>
+<view class="submit flex-center {{isIphx&&'bottom-34'}} {{loveCare&&'love-care'}}" hidden="{{hideSubmit}}">
+    <view bindtap="submit" class="sub-btn flex-center" wx:if="{{pubWxs.getPassMobStatus(mobileStatus,noVerifyAb,isLogin)==-1}}">下一步</view>
+    <view bindtap="submit" class="sub-btn flex-center" wx:else>完成</view>
+</view>
+<view class="ipx-pad" wx:if="{{isIphx}}"></view>
+<certPop bind:change="certChange" id="certPop"></certPop>
+<popMask id="usernameMask">
+    <view class="pn-explain">
+        <view class="pn-item">
+            <view>【生僻字】</view>如姓名中包含生僻字可直接输入拼音代替，例:“李小垚”可输入为“李小yao”。</view>
+        <view class="pn-item">
+            <view>【繁体字】</view>如姓名中有繁体字无法输入时，可用简体替代。</view>
+        <view class="pn-item">
+            <view>【姓名过长】</view>姓名中汉字与英文字符合计超过30个（1个汉字算2个字符）的，需按姓名中第一个汉字或英文字符开始顺序连续输入30个字符（空格字符不输入），其中英文字符输入时不区别大小写。</view>
+        <view class="pn-item">
+            <view>【特殊符号】</view>姓名中包含“.”或“•”时，请仔细辩析身份证原件上的“.”或“•”，准确输入。</view>
+        <view class="pn-item">
+            <view>【港澳台乘客】</view>使用台湾居民往来大陆通行证、港澳居民来往内地通行证购票，乘车姓名请使用中文简体。</view>
+        <view class="pn-item">
+            <view>【外国乘客】
+</view>使用外国人永久居留身份证或护照购票，姓名支持输入英文及空格。</view>
+    </view>
+</popMask>
+<confirmMsg catch:cancelEvent="goBackEditClick" catch:confirmEvent="addOrEditPassenger" confirmMsg="{{cttmConfirm}}" isShowConfirm="{{isShowCTTM}}">
+    <view slot="customConfirm-slotTitle">
+        <view class="custom-slotTitle">请确认身份信息</view>
+    </view>
+    <view slot="customConfirm-slotMsg">
+        <view class="custom-slotMsg">
+            <view class="custom-slotMsg-label" wx:if="{{!showValidPassPort}}"> 请仔细核对身份信息，以免<text wx:if="{{passList&&passList[0].id!=1}}">无法乘车</text>
+                <text wx:else>出票失败</text>
+            </view>
+            <view class="custom-slotMsg-content">
+                <view class="csc-item">
+                    <text class="csci-key">乘客姓名</text>
+                    <text class="csci-val">{{name}}</text>
+                </view>
+                <view class="csc-item m-t-24" wx:for="{{passList}}" wx:key="index">
+                    <text class="csci-key">{{certTypeShortNames[item.realId]||item.ctitle}}{{showValidPassPort&&!passportForceIntercept&&item.isPassportCert?'号码':''}}</text>
+                    <text class="csci-val">{{item.certNo}}</text>
+                </view>
+            </view>
+            <view class="slotMsg-padding" wx:if="{{showValidPassPort}}">检测到您填写的护照信息与常用的护照格式有出入, 出票后将无法取票乘车, 请核实无误后提交。</view>
+        </view>
+    </view>
+</confirmMsg>
+<confirmMsg catch:cancelEvent="goBackEditCN" catch:confirmEvent="editNameCN" confirmMsg="{{noCNConfirm}}" isShowConfirm="{{isShowNoCN}}">
+    <view slot="customConfirm-slotTitle">
+        <view class="custom-slotTitle-CN">姓名不能包含{{noCNConfirm.lang}}</view>
+    </view>
+    <view slot="customConfirm-slotMsg">
+        <view class="custom-slotMsg-CN">乘客姓名不能包含{{noCNConfirm.lang}}，请修改，否则核验不通过，您将不能购票！</view>
+    </view>
+</confirmMsg>
+<confirmMsg catch:cancelEvent="cancelFunction" catch:confirmEvent="confirmFunction" confirmMsg="{{childPolicyConfirm}}" isShowConfirm="{{isShowCNP}}">
+    <view slot="customConfirm-slotMsg">
+        <view class="custom-slotMsg">
+            <view class="policy-content" wx:if="{{childNewPolicyForce}}">
+                <view class="policy-force" wx:if="{{selectedPassType.id===ptUtil.children}}">{{'['+name+']已满14周岁，不支持购买儿童票，可返回修改或购买成人票'}}</view>
+                <view class="policy-force" wx:else>{{'['+name+']未满14周岁，须购买儿童票，可返回修改或购买儿童票'}}</view>
+            </view>
+            <view class="policy-content" wx:else>
+                <view class="policy-line">
+                    <view class="plc-dot"></view>
+                    <view class="plc-text {{childNewPolicyCurrent==1?'current-p':''}}">年满6周岁且未满14周岁的儿童可购买儿童优惠票</view>
+                </view>
+                <view class="policy-line">
+                    <view class="plc-dot"></view>
+                    <view class="plc-text {{childNewPolicyCurrent==2?'current-p':''}}">年满14周岁的儿童，应当购买成人票。</view>
+                </view>
+                <view class="policy-line">
+                    <view class="plc-dot"></view>
+                    <view class="plc-text {{childNewPolicyCurrent==3?'current-p':''}}">每1名持票成年人旅客可以免费携带一名未满6周岁且不单独占用席位的儿童乘车；超过1名时，超过人数应当购买儿童优惠票。</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</confirmMsg>
+<tc-picker bindchange="bornDateChange" defaultDay="0" end="{{ebornDate}}" id="tcPickerBornDate" model="date" start="{{sbornDate}}" value="{{bornDate}}"></tc-picker>
+<wxModal id="wxModal"></wxModal>
+<d12306List id="d12306List"></d12306List>
+<layerMask bgclose="false" custom="true" id="statusPop" type="B">
+    <view class="s-pop">
+        <view class="s-title">温馨提示</view>
+        <view class="s-tips">
+            <view class="s-item">因【{{popCurrentName}}】大于12周岁，所以无法购买机票儿童票，<text class="s-light">需转成人票</text>
+                <view class="s-item-sub">航司规定：儿童票仅支持2-12(不含)周岁</view>
+            </view>
+            <view class="s-item">火车票可正常购买儿童票<view class="s-item-sub">铁路局规定：儿童票仅支持6-14(含)周岁</view>
+            </view>
+        </view>
+        <view bindtap="closeStatusPop" class="s-btn">确定</view>
+    </view>
+</layerMask>
+<author id="__PrivacyAuthorization"></author>
+<popMask id="cardTypeCases">
+    <view class="card-type-case">
+        <view class="case-box" wx:for="{{currentCardInfo}}" wx:key="index">
+            <view class="text">
+                <view class="dot"></view>{{item.text}}</view>
+            <image class="url" mode="widthFix" src="{{item.url}}"></image>
+        </view>
+    </view>
+</popMask>

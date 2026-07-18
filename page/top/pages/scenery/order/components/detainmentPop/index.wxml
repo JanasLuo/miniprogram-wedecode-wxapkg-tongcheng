@@ -1,0 +1,23 @@
+<popupPageContainer visible="{{detainmentPop.show}}">
+    <view class="detainmentRed-mask">
+        <view class="content-bg">
+            <view class="title">{{detainmentPop.title}}<text vIf="{{detainmentPop.subText}}">{{detainmentPop.subText}}</text>
+            </view>
+            <view class="sub-title-bg">
+                <view class="sub-title" wx:if="{{detainmentRedTimeStr}}">
+                    <image class="icon-time" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_time.png"></image>
+                    <text class="txt">优惠仅剩最后</text>
+                    <text class="{{detainmentRedDay>0?'color-red':'color-red txt-left'}}">{{detainmentRedTimeStr}}</text>
+                </view>
+                <view class="sub-title" wx:else>
+                    <image class="icon-{{detainmentPop.icon}}" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_{{detainmentPop.icon}}.png"></image>
+                    <rich-text nodes="{{detainmentPop.richText}}"></rich-text>
+                </view>
+            </view>
+            <view class="btn-warp">
+                <view catchtap="cancelFn" class="btn">{{detainmentPop.cancelText||'狠心离开'}}</view>
+                <view catchtap="sureFn" class="btn">{{detainmentPop.sureText||'继续预订'}}</view>
+            </view>
+        </view>
+    </view>
+</popupPageContainer>

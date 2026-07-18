@@ -1,0 +1,51 @@
+<view class="national-wrap">
+    <actionsheet bindclose="toggleSheet" contentStyle="padding: 0;" dragClose="{{false}}" id="actionSheet" show="{{show}}" title="选择国家或地区" transitionStyle="height: 85vh;" zIndex="{{25000}}">
+        <view class="national-sheet" id="national-sheet">
+            <view class="top-box" id="top-box">
+                <view class="search-box">
+                    <view class="search-icon search">
+                        <iconx class="iconx magnifier" extendStyle="color: #999;font-size: 32rpx;" name="magnifier"></iconx>
+                    </view>
+                    <input alwaysEmbed bindfocus="searchFocusEv" bindinput="searchInputEv" class="search-input" focus="{{autoFocus}}" maxlength="40" placeholder="中国/CN/cn" placeholderClass="phcolor" type="text" value="{{searchValue}}"></input>
+                    <view bindtap="searchClearEv" class="search-icon clear {{searchValue?'active':''}}">
+                        <iconx class="iconx clear" extendStyle="" name="clear"></iconx>
+                    </view>
+                </view>
+            </view>
+            <view class="search-detail" wx:if="{{!!searchValue}}">
+                <view class="search-list" wx:if="{{searchList&&searchList.length}}">
+                    <view bindtap="searchCheckEv" class="search-item" data-code="{{it1.code}}" data-name="{{it1.name}}" wx:for="{{searchList}}" wx:for-index="in1" wx:for-item="it1" wx:key="code">{{it1.name}}</view>
+                </view>
+            </view>
+            <scroll-view class="national-box" scrollIntoView="{{scrollLetter}}" scrollTop="{{scrollTop}}" scrollY="true" style="{{nationalBoxStyle}}" wx:else>
+                <view class="hot-box">
+                    <view class="hot-title" id="letter_rm">热门国家或地区</view>
+                    <view class="hot-list">
+                        <view bindtap="hotCheckEv" class="hot-item {{it1.checked?'checked':''}}" data-code="{{it1.code}}" data-name="{{it1.name}}" wx:for="{{hotList}}" wx:for-index="in1" wx:for-item="it1" wx:key="code">
+                            <view>{{it1.name}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="letter-box">
+                    <view class="letter-list" wx:if="{{nationalList&&nationalList.length}}">
+                        <view class="letter-col {{it1.open?'active':''}}" wx:for="{{nationalList}}" wx:for-index="in1" wx:for-item="it1" wx:key="title">
+                            <view bindtap="letterToggleEv" class="letter-head" data-title="{{it1.title}}" id="letter_{{it1.title}}">
+                                <text>{{it1.title}}</text>
+                            </view>
+                            <view class="letter-body">
+                                <view bindtap="letterCheckEv" class="letter-item" data-code="{{it2.code}}" data-name="{{it2.name}}" wx:for="{{it1.value}}" wx:for-index="in2" wx:for-item="it2" wx:key="code">
+                                    <text>{{it2.name}} {{it2.code}}</text>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="letter-holder">没有更多了</view>
+                </view>
+                <view catchtouchend="swipeRight" catchtouchmove="swipeRight" catchtouchstart="swipeRight" class="right-box" id="right-box" style="{{rightBoxStyle}}">
+                    <view class="letter" wx:for="{{letterList}}" wx:for-index="in1" wx:for-item="it1" wx:key="in1">{{it1}}</view>
+                </view>
+            </scroll-view>
+            <view class="swipe-letter" hidden="{{!swipeFlag}}">{{swipeLetter}}</view>
+        </view>
+    </actionsheet>
+</view>

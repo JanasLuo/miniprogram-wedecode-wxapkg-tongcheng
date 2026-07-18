@@ -1,0 +1,41 @@
+<template name="newGrabInfo">
+    <view class="panel1 panel2">
+        <view class="panel1-head flex-box v-flex-center">
+            <image class="panel1-head-icon" src="https://file.40017.cn/trainwechat/product/miniapp/bdp/icon_huoche.png"></image>
+            <view class="panel1-head-title">抢票行程</view>
+            <view class="panel2-tag thin-border-all" wx:if="{{isGrabing}}">
+                <view class="icon-grabing"></view>正在抢票中</view>
+            <view class="panel1-tag thin-border-all" wx:if="{{grabRateLevel}}">{{grabFitRule?'出行':'抢票'}}成功率{{grabRateLevel}}</view>
+            <view class="panel1-tag thin-border-all" wx:else>{{grabRate}}<text>%</text>{{grabFitRule?'出行':'抢票'}}成功率</view>
+            <view class="flex1"></view>
+            <block wx:if="{{!isGrabing&&grabTrainList&&grabTrainList.length}}">
+                <view bindtap="goBdTrainList" class="panel1-other">{{grabInfoWxs.trainChecked(grabTrainList).length>0?grabInfoWxs.trainChecked(grabTrainList).length+'个备选':'添加备选'}}</view>
+                <view bindtap="goBdTrainList" class="icon-1th icon-arrow-rigth"></view>
+            </block>
+        </view>
+        <view class="panel1-box">
+            <view class="panel1-box-line1">
+                <text decode="{{true}}">{{grabInfo.showDate}}&nbsp;</text>{{grabInfo.depTime}}{{grabInfo.depStationName}}站-{{grabInfo.arrTime}}{{grabInfo.arrStationName}}站</view>
+            <view class="panel1-box-line2 flex-box v-flex-center">
+                <text decode="{{true}}">{{grabInfo.trainCode}}&nbsp;</text>
+                <view>{{grabSeatInfo.seatClassName}}<text wx:if="{{grabSeatInfo.itemPrice}}">¥{{grabSeatInfo.itemPrice}}</text>
+                </view>
+            </view>
+            <view class="panel2-end-time thin-border-top flex-box" wx:if="{{grabRealEndTime&&grabRealEndTime.showEndTime}}">
+                <view class="flex1">抢票截止时间</view>
+                <view>{{grabRealEndTime.showEndTime}}</view>
+            </view>
+            <view class="panel1-box-speed flex-box v-flex-center thin-border-top" wx:if="{{grabAdvanceChecked&&grabAdvanceChecked.productName}}">
+                <view class="flex1" wx:if="{{!grabFitRule}}">当前<text class="{{grabAdvanceChecked&&grabAdvanceChecked.salePrice>0?'s-light':''}}">{{grabAdvanceChecked&&grabAdvanceChecked.productName}}</text>抢票，加速可提升成功率</view>
+                <view class="flex1 flex-box v-flex-center" wx:else>
+                    <text>当前</text>
+                    <text class="{{grabAdvanceChecked&&grabAdvanceChecked.salePrice>0?'s-light':''}}">{{grabAdvanceChecked&&grabAdvanceChecked.productName}}</text>
+                    <text>帮抢等级，购买助力可提升出行成功率</text>
+                </view>
+                <view bindtap="goOpenSpeed" class="panel1-box-btn thin-border-all">{{grabFitRule?'去提升':'去加速'}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="grabInfoWxs" src="../../page/mergeTrain/baodi/grabBaodiPlan/templateWxs/grabInfo.wxs"/>

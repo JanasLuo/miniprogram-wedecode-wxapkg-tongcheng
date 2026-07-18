@@ -1,0 +1,91 @@
+@import "../../../page/activetemplate/membercenter/util/common.wxss";
+
+.bsha {
+    box-shadow: 0 10px 20px 0 #aba19033
+}
+
+.co-m {
+    color: #333;
+    position: relative
+}
+
+.co-m .tit {
+    font-size: 32rpx;
+    font-weight: 700
+}
+
+.co-m .q-name {
+    font-size: 26rpx
+}
+
+.co-m .ul {
+    display: flex;
+    margin-top: 30rpx;
+    overflow-x: scroll
+}
+
+.co-m .li {
+    background: linear-gradient(180deg,#ffe6ce 35%,#fff 70%,#fff);
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    flex-direction: column;
+    flex-shrink: 0;
+    font-size: 30rpx;
+    font-style: italic;
+    height: 190rpx;
+    margin-bottom: 40rpx;
+    margin-right: 20rpx;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    width: 200rpx
+}
+
+.co-m .li:first-child {
+    margin-left: 30rpx
+}
+
+.co-m .li wx-image {
+    width: 150rpx
+}
+
+.co-m .li .sub-top {
+    margin-top: 100rpx
+}
+
+.co-m .li .sub {
+    color: #999;
+    font-size: 20rpx
+}
+
+.co-m .li .img-bg {
+    box-sizing: border-box;
+    left: 0;
+    padding-top: 35rpx;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 0;
+    width: 100%
+}
+
+.arrow {
+    padding-right: 20rpx;
+    position: relative
+}
+
+.arrow::after {
+    content: "";
+    display: block;
+    height: 20rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12rpx
+}
+
+.arrowG::after {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/member/grayarrow.png) no-repeat;
+    background-size: 100% 100%
+}

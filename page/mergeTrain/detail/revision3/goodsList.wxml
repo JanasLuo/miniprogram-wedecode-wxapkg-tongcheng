@@ -1,0 +1,32 @@
+<template name="goodsList">
+    <view class="ex-goods-head" slot="head"></view>
+    <view class="ex-goods-list">
+        <view class="ex-goods-item" wx:for="{{exShelfs[revCurrSeat.cn]}}" wx:for-item="o" wx:key="index">
+            <view class="ex-goods-item-left">
+                <view class="ex-goods-item-head">
+                    <view class="ex-goods-item-title">{{o.mainTitle}}</view>
+                    <view class="ex-goods-item-sale">+¥{{o.salePriceAndSaleReduce||o.salePrice}}</view>
+                    <view bind:tap="showV3Explain" class="ex-goods-item-explain icon-1th icon-explain" data-index="{{revCurrSeat._index}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}" data-tapfrom="exChange" wx:if="{{o.isShowI}}"></view>
+                </view>
+                <view class="ex-goods-ul">
+                    <view class="ex-goods-li" wx:if="{{sIdx<=1}}" wx:for="{{fns.getTagList(o.sellingPoints)}}" wx:for-index="sIdx" wx:for-item="sp" wx:key="sIdx">
+                        <view class="ex-goods-tag {{sp[0].i?'ex-goods-rich':''}}">
+                            <image class="sell-img" src="{{sp[0].i}}" wx:if="{{sp[0].i}}"></image>
+                            <view class="ex-goods-txt">{{sp[0].t}}</view>
+                        </view>
+                        <view class="ex-goods-tag {{sp[1].i?'ex-goods-rich':''}}" wx:if="{{sp[1]}}">
+                            <image class="sell-img" src="{{sp[1].i}}" wx:if="{{sp[1].i}}"></image>
+                            <view class="ex-goods-txt">{{sp[1].t}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="ex-goods-item-right">
+                <view bindtap="seatBtnTap" class="new-goods-btn new-goods-btn-grab {{revCurrSeat._type=='preRob'?'pre-grab-btn':''}}" data-index="{{revCurrSeat._index}}" data-sku="{{o}}" wx:if="{{revCurrSeat._type=='rob'||revCurrSeat._type=='preRob'}}">{{revCurrSeat._btnTextV3}}</view>
+                <view bindtap="optBtnTap" class="new-goods-btn {{fns.disabledBtn(o,countEnd,nightObj,isWork,nightListToDetail)}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}" data-tapfrom="exChange" wx:else>{{countEnd?'停售':o.buttonText}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="fns" src="../page/mergeTrain/detail/revision/fns.wxs"/>

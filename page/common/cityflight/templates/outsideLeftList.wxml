@@ -1,0 +1,5 @@
+<scroll-view bindscroll="handleScroll" class="iflight_left {{cityIFlightABTest=='A'?'iflight_left_2':''}} translate3d" hidden="{{isSearch}}" scrollIntoView="iflight_{{ifCurrentView}}" scrollY="true" type="list" wx:if="{{tabIndex==1}}">
+    <view class="translate3d_2">
+        <view bindtap="selectIFlightLetter" class="if_letter {{item==iFlightLetter&&'select'}} {{cityIFlightABTest=='A'&&'select2'}}" data-val="{{item}}" id="iflight_{{index}}" wx:for="{{iFlightLeft}}" wx:key="{{item}}">{{item}}</view>
+    </view>
+</scroll-view>

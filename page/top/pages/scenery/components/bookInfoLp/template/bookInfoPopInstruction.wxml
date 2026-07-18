@@ -1,0 +1,95 @@
+<template name="BookInfoPopInstruction">
+    <view class="bmBlock">
+        <view class="bmTitle mb0">预订说明</view>
+        <view class="bm-order" wx:if="{{!isMountList&&bookingNotes.productMode&&bookingNotes.productMode!=23239&&bookingNotes.productId}}">具体详情信息在下单页须知内查看</view>
+        <view class="bmOrderTime" wx:else>
+            <view class="{{bookingNotes.isSry?'shanruyuan':'shanruyuan-hidden'}}">
+                <view class="new-image-title" wx:if="{{bookingNotes.isSry}}">
+                    <image class="image" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/new_sry.png"></image>
+                </view>
+                <view class="body">
+                    <view class="bmLine" wx:if="{{bookingNotes.orderLimitVo&&bookingNotes.orderLimitVo.tagDesc}}">
+                        <view class="bmLabel label" wx:if="{{bookingNotes.orderLimitVo.tagDesc.tag}}">{{bookingNotes.orderLimitVo.tagDesc.tag}}</view>
+                        <view class="bmCont {{bookLimitIndexCopy>=bookLimitIndex?'bookMaxHeight':'up'}} more-fix" id="bookLimitCont">
+                            <view class="bm-text">
+                                <rich-text nodes="{{bookingNotes.orderLimitVo.tagDesc.desc}}"></rich-text>
+                                <view wx:if="{{bookingNotes.orderLimitVo.tagDesc.termOfValidity}}">有效期：{{bookingNotes.orderLimitVo.tagDesc.termOfValidity}}</view>
+                                <view wx:if="{{bookingNotes.orderLimitVo.tagDesc.useDateLimitDesc}}">使用限制：{{bookingNotes.orderLimitVo.tagDesc.useDateLimitDesc}}</view>
+                            </view>
+                            <view bindtap="showBookLimitMoreBoxFn" class="other-more-btn" wx:if="{{bookLimitIndex>-1}}">
+                                <image class="more-icon {{bookLimitIndex>bookLimitIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bmLine" wx:if="{{bookingNotes.enterVo}}">
+                        <view class="bmLabel label" wx:if="{{bookingNotes.enterVo.enterTypeName}}">{{bookingNotes.enterVo.enterTypeName}}</view>
+                        <view class="bmCont">
+                            <view class="bm-text" wx:if="{{bookingNotes.enterVo.enterDesc}}">{{bookingNotes.enterVo.enterDesc}}</view>
+                            <block wx:if="{{bookingNotes.enterVo.supplementDescList&&bookingNotes.enterVo.supplementDescList.length}}">
+                                <view class="bm-text" wx:for="{{bookingNotes.enterVo.supplementDescList}}" wx:key="index">{{item}}</view>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="refundBox" wx:if="{{refundInfo}}">
+                <view class="{{refundInfo.refundType==1?'tuiwuyou':''}}">
+                    <view class="new-image-title" wx:if="{{refundInfo.refundType==1}}">
+                        <image class="image" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/new_twy.png"></image>
+                    </view>
+                    <view class="body">
+                        <view class="bmLine">
+                            <view class="bmLabel label">{{refundInfo.refundType==0?'不可退':refundInfo.refundType==1?'随时退':'有条件退'}}</view>
+                            <view wx:if="{{refundInfo.refundRuleDetailList&&refundInfo.refundRuleDetailList.length}}">
+                                <view class="rm-table-box">
+                                    <view class="rm-table">
+                                        <view class="rm-thead">
+                                            <view class="rm-time-value">取消时间(当地时间)</view>
+                                            <view class="rm-charge-value">损失费用</view>
+                                        </view>
+                                        <view class="rm-rows" wx:for="{{refundInfo.refundRuleDetailList}}" wx:key="index">
+                                            <view class="rm-time-value">{{item.rule}}</view>
+                                            <view class="rm-charge-value">{{item.fee}}</view>
+                                        </view>
+                                    </view>
+                                    <view class="rm-added" wx:if="{{refundInfo.refundSupplementList&&refundInfo.refundSupplementList.length}}">
+                                        <view class="rm-added-text">补充说明</view>
+                                        <view class="rm-added-text" wx:for="{{refundInfo.refundSupplementList}}" wx:key="index">{{refundInfo.refundSupplementList.length!=1?index+1+'.':''}}{{item}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view wx:elif="{{refundInfo.refundSupplementList&&refundInfo.refundSupplementList.length}}">
+                                <view class="bm-text" wx:for="{{refundInfo.refundSupplementList}}" wx:key="index">{{refundInfo.refundSupplementList.length!=1?index+1+'.':''}}{{item}}</view>
+                            </view>
+                        </view>
+                        <view class="bmLine" wx:if="{{refundInfo.changeType==1&&refundInfo.changeRuleDetailList&&refundInfo.changeRuleDetailList.length}}">
+                            <view class="bmLabel label">有条件改</view>
+                            <view class="rm-table-box">
+                                <view class="rm-table">
+                                    <view class="rm-thead">
+                                        <view class="rm-time-value">改期时间</view>
+                                        <view class="rm-charge-value">修改范围</view>
+                                    </view>
+                                    <view class="rm-rows" wx:for="{{refundInfo.changeRuleDetailList}}" wx:key="index">
+                                        <view class="rm-time-value">{{item.rule}}</view>
+                                        <view class="rm-charge-value">{{item.fee}}</view>
+                                    </view>
+                                </view>
+                                <view class="rm-added" wx:if="{{refundInfo.changSupplementList&&refundInfo.changSupplementList.length}}">
+                                    <view class="rm-added-text">补充说明</view>
+                                    <view class="rm-added-text" wx:for="{{refundInfo.changSupplementList}}" wx:key="index">{{refundInfo.changSupplementList.length!=1?index+1+'.':''}}{{item}}</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="bmLine" wx:if="{{!!refundInfo.holidayRefundContent}}">
+                            <view class="bmLabel label">小贴士</view>
+                            <view class="bmCont">
+                                <view class="bm-text">{{refundInfo.holidayRefundContent}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

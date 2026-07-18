@@ -1,0 +1,67 @@
+.select-seat-item {
+    background: #f4f6f9 url(https://file.40017.cn/trainwechat/elec-rewrite-box-unchecked.png) 100% 100%/24rpx 24rpx no-repeat;
+    border: 1rpx solid #f4f6f9;
+    border-radius: 12rpx;
+    padding: 28rpx;
+    position: relative
+}
+
+.select-seat-item.selected {
+    background: #f6fffc url(https://file.40017.cn/trainwechat/elec-rewrite-box-checked.png) 100% 100%/24rpx 24rpx no-repeat;
+    border: 1rpx solid #06c584
+}
+
+.item-head {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center
+}
+
+.item-price {
+    color: #333;
+    font-size: 24rpx
+}
+
+.price-free {
+    color: #06c584
+}
+
+.counter {
+    align-items: center;
+    display: flex;
+    font-size: 32rpx;
+    height: 32rpx;
+    justify-content: center;
+    margin: 24rpx auto 0;
+    width: 152rpx
+}
+
+.add-btn,.sub-btn {
+    background-size: 100%;
+    height: 32rpx;
+    width: 32rpx
+}
+
+.sub-btn {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon/gs-minus.png)
+}
+
+.sub-btn.disabled {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon/gs-minus-disabled.png)
+}
+
+.add-btn {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-add-1th.png)
+}
+
+.add-btn.disabled {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon/gs-add-disabled.png)
+}
+
+.counter-num {
+    color: #333;
+    flex: 1;
+    text-align: center
+}

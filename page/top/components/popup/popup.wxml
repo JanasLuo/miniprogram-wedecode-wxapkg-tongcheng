@@ -1,0 +1,8 @@
+<view wx:if="{{flag}}">
+    <view class="wrap {{wrapAnimate}}" style="background:rgba(0,0,0,{{bgOpacity}})"></view>
+    <view catchtap="hide" class="frame-wrapper {{frameAnimate}}">
+        <view catchtap="catchNone" class="frame" style="padding: 50rpx 20rpx {{safeAreaInsetBottom}}px 20rpx">
+            <slot></slot>
+        </view>
+    </view>
+</view>

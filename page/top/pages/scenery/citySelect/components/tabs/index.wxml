@@ -1,0 +1,11 @@
+<view class="tab">
+    <view class="tab-main flex-center-between">
+        <view bind:tap="handleChangeTab" class="tab-item tab-item-{{index}} flex-center flex-col {{tabIndex===index&&'bold'}}" data-index="{{index}}" data-track="{{({name:item,selectCityId:cityId,locationCityId:locationCity.cityId})}}" mark:trackId="100797" wx:for="{{tabs}}" wx:key="index">{{item}}</view>
+    </view>
+    <view class="tab-pointer">
+        <view class="flex-start-center {{enableTransition?'enable-transition':'disable-transition'}}" style="width: {{tabItemWidth}}; transform: {{tabItemTransform}}">
+            <view class="tab-pointer-line" hidden="{{tabItemTransform===''}}"></view>
+        </view>
+    </view>
+    <view class="tab-line"></view>
+</view>

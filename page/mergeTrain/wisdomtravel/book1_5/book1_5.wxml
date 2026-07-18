@@ -1,0 +1,426 @@
+<import src="../book1_5/template/sameTrainDuomaiDetail/index.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/chooseCombineSeat/chooseCombineSeat.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/chooseHardSeat/chooseHardSeat.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/choosePu/choosePu.wxml"></import>
+<view class="wfbook1-content">
+    <navBar id="navBar" shareBtn="{{shareBtn}}" title="{{pageTitle}}"></navBar>
+    <view hidden="{{!(combinationSeats&&combinationSeats.length||transferType=='TT')}}">
+        <template is="noticeBox" data="{{list:noticeData,pageName:'book1_5',noticeConfig:noticeConfig,transferType:transferType,isIphoneX:isIphoneX}}" wx:if="{{noticeData&&noticeData.length&&(transferType!='TT'||ttSeatLoad)}}"></template>
+        <view hidden="{{isTtTrafficLoaded}}" wx:if="{{transferType=='TT'||transferType=='TTT'}}">
+            <view>
+                <skeleton name="TTTrip"></skeleton>
+            </view>
+        </view>
+        <view class="common-box {{transferType=='FF'&&'common-box-ff'}} {{transferType=='TT'&&trafficInfos[0].sameTrain||transferType!='TT'&&transferType!='FF'&&transferType!='TI'&&transferType!='IT'?' less-padding-bottom':''}} {{book15NewStyle?'new-style':''}}">
+            <view hidden="{{(transferType=='TT'||transferType=='TTT')&&!isTtTrafficLoaded}}">
+                <transportInfo abModel="{{abModel}}" ac="{{arriveCity}}" bind:show-enjoy-detail="checkEnjoyDetail" bind:show-tt-transport-info-pop="showTtTransportInfoPop" bind:stop-over-click-fun="stopOverClickFun" bind:transfer-click-fun="showTransferInfo" bind:transfer-map-click-fun="showTransferMap" bind:transfer-tip-click-fun="showTransferTip" book15NewStyle="{{book15NewStyle}}" collectReqParams="{{collectReqParams}}" dc="{{departCity}}" enjoyList="{{enjoyList}}" enjoyTitle="{{enjoyTitle}}" ffInfoAb="{{ffInfoAb}}" fromSource="1" hasFlightChangeFreeRefund="{{hasFlightChangeFreeRefund}}" huTc="{{signs.huTc}}" isDifferentStation="{{isDifferentStation}}" isFromListRecSameTrain="{{isFromListRecSameTrain}}" isLaosTrain="{{isLaosTrain}}" kongkongB15service="{{kongkongB15service}}" laosStations="{{laosStations}}" logoV="{{logoV}}" planCode="{{planCode}}" signs="{{signs}}" ss="{{trafficInfos}}" tcDuomaiInfo="{{tcDuomaiInfo}}" threeSameTrain="{{threeSameTrain}}" transferServiceConfig="{{transferServiceConfig}}" transferType="{{transferType}}" transfers="{{transfers}}" tt="{{tt}}" ttSeatLoad="{{ttSeatLoad}}"></transportInfo>
+            </view>
+            <block wx:if="{{!book15NewStyle}}">
+                <block wx:if="{{transferType!='FF'&&transferType!='TTT'&&!options.isTcDuomai}}">
+                    <template is="book15RemindNotice" data="{{list:sametrainText,pageName:'book15',type:'1',trafficInfos:trafficInfos}}" wx:if="{{transferType=='TT'&&trafficInfos[0].sameTrain&&trafficInfos[1].sameTrain}}"></template>
+                    <template is="book15RemindNotice" data="{{list:otherNts,pageName:'book15',type:'2'}}" wx:elif="{{transferType!='TT'}}"></template>
+                </block>
+                <template is="book15TcDuomaiNotice" data="{{tcDuomaiInfo:tcDuomaiInfo,pageName:'book15'}}" wx:if="{{options.isTcDuomai}}"></template>
+                <template is="book15RemindNotice" data="{{list:sametrainText,pageName:'book15',type:'1'}}" wx:if="{{threeSameTrain}}"></template>
+                <template is="book15FFRemindNotice" data="{{list:FFRemindNoticeList}}" wx:if="{{FFRemindNoticeList.length&&transferType=='FF'}}"></template>
+            </block>
+            <view class="{{adInfo.isAdBannershown?'ad-banner-container':''}}" wx:if="{{transferType=='FF'&&adInfo.tourInfo}}">
+                <ad adCode="{{adInfo.bannerCode}}" bind:click="adBannerClick" bind:offer="adBannerOffer" bind:shown="adBannerShown" timestamp="{{adInfo.n}}" tourInfo="{{adInfo.tourInfo}}"></ad>
+            </view>
+            <enjoy-services HUTC="{{signs.huTc}}" bind:show-enjoy-detail="checkEnjoyDetail" kongkongB15service="{{kongkongB15service}}" sts="{{enjoyList}}" tfTransferVip="{{tfTransferVip}}" trafficInfos="{{trafficInfos}}" transferType="{{transferType}}" tt="3" wx:if="{{(transferType=='FT'||transferType=='TF'||transferType=='IT'||transferType=='TI')&&enjoyList&&enjoyList.length}}"></enjoy-services>
+        </view>
+        <view class="ff-head-bottom" wx:if="{{transferType=='FF'&&!adInfo.isAdBannershown}}"></view>
+        <combineseat BackLoginConfig="{{Back_Login_Config}}" HkTrain12306Switch="{{HkTrain12306Switch}}" TIData="{{TIData}}" bind:flightChangeFreeRefund="flightChangeFreeRefund" bind:ftSeatingSelected="ftSeatingSelected" bind:loadTTSeat="loadTTSeat" bind:next="handleNextStep" bind:nightAlert="onShowNightAlert" bind:refresh="handleRefresh" bind:seatingSelected="seatingSelected" bind:setChoosedThreeSameTrain="setChoosedThreeSameTrain" bind:setScrollObserver="setScrollObserver" bind:showDiscountGuide="showDiscountGuide" bind:showEnjoyDetail="checkEnjoyDetail" bind:showFFChangePop="showFFChangePop" bind:showFFHbPop="showFFHbPop" bind:showYxDetailEntry="showYxDetailEntry" bind:toLogin="handleToLogin" bind:toQueryDiscountTags="getDiscountTags" boo15SameTrainDuomaiConfig="{{boo15SameTrainDuomaiConfig}}" book15NewStyle="{{book15NewStyle}}" book1MinPrice="{{options&&options.book1MinPrice||''}}" childBabyCount="{{childBabyCount}}" combinationSeats="{{combinationSeats}}" defaultCabin="{{defaultCabin}}" directTrain="{{directTrain}}" discountTagsLoaded="{{discountTagsLoaded}}" enjoyListByTI="{{enjoyList}}" feedbackParams="{{feedbackParams}}" ffInfoList="{{ffInfoList}}" flightCabinRefreshTime="{{flightCabinRefreshTime}}" flightProductSystem="{{flightProductSystem}}" flightProducts="{{flightProducts}}" fourthTrainAB="{{fourthTrainAB}}" fromPassengerType="{{fromPassengerType}}" ftButieganzhiAB="{{abValueCache.ftButieganzhiAB}}" giftpackAb="{{abValueCache.giftpackAb}}" gnmxyhjgc1AB="{{abValueCache.gnmxyhjgc1AB}}" hhpbtcAB="{{hhpbtcAB}}" huixingSceneChange="{{huixingSceneChange}}" hxB15TTGrab="{{hxB15TTGrab}}" hxGrabDeskAB="{{hxGrabDeskAB}}" hxMixDiscountTags="{{hxMixDiscountTags}}" hxccxqtestAB="{{hxccxqtestAB}}" id="combineseat" inrefid="{{options&&options.inrefid||''}}" isFlightTimeChange="{{isFlightTimeChange}}" isFromFlight="{{options&&options.isFromFlight||''}}" isLaosTrain="{{isLaosTrain}}" isTtTrafficLoaded="{{isTtTrafficLoaded}}" isWorkTime="{{isWorkTime}}" kongkongB15service="{{kongkongB15service}}" minPriceFlightProduct="{{minPriceFlightProduct}}" noBianjieEntranceAB="{{noBianjieEntranceAB}}" noBianjieEntranceYejianAB="{{noBianjieEntranceYejianAB}}" options="{{options}}" outRefid="{{outRefid}}" planCode="{{planCode}}" productTypeConfigList="{{productTypeConfigList}}" refId="{{refId}}" restTime="{{restTime}}" selfChooseCombinationSeats="{{selfChooseCombinationSeats}}" showGuidePopAfter="{{showGuidePopAfter}}" showTicktGuidePop="{{showTicktGuidePop}}" spanTime="{{spanTime}}" supportNearLine="{{supportNearLine}}" tcDuomaiInfo="{{tcDuomaiInfo}}" threeTrain12306="{{threeTrain12306}}" trafficInfos="{{trafficInfos}}" transferServiceConfig="{{transferServiceConfig}}" transferType="{{transferType}}" visitPageTimeStamp="{{visitPageTimeStamp}}" workTimeMsg="{{workTimeMsg}}" yhNewStyle="{{abValueCache.yhNewStyle}}" youhuiPriceComplianceAB="{{youhuiPriceComplianceAB}}" youhuiPriceLayerAB="{{youhuiPriceLayerAB}}" youhuiPriceUIAB="{{youhuiPriceUIAB}}"></combineseat>
+    </view>
+    <view hidden="{{combinationSeats&&combinationSeats.length}}" wx:if="{{transferType!='TT'&&transferType!='TTT'}}">
+        <skeleton name="notice" wx:if="{{transferType!=='FF'&&noticeData&&noticeData.length}}"></skeleton>
+        <view wx:if="{{transferType=='FT'||transferType=='TF'||transferType=='IT'||transferType=='TI'}}">
+            <skeleton name="TFTrip"></skeleton>
+            <skeleton name="TFSeat"></skeleton>
+        </view>
+        <view wx:if="{{transferType=='FF'}}">
+            <block wx:if="{{!showFF15fatj}}">
+                <skeleton name="FFTrip"></skeleton>
+                <skeleton name="FFSeat"></skeleton>
+            </block>
+            <view class="kknoresultBox" wx:else>
+                <image class="kknoresult" src="https://file.40017.cn/wisdomtravel/wisdom/hxdetail/noresultKK.png"></image>
+                <view class="kknoresulttips">当前航班已售完，建议您重新查询</view>
+                <view bind:tap="kkb15fatjResearch" class="searchAgain">重新查询</view>
+            </view>
+        </view>
+    </view>
+    <view class="flex1"></view>
+    <bottomLogo showBottomLogo="{{true}}" transferType="{{transferType}}"></bottomLogo>
+    <view class="{{isIphoneX?'bottombar':''}}"></view>
+    <shareMask bind:cardShow="handleCardShow" bind:track="onShareTrack" id="shareMask" isDifferentStation="{{isDifferentStation}}" shareConfig="{{Book15_Share_Config}}" trafficInfos="{{trafficInfos}}"></shareMask>
+    <popMask id="noticePop">
+        <view class="notice-box">
+            <scroll-view scrollX class="notice-list" wx:if="{{concactNoticeTitleList.length>1}}">
+                <view class="notice-inner">
+                    <view bindtap="selectNotice" class="notice-self {{item.active?'notice-active':''}}" data-index="{{index}}" wx:for="{{concactNoticeTitleList}}" wx:key="index">{{item.mainTitle=='航司公告'?'其他公告':item.mainTitle}}<view class="notice-line"></view>
+                    </view>
+                </view>
+            </scroll-view>
+            <scroll-view class="scroll-view measures" scrollTop="0" scrollY="true">
+                <view class="measures-detail flight-box" wx:if="{{item.active}}" wx:for="{{noticeDataItemList}}" wx:key="index">
+                    <view class="subTitle">{{item.title}}</view>
+                    <view class="updateTime" wx:if="{{item.updateTime}}">更新时间：{{item.updateTime}}</view>
+                    <view catchtap="jumpPdfAction" class="content-wrap line no-padding" data-url="{{item.url}}">
+                        <rich-text class="richContent desc {{item.url?'url-style':''}}" nodes="<div class='{{item.expandText=='展开全部'&&item.content.length>=57?'expand-hide':''}}'>{{item.expandText=='展开全部'&&item.content.length>=57?item.contentText:item.richContent}}</div>"></rich-text>
+                        <view bindtap="expandTrain" class="expand" data-measureIndex="{{index}}" wx:if="{{noticeDataItemList.length>1&&item.content!='此地区暂无特殊疫情防控政策措施'&&item.content.length>=57}}">{{item.expandText}}<view class="expand-icon" style="{{item.expandText=='展开全部'?'transform: rotate(90deg)':'transform: rotate(270deg)'}}"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="measures-detail" wx:if="{{item.active}}" wx:for="{{epidemicNoticeInfos}}" wx:key="index">
+                    <view class="address-icon">
+                        <view class="icon"></view>
+                        <view class="dash"></view>
+                    </view>
+                    <view class="line">
+                        <view class="behaviour">{{item.title}}</view>
+                        <view class="tag-list">
+                            <view class="tag" style="{{item.riskLevelStyle}}" wx:if="{{item.riskLevel}}">{{item.riskLevelTxt}}</view>
+                            <view class="tag" style="border-color: #FF7418; color: #FF7418" wx:if="{{item.detect}}">{{item.detect}}</view>
+                            <view class="tag" style="border-color: #FF7418; color: #FF7418" wx:if="{{item.isolation}}">{{item.isolation}}</view>
+                        </view>
+                        <view class="updateTime" wx:if="{{item.updateTime&&item.showUpdateTime==1}}">更新时间：{{item.updateTime}}</view>
+                        <rich-text class="desc" nodes="<div class='{{item.expandText=='展开全部'&&item.content.length>=57?'expand-hide':''}}'>{{item.expandText=='展开全部'&&item.content.length>=57?item.contentText:item.richContent}}</div>"></rich-text>
+                        <view bindtap="expand" class="expand" data-measureIndex="{{index}}" wx:if="{{epidemicNoticeInfos.length>1&&item.content!='此地区暂无特殊疫情防控政策措施'&&item.content.length>=57}}">{{item.expandText}}<view class="expand-icon" style="{{item.expandText=='展开全部'?'transform: rotate(90deg)':'transform: rotate(270deg)'}}"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="measures-detail flight-box" wx:if="{{item.active}}" wx:for="{{flightNoticeList}}" wx:key="index">
+                    <view class="subTitle">{{item.title}}</view>
+                    <view class="updateTime" wx:if="{{item.updateTime&&item.showUpdateTime==1}}">更新时间：{{item.updateTime}}</view>
+                    <view catchtap="jumpPdfAction" class="content-wrap line no-padding" data-url="{{item.url}}">
+                        <view class="richContent desc {{item.url?'url-style':''}} {{item.expandText=='展开全部'&&item.content.length>=57?'expand-hide':''}}" wx:if="{{transferType=='TI'||transferType=='IT'}}">
+                            <block wx:for="{{item.child}}" wx:for-item="subItem" wx:key="text">
+                                <block wx:if="{{subItem.type=='hlink'}}">
+                                    <text wx:for="{{subItem.textList}}" wx:for-index="copyIndex" wx:for-item="textItem" wx:key="copyText">
+                                        <text catchtap="linkCopy" class="{{textItem.link?'wxParse-link':''}}" data-link="{{textItem.link}}">{{textItem.text}}</text>
+                                    </text>
+                                </block>
+                                <rich-text nodes="{{subItem.text||''}}" wx:else></rich-text>
+                            </block>
+                        </view>
+                        <rich-text class="c desc {{item.url?'url-style':''}}" nodes="<div class='{{item.expandText=='展开全部'&&item.content.length>=57?'expand-hide':''}}'>{{item.expandText=='展开全部'&&item.content.length>=57?item.contentText:item.richContent}}</div>" wx:else></rich-text>
+                        <view bindtap="expandFlight" class="expand" data-measureIndex="{{index}}" wx:if="{{flightNoticeList.length>1&&item.content!='此地区暂无特殊疫情防控政策措施'&&item.content.length>=57}}">{{item.expandText}}<view class="expand-icon" style="{{item.expandText=='展开全部'?'transform: rotate(90deg)':'transform: rotate(270deg)'}}"></view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </popMask>
+    <popMask class="transferInfoPop" id="transferInfoPop">
+        <view class="transfer-info-list">
+            <view class="transfer-info-item" wx:for="{{transferNoticeList}}" wx:key="index">
+                <view class="flex-center" style="justify-content: left">
+                    <view class="item-icon" style="background-image: url('https://file.40017.cn/trainwechat/product/img/{{item.icon}}.svg')"></view>
+                    <view class="item-title">{{item.title}}</view>
+                </view>
+                <rich-text class="item-content" nodes="{{item.content}}"></rich-text>
+            </view>
+        </view>
+    </popMask>
+    <popMask class="transferInfoPop" id="enjoyListPop">
+        <view class="transfer-info-list">
+            <view class="transfer-info-item" wx:for="{{enJoyModalList}}" wx:key="index">
+                <view class="item-title">{{item.serviceName}}</view>
+                <view class="item-content">
+                    <view wx:for="{{item.serviceDesc}}" wx:for-item="serviceItem" wx:key="serviceIndex">{{serviceItem}}</view>
+                </view>
+            </view>
+        </view>
+    </popMask>
+    <popMask class="transferInfoPop" id="transferInfoPopNew">
+        <view class="transfer-info-total">
+            <view class="transfer-info-total-tit">
+                <hxIcon class="icon-clock-line" name="clock"></hxIcon>
+                <view>中转停留时长{{date.intMToHM(date.timeDiff(trafficInfos[0].toDateTime,trafficInfos[1].fromDateTime),'ch')}}</view>
+            </view>
+            <view class="transfer-info-tabs" wx:if="{{enJoyModalList&&enJoyModalList.length&&transferNoticeList&&transferNoticeList.length}}">
+                <view bindtap="changeTansferInfoTab" class="transfer-info-tab-item {{transferInfoAnchorCss==='tansfer-info-enjoy-new_active'&&'tab-active'}}" data-type="tansfer-info-enjoy-new">中转服务</view>
+                <view bindtap="changeTansferInfoTab" class="transfer-info-tab-item {{transferInfoAnchorCss==='tansfer-info-tips-new_active'&&'tab-active'}}" data-type="tansfer-info-tips-new">中转须知</view>
+            </view>
+            <view id="info-czw" style="height: 1px; margin-top: -1px"></view>
+            <scroll-view bindscroll="onTransferInfoScroll" class="scroll-transfer-info" enableFlex="{{true}}" scrollIntoView="{{transferInfoAnchor}}" scrollY="true">
+                <block wx:if="{{enJoyModalList&&enJoyModalList.length}}">
+                    <view class="list-enjoy-head" id="tansfer-info-enjoy-new"></view>
+                    <view class="transfer-info-list-enjoy">
+                        <view class="transfer-info-item-new" wx:for="{{enJoyModalList}}" wx:key="index">
+                            <view class="item-title">
+                                <hxIcon class="icon-tick" name="tick"></hxIcon>{{item.serviceTitle||item.serviceName}}</view>
+                            <view class="item-content {{item.collapsed&&'item-content-min'}}">
+                                <view wx:for="{{item.serviceDesc}}" wx:for-item="serviceItem" wx:key="serviceIndex">{{serviceItem}}</view>
+                            </view>
+                            <view bindtap="showMoreEnjoyTips" class="item-more" data-index="{{index}}" wx:if="{{item.collapsed}}">查看全部<hxIcon class="icon-more" name="arrow-down"></hxIcon>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{transferNoticeList&&transferNoticeList.length}}">
+                    <view class="list-tip-head" id="tansfer-info-tips-new"></view>
+                    <view class="transfer-info-list-tips">
+                        <view class="transfer-info-item" wx:for="{{transferNoticeList}}" wx:key="index">
+                            <view class="item-title">
+                                <hxIcon class="icon-tips" name="{{item.icon}}"></hxIcon>
+                                <view>{{item.title}}</view>
+                            </view>
+                            <view class="item-content">{{item.content}}</view>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{doubtList&&doubtList.length}}">
+                    <view class="list-tip-head" id="tansfer-info-tips-new" wx:if="{{!transferNoticeList||!transferNoticeList.length}}"></view>
+                    <view class="trs {{!transferNoticeList||!transferNoticeList.length?'transfer-info-list-tips':'transfer-info-list-tips friendly-tip friendly-tip-question'}}">
+                        <view class="transfer-info-item">
+                            <view class="item-title {{kongkongB15service?'trs-item-title':''}}">
+                                <hxIcon class="icon-doubt" name="doubt" wx:if="{{!kongkongB15service}}"></hxIcon>
+                                <view>{{doubtList[0].title}}</view>
+                            </view>
+                            <view class="item-content">
+                                <view class="item-question-list">
+                                    <view class="{{kongkongB15service?'item-question-item-new':'item-question-item'}} {{kongkongB15service&&index==0?'first-item-new':''}}" wx:for="{{doubtList}}" wx:key="index">
+                                        <block wx:if="{{kongkongB15service}}">
+                                            <view class="left-icon">
+                                                <view class="question-no-new"></view>
+                                                <view class="question-title-new">{{item.subTitle}}</view>
+                                            </view>
+                                            <view class="right-content" wx:if="{{item.content}}">
+                                                <view class="question-line" wx:if="{{index!=doubtList.length-1}}"></view>
+                                                <view class="item-content-new">{{item.content}}</view>
+                                            </view>
+                                        </block>
+                                        <block wx:else>
+                                            <view class="question-no">{{index+1}}</view>
+                                            <view class="question-title">{{item.subTitle}}</view>
+                                            <view class="item-content">{{item.content}}</view>
+                                        </block>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <view class="transfer-info-list-tips friendly-tip" id="honey-guide">
+                    <view class="transfer-info-item" wx:for="{{friendlyTip}}" wx:key="index">
+                        <view class="item-title">
+                            <hxIcon class="icon-tips" name="{{item.icon}}"></hxIcon>
+                            <view>{{item.title}}</view>
+                        </view>
+                        <view class="item-content">{{item.content}}</view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </popMask>
+    <hxAlert autoClose="{{true}}" bind:sure="goOtherList" message="{{hxRemainingTicketsAlert.message}}" visible="{{hxRemainingTicketsAlert.visible}}"></hxAlert>
+    <hxAlert autoClose="{{true}}" bind:sure="goOtherList" message="{{hxHHTimeOutAlert.message}}" visible="{{hxHHTimeOutAlert.visible}}"></hxAlert>
+    <hxAlert autoClose="{{true}}" bind:sure="goOtherList" mainText="查看其他方案" message="{{hxRemainingTimeAlert.message}}" visible="{{hxRemainingTimeAlert.visible}}"></hxAlert>
+    <wxModal id="wxModal"></wxModal>
+    <wxModal id="notFitWxModal">
+        <view class="hx-modal">本中转方案的<text style="color:#FF6A39">换乘时间小于{{hxTransferTime}}分钟</text>，请您充分考虑各种换乘因素的影响，以免赶不上第二程车</view>
+    </wxModal>
+    <view class="moss-password" style="background-image: url({{mossCodeInfo.picture}}); width: {{mossCodeInfo.width}}px; height: {{mossCodeInfo.height}}px" wx:if="{{mossCodeInfo&&mossCodeInfo.picture}}"></view>
+</view>
+<popMask id="FFRemindNotice">
+    <view class="notice-box">
+        <scroll-view scrollX class="notice-list" scrollIntoView="{{'tabFF'+currentFFTabNoticeId}}" scrollWithAnimation="{{true}}" wx:if="{{FFRemindNoticeList.length>1}}">
+            <view class="notice-inner">
+                <view bindtap="selectFFRemindNotice" class="notice-self {{currentFFNoticeActive==item.nt?'notice-active':''}} ff-notice-self" data-index="{{index}}" id="{{'tabFF'+item.nt}}" wx:for="{{FFRemindNoticeList}}" wx:key="index">{{item.nd}}<view class="notice-line ff-notice-line"></view>
+                </view>
+            </view>
+        </scroll-view>
+        <scroll-view class="scroll-view measures ff-measures" scrollIntoView="{{'ff'+currentFFNoticeId}}" scrollTop="0" scrollWithAnimation="{{true}}" scrollY="true">
+            <view class="transferInfoPop">
+                <view class="transfer-info-list">
+                    <view class="potionLine"></view>
+                    <view class="transfer-info-item ff-notice" id="{{'ff'+item.nt}}" wx:for="{{FFRemindNoticeList}}" wx:key="index">
+                        <view class="flex-center" style="justify-content: left">
+                            <view class="item-title">{{item.nd}}</view>
+                        </view>
+                        <rich-text class="richContent desc" nodes="<div class='item-content'>{{item.nr}}</div>"></rich-text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</popMask>
+<popMask class="kkb15fatj-pop" id="kkb15fatj">
+    <view class="kkb15fatj-head" slot="head">
+        <view class="kkb15fatj-title">当前航班<text class="light">已售罄</text>
+        </view>
+        <view class="kkb15fatj-tips">为您推荐 临近时间 低价航班</view>
+    </view>
+    <view class="borderOut">
+        <view class="topImg">智能推荐</view>
+        <view class="borderIn">
+            <view class="content-pop">
+                <view bind:tap="selectPlan" class="flightDetail" data-index="{{index}}" data-item="{{item}}" wx:if="{{item.segmentList&&item.segmentList.length&&item.segmentList[0]&&item.segmentList[1]}}" wx:for="{{ffInfoList}}">
+                    <view class="fi f_trans {{selectedIndex==index?'active':''}} {{item.segmentList[1].toWeek?'crossMargin':''}}">
+                        <view class="f-2">
+                            <view class="f-2-l">
+                                <view class="align-center f2lt">
+                                    <view class="t-p">
+                                        <view class="time font-bold">{{item.segmentList[0].fromTime}}</view>
+                                        <view class="port">{{item.segmentList[0].fromStationName}}{{item.segmentList[0].departureAirportTerminal}}</view>
+                                    </view>
+                                    <view class="flex-center line-b" wx:if="{{item.transferInfoList&&item.transferInfoList.length}}">
+                                        <view class="arrow-line"></view>
+                                        <view class="flex-center stop-w">
+                                            <view class="stop-t">{{item.transferInfoList[0].intervalTimeDesc}}</view>
+                                            <view class="stop-k border-all">中转</view>
+                                            <view class="stop-n">{{item.transferInfoList[0].transferCityName}}</view>
+                                        </view>
+                                    </view>
+                                    <view class="t-p a-t-p">
+                                        <view class="time font-bold">{{item.segmentList[1].toTime}}</view>
+                                        <view wx class="port">{{item.segmentList[1].toStationName}}{{item.segmentList[1].arrivalAirportTerminal}}</view>
+                                        <view class="cross" wx:if="{{item.segmentList[1].toWeek}}">{{date.getMD(item.segmentList[1].toDateTime)}} {{date.getWeek(item.segmentList[1].toDateTime)}}</view>
+                                    </view>
+                                    <view class="f-2-r">
+                                        <view class="org-n lh-1">
+                                            <text class="price-sign psign font-bold font20">¥</text>
+                                            <text class="price-num">{{item.totalPrice}}</text>
+                                        </view>
+                                        <view class="org-seat" wx:if="{{item.adultCabinDescribe}}">{{item.adultCabinDescribe}}</view>
+                                    </view>
+                                </view>
+                                <view class="align-center f2lb">
+                                    <view>
+                                        <i class="logo" style="background:url({{logoWxs.getAirLogo(0,item.segmentList[0].airCompanyCode,logoV)}}) no-repeat center center / contain"></i>
+                                        <text>{{item.segmentList[0].airlineShorterName}}</text>
+                                        <i class="v-line"></i>
+                                        <i class="logo" style="background:url({{logoWxs.getAirLogo(0,item.segmentList[1].airCompanyCode,logoV)}}) no-repeat center center / contain"></i>
+                                        <text>{{item.segmentList[1].airlineShorterName}}</text>
+                                        <i class="v-line"></i>
+                                    </view>
+                                    <view>总{{item.totalRunTimeDesc}}</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="selectBox">
+                        <hxIcon class="agreement-icon {{selectedIndex==index?'checked':''}}" data-id="{{index}}" name="{{selectedIndex==index?'enjoy':'uncheck'}}"></hxIcon>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="content-tips">*请注意新机票的优惠、服务等信息的变化</view>
+    <view class="kkb15fatj-btn" slot="foot">
+        <view class="bookBox">
+            <text bind:tap="kkb15fatjResearch" class="book-btn">重新查询</text>
+            <text bind:tap="selecetThisPlan" class="select-btn">选择该方案</text>
+        </view>
+    </view>
+</popMask>
+<popMask class="kkb15HB-pop" id="kkb15HB">
+    <view class="kkb15HB-head" slot="head">
+        <view class="kkb15fatj-title">当前航班<text class="light">发生航变</text>
+        </view>
+        <view class="kkb15fatj-tips kkb15HB-tips">第{{beforeHBFFData.lateIndex}}程晚点{{beforeHBFFData.lateMin}}分钟，中转停留变更为{{beforeHBFFData.transferAddTime}}</view>
+    </view>
+    <view class="borderOut kkb15HB">
+        <view class="borderIn kkb15HB">
+            <view class="bgColorKKHB flex-between {{beforeHBFFData.iscrossDay||trafficInfos[beforeHBFFData.segIndex].days?'pad42':''}}">
+                <view class="timeL">
+                    <view class="tipL {{beforeHBFFData.iscrossDay||trafficInfos[beforeHBFFData.segIndex].days?'mgb26':''}}">调整前 {{date.getMD(beforeHBFFData.fromDateTime)}}出发</view>
+                    <view class="flex-between">
+                        <view class="startTimeL">{{beforeHBFFData.fromTime}}</view>
+                        <view class="arrowTime l"></view>
+                        <view class="endTimeL">
+                            <view class="crossDay" wx:if="{{beforeHBFFData.iscrossDay}}">{{date.getMD(beforeHBFFData.toDateTime)}}</view>
+                            <text>{{beforeHBFFData.toTime}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="timeC">
+                    <image class="timeC-img" src="https://file.40017.cn/wisdomtravel/wisdom/hxdetail/icon_up.png"></image>
+                </view>
+                <view class="timeR">
+                    <view class="tipR {{trafficInfos[beforeHBFFData.segIndex].days||beforeHBFFData.iscrossDay?'mgb26':''}}">调整后 {{date.getMD(trafficInfos[beforeHBFFData.segIndex].fromDateTime)}}</view>
+                    <view class="flex-between">
+                        <view class="startTimeR">{{trafficInfos[beforeHBFFData.segIndex].fromTime}}</view>
+                        <view class="arrowTime r"></view>
+                        <view class="endTimeR">
+                            <view class="crossDay" wx:if="{{trafficInfos[beforeHBFFData.segIndex].days}}">{{date.getMD(trafficInfos[beforeHBFFData.segIndex].toDateTime)}}</view>
+                            <text>{{trafficInfos[beforeHBFFData.segIndex].toTime}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="tipsBox">
+        <image class="tips-img" src="https://file.40017.cn/wisdomtravel/wisdom/hxdetail/hbtips.png"></image>
+    </view>
+    <view class="planBox">
+        <view class="planTips flex-between">
+            <view class="rtips">同航线推荐</view>
+            <view class="ltips">*请注意新机票的优惠、服务等信息的变化</view>
+        </view>
+        <view>
+            <view bind:tap="selectHBPlan" class="flightDetail kkb15HB" data-index="{{index}}" data-item="{{item}}" wx:if="{{item.segmentList&&item.segmentList.length&&item.segmentList[0]&&item.segmentList[1]}}" wx:for="{{ffInfoList}}">
+                <view class="f_trans kkb15HB {{item.segmentList[1].toWeek?'crossMargin':''}}">
+                    <view class="f-2 kkb15HB">
+                        <view class="f-2-l">
+                            <view class="align-center f2lt">
+                                <view class="t-p">
+                                    <view class="time2 font-bold">{{item.segmentList[0].fromTime}}</view>
+                                    <view class="port2">{{item.segmentList[0].fromStationName}}{{item.segmentList[0].departureAirportTerminal}}</view>
+                                </view>
+                                <view class="flex-center line-b" wx:if="{{item.transferInfoList&&item.transferInfoList.length}}">
+                                    <view class="arrow-line"></view>
+                                    <view class="flex-center stop-w">
+                                        <view class="stop-t">{{item.transferInfoList[0].intervalTimeDesc}}</view>
+                                        <view class="stop-k border-all">中转</view>
+                                        <view class="stop-n">{{item.transferInfoList[0].transferCityName}}</view>
+                                    </view>
+                                </view>
+                                <view class="t-p a-t-p">
+                                    <view class="cross kkb15HB" wx:if="{{item.segmentList[1].toWeek}}">{{date.getMD(item.segmentList[1].toDateTime)}} {{date.getWeek(item.segmentList[1].toDateTime)}}</view>
+                                    <view class="time2 font-bold">{{item.segmentList[1].toTime}}</view>
+                                    <view class="port2">{{item.segmentList[1].toStationName}}{{item.segmentList[1].arrivalAirportTerminal}}</view>
+                                </view>
+                                <view class="f-2-r kkb15HB">
+                                    <view class="org-n">
+                                        <text class="delPrice" wx:if="{{item.totalPrice!=item.discountedPrice}}">¥{{item.totalPrice}}</text>
+                                        <text class="price-sign psign font-bold font20">¥</text>
+                                        <text class="price-num">{{item.discountedPrice||item.totalPrice}}</text>
+                                    </view>
+                                    <view class="lijian" wx:if="{{item.discountAmount}}">
+                                        <text>已优惠¥{{item.discountAmount}}</text>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="align-center f2lb">
+                                <view>
+                                    <i class="logo" style="background:url({{logoWxs.getAirLogo(0,item.segmentList[0].airCompanyCode,logoV)}}) no-repeat center center / contain"></i>
+                                    <text>{{item.segmentList[0].airlineShorterName}}</text>
+                                    <i class="v-line"></i>
+                                    <i class="logo" style="background:url({{logoWxs.getAirLogo(0,item.segmentList[1].airCompanyCode,logoV)}}) no-repeat center center / contain"></i>
+                                    <text>{{item.segmentList[1].airlineShorterName}}</text>
+                                    <i class="v-line"></i>
+                                </view>
+                                <view>总{{item.totalRunTimeDesc}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<popMask id="maxReducePricePop">
+    <template is="maxReducePricePop" data="{{maxReducePrice:maxReducePrice}}"></template>
+</popMask>
+<nightAlert visible="{{showNightAlert}}" nightAlertData="{{nightAlertData}}" wx:if="{{noBianjieEntranceYejianAB&&!isWorkTime&&(transferType==='TT'||transferType==='TTT')}}"></nightAlert>
+<ad adCode="{{adInfo.popCode}}" bind:hidden="adPopClick" bind:willNotShow="canNotShowAdPop" bind:willShow="canShowAdPop" showPopup="{{adInfo.showPopup}}" tourInfo="{{adInfo.tourInfo}}" wx:if="{{transferType=='FF'&&adInfo.tourInfo}}"></ad>
+<stopOver id="stopOver"></stopOver>
+<template is="ttTransportInfoPop" data="{{fs:transportPopInfo}}"></template>
+<hxGuideMarketingPop id="hxGuideMarketingPop" wx:if="{{hxMixDiscountTags}}"></hxGuideMarketingPop>
+
+<wxs module="date" src="../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>
+<wxs module="logoWxs" src="../page/mergeTrain/wisdomtravel/book1_5/wxs/airLogo.wxs"/>

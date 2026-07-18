@@ -1,0 +1,14 @@
+<template name="modelPhoneBox">
+    <view catchtap="noop" catchtouchmove="noop" class="modelPhoneBox">
+        <view catchtap="closeModelPhone" class="modelPhoneBox-mask"></view>
+        <view class="modelPhoneBox-main">
+            <text class="modelPhoneBox-title">联系酒店</text>
+            <view class="phoneul">
+                <view catch:tap="phoneCallTask" class="phoneli" data-phone="{{item}}" wx:for="{{phoneList}}" wx:key="{{item}}">
+                    <text class="phonetext">酒店电话：</text>
+                    <text class="phonenum">{{item}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

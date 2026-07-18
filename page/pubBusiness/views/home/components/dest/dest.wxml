@@ -1,0 +1,27 @@
+<view class="dest-wrap">
+    <view class="dest-module" wx:for="{{destList}}" wx:key="name">
+        <view class="module-name flex-vc-hb box-border c222222 relative">
+            <view class="t16 fw5">{{item.name}}</view>
+            <view bindtap="onClickMore" class="more flex-center thin-border-all" data-item="{{item}}">更多<image class="icon" src="https://pic5.40017.cn/i/ori/1DNxKAmMQo0.png"></image>
+            </view>
+        </view>
+        <view class="dest-list top">
+            <view bindtap="onClickDest" class="dest-item dest-item-{{index}}-{{idx}}" data-dest="{{dest}}" data-rank="{{index+1}}" wx:for="{{tool.slice(item.cities,0,4)}}" wx:for-index="idx" wx:for-item="dest" wx:key="destination">
+                <image class="w-full h-full object-cover" src="{{dest.img}}"></image>
+                <view class="dest-info ellipsis1">
+                    <view class="ellipsis1">{{dest.destination}}</view>
+                    <view class="tag ellipsis1 t11 fw5 c222222 r4" wx:if="{{dest.tag}}">{{dest.tag}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="tool">
+function slice(arr, start, end) {
+  return (arr.slice(start, end))
+};
+module.exports = ({
+  slice: slice,
+});
+</wxs>

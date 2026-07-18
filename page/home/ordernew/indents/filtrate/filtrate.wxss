@@ -1,0 +1,74 @@
+.ul {
+    background: #fff;
+    border-top: 1rpx solid #e4e4e4
+}
+
+.li {
+    display: -webkit-box;
+    height: 140rpx
+}
+
+.icon-box {
+    padding: 40rpx
+}
+
+.icon {
+    height: 60rpx;
+    width: 60rpx
+}
+
+.content {
+    -webkit-box-orient: vertical;
+    -webkit-box-pack: center;
+    -webkit-box-flex: 1;
+    display: -webkit-box;
+    height: 140rpx
+}
+
+.title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700
+}
+
+.desc {
+    color: #999;
+    font-size: 24rpx;
+    margin-top: 16rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.border,.border_b,.border_l,.border_r,.border_t {
+    border: 0 solid #e4e4e4;
+    border-image: none
+}
+
+@media (-webkit-min-device-pixel-ratio:2) {
+    .border,.border_b,.border_l,.border_r,.border_t {
+        border-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAH0lEQVQIW2O8c+fOfwYsgBEkoaKiwogsBxKjtgQ2ywFMJyV5rQbuRgAAAABJRU5ErkJggg==) 2 2 stretch;
+        border-width: 0
+    }
+}
+
+.border {
+    border-width: 1rpx
+}
+
+.border_t {
+    border-top-width: 1rpx
+}
+
+.border_r {
+    border-right-width: 1rpx
+}
+
+.border_b {
+    border-bottom-width: 1rpx
+}
+
+.border_l {
+    border-left-width: 1rpx
+}

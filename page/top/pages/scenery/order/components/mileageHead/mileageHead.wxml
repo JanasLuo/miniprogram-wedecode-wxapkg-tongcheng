@@ -1,0 +1,8 @@
+<view animation="{{animationClass}}" bind:tap="hideWithAnimation" bind:touchend="onTouchEnd" bind:touchstart="onTouchStart" style="border-radius: 16rpx; height: 112rpx; z-index: 999; left: 15rpx; width: 720rpx; display: flex; box-sizing: border-box; padding-left: 34rpx; padding-right: 24rpx; padding-top: 17rpx; padding-bottom: 21rpx; margin: 0 auto; background: linear-gradient(270deg, #FFFFFF 2%, #FFFFFF 97%); border: 1rpx solid #FFE6DA; box-shadow: 0rpx 4rpx 14rpx 0rpx rgba(188,188,188,0.5); position: fixed; top: {{statusBarHeight}}px" wx:if="{{showMileage&&visible}}">
+    <view style="flex: 1; display: flex; align-items: center">
+        <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/mileage_icon1.png" style="width: 88rpx; height: 108rpx; margin-right: 30rpx"></image>
+        <view>
+            <view style="font-size: 30rpx; color: #111; font-weight: 500">本单使用里程可抵<text style="color: #FF3300; font-size: 40rpx; position: relative">{{mileageReduceAmount}}</text>元</view>
+        </view>
+    </view>
+</view>

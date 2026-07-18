@@ -1,0 +1,26 @@
+.fd-in-a {
+    caret-color: #06c584;
+    font-size: 28rpx;
+    padding-right: 44rpx;
+    position: relative
+}
+
+wx-input,wx-textarea {
+    width: 100%
+}
+
+wx-input {
+    height: 100%;
+    min-height: auto
+}
+
+.fd-in-b {
+    align-items: center;
+    display: flex;
+    height: 44rpx;
+    justify-content: center;
+    position: absolute;
+    right: 0;
+    top: -2rpx;
+    width: 44rpx
+}

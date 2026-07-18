@@ -1,0 +1,24 @@
+.flex {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.ellipsis {
+    white-space: nowrap
+}
+
+.ellipsis,.ellipsis_1,.ellipsis_2 {
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.ellipsis_1,.ellipsis_2 {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box
+}
+
+.ellipsis_1 {
+    -webkit-line-clamp: 1
+}

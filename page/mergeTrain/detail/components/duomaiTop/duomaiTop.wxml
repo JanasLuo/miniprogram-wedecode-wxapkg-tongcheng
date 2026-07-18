@@ -1,0 +1,138 @@
+<view class="recommend-item-body-buy-more {{loveCare&&'love'}}" wx:if="{{duomaiItem.Type==4}}">
+    <view class="flex-box new-more-buy-box">
+        <block wx:if="{{isDuomaiSearch}}">
+            <view class="hx-station-time {{duomaiItem.flag==3&&'text-grey'}}">{{duomaiItem.FromTime}}</view>
+            <view class="hx-station-time new-center {{duomaiItem.Type==4?'hx-station-grey-time':''}}">{{duomaiItem.MiddleStationTime}}<view class="hx-crossDay" wx:if="{{paramsCrossDay.day1>0}}">
+                    <text class="new-day">+{{paramsCrossDay.day1}}</text>
+                    <text wx:if="{{!loveCare}}">天</text>
+                </view>
+            </view>
+            <view class="hx-station-time new-right {{duomaiItem.flag==2&&'text-grey'}}">{{duomaiItem.ToTime}}<view class="hx-crossDay" wx:if="{{paramsCrossDay.day2>paramsCrossDay.day1}}">
+                    <text class="new-day">+{{paramsCrossDay.day2}}</text>天</view>
+            </view>
+        </block>
+        <block wx:elif="{{hxOpt.flag==3}}">
+            <view class="new-station-time text-grey">{{hxOpt.fromTime}}</view>
+            <view class="new-station-time new-center">{{trainData.fromTime}}<view class="crossDay" wx:if="{{paramsCrossDay.day1>0}}">
+                    <text class="new-day">+{{paramsCrossDay.day1}}</text>天</view>
+            </view>
+            <view class="new-station-time new-right">{{trainData.toTime}}<view class="crossDay" wx:if="{{paramsCrossDay.day2>paramsCrossDay.day1}}">
+                    <text class="new-day">+{{paramsCrossDay.day2}}</text>
+                    <text wx:if="{{!loveCare}}">天</text>
+                </view>
+            </view>
+        </block>
+        <block wx:elif="{{hxOpt.flag==2}}">
+            <view class="new-station-time">{{trainData.fromTime}}</view>
+            <view class="new-station-time new-center">{{trainData.toTime}}<view class="crossDay" wx:if="{{paramsCrossDay.day1>0}}">
+                    <text class="new-day">+{{paramsCrossDay.day1}}</text>天</view>
+            </view>
+            <view class="new-station-time new-right text-grey">{{hxOpt.toTime}}<view class="crossDay text-grey" wx:if="{{paramsCrossDay.day2>paramsCrossDay.day1}}">
+                    <text class="new-day">+{{paramsCrossDay.day2}}</text>天</view>
+            </view>
+        </block>
+        <block wx:elif="{{hxOpt.flag==4}}">
+            <view class="new-station-time">{{trainData.fromTime}}</view>
+            <view class="new-station-time new-center">{{hxOpt.midToTime}}<view class="crossDay" wx:if="{{paramsCrossDay.day1>0}}">
+                    <text class="new-day">+{{paramsCrossDay.day1}}</text>天</view>
+            </view>
+            <view class="new-station-time new-right">{{trainData.toTime}}<view class="crossDay" wx:if="{{paramsCrossDay.day2>paramsCrossDay.day1}}">
+                    <text class="new-day">+{{paramsCrossDay.day2}}</text>天</view>
+            </view>
+        </block>
+    </view>
+    <view class="flex-box new-more-buy-box new-more-centet" wx:if="{{duomaiItem.flag==2||hxOpt.flag==2||duomaiItem.Type==4}}">
+        <view class="new-left">
+            <view class="more-station-sc">上车</view>
+            <view class="solid-class"></view>
+        </view>
+        <view class="c-right" wx:if="{{duomaiItem.Type==4}}">
+            <view class="new-last-dot"></view>
+            <view class="empty-class"></view>
+            <view class="new-buy-more">补票{{duomaiItem.diffSequence}}站</view>
+            <view class="empty-class"></view>
+            <view class="more-station-sc">下车</view>
+        </view>
+        <view class="c-right" wx:else>
+            <view class="more-station-sc">下车</view>
+            <view class="empty-class"></view>
+            <view class="new-buy-more" wx:if="{{duomaiItem.flag==2}}">{{duomaiItem.TimeContent}}</view>
+            <view class="new-buy-more" wx:if="{{hxOpt.flag==2}}">{{hxOpt._title}}</view>
+            <view class="empty-class"></view>
+            <view class="new-last-dot"></view>
+        </view>
+    </view>
+    <view class="flex-box new-more-buy-box new-more-centet" wx:if="{{duomaiItem.flag==3||hxOpt.flag==3}}">
+        <view class="new-left">
+            <view class="new-last-dot"></view>
+            <view class="empty-class"></view>
+            <view class="new-buy-more" wx:if="{{duomaiItem.flag==3}}">{{duomaiItem.TimeContent}}</view>
+            <view class="new-buy-more" wx:if="{{hxOpt.flag==3}}">{{hxOpt._title}}</view>
+            <view class="empty-class"></view>
+        </view>
+        <view class="c-right">
+            <view class="more-station-sc">上车</view>
+            <view class="solid-class"></view>
+            <view class="more-station-sc">下车</view>
+        </view>
+    </view>
+    <view class="flex-box new-more-buy-box new-more-centet" wx:if="{{hxOpt.flag==4}}">
+        <view class="new-same-center">
+            <view class="new-last-dot"></view>
+            <view class="solid-class"></view>
+            <view class="new-buy-more">同车换座</view>
+            <view class="solid-class"></view>
+            <view class="new-last-dot"></view>
+        </view>
+    </view>
+    <view class="flex-box new-more-buy-box">
+        <block wx:if="{{isDuomaiSearch}}">
+            <view class="hx-station-name {{duomaiItem.flag==3&&'text-grey'}}">{{duomaiItem.From}}站</view>
+            <view class="hx-station-name new-center">{{duomaiItem.MiddleStation}}站</view>
+            <view class="hx-station-name new-right {{duomaiItem.flag==2&&'text-grey'}}">{{duomaiItem.To}}站</view>
+        </block>
+        <block wx:elif="{{hxOpt.flag==3}}">
+            <view class="new-station-name text-grey">{{hxOpt.fromStation}}站</view>
+            <view class="new-station-name new-center">{{trainData.fromName}}站</view>
+            <view class="new-station-name new-right">{{trainData.toName}}站</view>
+        </block>
+        <block wx:elif="{{hxOpt.flag==2}}">
+            <view class="new-station-name">{{trainData.fromName}}站</view>
+            <view class="new-station-name new-center">{{trainData.toName}}站</view>
+            <view class="new-station-name new-right text-grey">{{hxOpt.toStation}}站</view>
+        </block>
+        <block wx:elif="{{hxOpt.flag==4}}">
+            <view class="new-station-name">{{trainData.fromName}}站</view>
+            <view class="new-station-name new-center">{{hxOpt.midToStation}}站</view>
+            <view class="new-station-name new-right">{{trainData.toName}}站</view>
+        </block>
+    </view>
+</view>
+<view class="buy-more-box" wx:if="{{isDuomaiSearch&&duomaiItem.Type!=4}}">
+    <view class="progress">
+        <view class="more-station" wx:if="{{duomaiItem.flag==3||duomaiItem.flag==5}}">
+            <view class="ring"></view>
+            <view class="flex1"></view>
+            <view class="tag-more">多买{{duomaiItem.flag==5?duomaiItem.beforeDiffSequence:duomaiItem.diffSequence}}站</view>
+            <view class="flex1"></view>
+            <view class="s-time">{{duomaiItem.flag==5?duomaiItem.maxFromTime:duomaiItem.FromTime}}</view>
+            <view class="s-station">{{duomaiItem.flag==5?duomaiItem.maxFromStation:duomaiItem.From}}</view>
+        </view>
+        <view class="tag thin-border-all {{duomaiItem.flag==2?'first':''}}">上车<view class="s-time">{{duomaiItem.flag==3?duomaiItem.MiddleStationTime:duomaiItem.FromTime}}</view>
+            <view class="s-station">{{duomaiItem.flag==3?duomaiItem.MiddleStation:duomaiItem.From}}</view>
+        </view>
+        <view class="green-line"></view>
+        <view class="tag thin-border-all {{duomaiItem.flag==3?'last':''}}">下车<view class="s-time">{{duomaiItem.flag==3?duomaiItem.ToTime:duomaiItem.MiddleStationTime}}<view class="s-cross-day" wx:if="{{duomaiItem.CrossDay>0}}">+{{duomaiItem.CrossDay}}天</view>
+            </view>
+            <view class="s-station">{{duomaiItem.flag==3?duomaiItem.To:duomaiItem.MiddleStation}}</view>
+        </view>
+        <view class="more-station last" wx:if="{{duomaiItem.flag==2||duomaiItem.flag==5}}">
+            <view class="flex1"></view>
+            <view class="tag-more">多买{{duomaiItem.flag==5?duomaiItem.afterDiffSequence:duomaiItem.diffSequence}}站</view>
+            <view class="flex1"></view>
+            <view class="ring last"></view>
+            <view class="s-time">{{duomaiItem.ToTime}}</view>
+            <view class="s-station">{{duomaiItem.To}}</view>
+        </view>
+    </view>
+</view>

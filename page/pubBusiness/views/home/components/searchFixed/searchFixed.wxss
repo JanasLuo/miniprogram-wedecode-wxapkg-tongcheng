@@ -1,0 +1,92 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.fixed-ani {
+    transition: all .5s ease
+}
+
+.search-fixed {
+    background-color: #fff;
+    height: 54px;
+    justify-content: space-between;
+    left: 0;
+    padding: 24rpx 24rpx 16rpx;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 102
+}
+
+.search,.search-fixed {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex
+}
+
+.search {
+    background: #f6f8fb url("https://pic5.40017.cn/i/ori/1uKnMF3tl4c.png") no-repeat 24rpx;
+    background-size: 32rpx;
+    border-radius: 36rpx;
+    color: #ccc;
+    flex: 1;
+    font-size: 24rpx;
+    height: 72rpx;
+    min-width: 270rpx;
+    padding-left: 72rpx
+}
+
+.line,.search {
+    margin-right: 16rpx
+}
+
+.line {
+    border-left: 1rpx solid #ccc;
+    height: 20rpx
+}
+
+.private-searchFixed {
+    background: linear-gradient(180deg,#f6f8fb,#e7eef8);
+    color: #6554e0;
+    height: 72rpx;
+    line-height: 72rpx;
+    padding: 0 110rpx 0 32rpx
+}
+
+.private-searchFixed .text {
+    max-width: 270rpx
+}
+
+.private-searchFixed .hi {
+    background: url("https://pic5.40017.cn/i/ori/1vwgmwEF2pO.gif") no-repeat 50%;
+    background-size: 54rpx;
+    height: 32rpx;
+    position: absolute;
+    right: 88rpx;
+    top: -18rpx;
+    width: 54rpx;
+    z-index: 1
+}
+
+.private-searchFixed .avatar {
+    bottom: 0;
+    height: 88rpx;
+    position: absolute;
+    right: 0;
+    width: 99rpx
+}
+
+.private-searchFixed.joined {
+    color: #333
+}
+
+.private-searchFixed.joined .hi {
+    right: 64rpx
+}
+
+.private-searchFixed.joined .avatar {
+    border-radius: 100rpx;
+    height: 64rpx;
+    right: 4rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64rpx
+}

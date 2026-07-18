@@ -1,0 +1,55 @@
+.ai-bar {
+    background: linear-gradient(270deg,#daffec,#fff 88%);
+    border-radius: 30rpx;
+    display: flex;
+    height: 48rpx;
+    justify-content: space-between;
+    margin-top: 16rpx;
+    padding-right: 20rpx;
+    position: relative;
+    transition: all .2s ease;
+    width: 100%
+}
+
+.ai-bar-active {
+    opacity: .9;
+    transform: scale(.98)
+}
+
+.ai-tip {
+    align-items: center;
+    display: flex;
+    height: 100%
+}
+
+.ai-tip .ai-tip__icon {
+    display: block;
+    height: 20rpx;
+    margin-right: 6rpx;
+    max-width: 30rpx
+}
+
+.ai-tip .ai-tip__content {
+    color: #868caa;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.ai-btn {
+    align-items: center;
+    display: flex;
+    height: 100%
+}
+
+.ai-btn .ai-btn__text {
+    color: #10c04b;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.ai-btn .ai-btn__icon {
+    display: block;
+    height: 15rpx;
+    margin-left: 6rpx;
+    width: 14rpx
+}

@@ -1,0 +1,161 @@
+.submit-info {
+    flex: none;
+    position: relative;
+    width: 100%
+}
+
+.submit-bar {
+    background: #fff;
+    height: 100rpx;
+    padding: 20rpx 24rpx 0 30rpx
+}
+
+.submit-bar.bt {
+    border-top: 1rpx solid #e4e4e4
+}
+
+.submit-price {
+    color: #f30;
+    font-size: 30rpx;
+    line-height: 30rpx
+}
+
+.submit-price .price {
+    font-size: 44rpx;
+    line-height: 44rpx
+}
+
+.submit-des {
+    color: #111;
+    font-size: 22rpx
+}
+
+.color-666 {
+    color: #666
+}
+
+.submit-precast {
+    background: #f3fcf7;
+    color: #00b075;
+    margin-left: 8rpx
+}
+
+.submit-precast,.submit-sale {
+    border-radius: 4rpx;
+    font-size: 22rpx;
+    padding: 0 8rpx
+}
+
+.submit-sale {
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    color: #f30;
+    margin-top: 3rpx
+}
+
+.submit-detail {
+    color: #666;
+    font-size: 24rpx
+}
+
+.arrow-right {
+    height: 10rpx;
+    margin-left: 11rpx;
+    width: 16rpx
+}
+
+.submit-btn {
+    background: linear-gradient(89deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 80rpx;
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 500;
+    height: 80rpx;
+    margin-left: 26rpx;
+    text-align: center;
+    width: 250rpx
+}
+
+.submit-bg {
+    background: linear-gradient(90deg,#fef6f5 61%,#fff)
+}
+
+.btnBgGradient {
+    background: linear-gradient(89deg,#ff8935 -1%,#fa5d10 96%)
+}
+
+.submit-btnBg {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/order/foot_btn_bg.png") 50%/100% no-repeat
+}
+
+.downPromotionsBox {
+    align-items: center;
+    background-color: rgba(0,0,0,.8);
+    border-radius: 10rpx;
+    display: flex;
+    height: 75rpx;
+    left: 0;
+    margin: 0 auto;
+    padding: 0 50rpx;
+    position: absolute;
+    right: 0;
+    top: -88rpx;
+    width: fit-content;
+    z-index: 50
+}
+
+.downPromotionsBox .t1 {
+    color: #fff;
+    font-size: 26rpx;
+    margin-right: 5rpx
+}
+
+.downPromotionsBox .t2 {
+    color: #f30;
+    font-size: 32rpx;
+    font-weight: 600;
+    position: relative;
+    top: -1rpx
+}
+
+.downPromotionsBox .t3 {
+    color: #f30;
+    font-size: 26rpx;
+    margin-right: 10rpx
+}
+
+.downPromotionsBox wx-image {
+    bottom: 4rpx;
+    height: 26rpx;
+    position: relative;
+    width: 20rpx
+}
+
+.animate-shake {
+    animation: float-up-down 1.8s ease-in-out
+}
+
+.animate-shake-infinite {
+    animation: float-up-down 1.8s ease-in-out infinite
+}
+
+@keyframes float-up-down {
+    0% {
+        transform: translateY(0)
+    }
+
+    25% {
+        transform: translateY(-5rpx)
+    }
+
+    50% {
+        transform: translateY(0)
+    }
+
+    75% {
+        transform: translateY(-5rpx)
+    }
+
+    100% {
+        transform: translateY(0)
+    }
+}

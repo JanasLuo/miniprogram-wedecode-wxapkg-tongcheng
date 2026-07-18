@@ -1,0 +1,93 @@
+.confirm-info {
+    color: #333
+}
+
+.note-wrap {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    margin-bottom: 30rpx;
+    text-align: left
+}
+
+.note-wrap .light {
+    color: #ff6a39;
+    display: inline
+}
+
+.detail {
+    background: #fafafa;
+    border-radius: 8rpx;
+    overflow-y: scroll;
+    padding: 32rpx 40rpx
+}
+
+.detail .item {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    margin-bottom: 32rpx
+}
+
+.detail .item:last-of-type {
+    margin-bottom: 0
+}
+
+.detail .item .label {
+    box-sizing: initial;
+    color: #999;
+    flex: 0;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    max-width: 120rpx;
+    min-width: 120rpx;
+    padding-right: 40rpx;
+    text-align: left
+}
+
+.detail .item .label .small {
+    font-size: 20rpx
+}
+
+.detail .item .conf {
+    flex: 1;
+    font-weight: 700;
+    word-break: break-word
+}
+
+.detail .item .conf,.footer {
+    align-items: center;
+    display: flex
+}
+
+.footer {
+    box-sizing: border-box;
+    font-size: 32rpx;
+    justify-content: center;
+    line-height: 32rpx;
+    padding: 0 32rpx 48rpx;
+    width: 100%
+}
+
+.footer .btn {
+    border: 1rpx solid #06c584;
+    border-radius: 46rpx;
+    flex: 1;
+    padding: 24rpx 0;
+    text-align: center
+}
+
+.footer .btn.cancel {
+    background-color: #fff;
+    border: 1rpx solid #b2b2b2;
+    color: #666;
+    margin-right: 32rpx
+}
+
+.footer .btn.confirm {
+    background-color: #06c584;
+    color: #fff;
+    font-weight: 700
+}

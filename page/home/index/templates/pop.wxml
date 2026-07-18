@@ -1,0 +1,24 @@
+<block wx:if="{{showModalStatus&&PopAdvert.active==active}}">
+    <view class="adTips {{PopAdvert.isAddDesktopPop||util.match(PopAdvert.SubTitile,'#swellredbag#')?'adTips_2':''}}">广告</view>
+    <block wx:if="{{PopAdvert.ScreenType==4||PopAdvert.ScreenType==0}}">
+        <hotelnewguest active="{{active}}" bind:closeevent="closeModal" obj="{{PopAdvert}}" wx:if="{{util.match(PopAdvert.SubTitile,'#hotelnewuser#')}}"></hotelnewguest>
+        <hotelnumroll active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" wx:elif="{{util.match(PopAdvert.SubTitile,'#hotelnumroll#')}}"></hotelnumroll>
+        <hotelnumroll2 active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" wx:elif="{{util.match(PopAdvert.SubTitile,'#hotelnumroll2#')}}"></hotelnumroll2>
+        <hotelluckdraw active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" wx:elif="{{util.match(PopAdvert.SubTitile,'#hotelluckdraw#')}}"></hotelluckdraw>
+        <adddesktoppop active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" totalNavHeight="{{totalNavHeight}}" wx:elif="{{PopAdvert.isAddDesktopPop}}"></adddesktoppop>
+        <swellcouponlist active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" wx:elif="{{util.match(PopAdvert.SubTitile,'#swellredbag#')}}"></swellcouponlist>
+        <memberLevel active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" wx:elif="{{util.match(PopAdvert.SubTitile,'#memberlevel#')}}"></memberLevel>
+        <block wx:else>
+            <view catchtouchmove="a" class="mask"></view>
+            <view catchtouchmove="{{PopAdvert.TemplateScroll?'':'a'}}" class="hotel_pop_box {{wideScreen?'hotel_pop_box_w':''}}">
+                <rich-text bindtap="operationJump" class="pop_rich_text" data-jumpinfo="{{PopAdvert}}" mode="compat" nodes="{{PopAdvert.ScreenCode}}" wx:if="{{PopAdvert.ScreenCode}}"></rich-text>
+                <image bindtap="operationJump" class="pop_img" data-jumpinfo="{{PopAdvert}}" mode="widthFix" showMenuByLongpress="{{true}}" src="{{PopAdvert.ImageUrl}}" wx:else></image>
+                <icon catchtap="closeModal" class="close_hotel_pop" color="white" data-jumpinfo="{{PopAdvert}}" data-optype="closepop" size="35" type="cancel"></icon>
+            </view>
+        </block>
+    </block>
+    <hotelluckdraw active="{{active}}" bind:closeevent="closeModal" bind:jumpevent="operationJump" obj="{{PopAdvert}}" wx:elif="{{PopAdvert.ScreenType===11&&PopAdvert.SubTitile=='#hotelluckdraw#'}}"></hotelluckdraw>
+</block>
+<back bind:back="closeModal" wx:if="{{active==3&&wallet==2&&showBackRetain&&!privacyBack}}"></back>
+
+<wxs module="util" src="../index.wxs"/>

@@ -1,0 +1,79 @@
+.box {
+    padding: 32rpx 28rpx 18rpx
+}
+
+.box.box-tips {
+    padding-bottom: 0
+}
+
+.box.box-list {
+    padding-bottom: 16rpx
+}
+
+.scroll {
+    background-color: #fff;
+    position: relative;
+    white-space: nowrap;
+    width: 100%
+}
+
+.item,.scroll-56 {
+    height: 56rpx
+}
+
+.item {
+    background: #f4f4f4;
+    border-radius: 8rpx;
+    color: #666;
+    display: inline-block;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 56rpx;
+    margin-right: 28rpx;
+    max-width: 224rpx;
+    overflow: hidden;
+    padding: 0 17rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.item.checked {
+    background-color: #f6fffc;
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon_b_checked.png);
+    background-position: bottom -2rpx right -2rpx;
+    background-repeat: no-repeat;
+    background-size: 20rpx;
+    border: 1rpx solid #00c777;
+    color: #00c777;
+    position: relative
+}
+
+.child-desc-wrap {
+    padding: 0 32rpx 0 52rpx
+}
+
+.bg-image-img {
+    height: 400rpx;
+    width: 100%
+}
+
+.padding-rm {
+    padding-left: 28rpx;
+    padding-right: 28rpx
+}
+
+.comfirm-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 140rpx;
+    line-height: 50rpx;
+    padding-top: 56rpx;
+    text-align: center
+}
+
+.stu-custom-slotMsg-only-new {
+    font-size: 14px;
+    padding: 0 20px 20px;
+    text-align: center
+}

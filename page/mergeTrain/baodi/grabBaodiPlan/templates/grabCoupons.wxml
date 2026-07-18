@@ -1,0 +1,20 @@
+<template name="grabCoupons">
+    <view bindtap="openVoucherLayer" class="voucher-card" wx:if="{{!isGrabing}}">
+        <view class="voucher-title">火车票代金券</view>
+        <view class="voucher-tip">
+            <span wx:if="{{voucherData.noUse}}">不使用</span>
+            <span wx:elif="{{voucherData.checked}}">优惠{{voucherData.couponPrice}}元</span>
+            <span style="{{voucherData.canUse?'':'color:#999;'}}" wx:else>{{voucherData.canUse?'您有可用的代金券':'暂无可用代金券'}}</span>
+        </view>
+        <view class="icon-1th icon-arrow-rigth"></view>
+    </view>
+    <view bindtap="openBusVoucherLayer" class="voucher-card" wx:if="{{guaranteeInfo._type=='bus'}}">
+        <view class="voucher-title">汽车票代金券</view>
+        <view class="voucher-tip">
+            <span wx:if="{{busVoucherData.noUse}}">不使用</span>
+            <span wx:elif="{{busVoucherData.checked}}">优惠{{busVoucherData.couponPrice}}元</span>
+            <span style="{{busVoucherData.canUse?'':'color:#999;'}}" wx:else>{{busVoucherData.canUse?'您有可用的代金券':'暂无可用代金券'}}</span>
+        </view>
+        <view class="icon-1th icon-arrow-rigth"></view>
+    </view>
+</template>

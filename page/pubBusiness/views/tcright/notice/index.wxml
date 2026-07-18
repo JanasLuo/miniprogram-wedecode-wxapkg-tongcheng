@@ -1,0 +1,7 @@
+<view bind:tap="click" class="notice dfc pr" data-item="{{data}}" data-title="广告栏" data-type="advertising">
+    <view class="notice__content ohide">
+        <view animation="{{animationData}}" class="notice__list" style="width: {{noticeWidth}}px">
+            <view class="notice__item">{{data.advertisingColumnCopy}}</view>
+        </view>
+    </view>
+</view>

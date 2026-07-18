@@ -1,0 +1,15 @@
+<template name="sug_assist_skeleton">
+    <view class="assist-skeleton">
+        <view class="row-1"></view>
+        <view class="row-2 flex-center-start flex-wrap">
+            <view class="item" style="width: 182rpx"></view>
+            <view class="item" style="width: 128rpx"></view>
+            <view class="item" style="width: 152rpx"></view>
+        </view>
+        <view class="row-3 flex-center-start flex-wrap">
+            <view class="item" style="width: 224rpx"></view>
+            <view class="item" style="width: 182rpx"></view>
+            <view class="item" style="width: 50rpx"></view>
+        </view>
+    </view>
+</template>

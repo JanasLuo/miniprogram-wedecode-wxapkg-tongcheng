@@ -1,0 +1,83 @@
+.orderstock_mask {
+    background: #fff;
+    border-radius: 20rpx;
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 620rpx;
+    z-index: 10
+}
+
+.orderstock_mask .concent-bg {
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    min-height: 260rpx;
+    padding: 30rpx 0;
+    width: 620rpx
+}
+
+.orderstock_mask .title {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 700;
+    margin-bottom: 30rpx;
+    margin-top: 10rpx;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    z-index: 2
+}
+
+.orderstock_mask .sub-title {
+    color: #666;
+    font-size: 30rpx;
+    line-height: 45rpx;
+    padding: 0 48rpx;
+    text-align: center
+}
+
+.orderstock_mask .sub-title .sub-title-text {
+    color: #39b767
+}
+
+.orderstock_mask .btn-warp {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40rpx;
+    padding: 0 30rpx
+}
+
+.orderstock_mask .btn-warp .btn {
+    border-radius: 80rpx;
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    text-align: center;
+    width: 272rpx
+}
+
+.orderstock_mask .btn-warp .btn:nth-child(1) {
+    border: 2rpx solid #d8d8d8;
+    color: #666
+}
+
+.orderstock_mask .btn-warp .btn:nth-child(2) {
+    color: #fff;
+    font-weight: 600
+}
+
+.orderstock_mask .btn-text {
+    align-items: center;
+    border-top: .5px solid #e5e5e5;
+    color: #00b075;
+    display: flex;
+    justify-content: center;
+    margin-top: 40rpx;
+    padding-top: 30rpx;
+    width: 100%
+}

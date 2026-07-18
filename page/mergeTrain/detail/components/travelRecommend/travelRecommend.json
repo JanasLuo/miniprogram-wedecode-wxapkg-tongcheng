@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"popMask":"/page/traincommon/component/popMask/popMask","bdpPlans":"./bdpPlans/bdpPlans","bdpOtherPlan":"./bdpOtherPlan/bdpOtherPlan","hxPop":"./hxPop/hxPop","hxGuideMarketingPop":"/page/mergeTrain/wisdomcomponets/marketingPop/marketingPop"},"componentPlaceholder":{"hxGuideMarketingPop":"view"}}

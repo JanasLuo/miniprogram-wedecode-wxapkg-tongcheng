@@ -1,0 +1,13 @@
+<template name="multi-steps">
+    <view catchtap="showMultiMilesPop" class="flex-center-between miles">
+        <view class="title">
+            <text>里程抵扣</text>
+            <hxIcon catchtap="showMilsRulesPop" class="title-icon" name="information-line"></hxIcon>
+        </view>
+        <view class="align-center info">
+            <text wx:if="{{!usedMiles||!usedMiles.discount}}">最高可抵扣{{maxDiscountMiles}}元</text>
+            <text class="info-num" wx:else>-¥{{usedMiles.discount}}</text>
+            <view class="info_icon"></view>
+        </view>
+    </view>
+</template>

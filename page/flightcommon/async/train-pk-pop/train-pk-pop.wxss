@@ -1,0 +1,141 @@
+.tpp {
+    padding-bottom: 120rpx;
+    position: relative
+}
+
+.tpp__wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 36rpx 24rpx 40rpx;
+    width: 620rpx
+}
+
+.tpp__wrap_1 {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/train_h.png") no-repeat 100% 0/198rpx 78rpx,linear-gradient(180deg,#f3fffa,#fff)
+}
+
+.tpp__wrap_2 {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/bd_h.png") no-repeat 100% 0/198rpx 114rpx,linear-gradient(180deg,#f3fffa,#fff)
+}
+
+.tpp__header {
+    color: #333;
+    line-height: 1;
+    margin-bottom: 44rpx;
+    padding: 0 8rpx
+}
+
+.tpp__title {
+    font-size: 36rpx;
+    font-weight: 700
+}
+
+.tpp__sub-title {
+    font-size: 26rpx
+}
+
+.tpp__hl {
+    color: #ff7864;
+    display: inline-block
+}
+
+.tpp__content {
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    justify-content: space-between;
+    line-height: 1;
+    margin-bottom: 40rpx;
+    padding: 90rpx 20rpx 0;
+    position: relative
+}
+
+.tpp__right {
+    text-align: right
+}
+
+.tpp__content_1 {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/train_bg.png") no-repeat 50%/contain;
+    height: 242rpx
+}
+
+.tpp__content_2 {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/bd_bg.png") no-repeat 50%/contain;
+    height: 202rpx
+}
+
+.tpp__label {
+    align-items: center;
+    display: flex;
+    margin-top: 30rpx
+}
+
+.tpp__label::before {
+    content: "";
+    display: block;
+    height: 28rpx;
+    margin-right: 8rpx;
+    width: 28rpx
+}
+
+.tpp__label_1 {
+    color: #00c777
+}
+
+.tpp__label_1::before {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/select.png") no-repeat 50%/100%
+}
+
+.tpp__label_2 {
+    justify-content: flex-end
+}
+
+.tpp__label_2::before {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/tip.png") no-repeat 50%/100%
+}
+
+.tpp__tag {
+    align-items: center;
+    background: #00c777;
+    border-radius: 16rpx 0 20rpx 0;
+    color: #fff;
+    display: flex;
+    font-size: 22rpx;
+    height: 38rpx;
+    justify-content: center;
+    left: 0;
+    line-height: 1;
+    position: absolute;
+    top: -19rpx;
+    width: 68rpx
+}
+
+.tpp__close {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-pk-pop/pop_close.png") no-repeat 50%/100%;
+    bottom: 0;
+    height: 60rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 60rpx
+}
+
+.tpp__btn {
+    align-items: center;
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    justify-content: center
+}
+
+.tpp__mb16 {
+    margin-bottom: 16rpx
+}
+
+.tpp__flex {
+    display: flex
+}

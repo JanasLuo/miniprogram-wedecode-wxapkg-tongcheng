@@ -1,0 +1,8 @@
+@import "../../page/top/styles/flex.wxss";
+
+@import "../../page/top/styles/font.wxss";
+
+.city-card-full-wrap {
+    box-sizing: border-box;
+    padding: 0 20rpx 16rpx
+}

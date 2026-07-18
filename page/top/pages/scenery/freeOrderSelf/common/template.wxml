@@ -1,0 +1,32 @@
+<template name="tipMask">
+    <popMask id="tipMask" style="z-index: 111; position: relative">
+        <view class="tip-scroll-content">
+            <scroll-view scrollY="true" style="height:100%">
+                <view class="intro">
+                    <view class="tip-info hairline--top">
+                        <view class="tit">退改说明</view>
+                        <view class="text">
+                            <view class="label">
+                                <text>退</text>
+                            </view>
+                            <text class="txt">游玩日期当天16:50前可申请退款，逾期不可退；退款为整单退，不支持部分退款。</text>
+                        </view>
+                        <view class="text">
+                            <view class="label">
+                                <text>改</text>
+                            </view>
+                            <text class="txt">本产品一经预订，不可改期。</text>
+                        </view>
+                    </view>
+                    <view class="tip-info hairline--top">
+                        <view class="tit">其他信息</view>
+                        <view class="text">
+                            <text class="txt">客服电话：95711</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="iphone-placeholder"></view>
+            </scroll-view>
+        </view>
+    </popMask>
+</template>

@@ -1,0 +1,32 @@
+<view catchtouchmove="handletouchmove" class="popups-wrap pf oh" wx:if="{{isShowLuckyKey&&luckyData}}">
+    <view class="pa popups-body">
+        <view class="df dfdc pa lucky-box">
+            <view class="lucky-t cf t30 df dfc">恭喜，获得优惠</view>
+            <view class="lucky-m bg1 df dfm">
+                <view class="df fs0 dfdc dfm lucky-p mt30">
+                    <view class="df fs0 dfb dfc h50 lh50 mt-6" style="margin-top: -22rpx">
+                        <view class="cd0 t40 mr6">¥</view>
+                        <view class="cd0 t70 ffd lh1">{{luckyData.price}}</view>
+                    </view>
+                    <view class="lucky-tag t20 cd0 df dfc dfm" style="margin-top: 10rpx">最高</view>
+                </view>
+                <view class="lucky-l pr">
+                    <view class="pa half-cir cir-top"></view>
+                    <view class="pa half-cir cir-btm"></view>
+                </view>
+                <view class="lucky-d df dfdc">
+                    <view class="lucky-n t34 fw t-ellipsis">
+                        <text overflow="ellipsis">{{luckyData.title||luckyData.name}}</text>
+                    </view>
+                    <view class="lucky-sn t22 pt14 t-ellipsis">
+                        <text overflow="ellipsis">{{luckyData.time||luckyData.desc}}前有效</text>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="useLuckyKey" class="lucky-btn df dfc t34 ffd fw">立即使用</view>
+        </view>
+        <view class="pa lucky-boom"></view>
+        <image bind:tap="closeLuckyKey" class="close-btn-img pa" src="https://m.elongstatic.com/hotel/h5/wechat-xcx/20200423/hotelList/close.png"></image>
+    </view>
+    <view bind:tap="closeLuckyKey" class="backdrop pa"></view>
+</view>

@@ -1,0 +1,56 @@
+<navBar backgroundColor="{{'none'}}" title="好友代付"></navBar>
+<view wx:if="{{pageStatus}}">
+    <view class="container">
+        <view class="main">
+            <view class="user-info">
+                <view class="paid" wx:if="{{payStatus==1}}"></view>
+                <image class="avatar-icon" src="{{userInfo.avatarUrl}}"></image>
+                <view class="name">{{userInfo.nickName}}</view>
+                <view class="show-msg" wx:if="{{payStatus!=2}}">
+                    <view>我在同程旅行购买了{{orderInfo.orderType!=4?'火车票':''}}机票，</view>
+                    <view>可以帮我付下款吗？</view>
+                </view>
+                <view class="show-msg" wx:else>
+                    <view>代付订单已过支付时间，如需预订</view>
+                    <view>请重新下单</view>
+                </view>
+                <block wx:if="{{payStatus!=2&&orderInfo.desc}}">
+                    <view class="order-info">
+                        <view>{{orderInfo.desc}}</view>
+                        <view>{{orderInfo.passText}}</view>
+                    </view>
+                    <view class="price-wrap" wx:if="{{orderInfo.amount}}">
+                        <view>代付金额</view>
+                        <view class="price">
+                            <text class="sign">¥</text>
+                            <text class="count">{{orderInfo.amount}}</text>
+                        </view>
+                    </view>
+                    <view class="timeout-box" wx:if="{{payStatus==0&&countTime}}">
+                        <view class="cd-desc">剩余支付时间</view>
+                        <view class="cd-count">{{fWxs.cTtime(countTime.h,0)}}</view>
+                        <view class="cd-count">{{fWxs.cTtime(countTime.h,1)}}</view>
+                        <view class="cd-count center">:</view>
+                        <view class="cd-count">{{fWxs.cTtime(countTime.m,0)}}</view>
+                        <view class="cd-count">{{fWxs.cTtime(countTime.m,1)}}</view>
+                        <view class="cd-count center">:</view>
+                        <view class="cd-count">{{fWxs.cTtime(countTime.s,0)}}</view>
+                        <view class="cd-count">{{fWxs.cTtime(countTime.s,1)}}</view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </view>
+    <view class="pay-bottom">
+        <view class="owner-note" wx:if="{{payStatus!=2}}">
+            <text>*</text>{{payStatus==0&&!isOrderOwner?'付款前请与好友确认，以防诈骗。如发生退款，退款原路退还给您':'如订单发生退款，退款部分原路退回好友账户'}}</view>
+        <view class="btn-wrap">
+            <button openType="share" wx:if="{{isOrderOwner&&payStatus==0}}">发给微信好友</button>
+            <block wx:else>
+                <p bindtap="goPay" wx:if="{{!hidePayBtn}}">{{payStatus==0?'微信支付':btnText}}</p>
+            </block>
+        </view>
+    </view>
+</view>
+
+<wxs module="fWxs" src="../page/mergeTrain/wisdomtravel/friendPay/friendPay.wxs"/>

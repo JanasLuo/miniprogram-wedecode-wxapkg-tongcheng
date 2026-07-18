@@ -1,0 +1,12 @@
+.transition-insert {
+    overflow: hidden;
+    transition: height .3s ease-in-out
+}
+
+.overflow-hidden {
+    overflow: hidden
+}
+
+.content-wrapper {
+    width: 100%
+}

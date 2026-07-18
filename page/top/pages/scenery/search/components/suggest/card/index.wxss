@@ -1,0 +1,123 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/category/index.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/star/index.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/title/index.wxss";
+
+@import "../../../../../../page/top/pages/scenery/search/components/suggest/templates/tags/index.wxss";
+
+.suggest-card {
+    line-height: 1;
+    padding-bottom: 26rpx;
+    width: 100%
+}
+
+.suggest-card .suggest-card-left {
+    flex-shrink: 0;
+    margin-right: 16rpx;
+    min-height: 86rpx;
+    position: relative;
+    width: 110rpx
+}
+
+.suggest-card .suggest-card-left .pic {
+    border-radius: 8rpx;
+    height: 100%;
+    left: 0;
+    object-fit: cover;
+    object-position: center center;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.suggest-card .suggest-card-right {
+    margin: 4rpx 0;
+    overflow: hidden
+}
+
+.suggest-card .suggest-card-right .suggest-card-title {
+    overflow: hidden
+}
+
+.suggest-card .suggest-card-right .suggest-card-title .search-suggest-star {
+    height: 24rpx!important
+}
+
+.suggest-card .suggest-card-right .icon-array {
+    height: 18rpx;
+    margin-left: 48rpx;
+    width: 18rpx
+}
+
+.suggest-card-describe {
+    overflow: hidden
+}
+
+.suggest-card-describe .second-title-list-tag .search-suggest-tags {
+    color: #444
+}
+
+.suggest-card-describe .suggest-card-bang-dan {
+    align-items: center;
+    background: linear-gradient(270deg,#fff1e6,#fff6ef);
+    border-radius: 4rpx;
+    display: inline-flex;
+    height: 32rpx;
+    margin-top: 12rpx;
+    overflow: hidden
+}
+
+.suggest-card-describe .suggest-card-bang-dan .pic {
+    background: linear-gradient(134deg,#ffecda99,#fccca499);
+    height: 100%;
+    width: 36rpx
+}
+
+.suggest-card-describe .suggest-card-bang-dan .pic .icon-bang-dan {
+    height: 21rpx;
+    width: 24rpx
+}
+
+.suggest-card-describe .suggest-card-bang-dan .text {
+    color: #985211;
+    font-size: 22rpx;
+    height: 100%;
+    padding: 0 10rpx 0 8rpx
+}
+
+.suggest-card-price {
+    flex-shrink: 0;
+    margin-left: 20rpx
+}
+
+.suggest-card-price .search-suggest-tags {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx 4rpx 10rpx 4rpx;
+    color: #ff421c!important;
+    display: flex;
+    font-size: 20rpx!important;
+    height: 26rpx!important;
+    justify-content: center;
+    margin-top: 2rpx!important;
+    padding: 0 8rpx
+}
+
+.suggest-card-price .search-suggest-tags .suggest-tags-item {
+    margin-bottom: 0!important
+}
+
+.suggest-card-price .search-suggest-tags .suggest-tags-item:last-child {
+    margin-right: 0
+}
+
+.suggest-card-price .search-suggest-tags .suggest-tags-item.with-divider::before {
+    background-color: #ff512e;
+    height: 16rpx;
+    opacity: .5
+}

@@ -1,0 +1,306 @@
+.ellipsis {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.skit-combine {
+    background-color: #fff;
+    border-radius: 8px;
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    padding: 16px;
+    position: relative;
+    width: 100%
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine {
+        background-color: #191919
+    }
+}
+
+.skit-combine .header {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    position: relative
+}
+
+.skit-combine .header .logo {
+    height: 20px;
+    margin-right: 6px;
+    width: 20px
+}
+
+.skit-combine .header .logo,.skit-combine .header .title {
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 0
+}
+
+.skit-combine .header .title {
+    color: rgba(0,0,0,.9);
+    font-family: PingFang SC;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 21px
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .header .title {
+        color: hsla(0,0%,100%,.8)
+    }
+}
+
+.skit-combine .header .tips {
+    color: rgba(0,0,0,.3);
+    -webkit-flex: 1;
+    flex: 1;
+    font-family: PingFang SC;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    margin-left: 8px;
+    position: relative;
+    text-align: right;
+    z-index: 0
+}
+
+.skit-combine .header .tips .tips-text {
+    margin-right: 8px
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .header .tips {
+        color: hsla(0,0%,100%,.3)
+    }
+}
+
+.skit-combine .header .arrow {
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    height: 20px;
+    position: relative;
+    width: 10px;
+    z-index: 0
+}
+
+.skit-combine .header .navigator {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10
+}
+
+.skit-combine .content {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    margin-top: 16px;
+    position: relative
+}
+
+.skit-combine .content .loading-cnt {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    height: 92px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: relative;
+    width: 100%
+}
+
+.skit-combine .content .loading-cnt .loading {
+    -webkit-animation: circle 1s linear infinite;
+    animation: circle 1s linear infinite;
+    height: 24px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate3d(-50%,-50%,0);
+    transform: translate3d(-50%,-50%,0);
+    width: 24px
+}
+
+.skit-combine .content .tips-cnt {
+    -webkit-align-items: center;
+    align-items: center;
+    color: rgba(0,0,0,.3);
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    font-family: PingFang SC;
+    font-size: 14px;
+    font-weight: 400;
+    height: 92px;
+    -webkit-justify-content: center;
+    justify-content: center;
+    position: relative;
+    width: 100%
+}
+
+.skit-combine .content .tips-cnt .tips-link {
+    color: #576b95
+}
+
+.skit-combine .content .tips-cnt .tips-link.add-margin-left {
+    margin-left: 8px
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .content .tips-cnt {
+        color: hsla(0,0%,100%,.3)
+    }
+}
+
+.skit-combine .content .card {
+    margin-right: 8px;
+    position: relative;
+    width: calc(33.33% - 6px)
+}
+
+.skit-combine .content .card:last-child {
+    margin-right: 0
+}
+
+.skit-combine .content .card .avatar {
+    box-sizing: border-box;
+    overflow: hidden;
+    padding-bottom: 132.5%;
+    position: relative;
+    z-index: 0
+}
+
+.skit-combine .content .card .avatar .image {
+    background-color: #f7f7f7;
+    border-radius: 4px;
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.skit-combine .content .card .info {
+    margin-top: 8px;
+    position: relative;
+    z-index: 0
+}
+
+.skit-combine .content .card .info .title {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    color: rgba(0,0,0,.9);
+    display: -webkit-box;
+    font-family: PingFang SC;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    overflow: hidden
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .content .card .info .title {
+        color: hsla(0,0%,100%,.8)
+    }
+}
+
+.skit-combine .content .card .info .extra {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    color: #fa9d3b;
+    display: -webkit-box;
+    font-family: PingFang SC;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    margin-top: 2px;
+    overflow: hidden
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .content .card .info .extra {
+        color: #c87d2f
+    }
+}
+
+.skit-combine .content .card .info .extra.process {
+    color: rgba(0,0,0,.55)
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .content .card .info .extra.process {
+        color: hsla(0,0%,100%,.5)
+    }
+}
+
+.skit-combine .content .card .info .extra.friend {
+    color: #07c160
+}
+
+@media (prefers-color-scheme:dark) {
+    .skit-combine .content .card .info .extra.friend {
+        color: #07c160
+    }
+}
+
+.skit-combine .content .card .info .extra.rank {
+    font-family: SF Pro,PingFang SC
+}
+
+.skit-combine .content .card .navigator {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10
+}
+
+@-webkit-keyframes circle {
+    0% {
+        -webkit-transform: translate3d(-50%,-50%,0) rotate(0deg);
+        transform: translate3d(-50%,-50%,0) rotate(0deg)
+    }
+
+    50% {
+        -webkit-transform: translate3d(-50%,-50%,0) rotate(180deg);
+        transform: translate3d(-50%,-50%,0) rotate(180deg)
+    }
+
+    100% {
+        -webkit-transform: translate3d(-50%,-50%,0) rotate(1turn);
+        transform: translate3d(-50%,-50%,0) rotate(1turn)
+    }
+}
+
+@keyframes circle {
+    0% {
+        -webkit-transform: translate3d(-50%,-50%,0) rotate(0deg);
+        transform: translate3d(-50%,-50%,0) rotate(0deg)
+    }
+
+    50% {
+        -webkit-transform: translate3d(-50%,-50%,0) rotate(180deg);
+        transform: translate3d(-50%,-50%,0) rotate(180deg)
+    }
+
+    100% {
+        -webkit-transform: translate3d(-50%,-50%,0) rotate(1turn);
+        transform: translate3d(-50%,-50%,0) rotate(1turn)
+    }
+}

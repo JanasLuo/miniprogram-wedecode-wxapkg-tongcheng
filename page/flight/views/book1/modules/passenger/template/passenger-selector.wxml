@@ -1,0 +1,3 @@
+<template name="PASSENGER_SELECTOR">
+    <passenger bind:onChangePassCount="onChangePassCount" bind:trackEvent="trackEvent" numList="{{numList}}"></passenger>
+</template>

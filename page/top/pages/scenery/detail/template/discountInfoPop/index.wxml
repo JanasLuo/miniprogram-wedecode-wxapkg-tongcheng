@@ -1,0 +1,306 @@
+<import src="../priceIntro/index.wxml"></import>
+<template name="discountInfoPop">
+    <popup-base bind:close="closeDiscountInfoPop" data-info="{{benefitsPolicyitem}}" data-type="关闭" height="70vh" visible="{{discountInfoVisible}}">
+        <view class="commonInfo discount discountInfo {{benefitsPolicyitem.hasHj&&'heijing'}}" wx:if="{{benefitsPolicyitem}}">
+            <mpImage bindtap="closeDiscountInfoPop" data-info="{{benefitsPolicyitem}}" data-type="关闭" myClass="close" src="https://file.40017.cn/img140017cnproduct/cn/s/2023/neworder/heijing_close.png" wx:if="{{benefitsPolicyitem.hasHj}}"></mpImage>
+            <mpImage bindtap="closeDiscountInfoPop" data-info="{{benefitsPolicyitem}}" data-type="关闭" myClass="close" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png" wx:else></mpImage>
+            <view class="title">{{benefitsPolicyitem.reduceAmount?'优惠说明':'价格说明'}}</view>
+            <view class="scroll-content">
+                <view class="city-pass" wx:if="{{benefitsPolicyitem.cityPassType===1&&benefitsPolicyitem.promotionDescExtendVo}}">
+                    <view class="city-pass-save flex-end" wx:if="{{benefitsPolicyitem.promotionDescExtendVo.marketType==19901}}">
+                        <view class="left flex-center-start flex-col">
+                            <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_lword.png"></mpImage>
+                            <view class="price-desc flex-baseline-center">
+                                <view class="pre font-tc-currency">¥</view>
+                                <view class="num font-tc-currency">{{benefitsPolicyitem.focusPrice}}</view>
+                                <view class="qi font-tc-currency">起</view>
+                            </view>
+                            <view class="tips flex-center">比分开订优惠{{benefitsPolicyitem.promotionDescExtendVo.allReducePrice}}元</view>
+                            <view class="ticket-list">
+                                <view class="ticket flex-center-start">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_check_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.resourceName}}({{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.consumeName}})</view>
+                                </view>
+                                <view class="ticket flex-center-start" wx:for="{{benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList}}" wx:key="index">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_check_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{item.resourceName}}({{item.consumeName}})</view>
+                                </view>
+                            </view>
+                            <view class="arrow"></view>
+                        </view>
+                        <view class="right flex-center-start flex-col">
+                            <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_rword.png"></mpImage>
+                            <view class="price-desc flex-baseline-center">
+                                <view class="pre font-tc-currency">¥</view>
+                                <view class="num font-tc-currency">{{benefitsPolicyitem.promotionDescExtendVo.allPrice}}</view>
+                            </view>
+                            <view class="ticket-list">
+                                <view class="ticket flex-center-start">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_cross_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.resourceName}}({{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.consumeName}})</view>
+                                </view>
+                                <view class="ticket flex-center-start" wx:for="{{benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList}}" wx:key="index">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_cross_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{item.resourceName}}(单买价¥{{item.amount}})</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="city-pass-promotion flex-center flex-col" wx:elif="{{benefitsPolicyitem.promotionDescExtendVo.marketType==19902}}">
+                        <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_discount.png"></mpImage>
+                        <view class="price flex-end-center">
+                            <view class="price-desc flex-baseline-center">
+                                <view class="pre">券后价</view>
+                                <view class="sign font-tc-currency">¥</view>
+                                <view class="num font-tc-currency">{{benefitsPolicyitem.focusPrice}}</view>
+                            </view>
+                            <view class="tips flex-center" wx:if="{{benefitsPolicyitem.promotionDescExtendVo.allReducePrice>0}}">比分开订优惠{{benefitsPolicyitem.promotionDescExtendVo.allReducePrice}}元</view>
+                        </view>
+                        <mpImage alt="" myClass="coupon-line" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_discount_line.png"></mpImage>
+                        <view class="price-content flex-center">
+                            <view class="discount-desc flex-center-between flex-col">
+                                <view class="flex-baseline-center">
+                                    <text class="pre">¥</text>
+                                    <text class="num font-tc-currency">{{benefitsPolicyitem.promotionDescExtendVo.allPrice}}</text>
+                                </view>
+                                <view class="desc">优惠前</view>
+                            </view>
+                            <block wx:for="{{benefitsPolicyitem.promotionDescExtendVo.promotionExtendDescVo}}" wx:key="index">
+                                <view class="line">-</view>
+                                <view class="discount-desc flex-center-between flex-col">
+                                    <view class="flex-baseline-center">
+                                        <text class="pre">¥</text>
+                                        <text class="num font-tc-currency">{{item.reduceAmount}}</text>
+                                    </view>
+                                    <view class="desc">{{item.reduceAmountDesc}}</view>
+                                </view>
+                            </block>
+                            <block wx:for="{{benefitsPolicyitem.promotionDescExtendVo.otherPromotionExtendDescVo}}" wx:key="index">
+                                <view class="line">-</view>
+                                <view class="discount-desc flex-center-between flex-col">
+                                    <view class="flex-baseline-center">
+                                        <text class="pre">¥</text>
+                                        <text class="num font-tc-currency">{{item.reduceAmount}}</text>
+                                    </view>
+                                    <view class="desc">{{item.reduceAmountDesc}}</view>
+                                </view>
+                            </block>
+                        </view>
+                    </view>
+                    <view class="city-pass-together flex" wx:elif="{{benefitsPolicyitem.promotionDescExtendVo.marketType==19903}}">
+                        <view class="left flex-center flex-col">
+                            <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_together_left.png"></mpImage>
+                            <view class="price-desc flex-baseline-center">
+                                <text class="pre">¥</text>
+                                <text class="num font-tc-currency">{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.amount}}</text>
+                            </view>
+                            <view class="ticket-list">
+                                <view class="ticket flex-center-start">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_check_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.resourceName}}({{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.consumeName}})</view>
+                                </view>
+                                <view class="ticket flex-center-start" wx:for="{{benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList}}" wx:key="index">
+                                    <mpImage alt="" myClass="mark" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_no_mark.png"></mpImage>
+                                    <view class="name">无</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="right flex-center flex-col">
+                            <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_together_right@v1.png"></mpImage>
+                            <view class="price-desc flex-baseline-center">
+                                <text class="pre">¥</text>
+                                <text class="num font-tc-currency">{{benefitsPolicyitem.focusPrice}}</text>
+                                <text class="qi">起</text>
+                            </view>
+                            <view class="ticket-list">
+                                <view class="ticket flex-center-start">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_check_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.resourceName}}({{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.consumeName}})</view>
+                                </view>
+                                <view class="ticket flex-center-start" wx:for="{{benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList}}" wx:key="index">
+                                    <mpImage alt="" myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_check_mark.png"></mpImage>
+                                    <view class="name line-clamp-1">{{item.resourceName}}({{item.consumeName}})</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="tips flex-center">
+                            <view class="flex-baseline-center">
+                                <TextFit customClass="pri" defaultFontSize="{{36}}" maxLength="{{4}}" text="{{'+'+benefitsPolicyitem.promotionDescExtendVo.addPrice}}"></TextFit>
+                                <text class="yuan">元</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="ticket-info flex-center-between">
+                        <text>{{benefitsPolicyitem.productName}}</text>
+                        <text class="font-tc-currency price">
+                            <text class="text-24px">¥</text>
+                            <text>{{benefitsPolicyitem.promotionDescExtendVo.allPrice}}</text>
+                        </text>
+                    </view>
+                    <block wx:if="{{benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList&&benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList.length}}">
+                        <view class="ticket-item flex-start-between" wx:if="{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy}}">
+                            <view>{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.resourceName}}({{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.consumeName}})</view>
+                            <view class="price flex-none">{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.hasProfit===1?'门市价':''}}¥{{benefitsPolicyitem.promotionDescExtendVo.mainResourcePolicy.showPrice}}</view>
+                        </view>
+                        <view class="ticket-item flex-start-between" wx:for="{{benefitsPolicyitem.promotionDescExtendVo.subResourcePolicyList}}" wx:for-item="subResourcePolicy" wx:key="index">
+                            <view>{{subResourcePolicy.resourceName}}({{subResourcePolicy.consumeName}})</view>
+                            <view class="price flex-none">{{subResourcePolicy.hasProfit===1?'门市价':''}}¥{{subResourcePolicy.showPrice}}</view>
+                        </view>
+                    </block>
+                    <block wx:if="{{benefitsPolicyitem.benefitsAvailableInfos.length}}">
+                        <view class="discount flex-start-between">
+                            <text>本单优惠</text>
+                            <text class="price font-tc-currency flex-none" wx:if="{{benefitsPolicyitem.promotionDescExtendVo.allReducePrice}}">-¥{{benefitsPolicyitem.promotionDescExtendVo.allReducePrice}}</text>
+                        </view>
+                        <view class="flex-start-between coupon" wx:for="{{benefitsPolicyitem.benefitsAvailableInfos}}" wx:key="index">
+                            <view class="flex-center-start">
+                                <text>{{item.labelName}}</text>
+                                <view class="desc flex-center" wx:if="{{item.reachConditions}}">{{item.reachConditions}}</view>
+                                <view class="desc flex-center" wx:if="{{item.nameExtend}}">{{item.nameExtend}}</view>
+                                <view class="desc flex-center" wx:if="{{item.labelId==21111&&!item.reachConditions}}">下单随机立减</view>
+                            </view>
+                            <view class="price flex-none">
+                                <text>-¥</text>
+                                <text wx:if="{{item.labelId==21111}}">??</text>
+                                <text wx:else>{{item.amount}}</text>
+                            </view>
+                        </view>
+                    </block>
+                    <view class="price-line"></view>
+                    <view class="end-price flex-center-between">
+                        <text class="desc">{{benefitsPolicyitem.benefitsAvailableInfos.length?'优惠后价格':'总额'}}</text>
+                        <text class="price font-tc-currency">
+                            <text class="pre">¥</text>
+                            <text>{{benefitsPolicyitem.focusPrice}}</text>
+                        </text>
+                    </view>
+                </view>
+                <block wx:else>
+                    <view class="couponlist" wx:if="{{benefitsPolicyitem.reduceAmount}}">
+                        <view class="price-line-content" wx:if="{{benefitsPolicyitem.price>0&&benefitsPolicyitem.price>benefitsPolicyitem.focusPrice}}">
+                            <mpImage alt="" myClass="price-line-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_price_line_bg.png"></mpImage>
+                            <view class="price-line-desc">
+                                <view class="desc-text">预估到手价</view>
+                                <view class="price-line-price">
+                                    <view class="price-pre font-tc-currency">¥</view>
+                                    <view class="price-num font-tc-currency">{{benefitsPolicyitem.focusPrice}}</view>
+                                </view>
+                            </view>
+                            <view class="price-before">¥{{benefitsPolicyitem.price}}</view>
+                            <view class="price-after">¥{{benefitsPolicyitem.price}}</view>
+                        </view>
+                        <view class="coupon-info" wx:if="{{benefitsPolicyitem.price>0&&benefitsPolicyitem.price>benefitsPolicyitem.salePrice}}">
+                            <view class="left">
+                                <text class="type">门市价</text>
+                            </view>
+                            <view class="right">
+                                <text class="men">
+                                    <text>¥</text>
+                                    <block wx:if="{{benefitsPolicyitem.price}}">{{benefitsPolicyitem.price}}</block>
+                                </text>
+                            </view>
+                        </view>
+                        <view class="coupon-info" wx:if="{{benefitsPolicyitem.isProfit==0}}">
+                            <view class="left">
+                                <text class="type">同程预订</text>
+                                <text class="desc">可订日期最低价</text>
+                            </view>
+                            <view class="right">
+                                <text class="men">
+                                    <text>¥</text>
+                                    <text>{{benefitsPolicyitem.salePrice}}</text>
+                                </text>
+                            </view>
+                        </view>
+                        <view class="coupon-info" wx:for="{{benefitsPolicyitem.benefitsAvailableInfos}}" wx:key="index">
+                            <view class="left">
+                                <text class="type">{{item.labelName}}</text>
+                                <text class="desc" wx:if="{{item.reachConditions}}">{{item.reachConditions}}</text>
+                                <text class="desc" wx:if="{{item.nameExtend}}">{{item.nameExtend}}</text>
+                                <text class="desc" wx:if="{{item.labelId==21111&&!item.reachConditions}}">下单随机立减</text>
+                            </view>
+                            <view class="right">
+                                <text class="men">
+                                    <text class="pre">-¥</text>
+                                    <text class="amt" wx:if="{{item.labelId==21111}}">??</text>
+                                    <text class="amt" wx:else>{{item.amount}}</text>
+                                </text>
+                            </view>
+                        </view>
+                        <view class="bottom-price">
+                            <view class="subsidy-tag" wx:if="{{showPriceLabel}}">{{showPriceLabel}}</view>
+                            <text class="desc">预估到手价</text>
+                            <text class="pre-p font-tc-currency">¥</text>
+                            <text class="price font-tc-currency">{{benefitsPolicyitem.focusPrice}}</text>
+                        </view>
+                    </view>
+                    <view class="couponlist" wx:else>
+                        <view class="coupon-info" wx:if="{{(benefitsPolicyitem.price||benefitsPolicyitem.salePrice)>0&&benefitsPolicyitem.price>benefitsPolicyitem.salePrice}}">
+                            <view class="left">
+                                <text class="type">门市价</text>
+                            </view>
+                            <view class="right">
+                                <text class="men">
+                                    <text>¥</text>
+                                    <block wx:if="{{benefitsPolicyitem.price}}">{{benefitsPolicyitem.price}}</block>
+                                </text>
+                            </view>
+                        </view>
+                        <view class="coupon-info">
+                            <view class="left">
+                                <text class="type">同程预订</text>
+                                <text class="desc">可订日期最低价</text>
+                            </view>
+                            <view class="right">
+                                <text class="men">
+                                    <text>¥</text>{{benefitsPolicyitem.salePrice}}</text>
+                            </view>
+                        </view>
+                        <view class="coupon-info" wx:if="{{benefitsPolicyitem.reduceAmount==0&&item.labelId==21111}}" wx:for="{{benefitsPolicyitem.benefitsAvailableInfos}}" wx:key="index">
+                            <view class="left">
+                                <text class="yh type">{{item.labelName}}</text>
+                                <text class="desc">下单随机立减</text>
+                            </view>
+                            <view class="right">
+                                <text class="pre">-¥</text>
+                                <text class="amt">??</text>
+                            </view>
+                            <view class="bottom-price-box"></view>
+                        </view>
+                        <view class="bottom-price">
+                            <view class="subsidy-tag" wx:if="{{showPriceLabel}}">{{showPriceLabel}}</view>
+                            <text class="pre-p font-tc-currency">¥</text>
+                            <text class="price font-tc-currency">{{benefitsPolicyitem.focusPrice}}</text>
+                        </view>
+                    </view>
+                </block>
+                <view class="transition" style="{{activityInfo&&activityInfo.cashbackAmount&&activityInfo.hotelOrderCheckOutDaysLimit?'height:331rpx;':'height:0;'}}">
+                    <view style="padding-bottom:30rpx">
+                        <view class="poster poster-bg" wx:if="{{activityInfo&&activityInfo.cashbackAmount&&activityInfo.hotelOrderCheckOutDaysLimit}}">
+                            <view class="poster-title">参与连订返现，还可享<text class="poster-title-highlight">¥{{activityInfo.cashbackAmount}}返现</text>
+                            </view>
+                            <view class="poster-steps">
+                                <view class="poster-step">
+                                    <view class="poster-step-title">先预订门票</view>
+                                    <view class="poster-step-desc">下单门票即可参与</view>
+                                </view>
+                                <view class="poster-step">
+                                    <view class="poster-step-title">{{activityInfo.hotelOrderCheckOutDaysLimit}}天内订酒店</view>
+                                    <view class="poster-step-desc">离店后¥{{activityInfo.cashbackAmount}}现金到账</view>
+                                </view>
+                                <view class="poster-step">
+                                    <view class="poster-step-title">到账秒提现</view>
+                                    <view class="poster-step-desc">「钱包」提现</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <template is="price_intro" data="{{priceIntroExpand:priceIntroExpand,priceInfo:benefitsPolicyitem,showTitle:benefitsPolicyitem.reduceAmount}}"></template>
+            </view>
+            <view class="bottom-bar safe-padding-bottom">
+                <view bindtap="closeDiscountInfoPop" class="bottom-bar-btn" data-info="{{benefitsPolicyitem}}" data-type="返回预订">返回预订</view>
+            </view>
+        </view>
+    </popup-base>
+</template>

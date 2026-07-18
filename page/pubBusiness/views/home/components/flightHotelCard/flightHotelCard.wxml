@@ -1,0 +1,62 @@
+<view class="fh-card">
+    <view class="fh-tip flex-vc-hb" wx:if="{{config.contentList&&config.contentList.length}}">
+        <view catchtap="onServiceClick" class="flex-vc" data-item="{{item}}" wx:for="{{config.contentList}}" wx:key="brief">
+            <image class="fh-tip-icon" mode="aspectFit" src="{{item.icon}}"></image>
+            <view class="t13 c222222">{{item.brief}}</view>
+        </view>
+    </view>
+    <view class="fh-form-row flex-vc fw6 t15 c222222">
+        <view catchtap="onSelectDep" class="fh-dep flex-vc flex-none">
+            <view class="ellipsis1" wx:if="{{depPortName||depCityName}}">{{depPortName||depCityName+'出发'}}</view>
+            <view class="c999999 fw4" wx:else>请选择出发地</view>
+            <view class="fh-arrow"></view>
+        </view>
+        <view bindtap="onSelectDest" class="fh-dest flex-1">
+            <text wx:if="{{destPortName||destCityName}}">{{destPortName||destCityName}}</text>
+            <text class="c999999 fw4" wx:else>请选择目的地</text>
+        </view>
+    </view>
+    <view bindtap="onSelectDate" class="fh-form-row flex-vc-hb">
+        <view class="flex-1 flex-vc t15 fw5 c222222">
+            <view class="flex align-baseline">
+                <view class="font-tc-num t18 fw4">{{checkInMonth}}</view>
+                <view>月</view>
+                <view class="font-tc-num t18 fw4">{{checkInDay}}</view>
+                <view>日</view>
+                <view class="fh-date-label">{{checkInLabel}}</view>
+            </view>
+            <view class="fh-date-sep">-</view>
+            <view class="flex align-baseline" wx:if="{{endDate}}">
+                <view class="font-tc-num t18 fw4">{{checkOutMonth}}</view>
+                <view>月</view>
+                <view class="font-tc-num t18 fw4">{{checkOutDay}}</view>
+                <view>日</view>
+                <view class="fh-date-label">{{checkOutLabel}}</view>
+            </view>
+            <view class="c999999 fw4" wx:else>返回日期</view>
+        </view>
+        <view class="t13 c6A6A6A" wx:if="{{nights>0}}">共{{nights}}晚</view>
+    </view>
+    <view bindtap="onSelectRoom" class="fh-form-row flex-vc t15 c222222">
+        <view class="flex align-baseline">
+            <text class="font-tc-num mr1">{{room}}</text>
+            <view>间房</view>
+        </view>
+        <view class="flex align-baseline">
+            <text class="font-tc-num fh-room-gap mr1">{{adult}}</text>
+            <view>成人</view>
+        </view>
+        <view class="flex align-baseline">
+            <text class="font-tc-num fh-room-gap mr1">{{child}}</text>
+            <view>儿童</view>
+        </view>
+        <view class="fh-arrow"></view>
+    </view>
+    <view bindtap="onSearch" class="sub-btn-wrap">
+        <view class="sub-btn-text">{{config.searchKey||'查询 机票 + 酒店'}}<view class="sub-btn-tip" wx:if="{{btnTip&&btnTip.isShow}}">{{btnTip.tipText}}</view>
+        </view>
+    </view>
+</view>
+<cityPop bind:select="onCitySelect" bind:update="onCityPopUpdate" show="{{showCityPop}}" type="{{cityPopType}}"></cityPop>
+<calendar activeTopText="{{calendarTopText}}" bind:confirm="onCalendarConfirm" bind:update="onCalendarUpdate" color="#FE5102" defaultDate="{{calendarDefaultDate}}" show="{{showCalendar}}" title="选择日期" type="range"></calendar>
+<scaler adult="{{adult}}" bind:confirm="onScalerConfirm" bind:update="onScalerUpdate" child="{{child}}" room="{{room}}" show="{{showScaler}}"></scaler>

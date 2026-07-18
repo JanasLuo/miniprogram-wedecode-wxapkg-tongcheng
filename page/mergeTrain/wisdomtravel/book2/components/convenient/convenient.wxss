@@ -1,0 +1,110 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+.m-convenient {
+    background: linear-gradient(180deg,#f9fafd,#fff);
+    padding: 50rpx 24rpx 60rpx
+}
+
+.convenient-head {
+    line-height: 1;
+    text-align: center
+}
+
+.convenient-12306Login {
+    align-items: center;
+    background: #fafafa;
+    border: 1rpx solid rgba(7,189,123,.3);
+    border-radius: 20rpx;
+    height: 146rpx;
+    line-height: 1;
+    margin-top: 44rpx;
+    padding: 0 40rpx
+}
+
+.convenient-12306Login .flex-1 wx-view:first-child,.convenient-head wx-view:first-child {
+    margin-bottom: 16rpx
+}
+
+.hx-T12306 {
+    color: #06c584;
+    font-size: 48rpx;
+    padding-right: 24rpx
+}
+
+.hx-T12306-new {
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon_12306_2.svg);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain
+}
+
+.hx-T12306-new,.hx-icon {
+    height: 48rpx;
+    margin-right: 24rpx;
+    width: 48rpx
+}
+
+.u-login wx-text {
+    border: 1px solid #06c584;
+    border-radius: 30rpx;
+    color: #06c584;
+    display: inline-block;
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    width: 152rpx
+}
+
+.u-convenient {
+    background: #06c584 no-repeat url("https://file.40017.cn/wisdomtravel/icon/wismini/convenient_lable.png") 100% 0;
+    background-size: 180rpx auto;
+    border-radius: 20rpx;
+    margin-top: 24rpx;
+    position: relative
+}
+
+.convenient-tit {
+    color: #fff;
+    padding: 48rpx 0 22rpx 32rpx
+}
+
+.convenient-ticket {
+    padding: 0 8rpx 8rpx
+}
+
+.convenient-ticket-box {
+    align-items: center;
+    background: #fff;
+    border-radius: 16rpx;
+    height: 146rpx;
+    padding: 0 32rpx
+}
+
+.u-book wx-text {
+    background: #06c584;
+    border-radius: 30rpx;
+    color: #fff;
+    display: inline-block;
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    width: 152rpx
+}
+
+.u-recommend {
+    align-items: center;
+    background: #e4fff4;
+    border-radius: 19rpx 0 20rpx 0;
+    color: #06c584;
+    height: 30rpx;
+    left: 1rpx;
+    line-height: 30rpx;
+    padding: 0 12rpx;
+    position: absolute;
+    top: 1rpx
+}
+
+.convenient-price {
+    color: #999;
+    padding-left: 8rpx
+}

@@ -1,0 +1,176 @@
+.signL_popoup,.signL_popoup.new {
+    left: 50%;
+    position: absolute;
+    top: 40%;
+    transform: translate(-50%,-50%);
+    z-index: 120
+}
+
+.signL_popoup.new {
+    animation: bounceIn .5s ease-out
+}
+
+.signL_Header {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    top: 80rpx;
+    width: 100%;
+    z-index: 1
+}
+
+.signL_Header wx-image {
+    height: 185rpx;
+    width: 169rpx
+}
+
+.new_layer_middle {
+    background: #fff;
+    border-radius: 60rpx;
+    height: 450rpx;
+    position: relative;
+    width: 610rpx
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.middle-body1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30rpx 0 50rpx 40rpx
+}
+
+.middle_top {
+    height: 297rpx;
+    position: absolute;
+    top: -190rpx;
+    width: 610rpx
+}
+
+.new_middle_title {
+    height: 69rpx;
+    margin-top: 40rpx
+}
+
+.mileaga_center {
+    align-items: center
+}
+
+.middle_mileaga1 {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-top: 10rpx
+}
+
+.middle_mileaga1 wx-text {
+    color: #f55720;
+    font-size: 50rpx;
+    font-weight: 700
+}
+
+.middle_subtitle {
+    color: #e94f27
+}
+
+.middle_item {
+    margin-right: 32rpx!important
+}
+
+.signF-btn1 {
+    display: flex;
+    justify-content: center
+}
+
+.signF-left1 {
+    border: 1rpx solid #ddd;
+    border-radius: 24rpx;
+    color: #aaa 100%;
+    font-size: 34rpx;
+    font-weight: 600;
+    height: 90rpx;
+    line-height: 88rpx;
+    margin-right: 29rpx;
+    text-align: center;
+    width: 180rpx
+}
+
+.signF-right-wrap1 {
+    position: relative
+}
+
+.signF-tips1 {
+    animation: scale-up .5s ease-out .5s forwards;
+    background: url(https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/bubble_yellow.png) 0 0/100% 100% repeat;
+    color: #111;
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 44rpx;
+    line-height: 40rpx;
+    opacity: 0;
+    position: absolute;
+    right: -10rpx;
+    text-align: center;
+    top: -30rpx;
+    width: 230rpx;
+    z-index: 10
+}
+
+@keyframes scale-up {
+    0% {
+        opacity: 0;
+        transform: scale(0)
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(.3)
+    }
+
+    50% {
+        transform: translate(-50%,-50%) scale(1.15)
+    }
+
+    70% {
+        transform: translate(-50%,-50%) scale(.9)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1)
+    }
+}
+
+.signF-right1 {
+    width: 317rpx
+}
+
+.new-sign-btn,.signF-right1 {
+    background: #f55720;
+    border-radius: 24rpx;
+    color: #fff;
+    font-size: 34rpx;
+    font-weight: 600;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.new-sign-btn {
+    margin: 0 auto;
+    position: relative;
+    width: 437rpx
+}

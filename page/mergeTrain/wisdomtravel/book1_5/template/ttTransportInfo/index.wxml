@@ -1,0 +1,130 @@
+<template name="ttTransportInfo">
+    <view class="tt-new-container">
+        <view class="tt-new-header">
+            <view class="tt-new-tag"></view>
+            <view class="tt-new-train-info">
+                <text class="tt-new-train-no">{{fs[0].trafficNo}} 全程约 {{date.intMToHM(date.timeDiff(fs[0].fromDateTime,fs[fs.length-1].toDateTime),'ch')}}</text>
+            </view>
+            <view bindtap="onCollapse" class="tt-new-action" wx:if="{{fromSource!='2'}}">
+                <text>{{!isExpand?'展开':'收起'}}行程</text>
+                <hxIcon class="caret-up" name="caret-up" newStyle="{{true}}" wx:if="{{isExpand}}"></hxIcon>
+                <hxIcon class="caret-down" name="caret-down" newStyle="{{true}}" wx:else></hxIcon>
+            </view>
+        </view>
+        <view class="tt-new-timeline {{isExpand?'expand':''}}">
+            <block wx:for="{{fs}}" wx:key="index">
+                <view class="tt-new-dm-item before" wx:if="{{item.seating&&item.seating.flag==3}}">
+                    <view class="tt-new-time-col">
+                        <view class="tt-new-time font-tc-currency">{{item.seating.departureStartTime}}</view>
+                    </view>
+                    <view class="tt-new-station-icon">
+                        <view class="circle"></view>
+                        <view class="dotted">
+                            <view class="i"></view>
+                            <view class="i"></view>
+                            <view class="i"></view>
+                        </view>
+                    </view>
+                    <view class="tt-new-station-col">
+                        <text class="tt-new-station-name">{{item.seating.maxToStation}}</text>
+                        <view class="tt-new-extra-line"></view>
+                        <text class="tt-new-dm-desc">向前多买{{item.seating.diffSequence}}站</text>
+                    </view>
+                </view>
+                <view class="tt-new-station-item" wx:if="{{isExpand||index==0}}">
+                    <view class="tt-new-time-col">
+                        <view class="tt-new-time">
+                            <text class="font-tc-currency">{{item.fromTime}}</text>
+                            <view class="tt-new-date-label" wx:if="{{index==0&&item.seating&&item.seating.flag==3&&date.getMD(item.fromDateTime)!=date.getMD(item.seating.fromDateTime)}}">{{date.getMD(item.fromDateTime)}}</view>
+                        </view>
+                    </view>
+                    <view class="tt-new-station-icon">
+                        <view class="first {{tg_Type==='TG_T'&&'first_grab'}}" wx:if="{{index==0}}"></view>
+                        <view class="solid down {{isExpand?'isExpand':''}} {{tg_Type==='TG_T'&&'down_grab'}}" wx:if="{{index==0}}"></view>
+                        <view class="solid up {{isExpand?'isExpand':''}} {{(tg_Type==='T_TG'||tg_Type==='T_T_TG')&&'up_grab'}}" wx:elif="{{index==fs.length-1}}"></view>
+                        <view class="solid-mid" wx:else></view>
+                    </view>
+                    <view class="tt-new-station-col">
+                        <text class="tt-new-station-name">{{item.fromStation}}站</text>
+                    </view>
+                    <view class="tt-new-extra-col_grab" wx:if="{{(tg_Type==='T_TG'||tg_Type==='T_T_TG')&&item.seating&&item.seating.seats==0}}">抢票</view>
+                    <view class="tt-new-extra-col" wx:elif="{{isExpand}}">
+                        <text class="tt-new-train-label" wx:if="{{item.trafficNo}}">{{item.trafficNo}}</text>
+                        <view class="tt-new-extra-line" wx:if="{{item.trafficNo}}"></view>
+                        <view bindtap="sameTrainStopClick" class="tt-new-stop-link" data-train="{{fs}}">经停站<hxIcon class="jt-caret-down" name="caret-down" newStyle="{{true}}"></hxIcon>
+                        </view>
+                        <view class="tt-new-extra-tip" wx:if="{{index!=0&&item.trafficNo!=fs[0].trafficNo}}">车次号变更<text class="org">无需换车</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="tt-new-station-item {{index==fs.length-1&&!(item.seating&&item.seating.flag==2)?'end':''}} {{index==fs.length-1&&tg_Type==='T_T_TG'?'end_grab':''}}" wx:if="{{isExpand||index==fs.length-1}}">
+                    <view class="tt-new-time-col">
+                        <view class="tt-new-time">
+                            <text class="font-tc-currency">{{item.toTime}}</text>
+                            <view class="tt-new-date-label" wx:if="{{!isExpand&&index==fs.length-1&&date.getMD(item.toDateTime)!=date.getMD(fs[index-1].toDateTime)||isExpand&&index!=0&&date.getMD(item.toDateTime)!=date.getMD(fs[index-1].toDateTime)||index==0&&date.getMD(item.toDateTime)!=date.getMD(item.fromDateTime)}}">{{date.getMD(item.toDateTime)}}</view>
+                        </view>
+                    </view>
+                    <view class="tt-new-station-icon">
+                        <view class="last {{(tg_Type==='T_TG'||tg_Type==='T_T_TG')&&'last_grab'}}" wx:if="{{index==fs.length-1}}"></view>
+                        <view class="dotted {{index==fs.length-1&&item.seating&&item.seating.flag==2?'after':''}}" wx:if="{{index==fs.length-1&&item.seating&&item.seating.flag==2||isExpand&&index!=fs.length-1}}">
+                            <view class="i"></view>
+                            <view class="i"></view>
+                            <view class="i"></view>
+                        </view>
+                    </view>
+                    <view class="tt-new-station-col">
+                        <text class="tt-new-station-name">{{item.toStation}}站</text>
+                    </view>
+                    <view class="tt-new-extra-col"></view>
+                </view>
+                <view class="tt-new-transfer-item" wx:if="{{index<fs.length-1}}">
+                    <view class="tt-new-time-col">
+                        <view class="tt-new-time" hidden="{{isExpand}}">
+                            <text class="font-tc-currency">{{item.toTime}}</text>
+                            <view class="tt-new-date-label" wx:if="{{index==0&&date.getMD(item.toDateTime)!=date.getMD(item.fromDateTime)||index!=0&&date.getMD(item.toDateTime)!=date.getMD(fs[index-1].toDateTime)}}">{{date.getMD(item.toDateTime)}}</view>
+                        </view>
+                    </view>
+                    <view class="tt-new-station-icon">
+                        <hxIcon class="refresh-icon" name="transfer2" newStyle="{{true}}"></hxIcon>
+                        <view class="dotted" wx:if="{{isExpand}}">
+                            <view class="i"></view>
+                            <view class="i"></view>
+                            <view class="i"></view>
+                        </view>
+                        <block wx:else>
+                            <view class="solid up {{isExpand?'isExpand':''}} {{(tg_Type==='T_TG'||tg_Type==='T_T_TG')&&'up_grab'}}" wx:if="{{index+1==fs.length-1}}"></view>
+                            <view class="dotted" wx:else>
+                                <view class="i"></view>
+                                <view class="i"></view>
+                                <view class="i"></view>
+                            </view>
+                        </block>
+                    </view>
+                    <view class="tt-new-transfer-content-wrap">
+                        <view class="tt-new-transfer-content">
+                            <view class="tt-new-transfer-text-wrap">{{item.toStation}}站<text class="tt-new-transfer-text">·车内换座</text>
+                            </view>
+                            <view bindtap="onShowTransferGuide" class="tt-new-transfer-link">换座攻略<hxIcon class="arrow-right" name="arrow-right" newStyle="{{true}}"></hxIcon>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="tt-new-dm-item end" wx:if="{{item.seating&&item.seating.flag==2}}">
+                    <view class="tt-new-time-col">
+                        <view class="tt-new-time font-tc-currency">{{item.seating.arrivalEndTime}}</view>
+                    </view>
+                    <view class="tt-new-station-icon">
+                        <view class="circle"></view>
+                    </view>
+                    <view class="tt-new-station-col">
+                        <text class="tt-new-station-name">{{item.seating.maxToStation}}站</text>
+                        <view class="tt-new-extra-line"></view>
+                        <text class="tt-new-dm-desc">向后多买{{item.seating.diffSequence}}站</text>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+</template>
+
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

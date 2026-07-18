@@ -1,0 +1,5 @@
+<view class="set-menu-reduce flex-box v-flex-center" wx:if="{{show}}">
+    <view class="name">{{name}}</view>
+    <view class="content">已优惠<text class="red-color">{{price}}元</text>
+    </view>
+</view>

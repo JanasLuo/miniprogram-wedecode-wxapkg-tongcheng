@@ -1,0 +1,32 @@
+.rank-skeleton .row-1 {
+    height: 32rpx;
+    margin-bottom: 28rpx;
+    width: 190rpx
+}
+
+.rank-skeleton .row-2 .item-1 {
+    height: 30rpx;
+    width: 30rpx
+}
+
+.rank-skeleton .row-2 .item-2 {
+    height: 30rpx;
+    margin-left: 12rpx;
+    width: 78rpx
+}
+
+.rank-skeleton .row-3 {
+    margin-top: 8rpx
+}
+
+.rank-skeleton .row-3 .item-1 {
+    height: 24rpx;
+    margin-left: 42rpx;
+    width: 216rpx
+}
+
+.rank-skeleton .item-1,.rank-skeleton .item-2,.rank-skeleton .row-1 {
+    background: #f7f7f7;
+    border-radius: 4rpx;
+    flex-shrink: 0
+}

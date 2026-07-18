@@ -1,0 +1,18 @@
+<template name="reasonDialog">
+    <view catchtap="noop" catchtouchmove="noop" class="cance-warp">
+        <view class="cancel-mask"></view>
+        <view class="cancel-main" style="padding-bottom: 10rpx">
+            <view class="cancel-title">选择取消原因</view>
+            <scroll-view scrollY id="scrollBox" style="height: 400rpx">
+                <radio-group bindchange="handleReasonChange" class="radio-group">
+                    <label class="radio radio-group-label" wx:for="{{cancelReasons}}" wx:for-item="cancelReason" wx:key="Id">{{cancelReason.Reason}}<radio class="cancel-radio" value="{{cancelReason.Id}}"></radio>
+                    </label>
+                </radio-group>
+            </scroll-view>
+            <view class="cancel-btn">
+                <view catchtap="cancelWrong" class="cancel-btn-view" style="color: #333; border-right: 1rpx solid #ccc">点错了</view>
+                <view catchtap="cancelSubmit" class="cancel-btn-view" style="color: #18b861">取消订单</view>
+            </view>
+        </view>
+    </view>
+</template>

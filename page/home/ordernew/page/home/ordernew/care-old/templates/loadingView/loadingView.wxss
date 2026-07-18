@@ -1,0 +1,12 @@
+.loading-view {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 200rpx;
+    width: 100%
+}
+
+.loading-view .loading-img {
+    height: 80rpx;
+    width: 80rpx
+}

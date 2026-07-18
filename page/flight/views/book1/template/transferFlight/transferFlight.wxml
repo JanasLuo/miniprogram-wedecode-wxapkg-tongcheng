@@ -1,0 +1,168 @@
+<import src="../noResult/noResult.wxml"></import>
+<template name="Flight_List_Transfer">
+    <view class="inter-c">
+        <block wx:if="{{type==='kk'}}">
+            <block wx:if="{{tWxs.hasKKAfterFilter(TFList).length}}">
+                <block wx:if="{{TFList.length>0}}">
+                    <template is="Flight_Transfer" data="{{flight:flight,flightNum:flightNum,index:index,listModel:listModel,logoV:logoV,isShowBaggageInCard:isShowBaggageInCard,kkAbModel:kkAbModel,comboConfigs:comboConfigs,abModel:abModel}}" wx:if="{{!flight.hiddenItem}}" wx:for="{{TFList}}" wx:for-item="flight" wx:key="index"></template>
+                </block>
+            </block>
+            <template is="No_Result_KKFilter" data wx:else></template>
+        </block>
+        <block wx:else>
+            <block wx:if="{{TFList.length>0}}">
+                <template is="Flight_Transfer" data="{{flight:flight,flightNum:flightNum,index:index,listModel:listModel,logoV:logoV,isShowBaggageInCard:isShowBaggageInCard,kkAbModel:kkAbModel,comboConfigs:comboConfigs,abModel:abModel}}" wx:if="{{!flight.hiddenItem}}" wx:for="{{TFList}}" wx:for-item="flight" wx:key="index"></template>
+            </block>
+        </block>
+    </view>
+</template>
+<template name="Flight_Transfer">
+    <view bindtap="submitTmpTransfer" class="fi f_trans {{kkInsertCard?'insetkk':'border-bottom'}} {{listModel.checkFlightKey==tWxs.setTransferFlightListFlag(flight)?'active':''}}" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-flight="{{flight}}" data-fromdirect="{{fromdirect}}" data-index="{{index}}" data-trackid="{{'#transfer-order'+index}}">
+        <view class="f-1">
+            <view class="{{kkInsertCard?'f-1-l align-center':'f-1-c'}}" wx:if="{{tWxs.showRts(flight,flightNum,topClass)}}">{{tWxs.showRts(flight,flightNum,topClass)}}</view>
+            <view class="f-1-e" wx:else></view>
+        </view>
+        <view class="f-2">
+            <view class="f-2-l">
+                <view class="align-center f2lt">
+                    <view class="t-p">
+                        <view class="time font-bold">{{flight.dst}}</view>
+                        <view class="port" wx:if="{{flight.it==2}}">{{tWxs.lenDeal(tWxs.portN(flight.dn),5,4)}}</view>
+                        <view class="port" style="color: {{flight.start_name_color||''}}" wx:else>{{tWxs.lenDeal(flight.dasn,5,4)}}{{flight.dat||''}}</view>
+                    </view>
+                    <view class="flex-center line-b">
+                        <view class="arrow-line"></view>
+                        <view class="flex-center stop-w">
+                            <view class="stop-t {{flight.it==1&&tWxs.isShowHigh(flight)?'high':''}}">{{flight.newLps.tht!=1&&(flight.it==1||flight.it==2||flight.it==4)?tWxs.getHMText(flight.sd):''}}</view>
+                            <view class="stop-k border-all">{{tWxs.getArrowText(flight,comboConfigs)}}</view>
+                            <view class="stop-n">{{flight.sc}}</view>
+                        </view>
+                    </view>
+                    <view class="t-p a-t-p">
+                        <view class="time font-bold">{{flight.ast}}</view>
+                        <view class="port" wx:if="{{flight.it==2}}">{{tWxs.lenDeal(tWxs.portN(flight.an),5,4)}}</view>
+                        <view class="port" style="color:{{flight.end_name_color||''}}" wx:else>{{tWxs.lenDeal(flight.aasn,5,4)}}{{flight.aat||''}}</view>
+                        <view class="cross" wx:if="{{flight.ad}}">{{dateWxs.dateFormat(flight.at,'M月d日 w')}}</view>
+                    </view>
+                </view>
+                <view class="align-center f2lb">
+                    <block wx:for="{{flight.ss}}" wx:for-index="sindex" wx:for-item="seg" wx:key="sindex">
+                        <block wx:if="{{flight.it==2}}">
+                            <block wx:if="{{seg.ac}}">
+                                <i class="logo" style="background:url({{logoWxs.getAirLogo(0,seg.ac,logoV)}}) no-repeat center center / contain"></i>
+                                <view>{{seg.an}}{{seg.fn}}</view>
+                                <view class="share-t" wx:if="{{seg.isf=='True'}}">共享</view>
+                            </block>
+                            <block wx:else>
+                                <iconx class="railway" extendStyle="color:#06C584;font-size:20rpx;" name="i12306"></iconx>
+                                <view>{{seg.fn}}</view>
+                            </block>
+                        </block>
+                        <block wx:else>
+                            <block wx:if="{{tWxs.isTC(flight)&&sindex==0&&comboConfigs&&comboConfigs.tcLogoUrl}}">
+                                <i class="logo mr8" style="background: url({{comboConfigs.tcLogoUrl}}) no-repeat center center / contain"></i>
+                                <view class="c-2c76f9 mr8">通程航班</view>
+                            </block>
+                            <i class="logo" style="background:url({{logoWxs.getAirLogo(0,seg.ac,logoV)}}) no-repeat center center / contain" wx:if="{{!tWxs.isHXLC(flight)}}"></i>
+                            <block wx:if="{{tWxs.isHXLC(flight)}}">
+                                <i class="logo" style="background:url({{logoWxs.getAirLogo(0,flight.ac,logoV)}}) no-repeat center center / contain" wx:if="{{sindex==0}}"></i>
+                                <view wx:if="{{sindex==0}}">{{flight.asn}}{{flight.tfn}}</view>
+                            </block>
+                            <view wx:else>{{seg.asn}}</view>
+                            <view class="share-t" wx:if="{{seg.isf=='True'}}">共享</view>
+                        </block>
+                        <i class="v-line" wx:if="{{tWxs.isHXLC(flight)&&sindex==0||!tWxs.isHXLC(flight)}}"></i>
+                    </block>
+                    <view class="hm-t">总{{tWxs.getHMText(flight.td)}}</view>
+                    <view class="tag-l-s-a" wx:if="{{tWxs.showFwbqsInSingle(flight)}}">
+                        <view class="border-all tag-l-s-a-c">
+                            <iconx extendStyle="color:#06C584;font-size:20rpx;margin-right:5rpx;" name="checked" newTag="true"></iconx>
+                            <view class="color-9 font20 ti" wx:for="{{flight.newLps.fwbqs}}" wx:key="index">{{item.td}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="f-2-r">
+                <view catchtap="{{tWxs.getTag1(flight).tr?'showTransferRuleDialog':''}}" class="tag-1 font18 color-9 flex-center" data-tr="{{tWxs.getTag1(flight).tr}}" wx:if="{{flight.newLps.mts&&flight.newLps.mts.length&&tWxs.getTag1(flight)}}">
+                    <iconx class="explain-icon" extendStyle="color:#999999;font-size:18rpx;" name="information-line" wx:if="{{tWxs.getTag1(flight).tr}}"></iconx>
+                    <text>{{tWxs.getTag1(flight).td}}</text>
+                </view>
+                <view class="org-n lh-1">
+                    <text class="hxj font20 c-999" wx:if="{{flight.newLps.dps&&flight.newLps.dps.bdp&&!tWxs.showHxj(flight.newLps.dps.bdp,flight.newLps.dps.iap).showInMts}}">¥{{tWxs.showHxj(flight.newLps.dps.bdp,flight.newLps.dps.iap).showPrice}}</text>
+                    <text class="price-sign psign font-bold font20">
+                        <text class="font22 color-3 font-normal" wx:if="{{flight.newLps.dps&&flight.newLps.dps.iap||flight.newLps.app}}">人均</text>¥</text>
+                    <text class="price-num font38 font-bold">{{flight.newLps.dps&&flight.newLps.dps.mdp||flight.newLps.app||flight.atp}}</text>
+                </view>
+                <block wx:if="{{flight.newLps.mts&&flight.newLps.mts.length&&tWxs.getTag2(flight).length}}">
+                    <view catch:tap="tPreferentialTagClick" class="leabl-t1s green-n" data-cindex="{{cIndex}}" data-findex="{{fIndex}}" data-flight="{{flight}}" data-index="{{index}}" data-item="{{mt}}" data-trackid="{{'#transfer-order'+index}}" wx:for="{{tWxs.getTag2(flight)}}" wx:for-index="mti" wx:for-item="mt" wx:key="mti">
+                        <view class="leabl-t1s green-n" wx:for="{{tWxs.getTag2(flight)}}" wx:for-index="mti" wx:for-item="mt" wx:key="mti">
+                            <view class="relative leabl-t1 ws-nowrap" wx:if="{{!mt.tpi&&mt.tpt&&mt.tpt.length>6}}">
+                                <view class="dba bc-ff6a394d rd-8"></view>
+                                <view class="align-center max-w276 jc-fe h26" wx:if="{{mt.tpt}}">
+                                    <view class="overflow flex-1 display-unset">{{mt.tpt}}</view>
+                                    <view class="mg0-5 w2 h14 bg1"></view>
+                                </view>
+                                <view class="align-center max-w276 jc-fe" wx:if="{{mt.td}}">
+                                    <view class="overflow w-fit display-unset shrink-0 {{mt.tpi?'flex-1':'max-w260'}}">{{mt.td}}</view>
+                                    <iconx class="flex items-center" extendStyle="color:#FF6A39;font-size:12rpx;" name="caret-right" wx:if="{{flight.newLps.mpk}}"></iconx>
+                                </view>
+                            </view>
+                            <view class="relative leabl-t1 align-center ws-nowrap max-w276 view" wx:else>
+                                <view class="dba bc-ff6a394d rd-8"></view>
+                                <image class="w100p inline-block h24 vertical-middle" mode="heightFix" src="{{mt.tpi}}" wx:if="{{mt.tpi}}"></image>
+                                <view class="overflow flex-1 display-unset" wx:elif="{{mt.tpt}}">{{mt.tpt}}</view>
+                                <view class="mg0-5 w2 h14 bg1" wx:if="{{mt.tpt||mt.tpi}}"></view>
+                                <view class="overflow w-fit display-unset shrink-0 {{mt.tpi?'flex-1':'max-w200'}}">{{mt.td}}</view>
+                                <iconx class="flex items-center" extendStyle="color:#FF6A39;font-size:12rpx;" name="caret-right" wx:if="{{flight.newLps.mpk}}"></iconx>
+                            </view>
+                        </view>
+                        <text class="hxj color-9 font20 ml8" wx:if="{{mti===0&&flight.newLps.dps&&flight.newLps.dps.bdp&&tWxs.showHxj(flight.newLps.dps.bdp,flight.newLps.dps.iap).showInMts}}">¥{{tWxs.showHxj(flight.newLps.dps.bdp,flight.newLps.dps.iap).showPrice}}</text>
+                    </view>
+                </block>
+                <block wx:else>
+                    <text class="hxj color-9 font20" wx:if="{{flight.newLps.dps&&flight.newLps.dps.bdp&&tWxs.showHxj(flight.newLps.dps.bdp,flight.newLps.dps.iap).showInMts}}">¥{{tWxs.showHxj(flight.newLps.dps.bdp,flight.newLps.dps.iap).showPrice}}</text>
+                </block>
+                <view class="leabl-t2s {{tWxs.getPtStyle(flight)}}" wx:if="{{flight.newLps.pts&&flight.newLps.pts.length}}">
+                    <view class="leabl-t2" wx:for="{{flight.newLps.pts}}" wx:for-index="pti" wx:for-item="pt" wx:key="pti">{{pt.td}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="f-baggage" wx:if="{{flight.newLps&&flight.newLps.brs&&flight.newLps.brs.length&&isShowBaggageInCard}}">
+            <iconx extendStyle="color:#999;font-size:20rpx;margin-right:8rpx;" name="box-line"></iconx>
+            <view class="f-baggage-info">
+                <text>成人：</text>
+                <block wx:for="{{flight.newLps.brs}}" wx:for-index="brsI" wx:for-item="brsT">
+                    <view class="brs-line" wx:if="{{brsI!=0}}"></view>
+                    <view class="brs-journey_{{brsI+1}} brs-journey" wx:if="{{flight.newLps.brs.length>1}}"></view>
+                    <text>{{brsT.cn==-1?'不限件数':'限'+brsT.cn+'件'}}</text>
+                    <text>·{{brsT.al}}KG</text>
+                </block>
+            </view>
+        </view>
+        <view class="tag-l-wrap" wx:if="{{tWxs.getFwbqListLength(flight)>0||tWxs.getBtListLength(flight)>0&&flight.it==2}}">
+            <block wx:if="{{tWxs.getBtListLength(flight)>0&&flight.it==2}}">
+                <view catchtap="showSGLayer" class="btag-item {{'tag'+(each.tt||'')}} border-all" data-tt="{{each.tt}}" wx:for="{{flight.newLps.bts}}" wx:for-item="each">
+                    <view class="lb-icon" wx:if="{{each.tt=='21'}}"></view>
+                    <view>{{each.td}}</view>
+                    <iconx extendStyle="color:#FF6A39;font-size:18rpx;" name="arrow-right"></iconx>
+                </view>
+            </block>
+            <view class="tag-l-w">
+                <view class="tag-l-m-a" wx:if="{{tWxs.showFwbqsInMulti(flight)}}">
+                    <view class="border-all tag-l-m-a-c">
+                        <iconx extendStyle="color:#06C584;font-size:20rpx;margin-right:5rpx;line-height:1.1" name="checked" newTag="true"></iconx>
+                        <view class="color-9 font20 ti" wx:for="{{flight.newLps.fwbqs}}" wx:key="index">{{item.td}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="tag-l-wrap" wx:if="{{(flight.icat||flight.it==3)&&tWxs.getTcTip(flight).c1&&tWxs.getTcTip(flight).c2}}">
+            <view class="tag-l">
+                <view class="tc-wrap">
+                    <text class="t">{{tWxs.getTcTip(flight).c1}}：</text>{{tWxs.getTcTip(flight).c2}}</view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="tWxs" src="../../../page/flight/views/book1/template/transferFlight/transferFlight.wxs"/>

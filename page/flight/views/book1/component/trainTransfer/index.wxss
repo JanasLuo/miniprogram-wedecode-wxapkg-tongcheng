@@ -1,0 +1,222 @@
+@import "../../../page/flight/fcommon/styles/base.wxss";
+
+.letter-sapcing {
+    letter-spacing: 1rpx
+}
+
+.train-item {
+    background-color: #fff;
+    padding: 28rpx
+}
+
+.train-info {
+    display: flex
+}
+
+.flex1 {
+    flex: 1
+}
+
+.text-center {
+    text-align: center
+}
+
+.flex-right {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+.flex-right,.text-right {
+    text-align: right
+}
+
+.cross-date {
+    color: #333;
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translateY(-100%)
+}
+
+.rmb {
+    font-size: 20rpx;
+    height: 20rpx;
+    line-height: 20rpx
+}
+
+.price,.rmb {
+    font-weight: 700
+}
+
+.price {
+    font-size: 36rpx;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.qi {
+    font-size: 18rpx;
+    font-weight: 700;
+    height: 18rpx;
+    line-height: 18rpx
+}
+
+.price-wrap {
+    width: 176rpx
+}
+
+.list-item-info-wrap {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    position: relative
+}
+
+.transfer-line {
+    margin-top: 4rpx
+}
+
+.transfer-line::after {
+    border-bottom: 2rpx solid #e6e6e6;
+    content: " ";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: scaleY(.5) translateY(-50%);
+    transform-origin: 0 100%
+}
+
+.time {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 36rpx;
+    width: 140rpx
+}
+
+.mTotalTime {
+    color: #777;
+    font-size: 20rpx;
+    line-height: 20rpx
+}
+
+.circle {
+    border: 2rpx solid #e6e6e6;
+    border-radius: 50%;
+    height: 8rpx;
+    position: relative;
+    width: 8rpx
+}
+
+.circle,.transfer-icon {
+    background-color: #fff;
+    z-index: 1
+}
+
+.transfer-icon {
+    padding: 0 4rpx;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.transfer-icon wx-image {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.transfer-icon-l {
+    left: 97rpx
+}
+
+.transfer-icon-r {
+    right: 97rpx
+}
+
+.transfer-station-list {
+    align-items: center;
+    display: flex
+}
+
+.transfer-station-item {
+    background-color: #fff;
+    height: 36rpx;
+    line-height: 36rpx;
+    max-width: 96rpx;
+    padding: 0 8rpx;
+    position: relative;
+    z-index: 1
+}
+
+.transfer-station-item:nth-child(n+2) {
+    margin-left: 24rpx
+}
+
+.transfer-station-item::after,.trip-tag::after {
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.transfer-station-item::after {
+    border: 2rpx solid #e6e6e6;
+    border-radius: 36rpx
+}
+
+.station {
+    width: 164rpx
+}
+
+.tp-price {
+    color: #999;
+    font-size: 20rpx;
+    height: 20rpx;
+    line-height: 20rpx;
+    margin-top: 8rpx
+}
+
+.transfer-dtos {
+    margin-top: 10rpx
+}
+
+.transfer-seat {
+    margin-top: 24rpx
+}
+
+.transfer-seat-item {
+    line-height: 1
+}
+
+.transfer-seat-item:nth-of-type(n+2) {
+    margin-left: 28rpx
+}
+
+.transfer-seat-item .trip-tag {
+    background-color: #fff;
+    color: #666;
+    font-size: 18rpx;
+    height: 22rpx;
+    line-height: 22rpx;
+    padding: 0 5rpx;
+    position: relative
+}
+
+.trip-tag::after {
+    border: 2rpx solid #ccc;
+    border-radius: 4rpx
+}
+
+.seat-name,.transfer-train-no,.trip-tag {
+    margin-right: 8rpx
+}

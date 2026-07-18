@@ -1,0 +1,281 @@
+<popMask id="noTicketPop">
+    <view class="pop-wrap" slot="head">
+        <view class="pop-header">
+            <view class="header-bg">
+                <image class="header-bg_robot" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/hx-grab-rec-pop-title-robot-260428.png"></image>
+                <image class="header-bg_label" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/hx-grab-rec-pop-title-label-260428.png"></image>
+            </view>
+        </view>
+        <view class="pop-main">
+            <view class="pop-main_content">
+                <view class="pop-main_sell_title">
+                    <block wx:if="{{firstSolutions.Type===1}}">
+                        <image class="pop-main_sell_img sm" src="https://file.40017.cn/wisdomtravel/hxmix/hx-detail-st-tag-icon-0115.png"></image>
+                        <view class="pop-main_sell_label" wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length}}">·原车次 {{firstSolutions.segmentList[0].trafficNo}} 全程直达</view>
+                    </block>
+                    <block wx:if="{{firstSolutions.Type===2}}">
+                        <image class="pop-main_sell_img zz" src="https://file.40017.cn/wisdomtravel/hxmix/hx-detail-zz-tag-icon-260429.png"></image>
+                        <view class="pop-main_sell_label" wx:if="{{firstSolutions._diffPrice}}">·低价中转，省¥{{firstSolutions._diffPrice}}元</view>
+                    </block>
+                    <block wx:if="{{firstSolutions.Type===3}}">
+                        <image class="pop-main_sell_img zz" src="https://file.40017.cn/wisdomtravel/hxmix/hx-detail-dm-tag-icon-260429.png"></image>
+                        <view class="pop-main_sell_label" wx:if="{{firstSolutions._buyMoreCount}}">·原车次{{firstSolutions.PayUponArrivalType==2?'向前':firstSolutions.PayUponArrivalType==3?'向后':''}}多买{{firstSolutions._buyMoreCount}}站，贵<text class="hlg">¥{{firstSolutions._diffPrice}}</text>
+                        </view>
+                    </block>
+                    <block wx:if="{{firstSolutions.Type===5}}">
+                        <image class="pop-main_sell_img sm" src="https://file.40017.cn/wisdomtravel/hxmix/hx-detail-lj-tag-icon-260429.png"></image>
+                        <view class="pop-main_sell_label" wx:if="{{firstSolutions._diffTime}}">·早{{firstSolutions._diffTime}}分钟出发，全程直达</view>
+                    </block>
+                </view>
+                <view class="solution_content {{firstSolutions.CrossDay&&'iscross'}}">
+                    <block wx:if="{{firstSolutions.Type==1}}">
+                        <view class="sm-segment">
+                            <view class="flex-box flex-sb v-flex-end">
+                                <view class="sm-segment_time start">
+                                    <view class="cross-tip" wx:if="firstSolutions.CrossDay">{{firstSolutions._fromDate}}</view>
+                                    <view class="sm-segment_time_label">{{firstSolutions.FromTime}}</view>
+                                </view>
+                                <block wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length>=2}}">
+                                    <view class="sm-segment_time transfer" wx:if="{{index>0}}" wx:for="{{firstSolutions.segmentList}}">
+                                        <view class="sm-segment_time_label">{{item.fromTime}}</view>
+                                    </view>
+                                </block>
+                                <view class="sm-segment_time end">
+                                    <view class="cross-tip" wx:if="firstSolutions.CrossDay">{{firstSolutions._toDate}}</view>
+                                    <view class="sm-segment_time_label">{{firstSolutions.ToTime}}</view>
+                                </view>
+                            </view>
+                            <view class="sm-segment_lines">
+                                <view class="flex-box flex-sb v-flex-center sm-segment_lines_content">
+                                    <view class="flex-box h-flex-center v-flex-center sm-segment_lines_tag">上车</view>
+                                    <block wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length>=2}}">
+                                        <block wx:if="{{index<firstSolutions.segmentList.length}}" wx:for="{{firstSolutions.segmentList}}">
+                                            <view class="flex-box h-flex-center v-flex-center flex1">
+                                                <view class="sm-segment_lines_tip {{firstSolutions.segmentList.length>2&&'short'}}">{{item.tickets.recommendedSeat.seatName}}</view>
+                                            </view>
+                                            <view class="flex-box h-flex-center v-flex-center sm-segment_lines_tag" wx:if="{{index<firstSolutions.segmentList.length-1}}">换座</view>
+                                        </block>
+                                    </block>
+                                    <view class="flex-box h-flex-center v-flex-center sm-segment_lines_tag">下车</view>
+                                </view>
+                            </view>
+                            <view class="flex-box flex-sb v-flex-center">
+                                <block wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length>=2}}">
+                                    <block wx:for="{{firstSolutions.segmentList}}">
+                                        <view class="sm-segment_station start" wx:if="{{index===0}}">{{item.fromStationName}}</view>
+                                        <view class="sm-segment_station transfer">{{item.toStationName}}</view>
+                                        <view class="sm-segment_station end" wx:if="{{index===firstSolutions.segmentList-1}}">{{item.toStationName}}</view>
+                                    </block>
+                                </block>
+                            </view>
+                        </view>
+                        <view class="flex-box flex-sb v-flex-center btm-tips">
+                            <view class="flex-box v-flex-center">
+                                <text>无需下车，在</text>
+                                <text class="hl" wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length===2}}">{{firstSolutions.segmentList[0].toStationName}}</text>
+                                <text class="hl" wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length===3}}">{{firstSolutions.segmentList[0].toStationName}}和{{firstSolutions.segmentList[1].toStationName}}</text>
+                                <text>换个座</text>
+                            </view>
+                            <view class="btm_price">
+                                <text class="btm_price_prefix">¥</text>
+                                <text class="btm_price_num">{{firstSolutions.Price}}</text>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:if="{{firstSolutions.Type==3}}">
+                        <view class="dm-item-seg {{firstSolutions.CrossDay&&'iscross'}}">
+                            <view class="flex-box flex-sb v-flex-center">
+                                <block wx:if="{{firstSolutions.PayUponArrivalType==2||firstSolutions.PayUponArrivalType==5}}">
+                                    <view class="dm-item_dot">
+                                        <view class="dm-item_crossday dm" wx:if="{{firstSolutions.CrossDay}}">{{firstSolutions._aheadBuyMoreDate}}</view>
+                                        <view class="dm-item_time dm">{{firstSolutions.sTime}}</view>
+                                        <view class="dm-item_station dm">{{firstSolutions.start}}</view>
+                                    </view>
+                                    <view class="dm-item_line dm flex1">
+                                        <view class="flex-box h-flex-center v-flex-center dm-item_line_tip">{{firstSolutions.sTimeContent}}</view>
+                                    </view>
+                                </block>
+                                <view class="flex-box h-flex-center v-flex-center dm-item_tag_tip">
+                                    <text>上车</text>
+                                    <view class="dm-item_crossday" wx:if="{{firstSolutions.CrossDay}}">{{firstSolutions._fromDate}}</view>
+                                    <view class="dm-item_time">{{firstSolutions.fromTime}}</view>
+                                    <view class="dm-item_station">{{firstSolutions.from}}</view>
+                                </view>
+                                <view class="dm-item_line flex1"></view>
+                                <view class="flex-box h-flex-center v-flex-center dm-item_tag_tip">
+                                    <text>下车</text>
+                                    <view class="dm-item_crossday" wx:if="{{firstSolutions.CrossDay}}">{{firstSolutions._fro_toDatemDate}}</view>
+                                    <view class="dm-item_time">{{firstSolutions.toTime}}</view>
+                                    <view class="dm-item_station">{{firstSolutions.to}}</view>
+                                </view>
+                                <block wx:if="{{firstSolutions.PayUponArrivalType==3||firstSolutions.PayUponArrivalType==5}}">
+                                    <view class="dm-item_line dm flex1">
+                                        <view class="flex-box h-flex-center v-flex-center dm-item_line_tip">{{firstSolutions.eTimeContent}}</view>
+                                    </view>
+                                    <view class="dm-item_dot">
+                                        <view class="dm-item_crossday dm end" wx:if="{{firstSolutions.CrossDay}}">{{firstSolutions._backBuyMoreDate}}</view>
+                                        <view class="dm-item_time dm end">{{firstSolutions.eTime}}</view>
+                                        <view class="dm-item_station dm end">{{firstSolutions.end}}</view>
+                                    </view>
+                                </block>
+                            </view>
+                        </view>
+                        <view class="flex-box flex-sb v-flex-center btm-tips">
+                            <view class="flex-box v-flex-center" wx:if="{{firstSolutions.PayUponArrivalType==2}}">
+                                <text>仍在</text>
+                                <text class="hl">{{firstSolutions.from}}站</text>
+                                <text>上车，{{firstSolutions.to}}站下车</text>
+                            </view>
+                            <view class="flex-box v-flex-center" wx:if="{{firstSolutions.PayUponArrivalType==3}}">
+                                <text>仍在{{firstSolutions.from}}站上车，</text>
+                                <text class="hl">{{firstSolutions.to}}站</text>
+                                <text>下车</text>
+                            </view>
+                            <view class="flex-box v-flex-center" wx:if="{{firstSolutions.PayUponArrivalType==5}}">
+                                <text>仍在</text>
+                                <text class="hl">{{firstSolutions.from}}站</text>
+                                <text>上车，</text>
+                                <text class="hl">{{firstSolutions.to}}站</text>
+                                <text>下车</text>
+                            </view>
+                            <view class="btm_price">
+                                <text class="btm_price_prefix">¥</text>
+                                <text class="btm_price_num">{{firstSolutions.Price}}</text>
+                            </view>
+                        </view>
+                    </block>
+                    <block wx:if="{{firstSolutions.Type==2}}">
+                        <view class="tt-item-seg flex-box flex-sb v-flex-center">
+                            <view class="tt-item-start">
+                                <view class="tt-item_time">{{firstSolutions.FromTime}}</view>
+                                <view class="tt-item_station">{{firstSolutions.From}}站</view>
+                            </view>
+                            <view class="item_transfer flex1">
+                                <view class="tt-item-runtime">全程{{firstSolutions.totalRunTimeDesc}}</view>
+                                <view class="flex-box h-flex-center v-flex-center item_transfer_arrow tt-item_arrow {{firstSolutions._diffStation&&'long'}}">
+                                    <block wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length===2}}">
+                                        <view class="flex-box h-flex-center v-flex-center thin-border-all item_transfer_tips" wx:if="{{!firstSolutions._diffStation}}">{{firstSolutions.segmentList[0].toStationName}}转</view>
+                                        <block wx:if="{{firstSolutions._diffStation}}">
+                                            <view class="flex-box h-flex-center v-flex-center thin-border-all item_transfer_tips sort mr4" wx:for="{{firstSolutions.segmentList}}">{{index===0?item.toStationName:item.fromStationName}}转</view>
+                                        </block>
+                                    </block>
+                                    <view class="flex-box h-flex-center v-flex-center thin-border-all item_transfer_tips" wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length===3}}">需转2次</view>
+                                </view>
+                                <view class="tt-item-transfer">{{firstSolutions.TrainNo}}</view>
+                            </view>
+                            <view class="tt-item-end">
+                                <view class="tt-item_time">{{firstSolutions.ToTime}}</view>
+                                <view class="tt-item_station">{{firstSolutions.To}}站</view>
+                            </view>
+                        </view>
+                        <view class="flex-box flex-sb v-flex-center btm-tips" wx:if="{{firstSolutions.segmentList&&firstSolutions.segmentList.length}}">
+                            <view class="flex-box v-flex-center tt-segment-tips">
+                                <view class="flex-box v-flex-center mr20 mt16" wx:for="{{firstSolutions.segmentList}}">
+                                    <view class="thin-border-all mr8 transfer-seg">{{index+1}}程</view>
+                                    <view class="flex-box v-flex-center">
+                                        <text>{{item.trafficNo}}</text>
+                                        <text class="mr8">{{item.ticket.seatName}}</text>
+                                        <text class="hl" wx:if="{{item.tickets&&item.tickets.recommendedSeat}}">{{item.tickets.recommendedSeat.seats>20?'有票':item.tickets.recommendedSeat.seats+'张'}}</text>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="btm_price">
+                                <text class="btm_price_prefix">¥</text>
+                                <text class="btm_price_num">{{firstSolutions.Price}}</text>
+                            </view>
+                        </view>
+                    </block>
+                    <view wx:if="{{firstSolutions.Type==4}}">
+                        <view class="flex-box flex-sb v-flex-center ticket-type-less">
+                            <view class="flex1 flex-box flex-sb v-flex-center">
+                                <view class="flex1">
+                                    <view class="flex-box flex-sb">
+                                        <view class="sx-shijian">{{firstSolutions.FromTime}}</view>
+                                        <view class="hz-shijian" style="align-self: flex-end">{{firstSolutions.MiddleStationTime}}</view>
+                                        <view class="sx-shijian">{{firstSolutions.ToTime}}</view>
+                                    </view>
+                                    <view class="flex-box h-flex-center">
+                                        <view class="start-end-line h-flex-center">
+                                            <view class="list-item-info-wrap transfer-line">
+                                                <view class="little-dot"></view>
+                                                <view class="little-dot"></view>
+                                            </view>
+                                        </view>
+                                        <view class="start-end-line h-flex-center ticket-type-less-line">
+                                            <view class="hz-shijian hz-less-timecotent fs20">{{firstSolutions.TimeContent}}</view>
+                                            <view class="list-item-info-wrap transfer-line-dot">
+                                                <view class="little-yuan thin-border-all"></view>
+                                                <view class="little-yuan thin-border-all"></view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <view class="flex-box flex-sb">
+                                        <view class="mt12 flex-box v-flex-center">
+                                            <view class="sx-didian mr8 text-ellipsis maxw160">{{firstSolutions.From}}站</view>
+                                            <view class="common-btn sx-btn thin-border-all">上车</view>
+                                        </view>
+                                        <view class="mt12 flex-box v-flex-center">
+                                            <view class="hz-shijian mr8 text-ellipsis maxw160" style="align-self: flex-start">{{firstSolutions.MiddleStation}}站</view>
+                                        </view>
+                                        <view class="mt12 flex-box v-flex-center">
+                                            <view class="sx-didian mr8 text-ellipsis maxw160">{{firstSolutions.To}}站</view>
+                                            <view class="common-btn sx-btn thin-border-all">下车</view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="ticket-right flex-shink0">
+                                <view>
+                                    <text class="ticket-price-icon">¥</text>
+                                    <text class="ticket-price">{{firstSolutions.Price}}</text>
+                                </view>
+                                <view class="ticket-price-tips">全程票价</view>
+                            </view>
+                        </view>
+                        <view class="ticket-tips">
+                            <text class="seatname-list" wx:for="{{firstSolutions.buyMoreSeat}}" wx:key="index">{{item}}</text>
+                        </view>
+                    </view>
+                    <block wx:if="{{firstSolutions.Type===5}}">
+                        <view class="flex-box flex-sb v-flex-center nt-item-seg">
+                            <view class="tt-item-start">
+                                <view class="tt-item_time">{{firstSolutions.depTime}}</view>
+                                <view class="tt-item_station">{{firstSolutions.depStationName}}站</view>
+                            </view>
+                            <view class="item_transfer flex1">
+                                <view class="tt-item-runtime">{{firstSolutions._runTimeLabel}}</view>
+                                <view class="flex-box h-flex-center v-flex-center item_transfer_arrow"></view>
+                                <view class="tt-item-transfer">{{firstSolutions.trainCode}}</view>
+                            </view>
+                            <view class="tt-item-end">
+                                <view class="tt-item_time">{{firstSolutions.arrTime}}</view>
+                                <view class="tt-item_station">{{firstSolutions.arrStationName}}站</view>
+                            </view>
+                        </view>
+                        <view class="flex-box flex-sb v-flex-center btm-tips" wx:if="{{firstSolutions.trainAvs&&firstSolutions.trainAvs.length}}">
+                            <view class="flex-box flex-sb v-flex-center nt-item-seg_seats">
+                                <view class="flex-box v-flex-center" wx:if="{{item.num}}" wx:for="{{firstSolutions.trainAvs}}">
+                                    <text class="mr8">{{SEAT_CLASS_CODES[item.seatClassCode]}}</text>
+                                    <text class="hl">{{item.num>20?'有票':item.num+'张'}}</text>
+                                </view>
+                            </view>
+                            <view class="btm_price">
+                                <text class="btm_price_prefix">¥</text>
+                                <text class="btm_price_num">{{firstSolutions._Price}}</text>
+                            </view>
+                        </view>
+                    </block>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="pop-footer flex-box flex-sb">
+        <view bindtap="continueGrab" class="footer-btn thin-border-all flex-box flex-column h-flex-center {{freeLightSpeed&&'free-grab'}}">继续抢票</view>
+        <view bindtap="continueBooking" class="footer-btn thin-border-all active flex-box flex-column h-flex-center">
+            <view>立即预订</view>
+            <view class="footer-btn-tips">有票</view>
+        </view>
+    </view>
+</popMask>
+
+<wxs module="rate" src="../../../page/mergeTrain/detail/components/travelRecommend/rate.wxs"/>

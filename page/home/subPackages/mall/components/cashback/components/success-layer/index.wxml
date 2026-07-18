@@ -1,0 +1,14 @@
+<view catchtouchmove="preventMove" class="layer">
+    <view class="box">
+        <view class="title flex">
+            <image class="title_icon" mode="heightFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/icon_wechat.png"></image>
+            <view>提交成功 微信打款处理中</view>
+        </view>
+        <view class="sub_title">收款渠道：<text class="green">微信零钱</text>
+        </view>
+        <view class="money">{{tixianOrder.cash}}<text class="money_yuan">元</text>
+        </view>
+        <image class="success_img" mode="widthFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/success_img.png"></image>
+        <image catchtap="closeLayer" class="btn_close" mode="widthFix" src="https://file.40017.cn/xcxpub/pub/2025ddy/btn_close.png"></image>
+    </view>
+</view>

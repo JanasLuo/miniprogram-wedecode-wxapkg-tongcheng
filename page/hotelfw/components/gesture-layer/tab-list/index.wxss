@@ -1,0 +1,46 @@
+.layer--tab-item,.layer--tab-list {
+    display: flex;
+    flex-direction: row;
+    position: relative
+}
+
+.layer--tab-item {
+    align-items: center;
+    border-bottom: .5px solid #fff;
+    flex: 1;
+    height: 50px;
+    justify-content: center
+}
+
+.layer--tab-item.active {
+    color: #07c160
+}
+
+.layer--tab-border {
+    background-color: #07c160;
+    bottom: 0;
+    height: 3px;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(0) scaleX(.7);
+    width: 0
+}
+
+.ilayer--con-wrap,.layer--closed {
+    height: 104rpx;
+    width: 110rpx
+}
+
+.layer--closed {
+    right: 0;
+    top: 0
+}
+
+.layer--closed::before {
+    color: #a7acb7;
+    content: "\e0df";
+    font-size: 30rpx;
+    height: 30rpx;
+    pointer-events: none
+}

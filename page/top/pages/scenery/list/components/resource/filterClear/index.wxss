@@ -1,0 +1,42 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+.filter-clear {
+    background: #f2f4f7;
+    color: #111;
+    font-size: 24rpx;
+    margin-bottom: 10rpx;
+    padding: 30rpx 20rpx 20rpx
+}
+
+.filter-search-icon {
+    height: 32rpx;
+    margin-right: 10rpx;
+    width: 32rpx
+}
+
+.delete-new-icon {
+    height: 32rpx;
+    margin-right: 6rpx;
+    width: 32rpx
+}
+
+.filter-label-view {
+    flex-wrap: wrap;
+    margin-top: 20rpx
+}
+
+.filter-label {
+    background: #fff;
+    border-radius: 10rpx;
+    margin-bottom: 10rpx;
+    margin-right: 10rpx;
+    padding: 13rpx 20rpx
+}
+
+.filter-close-icon {
+    height: 16rpx;
+    margin-left: 8rpx;
+    width: 16rpx
+}

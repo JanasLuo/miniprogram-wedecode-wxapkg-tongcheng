@@ -1,0 +1,24 @@
+<hxPopup closeOnClickOverlay="{{closeOnClickOverlay}}" visible="{{visible}}">
+    <view class="hx-modal-container">
+        <view class="ins-recommend-container">
+            <image class="image-style" mode="aspectFit" src="{{specialPopShelfData.bannerImgUrl}}"></image>
+            <view class="ins-body">
+                <view>
+                    <view class="ins-prdn">{{specialPopShelfData.productName}}</view>
+                    <view class="ins-subT">
+                        <image class="image-icon" mode="aspectFit" src="{{specialPopShelfData.recommendIconUrl}}"></image>{{specialPopShelfData.proBriefDes}}</view>
+                </view>
+                <image class="image-style-mian" mode="aspectFit" src="{{specialPopShelfData.packHeadImgUrl}}"></image>
+            </view>
+            <view class="ins-btncont">
+                <view catchtap="handleConfirm" class="ins-btn">{{specialPopShelfData.popLButton}}</view>
+                <view catchtap="handleCancel" class="ins-btn">
+                    <view>
+                        <view>{{specialPopShelfData.popRButton}}</view>
+                        <view class="ins-btn-sub">+¥{{specialPopShelfData.salePrice}}/{{specialPopShelfData.unit}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</hxPopup>

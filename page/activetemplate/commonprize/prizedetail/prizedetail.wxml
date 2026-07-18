@@ -1,0 +1,155 @@
+<author id="__PrivacyAuthorization"></author>
+<view class="prize-body">
+    <view class="prize-status">
+        <view wx:if="{{prizeType==1}}">{{orderState==0?'填写地址':orderState==1?'待发货':orderState==2?'已发货':orderState==4?'已过期':''}}</view>
+        <view wx:if="{{prizeType==2}}">{{orderState==0?'待充值':orderState==1?'待充值':orderState==4?'已过期':''}}</view>
+        <view wx:if="{{prizeType==3}}">{{orderState==0?'待领取':orderState==1?'已领取':orderState==2?'已使用':orderState==4?'已过期':''}}</view>
+        <view wx:if="{{prizeType==4}}">{{orderState==0?'待领取':orderState==1?'已领取':orderState==2?'已使用':orderState==4?'已过期':''}}</view>
+        <view wx:if="{{prizeType==5}}">{{orderState==0?'待领取':orderState==1?'已领取':orderState==2?'已使用':orderState==4?'已过期':''}}</view>
+        <image src="{{imgRoot}}prize_success.png"></image>
+    </view>
+    <view class="prize-detail-body">
+        <view class="prize-detail-info" wx:if="{{prizeType==1&&orderState==1&&(prizeDetial.contact||prizeDetial.mobile||prizeDetial.address)}}">
+            <view class="sw-address-info">
+                <image src="{{imgRoot}}icon_address.png"></image>
+                <view class="sw-add-right">
+                    <view class="sw-user">{{prizeDetial.contact}} {{prizeDetial.mobile}}</view>
+                    <view class="sw-address">{{prizeDetial.address}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="prize-detail-info" wx:if="{{prizeType==1&&orderState==2}}">
+            <view class="sw-address-info">
+                <image src="{{imgRoot}}icon_express.png"></image>
+                <view class="sw-add-right">
+                    <view class="sw-user">承运公司 {{prizeDetial.expressCompany}}</view>
+                    <view class="sw-address">
+                        <span>运单编号 </span>
+                        <text selectable="true">{{prizeDetial.batchNo}}</text>
+                    </view>
+                </view>
+                <view bindtap="copyExclick" class="prize-code-copy" wx:if="{{prizeDetial.expressNo}}">查看物流</view>
+            </view>
+            <view class="public-line"></view>
+            <view class="sw-address-info">
+                <image src="{{imgRoot}}icon_address.png"></image>
+                <view class="sw-add-right">
+                    <view class="sw-user">{{prizeDetial.contact}} {{prizeDetial.mobile}}</view>
+                    <view class="sw-address">{{prizeDetial.address}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="prize-detail-info" wx:if="{{prizeType==2&&prizeDetial.mobile}}">
+            <view class="phone-info">
+                <view class="phone-key">充值号码</view>
+                <view class="phone-value">{{prizeDetial.mobile}}</view>
+            </view>
+            <view class="phone-info">
+                <view class="phone-key">充值时间</view>
+                <view class="phone-value">{{prizeDetial.orderTime}}</view>
+            </view>
+        </view>
+        <view class="prize-detail-info" wx:if="{{prizeType==3&&prizeDetial.batchNo}}">
+            <view class="code-info">
+                <view class="code-key">兑换码</view>
+                <view class="code-value">
+                    <text selectable="true">{{prizeDetial.batchNo}}</text>
+                </view>
+                <view bindtap="copycodeclick" class="code-btn" wx:if="{{prizeDetial.batchNo}}">复制</view>
+            </view>
+            <view class="code-info" wx:if="{{prizeDetial.passWord}}">
+                <view class="code-key">密码</view>
+                <view class="code-value">
+                    <text selectable="true">{{prizeDetial.passWord}}</text>
+                </view>
+                <view bindtap="copypwdclick" class="code-btn" wx:if="{{prizeDetial.passWord}}">复制</view>
+            </view>
+        </view>
+        <view class="prize-detail-info">
+            <image class="prize-status-img" src="{{imgRoot}}icon_ysy.png" wx:if="{{orderState==2&&(prizeType==3||prizeType==4)}}"></image>
+            <image class="prize-status-img" src="{{imgRoot}}icon_ygq.png" wx:if="{{orderState==4}}"></image>
+            <view class="prize-top-info">
+                <view class="prize-top">
+                    <image class="prize-img" src="{{prizeDetial.smallImage}}"></image>
+                    <view class="prize-title">{{prizeDetial.resName}}</view>
+                    <view bindtap="toWriteAddress" class="sw-btn" wx:if="{{prizeType==1&&orderState==0}}">填写地址</view>
+                    <view bindtap="toWritePhone" class="sw-btn" wx:if="{{prizeType==2&&orderState==0}}">立即充值</view>
+                    <view bindtap="handleThirdCard" class="sw-btn" wx:if="{{prizeType==3&&orderState==0}}">立即领取</view>
+                    <view bindtap="handleProCard" class="sw-btn" wx:if="{{prizeType==4&&(orderState==0||orderState==1)}}">{{orderState==0?'立即领取':'去使用'}}</view>
+                    <view bindtap="handleGiftCard" class="sw-btn" wx:if="{{prizeType==5&&(orderState==0||orderState==1)}}">{{orderState==0?'立即领取':'去使用'}}</view>
+                    <view bindtap="handldeCash" class="sw-btn" wx:if="{{prizeDetial.redirectUrl&&(prizeType==104||prizeType==105||prizeType==601)}}">立即查看</view>
+                    <view bindtap="handleLinkPrize" class="sw-btn" wx:if="{{prizeType==301&&orderState==1}}">去使用</view>
+                    <view class="sw-btn" wx:if="{{prizeDetial.appId&&prizeType==301&&orderState==1}}">
+                        <navapp appinfo="{{prizeDetial.appinfo}}" appname="{{prizeDetial.mainTitle}}">
+                            <view class="sw-btn">去使用</view>
+                        </navapp>
+                    </view>
+                </view>
+                <view class="jp-div" wx:if="{{prizeDetial.belongActName}}">
+                    <view class="jp-key">奖品来源：</view>
+                    <view class="jp-value">{{prizeDetial.belongActName}}</view>
+                </view>
+                <view class="jp-div">
+                    <view class="jp-key">获奖时间：</view>
+                    <view class="jp-value">{{prizeDetial.orderTime}}</view>
+                </view>
+                <view class="jp-div" wx:if="{{prizeDetial.prizeType!=4}}">
+                    <view class="jp-key">奖品有效期：</view>
+                    <view class="jp-value">{{prizeDetial.expiredTime}} 到期</view>
+                </view>
+                <view class="prize-notice" wx:if="{{prizeType==1}}">注：实物奖品不支持更换邮寄地址，也不支持退换</view>
+            </view>
+        </view>
+        <view class="prize-module" wx:if="{{prizeDetial.reissuePrize}}">
+            <image class="prize-replace-tag" src="{{imgRoot}}tag.png"></image>
+            <view class="prize-replace">
+                <image src="{{prizeDetial.reissuePrize.smallImage}}"></image>
+                <view>{{prizeDetial.reissuePrize.shortTitle}}</view>
+            </view>
+        </view>
+        <view class="prize-module" wx:if="{{remark}}">
+            <view class="prize-explain">
+                <view class="prize-explain-title">使用说明</view>
+                <rich-text nodes="{{remark}}" space="nbsp"></rich-text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="dialog" hidden="{{!showDialog}}">
+    <view class="dialog-content">
+        <view class="dialog-one" wx:if="{{showDialogType==1}}">
+            <view class="dialog-phone-title">填写充值号码</view>
+            <input alwaysEmbed="true" bindinput="bindPhoneInput" maxlength="11" placeholder="请输入手机号码" placeholderClass="dialog-phone-input" type="number" value="{{editPhone}}"></input>
+            <view class="horizontal-line-two"></view>
+            <view bindtap="submit" class="dialog-btn">提交</view>
+        </view>
+        <view class="dialog-two" wx:if="{{showDialogType==2}}">
+            <view class="dialog-phone-title-sure">请核对需充值号码</view>
+            <view class="dialog-phone-input-sure">{{editPhone}}</view>
+            <view class="dialog-phone-btns">
+                <view bindtap="cancel" class="dialog-left-btn">取消</view>
+                <view bindtap="sendPrize" class="dialog-right-btn">提交</view>
+            </view>
+        </view>
+        <view class="dialog-three" wx:if="{{showDialogType==3}}">
+            <view>充值失败</view>
+            <view>如确认充值号码输入无误</view>
+            <view>请联系客服查询:<a href="tel:95711">95711</a>
+            </view>
+        </view>
+        <view class="dialog-four" wx:if="{{showDialogType==4}}">
+            <view class="dialog-four-title">确定使用该地址吗？</view>
+            <view class="dialog-four-subTtitle">
+                <span>{{selectAddressInfo.name}}</span>
+                <span>{{selectAddressInfo.mobile}}</span>
+            </view>
+            <view class="dialog-four-subTtitle">{{selectAddressInfo.provinceName}}{{selectAddressInfo.cityName}}{{selectAddressInfo.countryName}}{{selectAddressInfo.townName}}{{selectAddressInfo.address}}</view>
+            <view class="dialog-btns">
+                <view bindtap="cancel" class="dialog-left-btn">取消</view>
+                <view bindtap="submitAddress" class="dialog-right-btn">提交</view>
+            </view>
+        </view>
+        <image bindtap="closeDialog" class="dialog-close" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/nail/2019txgy/btn_close.png" wx:if="{{showDialogType!=4}}"></image>
+    </view>
+</view>
+<mallAddress addressCode="{{addressCode}}" bind:closeAddress="closeAddress" bind:defualtAddress="get_emit" bind:toSelectAddress="toSelectAddress" eventCategory="{{eventCategory}}" id="mall_jd_address" isClosePoup="{{isClosePoup}}" isMask="{{coverMask}}" isNeedupdate="{{isNeedupdate}}" jumpEdit="true" pageMaic="{{pageMaic}}" showAddress="{{isShowAddress}}"></mallAddress>

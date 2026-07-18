@@ -1,0 +1,63 @@
+@import "../../page/top/styles/font.wxss";
+
+.price-container {
+    align-items: baseline;
+    color: #f30;
+    display: flex;
+    height: 44rpx
+}
+
+.price-container .pre {
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 30rpx;
+    margin-right: 3rpx;
+    position: relative;
+    top: -2rpx
+}
+
+.scroll-wrapper {
+    backface-visibility: hidden;
+    height: 44rpx;
+    overflow: hidden;
+    position: relative;
+    transform: translateZ(0)
+}
+
+.price-list,.scroll-wrapper {
+    will-change: transform
+}
+
+.price-list wx-view {
+    font-size: 44rpx;
+    font-weight: 500;
+    line-height: 44rpx
+}
+
+.price-up-animation {
+    animation: price-up var(--animation-duration) ease-out forwards
+}
+
+.price-down-animation {
+    animation: price-down var(--animation-duration) ease-out forwards
+}
+
+@keyframes price-up {
+    from {
+        transform: translateY(0)
+    }
+
+    to {
+        transform: translateY(var(--translate-offset))
+    }
+}
+
+@keyframes price-down {
+    from {
+        transform: translateY(var(--translate-offset))
+    }
+
+    to {
+        transform: translateY(0)
+    }
+}

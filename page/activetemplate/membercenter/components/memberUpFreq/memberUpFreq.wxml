@@ -1,0 +1,48 @@
+<view class="up-freq v{{info.grade}} {{info.showType==8?'select':''}}" wx:if="{{showMemberUpFreq}}">
+    <view class="bg-color"></view>
+    <view class="bg-info">
+        <view class="head">
+            <view class="left">
+                <image class="icon" src="{{avatarUrl}}"></image>
+                <image class="v" src="http://pic5.40017.cn/i/ori/1JuVEyjgmfm.png" wx:if="{{info.grade==3}}"></image>
+                <image class="v" src="http://pic5.40017.cn/i/ori/1JJmBPgDGE0.png" wx:if="{{info.grade==4}}"></image>
+            </view>
+            <view class="mid">
+                <view bind:tap="clickGradeScore" class="grade">等级分{{info.gradeScore}}<image src="http://pic5.40017.cn/i/ori/1JuX21zK9tS.png"></image>
+                    <view wx:if="{{info.showType!=8&&info.diffGradeScore>0}}">{{info.showType==2?'升级':'保级'}}还需{{info.diffGradeScore}}</view>
+                </view>
+                <view class="line" wx:if="{{info.showType!=8}}">
+                    <view class="in" style="width: {{info.lastDayGradeScore/info.targetGradeScore*100+'%'}}"></view>
+                </view>
+                <view class="line-th" wx:else></view>
+                <view>有效期至{{info.expiredDate}}</view>
+            </view>
+            <view bind:tap="clickMemberCenter" class="click"></view>
+            <view class="stars" wx:if="{{info.grade==4&&info.starBusinessCarriers.length>0}}">
+                <image class="img {{item>=info.star?'star-gray':''}}" src="http://pic5.40017.cn/i/ori/1KlY5BnbRHa.png" wx:for="{{info.starBusinessCarriers.length}}" wx:key="*this"></image>
+            </view>
+            <view class="time-rem {{info.grade==4&&info.starBusinessCarriers.length>0?'hasStars':''}}" wx:if="{{info.reminderTxt}}">{{info.reminderTxt}}</view>
+        </view>
+        <welfare class="auto-call-page-show" type="{{0}}" wx:if="{{info.showType==8}}"></welfare>
+        <task class="auto-call-page-show" diffGradeScore="{{info.diffGradeScore}}" gradeScore="{{info.gradeScore}}" type="{{info.showType==2?1:0}}" wx:if="{{info.showType!=8}}"></task>
+        <welfare class="auto-call-page-show" type="{{1}}" wx:if="{{info.showType==2||info.showType==4}}"></welfare>
+    </view>
+    <view class="coupon-box">
+        <coupon class="auto-call-page-show"></coupon>
+    </view>
+    <view class="resource-box">
+        <ai-news-footprints bind:onShow="onFootprintsShow" category="{{'会员提频页'}}" class="member-ai-news-footprints" data-prefix="{{resourcePrefix}}" data-refid="{{wxrefid||refid}}" from="member-up-freq" isMix="{{true}}" memberLevel="{{resourceLabel}}" slotPosition="{{2}}">
+            <banner wx:if="{{showResourceBanner}}"></banner>
+        </ai-news-footprints>
+    </view>
+    <view class="resource-feeds" wx:if="{{!showResourceBanner}}">
+        <recfeeds bind:initok="onFeedsInitOk" class="member-rec-feeds" isUpdate="{{feedsUpdate}}" source="3">
+            <view class="rec-title" slot="feedstit" wx:if="{{showedFeeds}}">猜你喜欢</view>
+        </recfeeds>
+    </view>
+    <view class="ph-spacing"></view>
+    <popGuide class="auto-call-page-show" visible="{{showPopGuide}}" wx:if="{{tabIndex==1}}"></popGuide>
+</view>
+<view class="skeleton" wx:else>
+    <image mode="widthFix" src="http://pic5.40017.cn/i/ori/1JS28o7qpkA.png"></image>
+</view>

@@ -1,0 +1,166 @@
+function isHXLC(t) {
+  return (t && !t.icat && 3 == t.it)
+};
+
+function isTC(t) {
+  return (t = t || ({}), t.icat && 4 == t.it)
+};
+
+function showFwbqsInSingle(t) {
+  return (1 == getFwbqListLength(t) && 4 != t.it && t.newLps.fwbqs[(0)].td.length <= 7)
+};
+
+function showFwbqsInMulti(t) {
+  return (t = t || ({}), t.newLps.fwbqs = t.newLps.fwbqs || [], getFwbqListLength(t) > 1 || 1 === t.newLps.fwbqs.length && (4 == t.it || t.newLps.fwbqs[(0)].td.length > 7))
+};
+
+function getPtStyle(t) {
+  t = t || ({});
+  var e = (t.newLps || ({})).mts || [];
+  var n = !1;
+  if (e.length && (n = e.filter((function(t) {
+      return (!!t.tpi)
+    })).length > 0), n) return ("pt24");;
+  var r = e.filter((function(t) {
+    return (t.tpt && t.tpt.length > 6)
+  })).length > 0;
+  return (r ? "pt2" : "pt24")
+};
+
+function hasKKAfterFilter(t) {
+  return (t = t || [], t.filter((function(t) {
+    return (!t.hiddenItem)
+  })))
+};
+var dateWxs = require('../../../../fcommon/wxs/date.wxs');
+var portN = (function(t) {
+  return (t.replace("机场", ""))
+});
+var getArrowText = (function(t, e) {
+  var n = t.it;
+  return (1 == n || 2 == n ? "中转" : 3 == n || 4 == n ? t.icat && e && e.tcLogoUrl && 4 == n ? "中转" : t.icat ? "通程航班" : 3 == n ? "华夏联程" : "中转" : "")
+});
+var lenDeal = (function(t, e, n) {
+  var r = t;
+  return (t && t.length > e && (r = t.substring(0, n) + "..."), r)
+});
+var showRts = (function(t, e, n) {
+  var r = t.newLps.rts || [];
+  var i = t.newLps.hastt4;
+  var s = t.stss || [];
+  if (0 == r.length && 0 == s.length) return ("");;
+  if (t.icat && 3 == t.it && s.length > 0) return (s.map((function(t) {
+    return (t.ServiceName)
+  })));;
+  var u = e.transfer;
+  var o = 2;
+  var f = [].concat(r);
+  var g = 0;
+  return (r.forEach((function(r, s) {
+    (18 == r.tt && n || 4 > u && [9, 10, 11].indexOf(r.tt) > -1 || u >= 4 && e.direct && [10, 11].indexOf(r.tt) > -1 || i && 10 == r.tt || (3 == t.it || 4 == t.it) && 4 == r.tt || 21 == r.tt) && (f.splice(s - g, 1), g++)
+  })), (3 == t.it || 4 == t.it) && (o = 3), f = f.slice(0, o), f.length > 0 ? f.map((function(t) {
+    return (t.td + (t.tr || ""))
+  })).join(" | ") : "")
+});
+var getTcTip = (function(t) {
+  if (!(t.newLps && t.newLps.fwbqs && t.newLps.fwbqs.length > 1)) {
+    var e = ({
+      c1: getArrowText(t) + "专享",
+      c2: "航司中转，享" + (t.icat ? "通" : "联") + "程服务",
+    });
+    if (!t.icat && 3 == t.it) {
+      var n = t.stss || [];
+      e.c2 = "", n.length && (e.c2 = n.map((function(t) {
+        return (t.ServiceName)
+      })).join("、"))
+    };
+    return (e)
+  }
+});
+var setTransferFlightListFlag = (function(t) {
+  t = t || ({});
+  var e = (t.it || "") + "_" + t.bff_sort;
+  return (e)
+});
+var getFwbqListLength = (function(t) {
+  return (t.newLps && t.newLps.fwbqs && t.newLps.fwbqs.length || 0)
+});
+var getBtListLength = (function(t) {
+  return (t.newLps && t.newLps.bts && t.newLps.bts.length || 0)
+});
+module.exports = ({
+  portN: portN,
+  getArrowText: getArrowText,
+  getFwbqListLength: getFwbqListLength,
+  getBtListLength: getBtListLength,
+  getHMText: (function(t) {
+    return (t ? t.replace("h", "时").replace("m", "分") : "")
+  }),
+  lenDeal: lenDeal,
+  getRecLabel: (function(t) {
+    var e = (t || []).filter((function(t) {
+      return (7 == t.tt)
+    }));
+    return (e.length && e[(0)] && e[(0)].td ? e[(0)] && e[(0)].td : "")
+  }),
+  showRts: showRts,
+  getTcTip: getTcTip,
+  isHXLC: isHXLC,
+  setTransferFlightListFlag: setTransferFlightListFlag,
+  getTag1: (function(t) {
+    t = t || ({});
+    var e = t.newLps || ({});
+    var n = e.mts || [];
+    var r = e.mpk || "";
+    return (r ? null : (n = n || [], n.filter((function(t) {
+      return (5 == t.tt)
+    }))[(0)]))
+  }),
+  getTag2: (function(t) {
+    t = t || ({});
+    var e = t.newLps || ({});
+    var n = e.mts || [];
+    var r = e.mpk || "";
+    return (r ? n : n.filter((function(t) {
+      return (5 != t.tt)
+    })))
+  }),
+  showHxj: (function(t, e) {
+    return (t ? e && t.toString().length >= 4 || t.toString().length > 5 ? ({
+      showInMts: !0,
+      showPrice: t,
+    }) : ({
+      showInMts: !1,
+      showPrice: t,
+    }) : ({
+      showInMts: !1,
+      showPrice: 0,
+    }))
+  }),
+  isShowHigh: (function(t) {
+    var e = !1;
+    if (t.ss && t.ss.length) {
+      var n = t.ss[(0)].at;
+      var r = t.ss[(1)].dt;
+      var i = dateWxs.timeDiff(n, r);
+      e = 2 >= i / 60 || i / 60 >= 20
+    };
+    return (e)
+  }),
+  getPtStyle: getPtStyle,
+  splitYhhText: (function(t) {
+    var e = t.split("¥");
+    var n = ({
+      text: t,
+      price: "",
+    });
+    return (2 == e.length && (n = ({
+      text: e[(0)] + "¥",
+      price: e[(1)],
+    })), n)
+  }),
+  isTC: isTC,
+  showFwbqsInSingle: showFwbqsInSingle,
+  hasKKAfterFilter: hasKKAfterFilter,
+  showFwbqsInMulti: showFwbqsInMulti,
+});

@@ -1,0 +1,8 @@
+<template name="hxTagTmp">
+    <sameTrainList checked="{{checked}}" planInfo="{{hxCombinationPlans}}" position="seat" revision4="{{true}}" seat="{{seat}}" tdInfo="{{tdInfo}}" yxConfig="{{yxConfig}}" wx:if="{{seat._type=='sameTrain'}}"></sameTrainList>
+    <block wx:elif="{{seat._type=='hxPlanTab'}}">
+        <detailRecommendBus checked="{{checked}}" index="{{index}}" planInfo="{{hxCombinationPlans}}" position="seat" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" wx:if="{{seat.category=='BUS'}}"></detailRecommendBus>
+        <detailRecommendCarpool checked="{{checked}}" index="{{index}}" planInfo="{{hxCombinationPlans}}" position="seat" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" wx:elif="{{seat.category=='FREE_RIDE'}}"></detailRecommendCarpool>
+        <detailRecommendFlight checked="{{checked}}" index="{{index}}" planInfo="{{hxCombinationPlans}}" position="seat" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" ticketScene="{{ticketScene}}" wx:elif="{{seat.category=='FLIGHT'}}"></detailRecommendFlight>
+    </block>
+</template>

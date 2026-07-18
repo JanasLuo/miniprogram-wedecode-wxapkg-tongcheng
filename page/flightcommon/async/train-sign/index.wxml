@@ -1,0 +1,43 @@
+<view wx:if="{{!!isNeedSignInfo}}">
+    <view class="sign-card {{signStatus!=1?'':'sign-main-yet'}}" wx:if="{{versionType==='old'}}">
+        <view bindtap="handleSign" class="sign-main">
+            <view class="sign-left">
+                <view class="sign-title-row">
+                    <text class="sign-title"></text>
+                    <text class="sign-divider"></text>
+                    <view class="sign-desc" wx:if="{{signStatus!=1}}">无门槛，买车票当钱花</view>
+                    <view class="sign-desc" wx:else>
+                        <block wx:if="{{signMileage>0}}">明日可领<text>{{signMileage}}里程</text>，下单查看可用里程</block>
+                        <block wx:else>下单查看可用里程</block>
+                    </view>
+                </view>
+                <view class="sign-tag-row">
+                    <text class="sign-tag">火车用户专享</text>
+                    <text class="sign-tag">每日均可领取</text>
+                </view>
+            </view>
+            <view class="sign-action" wx:if="{{signStatus!=1}}">立即领取<text class="sign-action-icon"></text>
+            </view>
+        </view>
+        <view class="sign-yet" wx:if="{{signStatus===1}}"></view>
+    </view>
+    <view class="sign-bar" wx:else>
+        <view bindtap="handleSign" class="sign-bar-main">
+            <view class="sign-bar-left">
+                <view class="sign-bar-coin"></view>
+                <text class="sign-bar-title"></text>
+                <text class="sign-bar-divider"></text>
+                <view class="sign-bar-desc" wx:if="{{signStatus!=1}}">无门槛，买车票当钱花</view>
+                <view class="sign-bar-desc" wx:else>
+                    <block wx:if="{{signMileage>0}}">明日可领<text>{{signMileage}}里程</text>，下单查看可用里程</block>
+                    <block wx:else>下单查看可用里程</block>
+                </view>
+            </view>
+            <view class="sign-bar-action" wx:if="{{signStatus!=1}}">立即领取<text class="sign-action-icon"></text>
+            </view>
+        </view>
+    </view>
+    <root-portal>
+        <taskSign bind:getSignData="getSignData" id="taskSign" isNeedSignInfo="{{!!isNeedSignInfo}}" isShowTaskSign="{{isShowPop}}"></taskSign>
+    </root-portal>
+</view>

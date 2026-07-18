@@ -1,0 +1,63 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.pay-method {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 16rpx 16rpx 0;
+    padding: 32rpx 28rpx 0
+}
+
+.pay-method-title {
+    color: #333;
+    display: block;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 32rpx
+}
+
+.pay-method-page {
+    display: flex;
+    flex-direction: column
+}
+
+.pay-method-divider {
+    background: #f0f0f0;
+    height: 1rpx
+}
+
+.pay-method-item {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 34rpx 0
+}
+
+.pay-method-label {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.pay-method-item-right {
+    align-items: center;
+    display: flex;
+    flex-direction: row
+}
+
+.pay-method-hint {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 26rpx
+}
+
+.pay-method-radio {
+    flex-shrink: 0;
+    height: 32rpx;
+    margin-left: 16rpx;
+    width: 32rpx
+}
+
+.train-radio.checked {
+    background: #06c584
+}

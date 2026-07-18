@@ -1,0 +1,278 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<opensetting bindmyevent="myEventListener" content="获取您的通讯地址" id="setting-id" showsetting="{{showSetting}}" title="开启授权" wx:if="{{selectTab==1}}"></opensetting>
+<opensetting bindmyevent="myEventListener" content="获取您的发票信息" id="setting-id" showsetting="{{showSetting}}" title="开启授权" wx:if="{{selectTab==2}}"></opensetting>
+<author id="__PrivacyAuthorization"></author>
+<view class="common-header" wx:if="{{isFromProject!=1}}">
+    <text bindtap="changeTab" class="{{selectTab==0?'tab-select':'common-tab'}}" data-tab="0">常用旅客</text>
+    <text bindtap="changeTab" class="{{selectTab==1?'tab-select':'common-tab'}}" data-tab="1">邮寄地址</text>
+    <text bindtap="changeTab" class="{{selectTab==2?'tab-select':'common-tab'}}" data-tab="2">发票抬头</text>
+</view>
+<view class="common-content" style="{{isFromProject==1&&multi>1&&'padding-bottom: 180rpx;'}}" wx:if="{{selectTab==0}}">
+    <view class="common-content-header">
+        <view catchtap="addTrav" class="common-btn common-btn--left">
+            <image class="icon-lk" src="{{iconRoot}}icon_xx.png"></image>
+            <text>添加常用旅客</text>
+            <button bindgetphonenumber="orderBind" class="btn0" data-from="1" data-type="1" hoverClass="none" openType="getPhoneNumber" wx:if="{{!IsBind}}"></button>
+        </view>
+        <view class="common-btn common-btn--right">
+            <image class="common-icon-add" src="{{iconRoot}}icon_wx.png"></image>
+            <text>邀请好友填写</text>
+            <view bindtap="toShare" class="share_btn"></view>
+            <button bindtap="toShare2" class="btn0" hoverClass="none" openType="share" wx:if="{{shareId}}"></button>
+        </view>
+    </view>
+    <view hidden="{{!showContactBox||isFromProject==1}}">
+        <view class="contact-self" wx:if="{{!showContactSelf&&isFamilyMember&&!showContactFamily}}">
+            <view class="contact-self__title family-box flex">
+                <view>我的家庭</view>
+            </view>
+            <view class="contact-self__list contact-self__family">
+                <view class="contact-self__item {{item.eName?'contact-self__item__eName':''}}" data-contact="{{item}}" wx:if="{{item.personal||familyArr[item.familyRelation]}}" wx:for="{{travellerList}}" wx:key="{{item.id}}">
+                    <view class="contact-self__ellipsis">{{item.name||item.eName}}</view>
+                    <view class="contact-self__label" wx:if="{{item.personal}}">本人</view>
+                    <view class="contact-self__label" wx:elif="{{familyArr[item.familyRelation]}}">{{familyArr[item.familyRelation]}}</view>
+                </view>
+            </view>
+            <view bindtap="onContactSelfClose" class="contact-self__close"></view>
+        </view>
+        <view class="contact-self" wx:elif="{{!showContactSelf&&(!isFamilyMember||showContactFamily)}}">
+            <view class="contact-self__title">我的家庭</view>
+            <view class="contact-self__list contact-self__family">
+                <view class="contact-self__item {{item.eName?'contact-self__item__eName':''}}" data-contact="{{item}}" wx:if="{{item.personal}}" wx:for="{{travellerList}}" wx:key="{{item.id}}">
+                    <view class="contact-self__ellipsis">{{item.name||item.eName}}</view>
+                    <view class="contact-self__label" wx:if="{{item.personal}}">本人</view>
+                </view>
+            </view>
+            <view bindtap="onContactSelfClose" class="contact-self__close"></view>
+        </view>
+        <view class="contact-self" wx:elif="{{showContactSelf}}">
+            <view class="contact-self__title">以下哪个是你本人</view>
+            <view class="contact-self__list">
+                <view bindtap="onBindSelf" class="contact-self__item {{item.eName?'contact-self__item__eName':''}}" data-contact="{{item}}" wx:for="{{travellerList}}" wx:key="{{item.id}}">
+                    <view class="contact-self__ellipsis">{{item.name||item.eName}}</view>
+                </view>
+            </view>
+            <view bindtap="onContactSelfClose" class="contact-self__close"></view>
+        </view>
+    </view>
+    <view class="select-tip-wrap" wx:if="{{isFromProject==1&&travellerList&&travellerList.length>0}}">
+        <view class="select-tip">最多可选<text class="color">{{multi}}</text>个常用旅客 (<text class="color">{{selectIdList.length}}</text>/{{multi}})</view>
+    </view>
+    <view class="privacy-info">
+        <view bindtap="privacy" class="privacy-flex" wx:if="{{authPhone&&isAuthState}}">
+            <image class="privacy-icon" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/fenitu/tbtn_open.png"></image>
+            <view>隐私保护关闭</view>
+        </view>
+        <view bindtap="privacy" class="privacy-flex" wx:if="{{authPhone&&!isAuthState}}">
+            <image class="privacy-icon" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/fenitu/tbtn_close.png"></image>
+            <view>隐私保护开启</view>
+        </view>
+        <label class="privacy-flex" wx:if="{{!authPhone&&isnavbar}}">
+            <image class="privacy-icon" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/fenitu/tbtn_close.png"></image>
+            <view>隐私保护开启</view>
+            <button bindgetphonenumber="orderBind2" data-from="0" data-type="0" openType="getPhoneNumber"></button>
+        </label>
+    </view>
+    <movable-del class="movable-del" info="{{item}}" wx:for="{{travellerList}}" wx:key="{{item.id + index}}">
+        <view class="contact-item card-style" slot="content">
+            <view class="contacts-wrap">
+                <view catchtap="selectTraveler" class="common-project-left travel" data-id="{{item.id}}" wx:if="{{isFromProject==1}}">
+                    <image src="{{func.isChecked(selectIdList,item.id)?imgRoot+'check_on.png':imgRoot+'check_off.png'}}"></image>
+                </view>
+                <view class="contacts-middle">
+                    <view class="contacts-list-line">
+                        <label class="contacts-list-name" wx:if="{{item.name}}">{{item.name}}</label>
+                        <view class="contacts-list-cell contacts-list-name contacts-list-enm" wx:elif="{{item.eName}}">{{item.eName}}</view>
+                        <view class="contacts-myself" wx:if="{{item.personal}}">本人</view>
+                        <view class="contacts-myself" wx:elif="{{familyArr[item.familyRelation]&&!showContactSelf}}">{{familyArr[item.familyRelation]}}</view>
+                        <view bindtap="openTravelRelPop" class="contacts-myself" data-index="{{index}}" data-item="{{item}}" wx:elif="{{!showContactSelf}}">{{item.relationName||'+选择旅客关系'}}</view>
+                        <view class="contacts-myself contacts-myself-2" wx:if="{{item.own==1}}">非本人填写</view>
+                    </view>
+                    <view class="contacts-list-line" wx:if="{{item.noAll}}">
+                        <view class="contacts-not-full">信息待完善，请编辑补充</view>
+                    </view>
+                    <view class="contacts-list-line" wx:if="{{item.name&&item.eName}}">
+                        <label class="contacts-list-label">英文姓名</label>
+                        <view class="contacts-list-cell">{{item.eName}}</view>
+                    </view>
+                    <view class="contacts-list-line" wx:if="{{item.gender}}">
+                        <label class="contacts-list-label">性别</label>
+                        <view class="contacts-list-cell">{{item.gender==0?'女':'男'}}</view>
+                    </view>
+                    <view class="contacts-list-line" wx:if="{{item.guoji}}">
+                        <label class="contacts-list-label">国籍</label>
+                        <view class="contacts-list-cell">{{item.guoji}}</view>
+                    </view>
+                    <view class="contacts-list-line" wx:if="{{item.birth}}">
+                        <label class="contacts-list-label">出生日期</label>
+                        <view class="contacts-list-cell">{{item.birth}}</view>
+                    </view>
+                    <view class="contacts-list-line" wx:if="{{item.mobile}}">
+                        <label class="contacts-list-label">手机号码</label>
+                        <view class="contacts-list-cell">{{item.mobile}}</view>
+                    </view>
+                    <view>
+                        <view class="contacts-list-line" wx:for="{{item.certList}}" wx:for-item="items" wx:key="son-index">
+                            <label class="contacts-list-label">{{items.cerName}}</label>
+                            <view class="contacts-list-cell">{{items.certId}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view catchtap="jump" class="contacts-edit" data-position="{{index}}"></view>
+        </view>
+        <view catchtap="removeContacts" class="contacts-del btn" data-position="{{index}}" slot="btns">
+            <view class="contacts-del__icon"></view>删除</view>
+    </movable-del>
+</view>
+<view class="bottom-btn {{ipX?'bottom-btn-ipx':''}}" wx:if="{{selectTab==0&&travellerList&&travellerList.length>0&&isFromProject==1&&multi>1}}">
+    <view catchtap="confirmCheck" class="confirm-btn {{selectIdList.length>0&&'active'}}">确定</view>
+</view>
+<view class="common-content" wx:if="{{selectTab==1}}">
+    <view class="common-content-header" wx:if="{{IsBind}}">
+        <view catchtap="addAddress" class="common-btn common-btn--left">
+            <image class="common-icon-add" src="{{iconRoot}}icon_dz.png"></image>
+            <text>添加邮寄地址</text>
+        </view>
+        <view catchtap="selectAddress" class="common-btn common-btn--right">
+            <image class="common-icon-add" src="{{iconRoot}}icon_wx.png"></image>
+            <text>从微信选择</text>
+        </view>
+    </view>
+    <view class="common-content-header" wx:if="{{!IsBind}}">
+        <label catchtap="orderBind1" class="common-label" data-from="1" data-type="2">
+            <view class="common-btn common-btn--left">
+                <image class="common-icon-add" src="{{iconRoot}}icon_dz.png"></image>
+                <text>添加邮寄地址</text>
+            </view>
+            <button bindgetphonenumber="orderBind" data-from="1" data-type="2" openType="getPhoneNumber"></button>
+        </label>
+        <label catchtap="orderBind1" class="common-label" data-from="2" data-type="2">
+            <view class="common-btn common-btn--right">
+                <image class="common-icon-add" src="{{iconRoot}}icon_wx.png"></image>
+                <text>从微信选择</text>
+            </view>
+            <button bindgetphonenumber="orderBind" data-from="2" data-type="2" openType="getPhoneNumber"></button>
+        </label>
+    </view>
+    <view class="privacy-info">
+        <view bindtap="privacy" class="privacy-flex" wx:if="{{authPhone&&isAuthState}}">
+            <image class="privacy-icon" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/fenitu/tbtn_open.png"></image>
+            <view>隐私保护关闭</view>
+        </view>
+        <view bindtap="privacy" class="privacy-flex" wx:if="{{authPhone&&!isAuthState}}">
+            <image class="privacy-icon" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/fenitu/tbtn_close.png"></image>
+            <view>隐私保护开启</view>
+        </view>
+        <label class="privacy-flex" wx:if="{{!authPhone&&isnavbar}}">
+            <image class="privacy-icon" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/fenitu/tbtn_close.png"></image>
+            <view>隐私保护开启</view>
+            <button bindgetphonenumber="orderBind2" data-from="0" data-type="0" openType="getPhoneNumber"></button>
+        </label>
+    </view>
+    <view class="list">
+        <movable-del info="{{item}}" wx:for="{{addressList}}" wx:key="{{item.PostAddressId + index}}">
+            <view class="common-item" slot="content">
+                <view class="common-project-select">
+                    <view catchtap="selectInfo" class="common-project-left" data-id="{{item.PostAddressId}}" wx:if="{{isFromProject==1}}">
+                        <image src="{{imgRoot}}bigradio_on.png" wx:if="{{selectId==item.PostAddressId}}"></image>
+                        <image src="{{imgRoot}}bigradio_off.png" wx:if="{{selectId!=item.PostAddressId}}"></image>
+                    </view>
+                    <view class="common-project-right">
+                        <view class="common-item-title">
+                            <text class="common-item-address-name">{{item.Name}}</text>
+                            <text class="common-item-address-phone">{{isAuthState?item.Mobile:item.showMobile}}</text>
+                            <text class="common-item-address-default" wx:if="{{item.IsDefault}}">默认</text>
+                        </view>
+                        <view class="common-item-addr common-item-ellipsis">{{item.Province}}{{item.City}}{{item.Region}}{{item.StreetAddress}}</view>
+                    </view>
+                </view>
+                <view catchtap="editAddress" class="contacts-edit" data-position="{{index}}"></view>
+            </view>
+            <view catchtap="deleteAdd" class="contacts-del btn" data-position="{{index}}" slot="btns">
+                <view class="contacts-del__icon"></view>删除</view>
+        </movable-del>
+    </view>
+</view>
+<view class="common-content" wx:if="{{selectTab==2}}">
+    <view class="common-content-header" wx:if="{{IsBind}}">
+        <view catchtap="addInv" class="common-btn common-btn--left">
+            <image class="common-icon-add" src="{{iconRoot}}icon_fp.png"></image>
+            <text>添加发票抬头</text>
+        </view>
+        <view catchtap="selectInv" class="common-btn common-btn--right">
+            <image class="common-icon-add" src="{{iconRoot}}icon_wx.png"></image>
+            <text>从微信选择</text>
+        </view>
+    </view>
+    <view class="common-content-header" wx:if="{{!IsBind}}">
+        <label catchtap="orderBind1" class="common-label" data-from="1" data-type="3">
+            <view class="common-btn common-btn--left">
+                <image class="common-icon-add" src="{{iconRoot}}icon_fp.png"></image>
+                <text>添加发票抬头</text>
+            </view>
+            <button bindgetphonenumber="orderBind" data-from="1" data-type="3" openType="getPhoneNumber"></button>
+        </label>
+        <label catchtap="orderBind1" class="common-label" data-from="2" data-type="3">
+            <view class="common-btn common-btn--right">
+                <image class="common-icon-add" src="{{iconRoot}}icon_wx.png"></image>
+                <text>从微信选择</text>
+            </view>
+            <button bindgetphonenumber="orderBind" data-from="2" data-type="3" openType="getPhoneNumber"></button>
+        </label>
+    </view>
+    <view class="list">
+        <movable-del info="{{item}}" wx:for="{{invoiceList}}" wx:key="{{item.Id + index}}">
+            <view class="common-item" slot="content">
+                <view class="common-project-select">
+                    <view catchtap="selectInfo" class="common-project-left" data-id="{{item.Id}}" wx:if="{{isFromProject==1}}">
+                        <image src="{{imgRoot}}bigradio_on.png" wx:if="{{selectId==item.Id}}"></image>
+                        <image src="{{imgRoot}}bigradio_off.png" wx:if="{{selectId!=item.Id}}"></image>
+                    </view>
+                    <view class="common-project-right">
+                        <view class="common-item-title">{{item.Title}}</view>
+                        <block wx:if="{{item.Type==2}}">
+                            <view class="common-item-label">公司抬头</view>
+                            <view class="common-item-taxpayernum" wx:if="{{item.TaxpayerNum}}">
+                                <text class="common-item-label">纳税人识别号</text>{{item.TaxpayerNum}}</view>
+                        </block>
+                        <block wx:elif="{{item.Type==3}}">
+                            <view class="common-item-label">机关抬头</view>
+                            <view class="common-item-taxpayernum" wx:if="{{item.TaxpayerNum}}">
+                                <text class="common-item-label">纳税人识别号</text>{{item.TaxpayerNum}}</view>
+                        </block>
+                        <view class="common-item-label" wx:elif="{{item.Type==1}}">个人抬头</view>
+                    </view>
+                </view>
+                <view catchtap="editInv" class="contacts-edit" data-position="{{index}}"></view>
+            </view>
+            <view catchtap="deleteInv" class="contacts-del btn" data-position="{{index}}" slot="btns">
+                <view class="contacts-del__icon"></view>删除</view>
+        </movable-del>
+    </view>
+</view>
+<view class="bottom-toast {{showBottom}}">更新成功</view>
+<view class="nomore" wx:if="{{selectTab==0&&travellerList.length==0}}">
+    <image src="{{imgRoot}}icon_no_result_passengers.png"></image>
+    <text class="nomore-one">还没有常用旅客信息</text>
+    <text class="nomore-two">添加后买票出游更便捷</text>
+</view>
+<view class="nomore" wx:if="{{selectTab==1&&addressList.length==0}}">
+    <image src="{{imgRoot}}icon_no_result_address.png"></image>
+    <text class="nomore-one">你还没有邮寄地址哦</text>
+    <text class="nomore-two">添加后买票出游更便捷</text>
+</view>
+<view class="nomore" wx:if="{{selectTab==2&&invoiceList.length==0}}">
+    <image src="{{imgRoot}}icon_no_result_invoice.png"></image>
+    <text class="nomore-one">你还没有常用发票抬头哦</text>
+    <text class="nomore-two">添加之后申请报销凭证更便捷</text>
+</view>
+<import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+<template is="loadding" data="{{loadingShow:loadingShow}}"></template>
+<travelRelations authorize="{{isFamilyMember}}" bind:close="closeTravelRelPop" bind:jumpFamilyRights="jumpFamilyRights" bind:submit="submitTravelRelPop" linkerName="{{travelRelName}}" show="{{isTravelRelPop}}"></travelRelations>
+
+<wxs module="func">
+module.exports.isChecked = (function(list, id) {
+  return (list && list.indexOf(id) > -1)
+});
+</wxs>

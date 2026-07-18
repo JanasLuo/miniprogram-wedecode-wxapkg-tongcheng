@@ -1,0 +1,45 @@
+<view class="contain">
+    <view class="box">
+        <view class="logo-area">
+            <text>Qiandu</text>
+            <image class="logo" src="http://file.40017.cn/touchweixinqq/wxapp/img/myinfo/foot.png"></image>
+            <text>千度</text>
+        </view>
+        <view class="box-wrap">
+            <view class="inp-area">
+                <input bindinput="inputListen" class="urltext" maxlength="1000" placeholder="{{tiptext}}" placeholderClass="urltext-place" type="text" value="{{urlVal}}"></input>
+                <icon bindtap="clearUrl" class="icon-clear" size="20" type="clear" wx:if="{{showIcon}}"></icon>
+            </view>
+            <view bindtap="boardTap" class="modal-tip" wx:if="{{showBoard}}">检测到剪贴板内容，点击粘贴</view>
+        </view>
+        <radio-group bindchange="radioChange" class="radio-group">
+            <label class="radio" wx:for="{{items}}">
+                <radio checked="{{item.checked}}" value="{{item.name}}"></radio>{{item.name}}</label>
+        </radio-group>
+        <button bindtap="goNav" class="btn-link">千度一下</button>
+        <view class="inp-area">
+            <input bindinput="homevalListen" class="urltext" maxlength="1000" placeholder="{{homeUrlText}}" placeholderClass="urltext-place" type="text" value="{{homeUrl}}"></input>
+            <icon bindtap="clearHomeUrl" class="icon-clear" size="20" type="clear" wx:if="{{showIconHome}}"></icon>
+        </view>
+        <button bindtap="goHomeUrl" class="btn-link">千度一下(首页链接)</button>
+        <view class="inp-area">
+            <input bindinput="inputKey" class="urltext" maxlength="1000" placeholder="输入本地缓存的key" placeholderClass="urltext-place" type="text" value="{{clearKeys}}"></input>
+            <icon bindtap="clearkey" class="icon-clear" size="20" type="clear" wx:if="{{showIcon1}}"></icon>
+        </view>
+        <button bindtap="clearstorage" class="btn-link">清除缓存</button>
+        <button bindtap="clearall" class="btn-link">清除全部</button>
+        <view class="inp-area input-marginbot">
+            <input bindinput="inputAppId" class="urltext" maxlength="1000" placeholder="请输入关联小程序appid" placeholderClass="urltext-place" type="text" value="{{miniAppId}}"></input>
+            <icon bindtap="clearAppId" class="icon-clear" size="20" type="clear" wx:if="{{miniAppId}}"></icon>
+        </view>
+        <view class="inp-area input-marginbot">
+            <input bindinput="inputAppPage" class="urltext" maxlength="1000" placeholder="若有需要请输入指定跳转页面（非必传）" placeholderClass="urltext-place" type="text" value="{{miniAppPage}}"></input>
+            <icon bindtap="clearAppPage" class="icon-clear" size="20" type="clear" wx:if="{{miniAppPage}}"></icon>
+        </view>
+        <navigator appId="{{miniAppId}}" class="navwrap" extraData="" openType="navigate" path="{{miniAppPage}}" target="miniProgram" version="develop">跳转小程序（开发）</navigator>
+        <navigator appId="{{miniAppId}}" class="navwrap" extraData="" openType="navigate" path="{{miniAppPage}}" target="miniProgram" version="trial">跳转小程序（体验）</navigator>
+        <navigator appId="{{miniAppId}}" class="navwrap" extraData="" openType="navigate" path="{{miniAppPage}}" target="miniProgram" version="release">跳转小程序（正式）</navigator>
+        <view class="gaozhi">*仅供内部使用*</view>
+    </view>
+</view>
+<author id="__PrivacyAuthorization"></author>

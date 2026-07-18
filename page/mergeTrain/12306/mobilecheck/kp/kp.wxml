@@ -1,0 +1,24 @@
+<view class="{{kpWxs.getContainerClass(kpBg,loveCare,loginCarUI)}}" wx:if="{{kp}}">
+    <view class="fab-panel {{loginCarUI&&isShowInvitaion?'thin-border-bottom':''}}">
+        <view class="flex-box v-flex-center">
+            <view class="flex1">
+                <view class="fab-info-title">{{kp.TagText}}</view>
+                <view class="fab-detail flex-box v-flex-end">
+                    <view class="fab-entry-msg">{{kp.ExplainOne}}</view>
+                </view>
+                <view class="flex-box v-flex-center" wx:if="{{kp.showTag&&!loveCare}}">
+                    <view class="fab-kp-tag thin-border-all" wx:for="{{kp.showTag}}" wx:key="index">{{item.tagName}}</view>
+                </view>
+            </view>
+            <view class="ticket-buy">
+                <view class="fab-info-tip flex1" wx:if="{{kp.SalePrice!=0}}">¥<text>{{kp.SalePrice}}</text>/张</view>
+                <view bindtap="buyKp" class="fab-btn">{{kp.BtnText}}</view>
+            </view>
+        </view>
+        <view class="flex-box v-flex-center" wx:if="{{kp.showTag&&loveCare}}">
+            <view class="fab-kp-tag thin-border-all" wx:for="{{kp.showTag}}" wx:key="index">{{item.tagName}}</view>
+        </view>
+    </view>
+</view>
+
+<wxs module="kpWxs" src="../../page/mergeTrain/12306/mobilecheck/kp/kp.wxs"/>

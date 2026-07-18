@@ -1,0 +1,30 @@
+<view class="tab {{isFixed?'fixed-box':'un-fixed'}}">
+    <view class="backdrop"></view>
+    <view class="tab-wrap">
+        <view bindtap="changeTab" class="tab-item {{activeTab===0&&'tab-active-item'}}" data-index="0">
+            <view class="title-box">
+                <image class="tab-icon" src="https://pic5.40017.cn/i/ori/1Fn0XkDlRpm.png" wx:if="{{activeTab===0&&!isFixed}}"></image>
+                <image class="tab-icon" src="https://pic5.40017.cn/i/ori/1Fn0YBXX7ji.png" wx:if="{{activeTab===0&&isFixed}}"></image>
+                <text class="tab-title">目的地</text>
+            </view>
+            <view class="tab-subtitle" wx:if="{{activeTab===0&&!isFixed}}">精选本地专业定制师</view>
+        </view>
+        <view bindtap="changeTab" class="tab-item {{activeTab===2?'line line-left':''}} {{activeTab===0?'line line-right':''}} {{activeTab===1&&'tab-active-item'}}" data-index="1">
+            <view class="title-box">
+                <image class="tab-icon tab-icon-crowd" src="https://pic5.40017.cn/i/ori/1Fn0TeqI0YU.png" wx:if="{{activeTab===1&&!isFixed}}"></image>
+                <image class="tab-icon tab-icon-crowd" src="https://pic5.40017.cn/i/ori/1Fn0VFBOJuE.png" wx:if="{{activeTab===1&&isFixed}}"></image>
+                <text class="tab-title">人群类型</text>
+            </view>
+            <view class="tab-subtitle" wx:if="{{activeTab===1&&!isFixed}}">根据出游人群匹配旅游专家</view>
+        </view>
+        <view bindtap="changeTab" class="tab-item {{activeTab===2&&'tab-active-item'}}" data-index="2">
+            <view class="title-box">
+                <image class="tab-icon tab-icon-theme" src="https://pic5.40017.cn/i/ori/1Fn0ZCnqScw.png" wx:if="{{activeTab===2&&!isFixed}}"></image>
+                <image class="tab-icon tab-icon-theme" src="https://pic5.40017.cn/i/ori/1Fn128BD9bq.png" wx:if="{{activeTab===2&&isFixed}}"></image>
+                <text class="tab-title">主题玩法</text>
+            </view>
+            <view class="tab-subtitle" wx:if="{{activeTab===2&&!isFixed}}">根据心仪主题玩法制定行程</view>
+        </view>
+        <view class="tab-active tab-active-{{activeTab}}" style="left: {{activeLeft}}px"></view>
+    </view>
+</view>

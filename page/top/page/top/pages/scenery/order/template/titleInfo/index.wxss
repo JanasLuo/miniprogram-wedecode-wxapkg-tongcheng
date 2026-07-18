@@ -1,0 +1,77 @@
+.title-info {
+    padding: 20rpx 30rpx
+}
+
+.title-name {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500;
+    word-break: break-all
+}
+
+.title-tips {
+    align-items: center;
+    background: #f3fcf7;
+    border-radius: 4rpx;
+    display: inline-flex;
+    height: 34rpx;
+    margin-left: 8rpx;
+    padding: 0 10rpx;
+    position: relative;
+    top: -5rpx
+}
+
+.title-tips.red {
+    background: #ffebe0
+}
+
+.title-tips wx-text {
+    color: #00b075;
+    font-size: 22rpx;
+    font-weight: 500;
+    margin-right: 4rpx
+}
+
+.title-tips.red wx-text {
+    color: #ff6b22
+}
+
+.title-arrow {
+    height: 16rpx;
+    position: relative;
+    top: -2rpx;
+    width: 10rpx
+}
+
+.title-question {
+    height: 22rpx;
+    width: 22rpx
+}
+
+.skeleton-60 {
+    background: #f7f7f7;
+    border-radius: 8rpx;
+    height: 50rpx;
+    width: 60%
+}
+
+.hotel-list {
+    margin-top: 20rpx
+}
+
+.hotel-item {
+    align-items: flex-start;
+    color: #666;
+    display: flex;
+    font-size: 26rpx;
+    margin-bottom: 8rpx
+}
+
+.hotel-item wx-image {
+    flex: none;
+    height: 30rpx;
+    margin-right: 10rpx;
+    position: relative;
+    top: 4rpx;
+    width: 30rpx
+}

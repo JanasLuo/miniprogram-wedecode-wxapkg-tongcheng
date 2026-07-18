@@ -1,0 +1,9 @@
+{
+  "publicComponents": {
+    "skit-combine": "components/skit-combine/skit-combine",
+    "skit-recommend": "components/skit-recommend/skit-recommend"
+  },
+  "//renderer": "skyline",
+  "//componentFramework": "glass-easel",
+  "main": "index.js"
+}

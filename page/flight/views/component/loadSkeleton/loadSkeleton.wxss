@@ -1,0 +1,159 @@
+@import "../../page/flight/fcommon/styles/base.wxss";
+
+.circle-load {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 99
+}
+
+.circle-load .load-img {
+    background: url("https://file.40017.cn/assets/miniApp/book1/new-load.gif") no-repeat;
+    background-size: 100%;
+    height: 215rpx;
+    left: 50%;
+    margin: -107rpx auto auto -107rpx;
+    position: absolute;
+    top: 50%;
+    width: 214rpx
+}
+
+.circle-load::after {
+    background: url("https://file.40017.cn/assets/miniApp/book1/slogen.png") bottom no-repeat;
+    background-size: contain;
+    bottom: 80rpx;
+    bottom: calc(80rpx + constant(safe-area-inset-bottom));
+    bottom: calc(80rpx + env(safe-area-inset-bottom));
+    content: "";
+    height: 104rpx;
+    left: 50%;
+    position: absolute;
+    right: 0;
+    transform: translateX(-50%);
+    width: 592rpx
+}
+
+.skeleton-screen {
+    margin-top: 16rpx
+}
+
+.skeleton-progress {
+    animation: loading 3s infinite;
+    background: linear-gradient(90deg,#e4fff4,#22ba66);
+    border-radius: 0 100rpx 100rpx 0rpx;
+    bottom: 0;
+    height: 8rpx;
+    left: 0;
+    position: fixed;
+    width: 10rpx;
+    z-index: 11
+}
+
+.skeleton-list {
+    background: #fff;
+    padding: 28rpx
+}
+
+.skeleton-list.border-top::before {
+    border-top: 2rpx solid #f0f0f0
+}
+
+.skeleton-main {
+    display: flex
+}
+
+.bg-1,.bg-2,.bg-3,.skeleton-bottom,.skeleton-line {
+    animation: breathe 1.2s ease-out infinite;
+    border-radius: 4rpx;
+    position: relative
+}
+
+.skeleton-line {
+    height: 4rpx;
+    margin: 32rpx 32rpx 0;
+    width: 102rpx
+}
+
+.bg-1 {
+    height: 36rpx;
+    margin-bottom: 8rpx;
+    width: 122rpx
+}
+
+.bg-2 {
+    width: 102rpx
+}
+
+.bg-2,.bg-3 {
+    height: 22rpx
+}
+
+.bg-3 {
+    width: 87rpx
+}
+
+.skeleton-bottom {
+    height: 22rpx;
+    margin-top: 28rpx;
+    width: 450rpx
+}
+
+.skeleton-right {
+    margin-left: auto
+}
+
+.skeleton-mid,.skeleton-right {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+@keyframes loading {
+    from {
+        width: 10rpx
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+@-webkit-keyframes loading {
+    from {
+        width: 10rpx
+    }
+
+    to {
+        width: 100%
+    }
+}
+
+@-webkit-keyframes breathe {
+    0% {
+        background: #fafafa
+    }
+
+    50% {
+        background: #f0f0f0
+    }
+
+    100% {
+        background: #fafafa
+    }
+}
+
+@keyframes breathe {
+    0% {
+        background: #fafafa
+    }
+
+    50% {
+        background: #f0f0f0
+    }
+
+    100% {
+        background: #fafafa
+    }
+}

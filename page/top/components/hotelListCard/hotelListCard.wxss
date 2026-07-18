@@ -1,0 +1,49 @@
+.hotel-wrap {
+    border-radius: 10rpx
+}
+
+.hotel-wrap .hotel-title {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 19rpx 20rpx 15rpx 25rpx
+}
+
+.hotel-wrap .hotel-title .title {
+    color: #111;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.hotel-wrap .hotel-title .more {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx
+}
+
+.hotel-wrap .hotel-title .iconArr {
+    height: 21rpx;
+    margin-left: 6rpx;
+    width: 12rpx
+}
+
+.title {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 600;
+    width: 535rpx
+}
+
+.title .text {
+    flex: 0;
+    white-space: nowrap
+}
+
+.title .sceneryName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}

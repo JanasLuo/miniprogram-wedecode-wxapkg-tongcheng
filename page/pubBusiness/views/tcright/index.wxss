@@ -1,0 +1,79 @@
+@import "../../page/pubBusiness/views/tcright/public/index.wxss";
+
+page {
+    background: #f3f3f3;
+    background: url(https://file.40017.cn/huochepiao/dnfile/assets/header-bg@1659867008246.png) no-repeat top/contain;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0rpx
+}
+
+.header {
+    left: 0;
+    padding-bottom: 20rpx;
+    right: 0;
+    top: 0;
+    width: 750rpx;
+    z-index: 2
+}
+
+.header__title {
+    height: 40rpx;
+    width: 171rpx
+}
+
+.header__back {
+    height: 100%;
+    padding: 0 24rpx 0 31rpx
+}
+
+.header__back:before {
+    background-image: url(https://file.40017.cn/huochepiao/dnfile/assets/back-arrow@1659927560805.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    content: "";
+    display: block;
+    height: 30rpx;
+    width: 19rpx
+}
+
+.header__flg {
+    height: 63rpx;
+    padding: 0 10rpx 0 32rpx;
+    width: 63rpx
+}
+
+.header__tip {
+    background: url(https://file.40017.cn/huochepiao/dnfile/assets/flgbg@1659926657495.png) no-repeat top/100% 100%;
+    color: #fff;
+    font-size: 20rpx;
+    height: 43rpx;
+    line-height: 43rpx;
+    padding-left: 19rpx;
+    width: 151rpx
+}
+
+.banner {
+    margin-top: 32rpx
+}
+
+.banner,.banner__item,.banner__item wx-image {
+    height: 162rpx;
+    min-height: 162rpx;
+    width: 702rpx
+}
+
+.benefit {
+    flex-direction: column;
+    padding-bottom: 20rpx
+}
+
+.padding {
+    width: 100%
+}
+
+.scroll {
+    flex: 1;
+    height: 0
+}

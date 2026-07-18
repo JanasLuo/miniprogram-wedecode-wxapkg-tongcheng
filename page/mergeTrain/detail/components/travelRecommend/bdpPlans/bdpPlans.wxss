@@ -1,0 +1,681 @@
+@import "../../../page/traincommon/style/common.wxss";
+
+@import "../../../page/mergeTrain/detail/loveCare.wxss";
+
+.panel {
+    padding-bottom: 32rpx
+}
+
+.panel:last-child {
+    padding-bottom: 12rpx
+}
+
+.panel-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    padding: 35rpx 0 24rpx 20rpx
+}
+
+.lbl3 {
+    border: 1rpx solid hsla(8,100%,70%,.5);
+    border-radius: 8rpx;
+    color: #ff7864;
+    font-size: 22rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-left: 16rpx;
+    padding: 0 8rpx
+}
+
+.nesting-panel {
+    background: #fafafa;
+    border-radius: 20rpx;
+    padding: 32rpx 24rpx
+}
+
+.trip {
+    color: #333
+}
+
+.trip-c2 {
+    font-size: 22rpx;
+    line-height: 1;
+    text-align: center
+}
+
+.trip-c3 {
+    text-align: right
+}
+
+.time {
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 40rpx
+}
+
+.station,.time {
+    letter-spacing: 0
+}
+
+.station {
+    font-size: 28rpx;
+    line-height: 28rpx;
+    margin-top: 12rpx
+}
+
+.seat {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 22rpx;
+    line-height: 22rpx
+}
+
+.seat,.seat-price {
+    letter-spacing: 0;
+    margin-top: 23rpx
+}
+
+.seat-price {
+    color: #333;
+    display: block;
+    font-size: 20rpx;
+    line-height: 28rpx
+}
+
+.seat-price .seat-price-text {
+    font-size: 28rpx
+}
+
+.use-time {
+    color: #666
+}
+
+.h-bar {
+    background: #e5e5e5;
+    height: 1px;
+    margin: 10rpx auto;
+    position: relative;
+    width: 112rpx
+}
+
+.h-bar::after,.h-bar::before {
+    background-color: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    box-sizing: border-box;
+    content: "";
+    height: 12rpx;
+    left: -12rpx;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12rpx
+}
+
+.h-bar::after {
+    left: auto;
+    right: -12rpx
+}
+
+.recommend-item-page {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 16rpx 24rpx 27rpx 18rpx;
+    position: relative
+}
+
+.recommend-item-body-buy-more .normal-station-box .station-tag {
+    background: #edfff8;
+    border-radius: 6rpx;
+    color: #00c777;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    padding: 6rpx 8rpx
+}
+
+.recommend-item-body-buy-more .normal-station-box .station-tag::before {
+    border-color: #73e2b5;
+    border-radius: 12rpx
+}
+
+.one-more-station-box .more-station-box {
+    color: #999;
+    font-size: 24rpx;
+    position: relative;
+    white-space: nowrap
+}
+
+.one-more-station-box .more-station-box .station-name {
+    bottom: -32rpx;
+    position: absolute
+}
+
+.one-more-station-box .normal-station-box {
+    color: #333;
+    position: relative
+}
+
+.one-more-station-box .normal-station-box .station-time {
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 44rpx;
+    padding-bottom: 46rpx
+}
+
+.one-more-station-box .normal-station-box .station-name-box {
+    bottom: 0rpx;
+    left: 0;
+    max-width: 176rpx;
+    position: absolute
+}
+
+.one-more-station-box .normal-station-box .station-name-box.right-box {
+    left: auto
+}
+
+.one-more-station-box .normal-station-box .station-name {
+    color: #333;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    max-width: 144rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.one-more-station-box .normal-station-box .station-tag {
+    margin-left: 8rpx;
+    white-space: nowrap
+}
+
+.one-more-station-box .normal-station-line {
+    min-width: 130rpx;
+    position: relative
+}
+
+.one-more-station-box .normal-station-line .line1 {
+    border-bottom: 2rpx solid #eaebee;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 80%
+}
+
+.normal-station-line2 {
+    border-bottom: 2rpx solid #eaebee;
+    flex: 1;
+    height: 0rpx;
+    margin: 0 22rpx;
+    min-width: 0!important;
+    position: relative
+}
+
+.one-more-station-box .line1::before {
+    left: -9rpx
+}
+
+.one-more-station-box .line1::after {
+    right: -9rpx
+}
+
+.one-more-station-box .more-station-line {
+    border-bottom: 2rpx dashed #eaebee;
+    height: 0rpx;
+    margin: 0 16rpx;
+    min-width: 60rpx;
+    position: relative
+}
+
+.one-more-station-box .more-station-line::before {
+    left: -9rpx
+}
+
+.one-more-station-box .more-station-line::after {
+    right: -9rpx
+}
+
+.one-more-station-box .more-station-line .station-tag {
+    bottom: 17rpx;
+    color: #999;
+    font-size: 20rpx;
+    left: 50%;
+    line-height: 20rpx;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap
+}
+
+.more-station-box.buy-right-more {
+    text-align: right
+}
+
+.buy-right-more .station-time {
+    line-height: 44rpx;
+    padding-bottom: 56rpx
+}
+
+.more-station-box.buy-right-more .station-name {
+    bottom: 6rpx;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    position: absolute;
+    right: 0
+}
+
+.lj-station {
+    color: #ff7864;
+    font-size: 20rpx;
+    height: 24rpx;
+    line-height: 24rpx
+}
+
+.lj-seat.station {
+    padding-bottom: 12rpx
+}
+
+.lj-seat.seat,.lj-seat.seat-price {
+    margin-top: 12rpx!important
+}
+
+.bdp-pop {
+    background: linear-gradient(180deg,#06c584,#71d9bb 49%,#f1f4f9) no-repeat;
+    background-size: 100% 484rpx;
+    line-height: 1;
+    padding-bottom: 60rpx;
+    position: relative
+}
+
+.bdp-pop .pop-head {
+    color: #fff;
+    font-size: 40rpx;
+    font-size: 26rpx;
+    padding: 52rpx 0 28rpx 32rpx
+}
+
+.bdp-pop .pop-head .sub {
+    font-size: 32rpx;
+    font-weight: 700;
+    padding-top: 12rpx
+}
+
+.bdp-pop .pop-head wx-text {
+    color: #fff44a
+}
+
+.bdp-pop .pop-page {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 0 20rpx;
+    padding: 0 20rpx 20rpx;
+    position: relative;
+    z-index: 0
+}
+
+.bdp-pop .pop-body::after {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/bdp/bdp-bg.png") no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    height: 165rpx;
+    position: absolute;
+    right: 0;
+    top: 26rpx;
+    width: 224rpx;
+    z-index: -1
+}
+
+.bdp-pop .pop-body .plan-head {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    padding: 32rpx 4rpx
+}
+
+.bdp-pop .pop-body .plan-head .sub {
+    color: #999;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 30rpx;
+    padding: 16rpx 114rpx 0 0
+}
+
+.bdp-pop .pop-body .pop-plan {
+    background: #fafafa;
+    border-radius: 20rpx;
+    padding-top: 32rpx;
+    position: relative
+}
+
+.bdp-pop .pop-body .pop-plan .plan-tag {
+    background: #00c777;
+    border-radius: 20rpx 0 20rpx 0;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 44rpx;
+    left: 0;
+    line-height: 44rpx;
+    padding: 0 16rpx;
+    position: absolute;
+    top: 0;
+    z-index: 1
+}
+
+.rev-bd-box {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 12rpx
+}
+
+.rev-bd-top-title {
+    padding: 18rpx 14rpx 24rpx
+}
+
+.rev-bd-title {
+    align-items: center;
+    display: flex
+}
+
+.rev-bd-title wx-image {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.rev-bd-desc {
+    color: #999;
+    font-family: PingFangSC-Regular;
+    font-size: 22rpx;
+    padding-top: 8rpx
+}
+
+.rev-bd-main-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    padding: 0 0 0 12rpx
+}
+
+.rev-bd-sub-title {
+    border-radius: 8rpx;
+    color: #ff7864;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx;
+    margin-left: 16rpx;
+    padding: 7rpx 8rpx;
+    text-align: center
+}
+
+.rev-bd-sub-title::before {
+    border-color: hsla(8,100%,70%,.5);
+    border-radius: 16rpx
+}
+
+.rev-bd-btn {
+    display: flex;
+    justify-content: flex-end;
+    width: 145rpx
+}
+
+.rev-bd-btn-text {
+    background: #00c777;
+    border-radius: 30rpx;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin-left: auto;
+    text-align: center;
+    width: 120rpx
+}
+
+.rev-special-style {
+    flex: 1.5!important
+}
+
+.rev-nesting-padding {
+    margin-bottom: 8rpx!important;
+    padding: 32rpx 16rpx!important
+}
+
+.rev-seat-style {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.rev-seat-style,.rev-seat-style2 {
+    height: 30rpx!important;
+    line-height: 30rpx!important;
+    margin-top: 30rpx!important
+}
+
+.rev-seat-style2 {
+    color: #333;
+    font-size: 22rpx;
+    padding-right: 22rpx;
+    text-align: right
+}
+
+.rev-seat-style2 wx-text {
+    color: #151515;
+    font-size: 30rpx
+}
+
+.rev-flex-box-top {
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-top: 30rpx;
+    padding-top: 0
+}
+
+.new-rev-bd-box {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 6rpx 0 0 6rpx
+}
+
+.new-rev-bd-top-title {
+    background: linear-gradient(270deg,rgba(235,251,245,0),#f2fffa);
+    border-radius: 20rpx 0 20rpx 0;
+    padding: 20rpx 16rpx
+}
+
+.new-rev-bd-main-title wx-view:first-child {
+    color: #00c777;
+    margin-right: 12rpx
+}
+
+.new-rev-bd-main-title {
+    color: #333;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 600;
+    line-height: 1
+}
+
+.new-nesting-panel {
+    border-radius: 20rpx;
+    padding: 24rpx
+}
+
+.new-time {
+    font-size: 32rpx!important;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 32rpx!important;
+    position: relative
+}
+
+.cross-day {
+    border-radius: 8rpx;
+    font-size: 20rpx;
+    font-weight: 400;
+    line-height: 20rpx;
+    padding: 2rpx 6rpx;
+    position: absolute;
+    right: -32rpx;
+    top: -10rpx
+}
+
+.new-station {
+    font-size: 22rpx;
+    letter-spacing: 0;
+    line-height: 22rpx;
+    margin-top: 12rpx
+}
+
+.new-center-style {
+    align-items: center;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 20rpx;
+    font-weight: 400;
+    line-height: 20rpx
+}
+
+.new-center-style wx-image {
+    height: 6rpx;
+    margin: 8rpx 0;
+    width: 176rpx
+}
+
+.new-price {
+    color: #333;
+    font-size: 20rpx;
+    font-weight: 400
+}
+
+.new-price wx-text {
+    font-size: 28rpx
+}
+
+.center-box {
+    margin-bottom: 24rpx
+}
+
+.new-lj-seat {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx
+}
+
+.new-bottom-box {
+    justify-content: space-between;
+    margin-top: 24rpx;
+    padding: 0rpx
+}
+
+.new-rev-right {
+    align-items: center;
+    background: #f3fffa;
+    background-image: linear-gradient(270deg,#06c584,#0ad471);
+    border-radius: 60rpx;
+    color: #fff;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 60rpx;
+    justify-content: center;
+    text-align: center;
+    width: 120rpx
+}
+
+.new-rev-right,.one-more-station-box .new-rev-right {
+    margin-left: 40rpx
+}
+
+.plan-tips {
+    border-top: 1rpx solid #f0f0f0;
+    color: #999;
+    font-size: 20rpx;
+    padding-top: 24rpx
+}
+
+.plan-tips .tip {
+    color: #ff7864
+}
+
+.new-right-red.thin-border-all::before {
+    border: 1rpx solid #ff7446!important;
+    border-radius: 60rpx!important
+}
+
+.new-station-name {
+    font-size: 22rpx!important;
+    line-height: 22rpx!important
+}
+
+.normal-station-line .line2 {
+    border-bottom: 2rpx solid #eaebee;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 80%
+}
+
+.one-more-station-box .new-more-station-line {
+    border-bottom: 2rpx dashed #eaebee;
+    height: 0rpx;
+    margin: 0 16rpx;
+    min-width: 60rpx;
+    position: relative
+}
+
+.one-more-station-box .new-more-station-line .station-tag {
+    bottom: 17rpx;
+    color: #999;
+    font-size: 20rpx;
+    left: 50%;
+    line-height: 20rpx;
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap
+}
+
+.new-right-red {
+    background: #fff2ee;
+    border-radius: 30rpx;
+    color: #ff7446
+}
+
+.new-bd-desc {
+    color: #999;
+    font-size: 20rpx;
+    line-height: 1;
+    padding-top: 12rpx
+}
+
+.nh-bar::after,.nh-bar::before {
+    background-color: #fff!important;
+    border: 1px solid #e5e5e5!important
+}
+
+.new-arrow-box {
+    margin: 0rpx auto
+}
+
+.new-arrow-box wx-image {
+    height: 10rpx;
+    vertical-align: middle;
+    width: 178rpx
+}
+
+.new-nesting-panel-gaiban .new-rev-right {
+    background: linear-gradient(270deg,#06c584,#0ad471);
+    border-radius: 30rpx;
+    height: 50rpx;
+    margin-left: 16rpx
+}
+
+.new-nesting-panel-gaiban.recommend-item-body-buy-more .one-more-station-box {
+    margin-bottom: 24rpx
+}
+
+.new-nesting-panel-gaiban.recommend-item-body-buy-more .seat-price {
+    margin-top: 0rpx
+}

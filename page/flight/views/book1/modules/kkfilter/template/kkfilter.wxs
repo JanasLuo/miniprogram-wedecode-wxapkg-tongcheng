@@ -1,0 +1,6 @@
+module.exports = ({
+  showKKNewFilterLabel: (function(e) {
+    var f = "";
+    return (e && e.fis && e.fis.length && e.fis[(0)].fd && (f = e.fis[(0)].fd), f)
+  }),
+});

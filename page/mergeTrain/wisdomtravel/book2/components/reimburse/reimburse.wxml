@@ -1,0 +1,7 @@
+<view class="reimburse-container">
+    <view class="reimburse-title">
+        <text></text>如何申请发票?</view>
+    <view>答：支付后可在订单详情申请报销凭证。电子行程单可在起飞后180天内申请，电子发票可在起飞后2年内申请。</view>
+    <view class="circle-bg"></view>
+    <view class="question-mark">?</view>
+</view>

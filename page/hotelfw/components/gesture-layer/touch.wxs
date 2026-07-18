@@ -1,0 +1,101 @@
+module.exports = (function() {
+  function t(t, e) {
+    d.clientX = u(t).clientX, d.clientY = u(t).clientY, l(t, "enableGesture") && (d.clientX <= +l(t, "safeLeft") || d.clientY >= +l(t, "safeBottom") || (d.hasScroll = d.deltaX = d.deltaY = d.transX = d.transY = 0, d.screenWidth = +l(t, "screenWidth"), d.screenHeight = +l(t, "screenHeight"), d.startTime = getDate().getTime(), d.start = 1, d.gestureDirection = l(t, "gestureDirection"), d.layerDom = e.selectComponent(".layer--body"), d.maskDom = e.selectComponent(".layer--mask"), d.enableMask = l(t, "enableMask")))
+  };
+
+  function e(t) {
+    if (d.start && d.layerDom) {
+      var e = u(t).clientX;
+      var n = u(t).clientY;
+      if (d.swiper) return (d.clientX = e, void((d.clientY = n)));;
+      if (d.hasScroll && !d.direction) return (d.start = 0, void(i()));;
+      d.deltaX = e - d.clientX, d.deltaY = n - d.clientY, d.clientX = e, d.clientY = n, r(d.deltaX, d.deltaY), ("vertical" !== d.gestureDirection || 1 !== d.direction) && (0 === d.direction ? d.transY = Math.max(d.transY + d.deltaY, 0) : (d.transX = Math.max(d.transX + d.deltaX, 0), d.swiperChange && 0 === d.transX && (d.swiper = 1, d.swiperChange = 0)), d.transY > d.screenHeight / 4 || d.transX > d.screenWidth / 3 ? d.needClose = 1 : d.needClose = 0, s("update", 0))
+    }
+  };
+
+  function n(t, e) {
+    if (d.start) {
+      var n = getDate().getTime() - d.startTime < 150;
+      var r = d.transX > 50 || d.transY > 50;
+      var i = "animateOpen";
+      var a = null;
+      if (d.needClose || n && r) {
+        var o = 150;
+        s("finish", o), i = "closeLayer", a = ({
+          duration: o,
+          reason: "panClose",
+        })
+      } else s("reset", 100);
+      e.callMethod(i, a)
+    };
+    d = ({})
+  };
+
+  function r(t, e) {
+    null == d.direction && (d.direction = Math.abs(e) > Math.abs(t) ? 0 : 1)
+  };
+
+  function i() {
+    d.transX = d.transY = 0, s("update", 0)
+  };
+
+  function a(t, e) {
+    d.hasScroll = 1, e.callMethod("_wxsScroll", t.detail)
+  };
+
+  function s(t, e) {
+    if (d.layerDom) {
+      var n = ({});
+      var r = ({});
+      if ("reset" === t && (r = n = ({
+          "transition-duration": e + "ms",
+        })), "update" === t && (n = ({
+          transform: "translate3d(" + d.transX + "px, " + d.transY + "px, 0)",
+          "transition-duration": e + "ms",
+          "transition-timing-function": "none",
+        })), "finish" === t) {
+        var i = 0 === d.direction ? "0px, 100%, 0px" : "100%, 0px, 0px";
+        n = ({
+          transform: "translate3d(" + i + ")",
+          "transition-duration": e + "ms",
+          "transition-timing-function": "cubic-bezier(0, 0.75, 0.8, 1)",
+        }), r = ({
+          "transition-duration": e + "ms",
+          "background-color": "rgba(0,0,0,0)",
+        })
+      };
+      d.layerDom.setStyle(n), d.enableMask && d.maskDom && d.maskDom.setStyle(r)
+    }
+  };
+
+  function o(t) {
+    d.swiper = 1, d.swiperStartX = u(t).clientX, d.swiperStartY = u(t).clientY
+  };
+
+  function c(t) {
+    if (e(t), 0 === d.swiper) return (!1);;
+    var n = u(t).clientX - d.swiperStartX;
+    var a = u(t).clientY - d.swiperStartY;
+    if (r(n, a), 0 === d.direction) return (d.swiper = 0, i(), !1);;
+    var s = +l(t, "swiperIndex");
+    return (0 === s && n > 0 ? (d.swiper = 0, d.swiperChange = 1, i(), !1) : void(0))
+  };
+
+  function l(t, e) {
+    return (t.currentTarget.dataset[((nt_0 = (e), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+  };
+
+  function u(t) {
+    return (t.touches[(0)])
+  };
+  var d = ({});
+  return (({
+    touchstart: t,
+    touchmove: e,
+    touchend: n,
+    touchcancel: n,
+    onScrollResponse: a,
+    swiperItemTouchStart: o,
+    shouldSwiperResponse: c,
+  }))
+}());

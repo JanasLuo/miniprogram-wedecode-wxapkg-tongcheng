@@ -1,0 +1,7 @@
+<template name="loadding">
+    <view class="loading-box" hidden="{{!loadingShow}}" style="position: fixed;width: 100%;height: 100%;top: 0;z-index:999">
+        <view class="showloading" style="position: absolute;left: 50%;top: 50%;transform: translate(-50%,-50%)">
+            <image src="https://file.40017.cn/touchweixinqq/wxapp/act/loading1.gif" style="width: 200rpx;height: 200rpx"></image>
+        </view>
+    </view>
+</template>

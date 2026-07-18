@@ -1,0 +1,4 @@
+<view bindtap="goShoppingCart" class="list-shop-car {{scrolling?'list-shop-car--scrolling':''}}" id="list-shop-car">
+    <view class="list-shop-car-toast" hidden="{{!showCartToast}}"></view>
+    <view class="list-shop-car-num" hidden="{{!shopCartNum||scrolling}}">{{shopCartNum}}</view>
+</view>

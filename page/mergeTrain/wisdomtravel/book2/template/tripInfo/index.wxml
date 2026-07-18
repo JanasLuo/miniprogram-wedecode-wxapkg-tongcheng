@@ -1,0 +1,26 @@
+<template name="tripInfo">
+    <view class="tripinfo-wrap">
+        <view class="tripinfo-header">
+            <view class="tripinfo-badge-ai">{{segments[0].trafficNo}} 全程约 {{date.intMToHM(date.timeDiff(segments[0].fromDateTime,segments[segments.length-1].toDateTime),'ch')}}</view>
+            <view catchtap="openTripDetails" class="tripinfo-detail">
+                <text>详情</text>
+                <hxIcon class="hx-caret-down" name="caret-down" newStyle="{{true}}"></hxIcon>
+            </view>
+        </view>
+        <view class="tripinfo-list">
+            <view class="tripinfo-item" wx:for="{{segments}}" wx:key="index">
+                <view class="tripinfo-dotline">
+                    <view class="tripinfo-dot"></view>
+                    <view class="tripinfo-line" wx:if="{{index!=segments.length-1}}"></view>
+                </view>
+                <view catchtap="checkSleeperInfo" class="tripinfo-info" data-info="{{item}}">
+                    <text class="tripinfo-section">{{item.fromStation}}站-{{item.toStation}}站</text>
+                    <text class="tripinfo-seat">{{item.seating.seatName}}<text class="colr tripinfo-grab-tag" wx:if="{{item.isGrabSegment}}">(抢票)</text>¥{{item.seating.price}}{{item.seating.flag==2||item.seating.flag==3?'（多买'+item.seating.diffSequence+'站）':''}}</text>
+                    <hxIcon class="tripinfo-information-line" name="information-line" newStyle="{{true}}" wx:if="{{item.woArr&&item.woArr.length>0}}"></hxIcon>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

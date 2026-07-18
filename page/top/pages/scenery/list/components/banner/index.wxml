@@ -1,0 +1,10 @@
+<eventTrack selector=".list-page >>> .{{itemClass}}" trackData="100628" wx:if="{{currentBanner.length}}">
+    <view class="banner-box">
+        <image class="banner-img" src="{{currentBanner[0].imageUrl}}" wx:if="{{currentBanner.length==1}}"></image>
+        <swiper autoplay="{{true}}" circular="{{true}}" class="swiper-box" indicatorColor="#fff" indicatorDots="{{true}}" interval="3000" wx:else>
+            <swiper-item wx:for="{{currentBanner}}" wx:key="index">
+                <image bind:tap="jumpHandler" class="banner-img {{itemClass}}" data-track="{{({_key:index,id:item.id,name:item.name})}}" data-url="{{item.linkUrl}}" mark:trackId="100629" src="{{item.imageUrl}}"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+</eventTrack>

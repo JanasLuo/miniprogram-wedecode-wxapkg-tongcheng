@@ -1,0 +1,56 @@
+<view class="train-wrap" wx:if="{{s.seating.flag==3||s.seating.flag==2}}">
+    <view class="segment-d">
+        <view class="place1 left" wx:if="{{s.seating.flag==3}}">
+            <view class="time more-time">{{s.seating.departureStartTime}}</view>
+            <view class="port more-port">{{s.seating.maxToStation}}站</view>
+        </view>
+        <view class="buy-more-wrap" wx:if="{{s.seating.flag==3}}">
+            <view class="center-dash-line"></view>
+            <view class="buy-more-text">多买{{s.seating.diffSequence}}站</view>
+        </view>
+        <template is="TIME_PORT_2" data="{{time:fs[si].fromTime,at:fs[si].fromDateTime,trainPlace:fs[si].fromStation,day1:day1,type:s.seating.flag==2?1:2}}" wx:if="{{trainMore==2}}"></template>
+        <template is="TIME_PORT_2" data="{{time:fs[0].fromTime,trainPlace:fs[0].fromStation,at:fs[0].fromDateTime,day1:day1,type:1}}" wx:else></template>
+        <view class="line-wrap2" wx:if="{{trainMore==2}}">
+            <view class="taketime2 line-top">耗时{{date.intMToHM(s.runTimeSpan,'ch')}}</view>
+            <view class="trainNo2 line-bottom flex-box v-flex-center">
+                <view>{{s.trafficNo}}</view>
+                <view bindtap="showpullInByIdCard" class="id-card2 {{showpullInByIdCardFlag?'active':''}}" data-source="{{fromSource}}"></view>
+            </view>
+        </view>
+        <view class="line-wrap2" wx:else>
+            <view class="stop">
+                <view catchtap="trainStopClick" class="stop-city">{{fs[1].fromStation}}站 换座</view>
+                <view class="taketime2">{{fs[0].toTime}} 换座</view>
+                <view class="trainNo2 flex-box v-flex-center">
+                    <view bindtap="showpullInByIdCard" data-source="{{fromSource}}">{{s.trafficNo}}</view>
+                    <view bindtap="showpullInByIdCard" class="id-card2 {{showpullInByIdCardFlag?'active':''}}" data-source="{{fromSource}}"></view>
+                </view>
+            </view>
+        </view>
+        <template is="TIME_PORT_2" data="{{time:fs[si].toTime,at:fs[si].toDateTime,trainPlace:fs[si].toStation,day1:day1,type:2}}" wx:if="{{trainMore==2}}"></template>
+        <template is="TIME_PORT_2" data="{{time:fs[1].toTime,at:fs[1].toDateTime,trainPlace:fs[1].toStation,day1:day1,type:2}}" wx:else></template>
+        <view class="buy-more-wrap" wx:if="{{s.seating.flag==2}}">
+            <view class="center-dash-line"></view>
+            <view class="buy-more-text">多买{{s.seating.diffSequence}}站</view>
+        </view>
+        <view class="place1 right" wx:if="{{s.seating.flag==2}}">
+            <view class="time more-time">{{s.seating.arrivalEndTime}}</view>
+            <view class="port more-port">{{s.seating.maxToStation}}站</view>
+        </view>
+    </view>
+    <view class="bottom-text {{s.seating.flag==2?'back':'front'}}" wx:if="{{trainMore==2}}">{{s.seating.flag==2?'往后':'往前'}}多买{{s.seating.diffSequence}}站<text wx:if="{{s.seating.flag==3}}">可在「{{s.fromStation}}站」上车</text>
+        <text wx:if="{{s.seating.flag==2}}">可在「{{s.toStation}}站」下车</text>
+    </view>
+    <view class="bottom-text {{s.seating.flag==2?'back':'front'}}" wx:else>当前行程分两段 需在「{{fs[1].fromStation}}站」换座; 第{{si+1}}程{{s.seating.flag==2?'往后':'往前'}}多买{{s.seating.diffSequence}}站<text wx:if="{{s.seating.flag==3}}">可在「{{s.fromStation}}站」上车</text>
+        <text wx:if="{{s.seating.flag==2}}">可在「{{s.toStation}}站」下车</text>
+    </view>
+</view>
+<template name="TIME_PORT_2">
+    <view class="place1 {{type==1?'left':'right'}}">
+        <view class="time">{{time}}</view>
+        <view class="port">{{trainPlace}}站</view>
+        <view class="cross-day" wx:if="{{date.showAddDay(day1,at)}}">{{date.getMD(at)}} {{date.getWeek(at)}}</view>
+    </view>
+</template>
+
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

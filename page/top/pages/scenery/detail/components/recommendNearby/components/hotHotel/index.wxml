@@ -1,0 +1,19 @@
+<import src="./header.wxml"></import>
+<import src="./hotelItem"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/richHotelComment/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/tagList/index.wxml"></import>
+<view bindtap="goHotelDetail" class="hotelPackage">
+    <view class="imageBox">
+        <mpImage myClass="hotelImage" src="{{hotel.image}}"></mpImage>
+    </view>
+    <view class="hotelContent relative">
+        <view class="absolute bottom-amount right-0">
+            <amount bind:setAmountRect="setAmountRect" isHidden="{{scenery.isHidden}}" linePrice="{{linePrice}}" point="{{hotel.price}}" texts="{{hotel.showTagList}}"></amount>
+        </view>
+        <template is="title" data="{{scenery:scenery,titleTags:titleTags}}"></template>
+        <template is="comment" data="{{scenery:scenery,notQuote:true}}" wx:if="{{showComment}}"></template>
+        <template is="moreTag" data="{{scenery:scenery,amountRects:amountRects,positionRelationship:positionRelationship,moreTags:moreTags}}" wx:if="{{moreTags.length>0}}"></template>
+        <template is="location" data="{{scenery:scenery,amountRects:amountRects,positionRelationship:positionRelationship}}" wx:if="{{scenery.locationList&&scenery.locationList.length>0}}"></template>
+        <view class="h-23" wx:if="{{hotel.showTagList&&hotel.showTagList.length}}"></view>
+    </view>
+</view>

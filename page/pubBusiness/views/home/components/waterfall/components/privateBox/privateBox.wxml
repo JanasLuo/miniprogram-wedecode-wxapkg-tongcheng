@@ -1,0 +1,6 @@
+<private bind:getInfo="getInfo" position="homeFeed" privateStrategy="{{privateStrategy}}" trackExtendFields="{{({rank:info.rank,fromtype:'销售'})}}" viewTrack="{{false}}">
+    <image class="private-img" mode="widthFix" src="https://pic5.40017.cn/i/ori/1JSmrN8yUxi_500x_02.png" wx:if="{{!joined}}"></image>
+</private>
+<private bind:getInfo="getInfoWeal" popupStyleType="weal" position="homeFeedWeal" privateStrategy="{{privateStrategy}}" trackExtendFields="{{({rank:info.rank,fromtype:'福利官'})}}" viewTrack="{{false}}" wx:if="{{joined}}">
+    <image class="private-img" mode="widthFix" src="https://pic5.40017.cn/i/ori/1MwmAk3njrO_500x_02.png"></image>
+</private>

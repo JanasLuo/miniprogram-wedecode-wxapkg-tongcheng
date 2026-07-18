@@ -1,0 +1,9 @@
+<template name="earlyBookTip">
+    <eventTrack trackData="{{[100498]}}">
+        <view bindtap="showEarlyBookTip" class="early-book-tip" mark:trackId="100499">
+            <view class="early-book-tip-left">当前使用{{payType==1?'先订后付权益':'立即支付方式'}}</view>
+            <view class="early-book-tip-right">更换支付方式<image class="early-book-tip-right-icon" src="	https://file.40017.cn/img140017cnproduct/mpwl/order/right-arrow.png"></image>
+            </view>
+        </view>
+    </eventTrack>
+</template>

@@ -1,0 +1,12 @@
+<view class="placeHolder {{listUIAB?'uiv1':''}}" style="{{totalTopHeight?'top:'+totalTopHeight+'px;':''}}">
+    <view class="flex-box v-flex-center" style="height: 108rpx">
+        <view class="t-item" style="margin-left: 40rpx"></view>
+        <view class="t-item"></view>
+        <view class="t-item"></view>
+        <view class="t-item"></view>
+        <view class="t-item"></view>
+        <view class="t-item"></view>
+        <view class="flex1"></view>
+        <view class="t-item1"></view>
+    </view>
+</view>

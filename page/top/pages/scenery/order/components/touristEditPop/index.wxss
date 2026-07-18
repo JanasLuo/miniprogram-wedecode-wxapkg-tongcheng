@@ -1,0 +1,68 @@
+@import "../../../../../page/top/styles/safeArea.wxss";
+
+.touristPopContainer {
+    background: #fff;
+    border-top-left-radius: 30rpx;
+    border-top-right-radius: 30rpx;
+    display: flex;
+    flex-direction: column;
+    height: 80vh
+}
+
+.touristEditTitle {
+    align-items: center;
+    border-bottom: 1rpx solid #e4e4e4;
+    box-sizing: border-box;
+    display: flex;
+    height: 108rpx;
+    justify-content: space-between;
+    padding: 32rpx 40rpx 26rpx 38rpx
+}
+
+.titleText {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500
+}
+
+.closeIcon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.EditScroll {
+    background: #fff;
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 38rpx;
+    position: relative;
+    width: 100%
+}
+
+.EditScroll,.userTip {
+    box-sizing: border-box
+}
+
+.userTip {
+    border-top: 1rpx solid #f0f0f0;
+    color: #666;
+    font-size: 24rpx;
+    padding-top: 18rpx
+}
+
+.submitBtn {
+    box-sizing: border-box;
+    padding: 20rpx 36rpx 0rpx
+}
+
+.submitBtn .text {
+    align-items: center;
+    background: linear-gradient(90deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 90rpx;
+    color: #fff;
+    display: flex;
+    font-size: 32rpx;
+    height: 80rpx;
+    justify-content: center;
+    width: 100%
+}

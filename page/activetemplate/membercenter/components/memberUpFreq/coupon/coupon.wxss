@@ -1,0 +1,129 @@
+.omission1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.coupon {
+    background: linear-gradient(270deg,#ff939a 8%,#ff7d79 91%);
+    border: 0rpx solid #fff;
+    border-top-width: 2rpx;
+    box-sizing: border-box;
+    height: 210rpx;
+    padding: 26rpx 10rpx 0 20rpx;
+    position: relative
+}
+
+.coupon .title {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    font-size: 30rpx;
+    margin-bottom: 25rpx;
+    margin-left: 15rpx
+}
+
+.coupon .title wx-image {
+    height: 30rpx;
+    margin-right: 10rpx;
+    width: 24rpx
+}
+
+.coupon .ul {
+    display: flex;
+    overflow-x: scroll
+}
+
+.coupon .ul.no2 {
+    justify-content: space-around;
+    overflow-x: hidden
+}
+
+.coupon .li {
+    border-radius: 12rpx;
+    height: 100rpx;
+    margin-right: 4rpx;
+    overflow: hidden;
+    width: 290rpx
+}
+
+.coupon .li,.coupon .li .l {
+    box-sizing: border-box;
+    display: flex;
+    flex-shrink: 0
+}
+
+.coupon .li .l {
+    align-items: center;
+    background: url(http://pic5.40017.cn/i/ori/1JS87h0DdCM.png) no-repeat 0 0/100% 100%;
+    color: #999;
+    flex-direction: column;
+    font-size: 20rpx;
+    justify-content: center;
+    width: 156rpx
+}
+
+.coupon .li .l .num {
+    color: #ff5346;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.coupon .li .l .num wx-span {
+    font-size: 36rpx
+}
+
+.coupon .li .l .sub {
+    align-items: center;
+    display: flex;
+    padding-left: 4rpx
+}
+
+.coupon .li .l wx-image {
+    flex-shrink: 0;
+    height: 18rpx;
+    margin: 2rpx 10rpx 0 4rpx;
+    width: 18rpx
+}
+
+.coupon .li .r {
+    background: #fff;
+    color: #000;
+    flex: 1;
+    flex-direction: column;
+    font-size: 22rpx
+}
+
+.coupon .li .r,.coupon .li .r .btn {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.coupon .li .r .btn {
+    box-sizing: border-box;
+    color: #ff5346;
+    font-size: 18rpx;
+    height: 35rpx;
+    margin-right: 1rpx;
+    margin-top: 5rpx;
+    padding: 0 15rpx
+}
+
+.coupon .li .r .btn::after {
+    border: 2rpx solid #ff5346;
+    border-radius: 80rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}

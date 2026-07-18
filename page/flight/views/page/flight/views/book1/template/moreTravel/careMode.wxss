@@ -1,0 +1,7 @@
+.care-mode .more_flight_title {
+    font-size: 32rpx
+}
+
+.care-mode .kk-filter-item {
+    font-size: 28rpx
+}

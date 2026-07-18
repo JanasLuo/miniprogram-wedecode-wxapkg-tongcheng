@@ -1,0 +1,48 @@
+<import src="../train_bus_tpl.wxml"></import>
+<block wx:if="{{util.judgeTrainModule(active,trainActive,'train-operation')&&trainOperationList.length>0}}">
+    <view style="margin-top: -20rpx"></view>
+    <template is="projectopert" data="{{operationList:trainOperationList,train12306Status:train12306Status,operationJump:'operationJump',active:active,trainActive:trainActive,cancelJump:'cancelJump',successJump:'successJump'}}"></template>
+</block>
+<block wx:if="{{util.judgeTrainModule(active,trainActive,'metro-operation')&&metroOperationList.length>0}}">
+    <view style="margin-top: -20rpx"></view>
+    <template is="projectopert" data="{{operationList:metroOperationList,operationJump:'operationJump',active:active,trainActive:trainActive,cancelJump:'cancelJump',successJump:'successJump'}}"></template>
+</block>
+<block wx:if="{{active==1&&airOperationList[flightActive].length>0&&fTabsActive==flightTabIndex}}">
+    <view style="margin-top: -20rpx"></view>
+    <template is="projectopert" data="{{operationList:airOperationList[flightActive],operationJump:'operationJump',active:active,flightActive:flightActive,cancelJump:'cancelJump',successJump:'successJump'}}"></template>
+</block>
+<block wx:elif="{{active==2&&busOperationList.length>0}}">
+    <view style="margin-top: -20rpx"></view>
+    <template is="projectopert" data="{{operationList:busOperationList,operationJump:'operationJump',active:active,busActive:busActive,cancelJump:'cancelJump',successJump:'successJump'}}"></template>
+</block>
+<block wx:elif="{{0&&active==3&&hotelOperationList[hotelActive]&&hotelOperationList[hotelActive].init}}">
+    <view style="margin-top: -20rpx"></view>
+    <view class="hotel-jingd flex hotel_jingd_5">
+        <view class="flex" wx:for="{{5}}" wx:key="index">
+            <view class="hotel_jingd_icon opera_temp"></view>
+            <view class="hotel_jingd_txt opera_temp opera_temp_txt"></view>
+        </view>
+    </view>
+</block>
+<block wx:elif="{{active==3&&util.getHotelOperationList(hotelOperationList,hotelActive,hasZhotelFeeds).length>0}}">
+    <view class="hotel_operations_view" style="margin-top: -20rpx"></view>
+    <view class="hotel-jingd flex hotel_jingd_5 hotel_operations_view">
+        <view bindtap="operationJump" class="flex" data-index="{{index}}" data-jumpinfo="{{item}}" data-optype="operate" wx:for="{{util.getHotelOperationList(hotelOperationList,hotelActive,hasZhotelFeeds)}}" wx:key="index">
+            <image class="hotel_jingd_icon" src="{{item.OperLogo}}"></image>
+            <template is="minsu_message_num" data="{{minsuMessage:minsuMessage}}" wx:if="{{minsuMessage&&minsuMessage.iconId==item.Id&&minsuMessage.num}}"></template>
+            <image class="icon_custom" mode="aspectFit" src="{{item.SubScriptUrl}}" wx:elif="{{item.Subscript==4}}"></image>
+            <view class="{{item.Subscript==1?'red_dot':''}} {{item.Subscript==2?'red_hot':''}} {{item.Subscript==3?'red_NEW':''}}" wx:elif="{{item.Subscript!=0}}"></view>
+            <view class="hotel_jingd_txt ellipsis">
+                <text overflow="ellipsis">{{item.OperTitle}}</text>
+            </view>
+        </view>
+    </view>
+</block>
+<template is="projectopert" data="{{operationList:carOperationList[trainMulActive],operationJump:'operationJump',canNavApp:canNavApp,cancelJump:'cancelJump',successJump:'successJump'}}" wx:if="{{util.judgeTrainModule(active,trainActive,'usecar-operation')&&carOperationList[trainMulActive]&&carOperationList[trainMulActive].length>0}}"></template>
+<template is="projectopert" data="{{operationList:carOperationList[_usecarActive],operationJump:'operationJump',canNavApp:canNavApp,cancelJump:'cancelJump',successJump:'successJump'}}" wx:if="{{active==33&&carOperationList[_usecarActive]&&carOperationList[_usecarActive].length>0}}"></template>
+<block wx:if="{{active==1&&(fTabsActive==carTabIndex||fTabsActive==rentalCarIndex||fTabsActive==rentalCarNewIndex||fTabsActive==taxiIndex)&&carOperationList[_fusecarActive]&&carOperationList[_fusecarActive].length>0}}">
+    <view style="margin-top: -20rpx"></view>
+    <template is="projectopert" data="{{operationList:carOperationList[_fusecarActive],operationJump:'operationJump',canNavApp:canNavApp,cancelJump:'cancelJump',successJump:'successJump'}}"></template>
+</block>
+
+<wxs module="util" src="../index.wxs"/>

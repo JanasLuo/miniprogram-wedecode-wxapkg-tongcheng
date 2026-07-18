@@ -1,0 +1,326 @@
+.daytripBox {
+    background: #fff;
+    border: 1rpx solid #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    margin: 15rpx;
+    padding-bottom: 26rpx
+}
+
+.daytripBox .top {
+    justify-content: space-between;
+    padding: 20rpx 28rpx 22rpx
+}
+
+.daytripBox .top,.daytripBox .top .title {
+    align-items: baseline;
+    display: flex
+}
+
+.daytripBox .top .title .img {
+    height: 38rpx;
+    width: 231rpx
+}
+
+.daytripBox .top .stit {
+    bottom: 7rpx;
+    color: #666;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-left: 8rpx;
+    position: relative
+}
+
+.daytripBox .top .icon-hint {
+    bottom: 3rpx;
+    height: 24rpx;
+    padding: 0 8rpx;
+    position: relative;
+    width: 24rpx
+}
+
+.daytripBox .list {
+    box-sizing: border-box;
+    height: 246rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.daytripBox .list .item {
+    background: #fff;
+    border: 2rpx solid #ebd6cd;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: inline-block;
+    height: 246rpx;
+    margin-right: 10rpx;
+    padding: 30rpx;
+    position: relative;
+    vertical-align: middle;
+    width: 537rpx
+}
+
+.daytripBox .list .item:first-child {
+    margin-left: 26rpx
+}
+
+.daytripBox .list .item:last-child {
+    margin-right: 26rpx
+}
+
+.daytripBox .list.width100 {
+    padding: 0 26rpx
+}
+
+.daytripBox .list .item.width100 {
+    width: 100%
+}
+
+.daytripBox .list.width100 .item {
+    margin-left: 0;
+    margin-right: 0
+}
+
+.daytripBox .list .item.on {
+    background: linear-gradient(0deg,#fff,#fff),linear-gradient(185deg,#fff8e8 4%,#fff 15%);
+    border: 2rpx solid #00bf50
+}
+
+.daytripBox .list .item .titleBox {
+    display: flex
+}
+
+.daytripBox .list .item .title {
+    display: flex;
+    overflow: hidden
+}
+
+.daytripBox .list .item .title .title-type,.daytripBox .list .item .title .txt {
+    color: #111;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 36rpx
+}
+
+.daytripBox .list .item .title .txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.daytripBox .list .item .title .title-type {
+    flex: none
+}
+
+.daytripBox .list .item .title .icon {
+    display: inline-block;
+    flex: none;
+    height: 32rpx;
+    margin-right: 8rpx;
+    vertical-align: middle;
+    width: 32rpx
+}
+
+.daytripBox .list .item .scoreDesc {
+    color: #111;
+    display: flex;
+    font-size: 24rpx;
+    margin-top: 11rpx
+}
+
+.daytripBox .list .item .scoreDesc .desc {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.daytripBox .list .item .btn {
+    flex-shrink: 0;
+    font-size: 24rpx
+}
+
+.daytripBox .list .item .btn::after {
+    content: "";
+    display: inline-block;
+    height: 19rpx;
+    margin-left: 2rpx;
+    width: 19rpx
+}
+
+.daytripBox .list .item .changeBtn {
+    color: #805ae9;
+    margin-left: 12rpx
+}
+
+.daytripBox .list .item .changeBtn.disable {
+    opacity: .3
+}
+
+.daytripBox .list .item .changeBtn::after {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2024/0904/right_arrow_purple.png) 50%/100% 100% no-repeat
+}
+
+.daytripBox .list .item .infoBtn {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 26rpx;
+    margin-left: 2rpx
+}
+
+.daytripBox .list .item .infoBtn::after {
+    background: url(https://file.40017.cn/img140017cnproduct/cn/s/2024/0904/right_arrow@1x.png) 50%/100% 100% no-repeat
+}
+
+.daytripBox .list .item .orderLabel {
+    align-items: baseline;
+    display: flex;
+    margin-top: 13rpx
+}
+
+.daytripBox .list .item .orderLabel .labelItem {
+    color: #111;
+    font-size: 22rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-right: 8rpx;
+    overflow: hidden;
+    padding: 0 8rpx;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.daytripBox .list .item .orderLabel .labelItem:after {
+    border: 1px solid #e4e4e4;
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: left top;
+    width: 200%
+}
+
+.daytripBox .operateLabel {
+    align-items: baseline;
+    color: #111;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 24rpx;
+    height: 30rpx;
+    margin-top: 11rpx;
+    overflow: hidden
+}
+
+.daytripBox .operateLabel .labelItem {
+    margin-left: 10rpx
+}
+
+.daytripBox .operateLabel .labelItem:before {
+    border-left: 2rpx solid #d8d8d8;
+    content: "";
+    display: inline-block;
+    height: 20rpx;
+    margin-right: 10rpx;
+    vertical-align: initial;
+    width: 0
+}
+
+.daytripBox .operateLabel .labelItem:first-child {
+    margin-left: 0
+}
+
+.daytripBox .operateLabel .labelItem:first-child:before {
+    display: none
+}
+
+.daytripBox .list .item .bottom {
+    align-items: flex-end;
+    bottom: 28rpx;
+    display: flex;
+    left: 30rpx;
+    position: absolute;
+    right: 30rpx
+}
+
+.daytripBox .list .item .bottom .price {
+    align-items: flex-end;
+    color: #ff512e;
+    display: flex;
+    line-height: 24rpx
+}
+
+.daytripBox .price .price-desc {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 36rpx
+}
+
+.daytripBox .list .item .bottom .price .yuan {
+    bottom: 4rpx;
+    font-size: 22rpx;
+    font-weight: 500;
+    line-height: 24rpx;
+    margin-right: -2rpx;
+    position: relative
+}
+
+.daytripBox .list .item .bottom .price .num {
+    font-size: 42rpx;
+    font-weight: 500;
+    line-height: 44rpx
+}
+
+.daytripBox .list .item .bottom .hasCoupon {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx;
+    bottom: 9rpx;
+    color: #ff421c;
+    display: flex;
+    font-size: 0;
+    height: 30rpx;
+    justify-content: center;
+    line-height: 30rpx;
+    margin-left: 8rpx;
+    padding: 3rpx 8rpx;
+    position: relative
+}
+
+.daytripBox .list .item .bottom .hasCoupon .txt {
+    color: #ff421c;
+    font-size: 20rpx;
+    line-height: 22rpx
+}
+
+.daytripBox .list .item .bottom .hasCoupon.bottomStyle {
+    bottom: 7rpx
+}
+
+.daytripBox .list .item .bottom .check {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/order/icon_circle_select_no.png) 50%/36rpx 36rpx no-repeat;
+    bottom: 0;
+    height: 36rpx;
+    position: absolute;
+    right: 0;
+    width: 36rpx
+}
+
+.daytripBox .list .item .bottom .check.on {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/order/icon_circle_select.png) 50%/36rpx 36rpx no-repeat
+}
+
+.daytripBox .swiperBox {
+    height: 30rpx;
+    width: 150rpx
+}
+
+.daytripBox .swiperBox .swiperItem {
+    color: #3d3d3d;
+    font-size: 24rpx;
+    line-height: 30rpx;
+    text-align: right
+}

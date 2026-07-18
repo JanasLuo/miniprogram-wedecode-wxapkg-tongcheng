@@ -1,0 +1,57 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+.search {
+    box-sizing: initial;
+    height: 66rpx;
+    padding-bottom: 8rpx
+}
+
+.search-main {
+    background-color: #f7f8fb;
+    border-radius: 80rpx;
+    height: 100%;
+    margin-right: 12rpx;
+    overflow: hidden;
+    padding: 0 24rpx
+}
+
+.search-icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.search-input {
+    height: 100%;
+    margin-left: 20rpx;
+    margin-right: 12rpx;
+    position: relative
+}
+
+.search-keyword-input {
+    background-color: initial;
+    color: #111;
+    font-size: 24rpx;
+    height: 100%;
+    width: 100%
+}
+
+.search-clear {
+    height: 100%;
+    width: 28rpx
+}
+
+.clear-icon {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.search-action-btn {
+    background: linear-gradient(294deg,#00ad7c 1%,#0fbe64),linear-gradient(88deg,#ff8935,#fa5d10 96%);
+    border-radius: 60rpx;
+    color: #fff;
+    font-size: 30rpx;
+    height: 58rpx;
+    width: 132rpx
+}

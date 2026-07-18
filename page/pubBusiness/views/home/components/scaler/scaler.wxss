@@ -1,0 +1,112 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.scaler-mask {
+    background-color: rgba(0,0,0,.6);
+    opacity: 0;
+    top: 0;
+    z-index: 9998
+}
+
+.scaler-mask,.scaler-popup {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0
+}
+
+.scaler-popup {
+    background: #fff;
+    border-radius: 24rpx 24rpx 0 0;
+    transform: translateY(100%);
+    z-index: 9999
+}
+
+.scaler-header {
+    padding: 24rpx 0;
+    position: relative
+}
+
+.scaler-title {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600;
+    text-align: center
+}
+
+.scaler-close {
+    align-items: center;
+    display: flex;
+    height: 60rpx;
+    justify-content: center;
+    position: absolute;
+    right: 20rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60rpx
+}
+
+.scaler-close-icon {
+    height: 26rpx;
+    width: 26rpx
+}
+
+.scaler-notice {
+    background: #fff9f2;
+    border-radius: 16rpx;
+    color: #bc9968;
+    font-size: 24rpx;
+    margin: 0 24rpx;
+    padding: 20rpx 24rpx
+}
+
+.scaler-section {
+    margin-top: 32rpx;
+    padding: 0 24rpx
+}
+
+.scaler-row {
+    align-items: center;
+    display: flex
+}
+
+.scaler-name {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600
+}
+
+.scaler-explain {
+    background: url("https://file.40017.cn/vacation_feresource/webapp/assets/info-o-DSjwY00z.png") no-repeat 0;
+    background-size: 32rpx;
+    color: #999;
+    font-size: 24rpx;
+    margin-left: 24rpx;
+    padding-left: 40rpx
+}
+
+.scaler-desc {
+    color: #ccc;
+    font-size: 24rpx;
+    padding: 32rpx 0
+}
+
+.scaler-footer {
+    background: #fff;
+    box-shadow: 0 0 18rpx 0 rgba(0,0,0,.06);
+    padding: 16rpx 24rpx
+}
+
+.scaler-btn {
+    background: #fe5102;
+    border-radius: 88rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 600;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center
+}
+
+.scaler-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom)
+}

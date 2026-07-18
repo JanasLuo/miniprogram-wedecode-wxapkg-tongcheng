@@ -1,0 +1,20 @@
+<hxModal bind:cancel="handleCancel" bind:confirm="handleConfirm" cancelText="{{splitPopShelfData.popLButton}}" closeOnClickOverlay="{{closeOnClickOverlay}}" confirmText="" visible="{{visible}}">
+    <view class="ins-recommend-container">
+        <hxIcon catchtap="handleClose" class="ins-close" name="close"></hxIcon>
+        <view class="ins-title">{{splitPopShelfData.popTitle}}</view>
+        <view class="ins-sub-title">{{splitPopShelfData.recommendPoint}}</view>
+        <view class="ins-info flex-center-between">
+            <image src="{{splitPopShelfData.recommendIconUrl}}" style="width: 56rpx;height: 56rpx" wx:if="{{splitPopShelfData.recommendIconUrl}}"></image>
+            <hxIcon name="{{splitPopShelfData.iconfontName}}" wx:else></hxIcon>
+            <view class="ins-info-text">
+                <view class="info-title">{{splitPopShelfData.productName}}</view>
+                <view>{{splitPopShelfData.salePointSummary}}</view>
+            </view>
+            <view class="single-price">¥{{splitPopShelfData.salePrice}}/{{splitPopShelfData.unit}}</view>
+        </view>
+    </view>
+    <view class="ins-custom-btn" slot="confirm">
+        <view>{{splitPopShelfData.popRButton}}</view>
+        <view>+¥{{splitPopShelfData.salePrice}}/{{splitPopShelfData.unit}}</view>
+    </view>
+</hxModal>

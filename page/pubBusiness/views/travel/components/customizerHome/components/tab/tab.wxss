@@ -1,0 +1,219 @@
+.tab {
+    align-self: stretch;
+    border-radius: 24rpx 24rpx 0 0;
+    display: flex;
+    flex-shrink: 0;
+    margin-top: -40rpx;
+    position: relative;
+    width: 100%
+}
+
+.backdrop {
+    height: 96rpx
+}
+
+.backdrop,.tab-wrap {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.tab-wrap {
+    align-items: stretch;
+    align-self: stretch;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    flex-shrink: 0;
+    height: 88rpx;
+    justify-content: space-between
+}
+
+.tab-item {
+    box-sizing: border-box;
+    flex: 1;
+    flex-direction: column;
+    flex-shrink: 0;
+    justify-content: center;
+    padding: 20rpx 40rpx 24rpx
+}
+
+.tab-item,.title-box {
+    align-items: center;
+    display: flex
+}
+
+.title-box {
+    height: 44rpx;
+    line-height: 44rpx;
+    z-index: 1
+}
+
+.tab-icon {
+    height: 32rpx;
+    margin-right: 12rpx;
+    width: 32rpx
+}
+
+.tab-title {
+    font-size: 32rpx;
+    text-align: center
+}
+
+.tab-subtitle {
+    color: #c1cee8;
+    font-size: 22rpx;
+    height: 32rpx;
+    margin-top: 4rpx;
+    position: relative;
+    text-align: center;
+    width: 320rpx;
+    z-index: 10
+}
+
+.fixed-box {
+    background-color: #fff;
+    border-radius: 40rpx 40rpx 0 0;
+    height: 92rpx;
+    padding-top: 16rpx
+}
+
+.fixed-box .tab-wrap {
+    color: #333
+}
+
+.fixed-box .backdrop {
+    display: none
+}
+
+.fixed-box .tab-item {
+    box-sizing: border-box;
+    color: #6a6a6a;
+    flex: 1;
+    font-size: 32rpx;
+    padding: 20rpx 0rpx 24rpx
+}
+
+.fixed-box .tab-active-item {
+    color: #222;
+    font-weight: 600
+}
+
+.fixed-box .tab-active-item::after {
+    background-color: #222;
+    bottom: 0;
+    content: "";
+    height: 4rpx;
+    position: absolute;
+    width: 168rpx
+}
+
+.fixed-box .line::after {
+    display: none
+}
+
+.un-fixed {
+    height: 102rpx;
+    padding-top: 16rpx
+}
+
+.un-fixed .backdrop {
+    background: linear-gradient(180deg,#12073e,#111341 100%,#111341 0);
+    border-radius: 28rpx 28rpx 0 0
+}
+
+.un-fixed .backdrop::after {
+    border: 2rpx solid #2b4083;
+    border-bottom: unset;
+    border-radius: 28rpx 28rpx 0 0;
+    content: "";
+    height: 50%;
+    left: -.3%;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.un-fixed .tab-wrap {
+    color: #fff
+}
+
+.un-fixed .tab-active-item {
+    position: relative;
+    z-index: 10
+}
+
+.un-fixed .tab-active,.un-fixed .tab-active-item {
+    height: 102rpx;
+    min-width: 44vw!important;
+    top: -14rpx
+}
+
+.un-fixed .tab-active {
+    position: absolute;
+    transition: left .3s ease-in-out
+}
+
+.un-fixed .tab-title {
+    font-weight: 500;
+    height: 44rpx
+}
+
+.un-fixed .tab-active-item .tab-title {
+    font-weight: 600!important
+}
+
+.tab-active::after {
+    bottom: 0;
+    content: "";
+    height: 140rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 0
+}
+
+.un-fixed .tab-active-0::after {
+    background: url("https://pic5.40017.cn/i/ori/1FAmAD0bELS.png") no-repeat 50%/100% 100%;
+    min-width: 50vw!important;
+    width: 50vw
+}
+
+.un-fixed .tab-active-1::after {
+    background: url("https://pic5.40017.cn/i/ori/1Fn2t6bA1sA.png") no-repeat 50%/100% 100%;
+    min-width: 56vw!important;
+    width: 56vw
+}
+
+.un-fixed .tab-active-2::after {
+    background: url("https://pic5.40017.cn/i/ori/1FAtTesd2Wk.png") no-repeat 50%/100% 100%;
+    min-width: 50vw!important;
+    width: 50vw
+}
+
+.un-fixed .line::after {
+    background-color: hsla(0,0%,100%,.34)
+}
+
+.line {
+    position: relative
+}
+
+.line::after {
+    border-radius: 4rpx;
+    content: "";
+    height: 24rpx;
+    opacity: 1;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4rpx
+}
+
+.line-left::after {
+    left: 0
+}
+
+.line-right::after {
+    right: 0
+}

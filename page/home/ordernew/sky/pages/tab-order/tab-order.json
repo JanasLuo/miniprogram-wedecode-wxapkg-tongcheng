@@ -1,0 +1,1 @@
+{"component":true,"renderer":"skyline","enablePullDownRefresh":false,"componentFramework":"glass-easel","usingComponents":{"order-list":"../../components/order-list/order-list","notice-board":"../../components/notice-board/notice-board"}}

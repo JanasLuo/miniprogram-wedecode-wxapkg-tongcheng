@@ -1,0 +1,11 @@
+<view class="cb_block">
+    <view class="cb_block_title">
+        <view class="title_1">可提现订单</view>
+        <view class="title_2">出行成功后可提现</view>
+    </view>
+    <order-item n="{{item}}" type="{{1}}" wx:for="{{list}}" wx:key="index"></order-item>
+    <view bindtap="showAllOrder" class="more_box flex" wx:if="{{orderDetailList.length>2}}">
+        <view>查看所有可报销订单</view>
+        <view class="more_icon"></view>
+    </view>
+</view>

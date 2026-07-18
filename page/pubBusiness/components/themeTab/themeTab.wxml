@@ -1,0 +1,79 @@
+<view class="theme-container">
+    <view class="flex-box v-flex-center h-flex-between theme-tab">
+        <view bindtap="onThemeClick" class="flex-box all-flex-center theme-item {{item.id===activeId?'active':''}}" data-item="{{item}}" wx:for="{{themeList}}" wx:key="index">
+            <view class="theme-name" hidden="{{item.id===activeId}}">{{item.text}}</view>
+            <view class="flex-box all-flex-center theme-image-container" hidden="{{item.id!==activeId}}">
+                <image class="theme-image" mode="heightFix" src="{{item.image}}"></image>
+            </view>
+            <image class="theme-wavy" hidden="{{item.id!==activeId}}" src="https://pic5.40017.cn/i/ori/1yRHjuCHd9m.png"></image>
+            <view class="theme-item-divider" wx:if="{{index<themeList.length-1}}"></view>
+        </view>
+    </view>
+    <view class="theme-content">
+        <view class="flex-box v-flex-center h-flex-between city-container">
+            <block wx:if="{{activeId!=='dp'}}">
+                <view bindtap="onGotoDep" class="flex-box v-flex-center city" wx:if="{{activeId!=='usecar'}}">
+                    <view class="ellipsis1 max-w-144">{{locationType==1?'定位中':depName}}</view>
+                    <image class="arrow" src="https://pic5.40017.cn/i/ori/1yRLcxG5qw0.png"></image>
+                    <view>出发</view>
+                </view>
+                <view class="city ellipsis1 max-w-144" wx:else>目的地</view>
+                <view bindtap="onGotoDest" class="flex1 ellipsis1 dest-city {{destName?'city':''}}">{{entityName||destName||'选择目的地'}}</view>
+                <view bindtap="onQuick" class="quick-option ellipsis1 {{destName===item.name?'active':''}}" data-item="{{item}}" wx:for="{{quickOptions}}" wx:key="index">{{item.name}}</view>
+            </block>
+            <block wx:else>
+                <view class="flex1 flex-box v-flex-center h-flex-between overflow-hidden">
+                    <view animation="{{animationData}}" bindtap="onGotoDep" class="ellipsis1 dp-city city" data-type="dep">{{depPortName||dpDepName||depName}}</view>
+                    <view bindtap="onExchange" class="exchange">
+                        <view class="circle" style="transform: rotate({{rotate}}deg)"></view>
+                    </view>
+                    <view animation="{{animationData2}}" bindtap="onGotoDep" class="ellipsis1 dp-city text-right {{dpDestName?'city':''}}" data-type="dest">{{destPortName||dpDestName||'选择目的地'}}</view>
+                </view>
+                <view class="flex-box switch">
+                    <view bindtap="onSwitch" class="flex1 switch-item {{tripType==='cometo'?'active':''}}" data-item="cometo">单程</view>
+                    <view bindtap="onSwitch" class="flex1 switch-item {{tripType==='comeback'?'active':''}}" data-item="comeback">往返</view>
+                </view>
+            </block>
+        </view>
+        <view class="flex-box v-flex-center h-flex-between">
+            <view class="inquire" hidden="{{activeId!=='groupTour'}}">
+                <privateDomain isCustom actId="{{privateConfig.id}}" bind:getInfo="getInfo" bind:sendInfo="sendInfo" extendStr="{{privateConfig.extend}}" extraInfo="{{privateConfig.extra}}">
+                    <view slot="custom">
+                        <view class="inquire-btn">咨询顾问</view>
+                    </view>
+                </privateDomain>
+            </view>
+            <block wx:if="{{activeId==='dp'}}">
+                <view bindtap="onDateClick" class="date ellipsis1">
+                    <block wx:if="{{minDateDisplay}}">{{minDateDisplay}}出发</block>
+                    <block wx:else>
+                        <text>出发日期</text>
+                        <text class="optional">选填</text>
+                    </block>
+                </view>
+                <block wx:if="{{tripType==='comeback'}}">
+                    <view class="theme-divider"></view>
+                    <view bindtap="onDateClick" class="date ellipsis1">
+                        <block wx:if="{{maxDateDisplay}}">{{maxDateDisplay}}返回</block>
+                        <block wx:else>
+                            <text>返回日期</text>
+                            <text class="optional">选填</text>
+                        </block>
+                    </view>
+                </block>
+            </block>
+            <view class="flex-box v-flex-center phone" wx:elif="{{activeId==='tailor'||activeId==='usecar'}}">
+                <view>手机号码</view>
+                <input bindinput="onInput" class="input" maxlength="11" placeholder="请填写手机号" placeholderStyle="color:#ccc" type="number" value="{{mobile}}"></input>
+                <view bindtap="onClear" class="flex-box all-flex-center clear" wx:if="{{mobile}}">
+                    <view class="clear-icon"></view>
+                </view>
+            </view>
+            <view class="search {{activeId==='groupTour'||activeId==='dp'&&tripType==='cometo'?'flex1':'w-200'}}">
+                <view class="tips" wx:if="{{activeId==='dp'}}">一起订更优惠</view>
+                <button bindtap="onSearch" class="search-button {{disabled?'disabled':''}}" disabled="{{disabled}}" hoverClass="hover-button">{{btnText}}</button>
+            </view>
+        </view>
+    </view>
+    <tailorModal biz="{{activeId}}" destName="{{destName}}" mobile="{{mobile}}" orderNo="{{orderNo}}" succeed="{{succeed}}" visible="{{visible}}"></tailorModal>
+</view>

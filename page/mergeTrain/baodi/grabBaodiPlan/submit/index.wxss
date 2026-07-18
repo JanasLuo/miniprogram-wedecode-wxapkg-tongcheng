@@ -1,0 +1,171 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.footer {
+    background: #fff;
+    bottom: 0;
+    box-shadow: 0 0 60rpx 0 hsla(0,0%,61%,.18);
+    left: 0;
+    line-height: 1;
+    position: fixed;
+    right: 0;
+    z-index: 100
+}
+
+.footer.d-btn {
+    box-shadow: 0 0 0 0 transparent
+}
+
+.footer .grab-price {
+    color: #999;
+    font-size: 30rpx;
+    padding-left: 30rpx
+}
+
+.footer .service {
+    font-size: 20rpx;
+    padding-top: 10rpx
+}
+
+.footer .discount {
+    color: #ff7864
+}
+
+.footer .price-main {
+    color: #151515;
+    font-size: 36rpx;
+    padding: 0 16rpx
+}
+
+.footer .grab-submit {
+    background: #00c777;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin-right: 20rpx;
+    text-align: center;
+    width: 350rpx
+}
+
+.footer .disabled {
+    opacity: .4
+}
+
+.footer .price-tips {
+    background: snow url("https://file.40017.cn/trainwechat/product/miniapp/grabBook2/price-tip-bg.png") no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 124rpx;
+    color: #333;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    padding: 24rpx 28rpx;
+    position: relative;
+    z-index: 1
+}
+
+.grab-price-multiple {
+    display: flex;
+    flex-direction: column
+}
+
+.grab-price-multiple .price-title {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    position: relative
+}
+
+.grab-price-multiple .price-main {
+    color: #333;
+    font-size: 24rpx;
+    line-height: 36rpx;
+    padding: 0 9rpx 0 0
+}
+
+.footer-sub {
+    align-items: center;
+    display: flex;
+    margin-top: 7rpx
+}
+
+.voucher-tag {
+    border-radius: 4rpx;
+    color: #ff6a39;
+    font-size: 20rpx;
+    height: 28rpx;
+    line-height: 28rpx;
+    margin-left: 12rpx;
+    padding: 0 8rpx
+}
+
+.voucher-tag.thin-border-all::before {
+    border-color: rgba(255,106,57,.5);
+    border-radius: 8rpx
+}
+
+.price-title .double {
+    left: 46rpx;
+    margin-top: -14rpx;
+    position: absolute;
+    top: 50%
+}
+
+.grab-price-tips {
+    background: #fef6f4;
+    color: #333;
+    font-size: 24rpx;
+    line-height: 1;
+    padding: 22rpx 32rpx
+}
+
+.grab-price-tips wx-text {
+    color: #ff7864
+}
+
+.grab-submit-left {
+    background: #fafafa;
+    border: 2rpx solid #f0f0f0;
+    border-radius: 45rpx 0 0 45rpx
+}
+
+.grab-submit-left,.grab-submit-right {
+    align-items: center;
+    display: flex;
+    height: 90rpx;
+    justify-content: center;
+    line-height: 1;
+    text-align: center;
+    width: 260rpx
+}
+
+.grab-submit-right {
+    background: #00c777;
+    border-radius: 0 45rpx 45rpx 0;
+    margin-right: 20rpx
+}
+
+.grab-submit-right.single {
+    border-radius: 45rpx
+}
+
+.btn-top {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 700
+}
+
+.btn-bottom {
+    color: #666;
+    font-size: 20rpx;
+    padding-top: 8rpx
+}
+
+.grab-submit-right .btn-bottom,.grab-submit-right .btn-top {
+    color: #fff
+}
+
+.footer-agreement {
+    border-radius: 20rpx 20rpx 0 0
+}

@@ -1,0 +1,21 @@
+<view class="hot-realshot" style="{{OutStyle}}" wx:if="{{skitParams}}">
+    <view class="hot-realshot-tilte">
+        <image src="{{titleIcon}}"></image>{{titleText}}</view>
+    <view class="hot-skeleton" wx:if="{{!showHotRealshot}}">
+        <view class="skeleton-row" wx:for="{{[1,2]}}" wx:key="index">
+            <view class="skeleton-item skeleton-cover"></view>
+            <view class="skeleton-item skeleton-cover"></view>
+        </view>
+        <view class="skeleton-row">
+            <view class="skeleton-item skeleton-cover"></view>
+            <view class="skeleton-item skeleton-cover"></view>
+        </view>
+    </view>
+    <view class="hot-placeholder hot-realshot-{{showHotRealshot?'show':'hide'}}">
+        <skit-recommend bind:error="onError" bind:exposeSkit="onExposeSkit" bind:loaded="onLoaded" bind:tapSkit="onTapSkit" class="skit-recommend" skitParams="{{skitParams}}">
+            <view class="empty" slot="empty">当前列表为空</view>
+            <view class="loading" slot="loading" wx:if="{{needMore}}">加载中</view>
+            <view class="end" slot="end" wx:elif="{{!needMore}}">已到列表末尾</view>
+        </skit-recommend>
+    </view>
+</view>

@@ -1,0 +1,346 @@
+wx-button::after {
+    border: 0
+}
+
+wx-button[plain] {
+    border: none
+}
+
+page {
+    background-color: #fff
+}
+
+.header {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    padding-top: 60rpx
+}
+
+.header .bticon {
+    height: 200rpx;
+    width: 170rpx
+}
+
+.header .bindinfo {
+    color: #999;
+    font-size: 28rpx;
+    margin: 20rpx 30rpx
+}
+
+.bindtip {
+    color: #333;
+    display: block;
+    font-size: 34rpx;
+    text-align: center;
+    width: 100%
+}
+
+.content {
+    margin: 0 auto;
+    width: 680rpx
+}
+
+.idcard {
+    border-bottom: 1rpx solid #e4e4e4;
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin-top: 88rpx;
+    position: relative
+}
+
+.idcard wx-input {
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translate(0,-50%);
+    width: 400rpx
+}
+
+.idcard wx-button {
+    height: 60rpx;
+    position: absolute;
+    right: 0;
+    width: 180rpx
+}
+
+.idcard wx-button wx-text {
+    background-color: #fff;
+    border: 1rpx solid #5ecd90;
+    border-radius: 4rpx;
+    bottom: 0;
+    color: #5ecd90;
+    display: inline-block;
+    display: block;
+    font-size: 24rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    position: absolute;
+    right: 6rpx;
+    text-align: center;
+    width: 160rpx
+}
+
+.realname {
+    border-bottom: 1rpx solid #e4e4e4;
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin-top: 30rpx;
+    position: relative
+}
+
+.realname wx-input {
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translate(0,-50%);
+    width: 680rpx
+}
+
+.servicetip {
+    color: #333;
+    display: flex;
+    font-size: 24rpx;
+    margin-top: 30rpx
+}
+
+.service-debounce {
+    animation: shake 1s ease-in-out
+}
+
+@keyframes shake {
+    from,to {
+        transform: translate3d(0,0,0)
+    }
+
+    10%,30%,50%,70%,90% {
+        transform: translate3d(-10px,0,0)
+    }
+
+    20%,40%,60%,80% {
+        transform: translate3d(10px,0,0)
+    }
+}
+
+.servicetip .protocal {
+    color: #23a9ff
+}
+
+.servicetip wx-checkbox {
+    position: relative;
+    top: -2rpx;
+    transform: scale(.7,.7)
+}
+
+.renzheng {
+    background: #a7e3c2!important;
+    border-radius: 8rpx;
+    color: #fff!important;
+    height: 80rpx;
+    margin-top: 40rpx;
+    position: relative;
+    width: 680rpx
+}
+
+.renzheng wx-text {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%)
+}
+
+wx-checkbox-group {
+    display: inline-block
+}
+
+.valid {
+    background-color: #34dd80!important
+}
+
+.yheader {
+    color: #666
+}
+
+.yheader .mtitle {
+    font-size: 36rpx
+}
+
+.yheader .bindtip.mtitle {
+    color: #333
+}
+
+.yheader .bindtip {
+    color: #666;
+    font-size: 26rpx;
+    margin: 20rpx auto;
+    width: 640rpx
+}
+
+.state2 .content .idcard .tt,.state2 .content .realname .tt {
+    display: inline-block;
+    width: 160rpx
+}
+
+.state2 .mtitle,.state3 .mtitle {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600
+}
+
+.content .uit {
+    border-bottom: 1rpx solid #e0e0e0
+}
+
+.state1-header {
+    -webkit-box-orient: vertical;
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    display: -webkit-box;
+    margin-top: 70rpx
+}
+
+.state1-top-img {
+    display: block;
+    height: 218rpx;
+    margin-bottom: 20rpx;
+    width: 180rpx
+}
+
+.state1-title {
+    box-sizing: border-box;
+    color: #333;
+    display: block;
+    font-size: 30rpx;
+    padding: 20rpx 38rpx 57rpx;
+    width: 100%
+}
+
+.state1-notice {
+    color: #333;
+    font-size: 30rpx;
+    padding-left: 38rpx
+}
+
+.statel-content {
+    margin: 40rpx auto;
+    width: 680rpx
+}
+
+.state1-inputs {
+    margin: 0 auto;
+    width: 680rpx
+}
+
+.state1Id {
+    margin-top: 20rpx
+}
+
+.statel-idcard {
+    border-bottom: 1rpx solid #e0e0e0
+}
+
+.statel-idcard,.statel-realname {
+    font-size: 30rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    position: relative
+}
+
+.statel-realname {
+    border-bottom: 1rpx solid #e4e4e4;
+    margin-top: 30rpx
+}
+
+.statel-tt {
+    display: inline-block;
+    width: 160rpx
+}
+
+.bottom-relax {
+    bottom: 90rpx;
+    color: #00a0ff;
+    font-size: 30rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.dialog {
+    -webkit-box-orient: vertical;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    display: -webkit-box;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 999
+}
+
+.dialog-one {
+    background: #fff;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    padding-top: 58rpx;
+    width: 560rpx
+}
+
+.dg-title {
+    color: #333;
+    font-size: 36rpx;
+    padding-bottom: 33rpx;
+    text-align: center
+}
+
+.dg-subTitle {
+    color: #999;
+    font-size: 30rpx;
+    margin-left: 50%;
+    padding-bottom: 40rpx;
+    text-align: center;
+    transform: translateX(-50%);
+    width: 448rpx
+}
+
+.dg-btns {
+    border-top: 1rpx solid #e4e4e4;
+    display: -webkit-box;
+    font-size: 36rpx;
+    height: 100rpx;
+    line-height: 100rpx
+}
+
+.dg-btn-left {
+    border-right: 1rpx solid #e4e4e4;
+    color: #333
+}
+
+.dg-btn-left,.dg-btn-right {
+    text-align: center;
+    width: 280rpx
+}
+
+.dg-btn-right {
+    -webkit-box-flex: 1;
+    color: #06c584
+}
+
+.gat-btn {
+    border: 1px solid #22ba66;
+    border-radius: 8rpx;
+    bottom: 90rpx;
+    color: #22ba66;
+    font-size: 28rpx;
+    font-weight: 500;
+    height: 60rpx;
+    left: 50%;
+    line-height: 60rpx;
+    position: absolute;
+    text-align: center;
+    transform: translateX(-50%);
+    width: 340rpx
+}

@@ -1,0 +1,104 @@
+.promote-task {
+    position: relative
+}
+
+.title-bg {
+    color: #666;
+    font-size: 26rpx;
+    justify-content: space-between
+}
+
+.title-bg,.title-bg-l {
+    align-items: center;
+    display: flex
+}
+
+.title-bg-l {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.title-bg-l wx-view.p {
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-left: 20rpx
+}
+
+.title-bg-r {
+    align-items: center;
+    display: flex
+}
+
+.title-bg-r wx-image {
+    height: 14rpx;
+    width: 14rpx
+}
+
+.task-bg {
+    background: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0rpx 4rpx 24rpx 0rpx rgba(0,0,0,.1);
+    justify-content: space-between;
+    margin-top: 20rpx;
+    padding: 20rpx 24rpx 20rpx 30rpx
+}
+
+.task-bg,.task-bg .btn {
+    align-items: center;
+    display: flex
+}
+
+.task-bg .btn {
+    background: #ff5346;
+    border-radius: 30rpx;
+    color: #fff;
+    font-size: 24rpx;
+    height: 54rpx;
+    padding: 0 30rpx
+}
+
+.task .title {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.task .pace .l-top {
+    align-items: center;
+    display: flex;
+    margin: 0 45rpx -10rpx 20rpx
+}
+
+.task .pace .l-top .sel {
+    height: 28rpx;
+    width: 28rpx
+}
+
+.task .pace .l-top .prize {
+    max-height: 100rpx;
+    width: 70rpx
+}
+
+.task .pace .l-top .line {
+    background: #d8d8d8;
+    height: 6rpx;
+    width: 110rpx
+}
+
+.task .pace .r-top {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15rpx
+}
+
+.task .pace .r-top .bot {
+    color: #666;
+    font-size: 20rpx
+}
+
+.task .pace.active .l-top .line-l,.task .pace.done .l-top .line-r {
+    background: #909ceb
+}

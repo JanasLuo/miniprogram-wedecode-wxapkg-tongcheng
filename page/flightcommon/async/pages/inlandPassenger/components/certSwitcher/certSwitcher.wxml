@@ -1,0 +1,16 @@
+<view class="edit-cert-type">
+    <action-sheet bindclose="close" contentStyle="padding: 0 32rpx;" show="{{show}}" title="选择证件" zIndex="{{25000}}">
+        <view class="list">
+            <view bindtap="checkCert" class="item" data-cert="{{cert}}" wx:for="{{certCanUse}}" wx:for-item="cert" wx:key="certType">
+                <view class="lbl">{{cert.certName}}{{cert.describe}}</view>
+                <view class="cert-no" wx:if="{{cert.certNo}}">{{cert.certNo}}</view>
+                <iconx class="radio" extendStyle="font-size: 40rpx;color: #19C580;" name="checked" wx:if="{{cert.checked}}"></iconx>
+                <iconx class="radio" extendStyle="font-size: 40rpx;" name="uncheck" wx:else></iconx>
+            </view>
+        </view>
+        <view class="tips">
+            <view>婴儿：14天-2周岁，可使用身份证、护照、户口簿、出生证明</view>
+            <view>儿童：2周岁-12周岁，可使用身份证、护照、户口簿</view>
+        </view>
+    </action-sheet>
+</view>

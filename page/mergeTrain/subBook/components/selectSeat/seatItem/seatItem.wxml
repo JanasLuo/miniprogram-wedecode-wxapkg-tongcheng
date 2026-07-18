@@ -1,0 +1,8 @@
+<view bindtap="moduleTap" class="select-seat-item {{num>0?'selected':''}}">
+    <view class="item-head">{{item.productName}}</view>
+    <view class="counter" wx:if="{{total>1}}">
+        <view catchtap="sub" class="sub-btn {{num<1?'disabled':''}}"></view>
+        <view class="counter-num">{{num}}</view>
+        <view catchtap="add" class="add-btn {{chooseTotal>=total?'disabled':''}}"></view>
+    </view>
+</view>

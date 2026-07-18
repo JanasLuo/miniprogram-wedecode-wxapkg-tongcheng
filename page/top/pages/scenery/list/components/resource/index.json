@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"mpImage":"../../../../../components/mpImage/index","network-error":"../../../../../components/networkError/index","list-hotel":"../listHotel/index","filter-clear":"./filterClear/index","business-area":"../businessArea/index","card":"../card/index","banner":"../banner/index"}}

@@ -1,0 +1,34 @@
+<template name="policyInfo">
+    <view class="policy-info" style="{{(isSession||isTermTicket)&&selectCouponTip&&selectCouponTip.copyWriting!=''?'padding-top:20rpx':'padding-top:30rpx'}}" wx:if="{{basicInfo}}">
+        <view class="policy-promotion" wx:if="{{(isSession||isTermTicket)&&selectCouponTip&&selectCouponTip.copyWriting!=''}}">
+            <promotionTip selectCouponTip="{{selectCouponTip}}" style="overflow: hidden"></promotionTip>
+        </view>
+        <eventTrack trackData="{{[ 100426,{name:basicInfo.productExtendName} ]}}">
+            <policyItem allHideTime="{{allHideTime}}" bind:add="addNumFn" bind:bookinfo="openBookInfo" bind:countdown="updateCountDownFn" bind:sub="reduceNumFn" buyLimitTime="{{basicInfo.buyLimitTime}}" inputNum="{{basicInfo.inputNum}}" isMain="{{true}}" item="{{basicInfo}}" selectDate="{{selectDate}}" selectPriceInfo="{{selectPriceInfo}}" serverTime="{{basicInfo.serverTime}}"></policyItem>
+        </eventTrack>
+        <view class="shopping-car" wx:if="{{packageInfos.length}}">
+            <eventTrack trackData="{{[ 100542,{name:item.productName,position:index+1} ]}}" wx:for="{{packageInfos}}" wx:key="index">
+                <policyItem allHideTime="{{allHideTime}}" bind:add="addNumFn" bind:bookinfo="openBookInfo" bind:countdown="updateCountDownFn" bind:sub="reduceNumFn" buyLimitTime="{{item.frontDeskPolicyInfo.buyLimitTime}}" index="{{index}}" inputNum="{{item.inputNum}}" item="{{item}}" selectDate="{{selectDate}}" serverTime="{{item.frontDeskPolicyInfo.serverTime}}" wx:if="{{moreListShow||index<1}}"></policyItem>
+            </eventTrack>
+            <view bindtap="handleMoreListShow" class="shopping-more flex-center" data-track="{{({len:packageInfos.length})}}" mark:trackId="100432" wx:if="{{packageInfos.length>1}}">
+                <eventTrack trackData="{{[ 100431,{len:packageInfos.length} ]}}">
+                    <text>{{!moreListShow?'查看更多'+packageInfos.length-1+'个':'收起'}}</text>
+                </eventTrack>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/down_arr@2x.png" style="{{moreListShow?'transform: rotate(180deg);margin-top:6rpx':''}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="policy-info" wx:else>
+        <view class="policy-item {{index!=skeletonList.length-1?'':'bt'}}" wx:for="{{skeletonList}}" wx:key="index">
+            <view class="flex-center-between">
+                <text class="skeleton-name"></text>
+                <view class="flex-center-start">
+                    <view class="skeleton-price"></view>
+                    <view class="skeleton-num"></view>
+                </view>
+            </view>
+            <view class="skeleton-label"></view>
+        </view>
+        <view class="shopping-more skeleton-more" wx:if="{{recommendTicketCount>2}}"></view>
+    </view>
+</template>

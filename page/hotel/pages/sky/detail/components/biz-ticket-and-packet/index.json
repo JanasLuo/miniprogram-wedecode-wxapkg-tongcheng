@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"pure-coupon-toast":"./components/pure-coupon-toast/index","biz-red-packet":"../biz-red-packet/index"},"renderer":"skyline"}

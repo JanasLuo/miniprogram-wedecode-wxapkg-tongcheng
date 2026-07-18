@@ -1,0 +1,17 @@
+<view class="choose-same-box" wx:if="{{sameBox.productName}}">
+    <view class="choose-same-line">
+        <view class="title {{isBanSelect?'gray-box':''}}">
+            <text>{{sameBox.productName}}</text>
+        </view>
+        <hxIcon bindtap="onTipShow" class="info-icon" name="information-line"></hxIcon>
+        <view class="price {{isBanSelect?'gray-box':''}}">
+            <text>¥{{sameBox.salePrice}}/{{sameBox.unit}}</text>
+        </view>
+        <view class="tips gray-box" wx:if="{{isBanSelect}}">
+            <text>同包厢最多2个上/中/下铺</text>
+        </view>
+        <hxIcon bindtap="onItemChecked" class="agreement-icon {{checked?'checked':''}}" name="{{checked?'enjoy':'uncheck'}}" wx:if="{{!isBanSelect}}"></hxIcon>
+    </view>
+    <mzTips acceptOtherSeat="{{acceptOtherSeat}}" hideCheck="{{true}}" mzTipsList="{{mzTipsArr}}" wx:if="{{showMZ&&mzTipsArr&&mzTipsArr.length&&!(isSelectAllSameBox&&routeIndex===1)}}"></mzTips>
+</view>
+<descMask content="{{tipMask.content}}" currentData="{{tipMask.currentData}}" title="{{tipMask.title}}" type="{{tipMask.type}}" visible="{{tipMask.visible}}"></descMask>

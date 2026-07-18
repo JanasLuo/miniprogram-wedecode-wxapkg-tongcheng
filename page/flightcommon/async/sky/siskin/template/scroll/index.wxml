@@ -1,0 +1,55 @@
+<template name="scroll">
+    <view class="{{titleList.length>1?'fd-sc-a':''}}" id="tab" style="{{tabStyle}}">
+        <view style="height: {{hasSubTitle?136:92}}rpx" wx:if="{{titleList.length>1&&!circular}}">
+            <scroll-view enableFlex scrollX bind:scroll="$viewScroll" id="siskin-scroll1" scrollIntoView="x-{{SIX}}" scrollWithAnimation="{{SWA}}" showScrollbar="{{false}}" style="display: flex; flex-direction: row;height: {{hasSubTitle?136:92}}rpx" type="list">
+                <view class="fd-sc-b" style="width: {{tabScrollWidth}}">
+                    <view class="fd-sc_b">
+                        <view bind:tap="TC" class="fd-sc-c" id="x-{{item.id}}" wx:for="{{titleList}}" wx:key="index">
+                            <view id="w-{{item.id}}" wx:if="{{item.title=='slot'}}">
+                                <slot name="{{item.id}}-title"></slot>
+                            </view>
+                            <view class="fd-sc-d" wx:else>
+                                <view class="fd-sc-e" id="w-{{hasSubTitle?'':item.id}}" style="font-weight: {{item.id==SIX?600:400}}">{{item.title}}</view>
+                                <view class="fd-sc-g" id="w-{{item.id}}" wx:if="{{hasSubTitle}}">{{item.subTitle}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="fd-sc-f" style="width: {{LS.WW}}px;transform: {{LS.TSX}};bottom: {{hasSubTitle?'36rpx':'28rpx'}};{{tabLineStyle}}" wx:if="{{LS.WW}}"></view>
+                </view>
+            </scroll-view>
+        </view>
+        <swiper circular bind:change="SWC" current="{{current}}" displayMultipleItems="{{fixedCount}}" duration="{{SWD}}" style="height: {{hasSubTitle?59:32}}px" wx:elif="{{titleList.length>1}}">
+            <swiper-item class="fd-sc-d" wx:for="{{titleList}}" wx:key="index">
+                <view bind:tap="TC" class="fd-sc_c" id="x-{{item.id}}" style="height: {{hasSubTitle?45:18}}px">
+                    <view>
+                        <view class="fd-sc-e" id="w-{{hasSubTitle?'':item.id}}" style="font-weight: {{item.id==SIX?600:400}}">{{item.title}}</view>
+                        <view class="fd-sc-g" id="w-{{item.id}}" wx:if="{{hasSubTitle}}">{{item.subTitle}}</view>
+                    </view>
+                    <view class="fd-sc_f" style="width: {{LS.WW}}px;bottom: {{hasSubTitle?'8rpx':'4rpx'}};{{tabLineStyle}}" wx:if="{{item.id==SIX}}"></view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <swiper bind:change="SWC" circular="{{circular}}" current="{{current}}" duration="{{SWD}}" id="swiper" scrollWithAnimation="{{SWD>0}}" style="height: {{swiper}}" vertical="{{vertical}}" wx:if="{{swiper&&titleList.length>1}}">
+        <swiper-item wx:for="{{titleList}}" wx:key="index">
+            <scroll-view scrollY class="fd-sc-h" showScrollbar="{{false}}" style="height: {{item.SWH}};{{contentStyle}}" type="list">
+                <slot name="{{item.id}}"></slot>
+                <view style="height: 60rpx"></view>
+            </scroll-view>
+            <view id="{{item.id}}-footer">
+                <slot name="{{item.id}}-footer"></slot>
+            </view>
+        </swiper-item>
+        <slot></slot>
+    </swiper>
+    <view style="display: flex;{{isSkyline?SS:''}}{{scrollStyle}}" wx:else>
+        <scroll-view enhanced scrollY bind:scroll="HS" bind:scrolltolower="HSL" bind:scrolltoupper="HSU" bounces="{{bounces}}" id="siskin-scroll2" scrollIntoView="y-{{SIY}}" scrollTop="{{scrollTop}}" scrollWithAnimation="{{SWA}}" showScrollbar="{{false}}" style="{{SS}}" type="list" wx:if="{{svReady}}">
+            <view class="fd-sc-h" id="fd-vs-c" style="{{name=='AS'?'padding-bottom: 60rpx;':'text-align: center;'}}{{contentStyle}}">
+                <view id="y-{{item.id}}" wx:for="{{titleList}}" wx:key="index">
+                    <slot name="{{item.id}}"></slot>
+                </view>
+                <slot></slot>
+            </view>
+        </scroll-view>
+    </view>
+</template>

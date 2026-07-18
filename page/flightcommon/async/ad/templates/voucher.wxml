@@ -1,0 +1,22 @@
+<template name="voucher">
+    <view class="ad-voucher" wx:if="{{adItems.length>0&&(!adItem[0].TIME||adItems[0].TIME<=7*24*60*60)}}">
+        <view class="ad-voucher-icon">
+            <view class="ad-voucher-amount">
+                <view class="ad-voucher-amount-text">￥</view>
+                <view class="ad-voucher-amount-value">{{adItems[0].AMOUNT}}</view>
+            </view>
+        </view>
+        <view class="ad-voucher-info">
+            <view class="ad-voucher-info-title">
+                <rich-text nodes="{{adItems[0].TITLE}}"></rich-text>
+                <view class="ad-voucher-info-countdown" wx:if="{{adItems[0].TIME&&adItems[0].TIME>24*60*60}}">剩余<view class="ad-voucher-info-countdown-time">{{adItems[0].days}}</view>天</view>
+                <view class="ad-voucher-info-countdown" wx:if="{{adItems[0].TIME&&adItems[0].TIME<=24*60*60&&adItems[0].TIME>0}}">仅剩<view class="ad-voucher-info-countdown-time">{{adItems[0].hours}}</view>:<view class="ad-voucher-info-countdown-time">{{adItems[0].minutes}}</view>:<view class="ad-voucher-info-countdown-time">{{adItems[0].seconds}}</view>
+                </view>
+            </view>
+            <view class="ad-voucher-info-desc" wx:if="{{adItems[0].DESC}}">{{adItems[0].DESC}}</view>
+        </view>
+        <view class="ad-voucher-button" wx:if="{{!adItems[0].TIME}}">
+            <view catch:tap="onAction" class="ad-voucher-button-claim {{adItems[0].buttonText=='已领取'?'claimed':''}}" data-actions="{{adItems[0]._actions}}" data-index="0">{{adItems[0].buttonText}}</view>
+        </view>
+    </view>
+</template>

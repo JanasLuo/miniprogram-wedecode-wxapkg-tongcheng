@@ -1,0 +1,5 @@
+@import "../../../page/flight/views/common/style/style.wxss";
+
+.near-box+.near-box {
+    margin-top: 16rpx
+}

@@ -1,0 +1,68 @@
+@import "../title-label/title-label.wxss";
+
+.multi-trip {
+    margin-top: 35rpx
+}
+
+.multi-trip .title-box {
+    align-items: center;
+    display: flex
+}
+
+.multi-trip:first-child {
+    margin-top: 0
+}
+
+.multi-trip__title {
+    align-items: center;
+    color: #000;
+    display: flex;
+    flex: 1;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.multi-trip .tip {
+    align-items: center;
+    background: #f1f1f1;
+    border-radius: 8rpx;
+    color: #666;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 20rpx;
+    height: 36rpx;
+    margin-right: 10rpx;
+    margin-top: 4rpx;
+    padding: 4rpx 12rpx
+}
+
+.multi-trip__title .label {
+    max-width: 40%
+}
+
+.multi-trip__desc {
+    background: linear-gradient(90deg,#f8f8f8,#fff);
+    color: #444;
+    margin-top: 20rpx;
+    padding: 22rpx 20rpx
+}
+
+.multi-trip__desc .desc-text {
+    color: #444;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-bottom: 16rpx
+}
+
+.multi-trip__desc .desc-text:last-child {
+    margin-bottom: 0
+}
+
+.multi-startend-title {
+    display: flex
+}
+
+.multi-startend-title .tip {
+    font-weight: 600
+}

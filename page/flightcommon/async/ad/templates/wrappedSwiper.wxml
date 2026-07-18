@@ -1,0 +1,39 @@
+<import src="./swiper.wxml"></import>
+<template name="wrappedSwiper">
+    <view class="ad-wrapped-swiper" style="background-image: url({{backgroundImage}})">
+        <view class="ad-wrapped-swiper-header">
+            <view catch:tap="showMore" class="more" wx:if="{{subPositions.length>0&&subPositions[0].showText&&subPositions[0].styleId==='MORE_LIST'}}">
+                <rich-text nodes="{{subPositions[0].title}}"></rich-text>
+                <sis-icon extendStyle="color: #999" name="arrow-right"></sis-icon>
+            </view>
+            <view class="more" wx:else>
+                <text decode="{{true}}">&nbsp;</text>
+            </view>
+        </view>
+        <template is="swiper" data="{{adItems:adItems,show:show,imgMaxHeight:imgMaxHeight}}"></template>
+        <action-sheet bind:close="hideMore" show="{{more}}" title="限时福利">
+            <view class="more-list">
+                <view class="more-list-item" wx:for="{{subPositions[0].adItems}}" wx:key="index">
+                    <view class="icon">
+                        <image class="image" mode="widthFix" src="{{item.ICON}}"></image>
+                    </view>
+                    <view class="content">
+                        <view class="title">
+                            <rich-text nodes="{{item.TITLE}}"></rich-text>
+                        </view>
+                        <view class="desc">
+                            <rich-text nodes="{{item.DESC}}"></rich-text>
+                        </view>
+                        <view class="price" wx:if="{{item.PRICE&&item.PRICE!=''}}">
+                            <view class="tag">￥</view>
+                            <rich-text class="price-text" nodes="{{item.PRICE}}"></rich-text>
+                        </view>
+                    </view>
+                    <view catch:tap="onAction" class="button" data-actions="{{item._actions}}" data-index="{{index}}" data-sub-index="0">
+                        <rich-text nodes="{{item.BUTTON_TEXT}}"></rich-text>
+                    </view>
+                </view>
+            </view>
+        </action-sheet>
+    </view>
+</template>

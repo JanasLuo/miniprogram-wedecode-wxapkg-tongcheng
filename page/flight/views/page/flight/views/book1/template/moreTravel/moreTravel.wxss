@@ -1,0 +1,76 @@
+@import "../nearCombine/nearCombine.wxss";
+
+@import "careMode.wxss";
+
+.more-title {
+    font-size: 26rpx;
+    height: 88rpx;
+    margin-bottom: 16rpx;
+    padding-left: 30rpx
+}
+
+.more-title .more-left {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/b1_more_left.png") no-repeat 50%/contain;
+    height: 28rpx;
+    width: 228rpx
+}
+
+.more-title .more-title-wrap {
+    margin-top: 16rpx
+}
+
+.more-title .pos-city {
+    color: #06c584;
+    font-weight: 600
+}
+
+.more-title .more-right {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/b1_more_right.png") no-repeat 50%/contain;
+    height: 28rpx;
+    width: 340rpx
+}
+
+.more-travels {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/more_line.png") no-repeat 50%;
+    background-size: 578rpx 2rpx
+}
+
+.more-travels .t-wrap {
+    padding: 32rpx 0
+}
+
+.more-travels .t {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/more_travels_new.png") no-repeat 50%/contain;
+    height: 25rpx;
+    width: 225rpx
+}
+
+.fpb {
+    padding-bottom: 16rpx
+}
+
+.more-wrap {
+    position: relative
+}
+
+.more_flight_title {
+    color: #333;
+    font-weight: 600;
+    height: 84rpx;
+    padding: 0 28rpx
+}
+
+.fpb .more_flight_title {
+    background: #fff
+}
+
+.fpb .more_flight_title.border-bottom::after {
+    border-bottom: 2rpx solid #f0f0f0
+}
+
+.more_flight_title .train_tips {
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-left: auto
+}

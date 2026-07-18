@@ -1,0 +1,40 @@
+var types = ["student", "blackWhale", "vip", "airCoupon"];
+var titleTypes = types.concat(["BOX", "airCouponPop"]);
+var introduces = "";
+var title = "";
+var wxsParseInt = (function(t) {
+  return (parseInt(t, 10) || 0)
+});
+module.exports = ({
+  oddAndEven: (function(t) {
+    return (t % 2 === 0)
+  }),
+  showArrowIcon: (function(t) {
+    return (types.indexOf(t) > -1)
+  }),
+  showMarketTitle: (function(t) {
+    return (titleTypes.indexOf(t) > -1)
+  }),
+  showIntroduce: (function(t) {
+    switch (t) {
+      case "blackWhale":
+        introduces = "权益说明";
+        break;
+      case "airCoupon":
+        introduces = "券升级说明";
+        break;
+      default:
+        introduces = "更多说明";
+    };
+    return (introduces)
+  }),
+  wxsParseInt: wxsParseInt,
+  transTips: (function(t) {
+    return (0 === wxsParseInt(t) ? "无门槛" : "满" + wxsParseInt(t) + "可用")
+  }),
+  hasMoreTitle: (function(t) {
+    return (t && t.length ? t.filter((function(t) {
+      return ("DL" == t.type && t.data && t.data.length > 0)
+    })).length > 0 : !1)
+  }),
+});

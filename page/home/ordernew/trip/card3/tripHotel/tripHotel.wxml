@@ -1,0 +1,53 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<view>
+    <view class="trip-train">
+        <view class="order-card-wrap card-shadow hotel-card">
+            <view class="trip-tag flc" wx:if="{{order&&order.tags&&order.tags.length}}">
+                <text class="fs18" style="color: #FF5346">*</text>
+                <template is="card-tags2" data="{{tags:order.tags}}"></template>
+            </view>
+            <view catchtap="cardStateClick" class="card-wrap {{(!buttonList||!buttonList.length)&&'cw2'}}">
+                <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1DbbAfqqrSg.png"></image>
+                <view class="order-card-pad ticket-info flc fc6 fs30">
+                    <view class="ticket-icon">
+                        <view class="project-tag" style="background: url({{order.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                    </view>
+                    <view class="flc fill-grow">
+                        <view class="ticket-check flc hotelTag fs28 fc0">{{order.projectTypeName}}<view class="tagType ffc flc" wx:if="{{exd.isTimeLimitedRoom==='1'}}">钟点房</view>
+                        </view>
+                        <view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" data-pj="hotel" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                    <view catchtap="cardStateClick" class="ticket-state flc no-shrink" data-type="text" wx:if="{{order.orderText}}">
+                        <view class="state-doc no-shrink text-ellipsis fs24 fc9">{{order.orderText}}</view>
+                    </view>
+                </view>
+                <view style="padding: 0 30rpx">
+                    <template is="card-tips2" data="{order.reminderInfo}"></template>
+                </view>
+                <view class="dec-title fs32 fc0 fb text-ellipsis-2">{{exd.hotelName||''}}</view>
+                <view class="enName fs24 fc0 fb text-ellipsis-2" wx:if="{{exd.hotelNameEnglish}}">{{exd.hotelNameEnglish}}</view>
+                <view class="order-card-pad hotels">
+                    <view class="dec-left">
+                        <view catchtap="guideClick" class="desc-tip fs24 fc0" data-jump-url="{{item.jumpUrl}}" wx:for="{{exd.commonContextList}}" wx:key="index">
+                            <text class="fs24 fc9">{{item.titleText}}</text>
+                            <text class="fs24 fc0">{{item.contextText}}</text>
+                            <text class="taocan fs20 no-shrink" wx:if="{{item.isTaoCan}}">含套餐</text>
+                            <text class="desc-link" wx:if="{{item.linkText}}">{{item.linkText}}</text>
+                        </view>
+                    </view>
+                    <view catchtap="openNav" class="no-shrink hotelImg" wx:if="{{order.projectTag!='internationalhotel'&&order.actureProjectTag!='fenxiang_guoji'}}">
+                        <image class="dec-right" src="{{order.imageUrl}}" wx:if="{{order.imageUrl}}"></image>
+                        <view class="nav_bg fs24 fb" wx:if="{{exd.hotelNavigation}}">导航</view>
+                    </view>
+                </view>
+            </view>
+            <template is="card-btns2" data="{{btns:buttonList}}"></template>
+            <view class="state-btns-div" wx:if="{{!buttonList||!buttonList.length}}"></view>
+        </view>
+        <template is="card-progress2" data="{{pack:packProgress,crossList:crossList,city:order.destinationCity.cityName}}"></template>
+        <template is="car-series2" data="{{carSeries:order.carSeries}}" wx:if="{{order.carSeries}}"></template>
+    </view>
+</view>

@@ -1,0 +1,12 @@
+<template name="banner">
+    <view catch:tap="onAction" class="ad-banner" data-actions="{{adItems[0]._actions}}" data-index="0" style="background-image: url({{adItems[0].IMG}})">
+        <image class="ad-banner-img" mode="heightFix" src="{{adItems[0].ICON}}" style="width: 0"></image>
+        <view class="ad-banner-content">
+            <view class="ad-banner-above">
+                <rich-text class="ad-banner-title" nodes="{{adItems[0].TITLE}}"></rich-text>
+                <sis-icon class="ad-banner-icon" name="information-line" wx:if="{{adItems[0].DESCRIPTION_IMG&&adItems[0].DESCRIPTION_TITLE}}"></sis-icon>
+            </view>
+            <rich-text class="ad-banner-desc" nodes="{{adItems[0].DESC}}"></rich-text>
+        </view>
+    </view>
+</template>

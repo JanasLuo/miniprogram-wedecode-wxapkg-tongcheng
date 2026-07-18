@@ -1,0 +1,31 @@
+<view class="layout" hidden="{{err}}">
+    <text>身份证信息仅用作入园使用</text>
+    <camera binderror="error" class="camera" devicePosition="back" flash="{{flash?'on':'off'}}" hidden="{{err}}">
+        <cover-view class="cover-view">
+            <cover-image src="https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/head.png"></cover-image>
+        </cover-view>
+    </camera>
+    <text>请将身份证个人面置于取景框中，并与边缘对齐</text>
+    <view class="oprateBox">
+        <button bindtap="changeFlash" class="flash">
+            <mpImage alt="" src="{{flash?'https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/flashon1.png':'https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/flashoff1.png'}}"></mpImage>
+            <text>闪关灯{{flash?'打开':'关闭'}}</text>
+        </button>
+        <button bindtap="takePhoto" class="takephoto">
+            <image alt="" src="https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/takephoto.png"></image>
+        </button>
+        <button bindtap="chooseImg" class="album">
+            <image alt="" src="https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/album.png"></image>
+            <text>相册导入</text>
+        </button>
+    </view>
+</view>
+<view bindtap="closePanel" class="errView" hidden="{{!err}}">
+    <view class="panel">
+        <image alt="" src="https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/icon.png"></image>
+        <text class="tip">啊哦，识别失败</text>
+        <text class="subTip">有点模糊，请重新拍照识别~</text>
+    </view>
+    <image alt="" src="https://img1.40017.cn/cn/s/2020/miniprogram/idscanner/close.png"></image>
+</view>
+<author id="__PrivacyAuthorization" isWeb="{{false}}"></author>

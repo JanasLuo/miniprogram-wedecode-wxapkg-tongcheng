@@ -1,0 +1,29 @@
+var getAgeNumber = (function(e, t) {
+  var r = t[(0)] || ({});
+  var a = r.fromDateTime;
+  if (!e || !a) return (-1);;
+  var g;
+  var u = getDate(dateParse(a));
+  var n = getDate(dateParse(e));
+  var l = n.getFullYear();
+  var o = n.getMonth() + 1;
+  var m = n.getDate();
+  var f = u.getFullYear();
+  var i = u.getMonth() + 1;
+  var s = u.getDate();
+  if (f == l) g = 0;
+  else {
+    var v = f - l;
+    var D = (s - m) / 365;
+    var d = (i - o) / 12;
+    g = v > 0 ? i == o ? v + D : v + d + D : -1
+  };
+  return (g)
+});
+var dateParse = (function(e) {
+  var t = getRegExp("-", "g");
+  return (e.replace(t, "/"))
+});
+module.exports = ({
+  getAgeNumber: getAgeNumber,
+});

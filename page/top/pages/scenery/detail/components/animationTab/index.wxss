@@ -1,0 +1,24 @@
+.tab-container {
+    overflow: hidden;
+    transition: height .4s cubic-bezier(.25,.46,.45,.94);
+    width: 100vw
+}
+
+.tab-content-wrapper {
+    align-items: flex-start;
+    backface-visibility: hidden;
+    display: flex;
+    perspective: 1000px;
+    will-change: transform
+}
+
+.tab-content-wrapper>wx-view {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition: opacity .3s;
+    width: 100%
+}
+
+.flex {
+    display: flex
+}

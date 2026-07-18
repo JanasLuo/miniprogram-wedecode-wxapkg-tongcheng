@@ -1,0 +1,58 @@
+<scroll-view scrollY adjustDecelerationVelocity="adjustDecelerationVelocity" bindscroll="handleScroll" bindscrolltolower="handleTolower" bounces="{{false}}" class="{{tipsMessage?'calendar-scroll-more':''}} {{!toastHidden1?'calendar-scroll-more-b':''}} {{goBackTravalAB?'paddingMore':''}}" lowerThreshold="140" refresherEnabled="{{false}}" scrollIntoView="{{scrollid_delay}}" scrollWithAnimation="{{false}}" style="flex: 1; overflow: auto; width: 100%" type="custom">
+    <view hidden="{{calendarType==0}}">
+        <view class="month-wrapper" id="{{item.headId}}" wx:for="{{dates}}" wx:key="a{{item.headId}}">
+            <text class="month-title tc">{{item.headDate}}</text>
+            <view class="month-container">
+                <view class="month-line flex" wx:for="{{item.month}}" wx:for-index="index1" wx:for-item="months" wx:key="a{{item.headId}}-{{index1}}">
+                    <view bindtap="clickHandler" class="days tc" data-date="{{day.date}}" data-disable="{{day.disable}}" data-price="{{prices[day.date].price||''}}" data-times="{{day.times}}" wx:for="{{months}}" wx:for-index="idx" wx:for-item="day" wx:key="a{{item.headId}}-{{index1}}-{{idx}}">
+                        <view class="day-item-box {{day.className+( day.date&&(selectDate==day.date||departure==day.date?' day-active ':'') )}} {{calendarType==1&&arrivalTimes&&arrivalTimes>day.times&&day.times>departureTimes?'flightselectM':''}}">
+                            <view class="day-top" wx:if="{{day.date&&(selectDate==day.date||departure==day.date)}}">{{departure==day.date&&arrival==day.date?'去/返':departure==day.date?'去程':'返程'}}</view>
+                            <view class="day-top {{day.topClass}}" wx:elif="{{day.topTxt}}">{{day.topTxt}}</view>
+                            <view class="day-item {{day.isWeekday?'weekday-color':''}} {{selectDate==day.date||departure==day.date?'day-color-white':day.disable?'day-disable':''}} {{!day.bottomTxt?'day-item-noBot':''}}">{{day.txt}}</view>
+                            <view class="day-bottomTxt prices {{day.disable?'day-disable':''}} {{prices[day.date].monthlowestprice==1||prices[day.date].lowest==1?'red':''}}" wx:if="{{prices[day.date].price&&departure!==day.date}}">{{prices[day.date].price=='查价'?'查价':'¥'+prices[day.date].price}}</view>
+                            <view class="day-bottomTxt prices" wx:elif="{{(flightActive==1||flightActive==0)&&day.date&&!day.disable&&!day.bottomTxt}}">查价</view>
+                            <view class="day-bottomTxt prices" wx:else>{{day.bottomTxt}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="month-bg">{{item.monthNum}}</view>
+                <view class="nh_day_box" wx:if="{{nHdays.mHash[item.monthValue]}}">
+                    <view class="nh_day" wx:for="{{nHdays.mHash[item.monthValue]}}" wx:for-item="nh" wx:key="nh{{nh.day}}">
+                        <view class="nh_dot"></view>
+                        <view class="nh_title">{{nh.title}}</view>
+                        <view class="nh_cname">{{countryName}}</view>
+                        <view class="nh_txt ellipsis">{{nh.txt}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view hidden="{{calendarType==1}}">
+        <view class="month-wrapper" id="a{{item.headId}}" wx:for="{{fromdates}}" wx:key="b{{item.headId}}">
+            <text class="month-title tc">{{item.headDate}}</text>
+            <view class="month-container">
+                <view class="month-line flex" wx:for="{{item.month}}" wx:for-index="index1" wx:for-item="months" wx:key="b{{item.headId}}-{{index1}}">
+                    <view bindtap="clickHandler" class="days tc" data-date="{{day.date}}" data-disable="{{day.disable}}" data-price="{{prices1[day.date].price||''}}" data-times="{{day.times}}" wx:for="{{months}}" wx:for-index="idx" wx:for-item="day" wx:key="b{{item.headId}}-{{index1}}-{{idx}}">
+                        <view class="day-item-box {{day.className+( day.date&&(selectDate==day.date||arrival==day.date?' day-active ':'') )}} {{calendarType==0&&arrivalTimes&&arrivalTimes>=day.times&&day.times>=departureTimes?'flightselectM':''}}">
+                            <view class="day-top" wx:if="{{day.date&&(selectDate==day.date||arrival==day.date)}}">{{departure==day.date&&arrival==day.date?'去/返':arrival!=day.date?'去程':'返程'}}</view>
+                            <view class="day-top {{day.topClass}}" wx:elif="{{day.topTxt}}">{{day.topTxt}}</view>
+                            <view class="day-item {{day.isWeekday?'weekday-color':''}} {{selectDate==day.date||arrival==day.date?'day-color-white':day.disable?'day-disable':''}} {{!day.bottomTxt?'day-item-noBot':''}}">{{day.txt}}</view>
+                            <view class="day-bottomTxt prices {{day.disable?'day-disable':''}} {{prices1[day.date].monthlowestprice==1||prices1[day.date].lowest==1?'red':''}}" wx:if="{{prices1[day.date].price}}">¥{{prices1[day.date].price}}</view>
+                            <view class="day-bottomTxt prices" wx:elif="{{(flightActive==1||flightActive==0)&&day.date&&!day.disable&&!day.bottomTxt}}">查价</view>
+                            <view class="day-bottomTxt prices" wx:else>{{day.bottomTxt}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="month-bg">{{item.monthNum}}</view>
+                <view class="nh_day_box" wx:if="{{nHdays.mHash[item.monthValue]}}">
+                    <view class="nh_day" wx:for="{{nHdays.mHash[item.monthValue]}}" wx:for-item="nh" wx:key="nh{{nh.day}}">
+                        <view class="nh_dot"></view>
+                        <view class="nh_title">{{nh.title}}</view>
+                        <view class="nh_cname">{{countryName}}</view>
+                        <view class="nh_txt ellipsis">{{nh.txt}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</scroll-view>

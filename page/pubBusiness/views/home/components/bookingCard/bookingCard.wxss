@@ -1,0 +1,228 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.booking-card-wrap {
+    border-radius: 24rpx 24rpx 0 0;
+    margin-bottom: 24rpx
+}
+
+.tab-header {
+    background: #fff3ed;
+    z-index: 11
+}
+
+.tab-header,.tab-item {
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    position: relative
+}
+
+.tab-item {
+    align-items: center;
+    box-sizing: border-box;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 6px 12px 5px;
+    white-space: nowrap
+}
+
+.tab-item.prev-active {
+    padding-right: 20px
+}
+
+.tab-item.active+.tab-item {
+    padding-left: 20px
+}
+
+.tab-item.active {
+    flex: 0 0 auto;
+    min-width: 33.33%
+}
+
+.two-card-tab .tab-item.active {
+    min-width: 50%
+}
+
+.tab-item-content {
+    justify-content: center;
+    z-index: 10
+}
+
+.main-title,.tab-item-content {
+    align-items: center;
+    display: flex;
+    position: relative
+}
+
+.main-title {
+    color: #222;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 18px
+}
+
+.active-image {
+    align-items: center;
+    display: flex;
+    height: 18px
+}
+
+.active-image .img {
+    height: 14px;
+    vertical-align: middle
+}
+
+.tab-tag {
+    color: #6a6a6a;
+    font-size: 22rpx;
+    line-height: 15px;
+    margin-top: 2px;
+    position: relative;
+    z-index: 10
+}
+
+.tab-item.active .main-title {
+    color: #fe5102;
+    font-weight: 600
+}
+
+.tab-item.active .tab-tip {
+    display: none
+}
+
+.tab-item.active::before {
+    background: linear-gradient(180deg,#ffa47a,#ffeae1);
+    height: calc(100% + 1px);
+    padding: 1px 1px 0;
+    top: -4px;
+    z-index: 1
+}
+
+.tab-item.active::after,.tab-item.active::before {
+    border-radius: 14px 14px 0 0;
+    content: "";
+    position: absolute;
+    width: 100%
+}
+
+.tab-item.active::after {
+    background: #fff;
+    height: calc(100% + 3px);
+    top: -3px;
+    z-index: 2
+}
+
+.tab-item.active .tab-mask-line {
+    background: #fff;
+    bottom: -2px;
+    height: 6px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    z-index: 11
+}
+
+.booking-card-wrap.is-last .tab-item.active .tab-mask-line::before {
+    background: #ffeae1;
+    content: "";
+    height: 20px;
+    position: absolute;
+    right: -1px;
+    width: 1px
+}
+
+.tab-item.active .tab-active-line {
+    background: #fe5102;
+    border-radius: 3px;
+    height: 3px;
+    left: 50%;
+    position: absolute;
+    top: 2px;
+    transform: translateX(-50%);
+    width: 30px
+}
+
+.tab-divider {
+    background: #f0cebf;
+    height: 16px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px
+}
+
+.tab-item.active .tab-divider,.tab-item.hide-line .tab-divider,.tab-item:last-child .tab-divider {
+    display: none
+}
+
+.tab-active-bg-left,.tab-active-bg-right {
+    display: none;
+    height: 49px;
+    position: absolute;
+    top: -3px;
+    width: 43px;
+    z-index: 10
+}
+
+.tab-item.active .tab-active-bg-left,.tab-item.active .tab-active-bg-right {
+    display: block
+}
+
+.tab-active-bg-left {
+    background: url("https://pic5.40017.cn/i/ori/1N0jRD1Yo2k.png") no-repeat 50%;
+    background-size: 100%;
+    left: -10px;
+    transform: translateX(-50%)
+}
+
+.tab-active-bg-right {
+    background: url("https://pic5.40017.cn/i/ori/1N0jXP2YcQo.png") no-repeat 50%;
+    background-size: 100%;
+    right: -10px;
+    transform: translateX(50%)
+}
+
+.booking-card-wrap.is-first .tab-item.active .tab-active-bg-left,.booking-card-wrap.is-last .tab-item.active .tab-active-bg-right {
+    display: none
+}
+
+.tab-tip {
+    align-items: center;
+    background: #fe5102;
+    border-radius: 4px;
+    color: #fff;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 15px;
+    margin-left: 2px;
+    padding: 0 4px
+}
+
+.tab-img {
+    height: 10px;
+    margin-left: 4px;
+    width: 13px
+}
+
+.tab-content-wrapper {
+    background: #fff;
+    border: 1px solid #ffeae1;
+    border-radius: 8px;
+    margin-top: -1px;
+    overflow: hidden;
+    position: relative;
+    z-index: 2
+}
+
+.booking-card-wrap.is-first .tab-content-wrapper {
+    border-top-left-radius: 0;
+    margin-left: -1px
+}
+
+.booking-card-wrap.is-last .tab-content-wrapper {
+    border-top-right-radius: 0;
+    margin-right: -1px
+}

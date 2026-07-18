@@ -1,0 +1,83 @@
+<template name="trainTemp">
+    <view class="recommend-item-body recommend-item-body-buy-more {{revision4&&'new-nesting-panel-gaiban'}}" wx:if="{{plan.type==6}}">
+        <view class="one-more-station-box flex-box v-flex-center">
+            <view class="flex1">
+                <view class="flex-box v-flex-center">
+                    <view class="normal-station-box">
+                        <view class="station-time">{{trainInfo.depTime}}</view>
+                        <view class="station-name-box left">
+                            <view class="flex-box v-flex-center">
+                                <view class="station-name">{{trainInfo.depStationName}}站</view>
+                                <view class="station-tag thin-border-all">上车</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="normal-station-line">
+                        <view class="line1"></view>
+                    </view>
+                    <view class="normal-station-box" style="text-align: right">
+                        <view class="station-time station-time-center">{{plan.actualStation.time}}</view>
+                        <view class="station-name-box right-box">
+                            <view class="flex-box v-flex-center h-flex-end">
+                                <view class="station-name">{{plan.actualStation.name}}站</view>
+                                <view class="station-tag thin-border-all">下车</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="more-station-line flex1">
+                        <view class="station-tag">多买{{plan.diffNum}}站</view>
+                    </view>
+                    <view class="more-station-box buy-right-more">
+                        <view class="station-time">{{trainInfo.arrTime}}</view>
+                        <view class="station-name">{{trainInfo.arrStationName}}站</view>
+                    </view>
+                </view>
+            </view>
+            <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{revision4?false:!isBdPop&&!loveCare}}">保底抢票</view>
+        </view>
+        <view class="flex-box v-flex-center center-box {{loveCare&&'new-bottom-box'}}">
+            <view class="seat">{{plan.seatName}}有票</view>
+            <view class="flex1"></view>
+            <view class="flex-center {{revision4&&'flex-box v-flex-center'}}" style="{{revision4&&'width: auto;'}}">
+                <view class="seat-price">¥<text class="seat-price-text">{{trainInfo.exPrice}}</text>
+                </view>
+                <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{revision4?true:!isBdPop&&loveCare}}">保底抢票</view>
+            </view>
+        </view>
+        <view class="plan-tips">
+            <text class="tip">*提示：</text>根据铁路局规定，距发车48小时内改签不可变更到达站</view>
+    </view>
+    <view class="new-nesting-panel {{revision4&&'new-nesting-panel-gaiban'}}" wx:else>
+        <view class="flex-box v-flex-center trip">
+            <view class="trip-c1">
+                <view class="new-time">{{trainInfo.depTime}}</view>
+                <view class="new-station lj-seat">{{trainInfo.depStationName}}</view>
+            </view>
+            <view class="flex1 trip-c2 new-center-style">
+                <view class="use-time">{{train.runTime(trainInfo.runTimeMin)}}</view>
+                <view class="new-arrow-box">
+                    <image src="https://file.40017.cn/trainwechat/miniapp/detail/bd-arrow-new.png"></image>
+                </view>
+                <view class="train-no">{{trainInfo.trainCode}}</view>
+            </view>
+            <view class="trip-c3">
+                <view class="new-time">{{trainInfo.arrTime}}<view class="cross-day" wx:if="{{trainInfo.arrivalDays>0}}">+{{trainInfo.arrivalDays}}</view>
+                </view>
+                <view class="new-station lj-seat">{{trainInfo.arrStationName}}站</view>
+            </view>
+            <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{revision4?false:!isBdPop&&!loveCare}}">保底抢票</view>
+        </view>
+        <view class="flex-box v-flex-center new-bottom-box center-box">
+            <view class="new-lj-seat {{revision4&&'flex1'}}">{{trainInfo.trainCode}}{{plan.seatName}}(有票)</view>
+            <view class="flex-center {{revision4&&'flex-box v-flex-center'}}" style="{{revision4&&'width: auto;'}}">
+                <view class="new-price">¥<text>{{trainInfo.exPrice}}</text>
+                </view>
+                <view bind:tap="bdGrab" class="new-rev-right" wx:if="{{revision4?true:!isBdPop&&loveCare}}">保底抢票</view>
+            </view>
+        </view>
+        <view class="plan-tips">
+            <text class="tip">*提示：</text>根据铁路局规定，距发车48小时内改签不可变更到达站</view>
+    </view>
+</template>
+
+<wxs module="train" src="../../../page/mergeTrain/detail/components/travelRecommend/bdpPlans/bdpPlan.wxs"/>

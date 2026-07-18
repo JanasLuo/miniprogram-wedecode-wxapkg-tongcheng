@@ -1,0 +1,41 @@
+<view class="list-hotel-container" wx:if="{{hotelList.length>0}}">
+    <view bindtap="navigateToHotelList" class="list-hotel-title-content" data-track="{{({listType:listType,listIndex:listIndex,hotelId:'',hotelName:'',hotelIndex:'',hotelPrice:'',operation:'查看更多点击'})}}" mark:trackId="100623">
+        <view class="list-hotel-title">当地人气酒店</view>
+        <view class="show-more">
+            <text>查看更多</text>
+            <mpImage myClass="show-more-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3rightarr.png"></mpImage>
+        </view>
+    </view>
+    <scroll-view enableFlex scrollX class="list-hotel-scroll" enhanced="{{true}}" showScrollbar="{{false}}" type="list">
+        <view class="{{index!==0?'ml-10':''}}" wx:for="{{hotelList}}" wx:key="index">
+            <template is="list-hotel-item" data="{{item:item,listType:listType,index:index,listIndex:listIndex}}"></template>
+        </view>
+        <view class="scroll-right-spacing"></view>
+    </scroll-view>
+</view>
+<template name="list-hotel-item">
+    <eventTrack trackData="{{[ 100622,{listType:listType,listIndex:listIndex,hotelId:item.resourceId,hotelName:item.name,hotelIndex:index,hotelPrice:item.price} ]}}">
+        <view bindtap="navigateToHotelDetail" class="list-hotel-item" data-item="{{item}}" data-track="{{({listType:listType,listIndex:listIndex,hotelId:item.resourceId,hotelName:item.name,hotelIndex:index,hotelPrice:item.price,operation:'资源点击'})}}" mark:trackId="100623">
+            <mpImage mode="aspectFill" myClass="hotel-img" src="{{item.imgUrl}}" wx:if="{{item.imgUrl}}"></mpImage>
+            <view class="hotel-content">
+                <text class="hotel-name">{{item.name}}</text>
+                <view class="hotel-other-info">
+                    <text class="hotel-score font-tc-currency" wx:if="{{item.score}}">{{item.score}}</text>
+                    <view class="space-line" wx:if="{{item.score&&item.commentNum&&item.commentNum>0}}"></view>
+                    <text class="hotel-comment" wx:if="{{item.commentNum&&item.commentNum>0}}">{{item.commentNum}}条点评</text>
+                </view>
+                <view class="hotel-price-box" wx:if="{{item.price}}">
+                    <view class="hotel-price" wx:if="{{item.price>0}}">
+                        <text class="text-yang">¥</text>
+                        <text class="text-price font-tc-currency-bold">{{item.price}}</text>
+                        <text class="text-qi">起</text>
+                    </view>
+                    <view class="hotel-reduce-amount" wx:if="{{item.reduceAmount&&item.reduceAmount}}">
+                        <text class="reduce-text">已减¥</text>
+                        <text class="reduce-price">{{item.reduceAmount}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </eventTrack>
+</template>

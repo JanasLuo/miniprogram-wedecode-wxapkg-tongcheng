@@ -1,0 +1,5 @@
+<privateDomain actId="{{CONFIG[position].wx}}" bind:getInfo="getInfo" bind:sendInfo="sendInfo" childId="{{childId}}" extendStr="{{extendStr}}" extraInfo="{{extendFields}}" isCustom="{{true}}" isRefresh="{{refresh}}" wx:if="{{visible}}">
+    <view class="private-{{position}}" slot="custom">
+        <slot></slot>
+    </view>
+</privateDomain>

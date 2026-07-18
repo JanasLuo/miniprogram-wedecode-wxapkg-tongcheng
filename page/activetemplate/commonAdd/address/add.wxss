@@ -1,0 +1,239 @@
+page {
+    background: #edf0f5;
+    font-family: Arial
+}
+
+.address {
+    padding: 20rpx
+}
+
+.toast {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 0 15px
+}
+
+.address-input {
+    color: #ccc
+}
+
+wx-input {
+    color: #333
+}
+
+.address-type {
+    background: #fff;
+    display: -webkit-box;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px;
+    margin-top: 10px
+}
+
+.address-type>wx-text {
+    color: #666;
+    display: block;
+    height: 50px;
+    line-height: 50px;
+    padding-left: 15px;
+    width: 60px
+}
+
+.company-radio {
+    height: 18px;
+    margin: 16px 35px 16px 0;
+    width: 18px
+}
+
+.person-radio {
+    height: 18px;
+    margin: 16px 5px;
+    width: 18px
+}
+
+.address-province {
+    -webkit-box-flex: 1
+}
+
+.picker {
+    color: #333;
+    margin-right: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.address-icon1 {
+    height: 11px;
+    position: absolute;
+    right: 14px;
+    top: 19px;
+    width: 6px
+}
+
+.address-icon {
+    height: 50px;
+    position: absolute;
+    right: 0;
+    width: 50px
+}
+
+.address-icon>wx-image {
+    height: 20px;
+    margin-left: 15px;
+    margin-top: 15px;
+    width: 20px
+}
+
+.address-line-horizontal {
+    border-bottom: 1px solid #dcdcdc
+}
+
+.address-info {
+    display: -webkit-box;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px;
+    position: relative
+}
+
+.address-info>wx-text {
+    color: #666;
+    display: block;
+    width: 100px
+}
+
+.address-info>wx-input {
+    -webkit-box-flex: 1;
+    color: #333;
+    height: 50px;
+    line-height: 50px
+}
+
+.address-info>wx-input::-moz-placeholder {
+    color: #ccc
+}
+
+.address-submit {
+    background: #0dd66c;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 18px;
+    height: 45px;
+    line-height: 45px;
+    text-align: center;
+    width: 100%
+}
+
+.address-submit-gray {
+    opacity: .5
+}
+
+.address-default {
+    margin: 30rpx 0
+}
+
+.address-info-default {
+    color: #333;
+    display: -webkit-box;
+    font-size: 14px;
+    height: 50px;
+    line-height: 50px;
+    position: relative
+}
+
+.address-default-txt {
+    -webkit-box-flex: 1
+}
+
+.address-default-color1 {
+    color: #ff6255
+}
+
+.switch-bg {
+    height: 100rpx;
+    line-height: 100rpx;
+    right: 30rpx;
+    width: 106rpx
+}
+
+.weui-cell_ft {
+    -webkit-box-pack: center;
+    -webkit-box-align: center;
+    -webkit-box-orient: vertical;
+    background: url("https://file.40017.cn/img140017cnproduct/touch/pushcode/nail/xcxcommon/header_switch_bg.png") no-repeat;
+    background-size: contain;
+    display: -webkit-box;
+    top: 22rpx;
+    width: 100rpx
+}
+
+.weui-cell_ft,.weui-switch {
+    height: 56rpx;
+    line-height: 56rpx;
+    position: absolute
+}
+
+.weui-switch {
+    top: 0;
+    z-index: 2
+}
+
+.weui-switch:after {
+    background: url("https://file.40017.cn/img140017cnproduct/touch/pushcode/nail/xcxcommon/header_switch.png") no-repeat;
+    background-size: contain;
+    content: " ";
+    left: -10rpx;
+    top: -10rpx;
+    -webkit-transition: -webkit-transform .35s cubic-bezier(.4,.4,.25,1.35);
+    transition: -webkit-transform .35s cubic-bezier(.4,.4,.25,1.35);
+    width: 50rpx
+}
+
+.weui-switch-checked,.weui-switch:after {
+    height: 56rpx;
+    position: absolute;
+    z-index: 2
+}
+
+.weui-switch-checked {
+    line-height: 56rpx;
+    top: 0
+}
+
+.weui-switch-checked:after {
+    background: url("https://file.40017.cn/img140017cnproduct/touch/pushcode/nail/xcxcommon/header_switch.png") no-repeat;
+    background-size: contain;
+    content: " ";
+    height: 56rpx;
+    left: -10rpx;
+    position: absolute;
+    top: -10rpx;
+    -webkit-transition: -webkit-transform .35s cubic-bezier(.4,.4,.25,1.35);
+    transition: -webkit-transform .35s cubic-bezier(.4,.4,.25,1.35);
+    width: 50rpx;
+    z-index: 2
+}
+
+.weui-switch-checked:before {
+    -webkit-transform: scale(0);
+    transform: scale(0)
+}
+
+.weui-switch-checked:after {
+    -webkit-transform: translateX(60rpx);
+    transform: translateX(60rpx)
+}
+
+@media screen and (max-width:321px) {
+    .picker {
+        margin-right: 20px
+    }
+
+    .address-detail,.picker {
+        max-width: 185px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+    }
+}

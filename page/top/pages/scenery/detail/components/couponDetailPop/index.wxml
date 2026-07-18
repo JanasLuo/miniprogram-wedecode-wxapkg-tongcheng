@@ -1,0 +1,94 @@
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/header.wxml"></import>
+<popup-base disableRoot safeArea titleSlot bind:close="closeCardPopAndReload" contentStyle="min-height: 0;overflow-y: auto;" minHeight="50vh" visible="{{visible}}">
+    <view class="cardListTitle" slot="title">
+        <view class="title">门票用户专享优惠</view>
+        <view bindtap="closeCardPopAndReload" class="closeBtn" mark:trackId="100052"></view>
+    </view>
+    <view class="cardListBox">
+        <view class="content">
+            <view wx:if="{{!selectBatch}}">
+                <city-card-coupon bind:useSceneryCoupon="closeCardPopAndReload" cityCardData="{{detailRightInfo.cityCard}}" isDetail="{{true}}" wx:if="{{detailRightInfo.cityCard&&detailRightInfo.cityCard.ifActivity===1&&hasResourceCityCardTag}}"></city-card-coupon>
+                <block wx:if="{{cardInfoList&&cardInfoList.length}}">
+                    <view class="rights-title">
+                        <text>订门票专享红包</text>
+                        <text class="rights-sub-title">用券购买更优惠</text>
+                    </view>
+                    <view class="coupon-item-container" wx:for="{{cardInfoList}}" wx:key="index">
+                        <view class="coupon-item">
+                            <view class="coupon-pop-content">
+                                <view class="coupon-left">
+                                    <view class="coupon-amount">
+                                        <view class="amount-text">
+                                            <view class="priceAmount font-tc-currency">{{item.couponType==1?item.discount:item.amount}}</view>
+                                            <view class="unit-text">{{item.couponType==1?'折':'元'}}</view>
+                                        </view>
+                                        <view class="max-discount">
+                                            <text>最高减</text>
+                                        </view>
+                                    </view>
+                                    <image class="dash-line" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/book3coupondashline.png"></image>
+                                </view>
+                                <view class="coupon-details">
+                                    <view class="coupon-title">{{item.shortName}}</view>
+                                    <view class="coupon-validity">有效期至{{item.endDateStr}}</view>
+                                    <view bindtap="checkCouponDetail" class="coupon-usage" data-index="{{index}}" data-item="{{item}}">
+                                        <text>红包使用说明</text>
+                                        <image class="usage-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/couponarr.png" style="transform: {{cardExpandStateList[index]?'rotate(180deg)':'rotate(0deg)'}}"></image>
+                                    </view>
+                                </view>
+                                <view class="coupon-action">
+                                    <view bindtap="receiveBatch" class="get-coupon" data-item="{{item}}" data-track="{{({list:cardInfoList,detailRightInfo:detailRightInfo})}}" mark:trackId="100051" wx:if="{{!item.isGet}}">
+                                        <text class="get-coupon-text">立即领取</text>
+                                    </view>
+                                    <image class="accepted-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_coupon_item_accept.png" wx:else></image>
+                                </view>
+                            </view>
+                            <view class="coupon-detail" style="{{cardExpandStateList[index]?'height:auto;padding: 20rpx;':'height:0;padding: 0;'}}">{{item.detail}}</view>
+                        </view>
+                    </view>
+                </block>
+                <view class="mileTitle" wx:if="{{(detailRightInfo.rights&&detailRightInfo.rights.length||mileage)&&benefitsAbRes}}">订门票专属权益</view>
+                <view>
+                    <template is="LcPoster" data="{{mileage:mileage}}" wx:if="{{benefitsAbRes}}"></template>
+                </view>
+                <block wx:if="{{detailRightInfo.rights&&detailRightInfo.rights.length}}">
+                    <view class="rights-title">订门票专享权益</view>
+                    <scroll-view scrollWithAnimation scrollX>
+                        <view class="rights-content">
+                            <view class="rights-content-item {{currentIndex===index?'active':''}}" wx:for="{{detailRightInfo.rights}}" wx:key="index">
+                                <block wx:if="{{!(benefitsAbRes&&item.mileageNum&&item.mileageAmount)}}">
+                                    <template is="rightsItem" data="{{rightsItem:item,type:'sceneryRights',index:index}}"></template>
+                                    <mpImage myClass="rights-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_rights_desc_arrow.png" wx:if="{{currentIndex===index}}"></mpImage>
+                                </block>
+                            </view>
+                        </view>
+                    </scroll-view>
+                    <view class="rights-content-desc">
+                        <view class="desc-title">{{detailRightInfo.rights[currentIndex].title}}-{{detailRightInfo.rights[currentIndex].subTitle}}</view>
+                        <block wx:if="{{detailRightInfo.rights[currentIndex].detail}}">
+                            <view class="desc-line"></view>
+                            <view class="desc-detail">{{detailRightInfo.rights[currentIndex].detail}}</view>
+                        </block>
+                        <view class="desc-mask left"></view>
+                        <view class="desc-mask right"></view>
+                    </view>
+                </block>
+            </view>
+        </view>
+    </view>
+</popup-base>
+<template name="LcPoster">
+    <view class="mileage-card" wx:if="{{mileage.mileageAmount&&mileage.mileageNum}}">
+        <view class="mileage-content">
+            <image class="mileage-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/licheng.png"></image>
+            <image class="mileage-text" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/lctext.png"></image>
+            <view class="mileage-divider"></view>
+            <view class="mileage-desc">
+                <view class="mileage-desc-text">
+                    <text class="mileage-highlight">{{mileage.mileageNum}}</text>里程可用，最高抵<text class="mileage-highlight mileage-currency">{{mileage.mileageAmount}}</text>
+                    <text class="mileage-highlight">元</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,142 @@
+.rcm-hotel-main {
+    background-color: #fff;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 10px
+}
+
+.rcm-hotel-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.rightadvert {
+    border-radius: 15px;
+    display: block;
+    float: right;
+    height: 30px;
+    margin-right: 5px;
+    width: 105px
+}
+
+.rcm-hotel-card {
+    border: 1rpx solid #efeff3;
+    border-radius: 5px;
+    height: 170rpx;
+    margin-top: 10px;
+    overflow: hidden;
+    padding-right: 10px
+}
+
+.card-img-container {
+    border-bottom-left-radius: 5px;
+    border-top-left-radius: 5px;
+    display: block;
+    float: left;
+    height: 170rpx;
+    overflow: hidden;
+    position: relative;
+    width: 170rpx
+}
+
+.card-img-container-img {
+    height: 170rpx;
+    margin: 0;
+    width: 170rpx
+}
+
+.card-img-ad {
+    bottom: 6rpx;
+    color: #fff;
+    font-size: 16rpx;
+    left: 6rpx;
+    opacity: .6;
+    position: absolute
+}
+
+.card-content {
+    display: block;
+    height: 100%;
+    margin-left: 180rpx;
+    padding: 10rpx 0rpx 10rpx 10rpx;
+    position: relative
+}
+
+.card-content .card-title {
+    color: #333;
+    display: block;
+    font-size: 14px;
+    height: 60rpx;
+    line-height: 60rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.card-content .card-desc {
+    display: block
+}
+
+.card-content .card-desc-left,.card-content .card-palce {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.card-content .card-palce {
+    color: #b8b8b8;
+    font-size: 12px;
+    height: 50rpx;
+    line-height: 50rpx
+}
+
+.card-content .card-levels {
+    color: #b8b8b8;
+    display: block;
+    font-size: 10px;
+    height: 40rpx;
+    line-height: 40rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.card-levels-text {
+    margin-right: 10px
+}
+
+.card-price {
+    color: red;
+    display: block;
+    float: right;
+    font-weight: 700;
+    height: 27px;
+    line-height: 27px;
+    margin-top: 0 auto;
+    text-align: right;
+    width: 110rpx
+}
+
+@media screen and (min-width:767px) {
+    .rcm-hotel-main {
+        border-radius: 20rpx;
+        margin: 20rpx;
+        padding: 20rpx
+    }
+
+    .card-title {
+        font-size: 28rpx
+    }
+
+    .card-palce {
+        font-size: 24rpx
+    }
+
+    .card-levels {
+        font-size: 20rpx
+    }
+}

@@ -1,0 +1,64 @@
+<view class="task" wx:if="{{tasksLadder.length||tasksCommon.length}}">
+    <view class="flex">
+        <view class="h1">{{titleInfo.title}}</view>
+        <view bindtap="myPrize" class="sub arrow">{{titleInfo.sub}}</view>
+    </view>
+    <view class="ul">
+        <view bindtap="myDetail" class="li bsha ladder flex" data-item="{{item}}" data-ladder="{{true}}" wx:for="{{tasksLadder}}" wx:key="item.task.id">
+            <view class="l">
+                <view class="title c-3 fw-6 fs-30 t-ellipsis-2">{{item.task.subTitle}}</view>
+                <view class="sub fs-24">
+                    <image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/memberpro/gift.png"></image>完成阶梯任务 领取组合礼包</view>
+                <view class="prog fw-4 fs-20" wx:if="{{util.progShowStyle(item)&&(item.task.ladderModel==1||item.task.ladderModel==2&&item.task.itemModel==2)}}">
+                    <view class="num flex">
+                        <view style="flex-shrink: 0">进度{{util.progressShow(item.task.DTcount.successCount,item.task.DTcount.allCount)}}</view>
+                        <view class="lineB">
+                            <view class="line1 {{idx<item.task.DTcount.successCount?'active':''}}" wx:for="{{item.task.DTcount.allCount}}" wx:for-index="idx" wx:for-item="it" wx:key="idx"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="prog" wx:elif="{{util.progShowStyle(item)&&item.task.ladderModel==2&&item.task.itemModel==3}}">
+                    <view class="coin">
+                        <view class="fs-20">进度{{util.progressShow(item.task.successCount,item.task.allCount)}}</view>
+                        <view class="line2">
+                            <view class="active" style="width:{{item.task.successCount/item.task.allCount*100+'rpx'}}"></view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="r fw-4 c-9 fs-24">
+                <view catchtap="clickTask" class="btn {{item.task.status!=1?'line fw-4':'fw-6 c-f'}}" data-item="{{item}}" data-ladder="{{true}}">{{util.taskButtonText(item,true)}}</view>
+                <view>{{util.endDateStr(item.task)}}</view>
+            </view>
+        </view>
+        <view bindtap="myDetail" class="li bsha common flex {{item.attrModel==1?'pre':''}}" data-item="{{item}}" data-ladder="{{false}}" wx:for="{{tasksCommon}}" wx:key="id">
+            <view class="pre" wx:if="{{item.attrModel==1}}">预支里程</view>
+            <view class="l">
+                <view class="title c-3 fw-6 fs-30 t-ellipsis-2">{{item.subTitle}}</view>
+                <view class="sub fs-24">
+                    <image src="https://file.40017.cn/img140017cnproduct/touch/pushcode/memberpro/gift.png"></image>{{item.prizeList[0].prizeName}}</view>
+            </view>
+            <view class="r fw-4 c-9 fs-24">
+                <view catchtap="clickTask" class="btn {{item.status!=1?'line fw-4':'fw-6 c-f'}}" data-item="{{item}}" data-ladder="{{false}}">{{util.taskButtonText(item,false)}}</view>
+                <view>{{util.endDateStr(item)}}</view>
+            </view>
+        </view>
+    </view>
+    <view bindtap="moreTask" class="moreTask bsha">
+        <text class="arrow">查看更多任务</text>
+    </view>
+</view>
+<root-portal wx:if="{{isMutex}}">
+    <view catchtouchmove="a" class="popup fixed">
+        <view class="box">
+            <view class="title c-0 fw-6">领取任务</view>
+            <view class="sub c-6 fw-4">同一项目只能有1个进行中的订单任务，确认领取吗？</view>
+            <view class="btn">
+                <view bindtap="cancel" class="cancel">暂不领取</view>
+                <view bindtap="confirm" class="confirm">确认领取</view>
+            </view>
+        </view>
+    </view>
+</root-portal>
+
+<wxs module="util" src="../../../page/activetemplate/membercenter/home/util.wxs"/>

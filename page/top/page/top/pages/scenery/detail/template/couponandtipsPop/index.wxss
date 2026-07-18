@@ -1,0 +1,13 @@
+.couponandtips .info-view {
+    padding: 0 30rpx
+}
+
+.couponandtips .info {
+    color: #111;
+    font-size: 26rpx
+}
+
+.couponandtips .info .t-img {
+    margin-top: 20rpx;
+    width: 100%
+}

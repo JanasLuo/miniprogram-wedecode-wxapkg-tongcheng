@@ -1,0 +1,1 @@
+<search-assist-list clearable bind:clear="clear" bind:onItemClick="onItemClick" list="{{list}}" title="搜索历史" wx:if="{{list.length}}"></search-assist-list>

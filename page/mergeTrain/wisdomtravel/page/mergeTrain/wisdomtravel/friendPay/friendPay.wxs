@@ -1,0 +1,7 @@
+var cTtime = (function(t, e) {
+  var r = 0;
+  return (t > 0 && (r = 0 == e ? Math.floor(t / 10) : t % 10), r)
+});
+module.exports = ({
+  cTtime: cTtime,
+});

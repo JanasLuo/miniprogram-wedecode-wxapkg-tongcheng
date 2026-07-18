@@ -1,0 +1,58 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.order-pop-head {
+    padding: 40rpx 0;
+    text-align: center
+}
+
+.order-pop-head-info {
+    color: #004d33;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 1
+}
+
+.order-pop-content {
+    padding-bottom: 160rpx
+}
+
+.order-pop-foot {
+    align-items: center;
+    background: #fff;
+    box-shadow: 0 8rpx 32rpx 0 rgba(0,0,0,.16);
+    box-sizing: border-box;
+    display: flex;
+    height: 130rpx;
+    justify-content: space-between;
+    line-height: 1;
+    padding: 0 20rpx 0 28rpx
+}
+
+.order-pop-head-info-station {
+    display: inline-block;
+    max-width: 160rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    white-space: nowrap
+}
+
+.order-pop-submit-btn {
+    align-items: center;
+    background: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 90rpx;
+    justify-content: center;
+    width: 100%
+}
+
+.order-pop-head-info-seat {
+    color: #004d33;
+    font-size: 24rpx;
+    line-height: 1;
+    margin-top: 16rpx
+}

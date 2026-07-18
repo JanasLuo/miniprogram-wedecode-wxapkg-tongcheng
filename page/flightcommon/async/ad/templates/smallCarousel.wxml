@@ -1,0 +1,14 @@
+<template name="smallCarousel">
+    <view class="ad-small-carousel" style="transform: translateX({{smallCarouselTranslateX}})">
+        <button catch:tap="onAction" class="ad-small-carousel-button {{adItems.length>1?'more-than-one':''}}" data-actions="{{item._actions}}" data-index="{{adItems.length>1&&index===adItems.length-2?0:adItems.length>1&&index===adItems.length-1?1:index}}" data-share-info="{{item._shareInfo}}" hoverClass="none" openType="{{item._buttonType}}" wx:for="{{adItems}}" wx:key="index">
+            <view class="ad-small-carousel-item" data-actions="{{item._actions}}" data-index="{{adItems.length>1&&index===adItems.length-2?0:adItems.length>1&&index===adItems.length-1?1:index}}" style="background: linear-gradient(180deg, {{item.TOP_COLOR||'#ECF8FF'}} 0%, {{item.BOTTOM_COLOR||'#FFF'}} 100%)">
+                <image class="left-icon" mode="heightFix" src="{{item.LEFT_ICON}}" wx:if="{{item.LEFT_ICON}}"></image>
+                <view class="text">
+                    <rich-text class="rich-text" nodes="{{item.TEXT}}"></rich-text>
+                </view>
+                <view class="time {{item.LT1D?'lt1d':''}}" wx:if="{{item.T}}">{{item.T}}</view>
+                <image class="right-icon" mode="heightFix" src="{{item.RIGHT_ICON}}" wx:elif="{{item.RIGHT_ICON}}"></image>
+            </view>
+        </button>
+    </view>
+</template>

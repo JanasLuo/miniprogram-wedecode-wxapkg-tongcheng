@@ -1,0 +1,70 @@
+<import src="template/index.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/grabDeadlinePicker/grabDeadlinePicker.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/iflightOrderCheckTypePop/iflightOrderCheckTypePop.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/insurance/insurance.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/kyfwLogin/kyfwLogin.wxml"></import>
+<import src="./page/mergeTrain/wisdomtravel/book2/components/loginPromition/loginPromition.wxml"></import>
+<view class="p-detail-placeholder" style="{{doubleButton?'height:250rpx;':''}}"></view>
+<view class="p-detail-box">
+    <view class="agreement-bar-box" hidden="{{isShowDetail||passengersLength<1}}" style="display:{{(transferType=='TT'||transferType=='TTT')&&!wXxieyi?'none;':''}}" wx:if="{{showAgreement&&(!doubleButton||doubleButton&&wXxieyi)}}">
+        <agreementBar airRules="{{airRules}}" airlineCodeConfig="{{airlineCodeConfig}}" allAddValue="{{allAddValue}}" bind:agree="submit" bind:handleFlightAgreement="handleFlightAgreement" bind:rulesLoaded="handleRulsLoaded" caAgreement="{{caAgreement}}" combinationSeats="{{combinationSeats}}" doubleButton="{{doubleButton}}" ffbook2OrderAB="{{ffbook2OrderAB}}" id="agreement" passengers="{{passengers}}" routeData="{{routeData}}" showIncreaseData="{{showIncreaseData}}" tempInfos="{{tempInfos}}" tempSerialId="{{tempSerialId}}" trafficType="{{transferType}}" transferType="{{transferType}}" trueUnionFlightFlag="{{trueUnionFlightFlag}}" wXxieyi="{{wXxieyi}}" wXxieyiAB="{{wXxieyiAB}}"></agreementBar>
+    </view>
+    <template is="doubleButton" data="{{isShowDetail:isShowDetail,totalPrice:totalPrice,displayTotalPrice:displayTotalPrice,priceData:priceData,btnServiceData:btnServiceData,discountPrice:discountPrice,discounts:discounts,hasPredictChdTip:hasPredictChdTip,hasSeniorPredictTip:hasSeniorPredictTip,isShowDiscountTips:isShowDiscountTips,page:page,hasDBMonthCardFlag:hasDBMonthCardFlag,isPriceNormalization:isPriceNormalization,normaliedPriceDetail:normaliedPriceDetail,guideDiscoutPlan:guideDiscoutPlan,priceNormalizeConf:priceNormalizeConf,b2jiageAB:b2jiageAB}}" wx:if="{{doubleButton}}"></template>
+    <template is="footer" data="{{isShowDetail:isShowDetail,totalPrice:totalPrice,displayTotalPrice:displayTotalPrice,numberOfTickets:numberOfTickets,priceData:priceData,discountPrice:discountPrice,passengersLength:passengersLength,transferType:transferType,restMin:restMin,page:page,priceTips:priceTips,bookType:bookType,ttbookPirceAbTestBoolean:ttbookPirceAbTestBoolean,trafficType:trafficType,tfCashBackInfo:tfCashBackInfo,hasPredictChdTip:hasPredictChdTip,hasSeniorPredictTip:hasSeniorPredictTip,isShowDiscountTips:isShowDiscountTips,ffReducePrice:ffReducePrice,ffTotalDiscount:ffTotalDiscount,flightMilesPrice:flightMilesPrice,flightVoucherPrice:flightVoucherPrice,newTicketPirce:newTicketPirce,isPriceNormalization:isPriceNormalization,normaliedPriceDetail:normaliedPriceDetail,guideDiscoutPlan:guideDiscoutPlan,priceNormalizeConf:priceNormalizeConf,b2jiageAB:b2jiageAB,oilAndOtherPriceAB:oilAndOtherPriceAB,ffNewPriceDetailAB:ffNewPriceDetailAB}}" wx:else></template>
+</view>
+<popMask id="priceDetail">
+    <view class="ff-child-tip" wx:if="{{avgTicketPrice}}">
+        <view class="ff-child-icon">
+            <view wx:if="{{childBabyCount.adultNum>0}}">
+                <hxIcon class="hx-child-line" name="adult"></hxIcon>
+                <span>{{childBabyCount.adultNum}}成人</span>
+            </view>
+            <view wx:if="{{childBabyCount.childrenNum>0}}">
+                <hxIcon class="hx-child-line" name="child"></hxIcon>
+                <span>{{childBabyCount.childrenNum}}儿童</span>
+            </view>
+            <view wx:if="{{childBabyCount.babyNum>0}}">
+                <hxIcon class="hx-child-line" name="kid-line"></hxIcon>
+                <span>{{childBabyCount.babyNum}}婴儿</span>
+            </view>
+        </view>
+        <view>人均机票价格¥{{avgTicketPrice}}（不包含机建+燃油费用）</view>
+    </view>
+    <view class="cash-back-title" slot="head" wx:if="{{tfCashBackInfo&&tfCashBackInfo.amount&&tfCashBackInfo.passengerNum}}">
+        <view class="cash-back-title-h1">本单出行后<text>可提现¥{{tfCashBackInfo.amount*tfCashBackInfo.passengerNum}}！</text>
+        </view>
+        <view class="cash-back-title-h2">
+            <view class="cash-back-title-tag">无套路</view>
+            <view class="cash-back-title-h2-txt">完成出行即可直接领现金！</view>
+        </view>
+    </view>
+    <view class="airport-subsidies" slot="head" wx:elif="{{ffDeductInfo&&ffDeductInfo.deduction}}">
+        <image mode="widthFix" src="https://file.40017.cn/trainwechat/hx/flight-headUrl.png"></image>
+    </view>
+    <view class="airport-subsidies" slot="head" wx:elif="{{transferType=='TF'||transferType=='FT'}}">
+        <image mode="widthFix" src="{{flightHeaderConfig.flightCouponUrl||'https://file.40017.cn/trainwechat/hx/flight-headUrl.png'}}"></image>
+    </view>
+    <view class="airport-subsidies {{!(discountPrice||flightMilesPrice||flightVoucherPrice)&&'airport-subsidies-normal'}}" slot="head" wx:elif="{{transferType=='FF'}}">
+        <image mode="widthFix" src="{{activityAdHeadUrl||flightHeaderConfig.flightCouponUrl||'https://file.40017.cn/trainwechat/hx/flight-headUrl.png'}}" wx:if="{{discountPrice||flightMilesPrice||flightVoucherPrice}}"></image>
+        <image mode="widthFix" src="{{'https://file.40017.cn/trainwechat/hx/hx_ff_price_banner.png'}}" wx:else></image>
+    </view>
+    <view class="p-mask-ffdisocunt-banner" wx:if="{{transferType==='FF'&&(discountPrice||flightMilesPrice||flightVoucherPrice)}}">
+        <image class="discount-img" src="https://file.40017.cn/trainwechat/hx/hx_ff_price_discount_tit.png" wx:if="{{flightMilesPrice||flightVoucherPrice}}"></image>
+        <image class="discount-img_full" src="https://file.40017.cn/trainwechat/hx/hx_ff_price_full_discount_tit.png" wx:else></image>
+        <text>¥{{discountPrice}}</text>
+        <text class="p-mask-ffdisocunt-banner-sub" wx:if="{{flightMilesPrice||flightVoucherPrice}}">，预计可再省<text style="color:#FF6A39">¥{{flightMilesPrice+flightVoucherPrice}}</text>
+        </text>
+    </view>
+    <view class="p-mask-container {{transferType=='FF'||transferType=='FT'||transferType=='TF'?'flight-mask-container':''}} {{(transferType=='FF'||transferType=='FT'||transferType=='TF')&&tfCashBackInfo&&tfCashBackInfo.amount&&tfCashBackInfo.passengerNum&&'no-rd'}} {{transferType==='FF'&&'new-price-d-mark'}} {{isPriceNormalization&&'jiage-gaiban'}}">
+        <block wx:if="{{transferType==='FF'}}">
+            <template is="ffDetail" data="{{totalPrice:totalPrice,priceData:priceData,routePriceData:routePriceData,isSameType:isSameType,discountPrice:discountPrice,discounts:discounts,flightDiscounts:flightDiscounts,transferType:transferType,tfCashBackInfo:tfCashBackInfo,isMultiSameTrain:isMultiSameTrain,routeData:routeData,newPriceTip:newPriceTip,flightVoucherData:flightVoucherData,hasFlightVoucher:hasFlightVoucher,flightMilesData:flightMilesData,hasFlightMiles:hasFlightMiles,newTicketPirce:newTicketPirce,ffDiscountNum:ffDiscountNum}}" wx:if="{{!showFFTotalPrice}}"></template>
+            <template is="ffConnectNewDetail" data="{{ffConnectPriceDetail:ffConnectPriceDetail,flightVoucherData:flightVoucherData,hasFlightVoucher:hasFlightVoucher,flightMilesData:flightMilesData,hasFlightMiles:hasFlightMiles,ffDeductInfo:ffDeductInfo,newTicketPirce:newTicketPirce,ffDiscountNum:ffDiscountNum,ffNewPriceDetailAB:ffNewPriceDetailAB}}" wx:else></template>
+        </block>
+        <block wx:else>
+            <template is="detail" data="{{totalPrice:totalPrice,priceData:priceData,routePriceData:routePriceData,isSameType:isSameType,discountPrice:discountPrice,discounts:discounts,flightDiscounts:flightDiscounts,transferType:transferType,tfCashBackInfo:tfCashBackInfo,isMultiSameTrain:isMultiSameTrain,routeData:routeData,newPriceTip:newPriceTip,flightVoucherData:flightVoucherData,hasFlightVoucher:hasFlightVoucher,flightMilesData:flightMilesData,hasFlightMiles:hasFlightMiles,ffDiscountNum:ffDiscountNum,isTikcetPirceEqual1:isTikcetPirceEqual1,bookType:bookType,isHxYuYue:isHxYuYue}}" wx:if="{{!showFFTotalPrice}}"></template>
+            <template is="ffConnectDetail" data="{{ffConnectPriceDetail:ffConnectPriceDetail,flightVoucherData:flightVoucherData,hasFlightVoucher:hasFlightVoucher,flightMilesData:flightMilesData,hasFlightMiles:hasFlightMiles,ffDeductInfo:ffDeductInfo,ffDiscountNum:ffDiscountNum}}" wx:else></template>
+        </block>
+    </view>
+    <view class="p-mask-footer {{transferType==='FF'&&'p-mask-footer_ff'}}" style="{{doubleButton?'height: 90px;':''}}"></view>
+</popMask>
+<refundChangeRules agreementData="{{agreementData}}" bind:handleCheckContent="handleCheckContent" bind:handleNewFlightAgreeNext="handleNewFlightAgreeNext" bind:trackBySnapshot="handleSaveTggTrackSnapshot" id="refundChangeRules" refundRules="{{refundRules}}" routes="{{routes}}"></refundChangeRules>

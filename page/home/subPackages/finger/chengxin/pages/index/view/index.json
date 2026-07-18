@@ -1,0 +1,1 @@
+{"component":true,"pureDataPattern":"^_","usingComponents":{"cx-history":"./cx-history/index","cx-guide":"./cx-guide/index","cx-operate":"./cx-operate/index","cx-list-view":"./cx-list-view/index"},"styleIsolation":"apply-shared"}

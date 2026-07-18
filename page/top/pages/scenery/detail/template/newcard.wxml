@@ -1,0 +1,23 @@
+<template name="newdetailCard">
+    <popup-pageContainer bind:close="souClosePop" visible="{{showCardPop||showCardMessPop}}">
+        <view class="card">
+            <view class="popMask"></view>
+            <view class="cardConBox">
+                <view class="cardCon" wx:if="{{!showCardMessPop}}">
+                    <view class="cardTitle">
+                        <image src="https://img1.40017.cn/cn/s/2021/txcx/detail_wx_icon.png"></image>
+                        <text>微信搜一搜 用户专享</text>
+                    </view>
+                    <text class="tip">温馨提示</text>
+                    <text class="congratulations">恭喜您</text>
+                    <view class="cardTxt">您有<text>一张微信立减优惠券</text>待领取</view>
+                    <view class="cardTxt">满{{cardContent.leastCost}}元<text>立减{{cardContent.reduceCost}}元</text>数量有限</view>
+                    <view bindtap="souGetCardBtn" class="btn">立即领取</view>
+                </view>
+                <view bindtap="souClosePop" class="cardCloseBtn">
+                    <image src="https://img1.40017.cn/cn/s/2018/miniprogram/tcyl/order/close_btn.png"></image>
+                </view>
+            </view>
+        </view>
+    </popup-pageContainer>
+</template>

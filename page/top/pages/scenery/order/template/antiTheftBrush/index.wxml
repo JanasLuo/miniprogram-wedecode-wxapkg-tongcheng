@@ -1,0 +1,17 @@
+<template name="antiTheftBrush">
+    <view bindtap="goBannerTips" class="trans-box {{sidNotice?'brush-show':''}}" mark:trackId="100410">
+        <eventTrack trackData="100409">
+            <view class="anti-theft-brush {{sidNotice?'brush-show':''}}">
+                <view class="flex-center-start">
+                    <mpImage myClass="brush-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_tclogo@2x.png"></mpImage>
+                    <view class="brush-line"></view>
+                    <text>保证正规渠道出票</text>
+                </view>
+                <view class="flex-center-start">
+                    <text>防坑指南查询</text>
+                    <mpImage myClass="brush-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_right_red@2x.png"></mpImage>
+                </view>
+            </view>
+        </eventTrack>
+    </view>
+</template>

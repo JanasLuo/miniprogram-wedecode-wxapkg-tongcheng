@@ -1,0 +1,1 @@
+<detainmentPop bind:closedetainmentPopupTrack="closedetainmentPopupTrack" bind:setDetainmentPopShowNum="setDetainmentPopShowNum" cityId="{{cityId}}" id="detainmentPopComponent" locationInfo="{{locationInfo}}" openId="{{user.openId}}" pageType="{{3}}" unionId="{{user.unionId}}" wx:if="{{searchCompleted}}"></detainmentPop>

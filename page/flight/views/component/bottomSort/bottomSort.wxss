@@ -1,0 +1,71 @@
+.sort-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 30rpx 30rpx
+}
+
+.sort-box>wx-view {
+    border: 1px solid #d1d1d1;
+    border-radius: 10rpx;
+    color: #666;
+    font-size: 30rpx;
+    margin-bottom: 30rpx;
+    padding: 23rpx 0;
+    text-align: center;
+    width: 48%
+}
+
+.sort-box>wx-view.on {
+    border-color: #19c580;
+    color: #19c580
+}
+
+.sort-box>wx-view::before {
+    content: "";
+    display: inline-block;
+    height: 32rpx;
+    margin-right: 12rpx;
+    vertical-align: middle;
+    width: 32rpx
+}
+
+.sort-box .icon-0::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/fr-time.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-0.on::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/fr-time-on.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-1::before,.sort-box .icon-2::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/fr-price.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-1.on::before,.sort-box .icon-2.on::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/fr-price-on.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-3::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/time-mon.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-3.on::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/time-mon-on.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-4::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/time-even.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.sort-box .icon-4.on::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/time-even-on.png") no-repeat;
+    background-size: 100% 100%
+}

@@ -1,0 +1,33 @@
+<view class="tailor-modal" wx:if="{{visible}}">
+    <view class="tailor-container flex-box flex-v h-flex-center">
+        <block wx:if="{{!orderNo&&!succeed}}">
+            <image class="image" src="https://pic5.40017.cn/i/ori/1pltLUtxuiA.gif"></image>
+            <view class="text">提交中...</view>
+        </block>
+        <block wx:elif="{{orderNo&&!succeed}}">
+            <image class="image" src="https://pic5.40017.cn/i/ori/1plutkV5p60.gif"></image>
+            <view class="text">提交成功</view>
+        </block>
+        <block wx:else>
+            <image class="image" src="https://pic5.40017.cn/i/ori/1pokCczXVrW.gif"></image>
+            <view class="text">正在为您安排专业{{specialist}}</view>
+            <view class="message" wx:if="{{timePeriod==='morning'}}">早上好，美好的一天开始啦！需求单提交成功！{{specialist}}将在9:30前与你电话联系沟通详细行程，注意接听哦！</view>
+            <view class="message" wx:elif="{{timePeriod==='day'}}">需求单提交成功！{{specialist}}稍后会电话联系您，沟通详细行程，请注意接听哦！</view>
+            <view class="message" wx:else>夜深了，{{specialist}}将在早上9:30前与你电话联系，沟通详细行程，请注意接听哦！</view>
+            <view class="info">
+                <view class="flex-box mb-8">
+                    <view class="flex0 w-144">目的地</view>
+                    <view>{{destName}}</view>
+                </view>
+                <view class="flex-box">
+                    <view class="w-144">联系电话</view>
+                    <view>{{mobile}}</view>
+                </view>
+            </view>
+            <view class="flex-box h-flex-between">
+                <button bindtap="onClose" class="close">关闭</button>
+                <button bindtap="onCheck" class="check">查看定制单</button>
+            </view>
+        </block>
+    </view>
+</view>

@@ -1,0 +1,44 @@
+@import "../../../page/home/ordernew/sky/components/order-list/template/error-view/error-view.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-list/template/loading-view/loading-view.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-list/template/loading-bottom/loading-bottom.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-list/template/end-bottom/end-bottom.wxss";
+
+@import "../../../page/home/ordernew/sky/components/order-list/template/booking-navbar/booking-navbar.wxss";
+
+.order-list {
+    height: 100%;
+    width: 100%
+}
+
+.empty-page {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 46rpx;
+    margin-top: 30rpx
+}
+
+.empty-page .empty-img {
+    height: 200rpx;
+    margin-bottom: 30rpx;
+    width: 200rpx
+}
+
+.empty-page .empty-label {
+    color: #9fa4b0;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 28rpx
+}
+
+.fade-show {
+    opacity: 1
+}
+
+.fade-out {
+    display: none!important;
+    opacity: 0
+}

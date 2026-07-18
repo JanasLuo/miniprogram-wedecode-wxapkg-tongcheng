@@ -1,0 +1,5 @@
+.private-img {
+    border-radius: 6px;
+    height: 208px;
+    width: 100%
+}

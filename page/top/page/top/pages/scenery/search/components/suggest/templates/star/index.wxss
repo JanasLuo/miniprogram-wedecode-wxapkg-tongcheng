@@ -1,0 +1,14 @@
+.search-suggest-star {
+    align-items: center;
+    background-color: #eaeef3;
+    border-radius: 4rpx;
+    color: #59758c;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 26rpx;
+    justify-content: center;
+    margin-left: 8rpx;
+    width: 32rpx
+}

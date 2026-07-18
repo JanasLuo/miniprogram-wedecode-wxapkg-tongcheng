@@ -1,0 +1,204 @@
+@import "../page/traincommon/style/common.wxss";
+
+wx-em.down {
+    right: auto;
+    transform: rotate(90deg)
+}
+
+.placeholder-class {
+    color: #ccc
+}
+
+.page-retrieve-pass {
+    background: #f2f4f7;
+    height: 100%;
+    width: 100%
+}
+
+.text-clear {
+    margin-left: 3px
+}
+
+.mr {
+    margin-right: 10px
+}
+
+.tab-list {
+    background: #fff;
+    color: #333;
+    font-size: 30rpx;
+    height: 110rpx;
+    line-height: 110rpx;
+    margin-bottom: 20rpx;
+    text-align: center
+}
+
+.tab-list .flex1 {
+    position: relative;
+    z-index: 1
+}
+
+.tab-list.thin-border-all:before {
+    border-color: #f0f0f0;
+    border-left-width: 0;
+    border-right-width: 0
+}
+
+.tab-list .thin-border-right::before {
+    border-color: #f0f0f0;
+    height: 40rpx;
+    margin-top: -20rpx;
+    top: 50%
+}
+
+.tab-list .active {
+    color: #00c777;
+    font-weight: 700;
+    position: relative
+}
+
+.tab-list .active:after {
+    background: #00c777;
+    border-radius: 3rpx;
+    bottom: 0;
+    content: "";
+    height: 6rpx;
+    left: 50%;
+    margin-left: -60rpx;
+    position: absolute;
+    width: 120rpx
+}
+
+.facialMatch .card-container {
+    padding-top: 0
+}
+
+.facialMatch .card-content {
+    padding: 0
+}
+
+.facialMatch .card-info {
+    font-size: 30rpx;
+    height: 116rpx;
+    width: auto
+}
+
+.facialMatch .card-info.thin-border-bottom:before {
+    border-color: #f0f0f0;
+    margin-left: 32rpx
+}
+
+.facialMatch .card-type {
+    margin-left: 32rpx;
+    min-width: 150rpx
+}
+
+.facialMatch .card-info .arrow-down {
+    border: 10rpx solid transparent;
+    border-top-color: #b2b2b2;
+    display: inline-block;
+    font-size: 0;
+    margin: 5rpx 26rpx 0 12rpx;
+    vertical-align: middle
+}
+
+.facialMatch .facial-footer {
+    padding: 40rpx 0
+}
+
+.facialMatch .facial-footer.thin-border-top:before {
+    border-color: #f0f0f0
+}
+
+.facialMatch .facial-btn {
+    background: #00c777;
+    border-radius: 48rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 96rpx;
+    line-height: 96rpx;
+    margin: 0 32rpx;
+    text-align: center
+}
+
+.facialMatch .facial-btn-opacity {
+    opacity: .4
+}
+
+.facialMatch .facial-tips {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    padding: 40rpx 52rpx
+}
+
+.facialMatch .facial-tips .linker {
+    color: #6e88d2
+}
+
+.facialMatch .facial-tips.txt-center {
+    text-align: center
+}
+
+.card-type .icon-1th {
+    margin-left: 12rpx
+}
+
+.pn-explain {
+    color: #333;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    padding: 0 32rpx 60rpx
+}
+
+.pn-item {
+    background: #fafafa;
+    border-radius: 20rpx;
+    margin-top: 20rpx;
+    padding: 28rpx 24rpx
+}
+
+.pn-item wx-view {
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-left: -14rpx;
+    padding-bottom: 20rpx
+}
+
+.login-pref-wrap {
+    margin: 0 4rpx
+}
+
+.scan-card {
+    color: #5680e9;
+    font-size: 26rpx;
+    width: 138rpx
+}
+
+.refuse-tip {
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28rpx;
+    margin-top: 40rpx
+}
+
+.tip-left-line,.tip-right-line {
+    background-image: linear-gradient(251deg,hsla(0,0%,93%,0),#d8d8d8 97%);
+    border-radius: 1.5rpx;
+    height: 2rpx;
+    opacity: .6;
+    width: 176rpx
+}
+
+.tip-left-line {
+    transform: scaleX(-1)
+}
+
+.refuse-tip .tip-text {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin: 0 32rpx
+}

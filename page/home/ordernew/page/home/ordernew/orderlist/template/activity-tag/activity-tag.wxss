@@ -1,0 +1,12 @@
+.activity-tag {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    margin-left: 10rpx
+}
+
+.activity-tag .activity-tag__img {
+    background-color: #fff;
+    height: 32rpx;
+    width: 205rpx
+}

@@ -1,0 +1,154 @@
+<popMask id="explainMask">
+    <block wx:if="{{equityInfoList.length}}">
+        <block wx:if="{{ccxqiNew=='A'}}">
+            <view class="multi-head-area" slot="head">
+                <view class="logo"></view>
+                <view catchtap="closeSkuDescFn" class="close"></view>
+                <view class="title">
+                    <text>{{productName}}</text>
+                    <rich-text hidden="{{!headSalePoint}}" nodes="{{headSalePoint}}"></rich-text>
+                </view>
+            </view>
+            <view class="multi-whole-box">
+                <view class="main-area">
+                    <block wx:if="{{visible}}">
+                        <swiper bindchange="eventhandle" circular="{{equityInfoList.length>2}}" class="product-swiper" nextMargin="200rpx" previousMargin="210rpx">
+                            <swiper-item wx:for="{{equityInfoList}}" wx:key="index">
+                                <view class="product-img {{index==currentIndex&&'current'}}">
+                                    <view class="bottom-bg"></view>
+                                    <view class="tag">权益{{index+1}}</view>
+                                    <image src="{{item.equityPhoto}}"></image>
+                                    <view class="product-info">
+                                        <text class="product-title">{{item.equityName}}</text>
+                                        <view class="product-sale-point">{{item.equitySalePoint}}</view>
+                                    </view>
+                                </view>
+                            </swiper-item>
+                        </swiper>
+                        <view class="indicator">
+                            <view class="dot {{index==currentIndex&&'active'}}" wx:for="{{equityInfoList}}" wx:key="index"></view>
+                        </view>
+                    </block>
+                    <view class="placeholder-swiper" wx:else></view>
+                    <view class="equity-detail {{showToggle&&'hidden'}}" hidden="{{!equityInfoList[currentIndex].equityDetail}}">
+                        <view class="arrow"></view>
+                        <view class="right-bg"></view>
+                        <view class="left-bg"></view>
+                        <view class="e-commerce-content" wx:if="{{equityInfoList[currentIndex].equityCode==shelfEnum.sellGood}}">
+                            <view class="e-commerce-box" wx:if="{{equityInfoList[currentIndex].productName}}">
+                                <image class="e-commerce-pic" src="{{equityInfoList[currentIndex].recomPic}}" wx:if="{{equityInfoList[currentIndex].recomPic}}"></image>
+                                <view class="e-commerce-box-right">
+                                    <view class="e-commerce-title">{{equityInfoList[currentIndex].productName}}</view>
+                                    <view class="e-commerce-tag" wx:if="{{equityInfoList[currentIndex].productTag1||equityInfoList[currentIndex].productTag2}}">
+                                        <view class="tag-item thin-border-all" wx:if="{{equityInfoList[currentIndex].productTag1}}">{{equityInfoList[currentIndex].productTag1}}</view>
+                                        <view class="tag-item thin-border-all" wx:if="{{equityInfoList[currentIndex].productTag2}}">{{equityInfoList[currentIndex].productTag2}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="e-commerce-tips flex-box v-flex-center">
+                                <view class="tips-icon"></view>
+                                <view class="tips-text">{{equityInfoList[currentIndex].productIntro}}</view>
+                            </view>
+                            <view class="e-commerce-detail">
+                                <sellGoodDetail bind:goSellGoodDetail="goSellGoodDetail" data-index="{{currentIndex}}" detailInfo="{{equityInfoList[currentIndex]}}"></sellGoodDetail>
+                            </view>
+                        </view>
+                        <view class="rich-text-box" id="rich-text" wx:else>
+                            <rich-text nodes="{{equityInfoList[currentIndex].equityDetail==shelfEnum.insurance?compensateNotice||insuranceIntroduce:equityInfoList[currentIndex].equityDetail}}"></rich-text>
+                            <view wx:if="{{equityInfoList[currentIndex].equityDetail==shelfEnum.insurance&&compensateNoticeUrl}}">
+                                <convertHtml html="{{compensateNoticeUrl}}"></convertHtml>
+                            </view>
+                            <view catch:tap="handleToggle" class="toggle-view" wx:if="{{showToggle}}">展开全部<view class="hide-arrow"></view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="product-detail" hidden="{{!productDetail}}">
+                        <view class="product-detail-title">
+                            <view class="line-left"></view>套餐全部说明<view class="line-right"></view>
+                        </view>
+                        <rich-text nodes="{{productDetail}}"></rich-text>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="multi-head-area multi-toggle-box" slot="head">
+                <view class="bg"></view>
+                <view catchtap="closeSkuDescFn" class="close"></view>
+                <view class="title">
+                    <text>{{productName}}</text>
+                    <rich-text hidden="{{!headSalePoint}}" nodes="{{headSalePoint}}"></rich-text>
+                </view>
+            </view>
+            <view class="multi-toggle-box">
+                <view class="main-area">
+                    <view class="product-info-item" wx:for="{{equityInfoList}}" wx:key="index">
+                        <view bind:tap="selectIndex" class="product-info" data-index="{{index}}">
+                            <view class="product-title">{{item.equityName}}</view>
+                            <view class="product-sale-point">{{item.equitySalePoint}}</view>
+                            <view class="product-sale-point-icon {{item.open&&'current'}}" wx:if="{{item.equityDetail}}"></view>
+                        </view>
+                        <view class="equity-detail" wx:if="{{item.open}}">
+                            <view class="e-commerce-content" wx:if="{{item.equityCode==shelfEnum.sellGood}}">
+                                <view class="e-commerce-box" wx:if="{{item.productName}}">
+                                    <image class="e-commerce-pic" src="{{item.recomPic}}" wx:if="{{item.recomPic}}"></image>
+                                    <view class="e-commerce-box-right">
+                                        <view class="e-commerce-title">{{item.productName}}</view>
+                                        <view class="e-commerce-tag" wx:if="{{item.productTag1||item.productTag2}}">
+                                            <view class="tag-item thin-border-all" wx:if="{{item.productTag1}}">{{item.productTag1}}</view>
+                                            <view class="tag-item thin-border-all" wx:if="{{item.productTag2}}">{{item.productTag2}}</view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="e-commerce-tips flex-box v-flex-center">
+                                    <view class="tips-icon"></view>
+                                    <view class="tips-text">{{item.productIntro}}</view>
+                                </view>
+                                <view class="e-commerce-detail">
+                                    <sellGoodDetail bind:goSellGoodDetail="goSellGoodDetail" data-index="{{index}}" detailInfo="{{item}}"></sellGoodDetail>
+                                </view>
+                            </view>
+                            <view class="rich-text-box" id="rich-text" wx:else>
+                                <rich-text nodes="{{item.equityDetail==shelfEnum.insurance?compensateNotice||insuranceIntroduce:item.equityDetail}}"></rich-text>
+                                <view wx:if="{{item.equityDetail==shelfEnum.insurance&&compensateNoticeUrl}}">
+                                    <convertHtml html="{{compensateNoticeUrl}}"></convertHtml>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="product-detail" hidden="{{!productDetail}}">
+                        <view class="product-detail-title">
+                            <view class="line-left"></view>套餐全部说明<view class="line-right"></view>
+                        </view>
+                        <rich-text nodes="{{productDetail}}"></rich-text>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </block>
+    <block wx:else>
+        <view class="head-area single" slot="head">
+            <view class="bg {{sellGoodNewStyle?'small':''}}"></view>
+            <view class="title">
+                <text>{{productName}}</text>
+                <rich-text hidden="{{!salePoint}}" nodes="{{salePoint}}"></rich-text>
+            </view>
+        </view>
+        <view class="sell-good-detail-new" wx:if="{{sellGoodNewStyle}}">
+            <sellGoodDetail detailInfo="{{sellGoodDetailInfo}}"></sellGoodDetail>
+        </view>
+        <view class="main-area single" wx:else>
+            <image hidden="{{!productPhoto}}" src="{{productPhoto}}"></image>
+            <view class="product-detail {{categoryType=='9531'?'sell-good-detail':''}}" hidden="{{!productDetail}}">
+                <view class="arrow"></view>
+                <rich-text nodes="{{productDetail}}"></rich-text>
+                <view class="sell-good-img" wx:if="{{proDetailImg&&categoryType=='9531'}}">
+                    <image class="sell-good-pic" mode="widthFix" src="{{proDetailImg}}"></image>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view slot="foot" wx:if="{{categoryType!='9531'}}">
+        <slot name="skuFoot"></slot>
+    </view>
+</popMask>

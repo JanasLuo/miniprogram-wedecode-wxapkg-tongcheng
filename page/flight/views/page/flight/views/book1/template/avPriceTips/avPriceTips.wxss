@@ -1,0 +1,28 @@
+@import "../passenger/passenger.wxss";
+
+.av-price-tips {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 16rpx 16rpx 0 0;
+    display: flex;
+    height: 76rpx;
+    padding-left: 28rpx
+}
+
+.no-radius {
+    border-radius: 0
+}
+
+.av-tips-l {
+    color: #333;
+    flex: 1;
+    font-size: 28rpx;
+    font-weight: 700
+}
+
+.av-tips-r {
+    color: #333;
+    flex: 0 0 auto;
+    font-size: 24rpx;
+    padding-right: 28rpx
+}

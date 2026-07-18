@@ -1,0 +1,90 @@
+@import "../../../../fcommon/styles/base.wxss";
+
+@import "careMode.wxss";
+
+.cal-wrap {
+    background: #fff;
+    color: #333;
+    height: 112rpx;
+    left: 0;
+    position: fixed;
+    right: 0;
+    z-index: 15
+}
+
+.cal-wrap .cal-space {
+    flex: 0 0 4rpx
+}
+
+.cal-wrap .cal-list {
+    height: 104rpx;
+    width: 1830rpx
+}
+
+.cal-wrap .cal-item {
+    align-items: center;
+    border-radius: 16rpx;
+    display: flex;
+    flex: 0 0 111rpx;
+    flex-direction: column;
+    font-size: 20rpx;
+    height: 104rpx;
+    justify-content: space-around;
+    letter-spacing: 1rpx;
+    margin-right: 5rpx;
+    padding: 12rpx 0
+}
+
+.cal-wrap .cal-item.cur-day {
+    background: #06c584;
+    color: #fff
+}
+
+.cal-wrap .cal-item .day {
+    font-size: 24rpx;
+    letter-spacing: 1rpx
+}
+
+.cal-wrap .cal-item .week {
+    color: #666
+}
+
+.cal-wrap .cal-item.cur-day .week {
+    color: #fff
+}
+
+.cal-wrap .enterbtn {
+    background: #fff;
+    font-size: 24rpx;
+    height: 112rpx;
+    padding: 24rpx 0 24rpx 24rpx;
+    position: absolute;
+    right: 0;
+    top: -4rpx;
+    width: 112rpx;
+    z-index: 17
+}
+
+.cal-wrap .enterbtn .cal-right {
+    position: absolute;
+    right: 16rpx;
+    top: 38rpx
+}
+
+.cal-wrap .shadow {
+    background: url("https://file.40017.cn/assets/miniApp/book1/calendar/shadow1.png") no-repeat;
+    background-size: 50rpx 116rpx;
+    bottom: 0;
+    position: absolute;
+    right: 110rpx;
+    top: 0;
+    width: 50rpx;
+    z-index: 16
+}
+
+.bg {
+    background: linear-gradient(270deg,#3cbaa2,rgba(33,195,135,0));
+    margin-left: 152rpx;
+    pointer-events: none;
+    z-index: 999
+}

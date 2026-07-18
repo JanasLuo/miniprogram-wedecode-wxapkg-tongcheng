@@ -1,0 +1,110 @@
+<import src="./templates/grabCoupons.wxml"></import>
+<import src="./templates/priceDetailLayer.wxml"></import>
+<import src="./newTemps/newGrabInfo.wxml"></import>
+<import src="./newTemps/newTopTips.wxml"></import>
+<import src="./newTemps/busBaoDiInfo.wxml"></import>
+<navbar background="#06C584" bind:navigateback="backClick" customTitle="{{true}}" customBack="{{true}}" isDarkBtn="{{false}}" path="page/mergeTrain/baodi/grabBaodiPlan/grabBaodiPlan" showHome="{{false}}">
+    <view slot="navtitle" style="color:#fff;text-align:{{navbar.isIPhone?'center':'left'}};font-weight:bold">
+        <text>{{navbar.title}}</text>
+    </view>
+</navbar>
+<view class="page-head-bg"></view>
+<view class="main">
+    <template is="newTopTips" data="{{guaranteeInfo:guaranteeInfo,isGrabing:isGrabing}}"></template>
+    <view class="main-body">
+        <view class="train-info">
+            <template is="newGrabInfo" data="{{isGrabing:isGrabing,grabSeatInfo:grabSeatInfo,grabRealEndTime:grabRealEndTime,grabRate:grabRate,grabInfo:grabInfo,seatClassCode:seatClassCode,grabTrainList:grabTrainList,grabAdvanceChecked:grabAdvanceChecked,grabRateLevel:grabRateLevel,grabFitRule:grabFitRule}}"></template>
+            <view class="baodi-panel">
+                <view class="baodi-panel-title flex-box v-flex-center">
+                    <view class="baodi-card-title"></view>
+                    <view class="baodi-lbl2">100%保障出行</view>
+                </view>
+                <template is="busBaoDiInfo" data="{{plan:guaranteeInfo}}" wx:if="{{guaranteeInfo._type=='bus'}}"></template>
+            </view>
+        </view>
+        <view class="contactmodel">
+            <view class="read-only-p" wx:if="{{isGrabing}}">
+                <view class="p-title">
+                    <view>乘客信息</view>
+                    <view class="p-title-sub">(使用抢票行程信息)</view>
+                </view>
+                <view class="p-cards">
+                    <view class="p-card thin-border-top" wx:for="{{passengerList}}" wx:key="index">
+                        <view class="p-card-name">{{item.passengerName}}</view>
+                        <view class="p-card-info-new">身份证 {{item.showCardNo}}</view>
+                    </view>
+                </view>
+            </view>
+            <contactmodel bind:attached="contactAttached" bindpassengerChange="passengerChange" fromDate="{{grabInfo.depDate}}" guaranteeType="1" id="contactmodel" isGrab="{{true}}" isWorkTime="{{isWorkTime}}" kpMoreConfig="{{kpMoreConfig}}" seatClassCode="{{seatClassCode}}" wx:else></contactmodel>
+        </view>
+        <view class="grabtime" wx:if="{{grabRealEndTime&&grabRealEndTime.showEndTime}}">
+            <view class="grabtime-head">
+                <view class="flex1">抢票截止时间</view>
+                <view class="grabtime-head-sub">{{grabRealEndTime.showEndTime}}截止抢票</view>
+            </view>
+            <view class="grabtime-tips" wx:if="{{guaranteeInfo._type=='bus'}}">
+                <text>*</text>若抢票成功，汽车票退票将由<text>车站收取¥{{guaranteeInfo.otherScheduleInfo.refundFee}}</text>退票手续费</view>
+        </view>
+        <view bindtap="showPayMethodModal" class="pay-card" wx:if="{{payMethodData.isShow}}">
+            <view class="pay-box flex-box v-flex-center">
+                <view class="pay-title flex1">支付方式</view>
+                <view class="pay-tip">{{payMethodData.checkNoSecretPay?'免密支付（先抢票后付款）':'微信支付（先付款后抢票）'}}</view>
+                <view class="icon-1th icon-arrow-rigth"></view>
+            </view>
+        </view>
+        <view class="voucher-box" wx:if="{{!hiddenReduceTemp}}">
+            <view class="voucher-box-head">同程优惠</view>
+            <template is="grabCoupons" data="{{isGrabing:isGrabing,guaranteeInfo:guaranteeInfo,voucherData:voucherData,trainVouchers:trainVouchers,busVoucherData:busVoucherData}}"></template>
+        </view>
+    </view>
+    <submitFooter advanceList="{{advanceList}}" agreeGroup="{{agreeGroup}}" bind:markGoSign="markGoSign" bind:submitPoint="submitPoint" bind:submitPoint1="submitPoint1" bind:togglePriceDetailLayer="togglePriceDetailLayer" bind:unCheckGrabTrainList="unCheckGrabTrainList" bind:vaildAuthorize="vaildAuthorize" busVoucherData="{{busVoucherData}}" contactData="{{contactData}}" footerButton="{{footerButton}}" gRefid="{{gRefid}}" grabInfo="{{grabInfo}}" grabRealEndTime="{{grabRealEndTime}}" grabTrainList="{{grabTrainList}}" guaranteeInfo="{{guaranteeInfo}}" id="grabGuaranteeSubmitFooter" isGrabing="{{isGrabing}}" newAgreement="{{newAgreement}}" passengerList="{{passengerList}}" payMethodData="{{payMethodData}}" priceDetail="{{priceDetail}}" seatClassCode="{{seatClassCode}}" showDetail="{{showDetail}}" skuData="{{skuData}}" student="{{student}}" voucherData="{{voucherData}}"></submitFooter>
+</view>
+<view class="{{isIphoneX?'bottombar':''}}"></view>
+<popMask id="grabGuaranteeTopTipNew">
+    <image class="bd-explain-image-multiple" mode="widthFix" src="https://file.40017.cn/trainwechat/product/miniapp/bdp/bus_tip_bg.png" wx:if="{{guaranteeInfo._type=='bus'}}"></image>
+</popMask>
+<popMask id="voucherPop">
+    <voucherList bind:updateCoupon="updateCoupon" trainVouchers="{{trainVouchers}}"></voucherList>
+</popMask>
+<popMask id="busVoucherPop">
+    <voucherList bind:updateCoupon="updateBusCoupon" trainVouchers="{{busVouchers}}"></voucherList>
+</popMask>
+<popMask id="priceDetailPop">
+    <template is="priceDetailLayer" data="{{isGrabing:isGrabing,payMethodData:payMethodData,guaranteeInfo:guaranteeInfo,passengerList:passengerList,detail:priceDetail,newAgreement:newAgreement,agreeGroup:agreeGroup}}"></template>
+</popMask>
+<popMask id="payMethodPop">
+    <view class="pay-type">
+        <view class="pay-content">
+            <view bindtap="checkPayMethodEv" class="flex-box v-flex-center thin-border-bottom {{payMethodData.disabled?'grey':''}}" data-type="MM" wx:if="{{payMethodData.isShow}}">
+                <view class="flex1">
+                    <view class="pay-type-title flex-box v-flex-center">
+                        <view>先抢票后付款</view>
+                        <view catchtap="openPayTips" class="explain">
+                            <view class="icon-1th icon-explain" style="display: block"></view>
+                        </view>
+                        <view class="tag" wx:if="{{!payMethodData.disabled}}"></view>
+                    </view>
+                    <view class="pay-type-tip" wx:if="{{payMethodData.disabled}}">免密支付单次限额{{payMethodData.limitAmount}}元</view>
+                    <view class="pay-type-tip" wx:else>免密支付，抢到票再付款</view>
+                </view>
+                <view class="pay-type-checked" wx:if="{{payMethodData.checkNoSecretPay}}"></view>
+            </view>
+            <view bindtap="checkPayMethodEv" class="flex-box v-flex-center" data-type="NORMAL">
+                <view class="flex1">
+                    <view class="pay-type-title">先付款后抢票</view>
+                    <view class="pay-type-tip">微信支付，抢票失败全额退款</view>
+                </view>
+                <view class="pay-type-checked" wx:if="{{!payMethodData.checkNoSecretPay}}"></view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<popMask id="payQuestionPop">
+    <view class="layer-mask-content">
+        <convertHtml html="{{payMethodData.subText}}"></convertHtml>
+    </view>
+</popMask>
+<popMask id="speedPacketPop">
+    <advanceBox advanceList="{{advanceList}}" bind:updateAdvanceList="updateAdvanceList" customStyleName="speedPacketPopContent" id="advanceBoxId" monthCardData="{{monthCardData}}"></advanceBox>
+</popMask>
+<author id="__PrivacyAuthorization"></author>

@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"gesture-layer":"/page/hotelfw/components/gesture-layer/index","gesture-close-wrap":"/page/hotelfw/components/gesture-layer/close-wrap/index","icon-font":"/page/hotelfw/components/icon-font/index","position-fixed":"/page/hotelfw/components/position-fixed/index"},"renderer":"skyline"}

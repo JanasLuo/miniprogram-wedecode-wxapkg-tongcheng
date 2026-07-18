@@ -1,0 +1,26 @@
+<view class="{{containerClass}}">
+    <view bindtap="sortOrderTimeTap" class="sort-title {{orderTxtClass}}">
+        <view>
+            <image class="sort-icon" src="{{orderIconUrl}}"></image>
+        </view>
+        <view>预订(近-远)</view>
+    </view>
+    <view bindtap="sortTravelTimeTap" class="sort-title {{travelTxtClass}}">
+        <view>
+            <image class="sort-icon" src="{{travelIconUrl}}"></image>
+        </view>
+        <view>出发(晚-早)</view>
+    </view>
+    <view bindtap="filterIndent" class="sort-title sort-fliter">
+        <view>
+            <image class="sort-icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/order/icon_default_sx.png"></image>
+        </view>
+        <view>筛选</view>
+    </view>
+    <view bindtap="gotoInvoice" class="sort-title sort-fliter" wx:if="{{viewInVoice}}">
+        <view>
+            <image class="sort-icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/order/icon_default_fp.png"></image>
+        </view>
+        <view>开发票</view>
+    </view>
+</view>

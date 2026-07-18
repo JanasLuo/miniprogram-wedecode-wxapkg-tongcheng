@@ -1,0 +1,53 @@
+@import "../../../page/home/ordernew/sky/components/recommend-ad/template/frequent/frequent.wxss";
+
+@import "../../../page/home/ordernew/sky/components/recommend-ad/template/plane/plane.wxss";
+
+@import "../../../page/home/ordernew/sky/components/recommend-ad/template/hotel/hotel.wxss";
+
+@import "../../../page/home/ordernew/commonLibs/styles/special.wxss";
+
+@font-face {
+    font-family:myfont;src:url("https://file.40017.cn/touchweixinqq/actMall/font/SansMediumIKEA-medium.ttf")
+}
+
+.ad-area {
+    background-color: #fff;
+    padding: 30rpx
+}
+
+.ad-area,.swiper-container {
+    border-radius: 20rpx;
+    width: 100%
+}
+
+.swiper-container {
+    height: 160rpx;
+    margin-bottom: 60rpx;
+    overflow: hidden
+}
+
+.swiper-container .banner-image {
+    border-radius: 20rpx;
+    height: 100%;
+    width: 100%
+}
+
+.page-bottom {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 30rpx 0
+}
+
+.page-bottom .line {
+    background: #dadada;
+    height: 2rpx;
+    width: 170rpx
+}
+
+.page-bottom__label {
+    color: #999;
+    font-size: 20rpx;
+    line-height: 1.2;
+    padding: 0 46rpx
+}

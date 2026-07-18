@@ -1,0 +1,5 @@
+<view>
+    <destHome id="dest" pageOptions="{{destPageOptions}}" wx:if="{{componentName=='dest'}}"></destHome>
+    <customizerHome id="customizer" pageOptions="{{customizerPageOptions}}" wx:elif="{{componentName=='customizer'}}"></customizerHome>
+    <dujiaHome id="dujia" pageOptions="{{dujiaPageOptions}}" wx:else></dujiaHome>
+</view>

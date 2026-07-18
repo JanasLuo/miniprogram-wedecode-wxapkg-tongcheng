@@ -1,0 +1,57 @@
+.rule-mask {
+    background: rgba(0,0,0,.6);
+    height: 100vh;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100vw;
+    z-index: 1100
+}
+
+.rule-box {
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    height: 600rpx;
+    left: 50%;
+    overflow: hidden;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 620rpx;
+    z-index: 9999
+}
+
+.rule-box,.rule-box .title {
+    background-color: #fff;
+    text-align: center
+}
+
+.rule-box .title {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 700;
+    padding: 30rpx
+}
+
+.rule-box .content {
+    box-sizing: border-box;
+    max-height: 90%;
+    min-height: 400rpx;
+    overflow-y: scroll;
+    padding: 0rpx 30rpx 180rpx;
+    text-align: left
+}
+
+.rule-box .btn {
+    background-color: #fff;
+    border-top: 1rpx solid #e4e4e4;
+    bottom: 0;
+    color: #ff5c01;
+    font-size: 32rpx;
+    height: 100rpx;
+    left: 0;
+    line-height: 120rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}

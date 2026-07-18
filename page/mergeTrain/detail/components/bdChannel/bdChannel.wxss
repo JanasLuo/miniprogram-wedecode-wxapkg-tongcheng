@@ -1,0 +1,184 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.bd-channel {
+    margin: 0 auto;
+    width: 94%
+}
+
+.new-rev-normal-box {
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: center;
+    margin: auto;
+    padding: 32rpx 0;
+    width: 94%
+}
+
+.new-rev-normal-box,.rev-normal-view {
+    display: flex;
+    justify-content: space-between
+}
+
+.rev-normal-view {
+    width: 100%
+}
+
+.rev-left {
+    display: flex
+}
+
+.new-rev-img {
+    height: 60rpx;
+    min-width: 60rpx;
+    vertical-align: middle;
+    width: 60rpx
+}
+
+.new-rev-left-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0 20rpx
+}
+
+.new-rev-left-text wx-view:nth-child(1) {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 28rpx;
+    margin-bottom: 11rpx
+}
+
+.new-rev-left-text .sub-title {
+    color: #999;
+    font-size: 22rpx;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 32rpx
+}
+
+.new-rev-right {
+    align-items: center;
+    background: linear-gradient(270deg,#06c584,#0ad471);
+    border-radius: 30rpx;
+    color: #fff;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 60rpx;
+    justify-content: center;
+    text-align: center;
+    width: 120rpx
+}
+
+.guide-map-wrap {
+    margin-top: -12rpx;
+    padding: 0rpx 24rpx 24rpx
+}
+
+.guide-map {
+    background: #fafafa;
+    border-radius: 12rpx;
+    padding: 20rpx 24rpx
+}
+
+.guide-title {
+    background: #fff;
+    border: 1rpx solid #f0f0f0;
+    border-radius: 16rpx;
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 34rpx;
+    line-height: 34rpx;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 142rpx
+}
+
+.guide-title-w {
+    width: 156rpx
+}
+
+.guide-subtitle {
+    color: #999;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 20rpx;
+    line-height: 20rpx;
+    margin-top: 12rpx;
+    text-align: center
+}
+
+.plus {
+    background-image: url(https://file.40017.cn/trainwechat/icon/icon-plus.png);
+    background-size: 14rpx;
+    width: 46rpx
+}
+
+.arrow,.plus {
+    background-position: 50%;
+    background-repeat: no-repeat;
+    height: 34rpx
+}
+
+.arrow {
+    background-image: url(https://file.40017.cn/trainwechat/icon/icon-long-arrow.png);
+    background-size: 92rpx 6rpx;
+    position: relative;
+    width: 100%
+}
+
+.arrow-text {
+    bottom: -14rpx;
+    color: #999;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 20rpx;
+    line-height: 20rpx;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.point {
+    background-image: url(https://file.40017.cn/trainwechat/icon/icon-point.png);
+    background-position: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 32rpx;
+    margin-left: 12rpx;
+    width: 304rpx
+}
+
+.p-text {
+    color: #06c584;
+    display: block;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 32rpx;
+    line-height: 32rpx;
+    padding-left: 24rpx;
+    position: relative;
+    text-align: left
+}
+
+.p-text::before {
+    background-image: url(https://file.40017.cn/trainwechat/icon/icon-right.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 20rpx;
+    content: "";
+    height: 32rpx;
+    left: 0;
+    position: absolute;
+    width: 20rpx
+}
+
+.p-text:last-child {
+    margin-left: 20rpx
+}

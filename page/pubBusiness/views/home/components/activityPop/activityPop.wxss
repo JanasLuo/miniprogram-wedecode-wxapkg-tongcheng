@@ -1,0 +1,63 @@
+.activity-pop-wrap {
+    background-color: rgba(0,0,0,.6);
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 10000
+}
+
+.content-box {
+    background: url("https://pic5.40017.cn/i/ori/1EwcKyD0ODm.png") no-repeat 50%;
+    background-size: 100%;
+    height: 361px;
+    margin-top: -180px;
+    position: fixed;
+    top: 50%;
+    width: 270px
+}
+
+.expand {
+    animation: expand .6s ease-in-out
+}
+
+.reduce {
+    animation: reduce .75s ease-in-out forwards
+}
+
+@keyframes expand {
+    0% {
+        transform: scale(0)
+    }
+
+    60% {
+        transform: scale(1.2)
+    }
+
+    100% {
+        transform: scale(1)
+    }
+}
+
+@keyframes reduce {
+    75% {
+        opacity: 1;
+        top: 90%;
+        transform: scale(.15)
+    }
+
+    85% {
+        opacity: 1;
+        top: 90%;
+        transform: scale(.15)
+    }
+
+    100% {
+        opacity: 0;
+        top: 90%;
+        transform: scale(.15)
+    }
+}

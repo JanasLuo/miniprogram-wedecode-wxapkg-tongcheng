@@ -1,0 +1,253 @@
+wx-button::after {
+    border: none
+}
+
+.operation-land {
+    background-color: #fff;
+    border: 1px solid #f3f6f8;
+    border-radius: 45rpx;
+    box-shadow: 0 6rpx 12rpx 0 rgba(44,53,59,.15);
+    display: flex;
+    height: 90rpx;
+    justify-content: center;
+    left: 50%;
+    position: fixed;
+    transform: translateX(-50%);
+    width: 450rpx;
+    z-index: 9
+}
+
+.operation-land .operation-item {
+    align-items: center;
+    display: flex;
+    margin-right: 30rpx;
+    position: relative
+}
+
+.operation-land .operation-item:last-child {
+    margin-right: 0rpx
+}
+
+.operation-land .operation-item .icon {
+    height: 40rpx;
+    margin-right: 10rpx;
+    width: 40rpx
+}
+
+.operation-land .operation-item .label {
+    color: #606b72;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.operation-land .operation-item .sub-label {
+    color: #606b72;
+    font-size: 22rpx;
+    line-height: 28rpx
+}
+
+.operation-land .operation-item .label.selected,.operation-land .operation-item .sub-label.selected {
+    color: #10c06b!important
+}
+
+.operation-land .operation-item .red-point {
+    background-color: red;
+    border-radius: 50%;
+    height: 20rpx;
+    position: absolute;
+    right: -20rpx;
+    top: 20rpx;
+    width: 20rpx
+}
+
+.sort-box {
+    background-color: #fff;
+    border-top-left-radius: 20rpx;
+    border-top-right-radius: 20rpx;
+    bottom: 0;
+    left: 0;
+    padding: 36rpx 40rpx;
+    position: fixed;
+    right: 0
+}
+
+.sort-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20rpx;
+    width: 100%
+}
+
+.sort-header .left-label {
+    color: #000;
+    font-size: 31rpx;
+    font-weight: 700
+}
+
+.sort-header .right-fold {
+    align-items: center;
+    color: #000;
+    display: flex;
+    font-size: 28rpx
+}
+
+.sort-header .right-fold .fold-icon {
+    height: 9rpx;
+    margin-left: 10rpx;
+    width: 20rpx
+}
+
+.sort-content {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.sort-content .sort-item {
+    align-items: center;
+    background-color: #f3f6f8;
+    border: 2rpx solid #f3f6f8;
+    border-radius: 45rpx;
+    color: #000;
+    display: flex;
+    flex: 1;
+    height: 90rpx;
+    justify-content: center;
+    margin: 0 14rpx
+}
+
+.sort-content .sort-item.selected {
+    background-color: #fff;
+    border-color: #10c06b;
+    color: #10c06b
+}
+
+.sort-content .sort-item.overLimit {
+    flex: initial;
+    width: 320rpx
+}
+
+.sort-item .icon {
+    color: #000;
+    height: 40rpx;
+    margin-right: 10rpx;
+    width: 40rpx
+}
+
+.sort-item .label {
+    font-size: 28rpx
+}
+
+.sort-item .sub-label {
+    font-size: 22rpx
+}
+
+.more-box {
+    background-color: #fff;
+    border-top-left-radius: 20rpx;
+    border-top-right-radius: 20rpx;
+    bottom: 0;
+    left: 0;
+    padding: 36rpx 40rpx;
+    position: fixed;
+    right: 0
+}
+
+.more-container {
+    height: 800rpx
+}
+
+.more-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%
+}
+
+.more-btns .btn {
+    align-items: center;
+    background: linear-gradient(90deg,#f3f6f8,#fff);
+    border: none;
+    border-radius: 8rpx;
+    color: #000;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 350;
+    height: 70rpx;
+    justify-content: space-between;
+    line-height: 30rpx;
+    margin: 0 0 30rpx;
+    padding-left: 20rpx;
+    width: calc((100% - 40rpx)/ 2)
+}
+
+.more-btns .btn .btn-icon {
+    height: 68.25rpx;
+    width: 64.46rpx
+}
+
+.project-item {
+    display: flex
+}
+
+.project-container {
+    flex: 1;
+    overflow: scroll
+}
+
+.project-container::-webkit-scrollbar {
+    color: transparent;
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.project-container .project {
+    align-items: center;
+    background: #f3f6f8;
+    border: 2rpx solid #f3f6f8;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 110rpx;
+    margin-top: 16rpx;
+    padding: 0 30rpx;
+    position: relative
+}
+
+.project-container .project .project-icon {
+    display: block;
+    height: 60rpx;
+    width: 60rpx
+}
+
+.project-container .project .project-label {
+    color: #000;
+    display: block;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-left: 30rpx;
+    margin-right: 80rpx;
+    white-space: nowrap;
+    width: 90rpx
+}
+
+.project-container .project .project-content {
+    color: #333;
+    display: block;
+    font-size: 28rpx;
+    line-height: 36rpx;
+    width: 322rpx
+}
+
+.more-container .add-deskstop {
+    height: 70rpx;
+    margin-bottom: 20rpx;
+    width: 100%
+}
+
+.more-container .add-deskstop .deskstop-img {
+    height: 100%;
+    width: 100%
+}

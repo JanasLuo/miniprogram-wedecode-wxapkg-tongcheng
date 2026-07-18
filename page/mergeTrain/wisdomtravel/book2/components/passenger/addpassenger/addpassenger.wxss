@@ -1,0 +1,226 @@
+@import "../../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+.flex-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.v-flex-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.passenger-info {
+    align-items: center;
+    margin-left: 28rpx;
+    padding: 32rpx 28rpx 32rpx 0
+}
+
+.passenger-info-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 32rpx;
+    line-height: 32rpx
+}
+
+.m-passenger {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 16rpx 16rpx 0
+}
+
+.add-passenger {
+    margin: 0 0 0 28rpx;
+    padding-bottom: 24rpx
+}
+
+.add-passenger .item {
+    border-top: 1rpx solid #f0f0f0;
+    padding: 32rpx 0
+}
+
+.add-passenger wx-text {
+    color: #333;
+    font-size: 28rpx;
+    position: relative;
+    width: 176rpx
+}
+
+.add-passenger .holder-style {
+    color: #ccc;
+    font-size: 28rpx
+}
+
+.add-passenger .btn {
+    margin-right: 28rpx;
+    padding: 10rpx 8rpx 8rpx
+}
+
+.add-passenger .complete-btn {
+    background-color: #fff;
+    border: 1rpx solid #06c584;
+    border-radius: 45rpx;
+    color: #06c584;
+    font-size: 36rpx;
+    font-weight: 700;
+    line-height: 36rpx;
+    padding: 27rpx 0;
+    text-align: center
+}
+
+.add-passenger .certNo .type-label {
+    position: relative;
+    width: 176rpx
+}
+
+.icon-arrow {
+    border-right: 1px solid #d8d8d8;
+    border-top: 1px solid #d8d8d8;
+    color: #999;
+    display: inline-block;
+    height: 12rpx;
+    margin-left: 12rpx;
+    position: relative;
+    transform: rotate(45deg);
+    width: 12rpx
+}
+
+.add-passenger .certNo .type-label .icon-arrow {
+    border-right: 1px solid #b2b2b2;
+    border-top: 1px solid #b2b2b2;
+    left: 90rpx;
+    margin-left: 0;
+    position: absolute;
+    top: 19rpx
+}
+
+.custom-slotTitle {
+    color: rgba(0,0,0,.9);
+    font-size: 36rpx;
+    font-size: 500;
+    line-height: 36rpx;
+    margin: 56rpx 0 24rpx;
+    text-align: center
+}
+
+.custom-slotMsg {
+    padding: 0 32rpx
+}
+
+.custom-slotMsg-label-icon {
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon-bjcl.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 28rpx;
+    height: 28rpx;
+    margin-right: 12rpx;
+    width: 28rpx
+}
+
+.custom-slotMsg-label {
+    align-items: center;
+    background: linear-gradient(1turn,#fffbfa,#fff5f3);
+    border-radius: 8rpx;
+    color: #ff7864;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 1;
+    padding: 20rpx 32rpx;
+    text-align: center
+}
+
+.csl-txt {
+    margin-left: 12rpx
+}
+
+.custom-slotMsg-content {
+    background: #fafafa;
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    margin: 32rpx 0rpx 48rpx 0;
+    max-height: 289rpx;
+    overflow-y: scroll;
+    padding: 40rpx 32rpx
+}
+
+.csc-item {
+    position: relative;
+    white-space: nowrap
+}
+
+.csci-key {
+    color: #666;
+    padding-left: 17rpx;
+    position: relative
+}
+
+.csci-key::before {
+    background: #d1d3da;
+    border-radius: 6rpx;
+    content: "";
+    height: 6rpx;
+    left: 0;
+    position: absolute;
+    top: 17rpx;
+    width: 6rpx
+}
+
+.csci-val {
+    color: #333;
+    font-weight: 700
+}
+
+.ipx-pad {
+    background-color: #fff;
+    bottom: 0;
+    height: 34px;
+    left: 0;
+    position: fixed;
+    right: 0;
+    z-index: 99
+}
+
+.m-t-24 {
+    margin-top: 24rpx
+}
+
+.policy-content {
+    margin: 0 48rpx 40rpx 40rpx
+}
+
+.policy-content .policy-line {
+    display: flex;
+    margin-bottom: 16rpx;
+    position: relative
+}
+
+.policy-content .policy-force {
+    text-align: center
+}
+
+.plc-dot {
+    background-color: #d8d8d8;
+    border-radius: 50%;
+    height: 8rpx;
+    left: 0;
+    position: absolute;
+    top: 18rpx;
+    width: 8rpx
+}
+
+.plc-text {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    margin-left: 20rpx
+}
+
+.plc-text.current-p {
+    color: #333
+}

@@ -1,0 +1,42 @@
+<view class="combine-container">
+    <view class="combine-inner-container" wx:if="{{!isShowNewCmp}}">
+        <view>
+            <view class="combine-inner-recommend" wx:if="{{isTongche&&!isDefault}}">推荐</view>
+            <view>
+                <span class="title">{{productName}}</span>
+                <span class="unit">¥<span class="unit-font">{{salePrice}}{{configTextList.unit}}</span>
+                </span>
+            </view>
+            <view class="sub-title" wx:if="{{!isTongche}}">{{isDefault?'已为您使用两程一键合并预订服务':'第2程余票紧张，建议两程一键合并预订'}}</view>
+            <view class="sub-title" wx:else>{{isDefault?configTextList.salePointSummary3||'已为您使用三程一键合并预订服务':'余票紧张，建议一键预订，成功率翻倍！'}}</view>
+        </view>
+        <view bindtap="switchChange" class="switch-box{{isDefault?' checked':''}}">
+            <view class="switch-center"></view>
+        </view>
+    </view>
+    <view class="new-combin-inner" wx:else>
+        <view class="top-tips" wx:if="{{!isDefault}}">
+            <view class="tips-flow">
+                <view class="first-step step">1</view>
+                <view class="line"></view>
+                <view class="second-step step">2</view>
+            </view>
+            <view class="tips-title">
+                <view class="first-title">正在预订第1程</view>
+                <view class="second-title">{{planInfo.trafficInfos.length==2?'1程出票成功后继续预订第2程':'1程出票成功后继续预订第2程和第3程'}}</view>
+            </view>
+        </view>
+        <view class="btm-swich" wx:if="{{splitShelf&&splitShelf.length}}">
+            <view class="" wx:if="{{!isDefault}}">第2程余票紧张，建议<text class="sug">两程合并预订</text>
+                <text class="price">
+                    <text class="unit">¥</text>{{salePrice}}{{configTextList.unit}}</text>
+            </view>
+            <view class="" wx:else>已为您使用<text class="sug">两程合并预订</text>服务<text class="unit">¥</text>
+                <text class="price">{{salePrice}}{{configTextList.unit}}</text>
+            </view>
+            <view bindtap="switchChange" class="switch-box new {{isDefault?' checked':''}}">
+                <view class="switch-center new"></view>
+            </view>
+        </view>
+    </view>
+</view>

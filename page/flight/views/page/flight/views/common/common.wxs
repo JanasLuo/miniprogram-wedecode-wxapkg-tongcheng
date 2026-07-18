@@ -1,0 +1,33 @@
+var subTrafficEnum = ({
+  GT: "高铁",
+  DC: "动车",
+  PK: "普快",
+});
+var trafficEnum = ({
+  BUS: "大巴",
+  TAXI: "打车",
+});
+var getTrafficName = (function(n, t) {
+  return (("TRAIN" == n ? subTrafficEnum[((nt_0 = (t), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] : trafficEnum[((nt_1 = (n), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))]) || "")
+});
+module.exports = ({
+  nearFlightTrain: (function(n) {
+    var t = "NO" == n.ntp ? n.fcn : n.ncn;
+    var r = "NO" == n.ntp ? n.ncn : n.tcn;
+    return (t + "到" + r + getTrafficName(n.ntct, n.ntc) + "约" + n.nd + ("BUS" == n.ntct ? "小时" : "分钟") + (n.np ? "，费用约" + n.np + "元" : ""))
+  }),
+  judgeNearCity: (function(n, t, r) {
+    return (n == t ? r || "near-color" : "")
+  }),
+  strLensHandler: (function(n, t, r) {
+    var e = n;
+    return (n && n.length > t && (e = n.substring(0, r) + "..."), e)
+  }),
+  filterTags: (function(n, t) {
+    n = n || [];
+    var r = [];
+    return (n.length && (r = n.filter((function(n) {
+      return (n.type == t)
+    }))), r.length ? r[(0)] && r[(0)].content || "" : "")
+  }),
+});

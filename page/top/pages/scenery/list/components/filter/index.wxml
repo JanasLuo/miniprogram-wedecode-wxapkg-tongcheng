@@ -1,0 +1,9 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopOtherInfo.wxml"></import>
+<view class="filter-skeleton-container" wx:if="{{!inited}}">
+    <template is="filter_skeleton" data></template>
+</view>
+<view class="list-filter" wx:else>
+    <view hidden="{{index!==activeTab}}" wx:for="{{tabLength}}" wx:key="index">
+        <filter-tab active="{{index===activeTab}}" isSticky="{{isSticky}}" tabIndex="{{index}}"></filter-tab>
+    </view>
+</view>

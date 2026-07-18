@@ -1,0 +1,66 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.del-tip {
+    background: #fff9f9;
+    border-radius: 20rpx;
+    font-size: 24rpx;
+    height: 80rpx;
+    margin: 0 32rpx 10rpx;
+    padding: 0 24rpx;
+    width: auto
+}
+
+.del-tip wx-text {
+    color: #ff7864
+}
+
+.del-tip-icon {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/common/icon_del_tip.png") no-repeat;
+    background-size: 100%;
+    height: 32rpx;
+    margin-right: 12rpx;
+    width: 32rpx
+}
+
+.passen-list {
+    font-size: 24rpx;
+    margin: 0 32rpx
+}
+
+.passen-list .item {
+    height: 140rpx
+}
+
+.passen-list .item:first-child::before {
+    border: none
+}
+
+.passen-list .item .pname {
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.passen-list .item .item-tag {
+    border: 1rpx solid #ccc;
+    border-radius: 6rpx;
+    color: #999;
+    font-size: 20rpx;
+    height: 34rpx;
+    line-height: 34rpx;
+    margin-left: 12rpx;
+    padding: 0 6rpx
+}
+
+.passen-list .item .certno {
+    color: #999;
+    padding-top: 20rpx
+}
+
+.passen-list .item .p-warn {
+    color: #ff7864;
+    margin-right: 16rpx
+}
+
+.train-radio.disabled1 {
+    background: #f0f0f0
+}

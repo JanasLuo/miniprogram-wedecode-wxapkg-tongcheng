@@ -1,0 +1,37 @@
+<pop-mask id="voucherPopMaskInner">
+    <view class="voucher-list list" wx:if="{{voucherPopData.voucherList&&voucherPopData.voucherList.length>0}}">
+        <view class="card-container">
+            <view bindtap="onSelectNoneTap" class="no-use flex-box v-flex-center">
+                <view class="flex1">暂不使用优惠</view>
+                <view class="train-radio {{voucherPopData.currentVoucherCode===-1?'checked':''}}"></view>
+            </view>
+        </view>
+        <view bindtap="onCheckItemTap" class="card-container {{!item.IsCanUse?'disabled':''}}" data-index="{{index}}" wx:for="{{voucherPopData.voucherList}}" wx:key="voucherCode">
+            <view class="item">
+                <view class="item-header flex-box v-flex-center">
+                    <view class="money">¥<span class="cost">{{item.price}}</span>
+                    </view>
+                    <view class="s-line thin-border-left"></view>
+                    <view class="item-detail flex1">
+                        <view class="item-title flex-box v-flex-center">{{item.typeName}}</view>
+                        <rich-text class="item-explain" nodes="{{item.FaildExplain}}" wx:if="{{item.FaildExplain}}"></rich-text>
+                        <view class="item-explain" wx:elif="{{item.minTicketPrice}}">单张票价大于{{item.minTicketPrice}}元可用<view wx:if="{{item.extExplain}}">{{item.extExplain}}</view>
+                        </view>
+                    </view>
+                    <view class="train-radio {{item.voucherCode==voucherPopData.currentVoucherCode?'checked':''}}" wx:if="{{item.IsCanUse}}"></view>
+                </view>
+                <view class="cut-line">
+                    <view class="line thin-border-bottom dashed"></view>
+                </view>
+                <view class="item-limited">有效期至{{item.showEndTime}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="voucher-none-content" wx:else>
+        <image class="voucher-none-img" src="{{emptyStateImageUrl}}"></image>
+        <view class="voucher-none-tip">
+            <view>您当前没有优惠券</view>
+            <view class="sub">关注“同程旅行”公众号，参与更多优惠活动</view>
+        </view>
+    </view>
+</pop-mask>

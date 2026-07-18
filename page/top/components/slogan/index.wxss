@@ -1,0 +1,10 @@
+.slogan-container {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.slogan-img {
+    height: 107rpx;
+    width: 616rpx
+}

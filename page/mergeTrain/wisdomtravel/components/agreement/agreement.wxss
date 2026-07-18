@@ -1,0 +1,196 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+.agreement-container {
+    align-items: center;
+    background-color: #fff;
+    color: #717171;
+    display: flex;
+    font-size: 22rpx;
+    padding: 16rpx 28rpx
+}
+
+.agreement-container.agreement-book2 {
+    align-items: flex-start;
+    background-color: initial;
+    color: #999;
+    flex-wrap: wrap;
+    padding: 12rpx 44rpx 16rpx
+}
+
+.agreement-container.agreement-book2.agreement-book2-l {
+    padding-top: 28rpx
+}
+
+.agreement-select-wrap {
+    flex: 1
+}
+
+.agreement-select {
+    display: inline-block;
+    font-size: 22rpx;
+    line-height: 36rpx
+}
+
+.agreement-link-content-tt {
+    flex: 1;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    line-height: 36rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.agreement-book2 .agreement-link-content-tt {
+    overflow: initial;
+    text-overflow: clip;
+    white-space: normal
+}
+
+.agreement-link-content {
+    flex: 1;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.agreement-icon {
+    color: #b2b2b2;
+    font-size: 36rpx;
+    margin-right: 8rpx
+}
+
+.agreement-icon-png-wrap {
+    margin-top: 4rpx;
+    padding-right: 16rpx
+}
+
+.agreement-icon-png {
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon_check.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 28rpx;
+    width: 28rpx
+}
+
+.agreement-icon-png.checked {
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon_checked.png)
+}
+
+.agreement-icon.checked {
+    color: #00c777
+}
+
+.agreement-link {
+    color: #5680e9
+}
+
+.agreement-mask-container {
+    min-height: 216rpx
+}
+
+.agreement-mask-content {
+    background-color: #fafafa;
+    border-radius: 20rpx;
+    font-size: 26rpx;
+    margin: 16rpx 32rpx 0;
+    padding: 32rpx 28rpx
+}
+
+.agreement-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 32rpx;
+    margin-bottom: 20rpx
+}
+
+.agreement-btn {
+    border-top: 1rpx solid #f0f0f0;
+    padding: 20rpx
+}
+
+.agreement-btn wx-view {
+    background-color: #06c584;
+    border-radius: 48rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center
+}
+
+.safe-area {
+    height: constant(safe-area-inset-bottom);
+    height: env(safe-area-inset-bottom)
+}
+
+.giftBag-head {
+    color: #333;
+    font-size: 40rpx;
+    font-weight: 600;
+    line-height: 46rpx;
+    padding: 48rpx 0;
+    text-align: center
+}
+
+.giftBag-content {
+    padding: 0 30rpx 30rpx
+}
+
+.giftBag-tit {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-weight: 600;
+    height: 42rpx;
+    margin-bottom: 16rpx
+}
+
+.giftBag-tit-icon {
+    height: 30rpx;
+    margin-right: 5rpx;
+    width: 30rpx
+}
+
+.giftBag-tips {
+    color: #666;
+    font-weight: 400;
+    line-height: 45rpx;
+    margin-bottom: 24rpx
+}
+
+.agreement-link-box {
+    display: inline
+}
+
+.agreement-icon-new {
+    text-align: center;
+    width: 90rpx
+}
+
+.agreement-link-content-new {
+    margin-left: -24rpx
+}
+
+.agreement-container-new {
+    padding-left: 0
+}
+
+.flight-rules {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 82rpx;
+    line-height: 82rpx;
+    text-align: center
+}
+
+.flight-rules wx-text {
+    color: #5680e9
+}

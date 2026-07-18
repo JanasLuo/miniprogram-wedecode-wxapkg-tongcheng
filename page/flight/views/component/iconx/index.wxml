@@ -1,0 +1,2 @@
+<i class="iconx {{name?'.iconx-'+name:''}}" style="{{extendStyle}}" wx:if="{{!newTag}}"></i>
+<view class="iconx {{name?'.iconx-'+name:''}}" style="{{extendStyle}}" wx:else></view>

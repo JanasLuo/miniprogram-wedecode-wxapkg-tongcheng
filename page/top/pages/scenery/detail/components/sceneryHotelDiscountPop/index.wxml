@@ -1,0 +1,77 @@
+<import src="./page/top/pages/scenery/detail/template/cardModule_B.wxml"></import>
+<popupBase closeIcon footerSlot scrollAuto bind:afterleave="handleAfterLeave" bind:close="closePop" maxHeight="80vh" minHeight="40vh" title="套餐优惠说明" visible="{{visible}}">
+    <view class="sh-discount-pop discountInfo">
+        <view class="sh-discount-pop__content">
+            <view class="cps flex-end">
+                <view class="cps__left flex-center-start flex-col">
+                    <image class="cps__title-img cps__title-img--left" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-sh-buy-together-v2.png"></image>
+                    <view class="cps__price cps__price--final flex-baseline-center">
+                        <text class="cps__price-yuan">¥</text>
+                        <text class="cps__price-num font-tc-currency">{{finalPrice}}</text>
+                        <text class="cps__price-start">起</text>
+                    </view>
+                    <view class="cps__tips flex-center">比单买省{{discount}}元</view>
+                    <view class="cps__package-list" wx:if="{{packageList&&packageList.length}}">
+                        <view class="cps__package-item flex-center-start {{index===packageList.length-1?'is-last':''}}" wx:for="{{packageList}}" wx:key="index">
+                            <image class="cps__mark" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_check_mark.png"></image>
+                            <view class="cps__package-text flex-center-start">
+                                <view class="cps__package-name ellipsis">{{item.shortDescription||''}}</view>
+                                <view class="cps__package-count">{{item.shortCount||''}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="cps__arrow"></view>
+                </view>
+                <view class="cps__right flex-center-start flex-col">
+                    <image class="cps__title-img cps__title-img--right" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon-sh-buy-alone.png"></image>
+                    <view class="cps__price cps__price--origin flex-baseline-center">
+                        <text class="cps__price-yuan">¥</text>
+                        <text class="cps__price-origin-num font-tc-currency">{{originPrice}}</text>
+                    </view>
+                    <view class="cps__package-list" wx:if="{{packageList&&packageList.length}}">
+                        <view class="cps__package-item cps__package-item--right flex-center-start {{index===packageList.length-1?'is-last':''}}" wx:for="{{packageList}}" wx:key="index">
+                            <block wx:if="{{index<2}}">
+                                <image class="cps__mark" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_cross_mark.png"></image>
+                                <view class="cps__package-text flex-center-start">
+                                    <view class="cps__package-name ellipsis">{{item.shortDescription||''}}</view>
+                                    <view class="cps__package-count">{{item.shortCount||''}}</view>
+                                </view>
+                            </block>
+                            <block wx:else>
+                                <image class="cps__uncheck-mark" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_uncheck_mark.png"></image>
+                                <view class="cps__none">无</view>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="sh-discount-pop__row flex-center-between">
+                <view class="sh-discount-pop__row-title">套餐费用</view>
+                <view class="sh-discount-pop__row-price font-tc-currency">¥{{originPrice}}</view>
+            </view>
+            <view class="sh-discount-pop__row flex-center-between">
+                <view class="sh-discount-pop__row-title">本单优惠</view>
+                <view class="sh-discount-pop__row-price sh-discount-pop__row-price--discount font-tc-currency">-¥{{discount}}</view>
+            </view>
+            <view class="sh-discount-pop__detail flex-center-between" wx:for="{{discountList}}" wx:key="index">
+                <view class="sh-discount-pop__detail-left flex-center-start">
+                    <view class="sh-discount-pop__detail-name">{{item.name}}</view>
+                    <view class="sh-discount-pop__detail-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+                </view>
+                <view class="sh-discount-pop__detail-price font-tc-currency">-¥{{item.price}}</view>
+            </view>
+            <view class="sh-discount-pop__line"></view>
+            <view class="sh-discount-pop__end-price flex-center-between">
+                <view class="sh-discount-pop__end-title">优惠后价格</view>
+                <view class="sh-discount-pop__end-price-num flex-baseline-start font-tc-currency">
+                    <text class="sh-discount-pop__end-yuan">¥</text>
+                    <text>{{finalPrice}}</text>
+                </view>
+            </view>
+        </view>
+        <template is="price_intro" data="{{priceIntroExpand:priceIntroExpand,priceInfo:priceIntroInfo,showTitle:true}}"></template>
+    </view>
+    <view class="sh-discount-pop__footer safe-padding-bottom" slot="footer">
+        <view bindtap="handleToOrder" class="sh-discount-pop__book-btn flex-center">立即预订</view>
+    </view>
+</popupBase>

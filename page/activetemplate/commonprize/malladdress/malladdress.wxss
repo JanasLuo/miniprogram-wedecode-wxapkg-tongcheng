@@ -1,0 +1,102 @@
+.address-tops,.type-tops {
+    -webkit-overflow-scrolling: touch;
+    background: #fff;
+    border-top-left-radius: 40rpx;
+    border-top-right-radius: 40rpx;
+    bottom: 0;
+    min-height: 450rpx;
+    overflow: hidden;
+    position: fixed;
+    transform: translate3d(0,100%,0);
+    -webkit-transform: translate3d(0,100%,0);
+    -webkit-transition: -webkit-transform .3s ease-out;
+    transition: -webkit-transform .3s ease-out;
+    transition: transform .3s ease-out;
+    transition: transform .3s ease-out,-webkit-transform .3s ease-out;
+    width: 100%;
+    z-index: 200
+}
+
+.address-tops-acitve,.type-tops-active {
+    transform: translate3d(0,0,0);
+    -webkit-transform: translate3d(0,0,0)
+}
+
+.address-tops-close {
+    height: 60rpx;
+    position: absolute;
+    right: 10rpx;
+    top: 50rpx;
+    width: 60rpx;
+    z-index: 203
+}
+
+.address-list-page {
+    box-sizing: border-box;
+    padding: 114rpx 53rpx 0;
+    width: 100%
+}
+
+.address-list,.address-list-page {
+    background: #fff;
+    overflow-y: scroll
+}
+
+.address-list {
+    -webkit-overflow-scrolling: touch
+}
+
+.address-list wx-image {
+    height: 28rpx;
+    padding-right: 20rpx;
+    width: 28rpx
+}
+
+.address-list wx-text {
+    -webkit-box-flex: 1;
+    color: #666;
+    display: block;
+    font-size: 30rpx;
+    padding-bottom: 60rpx
+}
+
+.address-content {
+    display: -webkit-box
+}
+
+.add-address,.type-btm {
+    -webkit-box-pack: center;
+    display: -webkit-box;
+    padding: 63rpx 0;
+    width: 100%
+}
+
+.add-address wx-text,.type-btm wx-text {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    background: linear-gradient(90deg,#ff1e4e,#fe6013);
+    border-radius: 45px;
+    color: #fff;
+    display: block;
+    display: -webkit-inline-box;
+    font-size: 34rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    width: 600rpx
+}
+
+.cover-decision {
+    background-color: rgba(0,0,0,.7);
+    display: block;
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100
+}

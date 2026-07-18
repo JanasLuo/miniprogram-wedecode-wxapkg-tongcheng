@@ -1,0 +1,78 @@
+@import "../../page/home/subPackages/mall/components/cashback/com.wxss";
+
+.cashback_page {
+    background: #fff;
+    border-radius: 30rpx;
+    color: #000;
+    font-size: 24rpx;
+    margin: 30rpx auto 0;
+    padding-bottom: 30rpx;
+    position: relative;
+    width: 690rpx
+}
+
+.top_title {
+    display: block;
+    height: 100rpx;
+    width: 100%
+}
+
+.rule_area {
+    height: 90rpx;
+    left: 50%;
+    position: absolute;
+    top: 0;
+    width: 120rpx
+}
+
+.tixian_box {
+    box-sizing: border-box;
+    padding-top: 80rpx;
+    position: relative;
+    z-index: 3
+}
+
+.tixian_money_box {
+    align-items: center;
+    color: #ee4c01;
+    display: flex;
+    left: 36rpx;
+    line-height: 1;
+    position: absolute;
+    top: 0;
+    z-index: 10
+}
+
+.tixian_t1 {
+    font-size: 72rpx;
+    font-weight: 700;
+    margin-right: 4rpx
+}
+
+.tixian_t2,.tixian_t3 {
+    position: relative;
+    top: 16rpx
+}
+
+.tixian_t3 {
+    border-color: #ee4c01 #ee4c01 transparent transparent;
+    border-style: solid;
+    border-width: 6rpx;
+    height: 0;
+    transform: rotate(45deg);
+    width: 0
+}
+
+.tixian_btn {
+    background: linear-gradient(90deg,#ff821c,#ff220a);
+    border-radius: 48rpx;
+    color: #fff;
+    font-size: 36rpx;
+    height: 96rpx;
+    margin: 0 auto;
+    width: 460rpx
+}
+
+.tixian_btn_2 {
+    opacity: .5
+}

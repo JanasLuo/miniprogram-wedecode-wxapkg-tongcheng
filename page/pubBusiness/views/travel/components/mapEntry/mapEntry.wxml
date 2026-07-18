@@ -1,0 +1,36 @@
+<view class="map-entry flex-box">
+    <view bindtap="toTheme" class="map-wrap theme-map big" wx:if="{{themeMap.mapCode}}">
+        <view class="wrap-left ellipsis1">
+            <view>
+                <view class="t16 fw6 c333333 lh-27">旅行地图</view>
+                <view class="t12 c666666 ellipsis1 lh-18" wx:if="{{themeMap.title}}">{{themeMap.title}}</view>
+            </view>
+            <image class="arrow-icon" src="https://pic5.40017.cn/i/ori/1yRJryfCXug.png"></image>
+        </view>
+        <image class="wrap-img" mode="aspectFill" src="{{themeMap.imgUrl}}"></image>
+    </view>
+    <view bindtap="toTripDest" class="map-wrap ai-map small" wx:if="{{userMapList.length&&themeMap.mapCode}}">
+        <view class="flex-box v-flex-center">
+            <view class="t14 fw6 c333333">路线规划</view>
+            <image class="arrow-icon-black" src="https://pic5.40017.cn/i/ori/1zY2DEFtPfG.png"></image>
+        </view>
+        <image class="wrap-bg" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1zY3sV3rD6U.png"></image>
+    </view>
+    <view bindtap="toTripDest" class="map-wrap ai-map big" wx:else>
+        <view class="wrap-left ellipsis1">
+            <view>
+                <view class="t16 fw6 c333333 lh-27">路线规划</view>
+                <view class="t12 c666666 ellipsis1 lh-18">AI帮你规划旅程</view>
+            </view>
+            <image class="arrow-icon" src="https://pic5.40017.cn/i/ori/1yRKLnEeh7q.png"></image>
+        </view>
+        <image class="wrap-img" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1zY1WwZarS0.png"></image>
+    </view>
+    <view bindtap="toUserAll" class="map-wrap user-map small" wx:if="{{userMapList.length}}">
+        <view class="flex-box v-flex-center">
+            <view class="t14 fw6 c333333">我的地图</view>
+            <image class="arrow-icon-black" src="https://pic5.40017.cn/i/ori/1zY2DEFtPfG.png"></image>
+        </view>
+        <image class="wrap-bg" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1zY3BQYekJW.png"></image>
+    </view>
+</view>

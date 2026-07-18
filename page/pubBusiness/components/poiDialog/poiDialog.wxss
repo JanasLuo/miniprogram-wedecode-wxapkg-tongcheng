@@ -1,0 +1,135 @@
+.flex {
+    display: flex
+}
+
+.flex-v {
+    flex-direction: column
+}
+
+.flex-align-center {
+    align-items: center
+}
+
+.flex-pack-center {
+    justify-content: center
+}
+
+@keyframes aniShow {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes aniHide {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+.show {
+    animation: aniShow .6s linear
+}
+
+.hidden {
+    animation: aniHide .6s linear;
+    animation-fill-mode: forwards
+}
+
+.changecity-main {
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    margin: auto;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 9999
+}
+
+.changecity-main .content {
+    background: #fff;
+    border-radius: 24rpx;
+    height: 388rpx;
+    width: 600rpx
+}
+
+.changecity-main .content>wx-image {
+    height: 144rpx;
+    width: 144rpx
+}
+
+.changecity-main .content .tips1 {
+    color: #ff5a18;
+    font-family: PingFangSC;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 32rpx;
+    margin-bottom: 12rpx;
+    margin-top: 18rpx;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 520rpx
+}
+
+.changecity-main .content .tips1>wx-span {
+    color: #333
+}
+
+.changecity-main .content .tips2 {
+    color: #333;
+    font-family: PingFangSC-Regular;
+    font-size: 28rpx;
+    font-weight: 400
+}
+
+.changecity-main .content .btn-box {
+    margin-top: 32rpx
+}
+
+.changecity-main .content .btn-box .btn {
+    border-radius: 44rpx;
+    font-family: PingFangSC-Regular;
+    font-size: 32rpx;
+    font-weight: 400;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    width: 250rpx
+}
+
+.changecity-main .content .btn-box .left {
+    color: #666;
+    position: relative
+}
+
+.changecity-main .content .btn-box .left::before {
+    border: 1px solid #e4e4e4;
+    border-radius: 88rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.changecity-main .content .btn-box .right {
+    background: #ff5a18;
+    color: #fff;
+    font-weight: 600;
+    margin-left: 20rpx
+}

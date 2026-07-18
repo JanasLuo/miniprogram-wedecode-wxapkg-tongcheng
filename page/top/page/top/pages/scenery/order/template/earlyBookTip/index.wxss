@@ -1,0 +1,16 @@
+.early-book-tip {
+    align-items: center;
+    background: #fff;
+    color: #ff6b22;
+    display: flex;
+    font-size: 24rpx;
+    height: 56rpx;
+    justify-content: space-between;
+    line-height: 56rpx;
+    padding: 0 30rpx
+}
+
+.early-book-tip wx-image {
+    height: 19rpx;
+    width: 19rpx
+}

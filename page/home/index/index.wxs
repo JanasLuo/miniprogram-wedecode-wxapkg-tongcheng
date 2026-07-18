@@ -1,0 +1,171 @@
+function getHotelCity(t) {
+  t = t || ({});
+  var e = t.name || "";
+  var n = e;
+  return (!e || t.validType ? n = "选择城市" : isOut(t) && !isgat(t) && t.countryName ? (e !== t.countryName && (n = e + "·" + t.countryName), t.address && (n = t.address + "·" + n)) : (n = e, t.address && (n = n + "·" + t.address + "附近")), n)
+};
+
+function hasNgiht(t, e) {
+  return ((0 == t || 3 == t) && e && e.bannerShow && e.bannerShow.isShow && e.bannerShow.txt ? !0 : !1)
+};
+
+function getContentCss(t, e, n) {
+  var r = "";
+  return ((1 == t && 2 == e || 3 == t && 4 == n || 24 == t) && (r += " no_content"), 1 == t && 2 == e && (r += " sflight_tab"), r)
+};
+
+function isGAT(t) {
+  t = t || ({});
+  var e = (t.CityCodeReal || t.CityCode || "").toUpperCase();
+  if (e) {
+    var n = ["HKG", "MFM", "TW", "TPE", "KHH", "RMQ", "TNN", "TTT", "KNH", "HUN", "MZG", "CMJ", "CYI", "DSX", "GNI", "HCN", "HSZ", "KYD", "LZN", "MFK", "PIF", "WOT"];
+    return (n.indexOf(e) >= 0)
+  }
+};
+
+function getIsFightGAT(t, e, n, r, i) {
+  var a = [r, i];
+  return (t && (e.length > 1 || n.length > 1) && (a = [].concat(e, n)), a.filter((function(t) {
+    return (isGAT(t))
+  })).length)
+};
+
+function hack_css_1(t, e) {
+  t = t || ({});
+  var n = t.indateTag || "";
+  var r = t.backdateTag || "";
+  return (e && (n = e.indate.tag || "", r = e.outdate.tag || ""), n.length >= 4 && r.length >= 4 ? "hsb_pt_12_2" : "")
+};
+
+function getPrice(t) {
+  return ((t || "").split("，")[(0)] || "")
+};
+
+function getStar(t) {
+  return ((t || "").split("，")[(1)] || "")
+};
+
+function getPriceStar(t) {
+  var e = getPrice(t);
+  var n = getStar(t);
+  var r = t || "价格星级";
+  return ("价格不限" == e && (r = n), ("星级不限" == n || "钻级不限" == n) && (r = e), r)
+};
+
+function isgat(t) {
+  return (t && "1" == t.isgat ? 1 : 0)
+};
+
+function isOut(t) {
+  return (t && t && (2 == t.isOutLand || 1 == t.type) && !isgat(t))
+};
+
+function setWeek(t) {
+  var e = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  var n = getDate(t.split("-").join("/")).getDay();
+  return (e[((nt_2 = (n), null == nt_2 ? undefined : 'number' === typeof nt_2 ? nt_2 : "" + nt_2))])
+};
+
+function match(t, e) {
+  return ((t || "").indexOf(e) >= 0)
+};
+
+function flightShowName(t, e, n, r, i, a) {
+  var u = 1 == a ? t : e;
+  var o = u.ShowName;
+  if (n && (r.length > 1 || i.length > 1)) {
+    var s = 1 == a ? r : i;
+    o = s.map((function(t) {
+      return (t.ShowName)
+    })).join(",") || o
+  };
+  return (o)
+};
+
+function isSearchFlightMoreCity(t, e, n) {
+  return (t && (e.length > 1 || n.length > 1))
+};
+
+function autoplay(t, e, n, r, i, a, u) {
+  var o = 0;
+  return (t && o++, e && o++, n && o++, r && o++, i && o++, a && 0 == u && a.taskSubTitle && o++, o > 1)
+};
+
+function isPureHotelTab(t, e) {
+  return (3 == t && 0 == e)
+};
+
+function showHotelPeopleTip2(t, e, n, r, i) {
+  var a = !1;
+  return (t ? 0 == e && isgat(n) && !hasNgiht(e, i) ? a = !0 : 1 != e || r.tips || (a = !0) : a = !1, a)
+};
+
+function setHotelGpsTips(t, e, n, r, i, a, u, o) {
+  if (!t) return (!1);;
+  if (e || !n || !n.address) return (!1);;
+  if (0 == r) {
+    if (hasNgiht(r, u)) return;;
+    return (i ? !1 : !0)
+  };
+  return (1 == r ? o.tips ? !1 : i ? !1 : !0 : !1)
+};
+
+function getHotelOperationList(t, e, n) {
+  var r = "" + e;
+  var i = t || ({});
+  var a = i[((nt_3 = (r), null == nt_3 ? undefined : 'number' === typeof nt_3 ? nt_3 : "" + nt_3))] || [];
+  return (2 == e && n && (a = []), a)
+};
+
+function getDuanzuCss(t, e, n, r, i, a, u) {
+  var o = "";
+  var s = hasDuanzuTab(t, e, n, r, i, a);
+  return (s && (o = "duanzu_minsu", 3 == t && (o += " duanzu_minsu_select duanzu_minsu_" + u)), o)
+};
+
+function hasDuanzuTab(t, e, n, r, i, a) {
+  var u = null;
+  if (!a) return (!1);;
+  0 == t || 1 == t ? u = e : 2 == t ? u = r : 3 == t && (u = n);
+  var o = u && u.id && !u.validType ? i[((nt_4 = ("" + u.id), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))] : !1;
+  return (o)
+};
+
+function judgeTrainModule(t, e, n, r) {
+  if (0 != t) return (!1);;
+  var i = n || "train-common";
+  var a = 1 * e;
+  var u = [];
+  return ("train-common" == i ? u = [0, 1, 4, 5, 6, 7, 9, 12, 13] : "usecar-service" == i ? u = [2, 10] : "min-height" == i ? u = [0] : "train-banner" == i ? u = [0, 4, 5, 6, 7, 9, 12, 13] : "train-operation" == i ? u = [0] : "metro-operation" == i ? u = [1] : ("usecar-operation" == i || "usecar-card" == i && 2 == r) && (u = [2, 10]), u.indexOf(a) > -1)
+};
+
+function toCalzcRec(t, e) {
+  var n = t.split(";");
+  var r = n[((nt_5 = (e), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))];
+  return (r)
+};
+module.exports = ({
+  getHotelCity: getHotelCity,
+  hasNgiht: hasNgiht,
+  getContentCss: getContentCss,
+  getIsFightGAT: getIsFightGAT,
+  hack_css_1: hack_css_1,
+  getPrice: getPrice,
+  getStar: getStar,
+  getPriceStar: getPriceStar,
+  isgat: isgat,
+  isOut: isOut,
+  setWeek: setWeek,
+  match: match,
+  flightShowName: flightShowName,
+  isSearchFlightMoreCity: isSearchFlightMoreCity,
+  autoplay: autoplay,
+  isPureHotelTab: isPureHotelTab,
+  showHotelPeopleTip2: showHotelPeopleTip2,
+  setHotelGpsTips: setHotelGpsTips,
+  getHotelOperationList: getHotelOperationList,
+  getDuanzuCss: getDuanzuCss,
+  hasDuanzuTab: hasDuanzuTab,
+  judgeTrainModule: judgeTrainModule,
+  toCalzcRec: toCalzcRec,
+});

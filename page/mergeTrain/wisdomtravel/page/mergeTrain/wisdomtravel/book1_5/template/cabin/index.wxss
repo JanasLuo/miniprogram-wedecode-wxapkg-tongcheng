@@ -1,0 +1,774 @@
+@import "../../../../../traincommon/style/font.wxss";
+
+.m-l-8 {
+    margin-left: 8rpx
+}
+
+.l-h-60 {
+    line-height: 60rpx
+}
+
+.p-b-16,.p-b-36 {
+    padding-bottom: 36rpx!important
+}
+
+.p-b-32 {
+    padding-bottom: 32rpx!important
+}
+
+.c-FF6531 {
+    color: #ff6531
+}
+
+.cabin-wrap {
+    margin: 0rpx 16rpx 16rpx;
+    transition: all .4s ease-in
+}
+
+.cabin-wrap,.tab-wrap-box {
+    position: relative
+}
+
+.tab-wrap-box::before {
+    background: url("https://file.40017.cn/wisdomtravel/hxmix/flight-combin-seat-gradient.png") repeat-x;
+    background-size: auto 100%;
+    border-radius: 16rpx 16rpx 0 0;
+    content: "";
+    height: 164rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: -108rpx;
+    z-index: -1
+}
+
+.c-box {
+    background: #fff;
+    border-radius: 16rpx;
+    overflow: hidden
+}
+
+.c-box-first {
+    box-shadow: 0 1rpx 4rpx 0 rgba(239,228,236,.4)
+}
+
+.c-box.c-box-yxcabin {
+    box-shadow: 0 -5px 10px 0 hsla(0,0%,74%,.2)
+}
+
+.cabin-wrap.more-cabin-first {
+    margin-top: 0
+}
+
+.c-box .c1 {
+    padding: 32rpx 24rpx 0
+}
+
+.c-box .c1 .c1-i {
+    flex: 1
+}
+
+.c-box .c1-i-1 .pl {
+    margin: 0 0 0 8rpx
+}
+
+.c-box .c1 .c1-i-2 {
+    display: flex
+}
+
+.c-box .pl {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 33rpx;
+    margin: 16rpx 16rpx 0 0
+}
+
+.c-box .pl-p {
+    color: #f63
+}
+
+.c-box .c1-i-3 {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    line-height: 28rpx;
+    margin-top: 16rpx
+}
+
+.c-box .c1-i-3 .label {
+    background: #eaf9f3;
+    border-radius: 4rpx;
+    color: #2d966c;
+    font-size: 20rpx;
+    height: 28rpx;
+    margin-right: 8rpx;
+    padding: 0 6rpx
+}
+
+.c1-i-3 .label .icon {
+    display: inline-block;
+    margin-right: 4rpx
+}
+
+.c1-i-3 .label.label-2 {
+    background: rgba(255,102,51,.1);
+    color: #f63
+}
+
+.c1-i-3 .label.label-2 .icon {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/icon_15hui.png") no-repeat;
+    background-size: contain;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.c1-i-4 {
+    background: url(https://file.40017.cn/assets/miniApp/book1_5/cabin/warning-line.png) 0 no-repeat;
+    background-size: 24rpx 24rpx;
+    color: #333;
+    font-size: 24rpx;
+    line-height: 33rpx;
+    margin-top: 16rpx;
+    padding-left: 30rpx
+}
+
+.p-box {
+    color: #f63;
+    font-weight: 700;
+    height: 36rpx
+}
+
+.p-box .p-sign {
+    font-size: 22rpx;
+    padding-right: 4rpx
+}
+
+.p-box .p {
+    display: inline-block;
+    font-family: tc_num;
+    font-size: 44rpx;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.p-box .sub-p {
+    color: #999;
+    font-size: 20rpx;
+    margin-left: 8rpx;
+    text-decoration: line-through
+}
+
+.yx-block .arrow {
+    display: inline-block;
+    margin-left: 4rpx
+}
+
+.qj-logo {
+    display: inline-block;
+    flex: 0 0 160rpx;
+    height: 46rpx;
+    margin-left: 16rpx;
+    width: 160rpx
+}
+
+.book-btn-wrap {
+    align-self: flex-start;
+    flex: 0 0 100rpx
+}
+
+.book-btn,.book-btn-wrap {
+    height: 68rpx;
+    position: relative;
+    width: 100rpx
+}
+
+.book-btn {
+    background: #06c584;
+    border-radius: 34rpx;
+    color: #fff;
+    z-index: 1
+}
+
+.book-btn-1,.book-btn-3 {
+    border-radius: 30rpx;
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 700;
+    height: 60rpx;
+    position: relative;
+    width: 120rpx;
+    z-index: 1
+}
+
+.book-btn-1 {
+    background: #06c584
+}
+
+.book-btn-3 {
+    background: #ff6531
+}
+
+.book-btn-disable {
+    background: #ccc
+}
+
+.book-btn-wrap .ticket {
+    align-items: center;
+    background: #ffefea;
+    border-radius: 12rpx 18rpx 0rpx 12rpx;
+    color: #f63;
+    display: flex;
+    font-size: 18rpx;
+    height: 24rpx;
+    justify-content: center;
+    position: absolute;
+    right: 8rpx;
+    top: -8rpx;
+    transform: translateY(-50%);
+    width: 68rpx;
+    z-index: 2
+}
+
+.book-btn-wrap .ticket-tri {
+    background-color: #ffefea;
+    height: 26rpx;
+    position: absolute;
+    right: 8rpx;
+    top: -6rpx;
+    width: 20rpx;
+    z-index: 0
+}
+
+.book-btn-xg .icon-arrow {
+    border-color: #fff;
+    border-style: solid;
+    border-width: 0 2rpx 2rpx 0;
+    bottom: 6rpx;
+    display: block;
+    height: 6rpx;
+    position: absolute;
+    transform: matrix(.71,.71,-.71,.71,0,0);
+    transform: rotate(45deg);
+    transform-origin: center;
+    transition: all .3s ease;
+    width: 6rpx
+}
+
+.book-btn-xg.expand {
+    background: #fff;
+    border: 2rpx solid #19c580;
+    color: #19c580
+}
+
+.book-btn-xg.expand.abc {
+    border: 0;
+    box-shadow: none
+}
+
+.book-btn-xg.expand .icon-arrow {
+    border-color: #19c580;
+    bottom: 2rpx;
+    transform: rotate(-135deg);
+    transition: all .3s ease
+}
+
+.c2 {
+    color: #333;
+    font-size: 22rpx;
+    line-height: 34rpx;
+    padding: 4rpx 124rpx 8rpx 24rpx
+}
+
+.c2 .c2-1 {
+    margin-top: 16rpx;
+    width: 100%
+}
+
+.c2 .c2-1:first-of-type {
+    margin-top: 0
+}
+
+.c2.c2-ff .c2-1:first-of-type {
+    margin-top: -4rpx
+}
+
+.c2.c2-ff .c2-1 {
+    margin-top: 8rpx;
+    width: 100%
+}
+
+.c2 .c2-icon {
+    background-image: url("https://file.40017.cn/trainwechat/product/img/journey1.svg");
+    background-repeat: no-repeat;
+    background-size: 100%;
+    display: inline-block;
+    height: 22rpx;
+    margin-right: 8rpx;
+    margin-top: 5rpx;
+    min-width: 36rpx;
+    width: 36rpx
+}
+
+.c2 .c2-icon.no-2 {
+    background-image: url("https://file.40017.cn/trainwechat/product/img/journey2.svg")
+}
+
+.c2 .c2-icon.c2-icon-org {
+    background-color: rgba(255,102,51,.8)
+}
+
+.c2 .c2-icon.fr {
+    border-radius: 4rpx;
+    flex: 0 0 48rpx
+}
+
+.c2 .c2-icon.fr::after {
+    width: 120rpx
+}
+
+.c2 .split {
+    background: #e6e6e6;
+    display: inline-block;
+    height: 22rpx;
+    margin: 0 10rpx;
+    vertical-align: -2rpx;
+    width: 1rpx
+}
+
+.c2 .arrow {
+    display: inline-block;
+    margin-left: 6rpx
+}
+
+.c2 .warn-tri-icon {
+    background: url("https://file.40017.cn/assets/miniApp/nbook15/cabin/icon_tri_warn.png") no-repeat 50%;
+    background-size: contain;
+    display: inline-block;
+    height: 24rpx;
+    margin-right: 8rpx;
+    vertical-align: -4rpx;
+    width: 24rpx
+}
+
+.c3 {
+    background: #fff;
+    margin: 0 24rpx;
+    padding-bottom: 27rpx
+}
+
+.c3-i {
+    color: #6bb39b;
+    font-size: 24rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.c3-i-last {
+    color: #666;
+    padding-top: 12rpx
+}
+
+.c4 .change-btn .tri-right {
+    border-bottom: 6rpx solid transparent;
+    border-left: 8rpx solid #19c580;
+    border-top: 6rpx solid transparent;
+    display: inline-block;
+    height: 0;
+    margin-left: 4rpx;
+    width: 0
+}
+
+.c4.yx {
+    background: linear-gradient(90deg,#fff7f4,#fff)
+}
+
+.c4 .scroll-view {
+    flex: 1;
+    height: 75rpx;
+    overflow: hidden;
+    white-space: nowrap
+}
+
+.c4 .scroll {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    height: 75rpx
+}
+
+.c4 .arrow {
+    flex: 0 0 50rpx;
+    height: 80rpx;
+    margin-top: -6rpx
+}
+
+.c4 .scroll .icon {
+    display: block;
+    flex: 0 0 32rpx;
+    height: 32rpx;
+    margin: 0 8rpx 0 24rpx;
+    width: 32rpx
+}
+
+.c4.yx .icon {
+    background-color: #19c580!important;
+    border-radius: 50%
+}
+
+.c4 .scroll .name {
+    color: #333;
+    font-size: 22rpx;
+    position: relative
+}
+
+.c4.yx .name {
+    color: #2f4b66
+}
+
+.c4 .name .label {
+    align-items: center;
+    background: linear-gradient(90deg,#edbe71,#db9d3d);
+    border-radius: 12rpx 12rpx 12rpx 0;
+    color: #fff;
+    display: flex;
+    font-size: 16rpx;
+    height: 24rpx;
+    left: 0;
+    padding: 0 6rpx;
+    position: absolute;
+    top: -24rpx
+}
+
+.c4 .name .label::after {
+    border-right: 6rpx solid transparent;
+    border-top: 6rpx solid #edbe71;
+    bottom: -4rpx;
+    content: " ";
+    height: 0;
+    left: 0;
+    position: absolute;
+    width: 0
+}
+
+.c4 .change-yx-block {
+    flex: 0 0 146rpx;
+    height: 80rpx
+}
+
+.c4 .more-rights-block {
+    flex: 0 0 108rpx;
+    height: 80rpx
+}
+
+.c4 .change-btn {
+    background: rgba(25,197,128,.08);
+    border-radius: 20rpx;
+    color: #19c580;
+    font-size: 20rpx;
+    height: 40rpx;
+    margin-left: 8rpx;
+    width: 116rpx
+}
+
+.c4 .more-rights-block .change-btn {
+    background: hsla(35,48%,62%,.16);
+    color: #d39533;
+    width: 76rpx
+}
+
+.cabin-wrap.slide {
+    transform: translateX(-150rpx)
+}
+
+.cabin-wrap.slide_auto {
+    animation: sharemove 1s ease .5s 2 alternate;
+    -webkit-animation: sharemove 1s ease .5s 2 alternate
+}
+
+@keyframes sharemove {
+    from {
+        transform: translateX(0)
+    }
+
+    to {
+        transform: translateX(-150rpx)
+    }
+}
+
+@-webkit-keyframes sharemove {
+    from {
+        transform: translateX(0)
+    }
+
+    to {
+        transform: translateX(-150rpx)
+    }
+}
+
+.share-wrap {
+    align-items: center;
+    background: #fafafa;
+    border-radius: 16rpx;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 30rpx;
+    height: 100%;
+    justify-content: center;
+    position: absolute;
+    right: -150rpx;
+    text-align: center;
+    top: 0;
+    width: 140rpx
+}
+
+.share-wrap .icon-share {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/cabin-share.png") no-repeat;
+    background-size: contain;
+    display: block;
+    height: 26rpx;
+    margin: 0 auto 8rpx;
+    width: 24rpx
+}
+
+.c-box .yx-block {
+    font-size: 24rpx;
+    font-weight: 700;
+    height: 36rpx;
+    margin-left: 8rpx
+}
+
+.label-transfer-wrap {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(225,250,242,0),rgba(0,166,230,.1));
+    background-repeat: no-repeat;
+    background-size: 408rpx 100%;
+    border-radius: 36rpx 0 100rpx 0;
+    color: #00a6e6;
+    display: flex;
+    font-size: 20rpx;
+    line-height: 1;
+    margin: 4rpx 0 0 4rpx;
+    padding: 8rpx 0
+}
+
+.label-transfer-1 {
+    border-right: 1rpx solid #00a5e62a;
+    padding: 0 12rpx
+}
+
+.label-transfer-2 {
+    padding-left: 12rpx
+}
+
+.c-box-tb {
+    padding: 0 28rpx 0 32rpx
+}
+
+.m-tb-seating {
+    border-bottom: 1rpx solid rgba(0,0,0,.06);
+    line-height: 60rpx;
+    padding: 32rpx 0
+}
+
+.m-tb-seating:nth-last-child(1) {
+    border-bottom: none
+}
+
+.tb-seating {
+    color: #333;
+    font-size: 0
+}
+
+.tb-tickets {
+    color: #999;
+    font-size: 22rpx
+}
+
+.c-box-tt .m-connecting-seating:nth-last-child(1) {
+    padding-bottom: 0
+}
+
+.c-box-tt .m-connecting-seating:nth-last-child(1)::after {
+    display: none
+}
+
+.m-connecting-seating {
+    padding-top: 32rpx;
+    position: relative
+}
+
+.m-connecting-seating::after {
+    background: rgba(0,0,0,.06);
+    bottom: 0;
+    content: "";
+    height: 1rpx;
+    left: 28rpx;
+    position: absolute;
+    right: 24rpx
+}
+
+.connecting-seating-selected::after {
+    height: 0
+}
+
+.tt-content {
+    font-size: 0;
+    padding: 0 28rpx 0 32rpx
+}
+
+.t-appointment-tickets {
+    color: #ff6531;
+    font-size: 22rpx
+}
+
+.t-content-bottom {
+    background: #fafafa;
+    border-radius: 12rpx;
+    margin: 32rpx 8rpx 8rpx
+}
+
+.u-book-type {
+    align-items: center;
+    padding: 0 14rpx 0 18rpx
+}
+
+.book-type-box {
+    align-items: center;
+    border-bottom: 1rpx solid rgba(0,0,0,.06);
+    padding: 36rpx 6rpx
+}
+
+.c-box-tt .u-book-type:nth-last-child(1) .book-type-box {
+    border-bottom: none
+}
+
+.book-type-label {
+    background: #e1f4ed;
+    border-radius: 50%;
+    color: rgba(6,197,132,.9);
+    font-size: 36rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    width: 60rpx
+}
+
+.seat-icon-new {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.seat-icon-new wx-image {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.book-type-content {
+    color: #333;
+    line-height: normal;
+    padding-left: 20rpx
+}
+
+.book-type-content .product-name {
+    line-height: 28rpx
+}
+
+.book-btn-2 {
+    color: #06c584;
+    font-size: 28rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    position: relative;
+    text-align: center;
+    width: 120rpx;
+    z-index: 1
+}
+
+.book-btn-2 .hx-arrow-up {
+    padding-left: 8rpx
+}
+
+.book-label-1,.book-label-2,.book-label-3 {
+    align-items: center;
+    display: inline-flex;
+    font-size: 10px;
+    font-weight: 400;
+    height: 14px;
+    justify-content: center;
+    padding: 0 2px;
+    position: relative
+}
+
+.book-label-1 wx-text,.book-label-2 wx-text,.book-label-3 wx-text {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 400;
+    height: 10px;
+    line-height: 10px;
+    transform: translateY(1rpx);
+    vertical-align: middle
+}
+
+.book-label-1::after,.book-label-2::after,.book-label-3::after {
+    border: 1px solid #8ce2bf;
+    border-radius: 4px;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: left top;
+    width: 200%;
+    z-index: 1
+}
+
+.book-label-2::after {
+    border: 1px solid #7fcdf0
+}
+
+.book-label-1 {
+    color: #06c584
+}
+
+.book-label-2 {
+    color: #009be2
+}
+
+.book-label-3::after {
+    border: 1px solid #f9b693
+}
+
+.book-label-3 {
+    color: #f26d27
+}
+
+.tt-ticket-price-info {
+    line-height: 1;
+    padding-top: 12rpx
+}
+
+.u-book-tips {
+    background: #fef6f4;
+    border-radius: 12rpx 12rpx 0 0;
+    font-size: 22rpx;
+    line-height: 36rpx;
+    padding: 12rpx 28rpx
+}
+
+.m-oneWayAircraft {
+    background: #fff;
+    border-radius: 16rpx;
+    margin: 16rpx;
+    padding: 30rpx 24rpx
+}
+
+.oneWayAircraft-tit {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    padding-bottom: 8rpx
+}

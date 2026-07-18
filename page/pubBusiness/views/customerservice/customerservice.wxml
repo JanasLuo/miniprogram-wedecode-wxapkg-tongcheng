@@ -1,0 +1,17 @@
+<view class="main">
+    <view class="title">尊敬的用户：</view>
+    <view class="img-box">
+        <view class="txt-box">
+            <view>愿未来的每一次旅行都有我与你同程</view>
+            <view>您有订单相关的问题，</view>
+            <view>戳下方微信客服在线</view>
+            <view>为您1V1服务</view>
+        </view>
+        <image class="img" mode="aspectFit" src="https://pic5.40017.cn/i/ori/18BJTbY0RmU.png"></image>
+    </view>
+    <view bindtap="jumpService" class="btn">
+        <image class="icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/18BPQyf7ECQ.png"></image>
+        <text>微信客服</text>
+    </view>
+</view>
+<image class="logo" mode="aspectFit" src="https://pic5.40017.cn/i/ori/18BQ6wTbBMQ.png"></image>

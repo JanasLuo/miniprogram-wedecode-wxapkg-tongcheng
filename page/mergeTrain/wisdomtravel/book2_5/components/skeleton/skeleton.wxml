@@ -1,0 +1,76 @@
+<template is="{{name}}" data></template>
+<template name="main">
+    <view class="main-skeleton-top border-bottom">
+        <view class="flex-v-center">
+            <view class="tc-skeleton" style="width:160rpx"></view>
+        </view>
+        <view class="flex-v-center">
+            <view class="tc-skeleton" style="width:360rpx"></view>
+        </view>
+    </view>
+    <view class="main-skeleton-content">
+        <view class="flex-center-between">
+            <view class="flex-v-center">
+                <view class="tc-skeleton" style="width: 32rpx;margin-right:16rpx"></view>
+                <view class="tc-skeleton" style="width: 320rpx"></view>
+            </view>
+            <view class="tc-skeleton" style="width: 64rpx"></view>
+        </view>
+        <view class="flex-center-between main-coupon">
+            <view class="tc-skeleton"></view>
+            <view class="tc-skeleton"></view>
+            <view class="tc-skeleton"></view>
+        </view>
+        <view class="flex-center-between">
+            <view class="tc-skeleton" style="width: 320rpx"></view>
+            <view class="tc-skeleton" style="width: 150rpx;height:64rpx;border-radius:32rpx"></view>
+        </view>
+    </view>
+</template>
+<template name="sub">
+    <view class="flex-v-center">
+        <view class="tc-skeleton" style="width: 32rpx;margin-right:16rpx"></view>
+        <view class="tc-skeleton" style="width: 320rpx"></view>
+    </view>
+    <view class="tc-skeleton" style="margin: 26rpx 0"></view>
+    <view class="flex-center-between">
+        <view class="tc-skeleton" style="width: 320rpx"></view>
+        <view class="tc-skeleton" style="width: 150rpx;height:64rpx;border-radius:32rpx"></view>
+    </view>
+</template>
+<template name="coupon">
+    <view class="flex-center-between" style="height: 32rpx">
+        <view class="tc-skeleton" style="width: 140rpx"></view>
+        <view class="tc-skeleton" style="width: 220rpx"></view>
+    </view>
+</template>
+<template name="ffmain">
+    <view class="main-skeleton-top border-bottom">
+        <view class="flex-v-center">
+            <view class="tc-skeleton" style="width:160rpx"></view>
+        </view>
+        <view class="flex-v-center">
+            <view class="tc-skeleton" style="width:360rpx"></view>
+        </view>
+    </view>
+    <view class="main-skeleton-content">
+        <view class="flex-center-between">
+            <view class="flex-v-center">
+                <view class="tc-skeleton" style="width: 320rpx"></view>
+                <view class="tc-skeleton" style="width: 32rpx;margin-left:16rpx"></view>
+            </view>
+            <view class="tc-skeleton" style="width: 32rpx"></view>
+        </view>
+    </view>
+</template>
+<template name="ffsub">
+    <view class="flex-v-center">
+        <view class="tc-skeleton" style="width: 120rpx;height:120rpx;margin-right:24rpx"></view>
+        <view style="flex:1">
+            <view class="tc-skeleton" style="width: 160rpx"></view>
+            <view class="tc-skeleton" style="width: 320rpx;margin: 12rpx 0"></view>
+            <view class="tc-skeleton" style="width: 140rpx"></view>
+        </view>
+        <view class="tc-skeleton" style="width: 32rpx"></view>
+    </view>
+</template>

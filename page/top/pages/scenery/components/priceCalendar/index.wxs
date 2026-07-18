@@ -1,0 +1,19 @@
+function renderNumClass(t, n) {
+  if (!t) return ("");;
+  if ("string" == typeof t) return ("");;
+  var r = -1 !== t.toString().indexOf(".");
+  return (r ? n ? t.toString().length > 6 ? "mini" : 6 === t.toString().length ? "middle" : "" : t.toString().length > 7 ? "small" : "" : n ? t.toString().length > 5 ? "small" : "" : t.toString().length > 6 ? "small" : "")
+};
+
+function isString(t) {
+  return ("string" == typeof t)
+};
+
+function overLength(t, n) {
+  return (t ? "string" != typeof t ? t.toString().length > n : t.length > n : !1)
+};
+module.exports = ({
+  renderNumClass: renderNumClass,
+  isString: isString,
+  overLength: overLength,
+});

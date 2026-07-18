@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"icon-font":"/page/hotelfw/components/icon-font/index","common-gps-weak-tip":"/page/hotel/asyncmod/components/gps-weak-tip/index"},"componentPlaceholder":{"common-gps-weak-tip":"view"},"renderer":"skyline"}

@@ -1,0 +1,92 @@
+<popupBase closeIcon footerSlot scrollAuto bind:close="closePackageDiscountPop" id="closePackageDiscount" title="优惠说明" visible="{{true}}">
+    <view class="packageDiscountInfoPop discount commonInfo">
+        <view class="scroll-content">
+            <view class="together flex">
+                <view class="left flex-center flex-col" wx:if="{{sceneryData}}">
+                    <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_together_left.png"></mpImage>
+                    <view class="price-desc flex-baseline-center" wx:if="{{sceneryData.focusPrice>=0}}">
+                        <text class="pre">¥</text>
+                        <text class="num font-tc-currency">{{sceneryData.focusPrice}}</text>
+                    </view>
+                    <template is="highLightInfo" data="{sceneryData}"></template>
+                </view>
+                <view class="right flex-center flex-col">
+                    <mpImage alt="" myClass="title-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_together_right@v1.png"></mpImage>
+                    <view class="price-desc flex-baseline-center" wx:if="{{daytripData.focusPrice>=0}}">
+                        <text class="pre">¥</text>
+                        <text class="num font-tc-currency">{{daytripData.focusPrice}}</text>
+                    </view>
+                    <template is="highLightInfo" data="{daytripData}"></template>
+                </view>
+                <view class="tips flex-center">
+                    <view class="flex-baseline-center">
+                        <TextFit customClass="pri" defaultFontSize="{{36}}" maxLength="{{4}}" text="{{diffPrice}}"></TextFit>
+                        <text class="yuan">元</text>
+                    </view>
+                </view>
+            </view>
+            <block wx:if="{{daytripData}}">
+                <view class="ticket-info flex-center-between" wx:if="{{daytripData.amount>=0}}">
+                    <text>当前套餐</text>
+                    <text class="font-tc-currency price">
+                        <text class="text-24px">¥</text>
+                        <text>{{daytripData.amount}}</text>
+                    </text>
+                </view>
+                <view class="discount flex-center-between" wx:if="{{daytripData.reduceAmount>=0}}">
+                    <text>本单优惠</text>
+                    <text class="price font-tc-currency flex-none">-¥{{daytripData.reduceAmount}}</text>
+                </view>
+                <block wx:if="{{daytripData.promotionLabels&&daytripData.promotionLabels.length>0}}">
+                    <view class="flex-start-between coupon" wx:for="{{daytripData.promotionLabels}}" wx:key="index">
+                        <view class="flex-center-start" wx:if="{{item.labelName}}">
+                            <text>{{item.labelName}}</text>
+                        </view>
+                        <view class="price flex-none font-tc-currency" wx:if="{{item.amount>=0}}">
+                            <text>-¥</text>
+                            <text>{{item.amount}}</text>
+                        </view>
+                    </view>
+                </block>
+                <view class="price-line"></view>
+                <view class="end-price flex-center-between" wx:if="{{daytripData.focusPrice>=0}}">
+                    <text class="desc">{{daytripData.promotionLabels.length?'优惠后价格':'总额'}}</text>
+                    <text class="price font-tc-currency">
+                        <text class="pre">¥</text>
+                        <text>{{daytripData.focusPrice}}</text>
+                    </text>
+                </view>
+            </block>
+            <view class="cashback-card" wx:if="{{cashBackData&&cashBackData.cashBackFlowList&&cashBackData.cashBackFlowList.length}}">
+                <view class="cashback-title-bar">
+                    <image class="cashback-title-img" mode="aspectFill" src="https://file.40017.cn/img140017cnproduct/mpwl/daytrip/daytrip_hotel_bg.png"></image>
+                </view>
+                <view class="cashback-desc">
+                    <text style="color: {{item.color}}" wx:for="{{cashBackData.cashBackDescList||[]}}" wx:key="index">{{item.text}}</text>
+                </view>
+                <view class="cashback-icons">
+                    <image class="cashback-icon" mode="aspectFill" src="{{item.icon}}" wx:for="{{cashBackData.cashBackFlowList}}" wx:key="index"></image>
+                    <image class="cashback-line cashback-line-left" mode="aspectFill" src="https://file.40017.cn/img140017cnproduct/mpwl/daytrip/daytrip_hotel_play_line.png"></image>
+                    <image class="cashback-line cashback-line-right" mode="aspectFill" src="https://file.40017.cn/img140017cnproduct/mpwl/daytrip/daytrip_hotel_play_line.png"></image>
+                </view>
+                <view class="cashback-steps">
+                    <view class="cashback-step" wx:for="{{cashBackData.cashBackFlowList}}" wx:key="index">
+                        <view class="cashback-step-title">{{item.title}}</view>
+                        <view class="cashback-step-subtitle">{{item.subTitle}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="bottom-bar safe-padding-bottom" solt="footer">
+            <view bindtap="closePackageDiscountPop" class="bottom-bar-btn">返回预订</view>
+        </view>
+    </view>
+</popupBase>
+<template name="highLightInfo">
+    <view class="ticket-list" wx:if="{{highLightInfoVos&&highLightInfoVos.length>0}}">
+        <view class="ticket flex-center-start" wx:for="{{highLightInfoVos}}" wx:key="index">
+            <mpImage myClass="mark flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_{{item.hasOrNo===1?'check':'no'}}_mark.png"></mpImage>
+            <view class="name line-clamp-1">{{item.desc}}</view>
+        </view>
+    </view>
+</template>

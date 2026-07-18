@@ -1,0 +1,41 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<opensetting bindmyevent="myEventListener" content="为您提供身边的酒店、机场、车站等信息" id="setting-id" showsetting="{{showSetting}}" title="开启定位"></opensetting>
+<view class="address">
+    <view class="toast">
+        <view class="address-info">
+            <text>姓名</text>
+            <input autoFocus alwaysEmbed="true" bindinput="bindNameInput" maxlength="20" placeholder="请填写收件人姓名" placeholderClass="address-input" value="{{addressName}}"></input>
+        </view>
+        <view class="address-info border-top">
+            <text>手机号码</text>
+            <input alwaysEmbed="true" bindinput="bindPhoneInput" maxlength="11" placeholder="请填写收件人手机号" placeholderClass="address-input" type="number" value="{{addressTel}}"></input>
+        </view>
+        <view class="address-info border-top">
+            <text>所在地区</text>
+            <picker bindchange="bindMultiPickerChange" bindcolumnchange="bindMultiPickerColumnChange" class="address-province" mode="multiSelector" range="{{multiArray}}" value="{{multiIndex}}">
+                <view class="picker" wx:if="{{isNew}}">{{region[0]}}{{region[1]}}{{region[2]}}</view>
+                <view class="picker" wx:if="{{!isNew}}">{{addressProvince}}{{addressCityName}}{{addressRegion}}</view>
+                <image class="address-icon1" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/ahuhao/huochepiaotj/btn_arrow_right.png"></image>
+            </picker>
+        </view>
+        <view class="address-info detail border-top">
+            <text>详细地址</text>
+            <input alwaysEmbed="true" bindinput="bindDetailInput" class="address-detail" maxlength="50" placeholder="请输入街道、门票等详细地址" placeholderClass="address-input" value="{{addressDetail}}"></input>
+        </view>
+    </view>
+    <view class="toast">
+        <view class="address-default">
+            <view class="address-info-default">
+                <view class="address-default-txt">设置为默认地址</view>
+                <switch bindchange="switchChange" checked="{{isDefault}}" color="#0DD66C"></switch>
+            </view>
+            <view bindtap="deleteAdd" class="address-info-default border-top" wx:if="{{!isNew}}">
+                <view class="address-default-txt address-default-color1">删除该地址</view>
+            </view>
+        </view>
+    </view>
+    <button bindtap="submit" class="address-submit" wx:if="{{isCanSubmit}}">保存</button>
+    <button class="address-submit address-submit-gray" wx:if="{{!isCanSubmit}}">保存</button>
+</view>
+<import src="./page/activetemplate/membercenter/components/featureBenefits/index.wxml"></import>
+<template is="loadding" data="{{loadingShow:loadingShow}}"></template>

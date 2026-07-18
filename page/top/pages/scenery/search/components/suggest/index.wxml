@@ -1,0 +1,19 @@
+<scroll-view bounces="{{false}}" class="suggest" enhanced="{{true}}" hidden="{{!( keyword&&(resourceList.length||searchErrorVisible||noCityDestResult) )}}" scrollTop="{{scrollTop}}" scrollY="true" showScrollbar="{{false}}" style="height: calc(100vh - {{offsetTop+statusBarHeight+navBarHeight}}px)">
+    <networkError inner bind:refresh="initPageFetch" customClass="suggest-sug-error" navBarHeight="{{navBarHeight}}" requestStatus="{{2}}" statusBarHeight="{{statusBarHeight}}" wx:if="{{searchErrorVisible}}"></networkError>
+    <eventTrack trackData="100794" wx:elif="{{noCityDestResult}}">
+        <networkError inner customClass="suggest-city-error" mark:trackId="100795" navBarHeight="{{navBarHeight}}" statusBarHeight="{{statusBarHeight}}" tip="抱歉，未找到相关地点，请尝试输入城市名称进行查询"></networkError>
+    </eventTrack>
+    <block wx:elif="{{resourceList.length}}">
+        <view bind:tap="sugItemClick" class="suggest-item {{index===resourceList.length-1?'safe-padding-bottom':''}}" data-item="{{item}}" data-track="{{({resource:item,index:index})}}" mark:trackId="{{item.trackClickId}}" wx:for="{{resourceList}}" wx:key="index">
+            <eventTrack style="width: 100%" trackData="{{[ [item.trackExposureId],{resource:item,index:index} ]}}">
+                <search-suggest-card class="suggest-item-card" resource="{{item}}" wx:if="{{item.fullMatch}}"></search-suggest-card>
+                <view class="flex" wx:else>
+                    <mpImage myClass="suggest-item-icon" src="{{item.iconUrl}}" wx:if="{{item.iconUrl}}"></mpImage>
+                    <view class="suggest-item-content flex-1">
+                        <search-suggest-content bind:useItemClick="useItemClick" resource="{{item}}" resourceIndex="{{index}}"></search-suggest-content>
+                    </view>
+                </view>
+            </eventTrack>
+        </view>
+    </block>
+</scroll-view>

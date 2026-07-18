@@ -1,0 +1,23 @@
+<import src="../submitBar/index.wxml"></import>
+<template name="payMethodPop">
+    <popupBase closeIcon disableRoot footerSlot scrollAuto titleBorder bind:close="closePayMethodPop" title="选择支付方式" visible="{{showEarlyBookTip}}">
+        <eventTrack trackData="{{[100500]}}">
+            <view class="pay-method-content" wx:for="{{payMethodList}}" wx:key="index">
+                <template is="payItem" data="{{item:item,payType:payType}}"></template>
+                <view style="width: 100%;height: 1rpx;background-color: #e4e4e4" wx:if="{{index==0}}"></view>
+            </view>
+            <template is="submitBar" data="{{totalPrice:totalPrice,savePrice:savePrice,isFree:isFree,selectDate:selectDate,preTotalPrice:preTotalPrice,payType:payType,showEarlyBookTip:showEarlyBookTip,payMethodList:payMethodList,showPriceBreakdown:showPriceBreakdown,basicInfo:basicInfo,showPrice:showPrice,showTotalPrice:showTotalPrice}}"></template>
+        </eventTrack>
+    </popupBase>
+</template>
+<template name="payItem">
+    <view bindtap="tapPayMethod" class="pay-method-item" data-pay-type="{{item.value}}">
+        <view class="pay-method-item-content">
+            <view class="pay-method-item-title">{{item.label}}</view>
+            <view class="pay-method-item-desc">{{item.description}}</view>
+        </view>
+        <view class="pay-method-item-right">
+            <image binderror="" bindload="" class="pay-method-item-right-icon" lazyLoad="false" mode="aspectFit|aspectFill|widthFix" src="{{payType==item.value?'https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png':'https://file.40017.cn/img140017cnproduct/mpwl/order/icon_select@2x.png'}}"></image>
+        </view>
+    </view>
+</template>

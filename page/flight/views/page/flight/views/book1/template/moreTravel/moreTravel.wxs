@@ -1,0 +1,7 @@
+module.exports = ({
+  showTab: (function(e, n, t, h, l) {
+    var r = n.recentDirect;
+    var g = n.near;
+    return (e = e || [], r = r || [], g = g || [], t = t || [], h = h || [], l = l || [], e.length + r.length + g.length + t.length + h.length + l.length > 8)
+  }),
+});

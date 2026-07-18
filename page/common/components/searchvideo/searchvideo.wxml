@@ -1,0 +1,4 @@
+<view class="container">
+    <image class="image" mode="aspectFill" src="{{imgsrc}}" wx:if="{{!videoReady&&imgsrc}}"></image>
+    <video bindended="handleEnd" binderror="handleError" bindloadedmetadata="handleReady" class="video" controls="{{false}}" enableProgressGesture="{{false}}" id="video-{{videoid}}" muted="{{true}}" objectFit="cover" showCenterPlayBtn="{{false}}" src="{{videosrc}}" wx:if="{{videosrc}}"></video>
+</view>

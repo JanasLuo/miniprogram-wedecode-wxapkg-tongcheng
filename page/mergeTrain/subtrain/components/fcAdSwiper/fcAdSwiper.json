@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"fc-ad":"/page/flightcommon/components/business/ad/ad","bto-banner":"/page/flightcommon/async/bto-banner/bto-banner","train-sign":"/page/flightcommon/async/train-sign/index"},"componentPlaceholder":{"bto-banner":"view","train-sign":"view"}}

@@ -1,0 +1,46 @@
+.flex1 {
+    flex: 1
+}
+
+.flex-ac {
+    align-items: center;
+    display: flex
+}
+
+.flex-ac-jc,.flex-jc {
+    display: flex;
+    justify-content: center
+}
+
+.flex-ac-jc {
+    align-items: center
+}
+
+.flex-shrink-0 {
+    flex-shrink: 0
+}
+
+.flex-0-0-166 {
+    flex: 0 0 166rpx
+}
+
+.flex-0-0-124 {
+    flex: 0 0 124rpx
+}
+
+.flex-0-0-276 {
+    flex: 0 0 276rpx
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column
+}
+
+.items-end {
+    align-items: flex-end
+}
+
+.justify-start {
+    justify-content: flex-start
+}

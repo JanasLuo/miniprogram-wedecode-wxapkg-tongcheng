@@ -1,0 +1,51 @@
+<popup-base bind:close="closeRedsInfo" visible="{{showRedsInfo}}">
+    <view class="redsInfoContent" wx:if="{{couponDetailDes&&couponDetailDes.length}}">
+        <view class="redsInfoHead">
+            <view style="height: 180rpx; position: absolute; left: 0; right: 0; z-index: -1; background: {{couponDetailDes.length>1?'linear-gradient(180deg, #FFECE4 0%, rgba(255,243,237,0) 100%)':'#fff'}}"></view>
+            <view bindtap="closeRedsInfo" class="close" style="background: url({{couponDetailDes.length>1?'https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/icon_close@3x.png':'https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png'}}) center no-repeat;background-size: 40rpx 40rpx"></view>
+            <view style="padding-top: 40rpx; display: flex; justify-content: center; font-weight: 500; font-size: 34rpx; color: #111">赠送权益</view>
+            <view class="redsList">
+                <scroll-view enhanced scrollX class="redsScroll" scrollIntoView="{{scrollx}}" showScrollbar="{{false}}" style="width: 100%" wx:if="{{couponDetailDes.length>1}}">
+                    <view bindtap="changeTab" class="redsTitle {{redsBatchno==item.batchNo?'active':''}}" data-id="item{{index}}" data-redsbatchno="{{item.batchNo}}" id="item{{index}}" wx:for="{{couponDetailDes}}" wx:key="index">
+                        <text class="redsTitleText">{{item.batchName}}</text>
+                        <view class="triangle" style="z-index: 301" wx:if="{{redsBatchno==item.batchNo}}"></view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+        <view class="{{couponDetailDes.length>1?'redsMidRulesMulti':'redsMidRules'}}" style="flex:1;overflow:auto;position:relative;overflow-x: hidden">
+            <scroll-view enhanced scrollY showScrollbar="{{false}}" style="height: 100%" wx:if="{{item.batchType==1&&redsBatchno==item.batchNo}}" wx:for="{{couponDetailDes}}" wx:key="index">
+                <view class="redsInfoMid" wx:if="{{item.batchName&&item.copies}}">
+                    <view class="redsInfoMidText">
+                        <text class="redsInfoMidTitle">{{item.batchName}}</text>
+                        <text class="redsInfoMidDesc">预订门票支付成功后，您将获得{{item.copies}}张【{{item.batchName}}】，请在我的-红包优惠中刷新查看。</text>
+                    </view>
+                </view>
+                <view class="redsInfoFoot" wx:if="{{item.des}}">
+                    <text class="redsInfoFootTitle">使用规则</text>
+                    <view class="redsInfoFootRules">
+                        <text>{{item.des}}</text>
+                    </view>
+                </view>
+            </scroll-view>
+            <scroll-view enhanced scrollY showScrollbar="{{false}}" style="height: 100%" wx:if="{{item.batchType==2&&redsBatchno==item.batchNo}}" wx:for="{{couponDetailDes}}" wx:key="index">
+                <block wx:for="{{item.redPackages}}" wx:for-item="bagItem" wx:key="index">
+                    <view class="redsInfoMid" wx:if="{{item.batchName&&item.copies}}">
+                        <view class="redsInfoMidText">
+                            <text class="redsInfoMidTitle">{{bagItem.batchName}}</text>
+                            <text class="redsInfoMidDesc">订门票支付成功后，您将获得{{bagItem.copies}}张【{{bagItem.batchName}}】，请在我的-红包优惠中刷新查看。</text>
+                        </view>
+                    </view>
+                    <view class="redsInfoFoot" wx:if="{{bagItem.des}}">
+                        <text class="redsInfoFootTitle">使用规则</text>
+                        <view class="redsInfoFootRules">
+                            <text>{{bagItem.des}}</text>
+                        </view>
+                    </view>
+                </block>
+            </scroll-view>
+            <view class="redsHide"></view>
+        </view>
+        <view class="bottom-btn-iphonex"></view>
+    </view>
+</popup-base>

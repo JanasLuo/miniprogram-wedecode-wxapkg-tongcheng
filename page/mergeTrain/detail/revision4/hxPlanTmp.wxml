@@ -1,0 +1,12 @@
+<template name="hxPlanTmp">
+    <block wx:if="{{seat._type==='hxPlanTab'}}">
+        <detailRecommendBus position="tdRoutes" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" wx:if="{{seat.category==='BUS'}}"></detailRecommendBus>
+        <detailRecommendCarpool position="tdRoutes" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" wx:if="{{seat.category=='FREE_RIDE'}}"></detailRecommendCarpool>
+        <detailRecommendFlight position="tdRoutes" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" ticketScene="{{ticketScene}}" wx:if="{{seat.category=='FLIGHT'}}"></detailRecommendFlight>
+    </block>
+    <block wx:if="{{seat._type==='sameTrain'}}">
+        <detailRecommendBus planInfo="{{hxCombinationPlans}}" position="tdRoutes" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" wx:if="{{hxCombinationPlans&&hxCombinationPlans.combinationPlans&&hxCombinationPlans.combinationPlans[0]&&hxCombinationPlans.combinationPlans[0].busTypeName==='BUS'}}"></detailRecommendBus>
+        <detailRecommendCarpool planInfo="{{hxCombinationPlans}}" position="tdRoutes" seat="{{seat}}" tabInfo="{{hxPlanTabData}}" tdInfo="{{tdInfo}}" wx:elif="{{hxCombinationPlans&&hxCombinationPlans.combinationPlans&&hxCombinationPlans.combinationPlans[0]&&hxCombinationPlans.combinationPlans[0].busTypeName==='FREE_RIDE'}}"></detailRecommendCarpool>
+        <sameTrainList bind:duomaiInfo="hxDuoMaigoBook" bind:duomaiSearch="duomaiSearch" planInfo="{{hxCombinationPlans}}" position="tdRoutes" revision4="{{true}}" seat="{{seat}}" tdInfo="{{tdInfo}}" urlOptions="{{urlOptions}}" yxConfig="{{yxConfig}}" wx:else></sameTrainList>
+    </block>
+</template>

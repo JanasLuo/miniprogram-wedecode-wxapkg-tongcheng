@@ -1,0 +1,7 @@
+{
+  "publicComponents": {
+    "entry": "components/entry",
+    "modal": "components/modal"
+  },
+  "main": "index.js"
+}

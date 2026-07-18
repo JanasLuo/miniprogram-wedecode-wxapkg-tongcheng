@@ -1,0 +1,51 @@
+<template name="cardModule_B">
+    <view bindtap="showCardListPopFn" class="cardBox new-coupon-tip" data-track="{{({list:cardInfoList,detailRightInfo:detailRightInfo,hotelHeadTagExpose:hotelHeadTagExpose})}}" mark:trackId="100049">
+        <image class="coupon-line" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/detail_coupon_line.png"></image>
+        <view class="header-content">
+            <eventTrack trackData="{{[ 100048,{list:cardInfoList,detailRightInfo:detailRightInfo,hotelHeadTagExpose:hotelHeadTagExpose} ]}}">
+                <view style="display:flex">
+                    <city-card-in-banner amount="{{detailRightInfo.cityCard.totalAmount}}" isDetail="{{true}}" type="{{detailRightInfo.cityCard.activityType}}" wx:if="{{detailRightInfo&&detailRightInfo.cityCard&&detailRightInfo.cityCard.ifActivity===1&&hasResourceCityCardTag}}"></city-card-in-banner>
+                    <view class="coupon-content" wx:if="{{cardInfoList.length}}">
+                        <view class="coupon overflow-hidden" wx:for="{{cardInfoList}}" wx:key="index">
+                            <view class="coupon-circle coupon-circle-left"></view>
+                            <view class="coupon-content">
+                                <view class="flex text">¥<view>{{item.amount}}</view>
+                                </view>
+                                <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/cashline.png"></image>
+                                <view class="text">{{item.shortName}}</view>
+                            </view>
+                            <view class="coupon-circle coupon-circle-right"></view>
+                        </view>
+                    </view>
+                    <view class="coupon-content-single" wx:if="{{detailRightInfo&&detailRightInfo.cashBackAmount}}">
+                        <view class="coupon" style="margin-right:0;padding-right:10rpx">
+                            <view class="coupon-circle coupon-circle-left"></view>
+                            <view class="coupon-content">
+                                <view class="flex text">¥<view>{{detailRightInfo.cashBackAmount}}</view>
+                                </view>
+                                <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/cashline.png"></image>
+                                <view class="text">景酒一起订</view>
+                            </view>
+                            <view class="coupon-circle coupon-circle-right"></view>
+                        </view>
+                    </view>
+                    <view class="coupon-content-single" wx:if="{{hotelHeadTagExpose}}">
+                        <view class="coupon" style="margin-right:0;padding-right:10rpx">
+                            <view class="coupon-circle coupon-circle-left"></view>
+                            <view class="coupon-content single flex-center">
+                                <view class="text">玩就送酒店券</view>
+                            </view>
+                            <view class="coupon-circle coupon-circle-right"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="coupon-mask">
+                    <view class="get">
+                        <view>{{couponBtnText}}</view>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_coupon_line_arrow.png"></image>
+                    </view>
+                </view>
+            </eventTrack>
+        </view>
+    </view>
+</template>

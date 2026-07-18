@@ -1,0 +1,31 @@
+<view class="multisametrain">
+    <view class="flex multisametrain-title">
+        <text class="multisametrain-title_index">第{{routes[0].stageNo>2?2:1}}程</text>
+        <text class="multisametrain-title_no">{{routes[0].trafficNo}}</text>
+        <text class="multisametrain-title_seat">{{routes[0].seating.seatName}}+{{routes[1].seating.seatName}}(同车换座)</text>
+        <text class="multisametrain-title_price">¥{{routes[0].seating.price-0+routes[1].seating.price-0}}</text>
+    </view>
+    <view class="multisametrain-content">
+        <view class="flex-center-between multisametrain-content_time">
+            <text>{{routes[0].fromTime}}</text>
+            <text>{{routes[0].toTime}}</text>
+            <text>{{routes[1].toTime}}</text>
+        </view>
+        <view class="flex-center multisametrain-content_seat">
+            <view class="multisametrain-content_seat_dot flex-center">上</view>
+            <view class="multisametrain-content_seat_line">
+                <view class="multisametrain-content_seat_name">{{routes[0].seating.seatName}}</view>
+            </view>
+            <view class="multisametrain-content_seat_dot multisametrain-content_seat_label flex-center">同车换座</view>
+            <view class="multisametrain-content_seat_line">
+                <view class="multisametrain-content_seat_name">{{routes[1].seating.seatName}}</view>
+            </view>
+            <view class="multisametrain-content_seat_dot flex-center">下</view>
+        </view>
+        <view class="flex-center-between multisametrain-content_station">
+            <text>{{routes[0].fromStation}}站</text>
+            <text>{{routes[0].toStation}}站</text>
+            <text>{{routes[1].toStation}}站</text>
+        </view>
+    </view>
+</view>

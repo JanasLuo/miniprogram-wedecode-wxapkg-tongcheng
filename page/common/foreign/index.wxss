@@ -1,0 +1,218 @@
+page {
+    background: #f2f4f7
+}
+
+.placeholder {
+    color: #ccc;
+    font-size: 14px
+}
+
+.main {
+    padding: 0
+}
+
+.seat {
+    height: 22rpx
+}
+
+.edit-list {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 0 20rpx
+}
+
+.edit-item {
+    box-sizing: border-box;
+    display: flex;
+    height: 110rpx;
+    line-height: 110rpx;
+    margin: 0 30rpx;
+    position: relative
+}
+
+.edit-item wx-label {
+    color: #333;
+    display: block;
+    font-size: 28rpx;
+    position: relative;
+    white-space: nowrap;
+    width: 200rpx
+}
+
+.edit-item .icon {
+    width: 200rpx
+}
+
+.edit-item .icon wx-image {
+    height: 30rpx;
+    margin-left: 10rpx;
+    margin-top: -4rpx;
+    vertical-align: middle;
+    width: 18rpx
+}
+
+.edit-item .input {
+    -webkit-box-flex: 1;
+    border: none;
+    color: #333;
+    display: block;
+    flex: 1;
+    font-size: 28rpx;
+    height: 110rpx;
+    line-height: 110rpx
+}
+
+.edit-btn {
+    background: #06c484;
+    border-radius: 8rpx;
+    color: #fff;
+    font-size: 36rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin: 40rpx auto 0;
+    text-align: center;
+    width: 670rpx
+}
+
+.servicetip {
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    margin-top: 36rpx;
+    padding-left: 40rpx
+}
+
+.servicetip wx-checkbox-group {
+    display: inline-block
+}
+
+.servicetip wx-checkbox {
+    position: relative;
+    top: -2rpx;
+    transform: scale(.7,.7)
+}
+
+.protocal {
+    color: #23a9ff
+}
+
+.dialog {
+    -webkit-box-orient: vertical;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    display: -webkit-box;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 999
+}
+
+.dialog-one {
+    background: #fff;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    padding-top: 58rpx;
+    width: 560rpx
+}
+
+.dg-title {
+    color: #000;
+    font-size: 36rpx;
+    font-weight: 700;
+    padding-bottom: 33rpx;
+    text-align: center
+}
+
+.dg-subTitle {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 1.6;
+    padding-bottom: 40rpx;
+    text-align: center;
+    width: 100%
+}
+
+.dg-btns {
+    display: -webkit-box;
+    font-size: 36rpx;
+    height: 100rpx;
+    line-height: 100rpx
+}
+
+.dg-btn-left {
+    border-right: 1rpx solid #e4e4e4;
+    color: #333
+}
+
+.dg-btn-left,.dg-btn-right {
+    text-align: center;
+    width: 280rpx
+}
+
+.dg-btn-right {
+    -webkit-box-flex: 1;
+    color: #06c584
+}
+
+.update-box {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 0 20rpx 20rpx;
+    padding: 20rpx 20rpx 25rpx
+}
+
+.update-list {
+    margin-bottom: 24rpx
+}
+
+.update-item {
+    background: #f2f2f2;
+    border-radius: 4rpx;
+    justify-content: center;
+    overflow: hidden;
+    position: relative
+}
+
+.update-item,.update-item .update-edit,.update-item .update-example {
+    height: 210rpx;
+    width: 324rpx
+}
+
+.update-item .update-edit {
+    display: block
+}
+
+.update-item .update-add {
+    display: block;
+    height: 80rpx;
+    width: 80rpx
+}
+
+.update-item .update-label {
+    background: rgba(0,0,0,.1);
+    border-radius: 4rpx;
+    color: #000;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 38rpx;
+    left: 0;
+    line-height: 38rpx;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 88rpx;
+    z-index: 10
+}
+
+.update-tips {
+    color: #666;
+    font-size: 24rpx
+}
+
+.update-tips wx-text {
+    color: #ff5346;
+    margin-right: 10rpx
+}

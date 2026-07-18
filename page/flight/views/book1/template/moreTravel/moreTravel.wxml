@@ -1,0 +1,54 @@
+<import src="../transferFlight/transferFlight.wxml"></import>
+<import src="../nearCombine/nearCombine.wxml"></import>
+<import src="../../modules/kkfilter/template/kkfilter.wxml"></import>
+<import src="../../template/avPriceTips/avPriceTips.wxml"></import>
+<template name="moreTravel">
+    <block wx:if="{{(searchStatus.type!=1||grabListArr.length&&searchStatus.type==1)&&searchParams.frompage!='BYXLCWC'}}">
+        <view class="align-center more-title" wx:if="{{positionRecommendClicked==1&&posCityName}}">
+            <view class="more-title-wrap align-center">
+                <view class="more-left"></view>
+                <iconx extendStyle="color:#06C584;font-size:28rpx;" name="local" style="margin-right: 6rpx"></iconx>
+                <text class="pos-city">{{posCityName}}</text>
+                <view class="more-right"></view>
+            </view>
+        </view>
+        <view class="flex-center more-travels" id="more-travel" wx:else>
+            <view class="t-wrap">
+                <view class="t"></view>
+            </view>
+        </view>
+        <view style="height: 1rpx"></view>
+    </block>
+    <view class="more-wrap">
+        <travel-tabs abModel="{{abModel}}" bind:fixedHandle="fixedHandle" bind:kkNewFilterChange="kkNewFilterChange" bind:load-track="moreTabLoadTrack" bind:showtransferpexpain="showTransferInfoDialog" bind:switchTab="switchTravelTab" bind:transferFilterClick="transferFilterClick" class="travel-tabs" kkList="{{transferFlightArr}}" ktList="{{transferTrainArr}}" ljP="{{moreTabs.ljP}}" offsetTop="{{offsetTop}}" positionRecommend="{{positionRecommendClicked}}" rdP="{{moreTabs.rdP}}" showNearAndRecent="{{moreTabs.showNearAndRecent}}" tabKey="{{moreTabs.type}}" tabSeq="{{moreTabs.seq}}" trainTabPrice="{{trainTabPrice}}" transferFlightArr="{{transferFlightArr}}" wx:if="{{validTabs.length>1&&mtWxs.showTab(transferFlightArr,recModel,transferTrainArr,showMoreTravelTrains,showMoreTravelTransfers)}}"></travel-tabs>
+        <view class="more-box" wx:if="{{validTabs.length>0}}">
+            <block wx:for="{{validTabs}}" wx:for-index="tabindex" wx:for-item="moretab" wx:key="tabindex">
+                <view class="flight_main fpb" wx:if="{{moretab=='kk'}}">
+                    <view class="align-center more_flight_title" wx:if="{{tabindex!=0&&validTabs.length>1}}">飞机中转</view>
+                    <template is="KK_FILTERS" data="{{transferFilters:transferFilters,kkNewFilters:kkNewFilters}}" wx:if="{{transferFilters.length||kkNewFilters.length}}"></template>
+                    <template is="Flight_List_Transfer" data="{{kindTxt:'飞机中转',TFList:transferFlightArr,listModel:listModel,flightNum:flightNum,doc:labelConfig,logoV:logoV,isShowBaggageInCard:isShowBaggageInCard,kkAbModel:kkAbModel,comboConfigs:comboConfigs,abModel:abModel,type:'kk'}}"></template>
+                </view>
+                <view class="flight_main fpb" wx:if="{{moretab=='lj'}}">
+                    <view class="align-center more_flight_title border-bottom" wx:if="{{!abModel.ljAB&&tabindex!=0&&validTabs.length>1}}">邻近直飞</view>
+                    <near-recent bind:goBook15="goBook15" bind:jumpNearLine="jumpNearLine" bind:jumpRecentDir="jumpRecentDir" bind:recommendTabClick="recommendTabClick" fromWebviewBook1="{{true}}" logoV="{{logoV}}" recModel="{{recModel}}" searhParams="{{searchParams}}" wx:if="{{abModel.ljAB&&moreTabs.showNearAndRecent}}"></near-recent>
+                    <template is="nearCombine" data="{{moreTabs:moreTabs,rdData:recModel.recentDirect,nearData:recModel.near}}" wx:else></template>
+                </view>
+                <view class="flight_main fpb" wx:if="{{moretab=='kt'}}">
+                    <view class="align-center more_flight_title border-bottom" wx:if="{{tabindex!=0&&validTabs.length>1}}">飞机+火车<view class="train_tips">*由同程旅行拼接组合的行程，分开出票</view>
+                    </view>
+                    <template is="Flight_List_Transfer" data="{{kindTxt:'飞机+火车',TFList:transferTrainArr,listModel:listModel,flightNum:flightNum,logoV:logoV,isShowBaggageInCard:isShowBaggageInCard,kkAbModel:kkAbModel,comboConfigs:comboConfigs,abModel:abModel}}"></template>
+                </view>
+                <view class="flight_main fpb" wx:if="{{moretab=='hc'}}">
+                    <view class="align-center more_flight_title border-bottom" wx:if="{{tabindex!=0&&validTabs.length>1}}">火车直达</view>
+                    <train-direct bind:jumpTrainDetail="jumpTrainDetail" from="mt" list="{{showMoreTravelTrains}}" showTrainAb="{{showTrainAb}}"></train-direct>
+                </view>
+                <view class="flight_main fpb" wx:if="{{moretab=='hh'}}">
+                    <view class="align-center more_flight_title border-bottom" wx:if="{{tabindex!=0&&validTabs.length>1}}">火车中转</view>
+                    <train-transfer bind:jumpTrainDetail="jumpTrainDetail" from="mt" list="{{showMoreTravelTransfers}}"></train-transfer>
+                </view>
+            </block>
+        </view>
+    </view>
+</template>
+
+<wxs module="mtWxs" src="../../../page/flight/views/book1/template/moreTravel/moreTravel.wxs"/>

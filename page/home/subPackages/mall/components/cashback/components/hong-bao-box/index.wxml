@@ -1,0 +1,20 @@
+<view bindtouchend="onTouchEnd" class="hb_box">
+    <view class="progress_bar"></view>
+    <view class="hb_ul_box">
+        <view bindtouchstart="onTouchStart" class="hb_ul_content" style="left: {{left}}rpx">
+            <view class="progress_bar_red" style="width: {{realOrderNum*200}}rpx"></view>
+            <view bindtap="clickHB" class="hb_li" data-index="{{index}}" data-item="{{item}}" wx:for="{{orderTrackList}}">
+                <view class="hb_img_box {{xObj.x==index?'hb_img_box_big':''}}">
+                    <image class="hb_img {{item.mainType==1?'hb_img_2':''}}" src="{{item.hbImg}}"></image>
+                    <view class="money money_{{item.hbNumType}}">
+                        <text>{{item.money}}</text>
+                        <text class="money_yuan">元</text>
+                    </view>
+                    <image class="hb_state" mode="widthFix" src="{{item.hbStateImg}}" wx:if="{{item.hbStateImg}}"></image>
+                </view>
+                <image class="hb_li_icon" src="{{item.iconImg}}"></image>
+                <view class="hb_li_text">{{item.title}}</view>
+            </view>
+        </view>
+    </view>
+</view>

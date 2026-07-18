@@ -1,0 +1,116 @@
+.journey-index {
+    margin-bottom: 30rpx
+}
+
+.expand-stick-wrap,.journey-index {
+    position: relative
+}
+
+.journey-content {
+    background-color: #fff;
+    box-sizing: border-box;
+    margin: 0 30rpx;
+    padding-top: 30rpx
+}
+
+.content-expanded {
+    height: auto;
+    padding-bottom: 30rpx
+}
+
+.content-collapsed {
+    max-height: 602rpx;
+    overflow: hidden
+}
+
+.journey-title {
+    color: #111;
+    font-size: 34rpx;
+    font-weight: 500;
+    height: 48rpx;
+    line-height: 48rpx;
+    margin-bottom: 30rpx
+}
+
+.weather-tips {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 1.4;
+    margin-top: 30rpx
+}
+
+.expand-wrapper {
+    align-items: flex-end;
+    background: linear-gradient(180deg,hsla(0,0%,100%,0),#fff 50%,#fff 99%);
+    display: flex;
+    height: 110rpx;
+    justify-content: center;
+    width: 100%;
+    z-index: 3
+}
+
+.wrapper-absolute {
+    bottom: 0;
+    position: absolute
+}
+
+.expand-btn {
+    align-items: center;
+    background-color: #fff;
+    border: 0 solid #aaa;
+    border-radius: 80rpx;
+    display: flex;
+    height: 52rpx;
+    justify-content: center;
+    position: relative;
+    width: 194rpx
+}
+
+.expand-btn::after {
+    border-color: #aaa;
+    border-radius: 160rpx;
+    border-style: inherit;
+    border-width: 3rpx!important;
+    box-sizing: border-box!important;
+    content: "";
+    height: 200%!important;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5)!important;
+    transform-origin: 0 0;
+    width: 200%!important
+}
+
+.expand-text {
+    color: #111;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    margin-right: 4rpx
+}
+
+.expand-icon {
+    flex-shrink: 0;
+    height: 18rpx;
+    transition: transform .3s;
+    width: 20rpx
+}
+
+.icon-up {
+    margin-top: 6rpx;
+    transform: rotate(270deg)
+}
+
+.icon-down {
+    margin-top: -6rpx;
+    transform: rotate(90deg)
+}
+
+.span-compat {
+    display: inline-block;
+    vertical-align: middle
+}
+
+.h-52 {
+    height: 52rpx
+}

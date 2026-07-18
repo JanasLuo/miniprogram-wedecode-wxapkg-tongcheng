@@ -1,0 +1,54 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.example-title {
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 40rpx;
+    letter-spacing: 0;
+    padding-top: 102rpx;
+    text-align: center
+}
+
+.example-img {
+    margin-top: 65rpx;
+    text-align: center
+}
+
+.c-img {
+    height: 400rpx;
+    margin: auto;
+    width: 680rpx
+}
+
+.tips {
+    margin: 250rpx 40rpx 0
+}
+
+.c-view {
+    color: #fff;
+    font-size: 30rpx;
+    line-height: 60rpx;
+    white-space: normal
+}
+
+.dots {
+    background-color: #fff;
+    border-radius: 50%;
+    height: 10rpx;
+    margin: 25rpx 12rpx 0 0;
+    min-width: 10rpx;
+    width: 10rpx
+}
+
+.know {
+    border: 2rpx solid #fff;
+    border-radius: 44rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 36rpx;
+    height: 90rpx;
+    margin: 128rpx auto auto;
+    padding-top: 24rpx;
+    text-align: center;
+    width: 342rpx
+}

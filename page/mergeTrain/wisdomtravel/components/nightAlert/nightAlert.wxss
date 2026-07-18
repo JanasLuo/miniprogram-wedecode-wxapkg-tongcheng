@@ -1,0 +1,120 @@
+.thin-border:after {
+    border: 1px solid #999;
+    border-radius: 2px;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    -webkit-transform: scale(.5);
+    transform: scale(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.night-alert-bg {
+    background: linear-gradient(180deg,#d1ffec,#fff 69%);
+    background-position: top;
+    background-repeat: no-repeat;
+    background-size: 100% 200rpx;
+    border-radius: 20rpx;
+    padding-top: 40rpx
+}
+
+.night-alert_icon {
+    display: block;
+    height: 64rpx;
+    margin: 0rpx auto 20rpx;
+    width: 64rpx
+}
+
+.night-alert_title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 48rpx;
+    margin: 0 auto 48rpx;
+    text-align: center;
+    width: 390rpx
+}
+
+.night-alert_content {
+    align-items: center;
+    display: flex;
+    padding: 0 32rpx
+}
+
+.night-alert_left {
+    background: #f8f8f8;
+    border-radius: 16rpx;
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 53rpx;
+    line-height: normal;
+    margin-right: 16rpx;
+    padding: 30rpx 74rpx 30rpx 32rpx;
+    position: relative
+}
+
+.night-alert_tip {
+    align-items: center;
+    background-color: #fff;
+    color: #333;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 600;
+    justify-content: center;
+    left: 32rpx;
+    line-height: 20rpx;
+    padding: 6rpx 8rpx;
+    position: absolute;
+    top: -16rpx
+}
+
+.night-alert_left_tip {
+    color: #333
+}
+
+.night-alert_right_tip {
+    color: #06c584
+}
+
+.night-alert_left_tip::after {
+    border-color: hsla(0,0%,80%,.4);
+    border-radius: 32rpx 32rpx 32rpx 0
+}
+
+.night-alert_right_tip::after {
+    border-color: rgba(6,197,132,.4);
+    border-radius: 32rpx 32rpx 32rpx 0
+}
+
+.night-alert_right {
+    background: #e3f8f0;
+    border-radius: 16rpx;
+    flex: 1;
+    font-size: 28rpx;
+    font-weight: 500;
+    padding-bottom: 30rpx;
+    padding-left: 32rpx;
+    padding-top: 30rpx;
+    position: relative
+}
+
+.night-alert_btn {
+    align-items: center;
+    background: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 90rpx;
+    justify-content: center;
+    line-height: 36rpx;
+    margin: 48rpx 24rpx 40rpx;
+    text-align: center
+}

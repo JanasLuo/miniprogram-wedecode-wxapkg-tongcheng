@@ -1,0 +1,264 @@
+<import src="./page/flightcommon/async/ad/templates/midBannerMile.wxml"></import>
+<author id="__PrivacyAuthorization"></author>
+<view class="edit">
+    <view hidden="{{isPassInited&&passenger&&source}}">
+        <template is="editLoading" data></template>
+    </view>
+    <view class="body-wrap" wx:if="{{isPassInited&&passenger&&source}}">
+        <view class="card" wx:if="{{passenger.cert&&(passenger.cert.certType==1||passenger.cert.certType==2)}}">
+            <view bindtap="scanClick" class="scan-main">
+                <iconx class="iconx" extendStyle="color: #06C584;font-size: 32rpx;margin: -4rpx 11rpx 0 0;display: inline-block;vertical-align: middle;" name="scan"></iconx>
+                <text>扫描证件</text>
+            </view>
+        </view>
+        <view class="card">
+            <view bindtap="toggleNameDesc" class="embedded-tip">
+                <view>请对应证件填写信息，否则会影响登机</view>
+                <view class="guide">
+                    <text>填写说明</text>
+                    <iconx class="iconx arrow-right" extendStyle="font-size: 26rpx;margin-left: 4rpx;color: #06C584;width: 26rpx;" name="arrow-right"></iconx>
+                </view>
+                <image class="img" lazyLoad="false" mode="widthFix" src="https://file.40017.cn/flightnew/xcx/passenger/hxz.png" wx:if="{{passenger.cert&&passenger.cert.certType==5}}"></image>
+            </view>
+            <view class="info cert-list">
+                <view class="cert" wx:if="{{passenger.cert}}">
+                    <view class="item">
+                        <view class="label">证件类型</view>
+                        <view bindtap="switchCert" class="target-wrap select">
+                            <view class="picker">
+                                <text>{{passenger.cert.certName||'请选择证件类型'}}</text>
+                                <iconx class="iconx arrow-right" extendStyle="font-size: 28rpx;" name="arrow-right" wx:if="{{!isOnlyIdentity}}"></iconx>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="item">
+                        <view class="label">证件号码</view>
+                        <view class="target-wrap input multi">
+                            <view class="input-wrap">
+                                <input alwaysEmbed bindblur="blurInput" bindfocus="focusInput" bindinput="inputValue" class="input-val" data-key="certNo" id="certNo" placeholder="{{helper.certNoPlaceholder(passenger,source)}}" placeholderClass="placeholder" type="{{passenger.cert&&passenger.cert.certType==1?'idcard':'text'}}" value="{{passenger.cert.certNo}}"></input>
+                                <iconx bindtap="clear" class="iconx clear" data-key="certNo" extendStyle="font-size: 30rpx;" name="clear" wx:if="{{passenger.cert.certNo&&focusName=='certNo'}}"></iconx>
+                            </view>
+                        </view>
+                        <view class="err" wx:if="{{passenger.cert.certNoError&&passenger.cert.certNoError.text}}">*{{passenger.cert.certNoError.text}}</view>
+                    </view>
+                    <view class="item" wx:if="{{certActiveMap&&certActiveMap[passenger.cert.certType]}}">
+                        <view class="label">证件有效期</view>
+                        <view class="target-wrap select">
+                            <picker bindchange="bindCertDateChange" class="picker" end="{{certActiveTimeEnd}}" mode="date" start="{{certActiveTimeStart}}" value="{{passenger.cert.certActiveTime||certActiveTimeDefault}}">
+                                <view class="txt {{passenger.cert.certActiveTime?'':'placeholder'}}">
+                                    <text>{{passenger.cert.certActiveTime&&helper.dateToChinese(passenger.cert.certActiveTime)||'请选择证件有效截止日期'}}</text>
+                                    <iconx class="iconx arrow-right" extendStyle="font-size: 28rpx;" name="arrow-right"></iconx>
+                                </view>
+                            </picker>
+                        </view>
+                        <view class="err {{passenger.cert.certActiveTimeError&&passenger.cert.certActiveTimeError.type==='weak'?'warning':''}}" wx:if="{{passenger.cert.certActiveTimeError&&passenger.cert.certActiveTimeError.text}}">*{{passenger.cert.certActiveTimeError.text}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="info base">
+                <view class="item" wx:if="{{passenger.isChineseNameRequired||whichLangChecked=='cn-name'}}">
+                    <view class="label">中文姓名</view>
+                    <view class="target-wrap input">
+                        <view class="input-wrap">
+                            <input alwaysEmbed bindblur="blurInput" bindfocus="focusInput" bindinput="inputValue" class="input-val" data-key="linkerName" focus="{{autoFocus=='linkerName'}}" placeholder="与乘机证件一致" placeholderClass="placeholder" type="text" value="{{passenger.linkerName}}"></input>
+                            <iconx bindtap="clear" class="iconx clear" data-key="linkerName" extendStyle="font-size: 30rpx;" name="clear" wx:if="{{passenger.linkerName&&focusName=='linkerName'}}"></iconx>
+                        </view>
+                    </view>
+                    <view class="err" wx:if="{{passenger.error.linkerName&&passenger.error.linkerName.text&&passenger.error.linkerName.type!='dialog'&&!passenger.error.linkerName.hide}}">*{{passenger.error.linkerName.text}}</view>
+                </view>
+                <block wx:if="{{passenger.isEnglishNameRequired||whichLangChecked=='en-name'}}">
+                    <view class="item">
+                        <view class="label en">
+                            <text>姓（拼音）</text>
+                            <text class="sub">Surname</text>
+                        </view>
+                        <view class="target-wrap input">
+                            <view class="input-wrap">
+                                <input alwaysEmbed bindblur="blurInput" bindfocus="focusInput" bindinput="inputValue" class="input-val" data-key="englishXin" focus="{{autoFocus=='englishXin'}}" id="englishXin" maxlength="26" placeholder="如LI" placeholderClass="placeholder" type="text" value="{{passenger.englishXin}}"></input>
+                                <iconx bindtap="clear" class="iconx clear" data-key="englishXin" extendStyle="font-size: 30rpx;" name="clear" wx:if="{{passenger.englishXin&&focusName=='englishXin'}}"></iconx>
+                            </view>
+                        </view>
+                        <view class="err" wx:if="{{passenger.error.englishXin&&passenger.error.englishXin.text&&!passenger.error.englishXin.hide}}">*{{passenger.error.englishXin.text}}</view>
+                    </view>
+                    <view class="item">
+                        <view class="label en">
+                            <text>名（拼音）</text>
+                            <text class="sub">Given name</text>
+                        </view>
+                        <view class="target-wrap input">
+                            <view class="input-wrap">
+                                <input alwaysEmbed bindblur="blurInput" bindfocus="focusInput" bindinput="inputValue" class="input-val" data-key="englishMing" focus="{{autoFocus=='englishMing'}}" maxlength="26" placeholder="如MINMIN" placeholderClass="placeholder" type="text" value="{{passenger.englishMing}}"></input>
+                                <iconx bindtap="clear" class="iconx clear" data-key="englishMing" extendStyle="font-size: 30rpx;" name="clear" wx:if="{{passenger.englishMing&&focusName=='englishMing'}}"></iconx>
+                            </view>
+                        </view>
+                        <view class="err" wx:if="{{passenger.error.englishMing&&passenger.error.englishMing.text&&!passenger.error.englishMing.hide}}">*{{passenger.error.englishMing.text}}</view>
+                    </view>
+                </block>
+                <block wx:if="{{passenger.showBirthAndSex}}">
+                    <view class="item">
+                        <view class="label">出生日期</view>
+                        <view class="target-wrap select">
+                            <picker bindchange="bindBirthdayChange" class="picker" end="{{birthdayEnd}}" mode="date" start="{{birthdayStart}}" value="{{passenger.birthday||'1985-01-01'}}">
+                                <view class="txt {{passenger.birthday?'':'placeholder'}}">
+                                    <text>{{helper.dateToChinese(passenger.birthday)||'请选择出生日期'}}</text>
+                                    <iconx class="iconx arrow-right" extendStyle="font-size: 28rpx;" name="arrow-right"></iconx>
+                                </view>
+                            </picker>
+                        </view>
+                        <view class="err" wx:if="{{passenger.error.birthday&&passenger.error.birthday.text}}">*{{passenger.error.birthday.text}}</view>
+                    </view>
+                    <view class="item">
+                        <view class="label">性别</view>
+                        <view class="target-wrap radio">
+                            <view bindtap="chooseSex" class="sex male {{passenger.sex==='1'||passenger.sex===1?'checked':''}}" data-value="1">男</view>
+                            <view bindtap="chooseSex" class="sex female {{passenger.sex==='0'||passenger.sex===0?'checked':''}}" data-value="0">女</view>
+                        </view>
+                        <view class="err" wx:if="{{passenger.error.sex&&passenger.error.sex.text}}">*{{passenger.error.sex.text}}</view>
+                    </view>
+                </block>
+                <view class="item" wx:if="{{passenger.showNation||passenger.cert&&(passenger.cert.certType==7||passenger.cert.certType==12)}}">
+                    <view class="label">国籍/地区</view>
+                    <view bindtap="chooseNation" class="target-wrap select">
+                        <view class="txt {{passenger.nationalCode&&passenger.nationality?'':'placeholder'}}">
+                            <text>{{passenger.nationalCode&&passenger.nationality||'请选择国籍/地区'}}</text>
+                            <iconx class="iconx arrow-right" extendStyle="font-size: 28rpx;" name="arrow-right" wx:if="{{passenger.cert&&passenger.cert.certType!=7&&passenger.cert.certType!=12}}"></iconx>
+                        </view>
+                    </view>
+                    <view class="err" wx:if="{{passenger.error.nation&&passenger.error.nation.text}}">*{{passenger.error.nation.text}}</view>
+                </view>
+            </view>
+            <view class="info mobile">
+                <view class="item">
+                    <view class="label">手机号码</view>
+                    <view class="target-wrap input">
+                        <view class="input-wrap">
+                            <input alwaysEmbed bindblur="blurInput" bindfocus="focusInput" bindinput="inputValue" class="input-val" data-key="mobile" maxlength="13" placeholder="用于接收航班信息" placeholderClass="placeholder" type="number" value="{{passenger.displayMobile}}"></input>
+                            <iconx bindtap="clear" class="iconx clear" data-key="mobile" extendStyle="font-size: 30rpx;" name="clear" wx:if="{{passenger.displayMobile&&focusName=='mobile'}}"></iconx>
+                        </view>
+                    </view>
+                    <view class="err" wx:if="{{passenger.error.mobile&&passenger.error.mobile.text}}">*{{passenger.error.mobile.text}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="card" wx:if="{{showSetSelf}}">
+            <view class="info setself">
+                <view class="item">
+                    <view class="label">设为本人</view>
+                    <view bindtap="toggleSetPersonal" class="target-wrap">
+                        <iconx class="iconx" extendStyle="font-size: 36rpx;color: #06C584;" name="uncheck" wx:if="{{!passenger.personal}}"></iconx>
+                        <iconx class="iconx" extendStyle="font-size: 36rpx;color: #06C584;" name="checked" wx:else></iconx>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="agreement">
+            <view class="item">
+                <view bindtap="toggleTicketNotes" class="notice">查看<text>婴童、孕妇、特殊旅客乘机注意事项</text>
+                </view>
+            </view>
+            <view class="item">
+                <view class="title">请您仔细阅读并理解以下内容</view>
+                <view class="con">根据航空公司要求，购买机票需提交乘机人身份证件信息，并在乘机时出具对应身份证件用于验证，请确保录入信息真实有效。同程旅行将通过加密等方式保护您录入的身份证件信息且在具体订票过程中授权提供给为您提供服务的产品供应商、承运人、机票分销系统服务商。</view>
+            </view>
+        </view>
+        <view class="delete" wx:if="{{type=='edit'}}">
+            <view bindtap="bottomButtonDelete" class="delete-wrap">
+                <iconx class="iconx trash-line" extendStyle="font-size: 24rpx;" name="trash-line"></iconx>
+                <text>删除乘机人</text>
+            </view>
+        </view>
+        <view class="bot-btn">
+            <view bindtap="bottomButtonSure" class="btn save {{passenger.canSave?'':'grey'}}">保存</view>
+        </view>
+    </view>
+    <view class="components" wx:if="{{passenger}}">
+        <national bind:checkedNation="checkedNation" bind:close="closeNation" show="{{showNational}}"></national>
+        <dialog bind:callback="dialogCallback" bind:close="dialogClose" class="edit-dialog" contentStyle="width:100%;max-height:100%;" iconType="{{dialog.iconType}}" show="{{dialog.show}}" title="{{dialog.title}}" zIndex="{{25000}}">{{dialog.content}}<view class="footer" slot="footer">
+                <view bindtap="dialogCallback" class="btn cancel" data-action="cancel" wx:if="{{dialog.cancelText}}">{{dialog.cancelText}}</view>
+                <view bindtap="dialogCallback" class="btn confirm" data-action="confirm" wx:if="{{dialog.confirmText}}">{{dialog.confirmText}}</view>
+            </view>
+        </dialog>
+        <dialog bind:cancel="delDialogCancel" bind:confirm="delDialogConfirm" cancelStyle="color: #666;" cancelText="暂不" class="delete-dialog" confirmStyle="color: #FF6A39;" confirmText="确认删除" contentStyle="color:#333;font-size:36rpx;font-weight:700;line-height:48rpx;width:100%;max-height:100%;" iconType="" overlayClose="{{false}}" show="{{delDialog.show}}" title="" zIndex="{{25000}}">{{delDialog.content}}</dialog>
+        <cert-switcher bind:close="closeCertSwitcher" bind:getCheckedCert="getCheckedCert" currentCert="{{passenger.cert}}" listNos="{{passenger.listNos}}" show="{{certSwitcher.show}}" type="{{certSwitcher.type}}" wkInfo="{{wkInfo}}"></cert-switcher>
+        <confirm-info bind:close="closeConfirm" bind:save="confirmSave" memberId="{{memberId}}" passenger="{{passenger}}" show="{{showConfirm}}" source="{{source}}" wkInfo="{{wkInfo}}"></confirm-info>
+        <action-sheet activeBar="{{nameDescActiveBar}}" bindclose="closeNameDesc" class="des-sheet" confirmText="知道了" contentStyle="background: #EFF1F4;" show="{{showNameDesc}}" swiper="" titleList="{{nameDescTitleList}}" vertical="{{true}}" zIndex="{{25000}}">
+            <view class="holder"></view>
+            <view class="con" id="{{item.id}}" slot="{{item.id}}" wx:for="{{flightNodes}}" wx:key="title">
+                <view class="title" wx:if="{{item.title}}">
+                    <text>{{item.title}}</text>
+                    <view class="passport-switcher {{nameDescPassportType==1?'left':'right'}}" wx:if="{{item.id=='PS'}}">
+                        <view bindtap="switchNameDescPassport" class="btn {{nameDescPassportType==1?'active':''}}" data-value="1">新版护照</view>
+                        <view bindtap="switchNameDescPassport" class="btn {{nameDescPassportType==2?'active':''}}" data-value="2">老版护照</view>
+                    </view>
+                </view>
+                <view class="sub-title" wx:if="{{item.subTitle}}">{{item.subTitle}}</view>
+                <view class="table" wx:if="{{item.values&&item.values.length}}">
+                    <view class="row {{row.img&&!row.content&&!row.label?'no-border':''}}" wx:for="{{item.values}}" wx:for-item="row" wx:key="label">
+                        <view class="label" wx:if="{{row.label}}">{{row.label}}</view>
+                        <view class="content {{!row.content?'only-img':''}}">
+                            <text wx:if="{{row.content}}">{{row.content}}</text>
+                            <block wx:if="{{row.img}}">
+                                <image alt="" class="img" mode="widthFix" src="{{nameDescPassportType==2?row.img:row.img2}}" wx:if="{{item.id=='PS'}}"></image>
+                                <image alt="" class="img" mode="widthFix" src="{{row.img}}" wx:else></image>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="bot-line">
+                <text>证件信息填写参考国家移民管理局官网</text>
+            </view>
+        </action-sheet>
+        <popup bind:close="closeScanSheet" position="center" show="{{isShowScanSheet}}" transitionStyle="max-height: 88vh;border-radius: 24rpx;" zIndex="{{25000}}">
+            <view class="scan-popup">
+                <view class="title">信息核对</view>
+                <view class="content">
+                    <view class="tip">
+                        <view>
+                            <text class="warning">姓名、证件号错误将影响登机，</text>请您仔细核对，确保信息与乘机证件一致</view>
+                    </view>
+                    <view class="list" wx:if="{{scanInfo&&passenger&&passenger.cert}}">
+                        <view class="item" wx:if="{{passenger.cert.certType==1}}">
+                            <view class="label">姓名</view>
+                            <view class="target-wrap">
+                                <view class="txt">{{scanInfo.Name}}</view>
+                            </view>
+                        </view>
+                        <block wx:else>
+                            <view class="item">
+                                <view class="label">
+                                    <text>姓（拼音）</text>
+                                    <text class="sub">Surname</text>
+                                </view>
+                                <view class="target-wrap">
+                                    <view class="txt">{{scanInfo.FamilyName}}</view>
+                                </view>
+                            </view>
+                            <view class="item">
+                                <view class="label">
+                                    <text>名（拼音）</text>
+                                    <text class="sub">Given name</text>
+                                </view>
+                                <view class="target-wrap">
+                                    <view class="txt">{{scanInfo.FirstName}}</view>
+                                </view>
+                            </view>
+                        </block>
+                        <view class="item">
+                            <view class="label">{{passenger.cert.certType==1?'身份证':'证件号码'}}</view>
+                            <view class="target-wrap">
+                                <view class="txt">{{passenger.cert.certType==1?scanInfo.CardNo:scanInfo.PassportNo}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="footer" slot="footer">
+                    <view bindtap="cancelScanSheet" class="btn cancel">修改</view>
+                    <view bindtap="confirmScanSheet" class="btn confirm">确认</view>
+                </view>
+            </view>
+        </popup>
+    </view>
+</view>
+
+<wxs module="helper" src="../../../page/flightcommon/async/pages/inlandPassenger/scripts/helper.wxs"/>

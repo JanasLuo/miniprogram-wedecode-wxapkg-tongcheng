@@ -1,0 +1,39 @@
+.promotion-title {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 15rpx
+}
+
+.promotion-bg1 {
+    background-color: #fef4f5;
+    border: 2rpx solid #fff;
+    border-top-left-radius: 30rpx;
+    border-top-right-radius: 30rpx;
+    height: 100rpx;
+    margin-bottom: -20rpx;
+    padding-bottom: 5rpx
+}
+
+.promotion-bg2 {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/order/promotion_bg_noselect.png) 50%/100% no-repeat;
+    border-radius: 20rpx;
+    height: 82rpx
+}
+
+.promotion-title .img_new {
+    align-self: flex-start;
+    height: 80rpx;
+    width: 303rpx
+}
+
+.promotion-title .img_old {
+    align-self: flex-start;
+    height: 80rpx;
+    width: 168rpx
+}
+
+.redLabelbg {
+    background: linear-gradient(270deg,#ff5526,#ff8133)
+}

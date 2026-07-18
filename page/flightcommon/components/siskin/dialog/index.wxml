@@ -1,0 +1,8 @@
+<import src="./page/flightcommon/components/siskin/template/footer.wxml"></import>
+<import src="./page/flightcommon/components/siskin/template/header.wxml"></import>
+<import src="./page/flightcommon/components/siskin/template/scroll/index.wxml"></import>
+<fd-popup isIn animation="{{animation}}" bind:TSH="getSH" bind:close="close" show="{{show}}" overlay="{{overlay}}" overlayClose="{{overlayClose}}" overlayStyle="{{overlayStyle}}" position="center" transitionStyle="width: 600rpx; border-radius: 24rpx; max-height: 60vh;{{TSS}}{{transitionStyle}}" type="{{type}}" zIndex="{{zIndex}}">
+    <template is="header" data="{{HH:HH,headerStyle:headerStyle,iconType:iconType,CI:CI,closeIcon:closeIcon,title:title,titleList:titleList,titleStyle:titleStyle,subTitle:subTitle,subTitleStyle:subTitleStyle,name:name}}"></template>
+    <template is="scroll" data="{{titleList:titleList,tabStyle:tabStyle,SWA:SWA,circular:circular,hasSubTitle:hasSubTitle,LS:LS,SWD:SWD,current:current,fixedCount:fixedCount,SIX:SIX,vertical:vertical,swiper:swiper,contentStyle:contentStyle,bounces:bounces,SIY:SIY,SS:SS,name:name,tabLineStyle:tabLineStyle,scrollTop:scrollTop,svReady:svReady}}"></template>
+    <template is="footer" data="{{FH:FH,footerStyle:footerStyle,confirmText:confirmText,confirmStyle:confirmStyle,cancelText:cancelText,cancelStyle:cancelStyle,buttonType:buttonType,plain:plain,cancelDisabled:cancelDisabled,confirmDisabled:confirmDisabled,name:name}}"></template>
+</fd-popup>

@@ -1,0 +1,80 @@
+<view class="traffic-wrapper{{( date.showAddDay(day1,s.fromDateTime)||date.showAddDay(day1,s.toDateTime) )!=false?' less-padding-top':''}} journey-parent {{tg_Type&&'journey-parent-tg'}}">
+    <block wx:if="{{!threeSameTrainType}}">
+        <block wx:if="{{tg_Type}}">
+            <template is="tgStageTip" data="{{no:1,s:s}}"></template>
+            <template is="tgStageTip" data="{{no:2,s:s}}"></template>
+            <template is="tgStageTip" data="{{no:3,s:s}}"></template>
+        </block>
+        <block wx:else>
+            <view class="journey-tip top16" wx:if="{{s.stageNo==1}}">
+                <view class="journey-position">第<view class="journey-tip-number">1</view>程</view>
+            </view>
+            <view class="journey-tip top16 special" wx:if="{{s.stageNo==2}}">
+                <view class="journey-position">第<view class="journey-tip-number">2</view>程</view>
+            </view>
+            <view class="journey-tip top16 special" wx:if="{{s.stageNo==3}}">
+                <view class="journey-position">第<view class="journey-tip-number">3</view>程</view>
+            </view>
+        </block>
+    </block>
+    <view class="flex across-day" wx:if="{{s.internationalTraffic}}">
+        <view class="across-day-left">
+            <text class="l_train" wx:if="{{laosTrain.isLaosStation(laosStations,s.fromStation)}}">{{date.showAddDay(day1,s.fromDateTime)?'当地时间:'+laosTrain.formatToLaosDate(s.fromDateTime):'当地时间'}}</text>
+            <text wx:else>{{date.showAddDay(day1,s.fromDateTime)?'北京时间:'+date.getMD(s.fromDateTime):''}}</text>
+        </view>
+        <view class="across-day-middle"></view>
+        <view class="across-day-left tr">
+            <text class="l_train" wx:if="{{laosTrain.isLaosStation(laosStations,s.toStation)}}">{{date.showAddDay(day1,s.toDateTime)?'当地时间:'+laosTrain.formatToLaosDate(s.toDateTime):'当地时间'}}</text>
+            <text wx:else>{{date.showAddDay(day1,s.toDateTime)?'北京时间:'+date.getMD(s.toDateTime):''}}</text>
+        </view>
+    </view>
+    <view class="flex across-day" wx:if="{{!s.internationalTraffic&&( date.showAddDay(day1,s.fromDateTime)||date.showAddDay(day1,s.toDateTime) )}}">
+        <view class="across-day-left {{isTI&&'color-FF6A39'}}">{{date.showAddDay(day1,s.fromDateTime)?date.getMD(s.fromDateTime)+' '+date.getWeek(s.fromDateTime):''}}</view>
+        <view class="across-day-middle"></view>
+        <view class="across-day-left tr {{isTI&&'color-FF6A39'}}">{{date.showAddDay(day1,s.toDateTime)?date.getMD(s.toDateTime)+' '+date.getWeek(s.toDateTime):''}}</view>
+    </view>
+    <view class="across-day-placeholder" wx:elif="{{tg_Type}}"></view>
+    <view class="traffic-info flex {{tg_Type&&'tg-traffic-info'}}">
+        <view class="station-info">
+            <view class="time">
+                <text wx:if="{{s.internationalTraffic&&laosTrain.isLaosStation(laosStations,s.fromStation)}}">{{laosTrain.formatTimeToLaosTime(s.fromTime)}}</text>
+                <text wx:else>{{s.fromTime}}</text>
+            </view>
+            <view class="station">{{s.fromStation}}站</view>
+        </view>
+        <view class="stopover-info {{fromSource==2?'hidden-stop':''}}">
+            <view class="stopover-station-wrapper">
+                <view class="taketime">耗时{{date.intMToHM(s.runTimeSpan,'ch')}}</view>
+                <view class="stopover-arrow"></view>
+                <view catchtap="trainStopClick" class="stopover-station-tip" data-ss="{{s.ss}}">
+                    <view class="stop-text">
+                        <span>经停站</span>
+                        <image class="arrow-stop" src="https://file.40017.cn/wisdomtravel/icon/hx_arrow_2.png"></image>
+                    </view>
+                </view>
+                <view class="train-no-wrapper">
+                    <view bindtap="showpullInByIdCard" class="train-no" data-source="{{fromSource}}">{{s.trafficNo}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="station-info tr">
+            <view class="time">
+                <text wx:if="{{s.internationalTraffic&&laosTrain.isLaosStation(laosStations,s.toStation)}}">{{laosTrain.formatTimeToLaosTime(s.toDateTime)}}</text>
+                <text wx:else>{{s.toTime}}</text>
+            </view>
+            <view class="station">{{s.toStation}}站</view>
+        </view>
+    </view>
+</view>
+<template name="tgStageTip">
+    <view class="journey-tip_tg" wx:if="{{s.stageNo==no}}">
+        <view class="journey-position">第{{no}}程</view>
+        <view class="journey-seat">{{s.seating.seatName}}</view>
+        <view class="color-FF6A39" wx:if="{{s.seating.seats<1}}">(抢票)</view>
+        <view wx:if="{{s.seating.flag==2||s.seating.flag==3}}">(多买)</view>
+    </view>
+</template>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/trainInfo/index.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>
+<wxs module="laosTrain" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/laosTrain.wxs"/>

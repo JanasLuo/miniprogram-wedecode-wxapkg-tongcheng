@@ -1,0 +1,15 @@
+<view bindtap="{{alleTaskObj.taskRadius==3?'finishTask':''}}" class="taskBox" data-status="{{alleTaskObj.taskRadius}}" wx:if="{{alleTaskObj&&alleTaskObj.taskRadius}}">
+    <view class="redsBox" style="background-image:url({{alleTaskObj.thirdImage}})"></view>
+    <view class="completeImg" wx:if="{{alleTaskObj.taskRadius==1}}"></view>
+    <view class="progressBar" wx:if="{{alleTaskObj.taskRadius==2&&alleTaskObj.completedProgress}}">
+        <progress active activeColor="#FFCA14" backgroundColor="#5D240D" bindactiveend="finishTask" borderRadius="10" color="#5D240D" duration="{{alleTaskObj.completedProgress}}" percent="100" strokeWidth="10"></progress>
+    </view>
+    <view class="whiteClick" wx:if="{{alleTaskObj.taskRadius==3}}">
+        <text>{{alleTaskObj.requiredTimes}}次({{alleTaskObj.finishCount?1:alleTaskObj.finishCount}}/{{alleTaskObj.requiredTimes}})</text>
+    </view>
+    <view class="blackBox" style="{{alleTaskObj.taskRadius==1?'border-top-left-radius: 10rpx;border-top-right-radius: 10rpx;':''}}">
+        <text class="publicClass" wx:if="{{alleTaskObj.taskRadius==1}}">任务完成</text>
+        <text class="publicClass" wx:elif="{{alleTaskObj.taskRadius==2}}">浏览得奖励</text>
+        <text style="{{alleTaskObj.taskRadius==3?'margin-top:28rpx;':''}}" wx:elif="{{alleTaskObj.taskRadius==3}}">点击得奖励</text>
+    </view>
+</view>

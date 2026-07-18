@@ -1,0 +1,2 @@
+<view class="score" wx:if="{{score>3.5}}">
+    <text class="text">{{score}}</text>分</view>

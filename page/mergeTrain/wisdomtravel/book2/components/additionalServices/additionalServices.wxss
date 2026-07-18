@@ -1,0 +1,21 @@
+@import "../../../page/mergeTrain/wisdomtravel/template/additionalServices/additionalServices.wxss";
+
+.baggageInfo-content {
+    font-size: 26rpx;
+    margin: 0 30rpx 230rpx
+}
+
+.baggageInfo-content.padding {
+    padding-top: 160rpx
+}
+
+.pop-title {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 40rpx;
+    font-weight: 500;
+    height: 112rpx;
+    justify-content: center;
+    margin-top: 16rpx
+}

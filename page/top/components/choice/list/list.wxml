@@ -1,0 +1,6 @@
+<view bind:tap="select" class="list-item" data-item="{{item}}" wx:for="{{innerList}}" wx:key="value">
+    <view class="content">
+        <text>{{item[formatter.label]}}</text>
+    </view>
+    <image mode="widthFix" src="{{!item.checked?'https://file.40017.cn/img140017cnproduct/mpwl/order/icon_select@2x.png':'https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png'}}"></image>
+</view>

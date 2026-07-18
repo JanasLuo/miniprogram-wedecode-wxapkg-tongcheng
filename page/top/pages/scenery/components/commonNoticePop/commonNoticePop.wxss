@@ -1,0 +1,187 @@
+@import "../../../../page/top/styles/safeArea.wxss";
+
+.bookPop {
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-height: 80vh;
+    min-height: 50vh;
+    overflow: hidden
+}
+
+.noticeTitleBox {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    flex-shrink: 0;
+    font-size: 36rpx;
+    font-weight: 500;
+    justify-content: space-between;
+    padding: 38rpx 30rpx 20rpx
+}
+
+.noticeTitleBoxTab {
+    padding-bottom: 40rpx
+}
+
+.closeBtn {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.noticeContentBox {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden
+}
+
+.noticeContentRich {
+    line-height: 150%
+}
+
+.noticeBottom {
+    flex: none
+}
+
+.noticeTabScrollBox {
+    border-bottom: 1rpx solid #f0f0f0;
+    flex: none
+}
+
+.noticeTabBox {
+    color: #111;
+    font-size: 26rpx;
+    padding-bottom: 18rpx;
+    position: relative
+}
+
+.noticeTabList {
+    align-items: center;
+    display: flex
+}
+
+.noticeTabItem {
+    flex: none;
+    margin-right: -20rpx;
+    padding: 0 30rpx
+}
+
+.noticeTabItemActived {
+    font-weight: 500
+}
+
+.noticeDetailBoxScroll {
+    flex: 1;
+    height: 100%;
+    overflow: hidden
+}
+
+.safe-bottom {
+    width: 100%
+}
+
+.safe-bottom-has-btn {
+    box-sizing: initial;
+    height: 106rpx
+}
+
+.noticeDetailBox {
+    box-sizing: border-box;
+    padding: 0 30rpx
+}
+
+.noticeContentPadding {
+    height: 30rpx;
+    width: 100%
+}
+
+.noticeContentNoTabPadding {
+    height: 20rpx;
+    width: 100%
+}
+
+.hasNoTabList.noticeDetailItem:first-child {
+    margin-top: 10rpx
+}
+
+.noticeDetailItemBox {
+    overflow: hidden
+}
+
+.noticeDetailItem {
+    margin-bottom: 30rpx
+}
+
+.noticeDetailOneItem {
+    margin-top: 0
+}
+
+.noticeDetailItemTitle {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.noticeDetailItemTitleLeft {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500
+}
+
+.noticeDetailItemTitleRight {
+    color: #999;
+    font-size: 24rpx
+}
+
+.noticeDetailItemContent {
+    font-size: 26rpx;
+    line-height: 39rpx;
+    margin-top: 16rpx
+}
+
+.noticeDetailItemImg {
+    border-radius: 20rpx;
+    margin-top: 12rpx;
+    object-fit: contain;
+    width: 100%
+}
+
+.tabItemActive {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    transition: transform .3s ease-out
+}
+
+.tabActiveThumb {
+    background: linear-gradient(270deg,#00c180,#1bc76e 99%);
+    border-radius: 3rpx;
+    height: 6rpx;
+    width: 60rpx
+}
+
+.notice-btn-box {
+    border-top: 1rpx solid #f0f0f0;
+    color: #fff;
+    padding-top: 19rpx
+}
+
+.notice-btn,.notice-btn-box {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    width: 100%
+}
+
+.notice-btn {
+    background: linear-gradient(90deg,#1bc76e,#00c180),linear-gradient(90deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 90rpx;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 80rpx;
+    margin: 0 28rpx
+}

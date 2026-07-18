@@ -1,0 +1,55 @@
+.ai-box {
+    align-items: center;
+    background: linear-gradient(90deg,#f0f8f2,#f5ffdd,#f6f7f8);
+    border: 2rpx solid #000;
+    border-image: linear-gradient(90deg,#b5f4ba,#d5f485,#fff) 2;
+    border-radius: 22rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 50rpx;
+    margin-left: calc(50rpx / 2);
+    margin-top: 15rpx;
+    padding-right: 16rpx;
+    position: relative;
+    width: fit-content
+}
+
+.ai-box .ai-box__icon {
+    height: 50rpx;
+    left: calc(-50rpx / 2);
+    position: absolute;
+    width: 50rpx
+}
+
+.ai-box .tip-wrapper {
+    height: 50rpx;
+    margin-left: calc(25rpx + 15rpx);
+    overflow-y: hidden
+}
+
+.tip-wrapper .tip-content {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    height: 100%
+}
+
+.tip-wrapper .tip-content .tip-item {
+    align-items: center;
+    color: #080d14;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 100%
+}
+
+.aniamte {
+    animation: fade-in .5s ease-out 1s forwards
+}
+
+@keyframes fade-in {
+    to {
+        transform: translateY(-100%)
+    }
+}

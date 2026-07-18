@@ -1,0 +1,73 @@
+.self-stepper {
+    font-size: 0
+}
+
+.self-stepper__minus,.self-stepper__plus {
+    background-color: #fff;
+    border: .5px solid #e4e4e4;
+    border-radius: 28rpx;
+    box-sizing: border-box;
+    color: #06c584;
+    display: inline-block;
+    height: 56rpx;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    vertical-align: middle;
+    width: 56rpx
+}
+
+.self-stepper__minus::before,.self-stepper__plus::before {
+    height: 2px;
+    width: 10px
+}
+
+.self-stepper__minus::after,.self-stepper__plus::after {
+    height: 10px;
+    width: 2px
+}
+
+.self-stepper__minus::after,.self-stepper__minus::before,.self-stepper__plus::after,.self-stepper__plus::before {
+    background-color: currentColor;
+    bottom: 0;
+    content: "";
+    left: 0;
+    margin: auto;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.self-stepper__minus:active,.self-stepper__plus:active {
+    background-color: #e5e5e5
+}
+
+.self-stepper__minus--disabled,.self-stepper__minus--disabled.self-stepper__minus--hover,.self-stepper__minus--disabled.self-stepper__plus--hover,.self-stepper__plus--disabled,.self-stepper__plus--disabled.self-stepper__minus--hover,.self-stepper__plus--disabled.self-stepper__plus--hover {
+    opacity: .3
+}
+
+.self-stepper__minus:after {
+    display: none
+}
+
+.self-stepper__input {
+    -webkit-appearance: none;
+    border: 0;
+    box-sizing: border-box;
+    color: #222;
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 600;
+    height: 56rpx;
+    margin: 0 12rpx;
+    min-height: 0;
+    padding: 0;
+    text-align: center;
+    vertical-align: middle;
+    width: 64rpx
+}
+
+.self-stepper__input--disabled {
+    background-color: #f2f3f5;
+    color: #c8c9cc
+}

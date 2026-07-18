@@ -1,0 +1,32 @@
+<import src="./priceList/index.wxml"></import>
+<import src="./filter/index.wxml"></import>
+<import src="./sideBar/index.wxml"></import>
+<import src="./topBar/index.wxml"></import>
+<template name="resource">
+    <view class="resource {{hasTopBar?'has-top-bar':''}}" id="PriceList">
+        <view class="resource-filter-bg" style="height:{{renderPriceList.length&&renderPriceList[0].navigationBarId==='219537'&&renderPriceList[0].shelfProductList&&renderPriceList[0].shelfProductList.length>1?197:120}}rpx" wx:if="{{!showPriceListSkeleton&&filterHeight&&tabIndex===-1&&!hasTopBar}}"></view>
+        <view id="resource-filter-container" style="position: {{hasTopBar?'relative':'sticky'}};top:{{hasTopBar?0:'calc('+statusBarHeight+titleBarHeight+'px + '+(hotelCrossAbResult==='B'||hotelCrossAbResult==='C'?'76rpx)':'34px)')}};z-index:20;min-height:1px;margin-bottom:{{!showPriceListSkeleton&&renderPriceList.length===0||hasTopBar?0:52}}rpx">
+            <template is="filter" data="{{filterInfo:filterInfo,beginDay:beginDay,endDay:endDay,bookDayInfo:bookDayInfo,filterCrowdIds:filterCrowdIds,filterLabelIds:filterLabelIds,filterBenefitIds:filterBenefitIds,statusBarHeight:statusBarHeight,titleBarHeight:titleBarHeight,showTitleNav:showTitleNav,showPriceListSkeleton:showPriceListSkeleton,filterScrollLeft:filterScrollLeft,rpx2px:rpx2px,dateSelected:dateSelected,isSelectNotFilterDay:isSelectNotFilterDay,tabIndex:tabIndex,hasTopBar:hasTopBar}}" wx:if="{{showPriceListSkeleton||filterHeight}}"></template>
+            <view class="filter-sticky-bg" hidden="{{ifNoThemeSummary?tabIndex===-1:false}}" style="height:{{statusBarHeight+titleBarHeight+35}}px;bottom:{{filterHeight}}px" wx:if="{{filterHeight}}"></view>
+            <view class="card-title" wx:if="{{hasSideBar&&tabIndex!==-1&&renderPriceList.length>1&&selectedSideBarIndex!==0&&renderPriceList[selectedSideBarIndex]&&renderPriceList[selectedSideBarIndex].shelfProductList}}">
+                <view class="card-title-tab flex-center-start" wx:if="{{renderPriceList[selectedSideBarIndex].navigationBarId!=='219537'&&!(renderPriceList[selectedSideBarIndex].shelfProductList.length&&renderPriceList[selectedSideBarIndex].shelfProductList[0].styleInfo&&renderPriceList[selectedSideBarIndex].shelfProductList[0].styleInfo.atmosphereUrl)}}">{{renderPriceList[selectedSideBarIndex].navigationBarName}}</view>
+            </view>
+            <view class="baseline" id="resource-filter-baseline" style="position:absolute;bottom:-52rpx"></view>
+        </view>
+        <view class="baseline" id="resource-priceList-top-baseline"></view>
+        <template is="topBar" data="{{renderPriceList:renderPriceList,sideBarHotelSubPop:sideBarHotelSubPop,selectedSideBarIndex:selectedSideBarIndex,statusBarHeight:statusBarHeight,titleBarHeight:titleBarHeight,isTopBarSticky:isTopBarSticky}}" wx:if="{{!showPriceListSkeleton&&hasTopBar}}"></template>
+        <block wx:if="{{showPriceListSkeleton}}">
+            <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/resource_base_have_bg@1x.png" style="width: 100%;height: 1410rpx;margin-top:{{tabIndex!==-1?-32:-52}}rpx" wx:if="{{hasSideBar}}"></image>
+            <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/resource_base_bg@1x.png" style="width: 100%;height:1378rpx;margin-top:{{tabIndex!==-1?-32:-52}}rpx" wx:else></image>
+        </block>
+        <block wx:else>
+            <view class="resource-container {{!hasSideBar&&'no-side-bar'}}" id="resource-priceList" wx:if="{{renderPriceList.length}}">
+                <view class="resource-top-bar-bg" wx:if="{{hasTopBar}}"></view>
+                <template is="sideBar" data="{{renderPriceList:renderPriceList,selectedSideBarIndex:selectedSideBarIndex,sideBarScrollHeight:sideBarScrollHeight,statusBarHeight:statusBarHeight,titleBarHeight:titleBarHeight,scrollTop:scrollTop,toLocation:toLocation,filterHeight:filterHeight,rpx2px:rpx2px,tabIndex:tabIndex,sideBarHotelSubPop:sideBarHotelSubPop,hotelCrossAbResult:hotelCrossAbResult}}" wx:if="{{hasSideBar}}"></template>
+                <view class="priceCard" id="priceCardContainer">
+                    <template is="priceList" data="{{hotHotelData:hotHotelData,resourceItem:item,resourceIndex:index,detailPriceStyle:detailPriceStyle,serverTimeMS:serverTimeMS,beginDay:beginDay,endDay:endDay,unionId:unionId,openId:openId,traceToken:traceToken,newSysDate:newSysDate,alleTaskObj:alleTaskObj,refid:refid,from:from,sceneryId:sceneryId,newSceneryInfo:newSceneryInfo,renderPriceList:renderPriceList,collapseBtnList:collapseBtnList,filterHeight:filterHeight,statusBarHeight:statusBarHeight,titleBarHeight:titleBarHeight,selectedSideBarIndex:selectedSideBarIndex,rpx2px:rpx2px,hasSideBar:hasSideBar,activeTabIndex:activeTabIndex,bookInfoDelay:bookInfoDelay,isSupportWebp:isSupportWebp,benefitsAbRes:benefitsAbRes,couponFacePopData:couponFacePopData,unpricedSubscribeList:unpricedSubscribeList,hotelCouponRightsInfo:hotelCouponRightsInfo,hotelCrossCouponType:hotelCrossCouponType,hotelCrossAbResult:hotelCrossAbResult,showHotelFilterTips:showHotelFilterTips,hotelFilterTips:hotelFilterTips,showInitDateScenePop:showInitDateScenePop,showDateSceneData:showDateSceneData,fromAgent:fromAgent}}" wx:for="{{renderPriceList}}" wx:key="index"></template>
+                </view>
+            </view>
+        </block>
+    </view>
+</template>

@@ -1,0 +1,24 @@
+<popup-base closeIcon heightFull safeArea titleBorder bind:close="close" destroyOnClose="{{false}}" id="popup-base" style="height: 80vh" title="{{title}}" visible="{{visible}}">
+    <view class="content">
+        <scroll-view enhanced scrollWithAnimation scrollY class="left" scrollTop="{{scrollTop}}" showScrollbar="{{false}}" style="height: {{scrollViewHeight?scrollViewHeight+'px':'auto'}}">
+            <view style="height: 30rpx"></view>
+            <view class="left-content" id="content">
+                <view bind:tap="selectHandler" class="left-item {{item.title===currentItem.title?'selected':''}} {{itemClass[index]}}" data-item="{{item}}" wx:for="{{list}}" wx:key="index">{{item.title}}</view>
+                <view class="left-item-select" style="transition: transform;transform: translateY({{translateY}});transition-duration: 300ms">
+                    <view class="{{item}}" wx:for="{{selectView}}" wx:key="index"></view>
+                </view>
+            </view>
+            <view class="safe-padding-bottom"></view>
+        </scroll-view>
+        <scroll-view enhanced scrollY class="right" showScrollbar="{{false}}" style="height: {{scrollViewHeight?scrollViewHeight+'px':'auto'}}">
+            <view style="height: 30rpx"></view>
+            <view>
+                <view class="title">{{currentItem.title}}</view>
+                <view class="grid">
+                    <view bind:tap="selectNational" class="grid-item {{item.nationalCode===value?'selected':''}}" data-item="{{item}}" wx:for="{{currentItem.countryList}}" wx:key="nationalCode">{{item.nationality}}</view>
+                </view>
+            </view>
+            <view class="safe-padding-bottom"></view>
+        </scroll-view>
+    </view>
+</popup-base>

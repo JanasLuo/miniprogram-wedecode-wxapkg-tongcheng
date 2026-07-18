@@ -1,0 +1,14 @@
+<template name="leaderBoard">
+    <view class="pt-1 mb-18 last">
+        <widthauto amountRects="{{amountRects}}" compareNode="{{positionRelationship.billboard}}" isHidden="{{scenery.isHidden}}">
+            <view class="flex-start w-full">
+                <view class="hot-search-box hot-search-box-v2">
+                    <image class="hot-search-img" mode="aspectFit" src="https://file.40017.cn/img140017cnproduct/mpwl/list/bangdan_new3x.png"></image>
+                    <view class="text-content text-content-v2">
+                        <view class="line-clamp-1">{{billboard}}</view>
+                    </view>
+                </view>
+            </view>
+        </widthauto>
+    </view>
+</template>

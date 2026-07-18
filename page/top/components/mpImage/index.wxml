@@ -1,0 +1,1 @@
+<image binderror="handleImageError" bindload="handleImageLoaded" class="my-class" hidden="{{hidden}}" lazyLoad="{{lazyLoad}}" mode="{{mode}}" showMenuByLongpress="{{showMenuByLongpress}}" src="{{src}}" style="{{style}}" webp="{{webp}}"></image>

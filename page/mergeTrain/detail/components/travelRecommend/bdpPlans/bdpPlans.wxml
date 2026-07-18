@@ -1,0 +1,51 @@
+<import src="./trainTemp.wxml"></import>
+<block wx:if="{{show}}">
+    <view class="bdp-pop">
+        <view class="pop-head">
+            <view hidden="{{heguiAbTest}}">{{popPlan.txtConfig.banner[0]}}<text>{{popPlan.txtConfig.rate}}%</text>
+            </view>
+            <view hidden="{{!heguiAbTest}}">{{popPlan.txtConfig.banner[0]}}<text>{{rate.getLabelByRate(popPlan.txtConfig.rate,grabPreRateConfig)}}</text>
+            </view>
+            <view class="sub">{{popPlan.txtConfig.banner[1]}}</view>
+        </view>
+        <view class="pop-body">
+            <view class="plan-head">
+                <view>{{popPlan.txtConfig.mainTitle}}</view>
+                <view class="sub">{{popPlan.txtConfig.subTitle}}</view>
+            </view>
+            <view class="pop-plan">
+                <view class="plan-tag">{{popPlan.txtConfig.label}}</view>
+                <template is="trainTemp" data="{{trainInfo:popTrainInfo,plan:popPlan,isBdPop:true}}"></template>
+            </view>
+        </view>
+    </view>
+    <slot></slot>
+</block>
+<view class="new-rev-bd-box {{loveCare&&'love-care'}}" wx:elif="{{!isBdPop}}">
+    <view class="new-rev-bd-top-title">
+        <block wx:if="{{plan.type==2}}">
+            <view class="new-rev-bd-main-title">
+                <view>有票保底</view>
+                <view>临近车次保底+抢{{plan.grabTrainNo}}{{plan.grabSeatName}}</view>
+            </view>
+            <view class="new-bd-desc">先买临近车次保底，持续抢票，抢到保底票自动改签为抢到的票</view>
+        </block>
+        <block wx:elif="{{plan.type==6}}">
+            <view class="new-rev-bd-main-title">
+                <view>有票保底</view>
+                <view>多买{{plan.diffNum}}站保底+抢{{plan.grabTrainNo}}{{plan.grabSeatName}}</view>
+            </view>
+            <view class="new-bd-desc">先多买{{plan.diffNum}}站保底，持续抢票，发现余票自动改签为抢到的票</view>
+        </block>
+        <block wx:else>
+            <view class="new-rev-bd-main-title">
+                <view>有票保底</view>
+                <view>同车次{{plan.seatName}}保底+抢{{plan.grabTrainNo}}{{plan.grabSeatName}}</view>
+            </view>
+            <view class="new-bd-desc">先买{{plan.seatName}}保底，持续抢票，发现余票自动改签为抢到的票</view>
+        </block>
+    </view>
+    <template is="trainTemp" data="{{trainInfo:trainInfo,plan:plan,isBdPop:isBdPop,loveCare:loveCare,revision4:revision4}}"></template>
+</view>
+
+<wxs module="rate" src="../../../page/mergeTrain/detail/components/travelRecommend/rate.wxs"/>

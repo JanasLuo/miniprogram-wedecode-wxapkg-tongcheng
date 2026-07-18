@@ -1,0 +1,67 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/component/transportInfo/common.wxss";
+
+.traffic-wrapper.less-padding-top {
+    padding-top: 34rpx
+}
+
+.line-wrap .stop .normal-same-stop-text {
+    color: #666;
+    visibility: visible
+}
+
+.traffic-info .train-no-wrapper {
+    padding-top: 8rpx
+}
+
+.traffic-info .stopover-station-wrapper .stopover-arrow {
+    background-size: 310rpx 9rpx;
+    width: 310rpx
+}
+
+.traffic-info .station {
+    position: relative
+}
+
+.traffic-info .station .time {
+    left: 50%;
+    position: absolute;
+    top: -30rpx;
+    transform: translateX(-50%)
+}
+
+.traffic-info .stopover-station-wrapper .stopover-station-tip {
+    margin: 0 4rpx
+}
+
+.traffic-info {
+    justify-content: space-between
+}
+
+.traffic-info .station,.traffic-info .station-info {
+    position: relative
+}
+
+.station-info .add-time {
+    right: 0;
+    top: -22rpx
+}
+
+.station-info .add-time,.traffic-info .station .add-time {
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    position: absolute;
+    white-space: nowrap
+}
+
+.traffic-info .station .add-time {
+    left: 50%;
+    top: -44rpx;
+    transform: translateX(-50%)
+}
+
+.traffic-wrapper .across-day .across-day-left {
+    flex: 1
+}

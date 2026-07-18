@@ -1,0 +1,42 @@
+@import "../page/home/ordernew/trip/style/common.wxss";
+
+@import "../page/home/ordernew/trip/modal/tripModal.wxss";
+
+.list {
+    margin-top: -20rpx;
+    position: relative
+}
+
+.loading {
+    align-items: center;
+    background: #edf0f7;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 9
+}
+
+.loading_icon {
+    height: 80rpx;
+    margin-bottom: 30rpx;
+    width: 80rpx
+}
+
+.sortBoxPostion {
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 104px;
+    z-index: 99
+}
+
+.undersort {
+    display: block;
+    height: 40px;
+    z-index: 0
+}

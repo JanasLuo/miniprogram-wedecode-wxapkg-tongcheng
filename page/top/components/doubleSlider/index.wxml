@@ -1,0 +1,17 @@
+<view class="slider-container">
+    <view catchtap="handleTrackTap" class="slider-track">
+        <view class="slider-selected-track" style="left: {{minPosition}}%; width: {{selectedWidth}}%"></view>
+    </view>
+    <view catchtouchend="handleMinTouchEnd" catchtouchmove="handleMinTouchMove" catchtouchstart="handleMinTouchStart" class="slider-thumb" style="left: {{minPosition}}%">
+        <view class="low"></view>
+        <view class="high"></view>
+        <view class="low"></view>
+        <view class="thumb-value {{minLabelClass}}">¥{{minValue}}</view>
+    </view>
+    <view catchtouchend="handleMaxTouchEnd" catchtouchmove="handleMaxTouchMove" catchtouchstart="handleMaxTouchStart" class="slider-thumb" style="left: {{maxPosition}}%">
+        <view class="low"></view>
+        <view class="high"></view>
+        <view class="low"></view>
+        <view class="thumb-value {{maxLabelClass}}">¥{{maxValue}}</view>
+    </view>
+</view>

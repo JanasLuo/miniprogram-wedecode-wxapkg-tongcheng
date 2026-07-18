@@ -1,0 +1,5 @@
+<pop-mask id="vipMileRulePopInner">
+    <view class="vip-mile-rule-body">
+        <rich-text nodes="{{rule}}"></rich-text>
+    </view>
+</pop-mask>

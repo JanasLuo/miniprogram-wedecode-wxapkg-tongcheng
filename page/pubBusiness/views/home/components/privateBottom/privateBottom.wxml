@@ -1,0 +1,3 @@
+<private bind:getInfo="getInfo" position="waterfallBottom" privateStrategy="{{privateStrategy}}">
+    <image class="img" mode="widthFix" src="https://pic5.40017.cn/i/ori/1FLYtdIfELm.jpg" wx:if="{{!joined}}"></image>
+</private>

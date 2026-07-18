@@ -1,0 +1,30 @@
+<view style="padding-bottom: {{noTab?20:16}}rpx">
+    <view class="search flex-center {{isSticky&&'search-bg-sticky'}}">
+        <block wx:if="{{cityId}}">
+            <view bind:tap="goToCityListPage" class="search-city flex-center-start" mark:trackId="100592">
+                <mpImage myClass="search-city-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/list_header_position.png"></mpImage>
+                <text class="search-city-text">{{cityName}}</text>
+            </view>
+            <view class="search-line"></view>
+        </block>
+        <view class="flex-1" mark:trackId="100591">
+            <eventTrack style="width: 100%; height: 100%" trackData="100590">
+                <view class="search-input flex-center-between">
+                    <block wx:if="{{keyword}}">
+                        <text bind:tap="goToSearchPage" class="search-input-keywords line-clamp-1" data-keyword="{{keyword}}">{{keyword}}</text>
+                        <mpImage bind:tap="handleClearKeyWord" myClass="search-input-clear-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/search_clear_icon.png"></mpImage>
+                    </block>
+                    <swiper autoplay="{{true}}" circular="{{true}}" class="search-input-hot" duration="{{1000}}" interval="{{2000}}" vertical="{{true}}" wx:elif="{{hotWords&&hotWords.length}}">
+                        <swiper-item bind:tap="goToSearchPage" class="flex-center-start" data-hot-word="{{item}}" data-track="{{({title:item.title})}}" mark:trackId="100589" wx:for="{{hotWords}}" wx:key="index">
+                            <eventTrack trackData="{{[ 100588,{title:item.title} ]}}">
+                                <view class="search-input-hot-item ellipsis">{{item.title}}</view>
+                            </eventTrack>
+                            <mpImage class="search-input-hot-icon" src="{{item.iconUrl}}" wx:if="{{item.iconUrl}}"></mpImage>
+                        </swiper-item>
+                    </swiper>
+                    <view bind:tap="goToSearchPage" class="search-input-default flex-1 ellipsis" wx:elif="{{hotWordsInited}}">搜索景点/线路/目的地</view>
+                </view>
+            </eventTrack>
+        </view>
+    </view>
+</view>

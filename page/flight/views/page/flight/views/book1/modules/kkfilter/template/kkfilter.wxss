@@ -1,0 +1,114 @@
+.filter-box {
+    background: #fff;
+    padding: 8rpx 0;
+    position: relative
+}
+
+.filter-box.border-bottom::after {
+    border-bottom: 2rpx solid #f0f0f0
+}
+
+.kk-filter-box {
+    background: #fff;
+    padding: 8rpx 0
+}
+
+.kk-filter-icon {
+    padding: 0 16rpx;
+    position: relative
+}
+
+.kk-filter-icon::after {
+    background: url("https://file.40017.cn/img140017cnproduct/fed/tcelxcx/icon-split.png?v=1") no-repeat 50%;
+    background-size: 8rpx 72rpx;
+    bottom: 0;
+    content: " ";
+    height: 72rpx;
+    position: absolute;
+    right: -8rpx;
+    top: -20rpx;
+    width: 8rpx;
+    z-index: 1
+}
+
+.kk-filter-list {
+    flex: 1;
+    overflow: hidden;
+    position: relative
+}
+
+.kk-filter-scroll {
+    height: 54rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.kk-filter-item {
+    align-items: center;
+    background: #fafafa;
+    border-radius: 8rpx;
+    color: #333;
+    display: inline-flex;
+    font-size: 22rpx;
+    height: 54rpx;
+    padding: 0 24rpx;
+    position: relative
+}
+
+.kk-filter-item,.kk-filter-list .kk-filter-item:first-child {
+    margin-left: 16rpx
+}
+
+.kk-filter-item.check::after {
+    border: 2rpx solid #06c584;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: left top;
+    width: 200%;
+    z-index: 1
+}
+
+.kk-filter-box .kk-filter-item.check {
+    background: #fff;
+    color: #06c584
+}
+
+.kk-filter-item:first-child {
+    margin-left: 0rpx
+}
+
+.kk-filter-item:last-child {
+    margin-right: 20rpx
+}
+
+.kk-filter-box .kk-filter-list::after {
+    background-image: -webkit-linear-gradient(270deg,#fff,hsla(0,0%,100%,.1));
+    background-image: linear-gradient(270deg,#fff,hsla(0,0%,100%,.1));
+    content: "";
+    height: 56rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 28rpx;
+    z-index: 10
+}
+
+.kk-filter-box .arrow-select {
+    background: url("https://file.40017.cn/assets/miniApp/book1/quick-filter-checked-n.png") 50% no-repeat;
+    background-size: 100%;
+    bottom: 0;
+    height: 28rpx;
+    position: absolute;
+    right: 0;
+    width: 28rpx
+}
+
+.kk-filter-box.border-bottom::after {
+    border-bottom: 2rpx solid #f0f0f0
+}

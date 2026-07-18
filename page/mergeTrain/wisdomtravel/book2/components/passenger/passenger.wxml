@@ -1,0 +1,328 @@
+<view class="m-passenger" hidden="{{showAddPassenger==1}}">
+    <ffpassengernew airMidendConfig="{{airMidendConfig}}" bind:ffListLoad="ffListLoad" bind:showAirMemberAuthoList="showAirMemberAuthoList" bind:syncPassengers="syncFFPassengersNew" ffSource="{{ffSource}}" planInfo="{{planInfo}}" wx:if="{{showFFPassenger&&ffComponentComplete}}"></ffpassengernew>
+    <view class="passenger-info flex{{!passengers.length&&beancurdCubePassengers.length==0&&(!tfCashBackInfo||tfCashBackInfo&&!tfCashBackInfo.amount)&&!(tfDeductInfo&&tfDeductInfo.deductCode)?' passenger-border-bottom':''}}{{passengers.length||beancurdCubePassengers.length?'':' no-passenger'}}" wx:if="{{!showFFPassenger}}">
+        <text class="passenger-info-title fs-32">乘客信息</text>
+        <view catchtap="showCashBackPop" class="act-cash-back-t" wx:if="{{tfCashBackInfo&&tfCashBackInfo.passengerNum>0}}">
+            <view class="act-cash-back-t-left"></view>
+            <view class="act-cash-back-t-split"></view>
+            <view class="act-cash-back-t-right">¥{{tfCashBackInfo.amount*tfCashBackInfo.passengerNum}}</view>
+            <hxIcon class="act-cash-back-t-icon" name="information-line"></hxIcon>
+        </view>
+        <button id="share-travel-together" openType="share" style="display:none">邀请微信好友</button>
+        <view catchtap="showAirMemberAuthoList" class="air-member-autho" hidden="{{passengers.length===0}}" wx:if="{{(transferType=='FF'||transferType=='FT'||transferType=='TF')&&airMidendConfig&&airMidendConfig.needAutho}}">认证本人信息<hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+        </view>
+    </view>
+    <view catchtap="handleCashTipCollapsed" class="cash-back-tips cash-back-tips-ftairplan {{!tfCashBackInfo.passengerNum?'default':''}}" wx:if="{{cashTipCollapsed&&tfDeductInfo&&tfDeductInfo.deductCode&&tfCashBackInfo&&tfCashBackInfo.amount}}">
+        <hxIcon class="icon-cashback-tip" name="explain-line"></hxIcon>
+        <text class="text-cpollapsed wd-368">当前产品为空铁联运立减产品，需机票+火车票全部使用方可享受活动立减，若任意一程发生退票，则在退票时回收活动立减金额；</text>
+        <text class="text-cpollapsed">{{tfCashBackInfo.passengerTips}}</text>
+        <hxIcon class="icon-cashback-au" name="arrow-down"></hxIcon>
+    </view>
+    <block wx:else>
+        <view catchtap="handleCashTipCollapsed" class="cash-back-tips cash-back-tips-ftairplan {{!passengers.length?'default':''}} {{tfCashBackInfo&&tfCashBackInfo.amount?'cash-back-tips-ftairplan-pl':''}}" wx:if="{{tfDeductInfo&&tfDeductInfo.deductCode}}">
+            <hxIcon class="icon-cashback-tip" name="explain-line"></hxIcon>
+            <text class="tl-30 {{tfDeductCollapsed&&'text-cpollapsed'}}">当前产品为空铁联运立减产品，需机票+火车票全部使用方可享受活动立减，若任意一程发生退票，则在退票时回收活动立减金额；</text>
+            <hxIcon class="icon-cashback-au" hidden="{{tfCashBackInfo&&tfCashBackInfo.amount}}" name="arrow-down" wx:if="{{tfDeductCollapsed}}"></hxIcon>
+        </view>
+        <view catchtap="handleCashTipCollapsed" class="cash-back-tips {{!tfCashBackInfo.passengerNum?'default':''}} {{tfDeductInfo&&tfDeductInfo.deductCode&&'default-0'}}" wx:if="{{tfCashBackInfo&&tfCashBackInfo.amount}}">
+            <hxIcon class="icon-cashback-tip" name="explain-line" wx:if="{{!(tfDeductInfo&&tfDeductInfo.deductCode)}}"></hxIcon>
+            <text>{{tfCashBackInfo.passengerTips}}</text>
+        </view>
+    </block>
+    <beancurdcube allAddValue="{{allAddValue}}" beancurdCubePassengers="{{beancurdCubePassengers}}" bianjiePassengerPVal="{{bianjiePassengerPVal}}" bind:updatePassengers="handleBeanUpdatePassenger" bookType="{{bookType}}" choosedSeatShelf="{{choosedSeatShelf}}" passengerAdjustSwitch="{{passengerAdjustSwitch}}" planInfo="{{planInfo}}" showTips="{{children}}" transferType="{{transferType}}" wx:if="{{!foreHideBeancurd}}"></beancurdcube>
+    <view class="passenger-tips {{passengerAdjustSwitch?'passenger-tips-new':''}}" wx:if="{{children&&!showFFPassenger}}">
+        <text class="color-3">温馨提示：</text>
+        <text class="color-6">出行时请为老人、{{transferType=='FF'?'婴童':'儿童'}}预留充足的换乘时间</text>
+    </view>
+    <view class="passenger-list" wx:if="{{passengers.length&&!showFFPassenger}}">
+        <view class="flex u-passenger" wx:for="{{passengers}}" wx:key="index">
+            <view catchtap="delPassenger" class="del-icon" data-index="{{index}}" data-item="{{item}}"></view>
+            <view class="id-info">
+                <view class="fs-28 passenger-box">
+                    <text class="passenger-name">
+                        <block wx:if="{{transferType==='TI'||transferType==='IT'}}">{{item.givenName}}/{{item.surname}}</block>{{item.name}}</text>
+                    <text class="label-sex" wx:if="{{transferType==='TI'||transferType==='IT'}}">{{item.sex==1?'男':'女'}}</text>
+                    <text class="label-age" wx:if="{{!( item.pType==1&&(transferType=='IT'||transferType=='TI') )&&!seniorDiscountPassengerFlags[index]}}">
+                        <block wx:if="{{transferType=='FF'}}">{{['','成人','儿童','婴儿'][item.linkerType]}}</block>
+                        <block wx:elif="{{(transferType=='FT'||transferType=='TF')&&wxs.getAgeNumber(item.birthday,routes)>=12&&wxs.getAgeNumber(item.birthday,routes)<=14}}">成人/儿童</block>
+                        <block wx:elif="{{(transferType=='IT'||transferType=='TI')&&wxs.getAgeNumber(item.birthday,routes)>=12&&wxs.getAgeNumber(item.birthday,routes)<=14}}">火车·儿童</block>
+                        <block wx:elif="{{(transferType=='IT'||transferType=='TI')&&wxs.getAgeNumber(item.birthday,routes)<2}}">机票·婴儿</block>
+                        <block wx:else>{{item.buyType==1?'成人':['','成人','儿童','学生','残军'][item.pType]}}</block>
+                    </text>
+                    <view class="passenger-senior-tag-list" wx:if="{{seniorDiscountPassengerFlags[index]}}">
+                        <view class="label-age">成人-长者优惠<hxIcon catchtap="goElderlyInfo" class="senior-tag-icon" name="information-line"></hxIcon>
+                        </view>
+                        <text class="passenger-senior-tag passenger-senior-tag-points">60岁以上赠三倍积分</text>
+                    </view>
+                    <hxIcon catchtap="goStudentInfo" class="hx-information-line" name="information-line" wx:if="{{transferType!='FF'&&item.buyType!='1'&&item.pType=='3'}}"></hxIcon>
+                    <view class="act-cash-back" wx:if="{{tfCashBackInfo&&tfCashBackInfo.amount&&(item.pType==1||item.buyType==1)&&item.cardType==1}}">
+                        <view class="act-cash-back-box">
+                            <view class="act-cash-back-left"></view>
+                            <view class="act-cash-back-right">¥{{tfCashBackInfo.amount}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="fs-24 id-number" wx:if="{{(transferType==='TI'||transferType==='IT')&&item.flightCard}}">机票·{{item.flightCard.certName}} {{item.flightCard.certNoEncryption}}</view>
+                <block wx:if="{{item.pType==2&&!(transferType==='TI'||transferType==='IT')&&transferType!='FF'&&(!isCloseTogetherChild||isCloseTogetherChild&&item.togetherChild)}}">
+                    <block wx:if="{{isNewChildPolicy&&!item.isAccChild}}">
+                        <text class="fs-24 id-number">{{item.certName}} {{item.certNoEncryption}}</text>
+                        <span catchtap="goChildrenInfo" class="childrenInfo">
+                            <text>儿童票说明</text>
+                            <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                        </span>
+                    </block>
+                    <view class="fs-24 color-9 children-id" wx:else>用{{item.name}}证件取票，身高需低于1.5米<span catchtap="goChildrenInfo" class="childrenInfo">
+                            <text>儿童票说明</text>
+                            <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                        </span>
+                    </view>
+                </block>
+                <text class="fs-24 id-number" wx:else>
+                    <block wx:if="{{transferType==='TI'||transferType==='IT'}}">火车票·</block>{{item.certName}} {{item.certNoEncryption}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="passenger-edit" wx:if="{{!showFFPassenger}}">
+        <block wx:if="{{transferType==='TT'||transferType==='TTT'}}">
+            <view catchtap="addPassenger" wx:if="{{!passengers.length}}">
+                <hxIcon class="hx-add" name="add"></hxIcon>
+                <text class="font-bold fs-32">添加乘客(成人/儿童/学生)</text>
+            </view>
+            <view catchtap="addOrEditPassenger" class="flex {{isCloseTogetherChild?'flex-center':''}}" wx:else>
+                <hxIcon class="hx-add" name="add" wx:if="{{isCloseTogetherChild}}"></hxIcon>
+                <text class="{{isCloseTogetherChild?'':'flex-1'}} fs-32 font-bold">添加/编辑乘客</text>
+                <text catchtap="addChildrenPassenger" class="flex-1 fs-32" wx:if="{{!isCloseTogetherChild}}">
+                    <text class="font-bold">添加儿童</text>
+                    <text class="fs-24">(用成人证件)</text>
+                </text>
+            </view>
+        </block>
+        <view catchtap="addOrEditPassenger" wx:else>
+            <hxIcon class="hx-add" name="add"></hxIcon>
+            <text class="font-bold fs-32">添加/编辑乘客</text>
+        </view>
+    </view>
+    <view class="passenger-phone passenger-phone-new flex" hidden="{{!hasFFPassList}}" wx:if="{{transferType=='FF'}}">
+        <text class="phone-label fs-28">手机号码</text>
+        <view class="flex-1 phone-input-wrap">
+            <button bindgetphonenumber="getPhoneNumber" class="get-phone-input {{!phone&&'get-phone-input-phcolor'}}" openType="getPhoneNumber" wx:if="{{airMidendConfig&&airMidendConfig.reserveWxPhoneLimit}}">{{phone||'用于接收订单/航变信息'}}</button>
+            <block wx:else>
+                <input bindblur="handlePhoneBlur" bindfocus="handlePhoneFocus" bindinput="handlePhoneInput" class="phone-input font-bold" disabled="{{inputDisabled}}" maxlength="13" placeholder="用于接收订单/航变信息" placeholderClass="phcolor" type="number" value="{{phone}}"></input>
+                <view class="phone-error" wx:if="{{handleInput.error}}">*请填写正确的手机号码</view>
+                <view class="phone-input-tips" wx:if="{{passengers.length&&!handleInput.error&&phone&&!kkPhoneInfo.hasReplaced&&!kkPhoneInfo.hasClosed}}">
+                    <view class="tri"></view>
+                    <view bindtap="{{kkPhoneInfo.phone!=phone&&passengers.length==1?'replacePhone':''}}" class="rwc">
+                        <view wx:if="{{kkPhoneInfo.phone==phone||passengers.length>1||!kkPhoneInfo.phone}}">订单信息将发送至此号码</view>
+                        <view wx:else>替换成：{{kkPhoneInfo.phone}}({{kkPhoneInfo.name}})</view>
+                        <view class="split-line"></view>
+                        <iconx class="closeicon" extendStyle="font-size:26rpx;color:#fff;" name="close"></iconx>
+                        <view catchtap="clsoePhoneTips" class="closehot"></view>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <button bindgetphonenumber="getPhoneNumber" bindtap="tapPhoneNumberIcon" class="get-phone" openType="getPhoneNumber" wx:if="{{!phone}}"></button>
+        <view catchtap="clearPhoneInput" class="clear-phone" wx:if="{{phone&&handleInput.focus}}">
+            <iconx extendStyle="color:#b2b2b2;font-size:28rpx;" name="clear"></iconx>
+        </view>
+    </view>
+    <view class="passenger-phone flight flex {{book15NewStyle?'h95':''}}" wx:else>
+        <text class="phone-label fs-28">手机号码</text>
+        <view class="flex-1">
+            <button bindgetphonenumber="getPhoneNumber" class="get-phone-input {{!phone&&'get-phone-input-phcolor'}}" openType="getPhoneNumber" wx:if="{{airMidendConfig&&airMidendConfig.reserveWxPhoneLimit&&(transferType=='FF'||transferType=='FT'||transferType=='TF'||transferType=='IT'||transferType=='TI')}}">{{phone||'用于接收订单/航变信息'}}</button>
+            <input bindinput="handlePhoneInput" class="phone-input font-bold" disabled="{{inputDisabled}}" maxlength="13" placeholder="{{transferType=='FF'||transferType=='FT'||transferType=='TF'||transferType=='IT'||transferType=='TI'?'用于接收订单/航变信息':'用于接收订单信息'}}" placeholderClass="phcolor" type="number" value="{{phone}}" wx:else></input>
+        </view>
+        <button bindgetphonenumber="getPhoneNumber" bindtap="tapPhoneNumberIcon" class="get-phone get-phone-icon {{book15NewStyle?'newUI':''}}" openType="getPhoneNumber"></button>
+    </view>
+    <view class="passenger-phone flex {{showMailInput&&mailError?'pb-54':''}}" id="passengerMail" wx:if="{{showMailInput||transferType=='IT'||transferType=='TI'}}">
+        <text class="phone-label phone-mail fs-28">邮箱</text>
+        <view class="flex flex-1 relative items-center">
+            <input bindblur="handleMailBlur" bindfocus="handleMailFocus" bindinput="handleMailInput" class="phone-input font-bold flex-1" id="passengerMailInput" placeholder="{{showMailInput?'航司要求非大陆籍旅客填写邮箱':'用于接收电子行程单等, 如需请正确填写'}}" placeholderClass="phcolor" value="{{email}}"></input>
+            <view catchtap="clearMailInput" class="email-input-clear" hidden="{{!(email&&mailInputFocus)}}"></view>
+            <text class="absolute b--36 fs-22 c-FF6A39" wx:if="{{showMailInput&&mailError}}">{{mailError}}</text>
+        </view>
+    </view>
+    <view class="passenger-bottom-tips" wx:if="{{transferType!='FF'&&passengers.length&&(adMembers&&adMembers.length||airMidendConfig&&airMidendConfig.registerAll&&registerAllNum)}}">
+        <view class="passenger-bottom-tips-box" wx:if="{{airMidendConfig&&airMidendConfig.registerAll}}">
+            <view>已选</view>
+            <view class="passenger-bottom-tips-hightlight">所有乘客</view>
+            <view class="passenger-bottom-tips-content">注册为航司会员，享航司会员权益</view>
+        </view>
+        <view class="passenger-bottom-tips-box" wx:else>
+            <view>已选</view>
+            <view class="passenger-bottom-tips-hightlight">{{adMembers[adMemberIndex].name}}</view>
+            <view class="passenger-bottom-tips-content">注册为航司会员</view>
+            <view catchtap="showAdmemberList" class="passenger-bottom-tips-right" hidden="{{adMembers.length<2}}">更换注册人<hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+            </view>
+        </view>
+    </view>
+    <view class="passenger-bottom-tips-new" wx:if="{{transferType=='FF'&&passengers.length&&(adMembers&&adMembers.length||airMidendConfig&&airMidendConfig.registerAll&&registerAllNum)}}">
+        <view class="passenger-bottom-tips-new-box">
+            <span class="icon-diamond"></span>
+            <span class="pre-text">将为</span>
+            <block wx:if="{{airMidendConfig&&airMidendConfig.registerAll}}">
+                <block wx:for="{{registerAlladMember}}">
+                    <em class="passer-1">{{item.cnLastName+item.cnFirstName}}</em>
+                    <em class="line-split" wx:if="{{registerAlladMember.length-1!==index}}"></em>
+                </block>
+            </block>
+            <span class="members-name-list members-name-list-bg" wx:else>
+                <em class="passer">{{adMembers[adMemberIndex].name}}</em>
+                <iconx catchtap="showAdmemberList" extendStyle="color:#C08F57;font-size:28rpx;margin:0 4rpx;vertical-align: middle;" name="arrow-down" wx:if="{{adMembers.length>1}}"></iconx>
+            </span>
+            <span class="end-text">注册航司会员，享航司会员价</span>
+        </view>
+    </view>
+</view>
+<addpassenger bind:updatePassengers="handleUpdatePassengers" canjunTypeConfig="{{canjunTypeConfig}}" id="addPassenger" planInfo="{{planInfo}}" showAddPassenger="{{showAddPassenger}}"></addpassenger>
+<popMask id="buyChildDesp">
+    <view class="child-buy-detail">
+        <view class="cbd-tips">• 儿童不能单独乘车，需要至少一位成人陪同。</view>
+        <view class="cbd-tips">• 实行车票实名制的：年满6周岁且未满14周岁的儿童应当购买儿童优惠票；年满14周岁的儿童，应当购买全价票。每一名持票成年人旅客可以免费携带一名未满6周岁且不单独占用席位的儿童乘车；超过一名时，超过人数应当购买儿童优惠票。</view>
+        <view class="cbd-tips">• 未实行车票实名制的：身高1.2米且不足1.5米的儿童应当购买儿童优惠票；身高达到1.5米的儿童，应当购买全价票。每一名持票成年人旅客可以免费携带一名身高未达到1.2米且不单独占用席位的儿童乘车；超过一名时，超过人数应当购买儿童优惠票。</view>
+        <view class="cbd-tips">• 由于儿童票价格不定，在填写页时暂以成人票价收取，出票成功后退还差价，可放心支付。</view>
+        <view class="cbd-tips">• 用同行成人证件购买儿童票的，请用同行成人证件取票；用儿童本人证件号购票的，需用本人证件取票。</view>
+        <view class="cbd-tips">• 请根据儿童实际身高购票，以免造成因儿童身高与所购车票不符而无法进站，耽误行程。</view>
+        <view class="cbd-tips">• 持儿童票的旅客乘车时，须凭购票时所使用的本人或同行成年人的有效身份证件原件，通过人工通道办理实名制验证、进出站检票手续。</view>
+    </view>
+</popMask>
+<popMask id="childrenInfo">
+    <view class="childrenInfo-head" slot="head">请选择成人证件为随行儿童购票</view>
+    <view class="childrenInfo-content">
+        <view class="adultIds-box">
+            <view class="m-adultId">
+                <view catchtap="addChildrenPassenger2" class="u-adultId flex" data-item="{{item}}" wx:for="{{allAdultsPassengers}}">
+                    <view class="flex-1">
+                        <text class="fs-30" style="color:#333;font-weight:bold">{{item.name}}</text>
+                        <view class="fs-24 adultId-num">
+                            <text>{{item.certName}}</text>{{item.certNoEncryption}}</view>
+                    </view>
+                    <view class="adultId-radio"></view>
+                </view>
+            </view>
+            <view class="m-child-plane" wx:if="{{isNewChildPolicy}}">
+                <view class="child-title child-title-padd">购票说明<label catchtap="showByChildDetail" class="child-title-right">更多说明></label>
+                </view>
+                <view class="child-tips-image-new"></view>
+            </view>
+            <view class="m-child-plane" wx:else>
+                <view class="child-title">购票说明</view>
+                <view class="child-plane-img"></view>
+                <view class="child-tips">· 儿童没有有效身份证件的，使用同行成人身份证件购 票、取票 · 儿童有有效身份证件的，可添加为常用联系人，使用儿童本人身份证件购票、取票</view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<popMask id="adMember">
+    <view class="ad-member-content">
+        <view catchtap="chooseAdMember" class="ad-member-item" data-index="{{index}}" data-item="{{item}}" wx:for="{{adMembers}}" wx:key="index">
+            <view class="ad-member-text">
+                <view class="ad-member-name">{{item.name}}</view>
+                <view class="ad-member-no">{{item.certName}}<text>{{item.certNoEncryption}}</text>
+                </view>
+            </view>
+            <view class="ad-member-check">
+                <hxIcon class="{{item.checked?'hx-icon-checked':''}}" name="{{item.checked?'checked':'uncheck'}}"></hxIcon>
+            </view>
+        </view>
+    </view>
+    <view class="ad-member-btn-container" slot="foot">
+        <view bind:tap="handleSubmit" class="ad-member-btn flex-center">确定</view>
+    </view>
+</popMask>
+<popMask id="adMemberAutho">
+    <view class="air-member-subtitle">*请选择或添加微信实名的信息进行本人认证</view>
+    <view class="ad-member-content air-autho-content">
+        <view catchtap="chooseAdAuthoMember" class="ad-member-item" data-index="{{index}}" data-item="{{item}}" wx:for="{{adAutoMembers}}" wx:key="index">
+            <view class="ad-member-text">
+                <view class="ad-member-name">{{item.name}}</view>
+                <view class="ad-member-no">{{item.certName}}<text>{{item.certNoEncryption}}</text>
+                </view>
+            </view>
+            <view class="ad-member-check">
+                <hxIcon class="{{item.checked?'hx-icon-checked':''}}" name="{{item.checked?'checked':'uncheck'}}"></hxIcon>
+            </view>
+        </view>
+    </view>
+    <view class="ad-member-btn-container air-flex-box" slot="foot">
+        <view bind:tap="addSelf" class="ad-member-btn flex-center air-autho-btn air-autho-btn-outline">添加本人</view>
+        <view bind:tap="checkRealName" class="ad-member-btn flex-center air-autho-btn {{adAutoMembersChecked?'':'air-autho-btn-disable'}}">立即认证</view>
+    </view>
+</popMask>
+<popMask id="adMember3key">
+    <view class="air-member-subtitle three-key">*请填写注册人真实的信息再次注册，才可享会员</view>
+    <view class="air-member-register-input">
+        <view class="air-member-register-item">
+            <view class="air-member-register-title">注册人姓名<i>*</i>
+            </view>
+            <view class="air-member-register-value">
+                <input alwaysEmbed="{{!0}}" bindblur="nameBlur" bindfocus="nameFocus" bindinput="nameChange" class="input-val" placeholder="请填写注册人的姓名" placeholderClass="holder-style" type="text" value="{{adRegister3Key.name}}"></input>
+            </view>
+        </view>
+        <view class="air-member-register-item">
+            <view class="air-member-register-title">注册人身份证<i>*</i>
+            </view>
+            <view class="air-member-register-value">
+                <input alwaysEmbed="{{!0}}" bindblur="certNoBlur" bindfocus="certNoFocus" bindinput="certNoChange" class="input-val" maxlength="20" placeholder="请填写注册人的身份证号" placeholderClass="holder-style" type="idcard" value="{{adRegister3Key.certNo}}"></input>
+            </view>
+        </view>
+        <view class="air-member-register-item">
+            <view class="air-member-register-title">注册人手机号<i>*</i>
+            </view>
+            <view class="air-member-register-value">
+                <input alwaysEmbed="{{!0}}" bindblur="focusInputBlur" bindfocus="phoneInputFocus" bindinput="phoneChange" class="input-val" data-focus-prop="phoneFocus" maxlength="11" placeholder="请填写注册人的手机号" placeholderClass="holder-style" type="number" value="{{adRegister3Key.phone}}"></input>
+            </view>
+        </view>
+    </view>
+    <view class="ad-member-btn-container air-flex-box register-fail-box" slot="foot">
+        <view bind:tap="registerNow" class="ad-member-btn flex-center air-autho-btn {{btnValid?'':'air-autho-btn-disable'}}">立即注册</view>
+    </view>
+</popMask>
+<popMask id="adMemberVerify3key">
+    <view class="air-member-verify-subtitle three-key">*根据航司规定，您需实名认证后才可预订该航司的会员价机票，请先完成实名认证，或更换其他产品。</view>
+    <view class="air-member-verify-input">
+        <view class="air-member-verify-item">
+            <view class="air-member-verify-title">姓名</view>
+            <view class="air-member-verify-value">
+                <input alwaysEmbed="{{!0}}" bindblur="focusVerifyInputBlur" bindfocus="nameVerifyFocus" bindinput="nameVerifyChange" class="input-val" data-for-clear="hideNameClear" data-type="name" placeholder="填写您的姓名" placeholderClass="holder-style" type="text" value="{{adVerify3Key.name}}"></input>
+                <icon catchtap="clearInput" class="text-clear mr {{!hideNameClear&&'flex'}}" color="#ccc" data-for-clear="hideNameClear" data-for-prop="adVerify3Key.name" hidden="{{hideNameClear!=false}}" size="18" type="clear"></icon>
+            </view>
+        </view>
+        <view class="air-member-verify-item">
+            <view class="air-member-verify-title">身份证</view>
+            <view class="air-member-verify-value">
+                <input alwaysEmbed="{{!0}}" bindblur="focusVerifyInputBlur" bindfocus="certNoVerifyFocus" bindinput="certNoVerifyChange" class="input-val" data-for-clear="hideCardNoClear" data-type="certNo" maxlength="20" placeholder="填写您的身份证号" placeholderClass="holder-style" type="idcard" value="{{adVerify3Key.certNo}}"></input>
+                <icon catchtap="clearInput" class="text-clear mr {{!hideCardNoClear&&'flex'}}" color="#ccc" data-for-clear="hideCardNoClear" data-for-prop="adVerify3Key.certNo" hidden="{{hideCardNoClear!=false}}" size="18" type="clear"></icon>
+            </view>
+        </view>
+        <view class="air-member-verify-item flex-column">
+            <view class="air-member-verify-phone">
+                <view class="air-member-verify-title">手机号</view>
+                <view class="air-member-verify-value">
+                    <input alwaysEmbed="{{!0}}" bindblur="focusVerifyInputBlur" bindfocus="phoneVerifyFocus" bindinput="phoneVerifyChange" class="input-val" data-focus-prop="phoneFocus" data-for-clear="hidePhoneClear" data-type="phone" maxlength="13" placeholder="填写您的手机号" placeholderClass="holder-style" type="number" value="{{adVerify3Key.phone}}"></input>
+                    <icon catchtap="clearInput" class="text-clear mr {{!hidePhoneClear&&'flex'}}" color="#ccc" data-for-clear="hidePhoneClear" data-for-prop="adVerify3Key.phone" hidden="{{hidePhoneClear!=false}}" size="18" type="clear"></icon>
+                </view>
+            </view>
+            <view class="air-member-verify-tip">
+                <hxIcon class="icon-verify-tip" name="explain-line"></hxIcon>
+                <text>需填写用您的身份证办理的手机号</text>
+            </view>
+        </view>
+    </view>
+    <view class="verify-foot flex" slot="foot">
+        <view bind:tap="changeProduct" class="flex-1 popup-btn first-btn thin-border-all">更换产品</view>
+        <view bind:tap="adMemberVerify" class="popup-btn flex-1 {{adRegister3KeyOK?'':'popup-btn-disable'}}">立即认证</view>
+    </view>
+</popMask>
+<cashBack description="{{tfCashBackInfo&&tfCashBackInfo.description||''}}" id="cashBackPop" position="bk2"></cashBack>
+<popMask id="tTogetherPop" wx:if="{{travelTogegherData.userCount}}">
+    <view class="ttogether-pop-wrap">
+        <view class="ttogether-pop">
+            <view class="ttogether-pop-tag thin-border-all">已有{{travelTogegherData.userCount}}人使用</view>
+        </view>
+        <label catchtap="firstAddWeChatFriends" class="ttogether-pop-btn" for="share-travel-together">
+            <image src="https://file.40017.cn/trainwechat/product/miniapp/ttogether-wechat.png"></image>邀微信好友出行</label>
+    </view>
+</popMask>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book2/components/passenger/passenger.wxs"/>

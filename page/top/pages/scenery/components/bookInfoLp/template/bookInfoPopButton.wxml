@@ -1,0 +1,43 @@
+<template name="BookInfoPopButton">
+    <view class="btnRow">
+        <button bindtap="showSupplierTelphoneFn" class="btn" data-track="{{commonTrackData}}" mark:trackId="100317" wx:if="{{(bookingNotes.cooperationType==72902||bookingNotes.cooperationType==72905)&&bookingNotes.supplierBaseInfo.telPhone}}">
+            <eventTrack trackData="{{[100316,commonTrackData]}}">
+                <view class="content">
+                    <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/detail/zixunicon@2x.png"></image>
+                    <text>联系商家</text>
+                </view>
+            </eventTrack>
+        </button>
+        <button bindtap="goSupplierInfoPage" class="btn" data-track="{{commonTrackData}}" mark:trackId="100187">
+            <eventTrack trackData="{{[100186,commonTrackData]}}">
+                <view class="content">
+                    <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/detail/shangjiaicon@2x.png"></image>
+                    <text>商家信息</text>
+                </view>
+            </eventTrack>
+        </button>
+        <button bindtap="goSafetyTipsPage" class="btn" data-track="{{commonTrackData}}" mark:trackId="100189">
+            <eventTrack trackData="{{[100188,commonTrackData]}}">
+                <view class="content">
+                    <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/detail/safeicon@2x.png"></image>
+                    <text>安全须知</text>
+                </view>
+            </eventTrack>
+        </button>
+    </view>
+</template>
+<template name="BookInfoPopSupplier">
+    <view bindtap="goOrderServicePage" class="secureBox" mark:trackId="100191">
+        <eventTrack trackData="100190">
+            <image class="image" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/slogan.png?v=1"></image>
+            <view class="iconList">
+                <view class="iconItem">入园保障</view>
+                <view class="iconItem" wx:if="{{!isHideresourceId&&bookingNotes.supplierTypeId!=1}}">特殊退订保障</view>
+                <view class="iconItem" wx:if="{{bookingNotes.hasExpensive&&bookingNotes.supplierTypeId!=1}}">贵就赔</view>
+                <view class="iconItem" wx:if="{{bookingNotes.supplierTypeId!=1}}">低价保障</view>
+                <view class="iconItem" wx:if="{{bookingNotes.supplierTypeId!=1}}">消费透明</view>
+                <view class="iconItem" wx:if="{{bookingNotes.supplierTypeId!=1}}">如实描述</view>
+            </view>
+        </eventTrack>
+    </view>
+</template>

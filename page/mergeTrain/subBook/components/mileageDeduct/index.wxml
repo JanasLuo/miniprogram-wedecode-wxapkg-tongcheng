@@ -1,0 +1,12 @@
+<view class="mileage-deduction mileage-flex" wx:if="{{isHaveAdult&&isShowMileage}}">
+    <view class="flex1 mileage-flex">
+        <view class="new-ui-sub-title">里程抵扣</view>
+    </view>
+    <view bindtap="deductionMileage">
+        <span class="mile-tag thin-border-all" wx:if="{{trainRule.deductType==2&&isLess!=1}}">内购福利</span>
+        <view class="mileage {{isLess==1||amount<=0?'disabled':''}}" wx:else>
+            <rich-text nodes="{{showMileText}}"></rich-text>
+        </view>
+    </view>
+    <view bindtap="deductionMileage" class="mile-train-radio train-radio {{isChecked?'checked':''}}" wx:if="{{amount>0&&!isLess}}"></view>
+</view>

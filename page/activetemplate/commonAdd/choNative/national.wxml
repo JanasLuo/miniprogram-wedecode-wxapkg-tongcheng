@@ -1,0 +1,14 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<view class="national_box">
+    <scroll-view scrollY class="inner_box" scrollIntoView="{{toView}}" style="height:{{scrollHeight}}px">
+        <view class="out_box">
+            <view id="city_{{index}}" wx:for="{{countryData}}" wx:key="index">
+                <view class="ttl">{{item.title}}</view>
+                <view bindtap="countryNameClick" class="nat_item" data-code="{{sonItem.countryCode}}" data-name="{{sonItem.countryName}}" wx:for="{{item.list}}" wx:for-item="sonItem" wx:key="index">{{sonItem.countryName}}</view>
+            </view>
+        </view>
+    </scroll-view>
+    <view catchtouchmove="scroll" class="left_side" style="height:{{scrollHeight-4}}px">
+        <view bindtap="jumpTo" class="items" data-index="city_{{index}}" wx:for="{{countryData}}" wx:for-item="items" wx:key="index">{{items.title}}</view>
+    </view>
+</view>

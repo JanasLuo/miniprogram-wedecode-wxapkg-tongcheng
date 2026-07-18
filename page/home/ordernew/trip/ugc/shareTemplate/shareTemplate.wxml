@@ -1,0 +1,119 @@
+<navbar bindnavigateback="navigateBack" customBack="{{false}}" path="{{__nav_use_route}}" showHome="{{true}}" title="{{__title}}"></navbar>
+<block wx:if="{{showJuantu}}">
+    <view class="no-result flex-center" wx:if="{{content.juantuNoresult}}">
+        <image class="no-result-img" mode="widthFix" src="https://file.40017.cn/creative/aiMacos/image/juantu_noresult.png"></image>
+        <view class="no-result-text">该城市暂未开通免费导游哦~</view>
+    </view>
+    <view class="roll-wrap" wx:else>
+        <view class="header flex-center">
+            <image class="roll-img" mode="widthFix" src="https://file.40017.cn/creative/aiMacos/image/bg02.png"></image>
+            <view class="head-con" wx:if="{{content.isJuantu}}">
+                <text class="head-title">专属导游带你</text>
+                <text class="head-desc">玩转{{content.cityName}}</text>
+                <text class="head-tips">尊敬的会员您好!</text>
+                <text class="head-tips">您被邀请享受免费导游服务</text>
+            </view>
+            <view wx:else>
+                <view class="head-con gache-top">
+                    <text class="gView_title">出行交友</text>
+                    <text class="gView_content">微信群</text>
+                    <view class="gDes_view">和你同行的小伙伴都在群里哦~</view>
+                </view>
+            </view>
+        </view>
+        <button bindtap="goContent" class="content flex-center" openType="contact" wx:if="{{content.isJuantu}}">
+            <view class="li" wx:for="{{content.items}}" wx:key="index">
+                <image class="top-img" src="{{item.icon}}"></image>
+                <view class="bottom">
+                    <view class="tit clamp1-ellipsis">{{item.title}}</view>
+                    <view class="desc clamp1-ellipsis">{{item.subtitle}}</view>
+                </view>
+            </view>
+            <view class="line-across"></view>
+            <view class="line-vertical"></view>
+        </button>
+        <view class="content flex-center" wx:else>
+            <view class="li" wx:for="{{content.gacheItem}}" wx:key="index">
+                <image class="top-img {{content.isJuantu?'':'top-img-gache'}}" src="{{item.icon}}"></image>
+                <view class="bottom">
+                    <view class="tit clamp1-ellipsis">{{item.title}}</view>
+                    <view class="desc clamp1-ellipsis">{{item.subtitle}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="footer flex-center" wx:if="{{content}}">
+            <button catchtap="goService" class="roll-button flex-center" openType="contact" wx:if="{{content.isJuantu}}">点击回复“<text style="font-size:40rpx; padding:0 6rpx; font-weight:bold">{{content.cityName}}</text>”添加</button>
+            <button catchtap="gotoGache" class="roll-button flex-center" wx:else>加入群聊</button>
+        </view>
+        <view class="footer-tips flex-center" wx:if="{{content.isJuantu}}">
+            <text class="tips-dot">*</text>同程旅行帮助您更好的定制出行计划，轻松搞定{{content.cityName}}游</view>
+    </view>
+</block>
+<block wx:else>
+    <view class="ugc-shr-template-container {{iphoneX?'fix-iphonex':''}}" wx:if="{{!hiddenLoading&&!errNet}}">
+        <view wx:if="{{!originType}}">
+            <view bindtap="hideShadow" class="ugc-shr-shadow-cover" wx:if="{{showShadow}}">
+                <image src="https://file.40017.cn/travelassistant/static/miniProgram/guide.png"></image>
+            </view>
+            <view class="ugc-shr-content">
+                <view bindtap="changeCover" class="ugc-shr-change-cover" wx:if="{{coverInfoList.length>1}}">
+                    <image src="https://file.40017.cn/travelassistant/static/miniProgram/change_cover.png"></image>
+                    <text>换一换</text>
+                </view>
+                <view class="ugc-shr-section-wrap">
+                    <view class="ugc-sec">
+                        <image binderror="loadImg" bindload="loadImg" class="ugc-shr-cover" mode="aspectFill" src="{{coverImg}}" style="width : 100%"></image>
+                    </view>
+                    <view class="ugc-shr-loading" wx:if="{{changeImgLoading}}">
+                        <image src="https://file.40017.cn/travelassistant/static/mytravel/loading_loop.png"></image>
+                    </view>
+                </view>
+                <view class="ugc-shr-title">
+                    <text>{{coverTitle}}</text>
+                </view>
+                <view class="ugc-shr-sub-title">
+                    <image src="https://file.40017.cn/travelassistant/static/miniProgram/location.png" wx:if="{{showLocation}}"></image>
+                    <text>{{coverSubTitle}}</text>
+                </view>
+                <view class="ugc-shr-user-info">
+                    <view class="ugc-shr-left-info">
+                        <image class="ugc-shr-phote" src="{{shareMomentInfo.headPhotoUrl}}" wx:if="{{shareMomentInfo.headPhotoUrl}}"></image>
+                        <view class="ugc-shr-user-name-all">
+                            <view class="ugc-shr-user-name" wx:if="{{shareMomentInfo.nickname}}">{{shareMomentInfo.nickname}}</view>
+                            <view class="ugc-shr-user-sub-name">长按小程序查看我的旅行故事</view>
+                        </view>
+                    </view>
+                    <image class="ugc-shr-right-info" src="{{shareMomentInfo.QrCodeImgUrl}}    " wx:if="{{shareMomentInfo.QrCodeImgUrl}}"></image>
+                </view>
+            </view>
+            <view class="ugc-shr-share-info {{iphoneX?'ugc-fix-iphonex':''}}">
+                <button bindtap="shareFriends" class="ugc-shr-share-event" openType="share">
+                    <image src="https://file.40017.cn/travelassistant/static/miniProgram/weichat.png"></image>
+                    <view class="title-1">分享给微信好友</view>
+                </button>
+                <button bindtap="shareMoments" class="ugc-shr-share-event">
+                    <image src="https://file.40017.cn/travelassistant/static/miniProgram/moments.png"></image>
+                    <view class="title-2">分享到朋友圈</view>
+                </button>
+            </view>
+        </view>
+        <view bindtap="goBack" class="ugc-shr-template {{backgroundUrl!='undefined'?'ugc-shr-template-size':''}}" style="background-image:{{backgroundUrl!='undefined'?'url('+backgroundUrl+')':''}}; background-color:{{backgroundUrl=='undefined'?'#313335':''}}" wx:if="{{originType=='1'}}">
+            <view class="ugc-shr-cont-out">
+                <view class="ugc-shr-template-title" style="visibility:{{hideToast}}">
+                    <text>图片已保存到手机相册</text>
+                </view>
+                <view class="ugc-shr-template-content">
+                    <image alt="" bindload="loadImg" mode="widthFix" src="{{shareImgUrl}}"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="ugc-shr-err-net" wx:if="{{!hiddenLoading&&errData}}">
+        <image src="https://file.40017.cn/travelassistant/static/mytravel/img_network_error.png"></image>
+        <view>页面加载异常，请稍后再试</view>
+    </view>
+    <view class="ugc-shr-err-net" wx:if="{{!hiddenLoading&&errNet}}">
+        <image src="https://file.40017.cn/travelassistant/static/mytravel/img_network_error.png"></image>
+        <view>网络异常，请检查网络再试</view>
+    </view>
+</block>

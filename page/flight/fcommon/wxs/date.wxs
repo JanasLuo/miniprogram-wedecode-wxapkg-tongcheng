@@ -1,0 +1,98 @@
+var dateParse = (function(e) {
+  var t = getRegExp("-", "g");
+  return (e.replace(t, "/"))
+});
+var getWeek = (function(e) {
+  var t = getDate(dateParse(e));
+  var r = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+  return (r[((nt_0 = (t.getDay()), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))])
+});
+var timeDiff = (function(e, t, r) {
+  if (!e || !t) return (0);;
+  var a = 0;
+  var n = 100;
+  var s = getDate(dateParse(e));
+  var o = getDate(dateParse(t));
+  switch (r) {
+    case "Day":
+      s = resetTime(s).getTime(), o = resetTime(o).getTime(), a = Math.ceil((o - s) / (864 * n * 10 * n));
+      break;
+    case "Hour":
+      break;
+    default:
+      a = parseInt((o.getTime() - s.getTime()) / (60 * n * 10));
+  };
+  return (a)
+});
+var intMToHM = (function(e, t) {
+  var r = e % 60;
+  var a = ({
+    en: ({
+      h: "h",
+      m: "m",
+    }),
+    ch: ({
+      h: "小时",
+      m: "分钟",
+    }),
+    sm: ({
+      h: "时",
+      m: "分",
+    }),
+  })[((nt_1 = (t || "en"), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))];
+  return (r > 0 ? (e - r) / 60 == 0 ? r + a.m : (e - r) / 60 + a.h + r + a.m : 0 == r ? e / 60 + a.h : void(0))
+});
+var strTToHM = (function(e, t) {
+  var r = getRegExp("([0-9]+h)0+m", "g");
+  var a = e ? e.replace("小时", "h").replace("分钟", "m") : "";
+  return (t ? a.replace(r, "$1") : a)
+});
+var strTToSF = (function(e) {
+  return (e ? e.replace("小时", "时").replace("分钟", "分") : "")
+});
+var addDay = (function(e, t) {
+  var r = getDate(e);
+  return (r.setDate(r.getDate() + 1 * t), r)
+});
+var resetTime = (function(e) {
+  return (e.setHours(0), e.setMinutes(0), e.setSeconds(0), e.setMilliseconds(0), e)
+});
+var crossDay = (function(e, t) {
+  var r = "";
+  return (dateFormat(e, "MM-dd") != dateFormat(t, "MM-dd") && (r = dateFormat(t, "MM月dd日 ww")), r)
+});
+var dateFormat = (function(e, t) {
+  if (!e) return ("");;
+  t || (t = "yyyy-MM-dd hh:mm:ss");
+  var r = getDate(dateParse(e));
+  var a = [
+    ["M+", r.getMonth() + 1],
+    ["d+", r.getDate()],
+    ["h+", r.getHours()],
+    ["m+", r.getMinutes()],
+    ["s+", r.getSeconds()],
+    ["q+", Math.floor((r.getMonth() + 3) / 3)],
+    ["S+", r.getMilliseconds()],
+    ["w+", getWeek(e)]
+  ];
+  var n = getRegExp("(y+)", "i");
+  var s = n.exec(t);
+  s && (t = t.replace(s[(1)], (r.getFullYear() + "").substring(4 - s[(1)].length)));
+  for (var o = 0; o < a.length; o++) {
+    var i = a[((nt_4 = (o), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))][(0)];
+    var g = a[((nt_5 = (o), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))][(1)];
+    var d = getRegExp("(" + i + ")").exec(t);
+    d && (t = t.replace(d[(1)], 1 == d[(1)].length ? g : ("00" + g).substring(("" + g).length)))
+  };
+  return (t)
+});
+module.exports = ({
+  timeDiff: timeDiff,
+  intMToHM: intMToHM,
+  strTToHM: strTToHM,
+  resetTime: resetTime,
+  addDay: addDay,
+  crossDay: crossDay,
+  dateFormat: dateFormat,
+  strTToSF: strTToSF,
+});

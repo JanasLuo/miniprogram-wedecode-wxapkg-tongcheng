@@ -1,0 +1,143 @@
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+.headDiscount {
+    background: #fff;
+    margin-bottom: 24rpx;
+    width: 100%
+}
+
+.headDiscountBox {
+    align-items: center;
+    background: linear-gradient(90deg,#fff0f1,#fff);
+    border-radius: 10rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 80rpx;
+    margin-left: 20rpx;
+    position: relative
+}
+
+.headDiscountBox .leftImg {
+    height: 28rpx;
+    margin-left: 20rpx;
+    margin-right: 14rpx;
+    width: 170rpx
+}
+
+.headDiscountBox .cardsList {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    position: relative
+}
+
+.blackWhale {
+    flex: none;
+    height: 40rpx;
+    margin-right: 8rpx;
+    position: relative;
+    width: 167rpx
+}
+
+.blackWhaleText {
+    align-items: center;
+    bottom: 0;
+    color: #784f24;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 500;
+    justify-content: flex-start;
+    left: 8rpx;
+    position: absolute;
+    top: 0;
+    z-index: 1
+}
+
+.numText {
+    font-size: 24rpx
+}
+
+.strText {
+    font-size: 22rpx
+}
+
+.blackWhaleImg {
+    height: 100%;
+    width: 100%
+}
+
+.headDiscountBox .cardsList .redPacket {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    height: 40rpx;
+    margin-right: 8rpx
+}
+
+.headDiscountBox .cardsList .redPacket .container {
+    align-items: center;
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/list/bg_contain@2x.png") 50%/auto 100% repeat;
+    box-sizing: border-box;
+    color: #ff512e;
+    display: flex;
+    height: 40rpx;
+    line-height: 40rpx;
+    padding: 8rpx 0
+}
+
+.headDiscountBox .cardsList .redPacket .left_border,.headDiscountBox .cardsList .redPacket .right_border {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/list/bg_before@2x.png") 50%/auto 100% no-repeat;
+    height: 40rpx;
+    width: 11rpx
+}
+
+.headDiscountBox .cardsList .redPacket .right_border {
+    transform: rotate(180deg)
+}
+
+.headDiscountBox .cardsList .redPacket .price {
+    display: flex;
+    font-family: tc-currency-bold;
+    font-size: 24rpx
+}
+
+.headDiscountBox .cardsList .redPacket .price .yang {
+    font-size: 22rpx
+}
+
+.headDiscountBox .cardsList .redPacket .partingLine {
+    height: 24rpx;
+    margin: 0rpx 6rpx;
+    width: 1rpx
+}
+
+.headDiscountBox .cardsList .redPacket .redPacketName {
+    font-size: 22rpx;
+    font-weight: 500;
+    white-space: nowrap
+}
+
+.headDiscountBox .viewBtn {
+    background: linear-gradient(90deg,hsla(0,0%,100%,0),#fff 40%);
+    bottom: 0;
+    box-sizing: initial;
+    padding-right: 20rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 140rpx
+}
+
+.headDiscountBox .viewBtn .look {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 1
+}
+
+.headDiscountBox .viewBtn .rightArrow {
+    height: 18rpx;
+    width: 18rpx
+}

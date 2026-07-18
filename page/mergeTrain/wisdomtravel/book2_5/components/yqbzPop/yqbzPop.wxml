@@ -1,0 +1,22 @@
+<popMask id="yqbzPop">
+    <view class="yqbz">
+        <image class="sku-image" mode="widthFix" src="{{skuList[0].productDetails[0].url}}" wx:if="{{skuList[0].productDetails[0].url}}"></image>
+        <view class="sku-info">
+            <view class="sku-info-title flex1">{{skuList[0].configTextList.frontTitle}}</view>
+            <view>
+                <text>¥{{skuList[0].salePrice}}</text>/{{unit}}</view>
+        </view>
+        <view class="sku-info-tip thin-border-bottom">{{skuList[0].configTextList.salePointSummary}}</view>
+        <block wx:if="{{skuList.length>1}}">
+            <view class="sku-m-title">礼包内容</view>
+            <view class="sku-content">
+                <view class="sku-content-m" wx:if="{{index!=0}}" wx:for="{{skuList}}" wx:key="index">{{item.productName}}</view>
+            </view>
+            <view class="sku-m-title">产品详情</view>
+            <view class="sku-txt" wx:if="{{index!=0}}" wx:for="{{skuList}}" wx:key="index">
+                <view class="sku-txt-title">{{item.productName}}</view>
+                <parseHtml html="{{item.productDescription}}"></parseHtml>
+            </view>
+        </block>
+    </view>
+</popMask>

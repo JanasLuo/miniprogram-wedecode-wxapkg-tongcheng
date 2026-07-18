@@ -1,0 +1,57 @@
+@import "../../../page/top/styles/flex.wxss";
+
+@import "../../../page/top/styles/safeArea.wxss";
+
+@import "../../../page/top/pages/scenery/list/components/resource/templates/skeleton/index.wxss";
+
+.list-page {
+    background: #fff;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: relative
+}
+
+.block-view {
+    overflow: hidden;
+    width: 100%
+}
+
+.list-header {
+    position: relative;
+    width: 100%;
+    z-index: 101
+}
+
+.list-page {
+    margin-top: -2rpx;
+    position: relative
+}
+
+.resource-container {
+    height: 100%
+}
+
+.list-scroll {
+    flex-shrink: 0;
+    height: 100%;
+    width: 100vw
+}
+
+.list-placeholder {
+    margin-top: 166rpx
+}
+
+.slogan-box {
+    padding: 80rpx 0 40rpx
+}
+
+.back-top {
+    bottom: 160rpx;
+    height: 138rpx;
+    position: absolute;
+    right: 20rpx;
+    width: 138rpx;
+    z-index: 100
+}

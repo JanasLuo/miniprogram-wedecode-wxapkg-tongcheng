@@ -1,0 +1,17 @@
+<view class="voucher-entry-wrap {{showDiscountTopBorder?'thin-border-top':''}}">
+    <view bindtap="onToggleList" class="voucher-entry">
+        <view class="exchange-title flex-box v-flex-center">
+            <view class="tag">券</view>
+            <text class="text">优惠券</text>
+        </view>
+        <view class="voucher-entry-content">
+            <span class="voucher-disable" wx:if="{{!voucherList.length||!canUse}}">暂无可用优惠券</span>
+            <span class="voucher-disable" wx:elif="{{checkedVoucherCode===-1}}">不使用</span>
+            <span wx:elif="{{checkedVoucherCode!==-2&&checkedVoucherCode!==-1}}">已减<text class="voucher-entry-active">{{checkedVoucherPrice}}元</text>
+            </span>
+            <span wx:elif="{{canUse}}">{{usableCount}}张可用券，最高可减<text class="voucher-entry-active">{{maxUsablePrice}}元</text>
+            </span>
+            <view class="voucher-entry-arrow icon-1th icon-arrow-rigth"></view>
+        </view>
+    </view>
+</view>

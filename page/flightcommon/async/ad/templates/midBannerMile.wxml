@@ -1,0 +1,23 @@
+<template name="midBannerMile">
+    <view catch:tap="onAction" class="ad-mid-banner-mile" data-actions="{{adItems[0]._actions}}" data-index="0">
+        <view class="ad-mid-banner-mile-left">
+            <image class="ad-mid-banner-mile-icon" src="{{adItems[0].ICON}}"></image>
+            <view class="ad-mid-banner-mile-title">
+                <rich-text nodes="{{adItems[0].TITLE}}"></rich-text>
+            </view>
+        </view>
+        <view class="ad-mid-banner-mile-right">
+            <view class="ad-mid-banner-mile-text" wx:if="{{adItems[0].TEXT}}">{{adItems[0].TEXT}}</view>
+            <view class="ad-mid-banner-mile-countdown" wx:else>
+                <view class="ad-mid-banner-countdown-container">
+                    <view class="ad-mid-banner-mile-countdown-item">{{adItems[0].hours}}</view>
+                    <view class="ad-mid-banner-mile-countdown-point">:</view>
+                    <view class="ad-mid-banner-mile-countdown-item">{{adItems[0].minutes}}</view>
+                    <view class="ad-mid-banner-mile-countdown-point">:</view>
+                    <view class="ad-mid-banner-mile-countdown-item">{{adItems[0].seconds}}.{{adItems[0].milliseconds}}</view>
+                </view>
+                <view class="ad-mid-banner-countdown-text">后失效</view>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,860 @@
+@import "../../style/common.wxss";
+
+.cd-bg {
+    border-radius: 16rpx 16rpx 0 0;
+    height: 90rpx;
+    width: 710rpx
+}
+
+.trip-tag {
+    background: linear-gradient(90deg,#fff 10%,#00000000);
+    border-radius: 16rpx 0 0 0;
+    left: 0;
+    padding: 4rpx 10rpx;
+    position: absolute;
+    top: 0
+}
+
+.calendar {
+    border: 2rpx solid rgba(69,204,109,.3);
+    border-radius: 16rpx;
+    display: inline-flex;
+    height: 36rpx;
+    margin-left: 10rpx;
+    padding: 6rpx 10rpx
+}
+
+.calen-txt {
+    color: #45cc6d;
+    line-height: 1;
+    padding-left: 4rpx
+}
+
+.calen-img {
+    background: url("https://pic5.40017.cn/i/ori/1DjQqRtgfaE.png") no-repeat 50%;
+    background-size: 20rpx 20rpx;
+    height: 20rpx;
+    margin-left: 4rpx;
+    width: 20rpx
+}
+
+.state-btns {
+    margin-top: 10rpx;
+    min-height: 80rpx;
+    padding: 0 0 0 30rpx
+}
+
+.card-shadow {
+    border-radius: 16rpx;
+    position: relative
+}
+
+.order-card-wrap {
+    background: #fff;
+    border-radius: 16rpx
+}
+
+.order-card-pad {
+    margin: 0 28rpx
+}
+
+.card-btns {
+    padding: 32rpx 40rpx 28rpx 0;
+    white-space: nowrap
+}
+
+.btn-txt.hot-point::before {
+    background-color: #ff5346;
+    border: 1px solid #ff6767;
+    border-radius: 50%;
+    content: "";
+    height: 12rpx;
+    position: absolute;
+    right: 0;
+    right: -6rpx;
+    top: 0;
+    top: 4rpx;
+    transform: translate(50%,-50%);
+    width: 12rpx;
+    z-index: 2
+}
+
+.btn-lab {
+    height: 28rpx;
+    line-height: 1;
+    position: absolute;
+    right: 0;
+    top: -18rpx;
+    z-index: 5
+}
+
+.btn-lab .label-icon {
+    height: 28rpx;
+    width: 86rpx
+}
+
+.lab-txt {
+    background: #ffa04a;
+    border-radius: 14rpx 14rpx 0 14rpx;
+    padding: 0rpx 10rpx 2rpx
+}
+
+.lab-arr {
+    bottom: -14rpx;
+    position: absolute;
+    right: 0;
+    width: 16rpx;
+    z-index: -1
+}
+
+.progress-container {
+    min-height: 46rpx
+}
+
+.progress-container.pgct-2 {
+    height: 90rpx
+}
+
+.progress-container.border-top-android::after,.progress-container::after {
+    border-top: 1px solid #e1e1e1
+}
+
+.progress-container.border-top-android:not(:first-of-type)::after,.progress-container:not(:first-of-type)::after {
+    border: none
+}
+
+.image-title {
+    align-self: stretch;
+    flex: 1;
+    overflow: hidden
+}
+
+.progress-image-content {
+    align-items: center;
+    align-self: stretch;
+    display: inline-flex;
+    padding-right: 15rpx;
+    width: 100%
+}
+
+.effect-img {
+    height: 52rpx;
+    width: 378rpx
+}
+
+.pdr15 {
+    padding-right: 15rpx
+}
+
+.mgt8 {
+    margin-top: 8rpx
+}
+
+.card-tips-wrap {
+    background-color: #fff8ea;
+    border-radius: 12rpx 12rpx 0 0;
+    color: #e4b76d;
+    margin-bottom: -20rpx;
+    padding: 0 34rpx
+}
+
+.cd-tips-wrap2 {
+    background: #fdf8eb;
+    border-radius: 4rpx;
+    margin-bottom: 20rpx;
+    padding: 10rpx 16rpx 10rpx 10rpx
+}
+
+.card-tips {
+    padding: 17rpx 0 37rpx
+}
+
+.cd-tip {
+    padding: 0
+}
+
+.card-tips.normal {
+    flex-grow: 1;
+    width: 0
+}
+
+.allow-icon {
+    margin-left: 22rpx;
+    width: 10rpx
+}
+
+.electicket {
+    border: 1rpx solid #e6ba80;
+    border-radius: 6rpx;
+    color: #cf9447;
+    margin-left: -12rpx;
+    margin-right: 12rpx;
+    padding: 6rpx 11rpx;
+    white-space: nowrap
+}
+
+.elt-2 {
+    border: 2rpx solid rgba(190,153,83,.5);
+    border-radius: 4rpx;
+    box-sizing: border-box;
+    color: #a4751c;
+    margin-left: 0;
+    margin-right: 10rpx;
+    padding: 4rpx 6rpx
+}
+
+.flt-wrap {
+    background-color: #ffeee8
+}
+
+.flt-tikt {
+    border: 2rpx solid #ffad9d;
+    color: #ff5c3c
+}
+
+.tips-doc {
+    color: #cf9447;
+    flex-grow: 1;
+    white-space: nowrap;
+    width: 0
+}
+
+.tip-txt {
+    color: #a4751c
+}
+
+.flt-tip {
+    color: #ff5c3c
+}
+
+.member-benefits-icon {
+    height: 30rpx;
+    margin-right: 11rpx;
+    margin-top: 2rpx;
+    width: 48rpx
+}
+
+.state-btns-div {
+    height: 30rpx;
+    width: 100%
+}
+
+.state-doc wx-fs26 {
+    max-width: 120rpx
+}
+
+wx-button::after {
+    display: none
+}
+
+.vip-guidance {
+    margin-left: 6rpx;
+    width: 106rpx
+}
+
+.car-series {
+    background: #fff;
+    border-radius: 16rpx;
+    display: flex;
+    height: 193rpx;
+    margin-bottom: -10rpx;
+    margin-top: 30rpx;
+    position: relative;
+    z-index: 1
+}
+
+.car-seri-wrap {
+    height: 156rpx
+}
+
+.car-series .left {
+    flex: 1;
+    margin-left: 37rpx;
+    margin-right: 37rpx;
+    overflow: hidden
+}
+
+.car-series .topline {
+    align-items: center;
+    display: flex;
+    margin-top: 33rpx
+}
+
+.car-series .topline .icon {
+    height: 30rpx;
+    width: 38rpx
+}
+
+.car-series .title {
+    color: #333;
+    font-family: PingFang SC;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 30rpx;
+    margin-left: 10rpx
+}
+
+.car-series .tag {
+    background-color: rgba(0,199,119,.1);
+    border-radius: 12px;
+    color: #00c777;
+    font-family: PingFang SC;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 24rpx;
+    line-height: 24rpx;
+    margin-left: 11rpx;
+    margin-top: 5rpx;
+    text-align: center;
+    width: 72rpx
+}
+
+.car-series .midline {
+    align-items: center;
+    display: flex;
+    margin-top: 33rpx
+}
+
+.car-series .midline .icon {
+    background-image: url("https://file.40017.cn/travelassistant/weixin/tripmall/gary-arrow.png");
+    background-size: 100% 100%;
+    height: 12rpx;
+    margin: 0 20rpx 0 28rpx;
+    width: 80rpx
+}
+
+.car-seri-wrap .midline .icon {
+    background-image: url("https://pic5.40017.cn/i/ori/1DzQPbn5w3u.png");
+    height: 8rpx;
+    margin: 0 16rpx;
+    width: 40rpx
+}
+
+.car-series .station {
+    color: #333;
+    font-family: PingFang SC;
+    font-size: 24rpx;
+    font-weight: 600;
+    line-height: 24rpx;
+    max-width: 200rpx;
+    min-width: 50rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.car-series .desc {
+    color: #999;
+    font-family: PingFang SC;
+    font-size: 20rpx;
+    font-weight: 400;
+    margin-top: 20rpx
+}
+
+.car-series .right {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column
+}
+
+.car-series .close {
+    align-items: flex-end;
+    background: url("https://file.40017.cn/touchweixinqq/weixin/pub/img/myTrip/icon_close_allorder.png") no-repeat 50%;
+    background-size: 24rpx 24rpx;
+    height: 48rpx;
+    margin: 8rpx 8rpx 0 0;
+    width: 48rpx
+}
+
+.car-seri-wrap .new-colse,.htl-seri-wrap .new-colse {
+    background-size: 16rpx 16rpx
+}
+
+.car-series .price {
+    color: #ff5346;
+    font-family: PingFangSC-Semibold;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 30rpx;
+    margin: 18rpx 34rpx 0 0
+}
+
+.car-series .price::before {
+    content: "¥ ";
+    font-family: PingFangSC-Medium;
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.car-series .price::after {
+    color: #999;
+    content: "起";
+    font-family: PingFangSC-Regular;
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.car-series .btn {
+    background-color: #00c777;
+    border-radius: 27rpx;
+    color: #fff;
+    font-family: PingFangSC-Medium;
+    font-size: 26rpx;
+    font-weight: 500;
+    height: 54rpx;
+    line-height: 54rpx;
+    margin: 10rpx 30rpx 0 0;
+    text-align: center;
+    width: 123rpx
+}
+
+.car-series.htl-h1 {
+    height: auto
+}
+
+.car-series.htl-h2 {
+    height: auto;
+    min-height: 140rpx
+}
+
+.car-series .tl-h {
+    margin-top: 24rpx
+}
+
+.car-series .titel-wrap {
+    margin-left: 10rpx
+}
+
+.car-series .t-h {
+    margin-left: 0
+}
+
+.car-series .t-red {
+    color: #ff5346
+}
+
+.car-series .m-h {
+    margin-top: 24rpx
+}
+
+.car-series .check-date {
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.car-series .d-h {
+    margin-bottom: 20rpx;
+    margin-top: 20rpx
+}
+
+.car-series .labs {
+    border: 1rpx solid #ffb567;
+    border-radius: 4rpx;
+    color: #ff9000;
+    font-size: 18rpx;
+    padding: 0 8rpx
+}
+
+.car-series .labs+.labs {
+    margin-left: 10rpx
+}
+
+.car-series .rb-h {
+    margin-top: 24rpx
+}
+
+.car-series .rb-h2 {
+    margin-top: 10rpx
+}
+
+.htl-wrap {
+    margin-bottom: -10rpx;
+    margin-top: 30rpx
+}
+
+.rc-wrap {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-top: 20rpx;
+    padding: 30rpx;
+    width: 710rpx
+}
+
+.rc-prod {
+    margin-top: 30rpx
+}
+
+.rc2-prod {
+    background: #f7f7f7;
+    border-radius: 10rpx
+}
+
+.rc-lf {
+    border-radius: 8rpx;
+    height: 100rpx;
+    width: 100rpx
+}
+
+.rc-rt {
+    margin-left: 20rpx
+}
+
+.rc-pd-tit {
+    display: inline-block;
+    width: 530rpx
+}
+
+.rc2-pd-tit {
+    width: 478rpx
+}
+
+.rc-t {
+    border: 1rpx solid #666;
+    border-radius: 4rpx;
+    padding: 2rpx 4rpx 4rpx
+}
+
+.rc-t+.rc-t {
+    margin-left: 10rpx
+}
+
+.rc-t-green {
+    background: #f5fef8;
+    border-color: #ace0d5;
+    color: #5cc0a4
+}
+
+.rc-t-red {
+    background: #fff5f1;
+    border-color: #ffdad3;
+    color: #fa6659
+}
+
+.rc-tags {
+    min-height: 34rpx
+}
+
+.rc2-tit {
+    color: #fe5a00;
+    margin-left: 10rpx
+}
+
+.rc2-pd-cont {
+    margin-top: 4rpx
+}
+
+.rc2-arr {
+    height: 21.6rpx;
+    margin-right: 20rpx;
+    width: 12rpx
+}
+
+.rc2-search {
+    margin-top: 36rpx;
+    padding: 0 20rpx
+}
+
+.rc2-sch {
+    max-width: 293rpx
+}
+
+.rc2-val {
+    margin-top: 8rpx
+}
+
+.rc2-night {
+    padding: 0 30rpx
+}
+
+.rc2-nig {
+    margin-top: 4rpx
+}
+
+.rc2-btn {
+    background: #00c677;
+    border-radius: 32rpx;
+    height: 66rpx;
+    margin-top: 30rpx;
+    position: relative;
+    width: 100%
+}
+
+.rc2-b-tag {
+    background: linear-gradient(90deg,#ff6d00,#ffc600);
+    border: 1rpx solid #fff;
+    border-radius: 18rpx 16rpx 16rpx 6rpx;
+    left: 408rpx;
+    max-width: 198rpx;
+    padding: 4rpx 12rpx;
+    position: absolute;
+    top: -16rpx
+}
+
+.ipt-wrap {
+    background: #fff;
+    border-radius: 12rpx;
+    height: 90rpx;
+    margin-bottom: 20rpx;
+    padding: 0 30rpx;
+    width: 710rpx
+}
+
+.ipt-ls {
+    margin-bottom: -70rpx
+}
+
+.ipt-no-1 {
+    margin-left: 30rpx;
+    margin-right: 30rpx;
+    width: 690rpx
+}
+
+.ipt-no-2 {
+    margin-left: 20rpx;
+    margin-right: 20rpx;
+    margin-top: 36rpx
+}
+
+.ipt-img {
+    height: 32rpx;
+    width: 32rpx
+}
+
+.ipt-des {
+    margin-left: 10rpx
+}
+
+.ipt-btn {
+    border: 2rpx solid #45cc6d;
+    border-radius: 25rpx;
+    color: #45cc6d;
+    line-height: 34rpx;
+    padding: 6rpx 28rpx
+}
+
+.btns-scrv {
+    height: 96rpx;
+    padding-top: 4rpx;
+    position: relative;
+    width: 100%
+}
+
+.btns-scrv::before {
+    background: -webkit-linear-gradient(right,hsla(0,0%,100%,0),#fff);
+    left: 0
+}
+
+.btns-scrv::after,.btns-scrv::before {
+    content: "";
+    display: block;
+    height: calc(100% - 14rpx);
+    position: absolute;
+    top: 0;
+    width: 30rpx;
+    z-index: 3
+}
+
+.btns-scrv::after {
+    background: -webkit-linear-gradient(left,hsla(0,0%,100%,0),#fff);
+    right: 0
+}
+
+.cd-btns {
+    padding: 22rpx 0 18rpx
+}
+
+.cd-btn:first-of-type {
+    padding-left: 30rpx
+}
+
+.cd-btn:last-of-type {
+    padding-right: 30rpx
+}
+
+.cd-btn+.cd-btn {
+    margin-left: 18rpx
+}
+
+.btn-txt {
+    color: #45cc6d;
+    padding: 12rpx 20rpx;
+    white-space: nowrap
+}
+
+.btn-txt::after {
+    border: 2rpx solid #45cc6d;
+    border-radius: 60rpx
+}
+
+.cross-wrap {
+    background: linear-gradient(180deg,#f9f9f9,#fff 46rpx);
+    border-radius: 16rpx
+}
+
+.cr-fold-wrap {
+    border-radius: 16rpx;
+    padding: 30rpx
+}
+
+.cr-fold-wrap .fold-icon {
+    background: url("https://pic5.40017.cn/i/ori/1D9H0vWrRYY.png") 0 0/100% 100% no-repeat;
+    height: 10rpx;
+    margin-left: 10rpx;
+    transition: transform .2s;
+    width: 18rpx
+}
+
+.cr-fold-wrap.up .fold-icon {
+    transform: rotate(180deg);
+    transform-origin: center center
+}
+
+.fold-cty {
+    color: #45cc6d
+}
+
+.cros-ls-wrap {
+    border-radius: 16rpx;
+    padding: 0 28rpx
+}
+
+.cros-img {
+    left: -4rpx;
+    position: relative
+}
+
+.cros-txt1 {
+    max-width: 376rpx
+}
+
+.cros-txt2 {
+    max-width: 462rpx
+}
+
+.cros-tag {
+    background: #fff4eb;
+    border-radius: 4rpx;
+    color: #ff5346;
+    padding: 4rpx 6rpx
+}
+
+.cros-tag+.cros-tag,.mr-lf-10 {
+    margin-left: 10rpx
+}
+
+.cros-btn {
+    height: 46rpx;
+    line-height: 46rpx;
+    padding-left: 20rpx;
+    text-align: center
+}
+
+.cros-icn {
+    margin-right: 10rpx
+}
+
+.cros-arr,.cros-icn {
+    height: 24rpx;
+    width: 24rpx
+}
+
+.cros-arr {
+    margin-left: 6rpx
+}
+
+.htl-seri-wrap {
+    position: relative
+}
+
+.htl-seri-wrap .tit-wrap {
+    margin-left: 0
+}
+
+.car-icon,.htl-icon {
+    height: 40rpx;
+    margin-right: 10rpx;
+    width: 40rpx
+}
+
+.htl-seri-wrap .n-t {
+    font-size: 24rpx
+}
+
+.car-seri-wrap .n-c0,.htl-seri-wrap .n-c0 {
+    color: #000
+}
+
+.n-night {
+    border: 2rpx solid #e4e4e4;
+    border-radius: 22rpx;
+    margin: 0 24rpx;
+    padding: 0 10rpx;
+    position: relative
+}
+
+.n-night::before {
+    left: -14rpx
+}
+
+.n-night::after,.n-night::before {
+    background: #d8d8d8;
+    content: "";
+    height: 2rpx;
+    position: absolute;
+    top: 50%;
+    width: 14rpx
+}
+
+.n-night::after {
+    right: -14rpx
+}
+
+.htl-seri-wrap .n-lab {
+    background: #fff4eb;
+    border: none;
+    color: #ff5346;
+    padding: 4rpx 6rpx
+}
+
+.car-seri-wrap .n-btn,.htl-seri-wrap .n-btn {
+    font-size: 20rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    margin-top: 6rpx
+}
+
+.car-seri-wrap .midline {
+    margin-top: 20rpx
+}
+
+.car-seri-wrap .price {
+    margin-right: 50rpx;
+    margin-top: -16rpx
+}
+
+.car-seri-wrap .n-btn {
+    margin-right: 46rpx
+}
+
+.htl-seri-wrap .n-btn {
+    margin-top: 26rpx
+}
+
+.car-seri-wrap .car-tit {
+    color: #000;
+    font-size: 28rpx;
+    margin-left: 0
+}
+
+.car-seri-wrap .n-tag {
+    background: #ecfef2;
+    border-radius: 4rpx;
+    color: #00c777;
+    padding: 4rpx 6rpx
+}
+
+.cd-tag {
+    display: inline-block;
+    padding: 2rpx
+}

@@ -1,0 +1,164 @@
+.dest-label-container {
+    width: 100vw
+}
+
+.loading-container {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 40rpx 24rpx 16rpx;
+    width: 100vw
+}
+
+.skt-dest {
+    background: linear-gradient(180deg,#fdf5f1,#ffebe0 33%,#fcceb6);
+    background-color: #191c2e;
+    border-color: #515171;
+    color: #fff;
+    min-height: 72rpx;
+    min-width: 144rpx;
+    min-width: 296rpx
+}
+
+.loading-city,.skt-dest {
+    border-radius: 36rpx;
+    height: 72rpx;
+    margin-right: 24rpx
+}
+
+.loading-city {
+    background-color: #f0f0f0;
+    box-sizing: border-box;
+    min-width: 128rpx
+}
+
+.content-container {
+    box-sizing: border-box;
+    display: flex;
+    width: 100vw
+}
+
+.scroll-container {
+    flex: 1
+}
+
+.scroll-content {
+    margin-left: 24rpx;
+    white-space: nowrap
+}
+
+.city-item,.scroll-content {
+    align-items: center;
+    display: flex
+}
+
+.city-item {
+    border-radius: 36rpx;
+    box-sizing: border-box;
+    font-size: 28rpx;
+    font-weight: 600;
+    height: 36px;
+    justify-content: center;
+    margin-bottom: 16rpx;
+    margin-right: 24rpx
+}
+
+.first-item {
+    min-width: 296rpx
+}
+
+.search-icon {
+    height: 40rpx;
+    min-width: 40rpx;
+    width: 40rpx
+}
+
+.search-text {
+    font-size: 28rpx;
+    font-weight: 600;
+    height: 40rpx;
+    line-height: 40rpx;
+    margin-left: 8rpx;
+    margin-right: 8rpx
+}
+
+.text-active {
+    color: #692c00
+}
+
+.city-name {
+    font-size: 28rpx;
+    font-weight: 600;
+    height: 36rpx;
+    line-height: 36rpx;
+    min-width: 128rpx;
+    overflow: hidden;
+    padding: 0 24rpx;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.first-city-name {
+    max-width: 112rpx;
+    min-width: 80rpx;
+    padding: 0
+}
+
+.arrow-icon {
+    height: 24rpx;
+    margin-left: 8rpx;
+    width: 24rpx
+}
+
+.placeholder {
+    height: 8rpx;
+    min-width: 8rpx;
+    width: 8rpx
+}
+
+.fixed-box {
+    background-color: #fff;
+    padding-top: 16rpx
+}
+
+.fixed-box .city-item {
+    background-color: #f6f8fb;
+    color: #222
+}
+
+.fixed-box .active {
+    background: linear-gradient(180deg,#fdf5f1,#ffebe0 33%,#fcceb6);
+    border-radius: 36rpx;
+    color: #222;
+    max-width: 200rpx
+}
+
+.un-fixed {
+    padding-top: 40rpx
+}
+
+.un-fixed .city-item {
+    background-color: #2d356c;
+    color: #fff
+}
+
+.un-fixed .active {
+    background: linear-gradient(180deg,#fdf5f1,#ffebe0 33%,#fcceb6);
+    color: #222;
+    position: relative
+}
+
+.un-fixed .active::after {
+    background-image: url("https://pic5.40017.cn/i/ori/1FqAPOMfgvS.png");
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    bottom: -16rpx;
+    content: "";
+    height: 16rpx;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 24rpx
+}

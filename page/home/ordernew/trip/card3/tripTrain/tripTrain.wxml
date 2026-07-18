@@ -1,0 +1,93 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/startEndTitle.wxml"></import>
+<view class="trip-train">
+    <view class="order-card-wrap card-shadow wrap-train">
+        <view class="trip-tag flc" wx:if="{{order.orderType==6||order.tags&&order.tags.length}}">
+            <text class="fs18" style="color: #FF5346">*</text>
+            <view catchtap="tap12306Tag" class="ffc" wx:if="{{order.orderType==6}}">
+                <text class="fs18 fc0">12306导入订单</text>
+            </view>
+            <template is="card-tags2" data="{{tags:order.tags}}" wx:else></template>
+        </view>
+        <view class="card-wrap {{(!buttonList||!buttonList.length)&&'cw2'}}">
+            <image class="cd-bg" src="https://pic5.40017.cn/i/ori/1D9BkPqnpLO.png"></image>
+            <view catchtap="cardContentClick" class="ticket-main-container">
+                <view class="ticket-info flc">
+                    <view class="project-tag no-shrink" style="background: url({{order.newProjectIcon}}) 0 0/100% 100% no-repeat"></view>
+                    <view class="ticket-check fill-grow fs28 fc0 fic">
+                        <text class="ticket-checi" wx:if="{{exd.trainNo}}">{{exd.trainNo}}</text>
+                        <view catchtap="addCalendar" class="calendar flc no-shrink" data-od="{{order}}" wx:if="{{order.isCanAddCalendar&&isShowAddCalenBtn}}">
+                            <view class="calen-img"></view>
+                            <text class="calen-txt fs20">添加日历</text>
+                        </view>
+                    </view>
+                    <view catchtap="cardStateClick" class="ticket-state flc no-shrink" data-type="text" wx:if="{{order.orderStatusDesc}}">
+                        <view class="state-doc no-shrink text-ellipsis fs24 fc9">{{order.orderStatusDesc}}</view>
+                    </view>
+                </view>
+                <template is="card-tips2" data="{order.reminderInfo}"></template>
+                <view class="ticket-content-wrap">
+                    <view class="ticket-content flc">
+                        <view class="ticket-dep fill-grow">
+                            <view class="ticket-time ticket-time-abc fc0 fb">{{exd.depTime}}</view>
+                            <view class="ticket-station fs24 fc0">{{exd.depStation}}</view>
+                        </view>
+                        <view class="no-shrink jingting-info" wx:if="{{order.panel}}">
+                            <view class="fs20 fc6 fac" wx:if="{{order.panel.info}}">{{order.panel.info}}</view>
+                            <view catchtap="btnClickForPanel" class="station-info fs24 fc6 fac" data-btn="{{order.panel.text}}" data-panel="{{order.panel}}" wx:if="{{order.panel.text}}">时刻表<image class="sta-arr" src="https://pic5.40017.cn/i/ori/1DjU2eH4Mko.png"></image>
+                            </view>
+                        </view>
+                        <view class="ticket-center no-shrink" wx:else></view>
+                        <view class="ticket-arr fill-grow">
+                            <view class="ticket-time ticket-time-abc fc0 fb">{{exd.arrTime}}<text class="span-day fs22" wx:if="{{exd.spanDays}}">+{{exd.spanDays}}</text>
+                            </view>
+                            <view class="ticket-station fs24 fc0">{{exd.arrStation}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="tikt-vc-card fdc" wx:if="{{order.actureProjectTag!='japoitrain'}}">
+                <view class="fic">
+                    <view class="tk-vc-tit fs24 fc9">检票口</view>
+                    <view class="tk-vc-ck">
+                        <view class="tk-vc-val fs24 fc0 fb text-ellipsis">{{exd.ticketEntrance||'--'}}</view>
+                        <view class="tk-vc-tip fs20 fc9" wx:if="{{exd.ticketEntrance!='以车站为准'}}">(以车站为准)</view>
+                    </view>
+                </view>
+                <view class="psg">
+                    <view class="tk-vc-tit psg-it fs24 fc9">乘车人</view>
+                    <view class="flx fdc fs24 fc0 fb fill-grow" wx:if="{{exd.passengerList&&exd.passengerList.length>0}}">
+                        <block wx:if="{{exd.passengerList.length>2&&!isPsgExpand}}">
+                            <template is="psg-item-row" data="{{ psgLs:tools.sliceLs(exd.passengerList,0,2) }}"></template>
+                            <view catchtap="expandPsg" class="psg-all fac">
+                                <text class="fs24 fc6">查看全部</text>
+                                <image class="psg-all-arr" src="https://pic5.40017.cn/i/ori/1D9H0vWrRYY.png"></image>
+                            </view>
+                        </block>
+                        <template is="psg-item-row" data="{{psgLs:exd.passengerList}}" wx:else></template>
+                    </view>
+                    <view class="tk-vc-it-psg psg-it fs24 fc0 fb" wx:else>--</view>
+                </view>
+            </view>
+        </view>
+        <template is="card-btns2" data="{{btns:buttonList}}"></template>
+        <view class="state-btns-div" wx:if="{{!buttonList||!buttonList.length}}"></view>
+    </view>
+    <template is="card-progress2" data="{{pack:packProgress,crossList:crossList,city:order.destinationCity.cityName}}"></template>
+    <template is="car-series2" data="{{carSeries:order.carSeries}}" wx:if="{{order.carSeries}}"></template>
+    <template is="hotel-series2" data="{{hotelSeries:order.hotelSeries}}" wx:if="{{order.hotelSeries}}"></template>
+    <template is="card-rec" data="{{mtit1:jdtit1,mtit2:jdtit2,rc:jd,sch:sch}}"></template>
+</view>
+<template name="psg-item-row">
+    <view class="flex-between-vc tk-vc-it-psg psg-it" wx:for="{{psgLs}}" wx:key="{{index}}">
+        <view class="flc {{item.qrcodeUrl?'psg-lf-1':'psg-lf-2'}}">
+            <text class="text-ellipsis">{{item.passengerName?item.passengerName:''}}</text>
+            <text class="no-shrink">{{item.passengerName?item.seatNo?'('+item.seatNo+(item.seatClassName?item.seatClassName:'')+')':'':''}}</text>
+        </view>
+        <view catchtap="jumpRideCode" class="ride-code flc no-shrink" data-pj="huoche" data-psg="{{item}}" wx:if="{{item.qrcodeUrl}}">
+            <image class="rc-img" src="https://pic5.40017.cn/i/ori/1LVHGGAU7vy.png"></image>
+            <text class="rc-txt fs20">乘车码</text>
+        </view>
+    </view>
+</template>
+
+<wxs module="tools" src="../../../page/home/ordernew/trip/tools/tools.wxs"/>

@@ -1,0 +1,9 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopOtherInfo.wxml"></import>
+<scroll-view enhanced scrollWithAnimation scrollY class="sidebar flex-none" id="city-select-sidebar" scrollTop="{{sidebarScrollTop}}" showScrollbar="{{false}}">
+    <template is="sidebar-slider" data="{{currentIndex:currentIndex}}"></template>
+    <view class="sidebar-content safe-padding-bottom">
+        <view bind:tap="setSideBarIndex" class="sidebar-item flex-center" data-bar-id="{{item.barId}}" id="{{item.barId}}" wx:for="{{sideBarList}}" wx:key="index">
+            <text class="text {{sideBarId===item.barId?'selected':''}}">{{item.barName}}</text>
+        </view>
+    </view>
+</scroll-view>

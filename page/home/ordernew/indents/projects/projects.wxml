@@ -1,0 +1,13 @@
+<view class="main">
+    <view class="loading" wx:if="{{!pageSettingReady}}">
+        <image class="loading_icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/cyc.png"></image>
+    </view>
+    <block wx:else>
+        <view bindtap="bind12306" class="card_12306" wx:if="{{productId=='1002'&&ts12306=='1'&&!!t12306url}}">
+            <image class="img_12306" src="https://file.40017.cn/saiooc/wxordercenter/assets/12306_icons_1.png"></image>
+            <view class="txt_12306">12306订单</view>
+            <image class="img_12306_arrow" src="https://file.40017.cn/tcservice/wxapp/xcx/order/icon/12306_right_arrow.png"></image>
+        </view>
+        <indent-list caller="projects" cancelReasonProjects="{{pageSetting.cancelReasonProjects}}" class="listnode" extendParam="{{extendParam}}" hidBackBtn="{{hidBackBtn}}" historyUrl="{{historyUrl}}" isSingle="{{isSingle}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" productId="{{productId}}" productName="{{productName}}" refPlat="{{refPlat}}" refby="{{refby}}" status="0"></indent-list>
+    </block>
+</view>

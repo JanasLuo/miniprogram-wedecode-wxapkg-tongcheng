@@ -1,0 +1,56 @@
+<view class="reward-cell" wx:if="{{rewards.levelSkus}}">
+    <view class="reward-bg">
+        <view bind:tap="checkRule" class="reward-rule-area"></view>
+        <view catchtap="checkDetail" class="reward-mask">
+            <view class="reward-more">进度明细<text class="arrowG"></text>
+            </view>
+        </view>
+    </view>
+    <view class="reward-task">
+        <view class="reward-tk-l">
+            <view class="tk-l-top" wx:if="{{isAllTasksCompleted}}">当前任务<text>{{rewards.subTitle}}</text>
+            </view>
+            <view class="tk-l-top" wx:else>当前任务<text>任意完成1项即可兑换</text>
+            </view>
+            <view class="tk-l-btn" wx:if="{{!isAllTasksCompleted}}">{{rewards.subTitle}}</view>
+        </view>
+        <view bind:tap="goOrder" class="reward-tk-btn">去下单</view>
+    </view>
+    <view class="reward-swiper">
+        <view class="swpier-line">
+            <view bind:tap="onDotClick" class="swpier-dot prev" data-level="LV.{{currentLevel-1}}" data-level-num="{{currentLevel-1}}" style="left: 80rpx;opacity: {{currentLevel==1?0:1}}" wx:if="{{currentLevel>1}}"></view>
+            <view class="swpier-dot active" data-level="LV.{{currentLevel}}" data-level-num="{{currentLevel}}" style="left: 50%;z-index: 10"></view>
+            <view bind:tap="onDotClick" class="swpier-dot next" data-level="LV.{{currentLevel+1}}" data-level-num="{{currentLevel+1}}" style="right: 80rpx;opacity: {{currentLevel==maxLevel?0:1}}" wx:if="{{currentLevel<maxLevel}}"></view>
+        </view>
+        <view class="level-swiper-container">
+            <swiper autoplayDirection="0" bindchange="onSwiperChange" class="reward-swiper" current="{{currentLevel-1}}">
+                <swiper-item wx:for="{{rewards.levelSkus}}" wx:for-item="levelNum" wx:key="levelNum">
+                    <view class="swiper-container">
+                        <view bind:tap="exchangeReward" class="rew-sub" data-item="{{reward}}" wx:for="{{levelNum.rewardItemList}}" wx:for-index="rewardIndex" wx:for-item="reward" wx:key="reward.id">
+                            <image src="{{reward.image}}"></image>
+                            <view class="re-title">{{reward.title}}</view>
+                            <view class="exchange {{!reward.status?'':'unable'}}">{{reward.amount+'里程兑换'}}</view>
+                        </view>
+                    </view>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+</view>
+<view class="reward-banner" wx:if="{{banners.length>0}}">
+    <swiper circular autoplay="true" autoplayDirection="forward" class="banner-swiper" duration="1000">
+        <swiper-item bind:tap="jumpbanner" data-item="{{item}}" wx:for="{{banners}}" wx:key="index">
+            <image src="{{item.lightImgUrl}}"></image>
+        </swiper-item>
+    </swiper>
+</view>
+<root-portal>
+    <view bind:tap="closed" catch:touchmove="true" class="mask" wx:if="{{isShowRule}}"></view>
+    <view class="act-rule" wx:if="{{isShowRule}}">
+        <view class="act-rule-title">活动规则</view>
+        <scroll-view class="act-rule-content" scrollY="true">
+            <rich-text nodes="{{rewards.rule}}" space="nbsp"></rich-text>
+        </scroll-view>
+        <view bind:tap="closed" class="act-rule-btn">我知道了</view>
+    </view>
+</root-portal>

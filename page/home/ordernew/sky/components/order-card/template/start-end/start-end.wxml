@@ -1,0 +1,30 @@
+<import src="../title-label/title-label"></import>
+<template name="startEnd">
+    <view class="start-end-card" wx:for="{{Contents}}" wx:key="index">
+        <view class="start-end__title-warpper" wx:if="{{item.Titles.length===2}}">
+            <view class="title-line">
+                <view class="title-box">
+                    <view class="title i-multi-ellipsis--l2 gray">
+                        <text maxLines="{{2}}" overflow="ellipsis">{{item.Titles[0].Title}}</text>
+                    </view>
+                    <template is="titleLabel" data="{item.TitleLabel}" wx:if="{{item.TitleLabel}}"></template>
+                </view>
+                <view class="circle"></view>
+                <view class="line"></view>
+            </view>
+        </view>
+        <view class="start-end__title-warpper second" wx:if="{{item.Titles.length===2}}">
+            <view class="title-line">
+                <view class="title i-multi-ellipsis--l2 gray">
+                    <text maxLines="{{2}}" overflow="ellipsis">{{item.Titles[1].Title}}</text>
+                </view>
+                <view class="circle end gray"></view>
+            </view>
+        </view>
+        <view class="desc-wrapper">
+            <view class="desc-item i-multi-ellipsis--l3 gray {{item.Descriptions.length-1===descIndex?'last':''}}" wx:for="{{item.Descriptions}}" wx:for-index="descIndex" wx:for-item="descItem" wx:key="Desc">
+                <text maxLines="{{3}}" overflow="ellipsis">{{descItem.Desc}}</text>
+            </view>
+        </view>
+    </view>
+</template>

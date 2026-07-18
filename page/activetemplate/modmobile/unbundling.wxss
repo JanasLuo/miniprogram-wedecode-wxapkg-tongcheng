@@ -1,0 +1,122 @@
+page {
+    background: #fff
+}
+
+.main {
+    margin: auto;
+    padding-bottom: 10rpx;
+    position: relative;
+    width: 560rpx
+}
+
+.title {
+    color: #333;
+    font-size: 44rpx;
+    font-weight: 700;
+    padding: 100rpx 0 40rpx;
+    text-align: center
+}
+
+.title1 {
+    font-size: 36rpx;
+    text-align: left
+}
+
+.subtitle {
+    color: #333;
+    font-size: 30rpx;
+    margin-bottom: 20rpx
+}
+
+.table {
+    border: 1rpx solid #e4e4e4;
+    text-align: center
+}
+
+.table-title {
+    background: #f8f8f8;
+    color: #666;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 70rpx
+}
+
+.table-title wx-view {
+    flex: 1;
+    height: 100%;
+    line-height: 70rpx
+}
+
+.table-title wx-view:nth-child(1) {
+    border-right: 1rpx solid #e4e4e4
+}
+
+.table-dd {
+    color: #333;
+    font-size: 28rpx;
+    height: 70rpx
+}
+
+.table-dd wx-view {
+    border-top: 1rpx solid #e4e4e4;
+    flex: 1;
+    height: 100%;
+    line-height: 70rpx
+}
+
+.dd-l {
+    font-weight: 700
+}
+
+.table-dd wx-view:nth-child(1) {
+    border-right: 1rpx solid #e4e4e4
+}
+
+.subtitle-2 {
+    color: #666;
+    font-size: 30rpx;
+    margin-top: 90rpx
+}
+
+.res,.subtitle-2 {
+    line-height: 48rpx
+}
+
+.res {
+    font-size: 26rpx
+}
+
+.res,.tip {
+    color: #999
+}
+
+.tip {
+    font-size: 24rpx;
+    padding: 30rpx 0 70rpx
+}
+
+.restip wx-text {
+    color: #ff5346
+}
+
+.phone {
+    background: #fff;
+    border: 2rpx solid #06c584;
+    border-radius: 10rpx;
+    color: #06c584;
+    font-size: 36rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    margin: 100rpx auto 280rpx;
+    text-align: center;
+    width: 320rpx
+}
+
+.lianxikefu {
+    bottom: 30rpx;
+    color: #00a0ff;
+    font-size: 15px;
+    position: absolute;
+    text-align: center;
+    width: 560rpx
+}

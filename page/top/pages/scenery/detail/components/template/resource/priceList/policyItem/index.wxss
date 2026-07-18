@@ -1,0 +1,625 @@
+@import "../../../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../../../../page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/tagList/index.wxss";
+
+@import "../../../../../../../../page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/richHotelComment/index.wxss";
+
+.priceFramePanel {
+    display: flex;
+    padding: 0 20rpx 0 24rpx;
+    position: relative
+}
+
+.priceFramePanel .imgBox {
+    border-radius: 12rpx;
+    flex: none;
+    margin: 26rpx 12rpx 20rpx 0;
+    overflow: hidden;
+    position: relative;
+    width: 160rpx
+}
+
+.priceFramePanel .imgBox.defaultImg {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/scenery_hotel_default.png") 50%/cover no-repeat
+}
+
+.hasLine.priceFramePanel::before {
+    border-bottom: 1rpx solid hsla(0,0%,84%,.4);
+    content: "";
+    left: 24rpx;
+    position: absolute;
+    right: 20rpx;
+    top: 0
+}
+
+.priceFrameItem {
+    overflow: hidden;
+    padding: 26rpx 0 20rpx;
+    position: relative;
+    width: 100%
+}
+
+.noBottom.priceFrameItem {
+    padding-bottom: 0
+}
+
+.priceFramePanel .titleinfo {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 14rpx;
+    width: 100%;
+    word-break: break-all
+}
+
+.priceFramePanel .hotelmeal-item {
+    align-items: center;
+    display: flex;
+    margin-bottom: 14rpx
+}
+
+.priceFramePanel .hotelmeal-item .hotelmeal-icon {
+    flex: none;
+    height: 26rpx;
+    width: 26rpx
+}
+
+.priceFramePanel .hotelmeal-item wx-text {
+    color: #4247b3;
+    font-size: 22rpx;
+    margin-left: 9rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.priceFramePanel .leftContent {
+    align-self: flex-start;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden
+}
+
+.priceFramePanel .leftContent .crowd-description {
+    margin-bottom: 18rpx;
+    width: 100%
+}
+
+.priceFramePanel .leftContent .crowd-description wx-view {
+    color: #444;
+    font-size: 22rpx;
+    line-height: 24rpx;
+    overflow: hidden;
+    padding-right: 8rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.priceFramePanel .leftContent .crowd-description wx-image {
+    flex-shrink: 0;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.priceFramePanel .leftContent .lifetime {
+    background: linear-gradient(270deg,#fff,#fff6e6 36%,#fff 94%);
+    border-radius: 4rpx;
+    height: 32rpx;
+    margin-bottom: 18rpx;
+    padding-right: 10rpx;
+    width: fit-content
+}
+
+.priceFramePanel .leftContent .lifetime .icon {
+    height: 24rpx;
+    margin-right: 4rpx;
+    width: 24rpx
+}
+
+.priceFramePanel .leftContent .lifetime .desc {
+    color: #bc7100;
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.priceFramePanel .leftContent .hotelLabels {
+    flex-wrap: wrap
+}
+
+.priceFramePanel .leftContent .hotelLabels .clabel {
+    align-items: center;
+    color: #444;
+    display: flex;
+    flex-shrink: none;
+    font-size: 22rpx;
+    justify-content: flex-start;
+    margin: 0 8rpx 10rpx 0
+}
+
+.priceFramePanel .leftContent .hotelLabels .clabel .clabel-text {
+    max-width: 220rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.priceFramePanel .leftContent .hotelLabels .clabel:not(:last-child)::after {
+    border-right: 1px solid #d8d8d8;
+    content: "";
+    height: 18rpx;
+    width: 9rpx
+}
+
+.priceFramePanel .leftContent .hotelLabels .clabel.blue {
+    color: #4247b3
+}
+
+.priceFramePanel .rightContent {
+    flex-shrink: 0;
+    justify-content: flex-end
+}
+
+.priceFramePanel .rightContent .qg_freeText {
+    color: #ff512e;
+    font-size: 28rpx
+}
+
+.priceFramePanel .rightContent .origin {
+    color: #999;
+    display: flex;
+    font-size: 20rpx;
+    line-height: 1;
+    margin-bottom: 4rpx;
+    text-decoration: line-through
+}
+
+.priceFrameItem .rightContent .price {
+    align-items: baseline;
+    display: flex;
+    margin-top: -6rpx
+}
+
+.priceFrameItem .discount {
+    align-items: center;
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx 4rpx 12rpx 4rpx;
+    bottom: 0;
+    color: #ff421c;
+    display: flex;
+    font-size: 22rpx;
+    height: 32rpx;
+    margin-top: 4rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    right: 0;
+    white-space: nowrap
+}
+
+.priceFrameItem .discount wx-image {
+    height: 14rpx;
+    margin-left: 6rpx;
+    width: 8rpx
+}
+
+.priceFrameItem .price-discount {
+    background: linear-gradient(270deg,#fdeae6,hsla(10,85%,95%,.4));
+    border-radius: 4rpx 4rpx 12rpx 4rpx;
+    color: #ff421c;
+    font-size: 22rpx;
+    height: 32rpx;
+    padding: 0 8rpx;
+    white-space: nowrap
+}
+
+.priceFrameItem .price-discount.absolute {
+    bottom: 0;
+    position: absolute;
+    right: 0
+}
+
+.priceFrameItem .rightContent .price-discount wx-image {
+    height: 14rpx;
+    width: 14rpx
+}
+
+.priceFrameItem .rightContent .price-discount .price-discount-item {
+    display: inline-block
+}
+
+.priceFrameItem .rightContent .price-discount .price-discount-item:not(:first-child)::before {
+    border-right: 1rpx solid #ff512e;
+    content: "";
+    display: inline-flex;
+    height: 18rpx;
+    margin: 0 6rpx;
+    transform: translateY(2rpx);
+    width: 1px
+}
+
+.priceFrameItem .btn-info {
+    align-items: center;
+    background: linear-gradient(271deg,#00c180,#1bc76e 99%);
+    border-radius: 12rpx;
+    display: flex;
+    flex-direction: column;
+    height: 80rpx;
+    justify-content: center;
+    margin-left: 10rpx;
+    width: 80rpx
+}
+
+.priceFrameItem .btn-info .bookbtn {
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 500;
+    padding: 0 10rpx;
+    text-align: center
+}
+
+.priceFrameItem .btn-info .cashTxt {
+    background-color: #fff;
+    border-radius: 0 0 10rpx 10rpx;
+    color: #00b075;
+    font-size: 22rpx;
+    height: 38rpx;
+    width: 76rpx
+}
+
+.priceFrameItem .btn-info .bookbtn.lang {
+    box-sizing: border-box;
+    font-size: 26rpx;
+    line-height: 30rpx;
+    padding: 10rpx
+}
+
+.priceFrameItem .btn-info.disabled {
+    opacity: .3
+}
+
+.priceFrameItem .btn-info .cash {
+    background-color: #fff;
+    border: 1px solid #39b767;
+    border-radius: 0 0 8rpx 8rpx;
+    box-sizing: border-box;
+    color: #39b767;
+    font-size: 22rpx;
+    height: 42rpx;
+    line-height: 42rpx;
+    text-align: center;
+    width: 100%
+}
+
+.priceFrameItem .countdown-row {
+    display: flex;
+    margin-top: 16rpx
+}
+
+.priceFrameItem .countdown-row .atmosphereTitle {
+    max-width: 290rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.priceFrameItem .countdown-row.ys {
+    margin-bottom: 8rpx;
+    margin-top: 0
+}
+
+.priceFrameItem .countdown-row.ys .countdown-item {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.priceFrameItem .countdown-row .countdown-item {
+    align-items: center;
+    background: linear-gradient(94deg,#fff,#ffe8dc 99%);
+    border-radius: 6rpx;
+    color: #ff512e;
+    display: flex;
+    flex: none;
+    font-size: 22rpx;
+    height: 32rpx;
+    padding-right: 10rpx
+}
+
+.priceFrameItem .countdown-row .countdown-item wx-view {
+    max-width: 290rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.priceFrameItem .countdown-row .countdown-item .icon-alarm-clock {
+    height: 24rpx;
+    margin-right: 6rpx;
+    width: 24rpx
+}
+
+.priceFrameItem .countdown-row .countdown-item .title {
+    max-width: 290rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.priceFrameItem .countdown-row.ys .countdown-item .timeBox {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.priceFrameItem .countdown-row .countdown-item-stock {
+    align-items: center;
+    background: linear-gradient(270deg,#ffebe1,rgba(255,235,225,0));
+    border-radius: 4rpx;
+    display: flex;
+    flex: none;
+    height: 36rpx;
+    max-width: 100%;
+    padding-right: 10rpx
+}
+
+.priceFrameItem .countdown-row .countdown-item-stock .icon-stock {
+    flex-shrink: 0;
+    height: 24rpx;
+    margin-right: 8rpx;
+    width: 24rpx
+}
+
+.priceFrameItem .countdown-row .countdown-item-stock .title-stock {
+    color: #ff6b22;
+    font-size: 22rpx
+}
+
+.promotionContent .promotion-content-box {
+    display: flex
+}
+
+.promotionContent .left {
+    overflow: hidden
+}
+
+.promotionContent .right {
+    flex-shrink: 0;
+    margin-left: 10rpx
+}
+
+.promotionContent .special-line {
+    height: 97rpx;
+    position: relative;
+    width: 305rpx
+}
+
+.promotionContent .special-line .special-line-bg {
+    height: 74.5rpx;
+    width: 304rpx
+}
+
+.promotionContent .special-line .special-desc {
+    position: absolute
+}
+
+.promotionContent .special-line .zj {
+    color: #f0330d;
+    font-size: 20rpx;
+    left: 0;
+    line-height: 1;
+    right: 0;
+    text-align: center;
+    top: 0
+}
+
+.promotionContent .special-line .num {
+    color: #f0330d;
+    font-size: 26rpx;
+    left: 0;
+    line-height: 1;
+    right: 0;
+    text-align: center;
+    top: 20rpx
+}
+
+.promotionContent .special-line .num .yuan {
+    font-size: 20rpx;
+    line-height: 28rpx
+}
+
+.promotionContent .special-line .qwdj {
+    bottom: 0;
+    color: #f0330d;
+    font-size: 20rpx;
+    left: 0;
+    line-height: 28rpx;
+    right: 0;
+    text-align: center
+}
+
+.promotionContent .special-line .left {
+    bottom: 0;
+    color: #acacac;
+    font-size: 20rpx;
+    left: 0;
+    line-height: 28rpx;
+    text-decoration: line-through
+}
+
+.promotionContent .special-line .right {
+    bottom: 0;
+    color: #acacac;
+    font-size: 20rpx;
+    line-height: 28rpx;
+    right: 0
+}
+
+.promotionContent .early-stock {
+    background: linear-gradient(270deg,rgba(255,247,245,0) 1%,#fdf2ef 54%,rgba(255,247,245,0));
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 64rpx;
+    justify-content: space-between;
+    padding-top: 8rpx;
+    width: 244rpx
+}
+
+.promotionContent .stock-top {
+    align-items: center;
+    display: flex
+}
+
+.promotionContent .stock-top-sale {
+    color: #666;
+    flex: none;
+    font-size: 24rpx
+}
+
+.promotionContent .stock-top-line {
+    background: #d8d8d8;
+    flex: none;
+    height: 16rpx;
+    margin: 0 8rpx;
+    width: 2rpx
+}
+
+.promotionContent .stock-top-fire {
+    flex: none;
+    height: 22rpx;
+    margin-right: 2rpx;
+    width: 22rpx
+}
+
+.promotionContent .stock-top-num {
+    color: #fc2e13;
+    flex: none;
+    font-size: 24rpx
+}
+
+.promotionContent .stock-progress {
+    background: #f6d7cf;
+    border-radius: 18rpx;
+    height: 16rpx;
+    position: relative;
+    width: 244rpx
+}
+
+.promotionContent .stock-progress .stock-progress-over {
+    background: linear-gradient(90deg,#ff6b22,#ff3434 93%);
+    border-radius: 18rpx;
+    height: 100%;
+    left: 0;
+    position: absolute
+}
+
+.promotionContent .stock-progress .stock-progress-icon {
+    background: url(https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_early_fire_progress.png) 50%/100% no-repeat #ff2b00;
+    border-radius: 50%;
+    height: 26rpx;
+    position: absolute;
+    top: -5.5rpx;
+    width: 26rpx
+}
+
+.promotionContent .price-info {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80rpx;
+    position: relative
+}
+
+.promotionContent .price-info.hasCoupon {
+    justify-content: flex-end
+}
+
+.rightContent .price-info {
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative
+}
+
+.promotionContent .marketing-btn {
+    align-items: center;
+    background: linear-gradient(270deg,#ff5526,#ff8133),linear-gradient(270deg,#ff6140,#ff9a4b);
+    border-radius: 12rpx;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 80rpx;
+    justify-content: center;
+    line-height: 36rpx;
+    margin-left: 10rpx;
+    width: 80rpx
+}
+
+.promotionContent .marketing-btn.disabled {
+    opacity: .3
+}
+
+.promotionContent .qg_freeText {
+    color: #ff512e;
+    font-size: 28rpx;
+    height: 80rpx;
+    line-height: 80rpx
+}
+
+.priceFrameItem .feature-icon {
+    align-items: center;
+    display: flex;
+    height: 24rpx;
+    margin-bottom: 18rpx;
+    position: relative
+}
+
+.priceFrameItem .feature-icon .bg:before {
+    background: linear-gradient(90deg,#fff,#f0f9f4 19%,rgba(243,252,247,0));
+    content: "";
+    display: block;
+    height: 22rpx;
+    left: 0;
+    position: absolute;
+    top: 1rpx;
+    width: 288rpx;
+    z-index: -1
+}
+
+.priceFrameItem .feature-icon .icon {
+    flex: none;
+    height: 24rpx;
+    margin-right: 10rpx;
+    width: 24rpx
+}
+
+.priceFrameItem .feature-icon .big-icon {
+    height: 22rpx;
+    margin-right: 8rpx;
+    width: 44rpx
+}
+
+.priceFrameItem .feature-icon .text {
+    color: #444;
+    font-size: 22rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.city-card-text {
+    height: 20rpx!important;
+    margin-top: 8rpx;
+    width: 60rpx!important
+}

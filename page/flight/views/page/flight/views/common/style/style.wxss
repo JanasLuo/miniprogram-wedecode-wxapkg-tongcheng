@@ -1,0 +1,93 @@
+@import "margin.wxss";
+
+@import "width.wxss";
+
+@import "height.wxss";
+
+@import "bg.wxss";
+
+@import "display.wxss";
+
+@import "flex.wxss";
+
+@import "padding.wxss";
+
+@import "position.wxss";
+
+@import "border.wxss";
+
+@import "border-radius.wxss";
+
+@import "top.wxss";
+
+@import "left.wxss";
+
+@import "bottom.wxss";
+
+@import "right.wxss";
+
+@import "overflow.wxss";
+
+@import "color.wxss";
+
+@import "lh.wxss";
+
+@import "common.wxss";
+
+@import "../stylev2/border.wxss";
+
+@import "../stylev2/border-radius.wxss";
+
+@import "../stylev2/flex.wxss";
+
+@import "../stylev2/font.wxss";
+
+@import "../stylev2/padding.wxss";
+
+@import "../stylev2/margin.wxss";
+
+@import "../stylev2/z-index.wxss";
+
+@import "../stylev2/text.wxss";
+
+@import "../stylev2/transform.wxss";
+
+.ws-nowrap {
+    white-space: nowrap
+}
+
+.vertical-middle {
+    vertical-align: middle
+}
+
+.overflow-hidden {
+    overflow: hidden
+}
+
+.overflow {
+    white-space: nowrap
+}
+
+.of1,.overflow {
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.of1 {
+    -webkit-line-clamp: 1
+}
+
+.of1,.overflow-lc2 {
+    -webkit-box-orient: vertical;
+    display: -webkit-box
+}
+
+.overflow-lc2 {
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.fwb {
+    font-weight: 600
+}

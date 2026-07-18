@@ -1,0 +1,8 @@
+<view class="bottom-line" wx:if="{{HKKuajingchuanshuShowAB&&(transferType==='TT'||trafficType==='T')&&isCrossBorder}}">
+    <hxIcon bindtap="showInfo" class="bottom-line-icon" name="information-line"></hxIcon>
+    <text>点击下一步表示您知悉并同意</text>
+    <text bindtap="showInfo" class="bottom-line-link">《个人信息跨境传输同意函》</text>
+</view>
+<view class="bottom-logo{{transferType!=='TT'&&transferType!=='FF'?' bottom-special':''}} {{transferType=='FF'&&showBottomLogo&&'bottomFFLogo'}}" wx:if="{{transferType!='FF'||transferType=='FF'&&showBottomLogo}}">
+    <image mode="heightFix" src="{{url}}"></image>
+</view>

@@ -1,0 +1,9 @@
+.hot-aura-list {
+    border-radius: 16rpx 16rpx 0rpx 0rpx;
+    height: 68rpx
+}
+
+.hot-aura-list-img {
+    height: 100%;
+    width: 100%
+}

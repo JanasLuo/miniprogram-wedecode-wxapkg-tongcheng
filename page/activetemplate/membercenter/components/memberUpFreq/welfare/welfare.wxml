@@ -1,0 +1,36 @@
+<view bind:tap="clickMultiple" class="multiple" wx:if="{{type==0&&multipleInfo&&welfareList_m.length}}">
+    <view class="box">
+        <view class="title">
+            <view class="line"></view>
+            <text>{{multipleInfo.personalityTag}}</text>
+            <view class="line"></view>
+        </view>
+        <view class="ul n{{welfareList_m.length}}" wx:if="{{welfareList_m}}">
+            <view class="li" wx:for="{{welfareList_m}}" wx:key="*this">
+                <image lazyLoad="{{true}}" src="{{item.icon}}"></image>
+                <view class="omission1">{{item.mainTitle}}</view>
+            </view>
+        </view>
+    </view>
+    <image class="cover" src="http://pic5.40017.cn/i/ori/1JEXdXaVqdW.png"></image>
+    <view class="btn">{{multipleInfo.pendingCount>0?'立即领取':'立即查看'}}<view class="tips" wx:if="{{multipleInfo.pendingCount>0}}">可领{{multipleInfo.pendingCount}}次</view>
+    </view>
+</view>
+<view class="rights" wx:if="{{type==1&&welfareList}}">
+    <view class="title-box">
+        <view class="title">
+            <block wx:if="{{welfareCount>-1}}">升级后可享 <span>{{welfareCount}}项</span> 权益</block>
+            <block wx:else>白金卡专享 惊喜多选一权益</block>
+        </view>
+    </view>
+    <view class="ul">
+        <view bind:tap="clickWelfare" class="li" data-item="{{item}}" wx:for="{{welfareList}}" wx:key="*this">
+            <image lazyLoad="{{true}}" src="{{item.iconUrl}}" style="opacity:{{welfareCount>-1?'1':'0.5'}}"></image>
+            <view class="name omission1">{{item.mainTitle}}</view>
+        </view>
+        <view bind:tap="clickWelfareAll" class="all">
+            <text>全部权益</text>
+            <image src="http://pic5.40017.cn/i/ori/1JJpNlBSQ1O.png"></image>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,27 @@
+.fd-fl-a {
+    background-color: #fff;
+    border-radius: 16rpx;
+    display: flex;
+    font-size: 28rpx;
+    padding: 26rpx 24rpx;
+    width: 100%
+}
+
+.fd-fl-b {
+    color: #333;
+    font-weight: 600;
+    line-height: 40rpx;
+    margin-right: 40rpx
+}
+
+.fd-fl-c {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center
+}
+
+.fd-fl-d {
+    color: #ff6257;
+    font-size: 22rpx
+}

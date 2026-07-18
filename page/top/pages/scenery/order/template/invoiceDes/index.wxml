@@ -1,0 +1,18 @@
+<template name="invoiceDes">
+    <eventTrack trackData="100512">
+        <view class="invoice-des">
+            <view wx:if="{{!fromAgent}}">
+                <text>请您在提交订单前仔细阅读</text>
+                <text bindtap="handleTo" class="blue" data-track="个人信息授权" data-type="authorization" mark:trackId="100513">《个人信息授权声明》</text>
+                <text>{{healthInfo&&healthInfo.noticeContent?'、':'和'}}</text>
+                <text bindtap="handleTo" class="blue" data-track="服务条款" data-type="toService" mark:trackId="100513">《同程旅行景点门票用户服务条款》</text>
+                <block wx:if="{{healthInfo&&healthInfo.noticeContent}}">
+                    <text>和</text>
+                    <text bindtap="openNoticeCon" class="blue" data-track="预订提示" mark:trackId="100513">《预订须知》</text>
+                </block>
+                <text>。</text>
+            </view>
+            <view class="mt16" wx:if="basicInfo.supplierBillRemark">{{basicInfo.supplierBillRemark}}</view>
+        </view>
+    </eventTrack>
+</template>

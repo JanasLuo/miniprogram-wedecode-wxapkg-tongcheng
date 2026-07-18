@@ -1,0 +1,3 @@
+<view bindtap="close" class="activity-pop-wrap" hidden="{{!isShow}}">
+    <view bindanimationend="moveEnd" catchtap="jump" class="content-box {{imgAniClass}}"></view>
+</view>

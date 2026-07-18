@@ -1,0 +1,6 @@
+<view bind:tap="receiveClick" class="sw" style="{{extendStyle}}" wx:if="{{show}}">
+    <view class="l">{{text1}}<text>{{text2}}</text>
+    </view>
+    <view class="r">{{text3}}<sis-icon extendStyle="color:#B2B2B2;font-size:28rpx;margin-left: 16rpx;" name="arrow-right"></sis-icon>
+    </view>
+</view>

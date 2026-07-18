@@ -1,0 +1,19 @@
+.resource-ban {
+    border-radius: 20rpx;
+    height: 120rpx;
+    margin: 40rpx 0 0;
+    overflow: hidden;
+    position: relative;
+    width: 650rpx
+}
+
+.resource-ban wx-image {
+    display: block;
+    height: 120rpx;
+    width: 100%
+}
+
+.resource-ban .wx-swiper-dot,.resource-ban .wx-swiper-dot-active {
+    height: 10rpx!important;
+    width: 10rpx!important
+}

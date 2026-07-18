@@ -1,0 +1,17 @@
+<view class="flex-center-between miles" wx:if="{{loginPromition&&loginPromition.mileageBqInfo}}">
+    <view class="title">
+        <view>{{loginPromition.mileageBqInfo.labelName}}</view>
+    </view>
+    <view catchtap="onCheck" class="align-center info">
+        <text wx:if="{{maxIsChecked}}">已优惠</text>
+        <text wx:else>可优惠</text>
+        <text style="color: rgb(88, 80, 78)">{{loginPromition.mileageBqInfo.valuePrice}}元</text>
+        <hxIcon class="miles-check" name="uncheck" wx:if="{{!maxIsChecked}}"></hxIcon>
+        <hxIcon class="miles-check checked" name="checked" wx:else></hxIcon>
+    </view>
+</view>
+<popMask id="popMask">
+    <view class="mask-container">
+        <rich-text nodes="{{remark}}"></rich-text>
+    </view>
+</popMask>

@@ -1,0 +1,18 @@
+<sis-actionsheet bind:close="closeActionSheet" compatiblePosition="fixed" iconType="slot" show="{{show&&canShow}}" transitionStyle="background:{{contentBg}};border-top-left-radius: 32rpx;border-top-right-radius: 32rpx;" zIndex="{{zIndex}}">
+    <view class="assist-container {{isSuccess?'success':''}} {{canHelp&&roleFlag===2&&helpPopFlag===1&&taskStatus!==3?'help':''}} {{containerBg?'redPack':''}} {{helpSuccess?'helpSuccess':''}}" style="{{containerBg}}background-size:100% 100%">
+        <view bind:tap="closeActionSheet" class="assist-close"></view>
+        <view class="assist-content">
+            <block wx:if="{{!isSuccess}}">
+                <view class="assist-price">¥<text class="assist-price-num">{{price}}</text>
+                </view>
+                <text class="assist-price-st">{{packetTitle}}</text>
+                <text class="assist-price-tag">可叠加</text>
+            </block>
+        </view>
+        <text class="assist-mt" wx:if="{{mainTitle}}">{{mainTitle}}</text>
+        <text class="assist-st" wx:if="{{subTitle}}">{{subTitle}}</text>
+    </view>
+    <view class="assist-footer">
+        <view bind:tap="handleClick" class="assist-btn {{isSuccess?'success':''}}">{{btnText}}</view>
+    </view>
+</sis-actionsheet>

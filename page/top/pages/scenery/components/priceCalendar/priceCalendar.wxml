@@ -1,0 +1,51 @@
+<view class="price-calendar-content" style="padding-top:{{calendarDes&&calendarDes.bookingBtnTxt&&(hasPrecast||hasStandBy)||hasDayDiff?8:0}}rpx">
+    <eventTrack trackData="{{fromType==='citypass'?[]:[ fromType==='calendarTicket'?[100415,100417]:[100167,100170],{hasPrecast:hasPrecast,selectedDate:selectedDate,sceneProps:sceneProps,isMain:isMain,hasStandBy:hasStandBy,hasLowestPrice:hasLowestPrice,hasUncertainSale:hasUncertainSale,hasUncertainRemind:hasUncertainRemind} ]}}">
+        <scroll-view class="price-calendar-scroll" enableFlex="{{true}}" enhanced="{{true}}" scrollLeft="{{scrollLeft}}" scrollWithAnimation="{{true}}" scrollX="{{true}}" showScrollbar="{{false}}" style="padding-right:{{priceList.length>5?128:0}}rpx">
+            <view bindtap="handleDateItemClick" class="price-calendar-item {{item.buildDate===selectedDate?'price-calender-selected':''}} {{item.disabled?'disabled':''}}" data-item="{{item}}" style="{{dateTopBgColor?'background-color:'+dateTopBgColor:''}}" wx:for="{{showPriceList}}" wx:key="index">
+                <view class="price-clalendar-item-content" style="height: 100rpx" wx:if="{{item.disabled&&item.showEndDate}}">
+                    <view class="price-calender-date font-tc-currency">{{item.showDate}}</view>
+                    <view class="price-calender-date" style="margin: -10rpx 0">~</view>
+                    <view class="price-calender-date font-tc-currency">{{item.showEndDate}}</view>
+                    <view class="price-calender-date-tips" style="padding-top: 9rpx;font-size: 26rpx;line-height: 26rpx" wx:if="{{item.disabledDesc}}">{{item.disabledDesc}}</view>
+                </view>
+                <view class="price-clalendar-item-content" style="height:{{(item.price||item.price===0)&&(item.priceStockDescShow||item.lowestPriceMark===1)&&!item.disabledDesc?112:!(item.price||item.price===0||item.disabledDesc)&&!(item.priceStockDescShow||item.lowestPriceMark===1)?66:96}}rpx" wx:else>
+                    <view class="price-calender-date">{{item.weekend}}</view>
+                    <view class="price-calender-date font-tc-currency" style="padding-top: 3rpx">{{item.showDate}}</view>
+                    <view class="price-calender-uncertain" wx:if="{{item.uncertainTravelDay===1001}}">待开售</view>
+                    <view class="price-calender-price font-tc-currency {{utils.renderNumClass(item.price,isMultiAttr&&!isSelectedAll)}}" wx:elif="{{!item.disabled&&(item.price||item.price===0)}}">
+                        <text style="font-weight: normal" wx:if="{{utils.isString(item.price)}}">{{item.price}}</text>
+                        <block wx:else>
+                            <view class="price-calender-price-pre">￥</view>
+                            <view>{{item.price}}</view>
+                            <view class="price-calender-price-after" wx:if="{{isMultiAttr&&!isSelectedAll}}">起</view>
+                        </block>
+                    </view>
+                    <view class="price-calender-date-tips" wx:if="{{!item.disabled&&item.priceStockDescShow}}">即将售罄</view>
+                    <view class="price-calender-date-tips" wx:elif="{{item.disabled&&item.disabledDesc}}">{{item.disabledDesc}}</view>
+                    <view class="price-calender-date-tips" wx:elif="{{!item.disabled&&item.lowestPriceMark===1}}">低价</view>
+                </view>
+                <view class="price-calendar-precast-icon" wx:if="{{(item.precastType==1||item.uncertainTravelDay===1002)&&calendarDes&&calendarDes.bookingBtnTxt}}">{{calendarDes.bookingBtnTxt}}</view>
+                <view class="price-calendar-precast-icon" wx:elif="{{item.allStandByDay==1&&calendarDes&&calendarDes.standByBtnTxt}}">{{calendarDes.standByBtnTxt}}</view>
+                <view class="price-calendar-precast-icon" wx:elif="{{index===0&&item.dayDiff}}">
+                    <eventTrack trackData="{{[ 100413,{days:item.dayDiff} ]}}">{{item.dayDiff}}天后</eventTrack>
+                </view>
+            </view>
+        </scroll-view>
+    </eventTrack>
+    <view class="more-date" wx:if="{{priceList.length>5}}">
+        <view style="height: 25rpx;background-color:{{moreDateTopBgColor||'#fff'}}"></view>
+        <view bindtap="handleMoreDateClick" class="more-date-content" data-track="{{({sceneProps:sceneProps,isMain:isMain})}}" mark:trackId="{{fromType==='calendarTicket'?100418:fromType==='citypass'?100990:100169}}">
+            <view class="more-date-text">更多日期</view>
+            <image class="more-date-icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2023/neworder/arrow_jiantou_new.png"></image>
+            <view class="more-date-low" wx:if="{{showMoreLowestPrice||showMoreLowestPrice===0}}">
+                <view class="more-date-low-content">
+                    <text wx:if="{{utils.overLength(showMoreLowestPrice,5)}}">优惠日历</text>
+                    <text wx:else>低至<text class="more-date-low-currency" wx:if="{{!utils.isString(showMoreLowestPrice)}}">￥</text>{{showMoreLowestPrice}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <newCalendarPop bind:closeCalendarPop="closeCalendarPop" bind:setCalendarSelectDate="setCalendarSelectDate" bookDays="{{popShowPriceList}}" calendarDes="{{calendarDes}}" countryId="{{countryId}}" dateSelected="{{selectedDate}}" fromType="{{fromType}}" holidayDesc="{{holidayDesc}}" isMain="{{isMain}}" sceneProps="{{sceneProps}}" type="{{1}}" wx:if="{{showCalendarPop}}"></newCalendarPop>
+</view>
+
+<wxs module="utils" src="../../../../page/top/pages/scenery/components/priceCalendar/index.wxs"/>

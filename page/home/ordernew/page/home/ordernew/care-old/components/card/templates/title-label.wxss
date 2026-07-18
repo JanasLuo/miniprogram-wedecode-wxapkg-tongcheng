@@ -1,0 +1,21 @@
+.elder-title-label {
+    align-items: center;
+    background: #edeef1;
+    border-radius: 6rpx;
+    color: #67789b;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 34rpx;
+    height: 52rpx;
+    justify-content: center;
+    line-height: 34rpx;
+    margin-left: 6rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 120rpx
+}
+
+.startend {
+    position: relative;
+    top: calc(-24rpx - 6rpx)
+}

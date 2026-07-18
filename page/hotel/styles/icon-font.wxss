@@ -1,0 +1,20 @@
+@font-face {
+    font-family: iconfont6;
+    src: url("https://m.elongstatic.com/hotel/h5/wechat-xcx/20180913zhllx/iconfont/iconfont6.ttf?t=20181010") format("truetype"),url("https://m.elongstatic.com/hotel/h5/wechat-xcx/20180913zhllx/iconfont/iconfont6.woff?t=20181010") format("woff")
+}
+
+@font-face {
+    font-family:iconfont4;src:url("https://m.elongstatic.com/hotel/h5/wechat-xcx/20200924/iconfont2/iconfont.ttf?v=20200925") format("truetype"),url("https://m.elongstatic.com/hotel/h5/wechat-xcx/20200924/iconfont2/iconfont.woff?v=20200925") format("woff")
+}
+
+@font-face {
+    font-family:iconfont3;src:url("https://m.elongstatic.com/hotel/h5/wechat-xcx/20260623/iconfont/iconfont3.ttf?v=1.0.1") format("truetype"),url("https://m.elongstatic.com/hotel/h5/wechat-xcx/20260623/iconfont/iconfont3.woff?v=1.0.1") format("woff")
+}
+
+@font-face {
+    font-display:swap;font-family:TongChengCurrency;src:url("https://m.elongstatic.com/hotel/h5/wechat-xcx/font/TongChengCurrency-Bold.ttf")
+}
+
+@font-face {
+    font-display:swap;font-family:TongChengCurrency-Medium;src:url("https://m.elongstatic.com/hotel/h5/wechat-xcx/font/TongChengCurrency-medium.ttf")
+}

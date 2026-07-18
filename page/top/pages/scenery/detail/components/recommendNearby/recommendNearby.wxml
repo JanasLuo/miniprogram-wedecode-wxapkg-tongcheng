@@ -1,0 +1,54 @@
+<import src="./page/top/pages/scenery/detail/components/template/resource/topBar/index.wxml"></import>
+<view class="recommendNearbyContainer" wx:if="{{tabList.length}}">
+    <view class="headerBox flex-baseline-start">
+        <text class="headerTitle">周边超值订</text>
+        <view bindtap="openRedPacketPop" class="couponTip flex-baseline-start" wx:if="{{showCouponTip&&couponNum}}">
+            <eventTrack trackData="100208">
+                <text>订票后订酒店</text>
+                <text class="font-tc-currency-bold fs-34">6</text>
+                <text class="fs-26">折</text>
+                <text>起，最高立减</text>
+                <text class="font-tc-currency-bold fs-34 lh-34">{{couponNum}}</text>
+                <text class="fs-26 lh-26">元</text>
+                <mpImage myClass="tipsIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/recommednearby/info_icon-2.png"></mpImage>
+            </eventTrack>
+        </view>
+    </view>
+    <view class="stickyBox" style="position: sticky; top: calc({{statusBarHeight+titleBarHeight}}px + {{hotelCrossAbResult==='B'||hotelCrossAbResult==='C'?'76rpx':'34px'}}); z-index: 2" wx:if="{{tabList.length>1}}">
+        <view bindtap="switchTab" class="switchTab {{selectedTab===tab.type?'selected':'default'}}" data-index="{{index}}" data-track="{{({tabName:tab.title})}}" data-type="{{tab.type}}" mark:trackId="100211" wx:for="{{tabList}}" wx:for-item="tab" wx:key="index">
+            <eventTrack trackData="{{[ [100210],{tabName:tab.title} ]}}">{{tab.title}}</eventTrack>
+        </view>
+    </view>
+    <animationTab activeIndex="{{nearByActiveTabIndex}}" currentNearByHeight="{{currentNearByHeight}}">
+        <view id="recommendNearHotHotel" wx:if="{{hotHotelList.length}}">
+            <view class="listBox" wx:for="{{hotHotelList}}" wx:for-item="hotel" wx:key="index">
+                <eventTrack trackData="{{[ [100212],{tabName:'人气酒店',index:index,name:hotel.name} ]}}">
+                    <hotHotel hotel="{{hotel}}" index="{{index}}"></hotHotel>
+                </eventTrack>
+            </view>
+            <eventTrack trackData="{{[ [100215],{tabName:'人气酒店'} ]}}" wx:if="{{hotHotelList.length>=6}}">
+                <template is="showMore" data></template>
+            </eventTrack>
+        </view>
+        <view id="recommendNearHotelPacket" wx:if="{{hotelPackageList.length}}">
+            <view class="listBox" wx:for="{{hotelPackageList}}" wx:for-item="package" wx:key="index">
+                <eventTrack trackData="{{[ [100212],{tabName:'酒店套餐',index:index,name:package.name} ]}}">
+                    <hotelPackage hotel="{{package}}" index="{{index}}"></hotelPackage>
+                </eventTrack>
+            </view>
+            <eventTrack trackData="{{[ [100215],{tabName:'酒店套餐'} ]}}" wx:if="{{hotelPackageList.length>=6}}">
+                <template is="showMore" data></template>
+            </eventTrack>
+        </view>
+        <view id="recommendNearScenery" wx:if="{{sceneryResourceList.length}}">
+            <view class="listBox px-0 pb-0" wx:for="{{sceneryResourceList}}" wx:for-item="scenery" wx:key="index">
+                <eventTrack trackData="{{[ [100212],{tabName:'周边景点',index:index,name:scenery.resourceName} ]}}">
+                    <card isRecommendNearby productRecommends="{{productRecommends}}" recommendNearbyCardIndex="{{index}}" scenery="{{scenery}}"></card>
+                </eventTrack>
+            </view>
+            <eventTrack trackData="{{[ [100215],{tabName:'周边景点'} ]}}" wx:if="{{sceneryResourceList.length>=6}}">
+                <template is="showMore" data></template>
+            </eventTrack>
+        </view>
+    </animationTab>
+</view>

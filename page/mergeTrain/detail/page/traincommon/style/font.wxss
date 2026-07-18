@@ -1,0 +1,9 @@
+@font-face {
+    font-family: tc_num;
+    font-weight: 600;
+    src: url("https://file.40017.cn/wisdomtravel/hxmix/TongChengCurrency-Bold.ttf") format("truetype")
+}
+
+@font-face {
+    font-family:tc_num;font-weight:500;src:url("https://file.40017.cn/wisdomtravel/hxmix/TongChengCurrency-medium.ttf") format("truetype")
+}

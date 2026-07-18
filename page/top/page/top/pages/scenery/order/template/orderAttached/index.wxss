@@ -1,0 +1,220 @@
+#order_attached.divider-top {
+    border-top: 1rpx solid #f0f0f0
+}
+
+#order_attached .contact-box {
+    align-items: center;
+    background: linear-gradient(90deg,#f7f8fb,#f7f8fb,#fff);
+    border-radius: 6rpx;
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    height: 40rpx;
+    margin-left: 30rpx;
+    margin-top: 30rpx;
+    padding-left: 10rpx;
+    width: 86rpx
+}
+
+#order_attached .content {
+    border: 2rpx solid #fff;
+    border-radius: 0 0 16rpx 16rpx;
+    border-top: none;
+    box-sizing: border-box;
+    padding-bottom: 10rpx;
+    padding-left: 30rpx;
+    padding-right: 30rpx
+}
+
+#order_attached .content.bg-fdeae6 {
+    background: linear-gradient(180deg,#ffedef,#fef4f5),#fce5e1
+}
+
+#order_attached .content.bg-fff {
+    background-color: #fff
+}
+
+#order_attached .contact-item {
+    display: flex;
+    padding-bottom: 30rpx;
+    padding-top: 30rpx;
+    position: relative;
+    text-align: left
+}
+
+#order_attached .contact-item:last-of-type {
+    border: 0
+}
+
+#order_attached .contact-title {
+    color: #111;
+    display: flex;
+    font-size: 28rpx;
+    width: 164rpx
+}
+
+#order_attached .contact-title wx-text {
+    height: 28rpx;
+    line-height: 28rpx;
+    position: relative;
+    top: 8rpx
+}
+
+#order_attached .contact-input-wrapper {
+    display: flex;
+    flex: 1;
+    position: relative
+}
+
+#order_attached .phone-code {
+    align-items: baseline;
+    color: #111;
+    display: flex;
+    font-size: 28rpx;
+    transform: translateY(2rpx)
+}
+
+#order_attached .arrow-icon {
+    height: 18rpx;
+    margin-right: 28rpx;
+    position: relative;
+    top: -1rpx;
+    width: 18rpx
+}
+
+#order_attached .input-mes-box {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font-size: 28rpx
+}
+
+#order_attached .explainIcon {
+    height: 20rpx;
+    margin-right: 8rpx;
+    width: 20rpx
+}
+
+#order_attached .error-text {
+    align-items: center;
+    color: #ff6b22;
+    display: flex;
+    font-size: 24rpx
+}
+
+#order_attached .tip-box {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    position: relative
+}
+
+#order_attached .tip-text {
+    color: #3d3d3d;
+    font-size: 24rpx;
+    margin-right: 20rpx
+}
+
+#order_attached .close-icon {
+    height: 28rpx;
+    margin-left: auto;
+    width: 28rpx
+}
+
+#order_attached .address-book-icon {
+    height: 36rpx;
+    margin-left: 30rpx;
+    position: relative;
+    top: 5rpx;
+    width: 36rpx
+}
+
+#order_attached .additional-info {
+    align-items: center;
+    display: flex;
+    padding-bottom: 30rpx;
+    padding-top: 30rpx
+}
+
+#order_attached .additional-info-title {
+    box-sizing: border-box;
+    color: #111;
+    font-size: 28rpx;
+    padding-right: 42rpx;
+    width: 164rpx
+}
+
+#order_attached .additional-info-content {
+    flex: 1
+}
+
+#order_attached .info-complete {
+    color: #111;
+    font-size: 28rpx
+}
+
+#order_attached .modify-info {
+    color: #00b075;
+    font-size: 28rpx;
+    margin-left: auto
+}
+
+#order_attached .bg-fff {
+    background: #fff
+}
+
+#order_attached .input-placeholder {
+    color: #999;
+    font-size: 28rpx
+}
+
+#order_attached .additional-info-item {
+    align-items: center;
+    display: flex;
+    font-size: 28rpx;
+    justify-content: space-between
+}
+
+#order_attached .newTips {
+    align-items: center;
+    background: hsla(0,0%,7%,.7);
+    border-radius: 12rpx;
+    color: #fff!important;
+    display: flex;
+    height: fit-content;
+    height: 62rpx;
+    padding-left: 18rpx;
+    padding-right: 20rpx;
+    position: absolute;
+    top: 50rpx;
+    width: 100%
+}
+
+.newTips .tip-black-arrow {
+    height: 14rpx!important;
+    left: 26rpx;
+    position: absolute;
+    top: -14rpx;
+    width: 30rpx!important
+}
+
+#order_attached .newTips .tip-text {
+    color: #fff;
+    font-size: 24rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+#order_attached .newTips wx-image {
+    flex: none;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.attach-input {
+    color: #111
+}

@@ -1,0 +1,59 @@
+<dialog class="confirm-info" contentStyle="width:100%;max-height:100%;padding: 0 40rpx;" show="{{show}}" title="请确认乘机人信息" titleStyle="padding: 0 32rpx 32rpx;" zIndex="{{25000}}">
+    <view class="note-wrap">
+        <text class="light" wx:if="{{isPassportHasIO}}">您的护照证件号码中含有字母I或O，可能和数字1或0混淆，</text>
+        <block wx:else>
+            <text class="light">姓名顺序、拼写错误、证件号错误</text>将影响登机，</block>
+        <text>请您仔细核对，确保信息与乘机人证件一致</text>
+    </view>
+    <view class="detail">
+        <view class="item" wx:if="{{passenger.linkerName&&(passenger.showTransferPinyin||passenger.isChineseNameRequired)}}">
+            <view class="label">姓名</view>
+            <view class="txt">{{passenger.linkerName}}</view>
+        </view>
+        <view class="item" wx:if="{{passenger.englishXin}}">
+            <view class="label">
+                <text>姓（拼音）</text>
+                <text class="small">Surname</text>
+            </view>
+            <view class="txt">{{passenger.englishXin}}</view>
+        </view>
+        <view class="item" style="{{isEnglishMingHasSpace?'align-items: baseline;':''}}" wx:if="{{passenger.englishMing}}">
+            <view class="label">
+                <text>名（拼音）</text>
+                <text class="small">Given name</text>
+            </view>
+            <view class="txt">
+                <view>{{passenger.englishMing}}</view>
+                <view class="error" wx:if="{{isEnglishMingHasSpace}}">存在空格，请确保与证件一致</view>
+            </view>
+        </view>
+        <view class="item" wx:if="{{helper.isPreOrderState(passenger,source)}}">
+            <view class="label">乘机证件</view>
+            <view class="txt pre-order">先下单，起飞前补证件</view>
+        </view>
+        <block wx:elif="{{passenger.currentListNos&&passenger.currentListNos.length}}">
+            <view class="item" data-item="{{item}}" wx:for="{{passenger.currentListNos}}" wx:key="certType">
+                <view class="label" wx:if="{{item.certName}}">{{item.certName}}</view>
+                <view class="txt" wx:if="{{item.certNo}}">{{item.certNo}}</view>
+            </view>
+        </block>
+        <view class="item" wx:if="{{passenger.sex==='1'&&passenger.sex==='0'}}">
+            <view class="label">性别</view>
+            <view class="txt">{{passenger.sex==='1'?'男':passenger.sex==='0'?'女':''}}</view>
+        </view>
+        <view class="item" wx:if="{{passenger.nationality&&passenger.nationalCode}}">
+            <view class="label">国籍</view>
+            <view class="txt">{{passenger.nationality}}</view>
+        </view>
+        <view class="item" wx:if="{{passenger.birthday}}">
+            <view class="label">出生日期</view>
+            <view class="txt">{{helper.dateToChinese(passenger.birthday)}}</view>
+        </view>
+    </view>
+    <view class="footer" slot="footer">
+        <view bindtap="modify" class="btn cancel">修改</view>
+        <view bindtap="save" class="btn confirm">确认</view>
+    </view>
+</dialog>
+
+<wxs module="helper" src="../../../../page/flightcommon/async/pages/passenger/scripts/helper.wxs"/>

@@ -1,0 +1,58 @@
+.ad-swipe-wrap {
+    margin-bottom: 8px;
+    position: relative
+}
+
+.ad-swipe-wrap::after {
+    background: rgba(34,34,34,.4);
+    border-radius: 3px;
+    color: #fff;
+    content: "广告";
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    height: 17px;
+    left: 8px;
+    line-height: 17px;
+    position: absolute;
+    text-align: center;
+    top: 6px;
+    width: 30px
+}
+
+.ad-swipe {
+    height: 440rpx;
+    width: 100%
+}
+
+.ad-img {
+    border-radius: 6px;
+    height: 100%;
+    width: 100%
+}
+
+.custom-indicator {
+    bottom: 8px;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.custom-indicator .dot {
+    background: #fff;
+    border-radius: 3px;
+    height: 3px;
+    opacity: .8;
+    width: 8px
+}
+
+.custom-indicator .dot~.dot {
+    margin-left: 3px
+}
+
+.custom-indicator .dot.active {
+    opacity: 1;
+    width: 12px
+}

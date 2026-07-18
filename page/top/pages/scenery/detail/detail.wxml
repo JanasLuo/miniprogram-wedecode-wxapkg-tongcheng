@@ -1,0 +1,115 @@
+<import src="./page/top/pages/scenery/detail/template/newOneDayTravelNotice.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newSceneryCommonPop.wxml"></import>
+<import src="./bottomBar.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newask.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newcalendar.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newcard.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newcomment.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newplayGuide.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newpriceExplain.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newtab.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/newticketTensionTip.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/peopleIntroPop/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/priceExplanationPop/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/priceIntro/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/sceneryInfo_new.wxml"></import>
+<import src="./cardModule_B.wxml"></import>
+<import src="./trafficRecommand.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/topImg.wxml"></import>
+<import src="./page/top/pages/scenery/detail/template/trafficRecommand.wxml"></import>
+<networkError navBarHeight="{{titleBarHeight}}" requestStatus="{{requestStatus}}" statusBarHeight="{{statusBarHeight}}" wx:if="{{requestStatus!==ApiRequestStatus.DEFAULT}}"></networkError>
+<view class="new_detail detail_B" wx:else>
+    <navbar background="{{hotelCrossAbResult==='B'||hotelCrossAbResult==='C'?'linear-gradient(180deg, #ffffff 0%, #fafafa 100%)':'#fff'}}" bind:navigateBack="handleGoBack" bind:navigateHome="goHome" color="{{'#333'}}" customBack="{{true}}" customHome="{{true}}" isDarkBtn="{{true}}" path="page/top/pages/scenery/detail/detail" style="position: fixed;top:0;left:0;right:0;width:100%;z-index:2000;opacity: {{showTitleNav?1:0}};transition: opacity 0.1s linear;pointer-events: {{showTitleNav?'auto':'none'}}" title="{{newSceneryInfo&&newSceneryInfo.sceneryName||'景区详情'}}" wx:if="{{!fromAgent}}"></navbar>
+    <view class="agent-header" style="position: fixed;top:0;left:0;right:0;width:100%;z-index:2000;opacity: {{showTitleNav?1:0}};height: {{statusBarHeight+titleBarHeight}}px;transition: opacity 0.1s linear;pointer-events: {{showTitleNav?'auto':'none'}}" wx:else>
+        <view class="agent-title ellipsis">{{newSceneryInfo&&newSceneryInfo.sceneryName||'景区详情'}}</view>
+    </view>
+    <view class="scroll-view">
+        <scroll-view scrollY binddragend="handlePageScrollEnd" bindscroll="isNewScroll" bounces="{{false}}" enablePassive="{{true}}" enhanced="{{true}}" id="detail_scroll" scrollIntoView="{{toLocation}}" scrollTop="{{scrollTop}}" style="height: 100%; scroll-behavior: auto">
+            <block wx:if="{{isNetwork&&isRequest&&trackConfigLoaded}}">
+                <view class="NavBarBack" style="top:{{statusBarHeight}}px;height:{{titleBarHeight}}px;opacity: {{headIconOpacity}}" wx:if="{{statusBarHeight!=0}}">
+                    <mpImage bindtap="goHome" myClass="homeBtn" src="/image/Home.white.svg" wx:if="{{firstPage}}"></mpImage>
+                    <eventTrack trackData="100003" wx:else>
+                        <mpImage bindtap="handleGoBack" mark:trackId="100004" myClass="backBtn" src="/image/Back.white.svg"></mpImage>
+                    </eventTrack>
+                </view>
+                <template is="newdetailTab" data="{{statusBarHeight:statusBarHeight,tabIndex:tabIndex,sceneryIntroList:sceneryIntroList,showTitleNav:showTitleNav,titleBarHeight:titleBarHeight,recommendTabLength:recommendTabLength,allProductListSideBar:allProductListSideBar,tabItemList:tabItemList,renderPriceList:renderPriceList,hotelCrossAbResult:hotelCrossAbResult}}"></template>
+                <template is="detailTopImg" data="{{fromAgent:fromAgent,topImgList:topImgList,topImgTabList:topImgTabList,currentTab:currentTab,currentIndex:currentIndex,tabTranslateX:tabTranslateX,isUserClick:isUserClick,statusBarHeight:statusBarHeight,menuWidth:menuWidth,isMuted:isMuted,headIconOpacity:headIconOpacity,favouriteId:favouriteId,titleBarHeight:titleBarHeight,imgLastIndex:imgLastIndex,newSceneryInfo:newSceneryInfo,hasComment:hasComment,hasRendered:hasRendered,headCommentInfo:headCommentInfo,topImgHeight:topImgHeight,swiperIndex:swiperIndex,showHotelMap:showHotelMap,hotelMapLoaded:hotelMapLoaded,rpx2px:rpx2px,mapHotelList:mapHotelList,newHotelMemberInfo:newHotelMemberInfo}}" wx:if="{{trackConfigLoaded}}"></template>
+                <template is="detailSceneryInfoNew" data="{{fromAgent:fromAgent,newSceneryInfo:newSceneryInfo,fromtype:fromtype,sceneryInfoLoading:sceneryInfoLoading,btmBarController:btmBarController,showNewSceneryCommonPop:showNewSceneryCommonPop,newSceneryPopContentObj:newSceneryPopContentObj,tabIndex:tabIndex,cardInfoList:cardInfoList,showCardListPopFn:showCardListPopFn,couponBtnText:couponBtnText,filterHeight:filterHeight,showPriceListSkeleton:showPriceListSkeleton,countryId:countryId,trafficRecommend:trafficRecommend,detailRightInfo:detailRightInfo,unionId:unionId,pageVisible:pageVisible,cityCardVisible:cityCardVisible,sceneryId:sceneryId,noticeBottomBtnVisible:noticeBottomBtnVisible,tagIconMap:tagIconMap,hotHotelIconState:hotHotelIconState,hotelHeadTagExpose:hotelHeadTagExpose,hotelCouponRightsInfo:hotelCouponRightsInfo,hotelCrossCouponType:hotelCrossCouponType,hotelCrossAbResult:hotelCrossAbResult,hasTopBar:hasTopBar,commonNoticeData:commonNoticeData,showCommonNoticePop:showCommonNoticePop,showHotelMap:showHotelMap,hotelMapLoaded:hotelMapLoaded,hasResourceCityCardTag:hasResourceCityCardTag}}"></template>
+                <view class="newmaring-top-box">
+                    <view class="newmaring-top-box-background">
+                        <view class="banner-tips" wx:if="{{newSceneryInfo.bannerTips}}">
+                            <image bindtap="clickBannerTips" class="banner-tips-img" src="{{newSceneryInfo.bannerTips.img}}"></image>
+                        </view>
+                    </view>
+                    <view class="Ticket-box-background" wx:if="{{renderPriceList.length<=0&&newSceneryInfo.PreferentialPolicy}}">
+                        <view class="Ticket-box">
+                            <text class="Ticket-title">门票信息</text>
+                            <text class="Ticket-content">{{newSceneryInfo.PreferentialPolicy}}</text>
+                        </view>
+                    </view>
+                    <template is="resource" data="{{hotHotelData:hotHotelData,renderPriceList:renderPriceList,collapseBtnList:collapseBtnList,hasSideBar:hasSideBar,btmBarController:btmBarController,filterInfo:filterInfo,bookDayInfo:bookDayInfo,beginDay:beginDay,endDay:endDay,filterCrowdIds:filterCrowdIds,filterLabelIds:filterLabelIds,filterBenefitIds:filterBenefitIds,outerPriceListInfo:outerPriceListInfo,statusBarHeight:statusBarHeight,titleBarHeight:titleBarHeight,rpx2px:rpx2px,selectedSideBarIndex:selectedSideBarIndex,sideBarScrollHeight:sideBarScrollHeight,showTitleNav:showTitleNav,detailPriceStyle:detailPriceStyle,scrollTop:scrollTop,toLocation:toLocation,filterHeight:filterHeight,serverTimeMS:serverTimeMS,newSceneryInfo:newSceneryInfo,showPriceListSkeleton:showPriceListSkeleton,filterScrollLeft:filterScrollLeft,unionId:unionId,openId:openId,traceToken:traceToken,newSysDate:newSysDate,alleTaskObj:alleTaskObj,refid:refid,from:from,sceneryId:sceneryId,dateSelected:dateSelected,isSelectNotFilterDay:isSelectNotFilterDay,tabIndex:tabIndex,activeTabIndex:activeTabIndex,subTitleStickyState:subTitleStickyState,bookInfoDelay:bookInfoDelay,isSupportWebp:isSupportWebp,ifNoThemeSummary:ifNoThemeSummary,sideBarHotelSubPop:sideBarHotelSubPop,benefitsAbRes:benefitsAbRes,couponFacePopData:couponFacePopData,unpricedSubscribeList:unpricedSubscribeList,hotelCouponRightsInfo:hotelCouponRightsInfo,hotelCrossCouponType:hotelCrossCouponType,hotelCrossAbResult:hotelCrossAbResult,hasTopBar:hasTopBar,isTopBarSticky:isTopBarSticky,mapHotelList:mapHotelList,showHotelFilterTips:showHotelFilterTips,hotelFilterTips:hotelFilterTips,newHotelMemberInfo:newHotelMemberInfo,showInitDateScenePop:showInitDateScenePop,showDateSceneData:showDateSceneData,fromAgent:fromAgent}}"></template>
+                    <template is="newSceneryIntro" data="{{fromAgent:fromAgent,playGuideList:playGuideList,sceneryIntoObj:sceneryIntoObj,sceneryIntroList:sceneryIntroList}}"></template>
+                    <template is="newdetaiPlayGuide" data="{{playGuideList:playGuideList,sceneryIntoObj:sceneryIntoObj,sceneryIntroList:sceneryIntroList,sceneryInfo:sceneryInfo}}" wx:if="{{!fromAgent}}"></template>
+                    <view id="Comment" wx:if="{{!fromAgent}}">
+                        <template is="detailComment" data="{{newSceneryInfo:newSceneryInfo,allCommentInfo:allCommentInfo,commentList:commentList,showCollapse:showCollapse,collapse:collapse,isIOS:isIOS,showSummaryToggle:showSummaryToggle,summaryExpanded:summaryExpanded}}" wx:if="{{!newSceneryInfo.gzhHideDP}}"></template>
+                        <template is="newdetailAsk" data="{{askList:askList,askCount:askCount,commentsCount:commentsCount}}"></template>
+                    </view>
+                    <recommendNearby bind:setRecommendInfo="setRecommendInfo" bind:showhotelCouponTip="showhotelCouponTip" couponNum="{{couponNum}}" from="{{from}}" hotelCrossAbResult="{{hotelCrossAbResult}}" id="Recommend" memberId="{{memberId}}" openId="{{openId}}" refId="{{refid}}" sceneryId="{{sceneryId}}" sceneryInfo="{{newSceneryInfo}}" sceneryName="{{newSceneryInfo.sceneryName}}" statusBarHeight="{{statusBarHeight}}" titleBarHeight="{{titleBarHeight}}" unionId="{{unionId}}" wx:if="{{!fromAgent&&newSceneryInfo.sceneryName&&!newSceneryInfo.gzhHideJDFJ}}"></recommendNearby>
+                    <template is="bottomBar" data="{{fromAgent:fromAgent,btmBarController:btmBarController,tabIndex:tabIndex,fromtype:fromtype,hotelTrackParam:[100109,100110],sceneryTrackParam:[100111,100112],unionId:unionId,cityId:newSceneryInfo.cityId||'',pageVisible:pageVisible,cityCardVisible:cityCardVisible,sceneryId:sceneryId,hotelJumpInfo:hotelJumpInfo}}" wx:if="{{btmBarController.show&&allPriceListLoaded&&renderPriceList&&renderPriceList.length}}"></template>
+                    <template is="newpriceExplain" data="{{priceExplain:priceExplain,showMorePriceExplain:showMorePriceExplain}}"></template>
+                    <view class="newbottom-img-box">
+                        <image class="bottom-img" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/miniprogram/detail/newzx.png?v=1"></image>
+                    </view>
+                </view>
+            </block>
+            <view class="no-data" wx:elif="{{!isNetwork}}">
+                <text>网络不通</text>
+            </view>
+            <view class="no-data" wx:elif="{{!isRequest}}">
+                <text>主接口请求失败</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view bindtap="toBlindbox" class="blindbox" wx:if="{{adInfo}}">
+        <mpImage src="{{adInfo.ImageUrl}}"></mpImage>
+    </view>
+    <couponDetailPop benefitsAbRes="{{benefitsAbRes}}" bind:checkCouponDetail="checkCouponDetail" bind:close="closeCardPopAndReload" cardExpandStateList="{{cardExpandStateList}}" cardInfoList="{{cardInfoList}}" detailRightInfo="{{detailRightInfo}}" hasResourceCityCardTag="{{hasResourceCityCardTag}}" mileage="{{mileage}}" selectBatch="{{selectBatch}}" visible="{{isShowCardList}}" wx:if="{{isShowCardList}}"></couponDetailPop>
+    <detainmentPop bind:closedetainmentPopupTrack="closedetainmentPopupTrack" bind:openInterceptPop="openInterceptPop" cityId="{{newSceneryInfo.cityId||''}}" id="detainmentPopComponent" locationInfo="{{locationInfo}}" openId="{{openId}}" pageType="{{4}}" sid="{{sceneryId}}" unionId="{{unionId}}" wx:if="{{!fromAgent}}"></detainmentPop>
+    <popup-pageContainer bind:close="interceptOpenDetainment" hideContent="{{true}}" visible="{{detainmentSwipeBack}}" wx:if="{{!fromAgent}}"></popup-pageContainer>
+    <redsInfo bind:clickBtn="clickBtn" bind:closeRedsInfo="closeRedsInfo" bind:openBookinfo="openBookinfo" bookingNotesReds="{{bookingNotesReds}}" couponDetailDes="{{couponDetailDes}}" couponInfoList="{{couponInfoList}}" redsBatchno="{{redsBatchno}}" showOrder="{{showOrder}}" showRedsInfo="{{showRedsInfo}}" wx:if="{{showRedsInfo}}"></redsInfo>
+    <dateScenePop bind:afterleave="afterleave" bind:closeSceneInofPop="closeSceneInofPop" bind:finishTaskFront="finishTaskFront" bind:openBookinfo="openBookinfo" bind:openCashBackPop="openCashBackPop" bind:showBenefits="showBenefits" bind:showDaytripDiscountPop="showDaytripDiscountPop" bind:showDaytripInfoPop="showDaytripInfoPop" bind:showMountSelectDate="showSelectDate" bind:showPeopleIntroPop="showPeopleIntroPop" bind:showRules="showRules" data="{{bottomTipMultipleConfig}}" fromAgent="{{fromAgent}}" id="dateScenePop" sceneInfoPopVisible="{{sceneInfoPopVisible}}" sceneTicketsData="{{sceneTicketsData}}" sceneryName="{{newSceneryInfo.sceneryName}}" selectDate="{{selectDate}}" wx:if="{{sceneInfoPopVisible||delay}}"></dateScenePop>
+    <dateScenePopUnion bind:afterLeave="unionSceneAfterLeave" bind:closeScenePopUnion="closeScenePopUnion" bind:openBookinfo="openBookinfo" bind:showPeopleIntroPop="showPeopleIntroPop" bind:showPriceExplain="showPriceExplain" id="dateScenePopUnion" unionScenePopVisible="{{unionScenePopVisible}}" unionSceneTicketsData="{{unionSceneTicketsData}}" wx:if="{{unionScenePopVisible||unionSceneDelay}}"></dateScenePopUnion>
+    <unionTicketDateScenePop bind:afterleave="unionAfterleave" bind:closeUnionSceneInofPop="closeUnionSceneInofPop" bind:openBookinfo="openBookinfo" bind:showMountSelectDate="showSelectDate" bind:showPeopleIntroPop="showPeopleIntroPop" countryId="{{countryId}}" id="unionSenePop" isMountList="{{isMountList}}" refId="{{refid}}" unionId="{{unionId}}" unionTicketData="{{unionTicketData}}" unionTicketPopVisible="{{unionTicketPopVisible}}" wx:if="{{unionTicketPopVisible||unionDelay}}"></unionTicketDateScenePop>
+    <headerCoupon bind:anchoring="selectHotHotelBar" couponFacePopData="{{couponFacePopData}}" newCouponMode="{{hotelCrossAbResult==='B'||hotelCrossAbResult==='C'}}" wx:if="{{couponFacePopData&&couponFacePopData.couponAnimationType===1}}"></headerCoupon>
+    <hotelCashBackPop bind:closeHotelCashBackPop="closeHotelCashBackPop" bind:openSceneInfoPop="openSceneInfoPop" cashBackData="{{hotelCashBackData}}" fromType="{{fromType}}" handleBook="{{cashbackBookFn}}" sceneryId="{{sceneryId}}" sceneryName="{{sceneryName}}" showBotton="{{showBotton}}" showHotelCashBackPop="{{showHotelCashBackPop}}" unionId="{{unionId}}" wx:if="{{showHotelCashBackPop}}"></hotelCashBackPop>
+    <bookingNotes alleTaskObj="{{alleTaskObj}}" backCardData="{{backCardData}}" bind:afterleave="bookInfoAfterleave" bind:closeBookinfo="closeBookinfo" bind:finishTaskFront="finishTaskFront" bind:handleBook="handleBookInfoBook" bind:isShowHelpPricePopFn="isShowHelpPricePopFn" bind:openRedsInfo="openRedsInfo" bind:openScenceinfo="openScenceinfo" bind:showBenefits="showBenefits" bookingNotes="{{bookingNotes}}" couponDetailDes="{{couponDetailDes}}" from="{{from}}" isHhr="{{isHhr}}" isMountList="{{isMountList}}" refid="{{refid}}" sceneryId="{{sceneryId}}" showBookingNotes="{{showBookingNotes}}" spm="{{spm}}" style="{{hideBookingNotes?'opacity: 0;':'opacity: 1;'}} {{'transition: opacity 200ms linear;'}}" traceToken="{{traceToken}}" wx:if="{{showBookingNotes||bookInfoDelay}}"></bookingNotes>
+    <bookInfoLp bind:closeBookinfo="closeBookinfo" bookingNotesLp="{{bookingNotesLp}}" isMountList="{{isMountList}}" showBookingNotesLp="{{showBookingNotesLp}}" style="{{hideBookingNotesLp?'opacity: 0;':'opacity: 1;'}} {{'transition: opacity 200ms linear;'}}" wx:if="{{showBookingNotesLp&&bookingNotesLp}}"></bookInfoLp>
+    <template is="OneDayTravelNotice" data="{{isshowOneDayTravelNotice:isshowOneDayTravelNotice,isCoupons:isCoupons,onedayLineInfos:onedayLineInfos,itemtravelInfo:itemtravelInfo}}" wx:if="{{isCoupons=='-201'&&itemtravelInfo&&isshowOneDayTravelNotice}}"></template>
+    <template is="newdetailcalendary" data="{{dates:dates,selectDate:selectDate,showCalendary:showCalendary,toCalendayLocation:toCalendayLocation,mountCalendarDate:mountCalendarDate,isMountCalendar:isMountCalendar,selectMountDate:selectMountDate,monthCount:monthCount,calendarDes:calendarDes,calendarType:calendarType,countryId:countryId}}" wx:if="{{showCalendary}}"></template>
+    <template is="hotelCouponTip" data="{{couponNum:couponNum,coupondesc:coupondesc,couponProjectName:couponProjectName,ishotelCoupon:ishotelCoupon,unionId:unionId}}" wx:if="{{ishotelCoupon}}"></template>
+    <welfarePopup isEarlyBook="{{isEarlyBook}}" sceneryInfo="{{newSceneryInfo}}"></welfarePopup>
+    <alleTask alleTaskObj="{{alleTaskObj}}" bind:finishTaskFrontFn="finishTaskFront" wx:if="{{alleTaskObj&&alleTaskObj.taskRadius}}"></alleTask>
+    <earlyOrderPopup bind:openEarlyPopup="openEarlyPopup" earlyBookDes="{{earlyBookDes}}" visiableEarlyPopup="{{visiableEarlyPopup}}"></earlyOrderPopup>
+    <template is="discountInfoPop" data="{{benefitsPolicyitem:benefitsPolicyitem,priceIntroExpand:priceIntroExpand,discountInfoVisible:discountInfoVisible,activityInfo:activityInfo,showPriceLabel:showPriceLabel}}" wx:if="{{discountInfoVisible}}"></template>
+    <template is="hotsRankPop" data="{{topHots:newSceneryInfo.rankContentResourceInfo,showHotsRankPop:showHotsRankPop,newSceneryInfo:newSceneryInfo}}" wx:if="{{showHotsRankPop&&newSceneryInfo&&newSceneryInfo.rankContentResourceInfo&&newSceneryInfo.rankContentResourceInfo.itemList&&newSceneryInfo.rankContentResourceInfo.itemList.length>0&&newSceneryInfo.rankContentResourceInfo.status==1}}"></template>
+    <template is="peopleIntroPop" data="{{peopleIntroVisible:peopleIntroVisible,peopleIntroData:peopleIntroData,peopleIntroTitle:peopleIntroTitle,peopleIntroTrackConsumers:peopleIntroTrackConsumers}}" wx:if="{{peopleIntroVisible}}"></template>
+    <template is="freeTicketPop" data="{{freeTicketVisible:freeTicketVisible,freeTicketData:freeTicketData}}" wx:if="{{freeTicketVisible}}"></template>
+    <template is="couponandtipsPop" data="{{couponandtipsVisible:couponandtipsVisible,couponandtipsData:couponandtipsData}}" wx:if="{{couponandtipsVisible}}"></template>
+    <choiceListPopup bind:select="hotelSortFilterSelect" id="hotel-sort-filter-list-popup"></choiceListPopup>
+    <multiMenuSelectPop bind:closePop="closePopRegionsFilterFn" bind:selectedItem="regionsSelectedFn" list="{{hotHotelData&&hotHotelData.filterInfo&&hotHotelData.filterInfo.regions}}" selectFilter="{{hotHotelData&&hotHotelData.selectFilter&&hotHotelData.selectFilter.regions&&hotHotelData.selectFilter.regions[0]}}" wx:if="{{showHotelRegionsFilterPop}}"></multiMenuSelectPop>
+    <couponFacePop bind:close="closeSeaechCouponPop" couponData="{{couponFacePopData}}" show="{{showCouponFacePop}}" wx:if="{{showCouponFacePop}}"></couponFacePop>
+    <template is="priceExplanationPop" data="{{categorylist:categorylist,discountList:discountList,totalDiscount:totalDiscount,focusAmount:focusAmount,showPriceExplanation:showPriceExplanation}}" wx:if="showPriceExplanation"></template>
+    <template is="newSceneryCommonPop" data="{{newSceneryInfo:newSceneryInfo,showNewSceneryCommonPop:showNewSceneryCommonPop,newSceneryPopContentObj:newSceneryPopContentObj,tabIndex:tabIndex,btmBarController:btmBarController,fromtype:fromtype,unionId:unionId,pageVisible:pageVisible,cityCardVisible:cityCardVisible,sceneryId:sceneryId,noticeBottomBtnVisible:noticeBottomBtnVisible}}" wx:if="{{showNewSceneryCommonPop}}"></template>
+    <commonNoticePop bind:closeCommonNoticePop="closeCommonNoticePop" commonNoticeData="{{commonNoticeData}}" fromType="detail" showBtn="{{btmBarController.show}}" showCommonNoticePop="{{showCommonNoticePop}}" titleIndex="{{showCommonNoticePopIndex}}" wx:if="{{showCommonNoticePop&&commonNoticeData}}">
+        <template is="bottomBar" data="{{fromAgent:fromAgent,btmBarController:btmBarController,fromtype:fromtype,isRelative:true,isPopName:'showCommonNoticePop',hotelTrackParam:[100029,100030],sceneryTrackParam:[100031,100032],unionId:unionId,cityId:newSceneryInfo.cityId||'',pageVisible:pageVisible,cityCardVisible:cityCardVisible,sceneryId:sceneryId,noticeBottomBtnVisible:true}}" wx:if="{{btmBarController.show}}"></template>
+        <view class="bottomPlaceholder" wx:else></view>
+    </commonNoticePop>
+    <priceStarFilterPop bind:closePop="handleHotelPriceFilter" bind:toView="priceStarFilterSelect" filterInfo="{{hotHotelData.filterInfo.priceStars}}" highPrice="{{hotHotelData.highPrice}}" id="priceStarFilterPop" lowPrice="{{hotHotelData.lowPrice}}" selectedStar="{{hotHotelData.selectFilter&&hotHotelData.selectFilter.priceStars}}" wx:if="{{priceStarFilterPopVisible&&hotHotelData.filterInfo&&hotHotelData.filterInfo.priceStars}}"></priceStarFilterPop>
+    <newCalendarPop bind:closeCalendarPop="closeCalendarPop" bind:setCalendarSelectDate="setCalendarSelectDate" bookDays="{{bookDays}}" countryId="{{countryId}}" dateSelected="{{dateSelected}}" holidayDesc="{{holidayDesc}}" id="CalendarPopup" showCalendarPop="{{showCalendarPop}}" type="{{newCalendarType}}" wx:if="{{showCalendarPop}}"></newCalendarPop>
+    <newCalendarPop bind:closeCalendarPop="closeHotelCalendarPop" bind:setCalendarSelectDate="hotelSetCalendarSelectDate" bookDays="{{bookDays}}" countryId="{{countryId}}" dateBeginEndSelected="{{dateBeginEndSelected}}" holidayDesc="{{holidayDesc}}" id="HotelCalendarPopup" multipleMax="{{multipleMax}}" showCalendarPop="{{showCalendarPop}}" type="{{newCalendarType}}" wx:if="{{showHotelCalendarPop}}"></newCalendarPop>
+    <bookInfoPlayPop bind:closeBookInfoPlayPop="closeBookInfoPlayPop" packageCode="{{showDayTripPackageCode}}" productCode="{{showDayTripProductCode}}" productName="{{showDayTripProductName}}" showSupplierInfo="{{showDayTripSupplier}}" unionId="{{unionId}}" wx:if="{{showBookInfoPlayPop}}"></bookInfoPlayPop>
+    <packageDiscountInfoPop bind:close="closePackageDiscountPop" packageDiscountPopData="{{packageDiscountPopData}}" unionId="{{unionId}}" wx:if="{{showPackageDiscountPop}}"></packageDiscountInfoPop>
+    <sceneryHotelDiscountPop bind:close="visibleSceneryHotelDiscountPop" data="{{sceneryHotelDiscountPopData}}" visible="{{showSceneryHotelDiscountPop}}"></sceneryHotelDiscountPop>
+</view>
+<view bindanimationend="_renderedHandle" class="_render-checker"></view>
+<author id="__PrivacyAuthorization"></author>

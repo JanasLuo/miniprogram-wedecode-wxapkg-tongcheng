@@ -1,0 +1,22 @@
+<template name="milePopup">
+    <sis-popup catch:close="closeMilePopup" compatiblePosition="fixed" overlay="true" position="center" show="{{showMilePopup}}" transitionStyle="background-color: rgba(0,0,0,0)" zIndex="{{popupzIndex}}">
+        <view class="ad-mile-popup">
+            <view class="ad-mile-popup-content">
+                <view class="ad-mile-popup-title">
+                    <image mode="heightFix" src="{{adItems[0].title}}" style="height: 72rpx"></image>
+                </view>
+                <view class="ad-mile-popup-subtitle">{{adItems[0].desc}}</view>
+                <view class="ad-mile-popup-info">
+                    <view class="ad-mile-popup-tag">下单可享</view>
+                    <view class="ad-mile-popup-price">
+                        <view class="ad-mile-popup-yen">¥</view>{{adItems[0].value}}</view>
+                    <view class="ad-mile-popup-name">{{adItems[0].name}}</view>
+                </view>
+                <view catch:tap="onAction" class="ad-mile-popup-button" data-actions="{{adItems[0]._actions}}" data-index="0">{{adItems[0].button}}</view>
+            </view>
+            <view catch:tap="closeMilePopup" class="ad-mile-popup-close">
+                <view class="ad-mile-popup-close-cross"></view>
+            </view>
+        </view>
+    </sis-popup>
+</template>

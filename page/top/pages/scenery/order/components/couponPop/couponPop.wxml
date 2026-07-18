@@ -1,0 +1,32 @@
+<popupBase closeIcon bind:close="onClose" minHeight="50vh" title="优惠券" visible="{{showCouponPop}}">
+    <scroll-view enhanced scrollY showScrollbar="{{false}}" style="max-height: calc(80vh - 108rpx - 100rpx)">
+        <eventTrack trackData="{{[ 100472,{couponList:couponList,notUsedCouponList:notUsedCouponList} ]}}">
+            <CouponItem bind:onCheckCoupon="onCheckCoupon" coupon="{{item}}" popVisible="{{showCouponPop}}" usedType="{{true}}" wx:for="{{couponList}}" wx:key="index"></CouponItem>
+            <view bind:tap="showNotUsedCoupon" class="flex-center-between" data-track="{{({type:'查看不可用优惠',couponList:couponList,notUsedCouponList:notUsedCouponList})}}" mark:trackId="{{100473}}" style="margin-left: 50rpx; margin-right: 50rpx; padding-top: 6rpx; margin-bottom: 26rpx; ; box-sizing: border-box;" wx:if="{{notUsedCouponList.length}}">
+                <text style="color: #999; font-size: 28rpx; line-height: 1">{{couponList.length?'已隐藏本单不可用':'本单不可用'}}</text>
+                <image src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_coupon_hide_arrow.png" style="height: 10rpx; width: 18rpx; transform: rotate({{!isHideNotUse?'180deg':0}})" wx:if="{{couponList.length}}"></image>
+            </view>
+            <block wx:if="{{!isHideNotUse}}">
+                <CouponItem coupon="{{item}}" popVisible="{{showCouponPop}}" usedType="{{false}}" wx:for="{{notUsedCouponList}}" wx:key="index"></CouponItem>
+            </block>
+        </eventTrack>
+        <view class="safe-padding-bottom"></view>
+    </scroll-view>
+    <block wx:if="{{couponList.length}}">
+        <view style="height: 100rpx"></view>
+        <view style="border-top: 1rpx solid #E4E4E4; padding-inline: 24rpx; box-sizing: border-box; position: fixed; left: 0; right: 0; bottom: 0; background-color: #fff">
+            <view style="height: 100rpx; display: flex; align-items: flex-end">
+                <view class="flex-none flex-center-between" style="width: 100%; height: 80rpx">
+                    <view style="color: #FF512E; font-size: 28rpx; line-height: 34rpx; font-weight: 500">
+                        <block wx:if="{{reduceAmount}}">
+                            <text>{{maxReduceSelect?'已享最大优惠':'已享优惠'}}</text>
+                            <text class="font-tc-currency" style="margin-left: 3rpx; font-size: 34rpx">¥{{reduceAmount}}</text>
+                        </block>
+                    </view>
+                    <view bind:tap="onClose" class="flex-center" data-type="back" style="background: linear-gradient(89deg, #FF8935 -1%, #FA5D10 96%); height: 80rpx; width: 250rpx; color: #fff; font-size: 30rpx; border-radius: 90rpx; font-weight: 500">返回预订</view>
+                </view>
+            </view>
+            <view class="safe-padding-bottom"></view>
+        </view>
+    </block>
+</popupBase>

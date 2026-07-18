@@ -1,0 +1,40 @@
+<template name="titleInfo">
+    <view class="title-info" id="schedule_picker" wx:if="{{titleName}}">
+        <view>
+            <text class="title-name">{{titleName}}</text>
+            <view bindtap="openUncertainTravelDayPopup" class="title-tips red" wx:if="{{basicInfo.uncertainTravelDay===1002&&precastDescInfo.bookingBtnTxt}}">
+                <text>{{precastDescInfo.bookingBtnTxt}}</text>
+                <eventTrack trackData="{{[ 100399,{standbyType:'未出价预约抢'} ]}}">
+                    <mpImage myClass="title-question" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_question_red.png"></mpImage>
+                </eventTrack>
+            </view>
+            <view bindtap="openEarlyPopup" class="title-tips red" data-des="{{precastDescInfo.bookingGrabbingTxt}}" data-title="{{precastDescInfo.bookingBtnTxt}}" wx:elif="{{basicInfo.precastTravelDay===1&&precastDescInfo.bookingBtnTxt}}">
+                <text>{{precastDescInfo.bookingBtnTxt}}</text>
+                <eventTrack trackData="{{[ 100399,{standbyType:precastDescInfo.bookingBtnTxt} ]}}">
+                    <mpImage myClass="title-question" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_question_red.png"></mpImage>
+                </eventTrack>
+            </view>
+            <view bindtap="openEarlyPopup" class="title-tips" data-des="{{basicInfo.postPayInfo.needShowInfo.des}}" data-title="先订后付" mark:trackId="100406" wx:elif="{{basicInfo.isEarlyBook}}">
+                <text>先订后付</text>
+                <eventTrack trackData="100405">
+                    <mpImage myClass="title-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_array_right_solid_green.png"></mpImage>
+                </eventTrack>
+            </view>
+            <view bindtap="openStandByPopup" class="title-tips red" wx:elif="{{basicInfo.standByTicket===1&&precastDescInfo.standByBtnTxt}}">
+                <text>{{precastDescInfo.standByBtnTxt}}</text>
+                <eventTrack trackData="{{[ 100399,{standbyType:precastDescInfo.standByBtnTxt} ]}}">
+                    <mpImage myClass="title-question" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_question_red.png"></mpImage>
+                </eventTrack>
+            </view>
+        </view>
+        <view class="hotel-list" wx:if="{{resourceHotelIncludes.length}}">
+            <view class="hotel-item" wx:for="{{resourceHotelIncludes}}" wx:key="index">
+                <image src="{{item.icon}}"></image>
+                <text>{{item.itemDes}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="title-info" wx:else>
+        <view class="skeleton-60"></view>
+    </view>
+</template>

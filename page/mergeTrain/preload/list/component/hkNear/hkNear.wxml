@@ -1,0 +1,12 @@
+<popMask id="hk-near-pop">
+    <view class="hk-near">
+        <view class="bg-img"></view>
+        <view class="title">
+            <view class="title-1">该车次已暂停网售,推荐<text class="light">临近可预订</text>车次</view>
+            <view class="title-2" hidden="{{!leftTime}}">还剩{{leftTime}}可以预订</view>
+        </view>
+        <view capture-catch:tap="preventDefault" class="content">
+            <list-item class="list-item-comp" hasGetHxPlan="{{hasGetHxPlan}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" isStuFromIndex="{{isStuFromIndex}}" isWorkTime="{{isWorkTime}}" lastSelectedTrain="{{lastSelectedTrain}}" listInfo="{{listInfo}}" listName="normalList" nearTime="{{nearTime}}" needToDetail="{{needToDetail}}" queryDate="{{queryDate}}" serverTime="{{serverTime}}" studentTicketType="{{studentTicketType}}" train="{{train}}" urlOptions="{{urlOptions}}"></list-item>
+        </view>
+    </view>
+</popMask>

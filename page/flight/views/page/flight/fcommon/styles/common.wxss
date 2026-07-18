@@ -1,0 +1,279 @@
+.flight-pop-header {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 700;
+    line-height: 100rpx;
+    margin: 0 30rpx;
+    position: relative;
+    text-align: center
+}
+
+.flight-pop-back {
+    font-size: 30rpx;
+    left: 0;
+    position: absolute;
+    transform: rotate(180deg)
+}
+
+.muti-arrow,.single-arrow {
+    margin: 0 14rpx;
+    position: relative;
+    width: 74rpx
+}
+
+.single-arrow {
+    background: #dcdcdc;
+    height: 2rpx
+}
+
+.muti-arrow::after,.single-arrow::after {
+    border-bottom: 6rpx solid #dcdcdc;
+    border-right: 12rpx solid transparent;
+    content: "";
+    height: 0;
+    position: absolute;
+    right: -2rpx;
+    top: -6rpx;
+    width: 0
+}
+
+.single-arrow::after {
+    right: -4rpx;
+    top: -4rpx
+}
+
+.muti-arrow {
+    border-bottom: 2rpx solid #dcdcdc;
+    border-top: 2rpx solid #dcdcdc;
+    height: 8rpx
+}
+
+.muti-arrow::before {
+    border-left: 12rpx solid transparent;
+    border-top: 6rpx solid #dcdcdc;
+    bottom: -6rpx;
+    content: "";
+    height: 0;
+    left: -2rpx;
+    position: absolute;
+    width: 0
+}
+
+.box-select {
+    background: url("https://file.40017.cn/assets/miniApp/common/icon/arrow-select.png") no-repeat 100% 100%;
+    background-size: cover;
+    bottom: -2rpx;
+    height: 24rpx;
+    position: absolute;
+    right: -1rpx;
+    width: 24rpx
+}
+
+.box-border {
+    position: relative
+}
+
+.box-border::after {
+    border: 2rpx solid #ccc;
+    border-radius: 16rpx;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+@keyframes focusAni {
+    0% {
+        background: rgba(25,197,128,0)
+    }
+
+    25% {
+        background: rgba(25,197,128,.1)
+    }
+
+    50% {
+        background: rgba(25,197,128,0)
+    }
+
+    75% {
+        background: rgba(25,197,128,.1)
+    }
+
+    100% {
+        background: rgba(25,197,128,0)
+    }
+}
+
+.ac-wrap {
+    background: url("https://file.40017.cn/assets/miniApp/book1/red-coupon.png") no-repeat;
+    background-size: cover;
+    margin-top: 16rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.ac-wrap .ac-ed {
+    background: url("https://file.40017.cn/assets/miniApp/book1/card-ed.png?v=1") no-repeat 0 0;
+    background-size: contain;
+    height: 78rpx;
+    left: 50%;
+    margin-left: 124rpx;
+    position: absolute;
+    top: -15rpx;
+    width: 104rpx;
+    z-index: 11
+}
+
+.ac-wrap .ac-price {
+    font-size: 50rpx;
+    padding-left: 58rpx;
+    width: 215rpx
+}
+
+.ac-wrap .ac-desc {
+    flex: 1.5
+}
+
+.ac-desc .ac-tip {
+    font-weight: 500;
+    margin-top: 10rpx
+}
+
+.ac-btn {
+    flex: 1;
+    padding-right: 20rpx;
+    text-align: right
+}
+
+.ac-btip {
+    color: #a5682b;
+    padding-bottom: 6rpx;
+    text-align: right
+}
+
+.ac-btip .ac-yen {
+    color: #562b00
+}
+
+.ac-update {
+    background: linear-gradient(90deg,#fdcb2b,#fdb72b);
+    box-shadow: 0 5px 20px 0 #fddb93
+}
+
+.ac-use {
+    background: linear-gradient(270deg,#3dbaa2,#19c580);
+    box-shadow: 0 3px 6px 0 rgba(25,197,128,.3);
+    color: #fff
+}
+
+.ac-btn .ac-v {
+    border-radius: 25rpx;
+    display: inline-block;
+    font-weight: 700;
+    height: 50rpx;
+    line-height: 50rpx;
+    position: relative;
+    text-align: center;
+    width: 140rpx;
+    z-index: 12
+}
+
+.air-card {
+    justify-content: space-between;
+    padding: 50rpx 20rpx
+}
+
+.air-card .air-lrwrap {
+    background: url("https://file.40017.cn/assets/miniApp/book1/card-up.png") no-repeat 0 0;
+    background-size: 266rpx 318rpx;
+    height: 318rpx;
+    text-align: center;
+    width: 266rpx
+}
+
+.air-card .air-l {
+    background-size: 216rpx 252rpx;
+    height: 252rpx;
+    width: 216rpx
+}
+
+.air-card .air-m {
+    background: url("https://file.40017.cn/assets/miniApp/book1/card-arrow.png") no-repeat 0 0;
+    background-size: 56rpx 53rpx;
+    height: 53rpx;
+    width: 56rpx
+}
+
+.air-card .air-logo {
+    background: url("https://file.40017.cn/assets/miniApp/book1/card-icon.png") no-repeat 0 0;
+    background-size: 34rpx 18rpx;
+    display: inline-block;
+    height: 18rpx;
+    margin-top: 20rpx;
+    width: 34rpx
+}
+
+.air-card .air-price {
+    font-size: 54rpx;
+    font-weight: 500;
+    padding-top: 3rpx
+}
+
+.air-card .air-price .air-yen {
+    font-size: 34rpx
+}
+
+.air-card .air-title {
+    font-size: 23rpx;
+    overflow: hidden;
+    padding: 30rpx 20rpx 0;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.air-card .air-r .air-price {
+    font-size: 72rpx
+}
+
+.air-card .air-r .air-price .air-yen {
+    font-size: 45rpx
+}
+
+.air-card .air-r .air-title {
+    font-size: 30rpx;
+    padding-top: 50rpx
+}
+
+.air-card .air-r .air-fromLogo {
+    display: inline-block;
+    height: 65rpx;
+    width: 65rpx
+}
+
+.air-card .air-r .air-fromLogo .air-logoSpan {
+    display: inline-block;
+    height: 40rpx;
+    margin-top: 13rpx;
+    width: 40rpx
+}
+
+.air-wrap .air-btn {
+    padding: 0 80rpx;
+    text-align: center
+}
+
+.air-btn .air-b {
+    background: linear-gradient(90deg,#fdcb2b,#fdb72b);
+    border-radius: 55rpx;
+    box-shadow: 0 5rpx 20rpx 0 #fddb93;
+    color: #fff;
+    font-size: 40rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin-top: 12rpx
+}

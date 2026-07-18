@@ -1,0 +1,55 @@
+<view class="coupon-container">
+    <view class="coupon-title">
+        <text class="title-text">专享福利</text>
+        <view class="space"></view>
+        <view bindtap="notAirCheckBtnClick" class="top-action-btn" wx:if="{{couponListRsp&&!couponListRsp.airCheck}}">
+            <image class="btn-icon" src="https://pic5.40017.cn/i/ori/1IW2WnQGmBy.png"></image>
+            <text class="btn-text">需易安检预约成功后可领取</text>
+        </view>
+        <view bindtap="allReceiveBtnClick" class="top-action-btn" wx:elif="{{showAllReceiveBtn}}">
+            <text class="btn-text">一键领取</text>
+        </view>
+    </view>
+    <view class="single-mode" wx:if="{{displayMode==='single'}}">
+        <view class="single-item">
+            <view class="coupon-content">
+                <view class="coupon-left-wrap">
+                    <view class="prize-info">
+                        <text class="prize-symbol">¥</text>
+                        <text class="prize-amount">{{coupons[0].reduceCost}}</text>
+                    </view>
+                </view>
+                <view class="coupon-info">
+                    <text class="coupon-name">{{coupons[0].projectName}}</text>
+                    <text class="coupon-desc">{{coupons[0].useRule}}</text>
+                </view>
+            </view>
+            <image class="coupon-round-img" src="https://pic5.40017.cn/i/ori/1IW0MtYctby.png"></image>
+            <view bindtap="onCouponClick" class="btn-action" data-index="{{0}}">
+                <text class="btn-text">{{coupons[0].buttonTitle}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="multiple-mode" wx:if="{{displayMode==='double'||displayMode==='multiple'}}">
+        <scroll-view class="scroll-container" enableFlex="true" scrollX="{{displayMode==='multiple'}}">
+            <view class="coupon-list">
+                <view bindtap="onCouponClick" class="coupon-item {{displayMode==='double'?'coupon-item-double':'coupon-item-multiple'}}" data-index="{{index}}" wx:for="{{coupons}}" wx:key="index">
+                    <view class="coupon-item-price-wrap">
+                        <view class="coupon-item-prize-info">
+                            <text class="coupon-item-prize-symbol">¥</text>
+                            <text class="coupon-item-prize-amount">{{item.reduceCost}}</text>
+                        </view>
+                    </view>
+                    <view class="coupon-item-info-wrap">
+                        <text class="coupon-item-name">{{item.projectName}}</text>
+                        <text class="coupon-item-desc">{{item.useRule}}</text>
+                    </view>
+                    <view class="coupon-item-divider"></view>
+                    <view class="coupon-item-action-btn">
+                        <text class="coupon-item-action-btn-text">{{item.buttonTitle}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+</view>

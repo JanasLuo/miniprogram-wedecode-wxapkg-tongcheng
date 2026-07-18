@@ -1,0 +1,1460 @@
+@import "../page/traincommon/style/common.wxss";
+
+@import "../page/mergeTrain/preload/list/caringModel.wxss";
+
+.test_triangle_border {
+    left: 112rpx;
+    position: absolute;
+    top: 0;
+    white-space: nowrap
+}
+
+.test_triangle_border_large {
+    left: 124rpx
+}
+
+.test_triangle_border .popup {
+    align-items: center;
+    background: #ff7864;
+    border: 1rpx solid #ff7864;
+    border-radius: 6rpx 6rpx 6rpx 0;
+    color: #fff;
+    display: flex;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 28rpx;
+    justify-content: center;
+    margin-top: 24rpx;
+    max-width: 140rpx;
+    min-width: 74rpx;
+    padding: 0 6rpx
+}
+
+.test_triangle_border .popup::after {
+    border-color: #ff7864 transparent transparent;
+    border-style: solid;
+    border-width: 10rpx 10rpx 0 0;
+    bottom: -4rpx;
+    content: "";
+    height: 0rpx;
+    left: 0rpx;
+    position: absolute;
+    width: 0rpx
+}
+
+page {
+    background: #f1f4f9!important
+}
+
+.train-list {
+    background: #f1f4f9;
+    padding-bottom: 408rpx
+}
+
+.page-train-list {
+    background: #edf0f5;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+    position: relative
+}
+
+.st-top-tips {
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    height: 140rpx;
+    margin: 16rpx;
+    padding: 30rpx 24rpx
+}
+
+.sttt-icon {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-student.png);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    flex-shrink: 0;
+    height: 80rpx;
+    width: 80rpx
+}
+
+.sttt-tips {
+    flex: 1;
+    margin: 0 0 0 24rpx
+}
+
+.tips-main {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 30rpx
+}
+
+.tips-sub {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-top: 16rpx
+}
+
+.sttt-tips.summer .tips-main {
+    align-items: center;
+    display: flex;
+    font-size: 28rpx
+}
+
+.sttt-btn {
+    align-items: center;
+    background: #06c584;
+    border-radius: 21rpx;
+    color: #fff;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 36rpx;
+    justify-content: center;
+    line-height: 36rpx;
+    width: 100rpx
+}
+
+.sttt-btn wx-image {
+    display: block;
+    height: 20rpx;
+    margin-right: -5rpx;
+    width: 20rpx
+}
+
+.stu-window {
+    background-color: rgba(0,0,0,.7);
+    height: 100%;
+    left: 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999
+}
+
+.stu-window .img-view {
+    border-radius: 20rpx;
+    display: block;
+    margin: 160rpx auto 0;
+    width: 600rpx
+}
+
+.maskLayer {
+    background: rgba(0,0,0,.6);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1000
+}
+
+.pad-2th {
+    padding-right: 5px
+}
+
+.price-block {
+    margin: 0 auto;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%)
+}
+
+.price-bg {
+    background: #fff;
+    border-radius: 2px;
+    padding: 15px 14px 5px;
+    width: 100%
+}
+
+.price-warn {
+    position: relative;
+    width: 100%
+}
+
+.price-warn wx-span {
+    color: #ff6540
+}
+
+.price-warn {
+    color: #999;
+    font-size: 12px;
+    padding-bottom: 15px
+}
+
+.price-pad {
+    padding-left: 30px;
+    padding-right: 30px
+}
+
+.price-warn:before {
+    border-top: 1px solid #d9d9d9;
+    bottom: 0;
+    color: #d9d9d9;
+    content: "";
+    height: 1px;
+    left: 0;
+    margin-left: -14px;
+    margin-right: -14px;
+    position: absolute;
+    right: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 0
+}
+
+.price-detail {
+    font-size: 14px;
+    padding-top: 20px
+}
+
+.upPrice {
+    margin-bottom: 15px
+}
+
+.seatType {
+    color: #333;
+    margin-right: 35px
+}
+
+.seatPrice {
+    color: #ff6540
+}
+
+.price-close {
+    border: 2px solid #999;
+    border-radius: 50%;
+    color: #999;
+    height: 30px;
+    margin: 44px auto 0;
+    position: relative;
+    width: 30px
+}
+
+.price-close:after,.price-close:before {
+    border: 1px solid #999;
+    color: #999;
+    content: "";
+    left: 4px;
+    position: absolute;
+    top: 12px;
+    width: 16px
+}
+
+.tab {
+    background: #fff;
+    height: 116rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.uinew .tab {
+    height: 100rpx
+}
+
+.tab-radius {
+    border-radius: 24rpx 24rpx 0 0;
+    box-sizing: border-box
+}
+
+.tab-radius::before {
+    border-bottom: 1px solid #f0f0f0;
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0
+}
+
+.tab-radius::after {
+    border-radius: 24rpx 24rpx 0 0
+}
+
+.tab-content {
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 700;
+    text-align: center
+}
+
+.tab-content_2tab {
+    padding: 0 56rpx
+}
+
+.tab-content wx-span {
+    display: inline-block;
+    height: 114rpx;
+    line-height: 116rpx;
+    position: relative;
+    width: 150rpx
+}
+
+.uinew .tab-content wx-span {
+    height: 98rpx;
+    line-height: 94rpx
+}
+
+.tab-content wx-span wx-text {
+    bottom: 10rpx
+}
+
+.tab-content wx-span .new-ui-price,.tab-content wx-span wx-text {
+    color: #999;
+    display: block;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 22rpx;
+    left: 0;
+    line-height: 22rpx;
+    position: absolute;
+    text-align: center;
+    width: 150rpx
+}
+
+.tab-content wx-span .new-ui-price {
+    bottom: 22rpx
+}
+
+.tab-content wx-span .new-ui-price wx-view.high-light-show {
+    box-sizing: border-box;
+    color: #ff7864;
+    font-size: 20rpx;
+    line-height: 24rpx;
+    padding: 4rpx 8rpx;
+    white-space: nowrap
+}
+
+.tab-content wx-span .new-ui-price wx-view.high-light-show::before {
+    border-color: rgba(252,86,26,.6);
+    border-radius: 12rpx
+}
+
+.tab-content wx-span.active,.tab-content wx-span.active wx-text {
+    color: #00c777
+}
+
+.tab-content wx-span.active::before {
+    background-color: #00c777;
+    border-radius: 6rpx;
+    bottom: -2rpx;
+    content: "";
+    height: 6rpx;
+    left: 43rpx;
+    position: absolute;
+    width: 64rpx;
+    z-index: 9
+}
+
+.filter-bar-bottomtxt-new {
+    color: #666;
+    font-size: 26rpx;
+    margin-bottom: 24rpx;
+    margin-top: 36rpx;
+    text-align: center;
+    width: 100%
+}
+
+.filter-bar-bottomtxt-new .blod {
+    color: #151515;
+    display: inline-block;
+    font-weight: 700
+}
+
+.filter-bar-bottomtxt-new .line {
+    background-color: #ccc;
+    display: inline-block;
+    height: 1rpx;
+    margin: 0 16rpx;
+    opacity: .8;
+    vertical-align: middle;
+    width: 100rpx
+}
+
+.filter-bar-bottomtxt-new.font-size-24 {
+    font-size: 24rpx
+}
+
+.offline-list-container {
+    height: 0;
+    margin-bottom: 8rpx;
+    margin-top: 8rpx;
+    overflow: hidden;
+    padding-bottom: 80rpx;
+    position: relative;
+    transition: all .5s;
+    width: 100%
+}
+
+.offline-list-container.open {
+    height: auto
+}
+
+.offline-list-container .text {
+    background-color: #fff;
+    bottom: 0;
+    color: #999;
+    font-size: 24rpx;
+    height: 80rpx;
+    left: 0;
+    line-height: 80rpx;
+    position: absolute;
+    text-align: center;
+    transition: all .2s;
+    width: 100%;
+    z-index: 2
+}
+
+.offline-list-container .stop-icon {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/stop-train-icon.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 20rpx;
+    transition: all .2s;
+    vertical-align: middle;
+    width: 40rpx
+}
+
+.offline-list-container.open .stop-icon {
+    transform: rotate(180deg)
+}
+
+.offline-list-container .offline-item {
+    margin-top: -8rpx
+}
+
+.near-city-train {
+    position: relative
+}
+
+.near-city-train-title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin: 40rpx 28rpx 24rpx 16rpx
+}
+
+.near-city-train-title.newui-title {
+    margin: 40rpx 28rpx 24rpx
+}
+
+.near-city-train-title .light {
+    color: #ff6a39
+}
+
+.near-city-train .toggle-text {
+    align-items: center;
+    background: #fff;
+    color: #999;
+    display: flex;
+    font-size: 24rpx;
+    height: 80rpx;
+    justify-content: center;
+    line-height: 80rpx;
+    width: 100%
+}
+
+.near-city-train .toggle-icon {
+    background: url(https://file.40017.cn/trainwechat/miniapp/stop-train-icon.png) no-repeat;
+    background-size: 100%;
+    height: 24rpx;
+    margin-left: 20rpx;
+    width: 24rpx
+}
+
+.no-result {
+    color: #666;
+    overflow: hidden;
+    padding-bottom: 260rpx
+}
+
+.no-result-icon {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/noResult/no-trains.gif);
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 288rpx;
+    margin: 100rpx auto 0;
+    width: 480rpx
+}
+
+.no-result-text {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-top: 16rpx
+}
+
+.no-result-sub,.no-result-text {
+    line-height: 1;
+    text-align: center
+}
+
+.no-result-sub {
+    color: #999;
+    font-size: 26rpx;
+    margin-top: 24rpx
+}
+
+.btn-research {
+    border: 1px solid #0dd66c;
+    border-radius: 36rpx;
+    color: #00c777;
+    font-size: 26rpx;
+    height: 72rpx;
+    margin: 36rpx auto 0;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+    width: 174rpx
+}
+
+.btn-research2 {
+    background: #00c777;
+    border-radius: 40rpx;
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 700;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 100rpx auto 0;
+    text-align: center;
+    width: 200rpx
+}
+
+.move-area {
+    background: #f1f4f9;
+    border-radius: 24rpx 24rpx 0 0;
+    position: relative;
+    transition: transform .2s ease-out
+}
+
+.move-area.move2 {
+    transform: translateY(100%)
+}
+
+.fast-position {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.scroll-box {
+    background: #f1f4f9;
+    overflow: hidden;
+    position: relative
+}
+
+.scroll-view {
+    -webkit-overflow-scrolling: touch;
+    height: 100%
+}
+
+.scroll-box .bfc {
+    display: inline-block;
+    width: 100%
+}
+
+.emphasize {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.transfer-box {
+    min-height: calc(100vh - 94rpx)
+}
+
+.tabPlaceHolder {
+    background: #fff;
+    border-radius: 24rpx 24rpx 0 0;
+    height: 116rpx;
+    overflow: hidden;
+    padding: 12rpx 94rpx 15rpx;
+    position: relative
+}
+
+.tabPlaceHolder .tab-line {
+    background: #f5f5f5;
+    border-radius: 4rpx;
+    height: 8rpx;
+    margin: 0 auto 18rpx;
+    width: 60rpx
+}
+
+.tabPlaceHolder .tab-item1,.tabPlaceHolder .tab-item2 {
+    background: #f5f5f5;
+    border-radius: 4rpx;
+    height: 34rpx;
+    width: 72rpx
+}
+
+.tabPlaceHolder .tab-item2 {
+    height: 18rpx;
+    margin-top: 10rpx
+}
+
+.tabPlaceHolder .tab-check {
+    background: #00c777;
+    opacity: .1
+}
+
+.notice-box .item {
+    padding-top: 40rpx
+}
+
+.notice-box .item:first-child {
+    padding-top: 0
+}
+
+.notice-box .title {
+    color: #ff7864;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 36rpx;
+    margin-bottom: 0;
+    padding-left: 62rpx;
+    padding-top: 20rpx;
+    position: relative
+}
+
+.notice-box .title::before {
+    background: #ff7864;
+    border-radius: 50%;
+    content: "";
+    height: 10rpx;
+    left: 32rpx;
+    margin-top: 10rpx;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10rpx
+}
+
+.notice-list {
+    height: 96rpx
+}
+
+.notice-list .notice-inner {
+    padding: 20rpx 10rpx;
+    white-space: nowrap
+}
+
+.scroll-style {
+    display: flex;
+    justify-content: space-around
+}
+
+.notice-list .notice-self {
+    color: #333;
+    display: inline-block;
+    font-size: 32rpx;
+    line-height: 32rpx;
+    margin: 0 30rpx;
+    max-width: 384rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.notice-self.notice-active {
+    font-weight: 700;
+    position: relative
+}
+
+.notice-line {
+    background: linear-gradient(90deg,#0dd69e,rgba(8,211,104,0));
+    border-radius: 5rpx;
+    bottom: 0;
+    height: 8rpx;
+    left: 0;
+    position: absolute;
+    width: 128rpx;
+    z-index: -1
+}
+
+.measures {
+    max-height: 850rpx;
+    overflow-y: auto
+}
+
+.measures-detail {
+    background: #fafafa;
+    border-radius: 20rpx;
+    flex: 1;
+    margin: 0 32rpx 20rpx;
+    padding: 28rpx
+}
+
+.measures-detail .behaviour {
+    color: #333;
+    display: inline-block;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 32rpx;
+    margin-bottom: 20rpx;
+    position: relative
+}
+
+.measures-detail .behaviour .tag {
+    background-color: unset;
+    border: 1rpx solid #00c777;
+    border-radius: 6rpx;
+    color: #00c777;
+    font-size: 20rpx;
+    left: calc(100% + 12rpx);
+    padding: 0 8rpx;
+    position: absolute;
+    text-align: center;
+    top: -2rpx;
+    white-space: nowrap
+}
+
+.measures-detail .desc {
+    color: #666;
+    font-size: 26rpx;
+    line-height: 40rpx
+}
+
+.measures-detail .expand-hide {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 10;
+    display: -webkit-box;
+    line-height: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.measures-detail .expand {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin-top: 16rpx;
+    width: fit-content
+}
+
+.measures-detail .expand-icon {
+    background: url("https://file.40017.cn/trainwechat/strategy/new-arrow-down.png") 50%/contain no-repeat;
+    display: inline-block;
+    height: 12rpx;
+    margin-left: 12rpx;
+    width: 18rpx
+}
+
+.measures .content {
+    background-color: #fff;
+    color: rgba(0,0,0,.6);
+    font-size: 28rpx;
+    line-height: 42rpx;
+    padding: 20rpx 32rpx 60rpx
+}
+
+.uinew.page-train-list {
+    background: #eff1f4
+}
+
+.uinew .tab-content {
+    font-size: 32rpx
+}
+
+.uinew .tab-content wx-span.active::before {
+    background: #06c584;
+    border-radius: 4rpx;
+    height: 8rpx;
+    left: 51rpx;
+    width: 48rpx
+}
+
+.uinew .tab-content wx-span.active,.uinew .tab-content wx-span.active wx-text {
+    color: #09c685
+}
+
+.uinew .test_triangle_border .popup {
+    background: #ff6939;
+    border: 1rpx solid #ff6939
+}
+
+.uinew .test_triangle_border .popup::after {
+    border-color: #ff6939 transparent transparent
+}
+
+.uinew .btn-research {
+    border: 1px solid #06c584;
+    color: #06c584
+}
+
+.uinew .tab {
+    margin-top: -8rpx
+}
+
+.notice-split-line {
+    background: #f0f0f0;
+    height: 1rpx
+}
+
+.hx-modal {
+    color: #666;
+    font-size: 30rpx;
+    font-weight: 400;
+    line-height: 44rpx;
+    padding: 0 40rpx;
+    text-align: center
+}
+
+.bannercar-list {
+    background: #fff;
+    margin-top: 8rpx;
+    overflow: hidden;
+    padding: 32rpx 24rpx;
+    position: relative
+}
+
+.bannercar-item {
+    align-items: center;
+    display: flex
+}
+
+.bannercar-left {
+    display: flex;
+    padding-right: 24rpx
+}
+
+.bannercar-left-name {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-bottom: 12rpx
+}
+
+.bannercar-left-time {
+    color: #999;
+    font-size: 22rpx
+}
+
+.bannercar-center {
+    display: flex;
+    flex: auto;
+    padding-left: 34rpx;
+    position: relative
+}
+
+.bannercar-begin,.bannercar-end {
+    font-size: 28rpx;
+    line-height: 32rpx;
+    position: relative
+}
+
+.bannercar-begin {
+    color: #333;
+    margin-bottom: 20rpx
+}
+
+.bannercar-end {
+    color: #999
+}
+
+.bannercar-line {
+    background: #eaebee;
+    height: 38rpx;
+    left: 5rpx;
+    position: absolute;
+    top: 26rpx;
+    width: 2rpx
+}
+
+.bannercar-line::after,.bannercar-line::before {
+    border: 2rpx solid #eaebee;
+    border-radius: 50%;
+    content: "";
+    height: 10rpx;
+    left: 0;
+    left: -6rpx;
+    position: absolute;
+    width: 10rpx;
+    z-index: 2
+}
+
+.bannercar-line::before {
+    background: #eaebee;
+    top: -12rpx
+}
+
+.bannercar-line::after {
+    bottom: -12rpx
+}
+
+.bannercar-right {
+    display: flex;
+    padding-left: 20rpx
+}
+
+.bannercar-price {
+    color: #ff7864;
+    font-size: 40rpx;
+    font-weight: 600
+}
+
+.bannercar-text,.bannercar-unit {
+    font-size: 20rpx;
+    font-weight: 400
+}
+
+.bannercar-text {
+    color: #999
+}
+
+.bannercar-tit {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    margin: 40rpx 0 24rpx 28rpx
+}
+
+.new-navbar {
+    font-size: 32rpx;
+    font-weight: 500;
+    overflow: hidden
+}
+
+.new-navbar.love-care {
+    font-size: 44rpx;
+    font-weight: 600
+}
+
+.icon-change {
+    display: block;
+    flex-shrink: 0;
+    height: 24rpx;
+    margin: 0 12rpx;
+    width: 24rpx
+}
+
+.new-navbar.love-care .icon-change {
+    height: 32rpx;
+    margin: 0 8rpx;
+    width: 32rpx
+}
+
+.new-navbar .arrs,.new-navbar .deps {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.new-navbar .deps {
+    text-align: right
+}
+
+.item-bus-content {
+    background: #fafafa;
+    border-radius: 16rpx;
+    color: rgba(0,0,0,.6);
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 42rpx;
+    margin: 0 24rpx 128rpx;
+    padding: 32rpx 24rpx
+}
+
+.p-loading {
+    background: #fff;
+    height: 192rpx;
+    margin-top: 8rpx;
+    overflow: hidden;
+    padding: 36rpx 32rpx;
+    position: relative
+}
+
+.p-loading .div1,.p-loading .div2,.p-loading .div3,.p-loading .div4,.p-loading .div5,.p-loading .div6,.p-loading .line1 {
+    background: #f5f5f5;
+    border-radius: 4rpx
+}
+
+.p-loading .div1 {
+    height: 32rpx;
+    width: 106rpx
+}
+
+.p-loading .div2 {
+    height: 22rpx;
+    margin: 18rpx 0 28rpx;
+    width: 70rpx
+}
+
+.p-loading .div3 {
+    height: 22rpx;
+    width: 94rpx
+}
+
+.p-loading .div4 {
+    height: 20rpx;
+    width: 90rpx
+}
+
+.p-loading .div5 {
+    background: #ff7864;
+    height: 30rpx;
+    opacity: .08;
+    width: 84rpx
+}
+
+.p-loading .div6 {
+    height: 30rpx;
+    margin-left: 5rpx;
+    width: 20rpx
+}
+
+.p-loading .line1 {
+    height: 2rpx;
+    margin: 14rpx auto!important;
+    width: 104rpx
+}
+
+.view-center {
+    margin: 0 auto
+}
+
+.view-right {
+    margin-left: auto!important
+}
+
+.hot-top-list {
+    margin-top: 8rpx;
+    position: relative
+}
+
+.hot-top-scroll-list {
+    width: 100%
+}
+
+.pre-book-i {
+    background: url("https://file.40017.cn/trainwechat/miniapp/preBook/prebook_i.png?v=1") no-repeat;
+    background-size: 100%;
+    height: 532rpx;
+    margin-top: 12rpx;
+    width: 100%
+}
+
+.pre-rec-banner {
+    background: url("https://file.40017.cn/trainwechat/miniapp/list/pre-rec-banner.png?v=1") no-repeat;
+    background-size: 100% 100%;
+    height: 116rpx;
+    margin: 12rpx 16rpx
+}
+
+.tfDeductInfo-content {
+    background: #fafafa;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 26rpx;
+    font-weight: 400;
+    line-height: 42rpx;
+    margin: 0 24rpx;
+    padding: 32rpx 24rpx
+}
+
+.hxUseCarPop {
+    margin-bottom: 16rpx
+}
+
+.tfDeductInfo-pop .sub-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 32rpx;
+    margin-bottom: 32rpx;
+    text-align: left
+}
+
+.tab-radius-new::before {
+    display: none
+}
+
+.tab-content .under-tag {
+    color: #333
+}
+
+.btmCZ {
+    height: 1rpx;
+    position: absolute;
+    top: 115rpx;
+    width: 100%
+}
+
+.prefill-icon {
+    background-image: url(https://file.40017.cn/trainwechat/miniapp/icon-prefill.png);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%
+}
+
+.train-x-banner {
+    padding: 12rpx 16rpx 0
+}
+
+.new-st-top-tips {
+    height: auto;
+    padding: 14rpx 24rpx
+}
+
+.new-sttt-icon {
+    display: flex
+}
+
+.new-stu-head-icon {
+    height: 48rpx;
+    width: 48rpx
+}
+
+.new-stu-title-icon {
+    height: 24rpx;
+    margin-left: 16rpx;
+    width: 175rpx
+}
+
+.new-sttt-tips .tips-main {
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.new-stu-tip-detail {
+    color: #999;
+    font-size: 22rpx;
+    margin: 0 6rpx
+}
+
+.new-stu-title-split {
+    background: #f0f0f0;
+    height: 20rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.new-icon-arrow-rigth.icon-1th.icon-arrow-rigth {
+    transform: scale(.8)
+}
+
+.uinew .tab.tab-new {
+    background: 0 0;
+    border-radius: 0rpx;
+    height: 92rpx;
+    margin-top: 0rpx;
+    overflow: visible
+}
+
+.uinew .tab-new .tab-content {
+    height: 92rpx
+}
+
+.uinew .tab-new .tab-content wx-span {
+    height: 72rpx;
+    line-height: 0;
+    padding-top: 16rpx;
+    text-align: center;
+    width: auto
+}
+
+.uinew .tab-new .tab-content .tab-name {
+    color: #333;
+    display: block;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: auto;
+    line-height: 32rpx;
+    margin-bottom: 6rpx;
+    position: static;
+    text-align: center;
+    width: 100%
+}
+
+.uinew .tab-new .tab-content wx-span.active .tab-name {
+    color: #09c685
+}
+
+.uinew .tab-new .tab-content wx-span .tab-tag {
+    font-size: 20rpx;
+    height: auto;
+    line-height: 20rpx;
+    margin-left: 0;
+    margin-top: 2rpx;
+    position: static;
+    text-align: center;
+    width: 100%
+}
+
+.uinew .tab-new .tab-content wx-span .new-ui-price {
+    bottom: 0;
+    height: auto;
+    margin-top: 2rpx;
+    position: inherit;
+    width: 100%
+}
+
+.uinew .tab-new .tab-content wx-span.active::before {
+    display: none
+}
+
+.uinew .tab-new .tab-content wx-span.active::after {
+    background: #06c584;
+    border-radius: 4rpx;
+    content: "";
+    display: inline-block;
+    height: 8rpx;
+    margin-top: 8rpx;
+    width: 48rpx
+}
+
+.uinew .tab-new .test_triangle_border {
+    left: calc(100% + 6rpx);
+    top: -24rpx
+}
+
+.uinew .tab-new .test_triangle_border .popup {
+    height: 26rpx
+}
+
+.tabPlaceHolder-new {
+    background-color: initial
+}
+
+.tabPlaceHolder-new.tabPlaceHolder .tab-item1,.tabPlaceHolder-new.tabPlaceHolder .tab-item2 {
+    background: #e2e8e7;
+    border-radius: 4rpx
+}
+
+.tabPlaceHolder-new.tabPlaceHolder .tab-item1 {
+    height: 34rpx;
+    width: 100rpx
+}
+
+.tabPlaceHolder-new.tabPlaceHolder .tab-item2 {
+    height: 16rpx;
+    margin: 8rpx auto 0;
+    width: 58rpx
+}
+
+.tabPlaceHolder-new.tabPlaceHolder .tab-check {
+    background: #bfecde;
+    opacity: 1
+}
+
+.new-navbar.uiv1 {
+    justify-content: center;
+    width: auto
+}
+
+.new-navbar.uiv1 .arrs,.new-navbar.uiv1 .deps {
+    flex-shrink: 0;
+    flex: none;
+    max-width: 174rpx
+}
+
+.new-navbar.uiv1.student .arrs,.new-navbar.uiv1.student .deps {
+    max-width: 100rpx
+}
+
+.page-train-list.uiv1 {
+    background: #f1f4f9 url("https://file.40017.cn/trainwechat/miniapp/listv1/v1-body.png?v=2") no-repeat;
+    background-size: 100% 212rpx
+}
+
+.uiv1 .train-list {
+    background: #eff1f4
+}
+
+.uiv1 .p-loading {
+    border-radius: 16rpx;
+    height: auto;
+    margin: 12rpx 12rpx 0;
+    padding: 28rpx 24rpx
+}
+
+.uiv1 .move-area {
+    background: 0 0
+}
+
+.uiv1 .offline-list-container {
+    border-radius: 12rpx;
+    transition: none;
+    width: auto
+}
+
+.uiv1 .offline-list-container.open {
+    border-radius: none;
+    margin-top: 0;
+    padding-bottom: 88rpx
+}
+
+.uiv1 .offline-list-container .offline-item {
+    display: none
+}
+
+.uiv1 .offline-list-container.open .offline-item {
+    display: block;
+    margin-top: 0
+}
+
+.uiv1 .offline-list-container .text {
+    border-radius: 12rpx;
+    left: 0;
+    margin: 0 12rpx;
+    right: 0;
+    transition: none;
+    width: auto
+}
+
+.uiv1 .hot-top-list {
+    margin-top: 12rpx
+}
+
+.uiv1 .near-city-train-title.newui-title {
+    margin: 23rpx 32rpx 20rpx
+}
+
+.uiv1 .st-top-tips {
+    margin: 12rpx
+}
+
+.tab-content-bus-ab.tab-content wx-span {
+    width: auto
+}
+
+.tab-content-bus-ab.tab-content wx-span wx-text {
+    left: 50%;
+    margin-left: -60rpx;
+    white-space: nowrap;
+    width: 120rpx
+}
+
+.uinew .tab-content-bus-ab.tab-content wx-span.active::before {
+    left: 50%;
+    margin-left: -24rpx
+}
+
+.tab-content-bus-ab.tab-content .test_triangle_border {
+    left: calc(100% + 6rpx)
+}
+
+.hx-share-tips {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    padding-top: 32rpx;
+    text-align: center
+}
+
+.crossPlaceHolder {
+    background: #fff;
+    border-radius: 20rpx;
+    height: 126rpx;
+    margin: 16rpx;
+    overflow: hidden;
+    padding: 0 24rpx;
+    position: relative;
+    width: auto
+}
+
+.crossPlaceHolder .div1,.crossPlaceHolder .div2,.crossPlaceHolder .div3,.crossPlaceHolder .div4 {
+    background: #f5f5f5;
+    border-radius: 4rpx
+}
+
+.crossPlaceHolder .div1 {
+    height: 68rpx;
+    margin-right: 44rpx;
+    width: 90rpx
+}
+
+.crossPlaceHolder .div2 {
+    height: 32rpx;
+    width: 280rpx
+}
+
+.crossPlaceHolder .div3 {
+    height: 22rpx;
+    margin-top: 14rpx;
+    width: 196rpx
+}
+
+.list-ad-wrap {
+    position: relative;
+    z-index: 1000
+}
+
+.pre-cash-in {
+    align-items: center;
+    background: linear-gradient(180deg,#fff8f8,#fff);
+    border: 4rpx solid #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 104rpx;
+    margin: 12rpx;
+    padding: 0 24rpx
+}
+
+.pre-cash-in-icon {
+    background: url("https://file.40017.cn/trainwechat/miniapp/listv1/cash-worker.png") no-repeat;
+    background-size: 100% 100%;
+    height: 72rpx;
+    width: 72rpx
+}
+
+.pre-cash-in-page {
+    background: url("https://file.40017.cn/trainwechat/miniapp/listv1/cash-worker-txt.png") no-repeat;
+    background-size: 100% 100%;
+    height: 64rpx;
+    margin-left: 20rpx;
+    width: 384rpx
+}
+
+.pre-stu-v2-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 20rpx
+}
+
+.pre-stu-v2-body-image {
+    width: 373rpx
+}
+
+.pre-stu-v2-body-text {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin-top: 16rpx
+}
+
+.pre-cash-in-arrow {
+    background: url("https://file.40017.cn/trainwechat/miniapp/listv1/cash-detail.png") no-repeat;
+    background-size: 100% 100%;
+    height: 22rpx;
+    width: 66rpx
+}
+
+.pre-cash-in.stu-box {
+    background: linear-gradient(180deg,#f8fffb,#fff)
+}
+
+.pre-cash-in.stu-box .pre-cash-in-icon {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/cash-stu.png")
+}
+
+.pre-cash-in.stu-box .pre-cash-in-page {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/cash-stu-txt.png");
+    width: 356rpx
+}
+
+.pre-cash-in.stu-box .pre-stu-v2-page {
+    margin-left: 20rpx
+}

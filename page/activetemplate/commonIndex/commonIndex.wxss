@@ -1,0 +1,856 @@
+page {
+    background: #edf0f5;
+    font-family: Arial
+}
+
+.scroll {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 50px
+}
+
+.andrion_box {
+    background: #fff;
+    border-radius: 6rpx;
+    box-shadow: 0 0 6px rgba(0,0,0,.3);
+    padding: 20rpx 0;
+    position: absolute;
+    text-align: center;
+    width: 180rpx
+}
+
+.andrion_box wx-view {
+    color: #333;
+    font-size: 32rpx;
+    height: 80rpx;
+    line-height: 80rpx
+}
+
+.ios_box {
+    -webkit-box-pack: start;
+    display: -webkit-box;
+    margin-top: 20rpx;
+    position: relative;
+    transition: all .5s
+}
+
+.bottom-toast {
+    background: #e1e1e1;
+    border-radius: 75rpx;
+    bottom: -40rpx;
+    color: #333;
+    font-size: 28rpx;
+    left: 0;
+    margin: 0 auto;
+    opacity: 0;
+    padding: 6rpx;
+    position: fixed;
+    right: 0;
+    text-align: center;
+    transition: all .1s linear;
+    width: 150rpx
+}
+
+.showAni {
+    animation: showAni 1.5s linear;
+    -webkit-animation: showAni 1.2s linear
+}
+
+@keyframes showAni {
+    0% {
+        bottom: -40rpx;
+        opacity: 0
+    }
+
+    10% {
+        bottom: 120rpx;
+        opacity: 1
+    }
+
+    90% {
+        bottom: 120rpx;
+        opacity: 1
+    }
+
+    100% {
+        bottom: -60rpx;
+        opacity: 0
+    }
+}
+
+@-webkit-keyframes showAni {
+    0% {
+        bottom: -40rpx;
+        opacity: 0
+    }
+
+    10% {
+        bottom: 120rpx;
+        opacity: 1
+    }
+
+    90% {
+        bottom: 120rpx;
+        opacity: 1
+    }
+
+    100% {
+        bottom: -60rpx;
+        opacity: 0
+    }
+}
+
+.common-header {
+    background: #fff;
+    color: #333;
+    display: -webkit-box;
+    font-size: 15px;
+    height: 50px;
+    line-height: 50px;
+    padding: 0 15px
+}
+
+.common-tab {
+    -webkit-box-flex: 1;
+    display: block;
+    margin: 0 15px;
+    text-align: center
+}
+
+.common-content {
+    overflow-x: hidden;
+    padding: 20rpx;
+    width: 100%
+}
+
+.tab-select {
+    -webkit-box-flex: 1;
+    box-sizing: border-box;
+    color: #0dd66c;
+    display: block;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 15px;
+    position: relative;
+    text-align: center
+}
+
+.tab-select::after {
+    background: #0dd66c;
+    border-radius: 3px;
+    bottom: 7px;
+    content: "";
+    height: 3px;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 45px
+}
+
+.common-content-header {
+    color: #0dd66c;
+    display: flex;
+    font-size: 16px;
+    margin-bottom: 20rpx
+}
+
+.arrow-right {
+    height: 11px;
+    margin: 20px auto;
+    position: absolute;
+    right: 0;
+    width: 6px
+}
+
+.common-btn {
+    background: #fff;
+    border-radius: 20rpx;
+    flex: 1;
+    height: 88rpx;
+    line-height: 88rpx;
+    position: relative;
+    text-align: center
+}
+
+.common-btn--left {
+    margin-right: 10rpx
+}
+
+.common-btn--right {
+    margin-left: 10rpx
+}
+
+.contact-self {
+    background: #fff;
+    border-radius: 20rpx;
+    margin-bottom: 20rpx;
+    padding: 30rpx;
+    position: relative
+}
+
+.contact-self__title {
+    color: #000;
+    font-size: 15px;
+    padding-bottom: 21rpx
+}
+
+.contact-self__subtitle {
+    color: #b2b2b2;
+    font-size: 12px;
+    padding-bottom: 30rpx
+}
+
+.contact-self__list {
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    height: 76rpx;
+    overflow-x: scroll;
+    width: 100%
+}
+
+.contact-self__list::-webkit-scrollbar {
+    -webkit-appearance: none;
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.contact-self__family {
+    height: 96rpx;
+    padding-top: 20rpx
+}
+
+.contact-self__item {
+    border: 2rpx solid #e0e0e0;
+    border-radius: 12rpx;
+    color: #333;
+    flex-shrink: 0;
+    font-size: 28rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    margin: 8rpx;
+    position: relative;
+    text-align: center;
+    width: 23%
+}
+
+.contact-self__item__eName {
+    width: 27%
+}
+
+.contact-self__ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%
+}
+
+.contact-self__label {
+    background: #fff;
+    border: 2rpx solid #ff8400;
+    border-radius: 4rpx;
+    color: #ff8400;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    position: absolute;
+    right: 0;
+    top: -22rpx;
+    width: 56rpx
+}
+
+.family-box {
+    align-items: flex-end;
+    justify-content: flex-start
+}
+
+.family-span {
+    color: #0dd66c;
+    text-decoration: underline
+}
+
+.check-family {
+    color: #0dd66c;
+    font-size: 24rpx;
+    padding-left: 20rpx
+}
+
+.line-horizontal {
+    border-bottom: 1px solid #dcdcdc
+}
+
+.common-item {
+    align-items: center;
+    background: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    width: calc(100vw - 40rpx)
+}
+
+.common-label {
+    flex: 1
+}
+
+.common-item-title {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: horizontal;
+    color: #000;
+    font-size: 16px;
+    font-weight: 800;
+    overflow: hidden;
+    padding-bottom: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.common-item-address-name {
+    margin-right: 20px
+}
+
+.common-item-address-phone {
+    font-size: 16px;
+    margin-right: 20rpx
+}
+
+.common-item-addr,.common-item-label,.common-item-taxpayernum {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: horizontal;
+    color: #999;
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.common-item-taxpayernum {
+    padding-top: 10px
+}
+
+.common-item-ellipsis {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    max-height: 60px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    word-break: break-all
+}
+
+.common-item-label {
+    padding-right: 16px
+}
+
+.common-item-btns {
+    display: -webkit-box;
+    height: 35px;
+    line-height: 35px
+}
+
+.common-item-left {
+    -webkit-box-flex: 1;
+    display: -webkit-box;
+    margin-left: 15px;
+    position: relative
+}
+
+.common-item-left>wx-image {
+    height: 17px;
+    left: 15px;
+    position: absolute;
+    top: 9px;
+    width: 17px
+}
+
+.common-default-txt {
+    border: 2rpx solid #ff5346;
+    border-radius: 4rpx;
+    color: #ff5346;
+    font-size: 20rpx;
+    padding: 2rpx 8rpx
+}
+
+.common-item-right {
+    display: -webkit-box;
+    position: absolute;
+    right: 0
+}
+
+.common-item-edit {
+    position: relative
+}
+
+.common-item-edit>wx-image {
+    height: 13px;
+    position: absolute;
+    top: 12px;
+    width: 11px
+}
+
+.common-item-edit>wx-text {
+    color: #333;
+    font-size: 12px;
+    padding-left: 16px;
+    padding-right: 15px
+}
+
+.common-item-delete {
+    padding-right: 15px;
+    position: relative
+}
+
+.common-item-delete>wx-image {
+    height: 13px;
+    position: absolute;
+    top: 12px;
+    width: 11px
+}
+
+.common-item-delete>wx-text {
+    color: #333;
+    font-size: 12px;
+    padding-left: 16px
+}
+
+.common-icon-add {
+    height: 22px;
+    margin: -2px 7px 0 0;
+    vertical-align: middle;
+    width: 22px
+}
+
+.common-select-add {
+    height: 22px;
+    margin: 12px 5px 0 0;
+    width: 22px
+}
+
+.nomore {
+    margin-top: 60px;
+    text-align: center
+}
+
+.nomore>wx-image {
+    height: 120px;
+    margin-bottom: 15px;
+    width: 120px
+}
+
+.nomore-one {
+    font-size: 18px
+}
+
+.nomore-one,.nomore-two {
+    color: #bcc1cd;
+    display: block;
+    text-align: center
+}
+
+.nomore-two {
+    font-size: 14px
+}
+
+.contact-btn {
+    background: #fff;
+    color: #09bb07;
+    font-size: 16px;
+    height: 44px;
+    line-height: 44px;
+    padding-left: 50px;
+    position: relative
+}
+
+.contact-btn:before {
+    background: url(https://img1.40017.cn/touch/hb/c/wxapp/image/common/icom_addcontact_common.png) no-repeat;
+    background-size: 100%;
+    height: 22px;
+    left: 15px;
+    top: 11px;
+    width: 22px
+}
+
+.contact-btn:after,.contact-btn:before {
+    content: "";
+    display: block;
+    position: absolute
+}
+
+.contact-btn:after {
+    background: url(https://img1.40017.cn/touch/hb/c/wxapp/image/common/arrow_list_common_right.png) no-repeat;
+    background-size: 100%;
+    height: 15px;
+    right: 15px;
+    top: 14px;
+    width: 9px
+}
+
+.contact-item {
+    align-items: center;
+    border-radius: 20rpx;
+    display: flex;
+    flex-shrink: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+    width: calc(100vw - 40rpx)
+}
+
+.contacts-left,.contacts-right {
+    text-align: center;
+    width: 50px
+}
+
+.contacts-left {
+    padding: 15px 0
+}
+
+.contacts-right {
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    box-sizing: border-box;
+    display: -webkit-box;
+    position: relative
+}
+
+.contacts-right:after {
+    border-left: 1px solid #e4e4e4;
+    box-sizing: border-box;
+    content: " ";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    -webkit-transform: scale(.5);
+    transform: scale(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.contacts-wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    overflow: hidden
+}
+
+.contacts-middle {
+    flex: 1;
+    overflow: hidden;
+    padding: 24rpx 0
+}
+
+.contacts-edit {
+    background: url(//file.40017.cn/touchweixinqq/wxapp/img/myinfornew/btn_edit.png) no-repeat 50%;
+    background-size: 100% 100%;
+    height: 20px;
+    width: 20px
+}
+
+.contacts-checkbox {
+    background: url(https://img1.40017.cn/touch/hb/c/wxapp/image/common/checkbox_common_rest.png) no-repeat;
+    background-size: 100%;
+    border-radius: 2px;
+    display: inline-block;
+    height: 24px;
+    width: 24px
+}
+
+.contacts-checkbox.selected {
+    background: url(https://img1.40017.cn/touch/hb/c/wxapp/image/common/checkbox_common_selected.png) no-repeat;
+    background-size: 100%;
+    display: inline-block;
+    height: 24px;
+    width: 24px
+}
+
+.contacts-not-full {
+    color: #e64340;
+    font-size: 13px
+}
+
+.contacts-list-line {
+    align-items: center;
+    display: flex;
+    line-height: 1.4;
+    padding: 4px 0
+}
+
+.contacts-list-label {
+    display: block;
+    padding-right: 11px;
+    width: 95px
+}
+
+.contacts-list-cell,.contacts-list-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.contacts-list-cell {
+    -webkit-box-flex: 1;
+    max-width: 300rpx
+}
+
+.contacts-list-enm {
+    max-width: 215rpx
+}
+
+.contacts-list-cell,.contacts-list-label {
+    color: #888;
+    font-size: 13px
+}
+
+.contacts-list-name {
+    color: #000;
+    font-size: 16px;
+    font-weight: 800;
+    margin-right: 30rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all
+}
+
+.icon-lk {
+    height: 22px;
+    margin: -2px 5px 0 0;
+    vertical-align: middle;
+    width: 22px
+}
+
+.edit-box {
+    background: #fff;
+    height: 40px;
+    line-height: 40px;
+    text-align: right;
+    width: 100%
+}
+
+.edit-box .btn {
+    background-size: 100%;
+    display: inline-block;
+    height: 16px;
+    margin-right: 0;
+    vertical-align: middle;
+    width: 16px
+}
+
+.edit-box .txt {
+    font-size: 12px;
+    height: 20px;
+    line-height: 20px;
+    margin-left: 4px
+}
+
+.edit-box>wx-view {
+    display: inline-block;
+    margin-right: 20px
+}
+
+.contacts-del {
+    color: #ff5346;
+    flex-shrink: 0;
+    font-size: 12px;
+    text-align: center;
+    width: 160rpx
+}
+
+.contacts-del__icon {
+    background: url(//file.40017.cn/touchweixinqq/wxapp/img/myinfornew/btn_delete.png) no-repeat 50%;
+    background-size: 100% 100%;
+    height: 20px;
+    margin: 0 auto;
+    padding-bottom: 20rpx;
+    width: 20px
+}
+
+.yj_left {
+    background: #fff;
+    width: 100%
+}
+
+.common-item-right {
+    -webkit-box-align: center;
+    -webkit-box-pack: center
+}
+
+.andGrey {
+    background: #f8f8f8
+}
+
+.common-project-select {
+    display: -webkit-box;
+    max-width: 88%
+}
+
+.common-project-left {
+    -webkit-box-align: center;
+    display: -webkit-box;
+    padding-left: 20rpx;
+    width: 70rpx
+}
+
+.common-project-left.travel {
+    -webkit-box-align: start;
+    padding: 24rpx 0;
+    width: 68rpx
+}
+
+.common-project-left.travel>wx-image {
+    margin-top: 10rpx
+}
+
+.common-project-left>wx-image {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.common-project-right {
+    -webkit-box-flex: 1
+}
+
+.contacts-myself {
+    border: 1px solid #ff8400;
+    border-radius: 4rpx;
+    color: #ff8400;
+    font-size: 12px;
+    height: 18px;
+    margin-right: 18rpx;
+    padding: 1px 4px 0;
+    text-align: center;
+    transform: translateZ(0);
+    white-space: nowrap
+}
+
+.contacts-myself-2 {
+    border-color: #ff3600;
+    color: #ff3600
+}
+
+.common-item-address-default {
+    border: 1px solid #ff8400;
+    border-radius: 4rpx;
+    color: #ff8400;
+    font-size: 12px;
+    font-weight: 400;
+    height: 18px;
+    padding: 1px 4px 0;
+    text-align: center
+}
+
+.contact-self__close {
+    height: 30px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 30px
+}
+
+.contact-self__close::after,.contact-self__close::before {
+    background-color: #b2b2b2;
+    content: " ";
+    height: 15px;
+    left: 15px;
+    position: absolute;
+    top: 5px;
+    width: 2px
+}
+
+.contact-self__close::before {
+    transform: rotate(45deg)
+}
+
+.contact-self__close::after {
+    transform: rotate(-45deg)
+}
+
+.privacy-flex {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 28rpx;
+    margin-bottom: 20rpx;
+    padding-top: 10rpx
+}
+
+.privacy-icon {
+    height: 54rpx;
+    width: 54rpx
+}
+
+.select-tip-wrap {
+    padding: 10rpx 0
+}
+
+.select-tip {
+    background: #fff9da;
+    border-radius: 20rpx;
+    color: #333;
+    font-size: 24rpx;
+    font-weight: 500;
+    padding: 20rpx 0 20rpx 30rpx
+}
+
+.select-tip .color {
+    color: #e03c00
+}
+
+.bottom-btn {
+    background-color: #fff;
+    bottom: 0;
+    box-shadow: 0 -2rpx 5rpx 0 #e4e4e4;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    padding: 20rpx 0;
+    position: fixed;
+    width: 100%;
+    z-index: 99
+}
+
+.bottom-btn.bottom-btn-ipx {
+    padding-bottom: 50rpx
+}
+
+.bottom-btn .confirm-btn {
+    background: rgba(13,214,108,.4);
+    border-radius: 40rpx;
+    color: #fefefe;
+    font-size: 36rpx;
+    font-weight: 800;
+    line-height: 48rpx;
+    padding: 20rpx 0;
+    text-align: center;
+    width: 400rpx
+}
+
+.bottom-btn .confirm-btn.active {
+    background: #0dd66c
+}
+
+.btn0,.share_btn {
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10
+}
+
+.share_btn {
+    z-index: 9
+}
+
+.card-style {
+    background: #fff;
+    border-radius: 2px;
+    box-shadow: 0 2px 3px hsla(216,8%,87%,.8)
+}

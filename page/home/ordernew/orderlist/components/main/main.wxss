@@ -1,0 +1,48 @@
+@import "../../../page/home/ordernew/orderlist/template/normal/index.wxss";
+
+@import "../../../page/home/ordernew/orderlist/template/multi-trip/index.wxss";
+
+@import "../../../page/home/ordernew/orderlist/template/start-end/index.wxss";
+
+@import "../../../page/home/ordernew/orderlist/template/english/index.wxss";
+
+.right {
+    margin-left: 20rpx
+}
+
+.right,.right .price {
+    -webkit-box-orient: vertical;
+    -webkit-box-align: end;
+    display: -webkit-box
+}
+
+.right .price {
+    -webkit-box-pack: start;
+    color: #000;
+    position: relative
+}
+
+.right .price-pay {
+    color: #ff5346
+}
+
+.right .price-num,.right .price-symbol {
+    font-size: 32rpx;
+    font-weight: 700
+}
+
+.right .price-member {
+    color: #666;
+    font-size: 20rpx;
+    height: 20rpx;
+    line-height: 20rpx;
+    position: absolute;
+    top: 21px;
+    width: max-content
+}
+
+.right .status {
+    color: #333;
+    display: block;
+    font-size: 24rpx
+}

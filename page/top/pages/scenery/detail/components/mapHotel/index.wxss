@@ -1,0 +1,147 @@
+.scenic-map-container {
+    position: relative;
+    width: 100%
+}
+
+.scenic-map {
+    height: 100%;
+    width: 100%
+}
+
+.map-bottom {
+    background: linear-gradient(0deg,#dde8f0 16%,rgba(221,232,240,.8) 58%,rgba(221,232,240,0));
+    bottom: 0;
+    height: 116rpx;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.custom-callout {
+    display: flex;
+    flex-direction: column
+}
+
+.poi-callout-location {
+    margin: 0 auto
+}
+
+.poi-callout-top {
+    height: 90rpx;
+    position: relative;
+    width: 242rpx
+}
+
+.poi-callout-bg {
+    height: 90rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 242rpx
+}
+
+.poi-callout-content {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    height: 80rpx;
+    overflow: hidden;
+    padding: 10rpx 13rpx 9rpx 76rpx;
+    position: relative;
+    width: 242rpx
+}
+
+.poi-callout-hotel-icon {
+    left: -8rpx;
+    position: absolute;
+    top: -12rpx
+}
+
+.poi-callout-title {
+    color: #fff;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 36rpx
+}
+
+.poi-callout-text {
+    color: #fff;
+    font-size: 20rpx;
+    line-height: 28rpx;
+    margin-top: -4rpx
+}
+
+.poi-callout-arrow-right {
+    height: 18rpx;
+    margin-left: 4rpx;
+    width: 18rpx
+}
+
+.hotel-callout {
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+.hotel-callout-top {
+    display: flex;
+    padding-bottom: 10rpx;
+    position: relative
+}
+
+.hotel-callout-top-bg {
+    background: #fff;
+    border-radius: 25rpx;
+    display: flex;
+    flex-shrink: 0;
+    height: 50rpx;
+    min-width: 150rpx;
+    width: fit-content
+}
+
+.hotel-callout-price-flex {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    margin-left: 5rpx;
+    margin-right: 20rpx
+}
+
+.hotel-callout-price-icon {
+    flex-shrink: 0;
+    margin-right: 8rpx
+}
+
+.price-pre {
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.price-num,.price-pre {
+    color: #f30;
+    flex-shrink: 0
+}
+
+.price-num {
+    font-size: 34rpx;
+    font-weight: 500;
+    line-height: 50rpx;
+    margin-left: 3rpx
+}
+
+.hotel-callout-arrow {
+    bottom: 1rpx;
+    height: 10rpx;
+    left: calc(50% - 10rpx);
+    position: absolute;
+    width: 20rpx
+}
+
+.map-hotel-canvas {
+    bottom: -550px;
+    height: 150px;
+    position: fixed;
+    right: 1000vw;
+    width: 300px;
+    z-index: 9999
+}

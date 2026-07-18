@@ -1,0 +1,10 @@
+<template name="grabRate">
+    <view class="panel-title">
+        <text>抢票行程</text>
+        <view class="grab-rate">
+            <view class="rate-val">{{grabRate}}<text>%</text>
+            </view>
+            <view class="rate-text">抢票成功率</view>
+        </view>
+    </view>
+</template>

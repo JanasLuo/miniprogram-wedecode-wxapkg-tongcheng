@@ -1,0 +1,242 @@
+@import "../../../page/traincommon/style/common.wxss";
+
+.filter {
+    background: #fff;
+    bottom: 0;
+    box-shadow: 0rpx -4rpx 24rpx 0rpx rgba(0,0,0,.08);
+    font-size: 26rpx;
+    left: 0;
+    line-height: 88rpx;
+    margin: 0 auto;
+    position: fixed;
+    right: 0;
+    text-align: center;
+    width: 100%;
+    z-index: 2
+}
+
+.filter-item {
+    box-sizing: border-box;
+    color: #333;
+    font-weight: 700;
+    position: relative;
+    text-align: center
+}
+
+.filter-item:not(:last-child)::after {
+    border-right: 1px solid #e6e6e6;
+    content: "";
+    height: 20rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleX(.5)
+}
+
+.filter-item.active {
+    color: #06c584
+}
+
+.filter-iphonex {
+    padding-bottom: 62rpx
+}
+
+.filter-text {
+    position: relative
+}
+
+.filter-text-tag {
+    background: #ff6a39;
+    border-radius: 28rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 28rpx;
+    line-height: 28rpx;
+    position: absolute;
+    right: 16rpx;
+    text-align: center;
+    top: 10rpx;
+    width: 28rpx
+}
+
+.filter-main {
+    background: #fafafa;
+    color: #000;
+    display: flex;
+    height: 100%;
+    max-height: 834rpx;
+    position: relative
+}
+
+.left-part {
+    flex-shrink: 0;
+    width: 210rpx
+}
+
+.left-part,.right-part {
+    -webkit-overflow-scrolling: touch;
+    height: 100%
+}
+
+.right-part {
+    background: #fff;
+    flex: 1;
+    padding-left: 28rpx
+}
+
+.czw {
+    height: 1px;
+    left: 0;
+    margin-top: -1px;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.type-list {
+    padding-bottom: 105rpx
+}
+
+.type-list-item {
+    align-items: center;
+    display: flex;
+    font-size: 28rpx;
+    height: 104rpx;
+    justify-content: center;
+    width: 100%
+}
+
+.type-list-item.active {
+    background: #fff;
+    color: #06c584
+}
+
+.type-list-item .item-txt.light {
+    position: relative
+}
+
+.type-list-item .item-txt.light::before {
+    background: #ff6a39;
+    border-radius: 50%;
+    content: "";
+    height: 12rpx;
+    position: absolute;
+    right: -14rpx;
+    top: -2rpx;
+    width: 12rpx
+}
+
+.s-head {
+    height: 8rpx
+}
+
+.s-foot {
+    height: 40rpx
+}
+
+.detail-title {
+    color: #999;
+    font-size: 28rpx;
+    line-height: 1;
+    padding: 32rpx 0 24rpx
+}
+
+.detail-list {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap
+}
+
+.list-item {
+    background: #fafafa;
+    border-radius: 12rpx;
+    font-size: 28rpx;
+    height: 72rpx;
+    line-height: 72rpx;
+    margin: 0 20rpx 20rpx 0;
+    text-align: center;
+    width: 232rpx
+}
+
+.list-item.active {
+    background: #e8f9f2;
+    color: #06c584
+}
+
+.uiv1 {
+    line-height: 1
+}
+
+.uiv1 .filter-item {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 102rpx;
+    justify-content: center
+}
+
+.uiv1 .filter-item::after {
+    display: none
+}
+
+.uiv1 .icon-filter,.uiv1 .icon-fmtimeps,.uiv1 .icon-price,.uiv1 .icon-usedtimeps {
+    background: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-fmtimeps.png?v=1") no-repeat;
+    background-size: 100% 100%;
+    height: 40rpx;
+    width: 40rpx
+}
+
+.uiv1 .icon-usedtimeps {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-usedtimeps.png?v=1")
+}
+
+.uiv1 .icon-price {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-price.png?v=1")
+}
+
+.uiv1 .icon-filter {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-filter.png?v=1")
+}
+
+.uiv1 .active .icon-fmtimeps {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-fmtimeps-1.png?v=1")
+}
+
+.uiv1 .active .icon-usedtimeps {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-usedtimeps-1.png?v=1")
+}
+
+.uiv1 .active .icon-price {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-price-1.png?v=1")
+}
+
+.uiv1 .active .icon-filter {
+    background-image: url("https://file.40017.cn/trainwechat/miniapp/listv1/icon-filter-1.png?v=1")
+}
+
+.uiv1 .sort-txt {
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 400;
+    padding-top: 12rpx
+}
+
+.uiv1 .active .sort-txt {
+    color: #06c584;
+    font-weight: 600
+}
+
+.uiv1 .icon-filter {
+    position: relative
+}
+
+.uiv1 .filter-text-tag {
+    border-radius: 50%;
+    font-weight: 400;
+    height: 26rpx;
+    line-height: 26rpx;
+    right: -22rpx;
+    top: -8rpx;
+    width: 26rpx
+}

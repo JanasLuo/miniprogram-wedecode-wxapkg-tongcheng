@@ -1,0 +1,6 @@
+.title {
+    color: #333;
+    font-size: 48rpx;
+    font-weight: 700;
+    line-height: 1.25em
+}

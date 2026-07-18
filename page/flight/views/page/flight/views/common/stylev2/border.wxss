@@ -1,0 +1,113 @@
+.dba,.dbb,.dbl,.dbr,.dbt {
+    box-sizing: border-box;
+    height: 200%;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.ba,.ba2,.dba {
+    border-style: solid;
+    border-width: 2rpx
+}
+
+.bt,.bt2,.dbt {
+    border-top-style: solid
+}
+
+.bt {
+    border-top-width: 1rpx
+}
+
+.bt2,.dbt {
+    border-top-width: 2rpx
+}
+
+.br,.br12,.br2,.dbr {
+    border-right-style: solid
+}
+
+.br {
+    border-right-width: 1rpx
+}
+
+.br2,.dbr {
+    border-right-width: 2rpx
+}
+
+.br12 {
+    border-right-width: 12rpx
+}
+
+.bb,.bb2,.bb8,.dbb {
+    border-bottom-style: solid
+}
+
+.bb {
+    border-bottom-width: 1rpx
+}
+
+.bb2,.dbb {
+    border-bottom-width: 2rpx
+}
+
+.bb8 {
+    border-bottom-width: 8rpx
+}
+
+.bl,.bl2,.dbl {
+    border-left-style: solid
+}
+
+.bl {
+    border-left-width: 1rpx
+}
+
+.bl2,.dbl {
+    border-left-width: 2rpx
+}
+
+.bn {
+    border-style: none;
+    border-width: 0
+}
+
+.bc-ffd2c3 {
+    border-color: #ffd2c3
+}
+
+.bc-06c584 {
+    border-color: #06c584
+}
+
+.bc-f0f0f0 {
+    border-color: #f0f0f0
+}
+
+.bc-ff6a394d {
+    border-color: #ff6a394d
+}
+
+.bbc-e6e6e6 {
+    border-bottom-color: #e6e6e6
+}
+
+.bc-transparent {
+    border-color: transparent
+}
+
+.brc-transparent {
+    border-right-color: transparent
+}
+
+.bc-dcdcdc {
+    border-color: #dcdcdc
+}
+
+.bc-e6e6e6 {
+    border-color: #e6e6e6
+}

@@ -1,0 +1,9 @@
+<template name="endAction">
+    <view class="end-bottom">
+        <view class="end-bottom__action">
+            <text catch:tap="goConsult" id="empty-consult-btn">订单咨询</text>
+            <text class="gap-circle">·</text>
+            <text catch:tap="gohistory" id="empty-history-btn">查看一年前的订单</text>
+        </view>
+    </view>
+</template>

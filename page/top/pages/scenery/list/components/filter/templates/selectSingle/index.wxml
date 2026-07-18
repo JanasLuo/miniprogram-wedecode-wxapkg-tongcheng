@@ -1,0 +1,12 @@
+<template name="filter_menu_single_option">
+    <eventTrack selector=".list-page >>> .select-single-item" trackData="100647">
+        <view bind:tap="selectSingleItem" class="select-single-item flex-center-between {{item.percent?'select-single-item-area':''}}" data-index="{{index}}" data-section-index="{{sectionIndex}}" data-track="{{({_key:item.name+item.value,filterTitle:filterTitle,menuTitle:menuTitle,label:item.name})}}" mark:trackId="100648" wx:for="{{list}}" wx:key="index">
+            <view>
+                <view class="item-label flex-1 {{(item.selected||selectValue&&item.value===selectValue)&&'item-active'}}">{{item.name}}</view>
+                <view class="select-rate flex-center-start" wx:if="{{item.percent}}">
+                    <text class="select-rate-num">{{item.percent}}</text>的用户选择</view>
+            </view>
+            <mpImage myClass="selected-icon flex-none {{(item.selected||selectValue&&item.value===selectValue)&&'selected-icon-visible'}}" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_selected@2x.png"></mpImage>
+        </view>
+    </eventTrack>
+</template>

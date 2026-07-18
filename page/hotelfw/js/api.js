@@ -1,0 +1,1 @@
+exports.__esModule = !0, console.warn("@@@ /page/hotelfw/js/api.js 已经弃用了，可直接使用 wx.elong_api"), exports.default = wx.elong_api;

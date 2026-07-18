@@ -1,0 +1,26 @@
+<view bind:tap="openActivityPage" class="city-card-full" data-type="other">
+    <view class="city-card-full__title">
+        <view class="city-card-full__title-left">
+            <mpImage myClass="city-card-full__logo" src="{{cityCard.cardType===1?'https://file.40017.cn/img140017cnproduct/mpwl/changyou/changyou_v2.png':'https://file.40017.cn/img140017cnproduct/mpwl/changyou/chaosheng_v2.png'}}"></mpImage>
+            <view class="city-card-full__price-wrap">
+                <text class="city-card-full__price font-tc-currency">{{cityCard.activityTitleAmount}}</text>
+                <text class="city-card-full__unit">{{cityCard.activityTitlePrefix}}</text>
+                <text class="city-card-full__name">{{cityCard.activityTitleSuffix}}</text>
+            </view>
+        </view>
+        <view catch:tap="openActivityPage" class="city-card-full__btn" data-type="button">
+            <text>{{cityCard.activitySubTitlePrefix}}</text>
+            <text class="font-tc-currency city-card-full__btn-num">{{cityCard.activitySubTitleAmount}}</text>
+            <text>{{cityCard.activitySubTitleSuffix}}</text>
+        </view>
+    </view>
+    <view catch:tap="openActivityPage" class="city-card-full__coupon-list" data-type="coupon" wx:if="{{cityCard.cityCardPackageInfoList&&cityCard.cityCardPackageInfoList.length}}">
+        <view class="city-card-full__coupon-item" wx:for="{{cityCard.cityCardPackageInfoList}}" wx:key="index">
+            <view class="city-card-full__coupon-amount">
+                <text class="city-card-full__coupon-price font-tc-currency">{{item.maxDeductAmount||''}}</text>
+                <text class="city-card-full__coupon-discount">元</text>
+            </view>
+            <view class="city-card-full__coupon-name">{{item.projectName}}券</view>
+        </view>
+    </view>
+</view>

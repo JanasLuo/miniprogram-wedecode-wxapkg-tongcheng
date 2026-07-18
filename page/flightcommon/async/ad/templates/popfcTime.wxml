@@ -1,0 +1,30 @@
+<template name="popfcTime">
+    <sis-popup catch:close="onClosePopfcTime" compatiblePosition="fixed" overlay="true" position="bottom" show="{{showPopup}}" transitionStyle="background: url('https://file.40017.cn/flightnew/mihawk/ad/POPFC_TIME_BG.png') 0 0 / 100% 296rpx no-repeat, linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 6%, #fff 6%, #fff); border-radius: 32rpx 32rpx 0 0; padding: 48rpx 28rpx 82rpx" zIndex="{{popupzIndex}}">
+        <view class="ad-popfc-time">
+            <view class="ad-popfc-time-title">
+                <image class="ad-popfc-time-image" mode="widthFix" src="{{adItems[0].IMG}}"></image>
+                <sis-icon catch:tap="onClosePopfcTime" class="ad-popfc-time-close" name="close"></sis-icon>
+                <view class="ad-popfc-time-title-content">
+                    <view class="ad-popfc-time-title-content-amount">
+                        <view class="ad-popfc-time-yen">¥</view>
+                        <rich-text nodes="{{adItems[0].DISCOUNT_NUM}}"></rich-text>
+                    </view>
+                    <rich-text class="ad-popfc-time-title-content-label" nodes="{{adItems[0].DISCOUNT_LABEL}}"></rich-text>
+                </view>
+            </view>
+            <view class="ad-popfc-time-main">
+                <rich-text nodes="{{adItems[0].TITLE}}"></rich-text>
+            </view>
+            <view class="ad-popfc-time-desc">
+                <rich-text nodes="{{adItems[0].DESC}}"></rich-text>
+            </view>
+            <view class="ad-popfc-time-extra-desc">
+                <rich-text nodes="{{adItems[0].EXTRA_DESC}}"></rich-text>
+            </view>
+            <view catch:tap="onAction" class="ad-popfc-time-button" data-actions="{{adItems[0]._actions}}" data-index="0">
+                <view class="ad-popfc-time-button-text">{{adItems[0].BUTTON}}</view>
+                <view class="ad-popfc-time-button-countdown">{{adItems[0].countdownText}}</view>
+            </view>
+        </view>
+    </sis-popup>
+</template>

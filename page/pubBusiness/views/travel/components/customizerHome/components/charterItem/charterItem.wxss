@@ -1,0 +1,119 @@
+@import "../../../../../../page/pubBusiness/style/common.wxss";
+
+.charter-item {
+    background: linear-gradient(219deg,#fef8f4,hsla(25,94%,86%,0) 29%),#fff;
+    border-radius: 24rpx;
+    width: calc((100vw - 62rpx)/ 2)
+}
+
+.charter-item,.image-cover {
+    position: relative
+}
+
+.image-cover-top {
+    background-color: rgba(0,0,0,.3);
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 600;
+    height: 36rpx;
+    left: 0;
+    line-height: 36rpx;
+    margin: 12rpx 0 0 14rpx;
+    max-width: 208rpx;
+    overflow: hidden;
+    padding: 0 12rpx;
+    position: absolute;
+    text-overflow: ellipsis;
+    top: 0;
+    white-space: nowrap;
+    z-index: 10
+}
+
+.image-cover-img {
+    background-clip: initial;
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 10px 10px 0 0;
+    height: 350rpx;
+    position: relative;
+    vertical-align: bottom;
+    width: 100%
+}
+
+.image-cover-bottom {
+    background-image: linear-gradient(180deg,transparent,rgba(0,0,0,.6));
+    bottom: 0;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 64rpx;
+    left: 0;
+    line-height: 64rpx;
+    padding-left: 16rpx;
+    position: absolute;
+    width: 100%
+}
+
+.content {
+    padding: 16rpx
+}
+
+.content-title {
+    font-weight: 600
+}
+
+.tag-box {
+    display: flex;
+    margin-top: 8rpx;
+    overflow: hidden
+}
+
+.tag-box,.tag-box .tag {
+    box-sizing: border-box;
+    height: 32rpx
+}
+
+.tag-box .tag {
+    background: #fff;
+    border-radius: 4rpx;
+    color: #222;
+    flex-shrink: 0;
+    font-family: PingFangSC-Regular;
+    font-size: 22rpx;
+    line-height: 32rpx;
+    margin-right: 8rpx;
+    padding: 0 8rpx
+}
+
+.tag-box .tag::before {
+    border-radius: 8rpx
+}
+
+.content-price {
+    margin-top: 8rpx
+}
+
+.price-num {
+    color: #ff6257;
+    font-size: 28rpx;
+    font-weight: 600
+}
+
+.price-unit {
+    color: #999;
+    font-size: 24rpx
+}
+
+.discount {
+    background-color: #ff6257;
+    border-radius: 8rpx;
+    color: #fff;
+    font-size: 20rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-right: 8rpx;
+    padding: 0 4rpx
+}

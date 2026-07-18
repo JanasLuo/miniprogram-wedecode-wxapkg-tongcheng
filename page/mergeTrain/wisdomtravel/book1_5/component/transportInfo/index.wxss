@@ -1,0 +1,617 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/template/ttTransportInfo/index.wxss";
+
+.transport-wrap {
+    padding: 24rpx 32rpx 0;
+    position: relative
+}
+
+.transport-wrap.more-padding-gap {
+    padding: 32rpx
+}
+
+.transport-wrap .arrow-content {
+    height: 60rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60rpx
+}
+
+.transport-wrap .arrow-content-new {
+    color: #5680e9;
+    font-size: 22rpx;
+    position: absolute;
+    right: 30rpx;
+    top: 34rpx
+}
+
+.transport-wrap .arrow-grey {
+    height: 24rpx;
+    position: absolute;
+    right: 17rpx;
+    top: 17rpx;
+    width: 24rpx
+}
+
+.sametrain_station_icon {
+    background: url(https://file.40017.cn/trainwechat/hx/book1.5-icon-arrow-right@2x.png) no-repeat;
+    background-position: 50%;
+    background-size: cover;
+    height: 5rpx;
+    margin: 0 8rpx;
+    width: 25rpx
+}
+
+.travel-type {
+    background: transparent;
+    color: #fff;
+    font-weight: 600;
+    padding: 0 16rpx;
+    position: relative;
+    text-align: center;
+    z-index: 2
+}
+
+.travel-type,.travel-type wx-text {
+    font-size: 22rpx;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.travel-type wx-text {
+    display: inline-block
+}
+
+.new-travel-type {
+    padding: 0 16rpx
+}
+
+.travel-type::before {
+    background: #06c584;
+    border-radius: 16rpx 4rpx 16rpx 4rpx;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: skew(-10deg,0deg);
+    width: 100%;
+    z-index: -1
+}
+
+.travel-type.travel-self {
+    align-self: flex-start;
+    margin-top: 2rpx
+}
+
+.travel-type.back {
+    background: linear-gradient(90deg,#ff9f62,#f63)
+}
+
+.transfer-line {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: 24rpx;
+    position: relative
+}
+
+.transfer-line::after {
+    border-top: 2rpx solid #e4e4e4;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0
+}
+
+.transfer-city {
+    align-items: center;
+    background: #eff1f4;
+    border-radius: 48rpx;
+    color: #333;
+    display: inline-flex;
+    font-size: 22rpx;
+    height: 42rpx;
+    padding: 0 24rpx;
+    position: relative;
+    z-index: 1
+}
+
+.transfer-city::after {
+    border-radius: 48rpx;
+    box-sizing: border-box;
+    content: " ";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    transform: scale(.5);
+    -webkit-transform: scale(.5);
+    transform-origin: 0 0;
+    -webkit-transform-origin: 0 0;
+    width: 200%
+}
+
+.transfer-lighthigh-text {
+    align-items: center;
+    color: #5680e9;
+    display: flex;
+    padding-left: 16rpx;
+    position: relative;
+    z-index: 1
+}
+
+.highlight-right-arrow {
+    background: url("https://file.40017.cn/wisdomtravel/icon/wismini/flight-info-highlight-arrow-right.png") 50% no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.ft-brief .ft-bg-color {
+    background: linear-gradient(270deg,rgba(6,197,132,0),rgba(6,197,132,.12));
+    left: 50rpx;
+    width: 318rpx
+}
+
+.ft-brief .ft-bg-color,.ft-brief .ft-bg-color_new {
+    height: 32rpx;
+    position: absolute;
+    transform: translateY(2rpx)
+}
+
+.ft-brief .ft-bg-color_new {
+    background: linear-gradient(90deg,#fafafa 20%,hsla(0,0%,98%,0) 124%);
+    left: 125rpx;
+    width: 395rpx
+}
+
+.ft-brief .ft-desc {
+    align-items: center;
+    color: #333;
+    display: inline-flex;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 36rpx;
+    justify-content: center;
+    padding-left: 10rpx;
+    padding-right: 10rpx
+}
+
+.ft-brief .ft-desc wx-text {
+    line-height: 1
+}
+
+.ft-brief .ft-desc.desc-green {
+    color: #06c584
+}
+
+.city-wrapper {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    font-size: 0;
+    padding-top: 1rpx;
+    position: relative;
+    z-index: 1
+}
+
+.city-wrapper wx-view {
+    display: inline-block;
+    vertical-align: middle
+}
+
+.ft-brief .ft-text {
+    color: #333;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx
+}
+
+.ft-brief .ft-text .center-icon {
+    align-items: center;
+    display: flex;
+    padding: 0 8rpx
+}
+
+.station-arrow-img {
+    background: url("https://file.40017.cn/wisdomtravel/hxmix/station-arrow.png") no-repeat;
+    background-size: 100%;
+    margin: 0 8rpx;
+    transform: translateY(-6rpx)
+}
+
+.icon-flight-title-right,.station-arrow-img {
+    display: inline-block;
+    height: 6rpx;
+    width: 25rpx
+}
+
+.icon-flight-title-right {
+    background: url("https://file.40017.cn/wisdomtravel/icon/book1_5_flight_info_title_right_arrow_icon.png") no-repeat 50%;
+    background-size: contain;
+    flex: 0 0 28rpx;
+    margin-left: auto
+}
+
+.ft-brief .to-city {
+    margin-right: 12rpx
+}
+
+.ft-brief .taketime {
+    white-space: nowrap
+}
+
+.stop-pop {
+    color: #666;
+    font-size: 32rpx;
+    margin: 0 48rpx
+}
+
+.stop-pop .stop-content {
+    display: flex;
+    flex-direction: column;
+    padding: 12rpx 0 32rpx
+}
+
+.stop-pop .stop-content .stop-place-time {
+    color: #333;
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 700;
+    line-height: 32rpx;
+    padding-bottom: 24rpx
+}
+
+.stop-pop .stop-content .stop-place-time .c-center-stop-time {
+    margin-left: 10rpx
+}
+
+.stop-pop .stop-content .stop-info {
+    align-items: center;
+    background-color: #fafafa;
+    border-radius: 20rpx;
+    display: flex;
+    padding: 32rpx 28rpx
+}
+
+.stop-pop .c-left,.stop-pop .c-right {
+    flex: 1;
+    position: relative
+}
+
+.stop-pop .center-line-box {
+    align-items: center;
+    color: #999;
+    display: flex;
+    flex: 0 0 158rpx;
+    flex-direction: column;
+    font-size: 20rpx;
+    height: 90rpx;
+    margin: 0 13rpx;
+    position: relative;
+    z-index: 1
+}
+
+.stop-pop .center-line-box .c-center-stop-dash {
+    border-bottom: 4rpx dashed #ddd;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 200rpx;
+    z-index: -1
+}
+
+.flex-right.airport-box,.stop-pop .c-right {
+    text-align: right
+}
+
+.stop-pop .time {
+    color: #333;
+    font-size: 52rpx;
+    font-weight: 600;
+    line-height: 52rpx;
+    position: relative
+}
+
+.stop-pop .stop-airport {
+    display: flex;
+    justify-content: space-around
+}
+
+.stop-pop .a-airport,.stop-pop .d-airport {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.org {
+    color: #ff6a39
+}
+
+.departure-title {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 28rpx;
+    padding: 12rpx 0
+}
+
+.stop-pop .a-airport {
+    text-align: right
+}
+
+.c-center wx-i {
+    background: #fff;
+    left: 50%;
+    margin-left: -25rpx;
+    margin-top: -18rpx;
+    position: absolute;
+    text-align: center;
+    top: 50%;
+    width: 50rpx
+}
+
+.c-center wx-i,.c-center wx-i:after {
+    display: inline-block;
+    height: 36rpx
+}
+
+.c-center wx-i:after {
+    background: url("https://file.40017.cn/assets/miniApp/book1_5/icon_flightStop.png") 50% no-repeat;
+    background-size: contain;
+    content: "";
+    margin: 0 auto;
+    width: 36rpx
+}
+
+.stop-pop .add-day {
+    color: #333;
+    font-size: 18rpx;
+    font-weight: 700;
+    position: absolute;
+    right: 0rpx;
+    top: -25rpx
+}
+
+.stop-pop-out-box {
+    min-height: 350rpx
+}
+
+.normal-color {
+    color: #333
+}
+
+.import-font {
+    padding-right: 16rpx
+}
+
+.import-font,.import-font.bolder {
+    font-weight: bolder
+}
+
+.ft-brief .ft-text .ff-bg-row {
+    background: url("https://file.40017.cn/trainwechat/icon/ff-bg-row.png") no-repeat 50%;
+    background-size: contain;
+    display: inline-block;
+    height: 6rpx;
+    margin: 0 8rpx;
+    width: 25rpx
+}
+
+.arrow {
+    background: url(https://file.40017.cn/trainwechat/icon/icon-arrow-black.png) 0rpx 0rpx/28rpx 8rpx no-repeat;
+    height: 16rpx;
+    margin: 0 4rpx;
+    width: 28rpx
+}
+
+.transfer-time-tip {
+    color: #ff6a39;
+    position: relative;
+    z-index: 2
+}
+
+.transfer-time-tip_pop {
+    align-items: center;
+    background: linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.4));
+    border-radius: 26rpx;
+    display: flex;
+    padding: 6rpx 22rpx 6rpx 6rpx;
+    position: absolute;
+    top: -68rpx;
+    width: 489rpx;
+    z-index: 2
+}
+
+.transfer-time-tip_pop::after {
+    border: 12rpx solid transparent;
+    border-top-color: rgba(0,0,0,.5);
+    bottom: -22rpx;
+    content: "";
+    height: 0;
+    left: 125rpx;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 0
+}
+
+.transfer-time-tip_pop_icon {
+    background: url(https://file.40017.cn/wisdomtravel/hxmix/ff-transfer-time-tip-pop-icon@2x.png) no-repeat 50%;
+    background-size: contain;
+    height: 40rpx;
+    margin-right: 8rpx;
+    width: 40rpx
+}
+
+.transfer-time-tip_pop wx-text {
+    color: #fff;
+    flex: 1;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 1
+}
+
+.transfer-time-tip_pop_close {
+    color: #fff;
+    font-weight: bolder
+}
+
+.time-style {
+    padding-left: 10rpx
+}
+
+.multisametrain {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    padding-left: 24rpx;
+    position: relative
+}
+
+.multisametrain-count {
+    border-top: 1rpx solid #e6e6e6;
+    color: #333;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin: 32rpx -32rpx 0;
+    padding: 32rpx 32rpx 0
+}
+
+.multisametrain-count_num {
+    color: #ff6a39;
+    margin-left: 8rpx
+}
+
+.ff-brief {
+    font-size: 22rpx
+}
+
+.ff-brief,.ff-brief .ft-desc,.ff-brief .ft-text {
+    font-weight: 400
+}
+
+.ff-brief .ft-desc {
+    padding: 0
+}
+
+.ff-brief .split-s {
+    background: #e6e6e6!important;
+    margin: 8rpx!important;
+    width: 1rpx
+}
+
+.transfer-city-new {
+    background: linear-gradient(90deg,rgba(0,148,215,.05),rgba(0,148,215,0));
+    background-size: cover;
+    color: #333;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin: 24rpx 0 0 8rpx;
+    padding: 20rpx 0 20rpx 22rpx;
+    position: relative;
+    z-index: 5
+}
+
+.transfer-city-new.pb10 {
+    padding: 20rpx 0 12rpx 22rpx!important
+}
+
+.transfer-city-new .transfer-lighthigh-text {
+    padding-left: 24rpx
+}
+
+.transfer-city-new::after {
+    background: #009be2;
+    border: 10rpx solid #fff;
+    border-radius: 100%;
+    content: "";
+    height: 12rpx;
+    left: -20rpx;
+    position: absolute;
+    top: 15rpx;
+    width: 12rpx;
+    z-index: 2
+}
+
+.transfer-city-new .org {
+    color: #ff6a39!important
+}
+
+.transfer-city-new-time {
+    margin-left: 6rpx
+}
+
+.enjoy-services {
+    background: linear-gradient(90deg,rgba(0,148,215,.05),rgba(0,148,215,0))
+}
+
+.image-arrow {
+    background: url(https://file.40017.cn/trainwechat/icon/icon-arrow-right.png) no-repeat center calc(50% - 2rpx);
+    background-size: 24rpx auto;
+    height: 24rpx;
+    margin: 0 6rpx;
+    width: 24rpx
+}
+
+.taketime-city {
+    display: flex;
+    margin-right: 8rpx
+}
+
+.ft-text-ti {
+    align-items: center;
+    display: flex;
+    margin-left: 8rpx
+}
+
+.img-tit-transfer {
+    height: 36rpx;
+    margin-right: 8rpx;
+    width: 201rpx
+}
+
+.img-tit-sametrian {
+    height: 36rpx;
+    margin-right: 8rpx;
+    width: 245rpx
+}
+
+.img-tit-slogn {
+    display: flex;
+    position: relative;
+    z-index: 2
+}
+
+.arrowIcon {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/trainDetailEntry/right-arrow.png") no-repeat top/100% 100%;
+    content: "";
+    display: block;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.ff-transfer-wrap {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/book/book15/arrow-right.png") no-repeat 100%;
+    background-size: 22rpx 22rpx
+}
+
+.time-padding {
+    padding: 0 0 0 6rpx
+}

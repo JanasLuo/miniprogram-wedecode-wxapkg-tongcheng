@@ -1,0 +1,98 @@
+@import "../../../page/top/styles/safeArea.wxss";
+
+.content {
+    display: flex;
+    height: 100%
+}
+
+.left {
+    position: relative;
+    width: 140rpx
+}
+
+.left .left-content {
+    background: #f0f2f7;
+    border-radius: 0 16rpx 16rpx 0;
+    left: 0;
+    overflow: hidden;
+    position: relative;
+    top: 0;
+    width: 100%
+}
+
+.left .radius-top-right {
+    border-radius: 0 16rpx 0 0
+}
+
+.left .radius-bottom-right {
+    border-radius: 0 0 16rpx 0
+}
+
+.left .left-item {
+    color: #111;
+    font-size: 28rpx;
+    height: 92rpx;
+    line-height: 92rpx;
+    position: relative;
+    text-align: center;
+    z-index: 1
+}
+
+.left .left-item-base {
+    background: #f0f2f7;
+    height: 92rpx
+}
+
+.left .left-item-select {
+    background: #fff;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.left wx-view.left-item-select-center {
+    background: #fff
+}
+
+.left .left-item.selected {
+    font-weight: 500
+}
+
+.right {
+    flex: 1;
+    padding-left: 16rpx;
+    padding-right: 30rpx
+}
+
+.right .title {
+    color: #111;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 1
+}
+
+.right .grid {
+    display: grid;
+    gap: 12rpx;
+    grid-template-columns: repeat(2,1fr);
+    padding: 16rpx 0
+}
+
+.right .grid-item {
+    align-items: center;
+    border: 1rpx solid #e4e4e4;
+    border-radius: 8rpx;
+    color: #111;
+    display: flex;
+    font-size: 26rpx;
+    height: 80rpx;
+    justify-content: center
+}
+
+.right .grid-item.selected {
+    background: #f3fcf7;
+    border-color: #47be96;
+    color: #47be96;
+    font-weight: 500
+}

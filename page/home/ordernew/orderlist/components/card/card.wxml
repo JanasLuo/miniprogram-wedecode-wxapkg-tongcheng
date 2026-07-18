@@ -1,0 +1,109 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/desc.wxml"></import>
+<import src="./page/home/ordernew/care-old/components/card/templates/normalTitle.wxml"></import>
+<view bindtap="skipDetail" class="card {{info.LightStatus==='zhihui'?'canceled':''}}">
+    <view class="header">
+        <view class="product">
+            <image class="product-img" lazyLoad="true" src="{{info.Icon}}"></image>
+            <text class="product-name">{{info.ProductTitle}}</text>
+            <template is="activity-tag" data="{info.ExtendData.LabelInfo}" wx:if="{{info.ExtendData.LabelInfo}}"></template>
+            <block wx:else>
+                <view catchtap="goLottery" class="wechat-payment" data-linkadress="{{info.titleTip.linkUrl}}" wx:if="{{info.titleTip&&info.titleTip.tipImgUrl}}">
+                    <image class="img" mode="heightFix" src="{{info.titleTip.tipImgUrl}}"></image>
+                    <view class="payment" style="--theme-color: {{info.titleTip.color||'#21BD0A'}}" wx:if="{{info.titleTip.text}}">
+                        <text class="text">{{info.titleTip.text}}</text>
+                        <text class="iconfont icon-jinru arrow"></text>
+                    </view>
+                </view>
+            </block>
+        </view>
+        <view class="operation">
+            <view catchtap="openSharePanel" class="share" data-order="{{info}}" wx:if="{{info.ExtendData&&info.ExtendData.OrderShareNo&&caller==='allIndent'}}">
+                <image src="https://file.40017.cn/saiooc/wxordercenter/icons/icon_share.png"></image>
+            </view>
+            <view class="status" wx:if="{{info.OrderStatusDesc}}">{{info.OrderStatusDesc}}</view>
+            <image class="arrow" src="https://file.40017.cn/tcservice/wxapp/chat/image/jump.png"></image>
+        </view>
+    </view>
+    <view class="template-box">
+        <card-main cardData="{{info}}"></card-main>
+    </view>
+    <block wx:if="{{info.OrderTip&&info.OrderTip.Items&&info.OrderTip.Items.length}}">
+        <view class="message" wx:for="{{info.OrderTip.Items}}" wx:key="index">
+            <image class="message-img" src="{{item.IconUrl}}" wx:if="{{item.IconUrl}}"></image>
+            <text class="message-text one-line {{item.TipType==='warning'?'warning':''}}">{{item.Text}}</text>
+        </view>
+    </block>
+    <template is="ai-box" data="{info}" wx:if="{{aiSwitch&&info.ExtendData.DestGuideInfo}}"></template>
+    <view class="count" wx:if="{{countTime}}">
+        <image class="count-img" src="https://file.40017.cn/ddjapp/wxService/orderlist/sysj.png"></image>
+        <view class="count-text-warp">
+            <text class="count-text">剩余支付时间：</text>
+            <text class="count-text">{{countTime}}</text>
+        </view>
+    </view>
+    <view class="btnlist" wx:if="{{btnlist.length>0}}">
+        <view class="{{func.getBtnClass(btn.Info.Type)}} {{btn.HighLight===1?'green':''}}" wx:for="{{btnlist}}" wx:for-item="btn" wx:key="index">
+            <view wx:if="{{btn.Tip&&btn.Tip.TipImgUrl}}">
+                <image class="btn_hongbaoimg" src="{{btn.Tip.TipImgUrl}}"></image>
+            </view>
+            <view wx:if="{{!(btn.Tip&&btn.Tip.TipImgUrl)&&btn.Info.btnTip&&btn.Info.btnTip.tipImgUrl}}">
+                <image class="btn_zaici" mode="heightFix" src="{{btn.Info.btnTip.tipImgUrl}}"></image>
+            </view>
+            <text catchtap="btnClick" class="{{func.getSonBtnClas(btn.Info.Type)}} btn_son" data-btn="{{btn}}">{{btn.Info.Title}}</text>
+            <view class="more_Warp {{isLastCard?'translateTop more_Warp_top':'translateBottom more_Warp_bottom'}}" wx:if="{{btn.Info.Type=='gengduo'&&btn.Btnlist&&btn.Btnlist.length>0&&showMoreWarp}}">
+                <view catchtap="btnClick" class="more_child" data-btn="{{btnSec}}" wx:for="{{btn.Btnlist}}" wx:for-item="btnSec" wx:key="Type">
+                    <text class="{{func.getSonBtnClas(btn.Info.Type)}}">{{btnSec.Info.Title}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view catchtap="stopPierce" catchtouchmove="stopPierce" class="cance-warp" wx:if="{{cancel.showCancel}}">
+        <view class="cancel-mask"></view>
+        <view class="cancel-main" style="padding-bottom: 10rpx">
+            <view class="cancel-title">选择取消原因</view>
+            <scroll-view scrollY id="scrollBox" style="max-height: 400rpx; min-height:100rpx">
+                <radio-group bindchange="radioChange" class="radio-group">
+                    <label class="radio radio-group-label" wx:for="{{cancel.cancelReason}}" wx:for-item="cancelReason" wx:key="Id">{{cancelReason.Reason}}<radio class="cancel-radio" value="{{cancelReason.Id}}"></radio>
+                    </label>
+                </radio-group>
+            </scroll-view>
+            <view class="cancel-btn">
+                <view catchtap="cancelWrong" class="cancel-btn-view" style="color: #333; border-right: 1rpx solid #ccc">点错了</view>
+                <view catchtap="cancelSubmit" class="cancel-btn-view" style="color: {{cancel.couldCancel?'#18b861':'#999'}}">取消订单</view>
+            </view>
+        </view>
+    </view>
+    <view catchtap="stopPierce" catchtouchmove="stopPierce" class="modelPhoneBox" wx:if="{{showModelPhone}}">
+        <view catchtap="closeModelPhone" class="modelPhoneBox-mask"></view>
+        <view class="modelPhoneBox-main">
+            <text class="modelPhoneBox-title">联系酒店</text>
+            <view class="phoneul">
+                <view catchtap="phoneCallTask" class="phoneli one-line" data-phone="{{item}}" wx:for="{{phoneList}}" wx:key="{{item}}">
+                    <text class="phonetext">酒店电话：</text>
+                    <text class="phonenum">{{item}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="func">
+module.exports.getBtnClass = (function(btnType) {
+  if (btnType == 'zhifu' || btnType == 'wxpay') {
+    return ('btn orange')
+  };
+  if (btnType == 'dianping') {
+    return ('btn green')
+  };
+  if (btnType == 'gengduo') {
+    return ('btngengduo')
+  };
+  return ('btn default')
+});
+module.exports.getSonBtnClas = (function(btnType) {
+  if (btnType == 'gengduo') {
+    return ('btngengduo-text')
+  };
+  return ('')
+});
+</wxs>

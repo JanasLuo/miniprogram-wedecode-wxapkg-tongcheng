@@ -1,0 +1,52 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCostInfo.wxml"></import>
+<block wx:if="{{dataloaded}}">
+    <image class="topimg" src="https://file.40017.cn/top/minapp/scenery/nameTopBg.png"></image>
+    <view class="intro" wx:if="{{paySuccess}}">
+        <view class="cells cells-top">
+            <view class="tit">{{title}}</view>
+            <view class="dates">
+                <view class="cell">
+                    <view class="val">出游日期：{{date}} {{dateStr}}</view>
+                    <view bindtap="getTipMask" class="tips">
+                        <text class="tip">购票须知</text>
+                        <image class="arrow" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/ahuhao/huochepiaotj/btn_arrow_right.png"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="split-line"></view>
+        <view class="cells cells-bottom">
+            <view class="tickets">
+                <view class="tit">购票信息</view>
+                <view class="cell" wx:for="{{List}}" wx:key="index">
+                    <view class="val">{{item.productName}}{{item.policyName}}</view>
+                    <text class="number">x{{item.productQty}}</text>
+                    <view class="price">
+                        <text class="yuan">￥</text>
+                        <text class="money">{{item.money}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="intro" wx:else>
+        <view class="cells cells-failed">
+            <image class="icon" src="https://file.40017.cn/top/minapp/scenery/icon_payment_failed.png"></image>
+            <view class="tit">支付失败</view>
+            <view class="txt">支付异常...请重新支付</view>
+        </view>
+    </view>
+    <view class="buttons">
+        <view class="button">
+            <form bindsubmit="submitOrder" reportSubmit="true">
+                <button class="btn" formType="submit" loading="{{loadSubmit}}">
+                    <text class="yuan">￥</text>
+                    <text class="money">{{total}}</text>
+                    <text class="pay">{{paySuccess?'':'重新'}}支付</text>
+                </button>
+            </form>
+        </view>
+        <view class="iphone-placeholder"></view>
+    </view>
+</block>
+<template is="tipMask" data></template>

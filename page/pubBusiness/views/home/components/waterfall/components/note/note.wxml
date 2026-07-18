@@ -1,0 +1,14 @@
+<view bindtap="onClick" class="note-item">
+    <view class="relative overflow-hidden">
+        <image class="note-img" mode="widthFix" src="{{info.cover_image_url}}"></image>
+    </view>
+    <view class="content">
+        <view class="note-title ellipsis2 fw5 c222222">{{info.note_title}}</view>
+        <view class="flex-vc note-pub">
+            <image class="header" mode="aspectFill" src="{{info.user_photo_url}}"></image>
+            <view class="name ellipsis1">{{info.nickname}}</view>
+            <view class="flex-1"></view>
+            <view class="count flex-vc c6A6A6A flex-none">{{info.browse_count}}</view>
+        </view>
+    </view>
+</view>

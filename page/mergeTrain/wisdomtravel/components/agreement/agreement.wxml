@@ -1,0 +1,78 @@
+<view bind:tap="handleFlightAgreement" class="flight-rules" wx:if="{{showNewFlightAgreementText}}">预订前需阅读并同意<text>客票使用条件、行李规定、运输总条件及其他协议</text>
+</view>
+<view class="agreement-container agreement-book2 {{passengers.length>0?'':'agreement-book2-l'}}" wx:elif="{{(trafficType=='TT'||trafficType=='TTT')&&!wXxieyi}}">
+    <view bindtap="handleAgreementSelect" class="agreement-icon-png-wrap" wx:if="{{agreementData&&agreementData.length}}">
+        <view class="agreement-icon-png {{isSelected?'checked':''}}"></view>
+    </view>
+    <view class="agreement-select-wrap">
+        <view bindtap="handleAgreementSelect" class="agreement-select" wx:if="{{agreementData&&agreementData.length}}">
+            <text>我已阅读并同意</text>
+        </view>
+        <block wx:for="{{agreementData}}" wx:key="index">
+            <text bindtap="handleCheckContent" class="agreement-link" data-item="{{item}}">{{item.content&&item.content.length>0?'':'《'}}{{item.title}}{{item.content&&item.content.length>0?'':'》'}}</text>
+            <block wx:if="{{index<agreementData.length-2}}">、</block>
+            <block wx:if="{{index==agreementData.length-2}}">和</block>
+        </block>
+        <block wx:if="{{agreementData&&agreementData.length}}">，系统将记住本次选择。</block>
+    </view>
+</view>
+<view class="agreement-container agreement-container-new" wx:else>
+    <hxIcon bindtap="handleAgreementSelect" class="agreement-icon {{isSelected?'checked':''}} agreement-icon-new" name="{{isSelected?'enjoy':'uncheck'}}"></hxIcon>
+    <view class="agreement-link-content agreement-link-content-new">
+        <text bindtap="handleAgreementSelect">我已阅读并同意</text>
+        <view bindtap="handleAgreementShow" class="agreement-link-box">
+            <text class="agreement-link" wx:for="{{agreementData}}" wx:key="index">{{item.content&&item.content.length>0?'':'《'}}{{item.title}}{{item.content&&item.content.length>0?'':'》'}}</text>
+        </view>
+    </view>
+</view>
+<popMask id="agreement-mask">
+    <view class="agreement-mask-container">
+        <view class="agreement-mask-content" wx:if="{{airRules&&airRules.length}}">
+            <view class="agreement-title">我已知晓并同意注册航空会员及以下协议</view>
+            <view>
+                <text bindtap="handleFCheckContent" class="agreement-link" data-item="{{item}}" wx:for="{{airRules}}" wx:key="index">{{'《'}}{{item.ruleName}}{{'》'}}</text>
+            </view>
+        </view>
+        <view class="agreement-mask-content">
+            <view>
+                <text style="color:#666666">我已阅读并同意</text>
+                <text bindtap="handleCheckContent" class="agreement-link" data-item="{{item}}" wx:for="{{agreementData}}" wx:key="index">{{item.content&&item.content.length>0?'':'《'}}{{item.title}}{{item.content&&item.content.length>0?'':'》'}}</text>
+                <block wx:if="{{allAddValueList&&allAddValueList.length&&!multiFlag&&trafficType!='TTT'&&!isNewAgreement}}">
+                    <text style="color:#666666">并购买</text>
+                    <text bindtap="handleCheckAddValue" class="agreement-link" data-item="{{item}}" wx:for="{{allAddValueList}}" wx:key="index">{{item.productName||item.categoryName}}<text wx:if="{{index<allAddValueList.length-1}}">、</text>
+                    </text>
+                </block>
+            </view>
+        </view>
+    </view>
+    <view class="agreement-btn">
+        <view bindtap="handleAgreeNext">{{isNewAgreementText?'下一步':'同意并继续'}}</view>
+    </view>
+</popMask>
+<popMask id="content-mask">
+    <view class="agreement-mask-content">
+        <rich-text nodes="{{currentAgreement.content}}"></rich-text>
+    </view>
+    <view class="safe-area"></view>
+</popMask>
+<additionalServices id="additionalServices" showBtn="{{false}}" transferType="{{transferType}}"></additionalServices>
+<descMask content="{{insMask.content}}" currentData="{{insMask.currentData}}" id="insMask" title="{{insMask.title}}" type="{{insMask.type}}" visible="{{insMask.visible}}"></descMask>
+<popMask config="{{giftBagTipsConfig}}" id="giftBagTips">
+    <view class="giftBag-head" slot="head">
+        <view>{{packageInfo.productName}}</view>
+    </view>
+    <view class="giftBag-content">
+        <view wx:for="{{packageInfo.packageList}}" wx:key="index">
+            <view class="fs-30 giftBag-tit" wx:if="{{index===0}}">
+                <text>{{packageInfo.productName}}</text>
+            </view>
+            <view class="fs-30 giftBag-tit" wx:if="{{index>0}}">
+                <text>{{index}}.{{item.title}}</text>
+            </view>
+            <view class="fs-28 giftBag-tips" wx:if="{{item.content}}">
+                <parseHtml html="{{item.content}}"></parseHtml>
+            </view>
+            <view class="fs-28 giftBag-tips" wx:if="{{item.contentList}}" wx:for="{{item.contentList}}" wx:for-item="list" wx:key="list">{{list}}</view>
+        </view>
+    </view>
+</popMask>

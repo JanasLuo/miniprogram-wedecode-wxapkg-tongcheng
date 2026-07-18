@@ -1,0 +1,20 @@
+<template name="retainPopup">
+    <dialog bind:cancel="cancelRetainPopup" bind:confirm="confirmRetainPopup" buttonType="primary" cancelText="{{adItems[0].cancel}}" compatiblePosition="fixed" confirmText="slot" contentStyle="display: flex;flex-direction: column;padding: 0;" overlayClose="{{false}}" show="{{showRetainPopup}}" title="{{adItems[0].title}}" titleStyle="{{adItems[0].voucher&&adItems[0].voucherName?'padding-bottom: 0;':''}}" transitionStyle="background: linear-gradient( 180deg, {{adItems[0].startColor}} 0%, {{adItems[0].endColor}} 100%) 0 0 / 100% 360rpx no-repeat, #FFFFFF;" zIndex="{{popupzIndex}}">
+        <view class="retainPopupCountdown" wx:if="{{adItems[0].type==='1'&&adItems[0].retainTime}}">仅剩<view class="retainPopupCountdownTime">{{adItems[0].hours}}</view>:<view class="retainPopupCountdownTime">{{adItems[0].minutes}}</view>:<view class="retainPopupCountdownTime">{{adItems[0].seconds}}</view>
+        </view>
+        <rich-text class="retainPopupSubTitle" nodes="{{adItems[0].subTitle}}" wx:if="{{adItems[0].type!=='1'}}"></rich-text>
+        <view class="retainVoucher popupVoucher" wx:if="{{adItems[0].voucher&&adItems[0].voucherName}}">
+            <view class="price">
+                <view class="yen">￥</view>{{adItems[0].voucher}}</view>
+            <view class="name">
+                <view>{{adItems[0].voucherName}}</view>
+                <rich-text class="desc" nodes="{{adItems[0].subTitle}}" wx:if="{{adItems[0].type==='1'}}"></rich-text>
+            </view>
+        </view>
+        <image mode="widthFix" src="{{adItems[0].voucherImg}}" style="width: 100%" wx:elif="{{adItems[0].voucherImg}}"></image>
+        <view slot="confirm">
+            <view class="retainTimer" wx:if="{{adItems[0].type!=='1'&&adItems[0].retainTime}}">剩余时间：{{adItems[0].retainTime}}</view>
+            <rich-text nodes="{{adItems[0].confirm}}"></rich-text>
+        </view>
+    </dialog>
+</template>

@@ -1,0 +1,117 @@
+<import src="./card/template/general.wxml"></import>
+<template name="trip-content">
+    <view class="order-list">
+        <view class="card-wrap">
+            <view class="cr-wrap {{(navToolsInAB!='A'||yqd)&&'cr-wp-2'}}" wx:if="{{crTabs&&crTabs.length}}">
+                <view class="ctb-wrap">
+                    <view class="ctb-blc"></view>
+                    <view class="ctb-bg"></view>
+                    <scroll-view class="ctb-scroll" scrollLeft="{{crTabLeft}}" scrollWithAnimation="{{true}}" scrollX="{{true}}">
+                        <view class="ctb-its">
+                            <view catchtap="chgeCrTab" class="ctb-it fs26 fc0 {{crCurtTab===index?'active fs30 fb':''}}" data-idx="{{index}}" data-itm="{{item}}" id="cr_tab_{{index}}" wx:for="{{crTabs}}" wx:key="{{index}}">{{item.entranceName}}</view>
+                        </view>
+                    </scroll-view>
+                </view>
+                <view catchtap="chgeCrCont" class="ctb-cont">
+                    <view class="sty-2 flc" wx:if="{{crObj.entranceType=='909'||crObj.entranceType=='1016'}}">
+                        <view class="s2-img-wrap">
+                            <image class="s2-img-1" mode="aspectFill" src="{{crObj.rc.imageUrl}}"></image>
+                            <view class="s2-img-tag fs18 fcf" wx:if="{{crObj.rc.productTypeDesc}}">{{crObj.rc.productTypeDesc}}</view>
+                        </view>
+                        <view class="s2-cont flx fdc flx1">
+                            <text class="s2-main s2-main-1 fs32 fc0 fb text-ellipsis">{{crObj.rc.mainTitle}}</text>
+                            <view class="s2-sub s2-sub-1 flc flex-between-vc">
+                                <text class="s2-txt fs26 fc6 text-ellipsis">
+                                    <block wx:if="{{crObj.rc.dayDesc*1>0}}">
+                                        <text class="fc0 fb">{{crObj.rc.dayDesc}}</text>天</block>
+                                    <block wx:if="{{crObj.rc.nightDesc*1>0}}">
+                                        <text class="fc0 fb">{{crObj.rc.nightDesc}}</text>晚</block>
+                                    <block wx:if="{{crObj.rc.amount*1>0}}">
+                                        <text class="fc0 fb {{crObj.rc.dayDesc*1>0||crObj.rc.nightDesc*1>0?'s2-price':''}}">¥{{crObj.rc.amount}}</text>起</block>
+                                </text>
+                                <view class="s2-btn fs24 fcf fb no-shrink">{{crObj.rc.btnText}}</view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="sty-1 flx fdc" wx:else>
+                        <image class="s1-img s1-img-1" mode="aspectFit" src="{{crObj.rc.imageUrl}}" wx:if="{{crObj.rc.imageUrl}}"></image>
+                        <view class="flc" wx:else>
+                            <text class="s1-txt fs32 fc0 fb text-ellipsis {{crObj.rc.mt30?'s1-t-30':''}}">{{crObj.rc.mainTitle}}</text>
+                            <view class="s1-txt-tag fs18 no-shrink" wx:if="{{crObj.rc.labelTextTwo}}">{{crObj.rc.labelTextTwo}}</view>
+                            <view class="s1-tags flc no-shrink" wx:if="{{crObj.rc.rightsList&&crObj.rc.rightsList.length}}">
+                                <image class="s1-tag" src="https://pic5.40017.cn/i/ori/1DuSr7oyZIk.png"></image>
+                                <text class="s1-tag-txt fs20 no-shrink">{{crObj.rc.rightsList[0]}}</text>
+                            </view>
+                        </view>
+                        <view class="s1-sub flc flex-between-vc">
+                            <view class="s1-sub-wrap flc" wx:if="{{crObj.rc.subTitleStyleType===1}}">
+                                <block wx:if="{{crObj.rc.grade>0&&crObj.rc.grade<=5}}">
+                                    <view class="sub-wrap flc no-shrink {{crObj.rc.grade===1?'subwp-1':''}} {{crObj.rc.grade===2?'subwp-2':''}} {{crObj.rc.grade===3?'subwp-3':''}} {{crObj.rc.grade===4?'subwp-4':''}} {{crObj.rc.grade===5?'subwp-5':''}}">
+                                        <text class="sub-1 fs24 text-ellipsis" wx:if="{{crObj.rc.subTitle}}">{{crObj.rc.subTitle}}</text>
+                                        <view class="sub-2-3 flc no-shrink" wx:if="{{crObj.rc.subTitleOne||crObj.rc.subTitleTwo}}">
+                                            <text class="sub-2 fs24 text-ellipsis" wx:if="{{crObj.rc.subTitleOne}}">{{crObj.rc.subTitleOne}}</text>
+                                            <text class="sub-3 fs24 text-ellipsis" wx:if="{{crObj.rc.subTitleTwo}}">{{crObj.rc.subTitleTwo}}</text>
+                                        </view>
+                                    </view>
+                                    <text class="sub-4 flx1 fs24 fc6 text-ellipsis" wx:if="{{crObj.rc.subTitleThree}}">{{crObj.rc.subTitleThree}}</text>
+                                </block>
+                                <text class="flx1 fs24 fc6 text-ellipsis" wx:else>{{crObj.rc.subTitle||''}}</text>
+                            </view>
+                            <view class="s1-sub-wrap flc" wx:else>
+                                <text class="fs24 fc6 fb no-shrink">{{crObj.rc.dayDesc?crObj.rc.dayDesc:crObj.rc.countDownSeconds>0&&yqdRwStr?yqdRwStr+'内':''}}</text>
+                                <text class="flx1 fs24 fc6 text-ellipsis" wx:if="{{crObj.rc.subTitle}}">{{crObj.rc.subTitle}}</text>
+                                <text class="s1-mny-txt fs24 fb no-shrink" wx:if="{{crObj.rc.amount*1>0}}">{{crObj.rc.mainTitleOne}}¥{{crObj.rc.amount}}</text>
+                                <view class="flc fs26 fc6 no-shrink">{{crObj.rc.subTitleOne}}<text class="s1-jq-rc fc0 fb text-ellipsis" wx:if="{{crObj.rc.resourceName}}">{{crObj.rc.resourceName}}</text>{{crObj.rc.subTitleTwo}}</view>
+                            </view>
+                            <view class="s1-sub-btn fs24 fcf fb flc no-shrink">{{crObj.rc.btnText}}</view>
+                            <view class="s1-sub-tag fs18 fcf" wx:if="{{crObj.rc.labelText}}">{{crObj.rc.labelText}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="cr-wrap {{navToolsInAB!='A'&&'cr-wp-2'}} yqd-wrap flc flex-between-vc" wx:if="{{yqd}}">
+                <view class="yqd-cont flc">
+                    <image class="s1-tag no-shrink" src="https://pic5.40017.cn/i/ori/1DuSr7oyZIk.png"></image>
+                    <text class="yqd-txt fs28 fc0 fb text-ellipsis">{{yqd.mainTitle||''}}</text>
+                    <text class="yqd-mny fs28 fb no-shrink">{{yqd.amount*1>0?'¥'+yqd.amount:''}}</text>
+                </view>
+                <view catchtap="onYqdCashOut" class="yqd-btn flc no-shrink" data-yqd="{{yqd}}">
+                    <image class="yqd-btn-icon" src="https://pic5.40017.cn/i/ori/1B7mVpGCDV6.png"></image>
+                    <text class="fs24 fcf">微信提现</text>
+                </view>
+            </view>
+            <template is="import-12306" data="{{isLs:true}}" wx:if="{{navToolsInAB!='A'}}"></template>
+            <view class="{{groupindex==0&&'cd-container'}} {{groupindex!=0&&'cd-container2'}} {{(!crTabs||!crTabs.length)&&!yqd&&navToolsInAB=='A'&&'cd-container3'}}" wx:for="{{orderList}}" wx:for-index="groupindex" wx:key="odk_{{groupindex}}">
+                <view class="dt-cty flc" id="{{'fixed-date-'+groupindex}}">
+                    <image class="gp-img no-shrink" src="https://pic5.40017.cn/i/ori/1DoQYZKB5jW.png" wx:if="{{groupindex==0}}"></image>
+                    <image class="gp-img2 no-shrink" src="https://pic5.40017.cn/i/ori/1DoXvXlWauQ.png" wx:else></image>
+                    <text class="fs36 fc0 fb no-shrink">{{item.localDateDisplayDate}}</text>
+                    <text class="dt-wk fs24 fc0 no-shrink">{{item.localDateDisplayWeek}} {{item.localDateDisplayDay}}</text>
+                    <text class="fs20 fc9 no-shrink" wx:if="{{item.localDateDescOne}}">{{item.localDateDescOne}}</text>
+                </view>
+                <view class="fixed-date new-fix-dt" style="{{'top: '+headerTop+(pageNavAB?0:40)+'px; z-index: '+10+groupindex+';'}}" wx:if="{{item.dtOpty&&!siglCd&&!pcPltf}}">
+                    <view class="new-dt-cty flc">
+                        <image class="gp-img no-shrink" src="https://pic5.40017.cn/i/ori/1DoQYZKB5jW.png" wx:if="{{groupindex==0}}"></image>
+                        <image class="gp-img2 no-shrink" src="https://pic5.40017.cn/i/ori/1DoXvXlWauQ.png" wx:else></image>
+                        <text class="fs36 fc0 fb no-shrink">{{item.localDateDisplayDate}}</text>
+                        <text class="dt-wk fs24 fc0 no-shrink">{{item.localDateDisplayWeek}} {{item.localDateDisplayDay}}</text>
+                        <text class="fs20 fc9 no-shrink" wx:if="{{item.localDateDescOne}}">{{item.localDateDescOne}}</text>
+                    </view>
+                </view>
+                <view class="card-backline card-order fic {{orderindex!==0?'cdbkl-top':''}} {{orderindex==0&&'cdbkl-top2'}} {{orderindex!==item.cardList.length-1?'cdbkl-botm':''}} {{orderindex!==item.cardList.length-1&&'cdbkl-btm2'}}" id="{{order.journeyCardUniqueKey}}" style="margin-bottom: {{40+(order.tags&&order.tags.length?20:0)+'rpx'}}" wx:for="{{item.cardList}}" wx:for-index="orderindex" wx:for-item="order" wx:key="index">
+                    <view class="card-part fill-grow card-comp">
+                        <view class="time-calen-div {{orderindex==0&&'t-c-div2'}}"></view>
+                        <view class="card-event-wrap card-pintop">
+                            <trip-hotel3 groupindex="{{groupindex}}" orderindex="{{orderindex}}" wx:if="{{order.cdType==='hotel'}}"></trip-hotel3>
+                            <trip-train3 groupindex="{{groupindex}}" orderindex="{{orderindex}}" wx:elif="{{order.cdType==='train'}}"></trip-train3>
+                            <trip-flight3 groupindex="{{groupindex}}" orderindex="{{orderindex}}" wx:elif="{{order.cdType==='flight'}}"></trip-flight3>
+                            <trip-joint3 groupindex="{{groupindex}}" orderindex="{{orderindex}}" wx:elif="{{order.cdType==='joint'}}"></trip-joint3>
+                            <trip-car3 groupindex="{{groupindex}}" orderindex="{{orderindex}}" wx:elif="{{order.cdType==='car'}}"></trip-car3>
+                            <trip-other3 groupindex="{{groupindex}}" orderindex="{{orderindex}}" wx:else></trip-other3>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

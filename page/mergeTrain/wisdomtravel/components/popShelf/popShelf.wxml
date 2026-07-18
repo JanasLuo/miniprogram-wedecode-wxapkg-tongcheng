@@ -1,0 +1,42 @@
+<hxModal bind:cancel="handleCancel" bind:confirm="handleConfirm" cancelColor="{{cancelColor}}" cancelText="{{transferType=='FF'?'':popShelf.configTextList.popLButton}}" closeOnClickOverlay="{{closeOnClickOverlay}}" confirmText="" extendConfig="{{extendConfig}}" visible="{{visible}}" zIndex="{{zIndex}}">
+    <view class="ff-recommend-container" wx:if="{{transferType=='FF'}}">
+        <view class="ff-recommend-t" wx:if="{{popShelf.configTextList.recommendPoint&&popShelf.configTextList.recommendPoint.length}}">{{popShelf.configTextList.recommendPoint[0]}}<view class="ff-recommend-t-sub" wx:if="{{popShelf.configTextList.recommendPoint.length==2}}">{{popShelf.configTextList.recommendPoint[1]}}</view>
+        </view>
+        <view class="ff-recommend-i" style="{{'background-image: url('+popShelf.configTextList.retainImgUrl+');'}}" wx:if="{{popShelf.configTextList.retainImgUrl}}"></view>
+        <view class="ff-recommend-c">
+            <view class="ff-c-t">{{popShelf.salePointSummary}}</view>
+            <view class="ff-c-s">
+                <view>{{popShelf._categoryType=='9011'?'添加 ':''}}{{popShelf.categoryType!='9011'&&popShelf._categoryType!='9011'?popShelf.categoryName:popShelf.productName}}{{subPTitle}}</view>
+                <hxIcon catchtap="clickTipIcon" class="information-line" data-item="{{popShelf}}" data-pos="3" name="information-line" wx:if="{{tipIconVisible}}"></hxIcon>
+                <view class="ff-c-sp">¥{{salePrice||popShelf.salePrice}}/{{popShelf.unit}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="ins-recommend-container" wx:else>
+        <hxIcon catchtap="handleClose" class="ins-close" name="close" wx:if="{{closeIconVisible}}"></hxIcon>
+        <view class="ins-title">{{transferType=='TT'?popShelf.configTextList.popTitle1:popShelf.configTextList.popTitle}}</view>
+        <view class="ins-sub-title">{{transferType=='TT'?popShelf.configTextList.popTitle2:popShelf.configTextList.recommendPoint}}<hxIcon catchtap="clickTipIcon" class="tip-icon" name="information-line" wx:if="{{tipIconVisible}}"></hxIcon>
+        </view>
+        <view class="ins-info flex-center-between">
+            <hxIcon name="{{popShelf.configTextList.iconfontName}}" wx:if="{{popShelf.configTextList.iconfontName}}"></hxIcon>
+            <image class="image-style" mode="aspectFit" src="{{transferType=='TT'?popShelf.configTextList.bannerImgUrl:popShelf.configTextList.packHeadImgUrl}}" wx:if="{{transferType=='TT'&&popShelf.configTextList.bannerImgUrl||popShelf.configTextList.packHeadImgUrl}}"></image>
+            <view class="ins-info-text">
+                <view class="info-title">{{popShelf.productName}}</view>
+                <view wx:for="{{salePointSummaryArr}}">{{item}}</view>
+            </view>
+            <view class="info-title1">¥{{popShelf.salePrice}}/{{popShelf.unit}}</view>
+        </view>
+    </view>
+    <view class="ins-cancel-btn" slot="cancel" wx:if="{{transferType=='FF'}}">暂不需要</view>
+    <view class="ins-custom-btn {{transferType=='FF'?'ins-custom-ffbtn':''}}" slot="confirm">
+        <block wx:if="{{transferType=='FF'}}">
+            <view class="ff-price">+¥{{salePrice||popShelf.salePrice}}/{{popShelf.unit}}</view>
+            <view class="ff-btn">继续支付</view>
+        </block>
+        <block wx:else>
+            <view wx:if="{{popShelf.categoryType=='9030'}}">{{popShelf.configTextList.popRButton}}+¥{{popShelf.salePrice}}</view>
+            <view wx:else>{{popShelf.configTextList.popRButton}}+¥{{popShelf.salePrice}}/{{popShelf.unit}}</view>
+        </block>
+        <view></view>
+    </view>
+</hxModal>

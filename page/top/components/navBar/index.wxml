@@ -1,0 +1,14 @@
+<view class="navbar" style="color:{{color}};background:{{background}}">
+    <view class="NavBar-statusBar" style="height:{{statusBarHeight}}px"></view>
+    <view class="NavBar-titlebar" style="height:{{navBarHeight}}px">
+        <view class="capsule-holder" style="width:{{menuWidth}}px" wx:if="{{isIPhone}}"></view>
+        <view class="NavBar-left {{!firstPage&&showHome?'NavBar-left-more':''}} {{isIPhone?'posBox':''}}" wx:if="{{showHome||!firstPage}}">
+            <mpImage bind:tap="handleBack" mode="aspectFit" myClass="NavBar-BackIcon {{showHome?isDarkBtn?'border-right':'border-right-w':''}}" src="{{isDarkBtn?'/image/Back.1eb73b.svg':'/image/Back.white.svg'}}" wx:if="{{!firstPage}}"></mpImage>
+            <mpImage bind:tap="backHome" mode="aspectFit" myClass="NavBar-HomeIcon" src="{{isDarkBtn?'/image/Home.d8a7dc.svg':'/image/Home.white.svg'}}" wx:if="{{showHome}}"></mpImage>
+        </view>
+        <view class="NavBar-content">
+            <view class="NavBar-content-title" style="text-align:{{isIPhone?'center':'left'}}">{{title}}</view>
+        </view>
+        <view class="capsule-holder" style="width:{{menuWidth}}px"></view>
+    </view>
+</view>

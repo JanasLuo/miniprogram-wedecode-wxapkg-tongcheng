@@ -1,0 +1,39 @@
+<view class="layer" wx:if="{{show}}">
+    <view class="pop">
+        <view class="top">
+            <view class="t-title">学生购票须知</view>
+            <view class="t-sub-title">
+                <text class="stu-name">{{stuList&&stuList[0].name}}</text>乘客类型为学生票</view>
+        </view>
+        <view class="main">
+            <view class="m-title">以下场景学生票不可取票：</view>
+            <view class="m-sub-title">(新生及中小学生请携带证件到车站售票口办理）</view>
+            <view class="list">
+                <view class="item flex-box">
+                    <view class="left">
+                        <image class="i-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/product/img/20200521/yh.png"></image>
+                    </view>
+                    <view class="right">
+                        <view class="l-title">超过优惠次数</view>
+                        <view class="l-sub-title">学生票优惠每年最多4次的购票优惠</view>
+                        <view class="l-sub-title" style="color: #FF7864" wx:if="{{hxTips}}">{{hxTips}}</view>
+                    </view>
+                </view>
+                <view class="item flex-box">
+                    <view class="left">
+                        <image class="i-icon" mode="aspectFit" src="https://file.40017.cn/trainwechat/product/img/20200521/qj.png"></image>
+                    </view>
+                    <view class="right">
+                        <view class="l-title">乘车区间不在优惠区间内</view>
+                        <view class="l-sub-title">必须与学生证优惠区间保持一致</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="btns flex-box">
+            <view bind:tap="tapLeftBtnFn" class="btn thin-border-all">{{leftBtnText}}</view>
+            <view class="flex1"></view>
+            <view bind:tap="tapRightBtnFn" class="btn thin-border-all">{{rightBtnText}}</view>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,129 @@
+page {
+    background-color: #f8f8f8;
+    overflow: hidden
+}
+
+.container {
+    background: #fff;
+    padding: 40rpx 32rpx
+}
+
+.title {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #222;
+    display: -webkit-box;
+    font-family: PingFangSC-Medium,PingFang SC;
+    font-size: 34rpx;
+    font-weight: 500;
+    line-height: 46rpx;
+    margin-bottom: 32rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.detail {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40rpx
+}
+
+.line {
+    background: #bbc9dc;
+    height: 2rpx;
+    margin: 4rpx 0;
+    position: relative;
+    width: 290rpx
+}
+
+.line::after {
+    border: none;
+    border-left: 10rpx solid #bbc9dc;
+    border-top: 10rpx solid transparent;
+    content: "";
+    display: block;
+    height: 0;
+    position: absolute;
+    right: -3rpx;
+    top: -8rpx;
+    width: 0
+}
+
+.middle {
+    text-align: center
+}
+
+.line1 {
+    background: #eee;
+    height: 1px;
+    margin-bottom: 40rpx;
+    transform: scaleY(.5);
+    width: 100%
+}
+
+.item-box {
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-weight: 400
+}
+
+.item-box.right {
+    text-align: right
+}
+
+.item-txt {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 36rpx
+}
+
+.main-txt {
+    color: #222;
+    font-size: 34rpx;
+    line-height: 46rpx
+}
+
+.sub-txt {
+    color: #333
+}
+
+.order-info {
+    color: #666;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 26rpx;
+    font-weight: 400;
+    margin-bottom: 40rpx
+}
+
+.info-item~.info-item {
+    margin-top: 16rpx
+}
+
+.label {
+    display: inline-block;
+    margin-right: 30rpx;
+    width: 195rpx
+}
+
+.value {
+    color: #333
+}
+
+.value.price {
+    color: #f70
+}
+
+.btn-class,.value.price {
+    font-family: PingFangSC-Medium,PingFang SC;
+    font-weight: 500
+}
+
+.btn-class {
+    background: linear-gradient(90deg,#ffa50a,#f70);
+    border-radius: 12rpx;
+    color: #fff;
+    font-size: 34rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center;
+    width: 100%
+}

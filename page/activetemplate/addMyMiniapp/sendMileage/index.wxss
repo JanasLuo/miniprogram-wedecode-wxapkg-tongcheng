@@ -1,0 +1,128 @@
+.page {
+    background: #f2f8f2;
+    min-height: 100vh
+}
+
+.header wx-image {
+    display: block;
+    height: 840rpx;
+    margin-bottom: 50rpx;
+    width: 100%
+}
+
+.h1 {
+    position: relative
+}
+
+.h1 wx-image {
+    display: block;
+    height: 54rpx;
+    width: 100%
+}
+
+.h1 .progress {
+    background: #fff;
+    border-radius: 30rpx;
+    height: 120rpx;
+    margin: 30rpx;
+    width: 690rpx
+}
+
+.content {
+    padding: 0 30rpx
+}
+
+.step {
+    background: #fff;
+    border-radius: 30rpx;
+    box-shadow: 5rpx 5rpx hsla(96,56%,64%,.1);
+    margin-bottom: 30rpx;
+    padding-bottom: 30rpx
+}
+
+.h2 {
+    color: #000;
+    font-size: 32rpx;
+    justify-content: start;
+    line-height: 60rpx;
+    padding: 30rpx 0
+}
+
+.h2 wx-image {
+    display: block;
+    height: 64rpx;
+    margin-right: 20rpx;
+    width: 64rpx
+}
+
+.h2>wx-view {
+    flex: 1
+}
+
+.h2 .spotBtn {
+    display: block;
+    height: 60rpx;
+    margin: 0 16rpx;
+    width: 84rpx
+}
+
+.h2 .red {
+    color: #ff016d;
+    font-weight: bolder
+}
+
+.img {
+    display: block;
+    margin: 0 auto;
+    width: 650rpx
+}
+
+.footer,.img {
+    height: 150rpx
+}
+
+.footer {
+    padding: 30rpx 0;
+    width: 100%
+}
+
+.btn {
+    background: url("https://file.40017.cn/touchweixinqq/wxapp/act/img/addDesktop/btn.png") no-repeat 50%;
+    background-size: contain;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 90rpx;
+    line-height: 80rpx;
+    margin: auto;
+    padding-bottom: 10rpx;
+    text-align: center;
+    transition: all .3 linear;
+    width: 520rpx
+}
+
+.show {
+    opacity: 1;
+    z-index: 1
+}
+
+.addTips {
+    height: 790rpx;
+    right: 20rpx;
+    top: 0;
+    width: 640rpx
+}
+
+.addTips,.statusDialog {
+    display: block;
+    position: fixed;
+    z-index: 11
+}
+
+.statusDialog {
+    height: 400rpx;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 580rpx
+}

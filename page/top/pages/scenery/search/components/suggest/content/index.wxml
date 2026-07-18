@@ -1,0 +1,27 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCostInfo.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopParkInfo.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCrowdRest.wxml"></import>
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopInstruction.wxml"></import>
+<view>
+    <view class="flex-start-between">
+        <view class="suggest-content-main flex-center-start flex-1">
+            <template is="search_suggest_title" data="{{title:resource.formatedTitle,isDayTrip:resource.viewType==='dayTour'}}"></template>
+            <template is="search_suggest_star" data="{{resource:resource}}" wx:if="{{resource.viewType==='scenery'}}"></template>
+            <template is="search_suggest_tags" data="{{list:subTitleList}}" wx:elif="{{subTitleList&&subTitleList.length}}"></template>
+        </view>
+        <view class="suggest-content-right" wx:if="{{resource.showPrice&&resource.showPrice.showDesc||resource.showPriceDesc||showMore}}">
+            <view class="show-more flex-center" wx:if="{{showMore}}">
+                <view class="text" wx:if="{{resource.suffixDesc}}">{{resource.suffixDesc}}</view>
+                <mpImage myClass="array-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_array_grey.png"></mpImage>
+            </view>
+            <search-suggest-price customClass="suggest-content-price" prefix="{{resource.showPrice&&resource.showPrice.prefixDesc}}" priceDesc="{{resource.showPrice&&resource.showPrice.showDesc||resource.showPriceDesc}}" suffix="{{resource.viewType==='wifi'?'/天起':'起'}}" wx:else></search-suggest-price>
+        </view>
+    </view>
+    <view class="suggest-content-label {{!(resource.secondTitleList&&resource.secondTitleList.length)&&resource.viewType==='scenery'&&resource.promotionLabelList&&resource.promotionLabelList.length?'h-24px mt-12px':''}}">
+        <template is="search_suggest_tags" data="{{list:resource.formatedSecondTitleList}}" wx:if="{{resource.formatedSecondTitleList&&resource.formatedSecondTitleList.length}}"></template>
+        <view class="suggest-content-discount" wx:if="{{resource.promotionLabelListStr&&resource.promotionLabelListStr.length}}">
+            <template is="search_suggest_tags" data="{{list:resource.promotionLabelListStr}}"></template>
+        </view>
+    </view>
+    <template is="search_suggest_category" data="{{resource:resource}}" wx:if="{{resource.hotDest&&resource.hotDest.length}}"></template>
+</view>

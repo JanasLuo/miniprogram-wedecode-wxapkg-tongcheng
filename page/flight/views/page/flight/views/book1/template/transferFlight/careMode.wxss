@@ -1,0 +1,15 @@
+.care-mode .f_trans .f2lt .time {
+    font-size: 42rpx
+}
+
+.care-mode .f_trans .a-t-p .cross,.care-mode .f_trans .line-b .stop-t {
+    font-size: 20rpx
+}
+
+.care-mode .leave-num,.care-mode .price-sign {
+    font-size: 24rpx
+}
+
+.care-mode .price-num {
+    font-size: 42rpx
+}

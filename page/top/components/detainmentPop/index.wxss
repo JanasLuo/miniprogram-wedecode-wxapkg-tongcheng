@@ -1,0 +1,241 @@
+@import "../../page/top/styles/font.wxss";
+
+.detainmentPop .detainment_popMask {
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 3001
+}
+
+.detainmentPop .detainment_popMask,.detainmentPop .detainment_popMask .popContainer {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.hotel-red-packet {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 30rpx;
+    display: flex;
+    flex-direction: column;
+    padding: 40rpx 0;
+    width: 620rpx
+}
+
+.red-packet-title-single {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 500;
+    line-height: 38rpx;
+    padding-bottom: 30rpx;
+    text-align: center;
+    width: 100%
+}
+
+.red-packet-card {
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 174rpx;
+    margin-bottom: 33rpx;
+    width: 543rpx
+}
+
+.red-packet-card .red-packet-card-left {
+    align-items: center;
+    background-color: #fafffd;
+    border: 2rpx solid #bbeed7;
+    border-radius: 16rpx 0 0 16rpx;
+    box-sizing: border-box;
+    color: #08bb7e;
+    display: flex;
+    flex-shrink: 0;
+    height: 100%;
+    justify-content: center;
+    position: relative;
+    right: -2rpx;
+    width: 170rpx
+}
+
+.red-packet-card .red-packet-card-left .align-baseline {
+    align-items: baseline;
+    display: inline-flex
+}
+
+.red-packet-card .red-packet-card-left .align-baseline .currency {
+    font-size: 40rpx
+}
+
+.red-packet-card .red-packet-card-left .hight-icon {
+    align-items: center;
+    background: #04c785;
+    border-bottom-left-radius: 2rpx;
+    border-bottom-right-radius: 16rpx;
+    border-top-left-radius: 16rpx;
+    border-top-right-radius: 2rpx;
+    color: #fff;
+    display: flex;
+    font-size: 22rpx;
+    height: 30rpx;
+    justify-content: center;
+    left: -2rpx;
+    position: absolute;
+    top: -2rpx;
+    width: 63rpx
+}
+
+.red-packet-card .divider {
+    flex-shrink: 0;
+    height: 174rpx;
+    position: relative;
+    width: 36rpx;
+    z-index: 10
+}
+
+.red-packet-card .red-packet-card-right {
+    align-items: flex-start;
+    background-color: #fafffd;
+    border: 2rpx solid #bbeed7;
+    border-radius: 0 16rpx 16rpx 0;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+    left: -2rpx;
+    padding: 0 26rpx;
+    position: relative;
+    width: 0
+}
+
+.red-packet-card .red-packet-card-right .coupon-name {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    word-wrap: break-word;
+    color: #111;
+    display: -webkit-box;
+    font-size: 38rpx;
+    font-weight: 500;
+    line-height: 38rpx;
+    margin-bottom: 12rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.red-packet-card .red-packet-card-right .end-date {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 34rpx
+}
+
+.action-button-box {
+    align-items: center;
+    display: flex;
+    height: 88rpx;
+    justify-content: space-between;
+    padding: 0 48rpx;
+    position: relative;
+    width: 100%
+}
+
+.action-button-left {
+    background: #fff;
+    border: 2rpx solid hsla(0,0%,40%,.5);
+    border-radius: 90rpx;
+    box-sizing: border-box;
+    color: #666;
+    width: 218rpx
+}
+
+.action-button-left,.action-button-right {
+    align-items: center;
+    display: flex;
+    font-size: 34rpx;
+    height: 100%;
+    justify-content: center
+}
+
+.action-button-right {
+    background: #08bb7e;
+    border-radius: 90rpx;
+    color: #fff;
+    font-weight: 500;
+    width: 293rpx
+}
+
+.action-button-icon {
+    height: 55rpx;
+    position: absolute;
+    right: 28rpx;
+    top: -25rpx;
+    width: 184rpx
+}
+
+.freeCancellation {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 30rpx;
+    display: flex;
+    flex-direction: column;
+    padding-top: 50rpx;
+    width: 620rpx
+}
+
+.freeCancellation .title {
+    color: #111;
+    font-size: 40rpx;
+    font-weight: 500
+}
+
+.freeCancellation .title wx-text {
+    white-space: nowrap
+}
+
+.freeCancellation .content {
+    align-items: center;
+    color: #111;
+    display: flex;
+    flex-direction: column;
+    font-size: 30rpx;
+    justify-content: center;
+    line-height: 44rpx;
+    margin-top: 60rpx
+}
+
+.freeCancellation .bottom {
+    white-space: nowrap
+}
+
+.freeCancellation .button {
+    border-top: 1px solid #eaeaea;
+    color: #14be6e;
+    display: flex;
+    font-size: 36rpx;
+    height: 110rpx;
+    margin-top: 70rpx;
+    width: 100%
+}
+
+.freeCancellation .button .left {
+    border-right: 1px solid #eaeaea;
+    color: #999
+}
+
+.freeCancellation .button .left,.freeCancellation .button .right {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    height: 100%;
+    justify-content: center
+}
+
+.freeCancellation .button .right {
+    font-weight: 500
+}

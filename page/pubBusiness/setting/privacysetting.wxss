@@ -1,0 +1,41 @@
+.systemlimit {
+    display: flex;
+    flex-direction: column
+}
+
+.info-li {
+    background: #fff;
+    border-top: 1px solid #e4e4e4;
+    color: #333;
+    display: flex;
+    font-size: 30rpx;
+    height: 100rpx;
+    justify-content: space-between;
+    line-height: 100rpx;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.info-right {
+    flex: 1;
+    position: relative;
+    text-align: right
+}
+
+.info-right wx-text {
+    margin-right: 30rpx
+}
+
+.info-right::after {
+    background: url("https://file.40017.cn/touchweixinqq/oldweixin/wxapp/home/myinfo/arrow_r.png");
+    background-size: 100% 100%;
+    content: "";
+    display: block;
+    height: 35rpx;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    width: 20rpx
+}

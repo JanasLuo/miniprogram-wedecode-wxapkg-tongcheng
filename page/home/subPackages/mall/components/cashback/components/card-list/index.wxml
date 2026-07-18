@@ -1,0 +1,50 @@
+<block wx:if="{{cardInfo&&cardInfo.resList&&cardInfo.resList.length}}">
+    <view class="sj_box">
+        <view class="sj {{xObj.x==0?'sj_first':xObj.x==xObj.len-1?'sj_last':''}}">
+            <view class="layer" wx:if="{{cardInfo.isLock}}"></view>
+        </view>
+    </view>
+    <view class="block">
+        <view class="title_box">
+            <view class="title">下单得额外奖励</view>
+        </view>
+        <view class="title_box title_box2">
+            <view bindtap="toList" class="more flex">
+                <view>查看优惠券</view>
+                <view class="more_icon"></view>
+            </view>
+        </view>
+        <scroll-view class="sw" enableFlex="{{true}}" scrollX="{{true}}">
+            <view class="ul">
+                <view class="li" wx:for="{{cardInfo.resList}}">
+                    <view class="li_p1 flex">
+                        <view>
+                            <text class="yen" wx:if="{{!item.isZhe}}">¥</text>
+                            <text class="money">{{item.reduceCost}}</text>
+                            <text class="yen" wx:if="{{item.isZhe}}">折</text>
+                        </view>
+                    </view>
+                    <view class="li_p2 ellipsis_1">{{item.title}}</view>
+                </view>
+                <view class="li li2 flex" wx:if="{{!cardInfo.isLast}}">
+                    <view class="li_p3 flex">
+                        <view>
+                            <text class="yen">¥</text>
+                            <text class="money">?</text>
+                        </view>
+                    </view>
+                    <view class="li_p4">
+                        <view>下一单奖励</view>
+                        <view>待解锁</view>
+                    </view>
+                </view>
+                <view class="li_temp"></view>
+            </view>
+        </scroll-view>
+        <view class="layer flex" wx:if="{{cardInfo.isLock}}">
+            <image class="layer_img" src="https://pic5.40017.cn/i/ori/1LtPI0wFDpu.png"></image>
+            <view class="layer_txt">第{{cardInfo.needOrderCount}}单后解锁</view>
+        </view>
+    </view>
+    <view style="height: 30rpx"></view>
+</block>

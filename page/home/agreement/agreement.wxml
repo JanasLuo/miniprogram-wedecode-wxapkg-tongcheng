@@ -1,0 +1,8 @@
+<navbar path="{{__nav_use_route}}"></navbar>
+<view class="box" wx:for="{{list}}">
+    <view class="h3">{{item.h1}}</view>
+    <view wx:for="{{item.h2}}">
+        <view class="h4">{{item.h2Title}}</view>
+        <view class="text" wx:for="{{item.text}}">{{item}}</view>
+    </view>
+</view>

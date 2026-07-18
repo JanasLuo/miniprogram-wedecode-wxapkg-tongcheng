@@ -1,0 +1,93 @@
+<template name="guessList">
+    <view class="guesswrap" wx:if="{{guessList[0].business=='train'||guessList[0].business=='flight'||guessList[0].business=='bus'}}">
+        <view bindtap="searchHandler" class="flytrainList {{index%2==0?'ft-odd':'ft-even'}}" data-from="guess" data-info="{{item}}" data-type="{{traffic?'traffic':''}}" wx:for="{{guessList}}" wx:key="c{{index}}">
+            <view class="flytrainItem">
+                <view class="ft-top flex">
+                    <view class="ftt-title flex">
+                        <text class="ftt-start t-ellipsis" overflow="ellipsis">{{item.startCityName}}</text>
+                        <view class="ftt-arrow {{item.business=='train'?'ftt-train':''}} {{item.business=='flight'?'ftt-flight':''}} {{item.business=='bus'?'ftt-bus':''}}"></view>
+                        <text class="ftt-end t-ellipsis" overflow="ellipsis">{{item.endCityName}}</text>
+                    </view>
+                    <view class="ftt-price flex" wx:if="{{item.price>0}}">
+                        <text class="priceSub">¥</text>{{item.price}}<text class="qi">起</text>
+                    </view>
+                    <view class="ftt-price" wx:else>
+                        <text class="chakan">查看</text>
+                    </view>
+                </view>
+                <view class="ft-bottom flex">
+                    <view class="ftb-date" wx:if="{{item.date||item.week}}">{{item.date}} {{item.week}}</view>
+                    <view class="ftb-individual" wx:if="{{item.individualReason}}">
+                        <text class="t-ellipsis" overflow="ellipsis">{{item.individualReason}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="" wx:if="{{(guessList[0].business=='hotel'||guessList[0].business=='scenery')&&!traffic}}">
+        <view bindtap="searchHandler" class="guessList border_b flex" data-from="guess" data-info="{{item}}" wx:for="{{guessList}}" wx:key="c{{index}}">
+            <view class="guess-left {{showGuessVideos?'guess-left2':''}}">
+                <image class="guess-img" src="{{item.imgUrl}}" webp="{{true}}" wx:if="{{!showGuessVideos}}"></image>
+                <searchvideo bindend="searchvideoend" bindhide="searchvideohide" bindshow="searchvideoshow" id="searchvideo{{index}}" imgsrc="{{item.imgUrl}}" videoid="{{index}}" videosrc="{{item.vdUrl}}" wx:else></searchvideo>
+                <view class="guess-individual" wx:if="{{item.individualReason}}">{{item.individualReason}}</view>
+            </view>
+            <view class="{{showGuessVideos?'guess-right2':'guess-right'}}">
+                <view class="flex guess-start" wx:if="{{!showGuessVideos}}">
+                    <view class="guess-title t-ellipsis">
+                        <text overflow="ellipsis">{{item.title}}</text>
+                    </view>
+                    <view class="guess-starLevel2" wx:if="{{guessList[0].business=='scenery'}}">
+                        <text wx:if="{{item.starLevel}}">{{item.starLevel}}</text>
+                    </view>
+                    <view class="guess-starLevel" wx:else>{{item.starLevel}}</view>
+                </view>
+                <block wx:else>
+                    <rich-text nodes="<span class='guess-title2'>{{item.title}}<span class='guess-starLevel-richtext'>{{item.starLevel}}</span></span>" wx:if="{{guessList[0].business=='scenery'}}"></rich-text>
+                    <rich-text nodes="<span class='guess-title2'>{{item.title}}<span class='guess-starLevel'>{{item.starLevel}}</span></span>" wx:else></rich-text>
+                </block>
+                <view class="guess-sub t-ellipsis">
+                    <text overflow="ellipsis">
+                        <text wx:if="{{item.commentScore>2}}">{{item.commentScore}}分 |</text>{{item.location}}</text>
+                </view>
+                <view class="{{showGuessVideos?'guess-reason2':'guess-reason'}} t-ellipsis">
+                    <text overflow="ellipsis">{{item.reason}}</text>
+                </view>
+                <view class="flex {{showGuessVideos?'guess-price2':'guess-price'}}" wx:if="{{item.price>0}}">
+                    <text class="priceSub">¥</text>{{item.price}}<text class="qi">起</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="billboardList">
+    <view bindtap="searchHandler" class="billboard-item flex" data-from="billboard" data-info="{{item}}" wx:for="{{records}}" wx:key="index">
+        <view class="billboard-left">
+            <image mode="aspectFill" src="{{item.imageUrl}}" webp="{{true}}"></image>
+            <view class="billboard-pos common-icon" style="background-position: -2rpx -{{util.level(item.pos)}}">{{item.pos}}</view>
+        </view>
+        <view class="billboard-right flex">
+            <view class="left-box" style="flex: 1; overflow: hidden">
+                <view class="billboard-name t-ellipsis">
+                    <text overflow="ellipsis">{{item.name}}</text>
+                </view>
+                <view class="billboard-describe t-ellipsis">
+                    <text overflow="ellipsis">{{item.describe}}</text>
+                </view>
+            </view>
+            <view class="flex right-box">
+                <view class="billboard-price flex" wx:if="{{item.price}}">¥{{item.price}}<text class="billboard-price-unit">起</text>
+                </view>
+                <view class="billboard-price flex is-free" wx:elif="{{item.isFree}}">{{item.isFree}}</view>
+                <view class="billboard-price flex" wx:elif="{{item.retailPricePrefix&&item.retailPrice}}">
+                    <text class="billboard-price-prefix">{{item.retailPricePrefix}}</text>¥{{item.retailPrice}}<text class="billboard-price-unit">起</text>
+                </view>
+                <view class="billboard-sort flex" wx:if="{{item.sortValue}}">
+                    <view class="billboard-num">{{item.sortValue}}</view>
+                    <image src="{{item.iconUrl}}"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="util" src="../page/common/search/search.wxs"/>

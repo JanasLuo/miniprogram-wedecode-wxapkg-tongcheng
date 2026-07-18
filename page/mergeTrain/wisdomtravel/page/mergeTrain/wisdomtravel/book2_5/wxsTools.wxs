@@ -1,0 +1,10 @@
+module.exports = ({
+  sliceAmount: (function(e) {
+    var n = e.slice(0, 1);
+    var t = e.slice(1);
+    return (({
+      amount: t || "",
+      unit: n || "",
+    }))
+  }),
+});

@@ -1,0 +1,8 @@
+<template name="reource_content">
+    <view class="list-item">
+        <card _tabIndex="{{tabIndex}}" class="list-card {{item.resourceVideo360||item.resourceVideo?'list-card-video':''}}" id="card_{{item.resourceId}}" listIndex="{{index}}" scenery="{{item}}" showBackHotel="{{backListFlag&&index<list.length-1&&list[index+1].bizType!=='hotel'}}" wx:if="{{item.bizType==='scenery'||item.bizType==='yry'}}"></card>
+        <list-hotel _locationInfo="{{locationInfo}}" _tabIndex="{{tabIndex}}" fewResults="{{tabData.searchResult.fewResults}}" guestCityId="{{tabData.searchResult.guestCiy.cityId}}" listIndex="{{index}}" listType="{{listType}}" wx:elif="{{item.bizType==='hotel'&&tabData.searchResult.guestCiy&&tabData.searchResult.guestCiy.cityId}}"></list-hotel>
+        <business-area _hotelBusinessList="{{item.hotelBusinessList}}" listIndex="{{index}}" listType="list" wx:elif="{{item.bizType==='hotelBusinessCircle'&&item.hotelBusinessList&&item.hotelBusinessList.length}}"></business-area>
+        <banner _tabIndex="{{tabIndex}}" wx:elif="{{item.bizType==='banner'}}"></banner>
+    </view>
+</template>

@@ -1,0 +1,32 @@
+function style(e) {
+  var l = e.split(",");
+  var r = l[(0)] + "px -" + l[(1)] + "px";
+  return (r)
+};
+
+function level(e) {
+  var l = "";
+  switch (e) {
+    case 1:
+      l = "100rpx";
+      break;
+    case 2:
+      l = "128rpx";
+      break;
+    case 3:
+      l = "154rpx";
+      break;
+    default:
+      l = "181rpx";
+  };
+  return (l)
+};
+
+function ellipsis(e) {
+  return (e = e.length > 8 ? e.substring(0, 8) + "..." : e)
+};
+module.exports = ({
+  style: style,
+  level: level,
+  ellipsis: ellipsis,
+});

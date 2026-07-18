@@ -1,0 +1,55 @@
+function touchstart(t) {
+  var e = t.instance.getDataset();
+  if (closeTouch = e.closetouch, hideLength = e.hidelength, isAnimating = e.isanimating, endTime && !isAnimating && getDate() - endTime < 250 ? isAnimating = !0 : endTime = "", !closeTouch && !isAnimating) {
+    var n = t.changedTouches;
+    pointY = n[(0)].pageY, lastPointerId = n[(0)].identifier, lastDeltaY = deltaY + 0, 1 == t.touches.length ? pointList = [lastPointerId] : pointList.push(lastPointerId)
+  }
+};
+
+function touchmove(t, e) {
+  if (!closeTouch && !isAnimating) {
+    var n = t.changedTouches[(0)];
+    var i = !1;
+    if (t.changedTouches.length > 1) {
+      for (var o = t.changedTouches.length - 1; o >= 0; o--)
+        if (t.changedTouches[((nt_3 = (o), null == nt_3 ? undefined : 'number' === typeof nt_3 ? nt_3 : "" + nt_3))].identifier == lastPointerId) {
+          n = t.changedTouches[((nt_4 = (o), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))], i = !0;
+          break
+        }
+    } else if (lastPointerId != n.identifier) return;;
+    t.changedTouches.length > 1 && !i || (deltaY = lastDeltaY + n.pageY - pointY, 0 > deltaY && (deltaY = 0), e.selectComponent(".popup-mask-box").setStyle("-webkit-transform:translate3d(0, " + deltaY + "px, 0);transform:translate3d(0, " + deltaY + "px, 0);-webkit-transition:none;transition:none;"))
+  }
+};
+
+function touchend(t, e) {
+  if (!closeTouch && !isAnimating) {
+    t.changedTouches.map((function(t) {
+      var e = pointList.indexOf(t.identifier); - 1 != e && pointList.splice(e, 1)
+    }));
+    var n = t.touches.filter((function(t) {
+      return (-1 != pointList.indexOf(t.identifier))
+    }));
+    if (n.length) {
+      var i = n[((nt_5 = (n.length - 1), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))];
+      return (lastPointerId = i.identifier, pointY = i.pageY, void((lastDeltaY = deltaY + 0)))
+    };
+    deltaY >= hideLength ? (endTime = getDate(), e.callMethod("_cancel")) : deltaY && e.selectComponent(".popup-mask-box").setStyle("-webkit-transform:translate3d(0, 0, 0);transform:translate3d(0, 0, 0);-webkit-transition:transform 200ms ease-out;transition:transform 200ms ease-out;"), lastDeltaY = 0, lastPointerId = 0, pointY = 0, deltaY = 0, pointList = []
+  }
+};
+var deltaY = 0;
+var pointY = 0;
+var pointList = [];
+var lastPointerId = 0;
+var lastDeltaY = 0;
+var hideLength = 40;
+var closeTouch = !1;
+var isAnimating = !1;
+var endTime = "";
+module.exports = ({
+  propObserver: (function(t, e, n) {
+    n && n.selectComponent && n.selectComponent(".popup-mask-box").setStyle(t)
+  }),
+  _onStart: touchstart,
+  _onMove: touchmove,
+  _onEnd: touchend,
+});

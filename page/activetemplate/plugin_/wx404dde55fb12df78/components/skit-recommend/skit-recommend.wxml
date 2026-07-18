@@ -1,0 +1,39 @@
+<scroll-view enhanced scrollY associativeContainer="{{associativeContainer}}" bind:scrolltolower="onHotScrollToLower" class="hot-list" lowerThreshold="500" showScrollbar="{{false}}" type="custom">
+    <grid-view crossAxisCount="2" crossAxisGap="{{HOT_ITEM_MARGIN}}" mainAxisGap="{{HOT_ITEM_MARGIN}}" padding="{{[0,8,0,8]}}" type="masonry" wx:if="{{list.length}}">
+        <navigator appId="wx404dde55fb12df78" bind:complete="onTapHotItem" class="hot-item-wrapper" data-index="{{index}}" data-item="{{item}}" extraData="{{skitExtraData}}" hoverClass="none" path="/pages/index/index?dramaId={{item.drama_id}}&srcAppid={{item.src_appid}}&{{skitParams}}" style="width:{{HOT_ITEM_WIDTH}}px;" target="miniProgram" wx:for="{{list}}" wx:key="key">
+            <expose-wrapper needValidExpose bind:expose="onExposeHotItem" bind:validExpose="onExposeHotItem" class="hot-item" data-index="{{index}}" data-item="{{item}}">
+                <view class="hot-avatar">
+                    <view class="hot-avatar-tag {{item.tagType}}" wx:if="{{item.showTag}}">{{item.showTag}}</view>
+                    <image class="hot-image" mode="widthFix" src="{{item.coverurl}}"></image>
+                </view>
+                <text class="hot-name ellipsis-2" maxLines="{{2}}" overflow="ellipsis">{{item.drama_name}}</text>
+                <text class="hot-comment ellipsis-2" maxLines="{{2}}" overflow="ellipsis" wx:if="{{item.showComment}}">
+                    <span wx:if="{{item.commentType==='comment'}}">
+                        <text class="hot-comment-title">热评 </text>
+                        <comment-content content="{{item.showComment}}"></comment-content>
+                    </span>
+                    <text wx:else>{{item.showComment}}</text>
+                </text>
+                <view class="hot-extra">
+                    <block wx:if="{{item.descType==='heart'}}">
+                        <image class="user-head-img" src="{{item}}" wx:for="{{item.descHeadImgList}}" wx:key="*this"></image>
+                        <text class="ellipsis" maxLines="{{1}}" overflow="ellipsis" wx:if="{{item.showDesc}}">{{item.showDesc}}</text>
+                        <image class="heart-icon" src="../../images/heart.png"></image>
+                    </block>
+                    <block wx:else>
+                        <text class="desc-text {{item.descType}}" wx:if="{{item.showDesc}}">{{item.showDesc}}</text>
+                        <block wx:if="{{item.showTheme}}">
+                            <view class="split-line" wx:if="{{item.showDesc}}"></view>
+                            <text class="ellipsis" maxLines="{{1}}" overflow="ellipsis">{{item.showTheme}}</text>
+                        </block>
+                    </block>
+                </view>
+            </expose-wrapper>
+        </navigator>
+    </grid-view>
+    <slot name="empty" wx:if="{{isEmpty}}"></slot>
+    <block wx:elif="{{hasMore}}">
+        <slot name="loading" wx:if="{{list.length}}"></slot>
+    </block>
+    <slot name="end" wx:else></slot>
+</scroll-view>

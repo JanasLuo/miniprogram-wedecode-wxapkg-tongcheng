@@ -1,0 +1,19 @@
+.backsign {
+    height: 102rpx;
+    position: fixed;
+    top: 80rpx;
+    width: 110rpx;
+    z-index: 1000
+}
+
+.left {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/lotterynew/left.gif) no-repeat;
+    background-size: 100% 100%;
+    left: 0
+}
+
+.right {
+    background: url(https://file.40017.cn/touchweixinqq/wxapp/img/lotterynew/right.gif) no-repeat;
+    background-size: 100% 100%;
+    right: 0
+}

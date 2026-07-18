@@ -1,0 +1,31 @@
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/resourceLoading.wxml"></import>
+<view class="list-page block-view">
+    <view class="list-header">
+        <header activeTab="{{activeTab}}" bind:navigateBack="navigateBack" bind:refreshData="refreshData" bind:setActiveTab="setActiveTab" isSticky="{{headerSticky}}" pageVisible="{{pageVisible}}"></header>
+    </view>
+    <network-error bind:refresh="refreshPageData" pageType="list" requestStatus="{{topErrorStatus}}" tip="正在努力建设中,换个城市逛逛吧...." wx:if="{{topErrorStatus!==0}}"></network-error>
+    <view class="list-body block-view flex-1" wx:if="{{inited}}">
+        <city-card isSticky cityCardData="{{cityCard}}" pageType="list" stickyVisible="{{headerSticky&&cityCardSticky[activeTab]}}" wx:if="{{cityCard&&activeTab!==2}}"></city-card>
+        <view class="resource-container flex-start" style="transform: translateX(-{{activeTab*100}}vw)">
+            <scroll-view scrollY bind:scroll="onPageScroll" bind:scrolltolower="onPageScrollToLower" bind:scrolltoupper="onPageScrollToUpper" bounces="{{false}}" cacheExtent="400" class="list-scroll {{tabIndex===activeTab}}" enablePassive="{{true}}" enhanced="{{true}}" id="list_content_{{tabIndex}}" lowerThreshold="600" scrollAnchoring="{{true}}" scrollIntoView="{{tabScrollIntoView[tabIndex]}}" showScrollbar="{{false}}" style="height: {{bodyHeight?bodyHeight+'px':'100%'}}" type="custom" wx:for="{{tabList}}" wx:for-index="tabIndex" wx:key="tabIndex">
+                <view id="tab_content_holder_{{tabIndex}}" style="height: 1rpx"></view>
+                <view id="tab_content_holder_sticky_{{tabIndex}}"></view>
+                <city-card cityCardData="{{cityCard}}" pageType="list" wx:if="{{cityCard&&tabIndex!==2}}"></city-card>
+                <notice-tip notice="{{notice}}" wx:if="{{notice}}"></notice-tip>
+                <head-discount crossInterestInfo="{{crossInterestInfo}}" hasFaceCouponPop="{{hasFaceCouponPop}}" id="headDiscountComponent" safeAreaBottom="{{safeAreaBottom}}" wx:if="{{isShowListRightCross&&tabIndex!==2}}"></head-discount>
+                <resource _videoAutoPlay="{{videoAutoPlay}}" active="{{tabIndex===activeTab}}" list="{{tabResources[tabIndex]}}" showKey="{{showKey}}" tabIndex="{{tabIndex}}"></resource>
+                <view class="slogan-box" hidden="{{!item.pageFinished}}">
+                    <slogan></slogan>
+                </view>
+                <view class="list-placeholder" style="height: {{safeAreaBottom}}px"></view>
+            </scroll-view>
+        </view>
+    </view>
+    <view class="block-view flex-1" wx:else>
+        <template is="reource_skeleton" data></template>
+    </view>
+    <mpImage bind:tap="backToTop" myClass="back-top" src="https://file.40017.cn/img140017cnproduct/mpwl/list/list_back_top.png" wx:if="{{backToTopVisible}}"></mpImage>
+    <location-tip wx:if="{{searchCompleted}}"></location-tip>
+</view>
+<red-packet-face-pop></red-packet-face-pop>
+<detainment-pop id="listDetainmentPopComponent"></detainment-pop>

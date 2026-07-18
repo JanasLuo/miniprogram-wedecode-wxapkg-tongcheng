@@ -1,0 +1,8 @@
+function getPassMobStatus(t, s, u, a) {
+  null == u && (u = !0), null == a && (a = "1");
+  var l = null;
+  return (l = u && s && a ? 1 : t)
+};
+module.exports = ({
+  getPassMobStatus: getPassMobStatus,
+});

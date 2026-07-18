@@ -1,0 +1,16 @@
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../page/top/pages/scenery/search/components/rank/templates/skeleton/index.wxss";
+
+@import "../../../../../page/top/pages/scenery/search/components/rank/templates/list/index.wxss";
+
+.rank {
+    margin-top: 48rpx;
+    overflow: auto
+}
+
+.rank.content {
+    padding: 0 30rpx
+}

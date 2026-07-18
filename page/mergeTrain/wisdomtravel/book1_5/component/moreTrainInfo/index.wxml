@@ -1,0 +1,66 @@
+<view class="train-wrap">
+    <block wx:if="{{s.routeType=='T'}}">
+        <block wx:if="{{tg_Type}}">
+            <template is="tgStageTip" data="{{no:1,s:s}}"></template>
+            <template is="tgStageTip" data="{{no:2,s:s}}"></template>
+            <template is="tgStageTip" data="{{no:3,s:s}}"></template>
+        </block>
+        <view class="segment-d {{(s.day1&&s.day2||s.day)!=false?'pt-34':'pt-24'}}">
+            <view class="more-place-box" wx:if="{{s.seating.flag==3}}">
+                <view class="more-time">{{s.seating.departureStartTime}}</view>
+                <view class="more-port">
+                    <view class="flight-info-name more-flight-info-name">{{s.seating.maxToStation}}站</view>
+                </view>
+            </view>
+            <view class="line-wrap buy-more-wrap margin-right" wx:if="{{s.seating.flag==3}}">
+                <view class="center-dash-line"></view>
+                <view catchtap="trainStopClick" class="stop new-stop" data-ss="{{s.ss}}">
+                    <view class="taketime1 buy-more-text">多买{{s.seating.diffSequence}}站</view>
+                </view>
+            </view>
+            <template is="TIME_PORT_2" data="{{time:s.fromTime,port:s.da,si:si,trainPlace:s.fromStation,day:s.day1,at:s.fromDateTime,day1:day1}}"></template>
+            <view class="line-wrap">
+                <view catchtap="trainStopClick" class="stop {{fromSource==2?'hidden-stop':''}}" data-ss="{{s.ss}}">
+                    <view class="stop-text {{fromSource==2?'normal-stop-text':''}}">经停站</view>
+                    <view class="taketime1">耗时{{date.intMToHM(s.runTimeSpan,'ch')}}</view>
+                    <view class="trainNo flex-center">{{s.trafficNo}}<view bindtap="showpullInByIdCard" class="id-card {{showpullInByIdCardFlag?'active':''}}" data-source="{{fromSource}}"></view>
+                    </view>
+                </view>
+            </view>
+            <template is="TIME_PORT_2" data="{{time:s.toTime,port:s.aa,day:s.day2,at:s.toDateTime,textdirect:'right',si:si,trainPlace:s.toStation,day1:day1}}"></template>
+            <view class="line-wrap buy-more-wrap margin-left" wx:if="{{s.seating.flag==2}}">
+                <view class="center-dash-line"></view>
+                <view catchtap="trainStopClick" class="stop new-stop" data-ss="{{s.ss}}">
+                    <view class="taketime1 buy-more-text">多买{{s.seating.diffSequence}}站</view>
+                </view>
+            </view>
+            <view class="more-place-box text-right" wx:if="{{s.seating.flag==2}}">
+                <view class="more-time">{{s.seating.arrivalEndTime}}</view>
+                <view class="more-port">{{s.seating.maxToStation}}站</view>
+            </view>
+        </view>
+        <view class="{{s.seating.flag==2?'back':'front'}} bottom-text">{{s.seating.flag==2?'往后':'往前'}}多买{{s.seating.diffSequence}}站<text wx:if="{{s.seating.flag==3}}">可在「{{s.fromStation}}站」上车</text>
+            <text wx:if="{{s.seating.flag==2}}">可在「{{s.toStation}}站」下车</text>
+        </view>
+    </block>
+</view>
+<template name="tgStageTip">
+    <view class="journey-tip_tg" wx:if="{{s.stageNo==no}}">
+        <view class="journey-position">第{{no}}程</view>
+        <view class="journey-seat">{{s.seating.seatName}}</view>
+        <view class="color-FF6A39" wx:if="{{s.seating.seats<1}}">(抢票)</view>
+        <view wx:if="{{s.seating.flag==2||s.seating.flag==3}}">(多买)</view>
+    </view>
+</template>
+<template name="TIME_PORT_2">
+    <view class="place">
+        <view class="time {{textdirect=='right'?'textRight':''}}">{{time}}</view>
+        <view class="port {{textdirect=='right'?'textRight':''}}">
+            <view class="flight-info-name {{textdirect=='right'?'textRight':''}}">{{trainPlace}}站</view>
+        </view>
+        <view class="cross-day {{textdirect=='right'?'textRight':''}}" wx:if="{{date.showAddDay(day1,at)}}">{{date.getMD(at)}} {{date.getWeek(at)}}</view>
+    </view>
+</template>
+
+<wxs module="wxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/component/moreTrainInfo/index.wxs"/>
+<wxs module="date" src="../../../page/mergeTrain/wisdomtravel/book1_5/wxs/date.wxs"/>

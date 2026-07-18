@@ -1,0 +1,20 @@
+<view class="search flex-center-between">
+    <view class="search-main flex-center-start flex-1">
+        <view class="search-icon">
+            <eventTrack style="height: 100%; width: 100%" trackData="{{isCitySelect?'':100737}}">
+                <mpImage myClass="search-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_input_search.png"></mpImage>
+            </eventTrack>
+        </view>
+        <view class="search-input flex-1">
+            <input bind:confirm="search" bind:input="onInput" bind:tap="onClick" class="search-keyword-input" focus="{{isFocus}}" id="search_keyword_input" mark:trackId="{{isCitySelect?100790:100738}}" maxlength="{{100}}" placeholder="{{placeholder}}" value="{{keyword}}"></input>
+        </view>
+        <view catch:tap="clear" class="search-clear flex-center" mark:trackId="{{isCitySelect?100791:100740}}" wx:if="{{keyword}}">
+            <eventTrack trackData="{{isCitySelect?'':100739}}">
+                <mpImage myClass="clear-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/search_clear_icon.png"></mpImage>
+            </eventTrack>
+        </view>
+    </view>
+    <view bind:tap="search" class="flex-center search-action-btn" mark:trackId="100764" wx:if="{{!isCitySelect}}">
+        <eventTrack trackData="100763">搜索</eventTrack>
+    </view>
+</view>

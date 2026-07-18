@@ -1,0 +1,87 @@
+<scroll-view bindscroll="contentScroll" class="auto_complete" hidden="{{!isSearch}}" scrollY="true" type="list">
+    <view class="auto_complete_content">
+        <block wx:if="{{(!searchValue||!searchValue.length)&&hotCitys&&hotCitys.length}}">
+            <view class="error_title_new">{{hotName}}：</view>
+            <view class="drop_hotlist">
+                <view bindtap="toSelectCity" class="li-new-2" data-click="search" data-hotitem="{{item}}" data-index="{{index}}" data-type="热门城市" data-val="{{item}}" wx:for="{{citytrain.getTop3Item(hotCitys)}}">
+                    <text class="ellipsis">{{item.showName}}</text>
+                </view>
+            </view>
+        </block>
+        <block wx:if="{{searchData&&searchData.length&&searchValue}}" wx:for="{{searchData}}" wx:key="{{item}}">
+            <view class="scenery_tips" wx:if="{{searchData[0].icon==4&&index==1}}">
+                <text>为您推荐</text>
+                <text class="{{searchData[0].jumpName==searchValue?'red':''}}" style="margin: 0 5rpx">{{searchData[0].jumpName}}</text>
+                <text>附近的火车站：</text>
+            </view>
+            <view bindtap="toSelectCity" class="city border_b {{searchData[index+1]&&!searchData[index+1].icon||item._needIndent?'city2':''}}" data-val="{{item}}" hidden="{{item.hidden=='1'||item._indentIndex>2&&indentMap[item.orgCityId]&&indentMap[item.orgCityId].collapse}}">
+                <block wx:if="{{!item._needIndent}}">
+                    <text class="ticon citybg" wx:if="{{item.icon==1}}">城市</text>
+                    <text class="ticon trainbg" wx:if="{{item.icon==2}}">火车站</text>
+                    <text class="ticon flightbg" wx:if="{{item.icon==3}}">机场</text>
+                    <text class="ticon scenerybg" wx:if="{{item.icon==4}}">景点</text>
+                    <text class="ticon trainnumbg" wx:if="{{item.icon==5}}">车次</text>
+                    <text class="ticon busbg" wx:if="{{item.icon==6}}">汽车站</text>
+                    <text class="ticon wharfbg" wx:if="{{item.icon==7}}">码头</text>
+                    <text class="ticon hotbg" wx:if="{{item.icon==8}}">热门</text>
+                </block>
+                <view class="indent" wx:else>
+                    <text class="dicon trainbd" wx:if="{{item.icon==2}}">火车站</text>
+                    <text class="dicon flightbd" wx:if="{{item.icon==3}}">机场</text>
+                    <text class="dicon busbd" wx:if="{{item.icon==6}}">汽车站</text>
+                    <text class="ticon wharfbd" wx:if="{{item.icon==7}}">码头</text>
+                </view>
+                <text class="scenery_txt" wx:if="{{item.icon==4}}">{{item.showName}}</text>
+                <text class="recommends" wx:elif="{{item.isRecommends}}">{{item.showName}}</text>
+                <text class="provincePromptName" wx:elif="{{item.provincePromptName}}">{{item.provincePromptName}}</text>
+                <block wx:else>
+                    <block wx:for="{{item._showName||item.showName}}" wx:for-item="s" wx:key="{{s}}">
+                        <text class="red" wx:if="{{searchValueJson[s]}}">{{s}}</text>
+                        <text wx:else>{{s}}</text>
+                    </block>
+                    <image class="train_tag" src="https://file.40017.cn/xcxpub/xcx/home/train/train_tag.png" wx:if="{{item.newStation}}"></image>
+                </block>
+                <text class="distance" wx:if="{{item._distance}}">{{item._distance}}</text>
+                <text class="prov" wx:if="{{(item.orgType=='0'||item.orgType=='1'||item.orgType=='2')&&item.provFullName&&!item._distance}}">{{item.provFullName}}</text>
+            </view>
+            <view class="scenery_tips" wx:if="{{searchData[0].handleType==1&&index==0}}">
+                <view wx:if="{{searchData[0].subType=='1'}}">{{searchData[0].jumpName}}尚未开通站点，为您推荐附近火车站：</view>
+                <view wx:else>为您推荐附近的火车站：</view>
+            </view>
+            <view bind:tap="collapse" class="collapse center border_b" data-val="{{item}}" wx:if="{{item._indentIndex==3&&indentMap[item.orgCityId]&&indentMap[item.orgCityId].collapse}}">
+                <text>展开更多火车站</text>
+                <image class="collapse-icon" src="https://file.40017.cn/xcxpub/xcx/home/train/collapse.png"></image>
+            </view>
+        </block>
+        <view class="no_data" wx:if="{{searchValue&&!searchData.length&&isOk&&!(trainOutlindCity||errorList&&errorList.length)}}">对不起，找不到相关信息</view>
+        <view class="train_out_city" wx:if="{{trainOutlindCity}}">
+            <text>你是否要查询</text>
+            <text bindtap="toSelectCity" class="train_out_city_txt" data-val="{{trainOutlindCity}}">{{trainOutlindCity._showName}}</text>
+            <image mode="widthFix" src="https://file.40017.cn/touchweixinqq/wxapp/img/home/arrowgreen.png"></image>
+        </view>
+        <view class="error_box" wx:if="{{errorList&&errorList.length}}">
+            <view class="error_title">你是否要查询以下信息：</view>
+            <view bindtap="toSelectCity" class="error_city {{item._needIndent?'cityei':''}} border_b" data-val="{{item}}" wx:for="{{errorList}}" wx:key="{{item}}">
+                <block wx:if="{{!item._needIndent}}">
+                    <text class="ticon citybg" wx:if="{{item.type==0}}">城市</text>
+                    <text class="ticon trainbg" wx:if="{{item.type==9}}">火车站</text>
+                </block>
+                <view class="indent" wx:else>
+                    <text class="dicon trainbd" wx:if="{{item.type==9}}">火车站</text>
+                </view>
+                <text class="error_city_content">{{item.showName}}</text>
+            </view>
+        </view>
+    </view>
+</scroll-view>
+
+<wxs module="citytrain">
+var getTop3Item = (function(ary) {
+  console.log(ary);
+  var sr = ary || [];
+  return (sr.slice(0, 3))
+});
+module.exports = ({
+  getTop3Item: getTop3Item,
+});
+</wxs>

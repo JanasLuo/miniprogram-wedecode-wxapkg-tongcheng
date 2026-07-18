@@ -1,0 +1,81 @@
+@import "../../../page/traincommon/style/common.wxss";
+
+.yqbz {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 42rpx;
+    padding: 0 30rpx 40rpx
+}
+
+.sku-image {
+    display: block;
+    width: 100%
+}
+
+.sku-info {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    padding-top: 30rpx
+}
+
+.sku-info-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.sku-info wx-text {
+    color: #f63
+}
+
+.sku-info-tip {
+    color: #999;
+    font-size: 26rpx;
+    line-height: 36rpx;
+    padding: 4rpx 0 15rpx
+}
+
+.sku-m-title {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 700;
+    line-height: 42rpx;
+    padding-top: 40rpx
+}
+
+.sku-content {
+    align-items: center;
+    display: flex;
+    margin-top: 24rpx
+}
+
+.sku-content-m {
+    background: #f8fbfa;
+    border-radius: 8rpx;
+    color: #333;
+    flex: 1;
+    font-size: 28rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin-left: 30rpx;
+    max-width: 50%;
+    padding-left: 24rpx
+}
+
+.sku-content-m:first-child {
+    margin-left: 0
+}
+
+.sku-txt {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 40rpx
+}
+
+.sku-txt-title {
+    color: #333;
+    padding: 24rpx 0 8rpx
+}

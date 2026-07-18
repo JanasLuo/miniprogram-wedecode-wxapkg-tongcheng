@@ -1,0 +1,414 @@
+.omission1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.topHeader {
+    position: relative
+}
+
+.topHeader .header {
+    display: flex;
+    height: 440rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.topHeader.V2 .header {
+    height: 530rpx
+}
+
+.topHeader .header .default {
+    width: 100%;
+    z-index: 0
+}
+
+.topHeader .header .s-bg {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.topHeader .header .s-bg .swiper,.topHeader .header .s-bg .swiper wx-swiper-item {
+    height: 100%;
+    width: 100%
+}
+
+.topHeader .header .level-box {
+    bottom: 200rpx;
+    height: 50rpx;
+    position: absolute;
+    right: 23.5rpx;
+    width: 405rpx;
+    z-index: 10
+}
+
+.topHeader .header .level-box .level-ul {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    position: relative
+}
+
+.topHeader .header .level-box .level-ul .level-li {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: relative;
+    width: 20%;
+    z-index: 10
+}
+
+.topHeader .header .level-box .level-ul .level-li wx-image {
+    height: 22rpx;
+    width: 28rpx
+}
+
+.topHeader .header .level-box .level-ul .level-li wx-image.curr {
+    width: 69.5rpx
+}
+
+.topHeader .header .level-box .level-ul .level-li wx-image.dot,.topHeader .header .level-box .level-ul .level-li wx-image.lock {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.topHeader .header .level-box .level-ul .line {
+    bottom: 16rpx;
+    height: 4rpx;
+    position: absolute;
+    right: -23.5rpx;
+    width: 550rpx
+}
+
+.topHeader .header .realname-box {
+    bottom: 116rpx;
+    left: 64%;
+    position: absolute;
+    z-index: 10
+}
+
+.topHeader .header .realname-box .auth {
+    display: block;
+    height: 28rpx;
+    margin-bottom: 7rpx;
+    width: 105rpx
+}
+
+.topHeader .header .realname-box .limit {
+    display: block;
+    height: 21rpx;
+    width: 84rpx
+}
+
+.topHeader .header .stars-box {
+    bottom: 34rpx;
+    left: 40%;
+    min-height: 78rpx;
+    position: absolute;
+    z-index: 10
+}
+
+.topHeader .header .stars-box .stars {
+    align-items: center;
+    display: flex;
+    gap: 4rpx;
+    margin-bottom: 10rpx;
+    position: relative
+}
+
+.topHeader .header .stars-box .stars wx-image {
+    height: 22rpx;
+    width: 20rpx
+}
+
+.topHeader .header .stars-box .stars wx-image.star-gray {
+    opacity: .2
+}
+
+.topHeader .header.v4 .realname-box {
+    left: 68%
+}
+
+.topHeader .header.v5 .realname-box {
+    left: 72%
+}
+
+.topHeader .animate-box {
+    margin-bottom: 20rpx;
+    margin-top: 0rpx
+}
+
+.topHeaderSwiperBox {
+    color: #000;
+    padding: 0
+}
+
+.topHeaderSwiperBox .top-list {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 20rpx
+}
+
+.topHeaderSwiperBox .top-list .top-li {
+    align-items: center;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32rpx;
+    overflow: hidden;
+    position: relative;
+    width: 25%
+}
+
+.topHeaderSwiperBox .top-list .top-li .tips {
+    align-items: center;
+    background: #ffeede;
+    border-radius: 15rpx;
+    color: #cc9754;
+    display: flex;
+    font-size: 18rpx;
+    height: 30rpx;
+    justify-content: center;
+    left: 50%;
+    max-width: 100%;
+    padding: 0 6rpx;
+    position: absolute;
+    top: -32rpx;
+    transform: translateX(-50%)
+}
+
+.topHeaderSwiperBox .top-list .top-li .tips::after {
+    border: 10rpx solid transparent;
+    border-top-color: #ffeede;
+    bottom: -19rpx;
+    content: "";
+    display: block;
+    height: 0;
+    left: 50%;
+    margin: auto;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 0
+}
+
+.topHeaderSwiperBox .top-list .top-li .light {
+    animation: move 2s linear infinite;
+    height: 59rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 92rpx
+}
+
+.topHeaderSwiperBox .top-list .top-li .icon-list {
+    display: flex;
+    margin-bottom: 14rpx;
+    margin-right: 10rpx
+}
+
+.topHeaderSwiperBox .top-list .top-li .icon-list .icon-img {
+    height: 38rpx;
+    margin-right: -10rpx;
+    width: 38rpx
+}
+
+.topHeaderSwiperBox .top-list .top-li .num {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-bottom: 8rpx
+}
+
+.topHeaderSwiperBox .top-list .top-li .name {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.topHeaderSwiperBox .top-list .top-li .name wx-image {
+    height: 14rpx;
+    margin-left: 4rpx;
+    width: 14rpx
+}
+
+.topHeaderSwiperBox .summary {
+    align-items: center;
+    display: flex;
+    font-weight: 400;
+    justify-content: space-between
+}
+
+.topHeaderSwiperBox .summary .notes {
+    align-items: center;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-left: 20rpx
+}
+
+.topHeaderSwiperBox .summary .notes .title {
+    display: flex;
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.topHeaderSwiperBox .summary .notes .ear {
+    height: 48rpx;
+    width: 30rpx
+}
+
+.topHeaderSwiperBox .summary .notes .q-img {
+    height: 30rpx;
+    margin-left: 15rpx;
+    width: 133rpx
+}
+
+.topHeaderSwiperBox .summary .q-name {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    margin-right: 30rpx
+}
+
+.topHeaderSwiperBox .summary .arrowG {
+    padding-right: 20rpx;
+    position: relative
+}
+
+.topHeaderSwiperBox .summary .arrowG::after {
+    background: url(http://pic5.40017.cn/i/ori/1DqhJE2mqGY.png) no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    display: inline-block;
+    height: 14rpx;
+    margin-left: 8rpx;
+    width: 14rpx
+}
+
+.topHeaderSwiperBox .grid {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 20rpx;
+    position: relative
+}
+
+.topHeaderSwiperBox .grid .cell {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    margin-top: 24rpx;
+    position: relative;
+    width: 20%
+}
+
+.topHeaderSwiperBox .grid .cell .main-bg {
+    align-items: center;
+    box-sizing: border-box;
+    display: flex;
+    height: 90rpx;
+    justify-content: center;
+    margin: 0 auto;
+    width: 90rpx
+}
+
+.topHeaderSwiperBox .grid .cell .main-bg .main {
+    display: block;
+    height: 70rpx;
+    width: 70rpx
+}
+
+.topHeaderSwiperBox .grid .cell .main-bg.gray wx-image {
+    opacity: .5
+}
+
+.topHeaderSwiperBox .grid .cell .corner {
+    display: block;
+    height: 28rpx;
+    position: absolute;
+    right: 0;
+    top: -10rpx;
+    width: auto
+}
+
+.topHeaderSwiperBox .grid .cell .lock {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 40rpx;
+    width: 100%
+}
+
+.topHeaderSwiperBox .grid .cell .lock wx-image {
+    display: block;
+    height: 20rpx;
+    margin: 0 auto;
+    width: 20rpx
+}
+
+.topHeaderSwiperBox .grid .cell .lock wx-text {
+    background: hsla(36,52%,62%,.6);
+    border-radius: 36rpx;
+    color: #fff5df;
+    font-size: 16rpx;
+    margin: 0 auto;
+    padding: 0 10rpx;
+    white-space: nowrap;
+    width: fit-content
+}
+
+.topHeaderSwiperBox .grid .cell .title {
+    color: #000;
+    font-size: 22rpx;
+    font-weight: 400;
+    margin-top: 4rpx;
+    padding: 0 10rpx!important;
+    text-align: center;
+    width: 100%
+}
+
+.topHeaderSwiperBox .grid .cell wx-p {
+    color: hsla(0,0%,60%,.7);
+    font-size: 20rpx;
+    font-weight: 400;
+    margin-top: 9rpx;
+    text-align: center
+}
+
+.topHeaderSwiperBox .bg-white-box {
+    background: #fff;
+    margin-bottom: 40rpx;
+    overflow: hidden;
+    padding: 15rpx 0 0rpx
+}
+
+.topHeaderSwiperBox .error-default {
+    display: block;
+    height: 260rpx;
+    margin-bottom: 40rpx;
+    width: 100%
+}
+
+@keyframes move {
+    0% {
+        left: -46rpx
+    }
+
+    100% {
+        left: 100%
+    }
+}

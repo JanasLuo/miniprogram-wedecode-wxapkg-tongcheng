@@ -1,0 +1,24 @@
+.fade-from {
+    display: none;
+    opacity: 0
+}
+
+.fade-leave {
+    opacity: 0
+}
+
+.fade-active {
+    opacity: 1
+}
+
+.slider-bottom-from {
+    transform: translateY(100%)
+}
+
+.slider-bottom-active {
+    transform: translateY(0)
+}
+
+.slider-bottom-leave {
+    transform: translateY(100%)
+}

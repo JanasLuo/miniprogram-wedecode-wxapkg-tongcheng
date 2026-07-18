@@ -1,0 +1,71 @@
+.policy-info {
+    border-top: 1rpx solid #f0f0f0
+}
+
+.policy-promotion {
+    display: flex;
+    margin-bottom: 2rpx;
+    margin-left: 22rpx
+}
+
+.shopping-more {
+    border: 2rpx solid #e4e4e4;
+    border-radius: 60rpx;
+    color: #666;
+    font-size: 24rpx;
+    height: 52rpx;
+    margin: 0 auto 10rpx;
+    width: 201rpx
+}
+
+.shopping-more wx-image {
+    height: 18rpx;
+    margin-left: 8rpx;
+    margin-top: -6rpx;
+    width: 18rpx
+}
+
+.policy-item {
+    margin: 0 30rpx;
+    padding-bottom: 24rpx;
+    padding-top: 30rpx
+}
+
+.policy-item.bt {
+    border-top: 1rpx solid #f0f0f0
+}
+
+.skeleton-name {
+    background-color: #eee;
+    border-radius: 4rpx;
+    height: 34rpx;
+    width: 124rpx
+}
+
+.skeleton-price {
+    width: 80rpx
+}
+
+.skeleton-num,.skeleton-price {
+    background-color: #f7f7f7;
+    border-radius: 4rpx;
+    height: 48rpx
+}
+
+.skeleton-num {
+    margin-left: 16rpx;
+    width: 166rpx
+}
+
+.skeleton-label {
+    background-color: #f7f7f7;
+    border-radius: 4rpx;
+    height: 34rpx;
+    margin-top: 15rpx;
+    width: 350rpx
+}
+
+.skeleton-more {
+    background-color: #f7f7f7;
+    border: 1.5rpx solid #f7f7f7
+}

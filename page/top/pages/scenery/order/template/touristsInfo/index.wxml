@@ -1,0 +1,166 @@
+<import src="../orderAttached/index.wxml"></import>
+<template name="touristsInfo">
+    <view class="tourists-info module-box newTravelerStyle {{scrollId==='order_tourists'?'red':''}}" id="order_tourists">
+        <template is="skeleton" data="{{hasTouristsLoading:hasTouristsLoading}}" wx:if="{{touristsListLoading}}"></template>
+        <block wx:else>
+            <view class="tourists-box">
+                <template is="title" data="{{...touristsData,touristsList:touristsList,scrollId:scrollId,touristErrorAnimation:touristErrorAnimation,basicInfo:basicInfo}}"></template>
+                <block wx:if="{{touristsData&&touristsData.needPeopleCount>0}}">
+                    <template is="quickTourists" data="{{...touristsData,fastTouristsList:fastTouristsList,touristsList:touristsList,policyTouristsList:policyTouristsList,needEnglishName:needEnglishName}}"></template>
+                    <block wx:if="{{!touristsList.length&&!common.multiCrowdOrShoppingCart(policyTouristsList)}}">
+                        <block wx:if="{{touristsData.showInputModule}}">
+                            <view class="user-tag">
+                                <text>游客</text>
+                            </view>
+                            <view class="noTouristsFormBox {{scrollId==='order_tourists'?'error-bg':''}}">
+                                <touristEditForm basicInfo="{{basicInfo}}" bind:clearPageAnchor="clearPageAnchor" bind:closeDownPromotions="closeDownPromotions" bind:updateFormVal="updateNoTouristsFormVal" bind:updateLinkMobile="updateLinkMobile" formConfig="{{noTouristsInfo.formConfig}}" formType="'add'" formVal="{{noTouristsInfo.formVal}}" isBook4="{{true}}" isTermTicket="{{isTermTicket}}" noTourists="{{true}}" openId="{{openId}}" selectDate="{{selectDate}}" unionId="{{unionId}}" wx:if="{{noTouristsInfo.formConfig&&noTouristsInfo.formConfig.length}}"></touristEditForm>
+                            </view>
+                        </block>
+                        <template is="touristsAddBtn" data="{{...touristsData,touristsList:touristsList,scrollId:scrollId}}" wx:else></template>
+                    </block>
+                    <template is="policyTourists" data="{{...touristsData,policyTouristsList:policyTouristsList,touristsList:touristsList,scrollId:scrollId}}" wx:else></template>
+                </block>
+            </view>
+            <template is="orderAttached" data="{{basicInfo:basicInfo,buyUserInfoList:buyUserInfoList,touristsData:touristsData,additionalInforData:additionalInforData,initUserInfoList:initUserInfoList,scrollId:scrollId,touristsList:touristsList,msgFillIsEmpty:msgFillIsEmpty,showMesTip:showMesTip,policyTouristsList:policyTouristsList,touristsList:touristsList,insteadStr:insteadStr,showInsteadTip:showInsteadTip,firstTouristInfo:firstTouristInfo,needName:needName,needMobile:needMobile,showInputModule:touristsData.showInputModule,fromAgent:fromAgent}}"></template>
+            <view class="tips-box" wx:if="{{!touristsList.length}}">我们会收集并储存上述信息，用于门票预订。</view>
+            <view bindtap="touristModuleNoClick" class="no-click" wx:if="{{!selectDate}}"></view>
+        </block>
+    </view>
+</template>
+<template name="title">
+    <view class="title-box" wx:if="{{needPeopleCount>0}}">
+        <view class="title-text">
+            <text wx:if="{{needPeopleCount===1&&basicInfo.inputNum>1}}">仅</text>需填<text class="red">{{needPeopleCount}}</text>位游客</view>
+        <view class="other-tips" wx:if="{{needPeopleCount===1&&basicInfo.inputNum>1&&remainingPeopleCount===0}}">其余游客无需填写</view>
+        <view class="title-tag {{scrollId==='order_tourists'?'orange-tag':''}} {{touristErrorAnimation==='order_tourists'?'shake-animation':''}}" wx:if="{{!touristsList.length}}">
+            <text>请填写</text>
+        </view>
+        <block wx:elif="{{touristsList.length}}">
+            <view class="title-tag {{scrollId==='order_tourists'?'orange-tag':''}} {{touristErrorAnimation==='order_tourists'?'shake-animation':''}}" wx:if="{{needPeopleCount===remainingPeopleCount}}">
+                <text>请选择</text>
+            </view>
+            <view class="title-tag {{scrollId==='order_tourists'?'orange-tag':''}} {{touristErrorAnimation==='order_tourists'?'shake-animation':''}}" wx:elif="{{remainingPeopleCount>0}}">
+                <view>还需<text class="orange-text">{{remainingPeopleCount}}</text>位</view>
+            </view>
+        </block>
+    </view>
+    <view class="title-box no-people" wx:if="{{needPeopleCount==0}}">
+        <view class="title-text">联系信息</view>
+    </view>
+</template>
+<template name="touristsAddBtn">
+    <eventTrack trackData="{{[100440]}}">
+        <view bindtap="openTouristsPop" class="add-btn-box {{scrollId==='order_tourists'?'error-bg':''}}" data-crowd-index="0" data-from="big-add" data-people-index="-1" data-policy-index="0" data-type="add">
+            <view class="add-btn-text">新增游客</view>
+        </view>
+    </eventTrack>
+</template>
+<template name="quickTourists">
+    <view class="fast-tourists" wx:if="{{fastTouristsList.length&&policyTouristsList.length<=1&&policyTouristsList[0]&&policyTouristsList[0].customersList.length&&policyTouristsList[0].customersList.length<=1}}">
+        <eventTrack trackData="{{[ 100444,{index:index,limitText:item.limitSubContent} ]}}" wx:for="{{fastTouristsList}}" wx:key="index">
+            <view bindtap="quickSelectTourists" class="fast-tourists-item {{common.includesSelectIdList(item.id,policyTouristsList[0].selectedTouristIdList)?'select':''}}" data-index="{{index}}" data-item="{{item}}">
+                <view class="fast-tourists-item-name">{{needEnglishName&&item.englishName?item.englishName:item.linkerName}}</view>
+                <view class="fast-tourists-item-hint {{item.limitSubContent.length>3?'little-font':''}}" wx:if="{{item.limitSubContent}}">{{item.limitSubContent}}</view>
+            </view>
+        </eventTrack>
+        <view class="fast-add-btn">
+            <eventTrack trackData="{{[ 100438,{type:'选择/新增',touristsList:touristsList} ]}}" wx:if="{{touristsList.length>3}}">
+                <view bindtap="openTouristsPop" class="add-btn-text" data-crowd-index="0" data-from="quick" data-people-index="-1" data-policy-index="0" data-type="list">选择/新增</view>
+            </eventTrack>
+            <eventTrack trackData="{{[ 100438,{type:'新增',touristsList:touristsList.length} ]}}" wx:else>
+                <view bindtap="openTouristsPop" class="add-btn-text" data-crowd-index="0" data-from="quick" data-people-index="-1" data-policy-index="0" data-type="add">新增</view>
+            </eventTrack>
+        </view>
+    </view>
+</template>
+<template name="policyTourists">
+    <view class="tourists-list" wx:if="{{policyTouristsList.length>0}}">
+        <view class="tourists-list-item" wx:if="{{item.customersList&&item.customersList.length>0&&item.needAllInfo}}" wx:for="{{policyTouristsList}}" wx:for-index="i" wx:key="i">
+            <view class="product-name" wx:if="{{policyTouristsList.length>1&&item.customersList&&item.customersList.length<=1}}">{{item.productName}}</view>
+            <block wx:for="{{item.customersList}}" wx:for-index="j" wx:for-item="crowdItem" wx:key="j">
+                <view class="product-name" wx:if="{{item.customersList.length>1}}">
+                    <text wx:if="{{policyTouristsList.length>1}}">{{item.productName}} |</text>
+                    <text>{{crowdItem.crowdTypeName}}</text>
+                </view>
+                <view class="user-list">
+                    <template is="userList" data="{{policyItem:item,userItem:user,policyIndex:i,crowdIndex:j,peopleIndex:k,crowdPeopleCount:crowdItem.peopleList}}" wx:for="{{crowdItem.peopleList}}" wx:for-index="k" wx:for-item="user" wx:key="k"></template>
+                </view>
+                <template is="emptyTourists" data="{{touristsList:touristsList,policyTouristsList:policyTouristsList,policyIndex:i,crowdIndex:j,peopleIndex:k,scrollId:scrollId,remainingPeopleCount:crowdItem.remainingPeopleCount,crowdName:crowdItem.limitCrowdName}}" wx:if="{{crowdItem.remainingPeopleCount}}"></template>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="userList">
+    <view class="user-item">
+        <view class="left-title">
+            <image bindtap="cancelSelectTourist" class="delete-icon" data-crowd-index="{{crowdIndex}}" data-people-index="{{peopleIndex}}" data-policy-index="{{policyIndex}}" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_delete@2x.png?v=1"></image>
+            <text class="title">游客{{crowdPeopleCount>1?peopleIndex+1:''}}</text>
+        </view>
+        <view class="content">
+            <view bindtap="openEditTouristPop" class="content-text" data-crowd-index="{{crowdIndex}}" data-people-index="{{peopleIndex}}" data-policy-index="{{policyIndex}}">
+                <view class="name" wx:if="{{userItem.showName}}">
+                    <view class="name-txt">{{userItem.showName}}</view>
+                    <image class="tag-student" src="https://file.40017.cn/img140017cnproduct/mpwl/order/label_student.png?v=1" wx:if="{{userItem.isStudentCrowd}}"></image>
+                </view>
+                <view class="desc" wx:if="{{userItem.certNo}}">{{userItem.certTypeName}} {{userItem.certNo}}</view>
+                <view class="desc" wx:if="{{userItem.showPhoneNumber}}">手机号 {{userItem.showPhoneNumber}}</view>
+            </view>
+            <view bindtap="handleErrorTourist" class="error-tip" data-crowd-index="{{crowdIndex}}" data-item="{{userItem}}" data-people-index="{{peopleIndex}}" data-policy-index="{{policyIndex}}" wx:if="{{userItem.limitContent||userItem.phoneRepeatContent}}">
+                <view class="error-text">{{userItem.limitContent||userItem.phoneRepeatContent}}</view>
+                <image class="error-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_arr_orange.png" wx:if="{{userItem.limitContent==='学信未认证'}}"></image>
+            </view>
+        </view>
+        <view bindtap="handleChangeTourist" class="change-btn" data-crowd-index="{{crowdIndex}}" data-people-index="{{peopleIndex}}" data-policy-index="{{policyIndex}}">
+            <span class="txt">更换</span>
+        </view>
+    </view>
+</template>
+<template name="emptyTourists">
+    <eventTrack trackData="{{[ 100442,{type:common.isSelectTourists(touristsList,policyTouristsList)?'选择':'新增'} ]}}">
+        <view bindtap="openTouristsPop" class="add-btn {{scrollId==='order_tourists'?'red':''}}" data-crowd-index="{{crowdIndex}}" data-from="empty" data-people-index="{{peopleIndex}}" data-policy-index="{{policyIndex}}" data-type="{{common.isSelectTourists(touristsList,policyTouristsList)?'list':'add'}}">
+            <view class="name">游客</view>
+            <view class="desc">点击{{common.isSelectTourists(touristsList,policyTouristsList)?'选择':'新增'}}{{remainingPeopleCount}}位{{crowdName?crowdName:'游客信息'}}</view>
+            <view class="arrow"></view>
+        </view>
+    </eventTrack>
+</template>
+<template name="skeleton">
+    <view class="skeleton-box" wx:if="{{hasTouristsLoading}}">
+        <view class="title-box"></view>
+        <view class="tourist-section">
+            <view class="tourist-section-item" wx:for="{{4}}" wx:key="index"></view>
+        </view>
+        <view class="tourist-section2">
+            <view class="tourist-section2-item"></view>
+            <view class="tourist-section2-item">
+                <view class="tourist-section2-item-name"></view>
+                <view class="tourist-section2-item-text"></view>
+            </view>
+            <view class="tourist-section2-item"></view>
+        </view>
+        <view class="tourist-section3">
+            <view class="tourist-section3-item"></view>
+        </view>
+        <view class="tourist-section4">
+            <view class="tourist-section4-item" wx:for="{{2}}" wx:key="index"></view>
+        </view>
+        <view class="tourist-section4 line">
+            <view class="tourist-section4-item" wx:for="{{2}}" wx:key="index"></view>
+        </view>
+    </view>
+    <view class="skeleton-box" wx:else>
+        <view class="title-box"></view>
+        <view class="tourist-section-tag"></view>
+        <view class="tourist-section-input {{index===3?'last-input':''}}" wx:for="{{4}}" wx:key="index">
+            <view class="tourist-section-input-key"></view>
+            <view class="tourist-section-input-value"></view>
+        </view>
+        <view class="tourist-section-tag"></view>
+        <view class="tourist-section-input">
+            <view class="tourist-section-input-key"></view>
+            <view class="tourist-section-input-value"></view>
+        </view>
+    </view>
+</template>
+
+<wxs module="common" src="../../../../../page/top/pages/scenery/order/common/index.wxs"/>

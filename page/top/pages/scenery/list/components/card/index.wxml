@@ -1,0 +1,37 @@
+<import src="./sideBar/index.wxml"></import>
+<import src="./topBar/index.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/cardBody.wxml"></import>
+<import src="./resourceLoading.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/header.wxml"></import>
+<import src="./hotHotelCoupon.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/hotHotelCoupon.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/hotHotelFilterModule/hotHotelFilterModule.wxml"></import>
+<view class="card-space">
+    <view bindtap="toDetail" class="resource-card">
+        <view class="side-scenery-container">
+            <view class="commodity-layout">
+                <media id="media" imageUrl="{{scenery.resourceHeadImage}}" promotionImageUrl="{{promotionImageUrl}}" promotionText="{{promotionText}}" tagText="{{tagText}}" videoUrl="{{scenery.resourceVideo360||scenery.resourceVideo}}"></media>
+                <view class="content-area">
+                    <view class="relative">
+                        <view class="absolute bottom-amount right-0">
+                            <amount bind:setAmountRect="setAmountRect" freeText="{{showPrice.showDesc}}" isFree="{{showPrice.priceType===3}}" isHidden="{{scenery.isHidden}}" point="{{showPrice.showDesc||scenery.showPriceDesc}}" prefix="{{showPrice.prefixDesc}}" texts="{{amountTexts}}"></amount>
+                        </view>
+                        <template is="title" data="{{scenery:scenery,titleTags:titleTags,subTitle:subTitle,isRecommendNearby:isRecommendNearby}}"></template>
+                        <block wx:if="{{scenery.comment}}">
+                            <template is="comment" data="{{scenery:scenery,commentContent:commentContent}}" wx:if="{{scenery.commentCount||scenery.commentScore}}"></template>
+                            <template is="highlight" data="{{scenery:scenery}}" wx:else></template>
+                        </block>
+                        <template is="hotTopic" data="{{scenery:scenery}}" wx:if="{{scenery.hotTopic&&scenery.hotTopic.status===1&&scenery.hotTopic.title}}"></template>
+                        <template is="location" data="{{scenery:scenery,amountRects:amountRects,positionRelationship:positionRelationship}}" wx:if="{{scenery.locationList&&scenery.locationList.length>0}}"></template>
+                        <template is="moreTag" data="{{scenery:scenery,amountRects:amountRects,positionRelationship:positionRelationship,moreTags:moreTags}}" wx:if="{{moreTags.length>0}}"></template>
+                        <template is="leaderBoard" data="{{scenery:scenery,amountRects:amountRects,positionRelationship:positionRelationship,billboard:billboard}}" wx:if="{{billboard}}"></template>
+                        <template is="atmosphere" data="{{scenery:scenery,amountRects:amountRects,positionRelationship:positionRelationship}}" wx:if="{{scenery.holidayNotice||scenery.herdAtmosphere.status===1&&scenery.herdAtmosphere.desc}}"></template>
+                    </view>
+                    <recommend isNeed="{{scenery.navBarIdList&&scenery.navBarIdList.length>0}}" isRecommendNearby="{{isRecommendNearby}}" loading="{{scenery.recommendLoading}}" productRecommends="{{productRecommends}}" scenery="{{scenery}}"></recommend>
+                </view>
+            </view>
+        </view>
+    </view>
+    <eventTrack trackData="{{[100597,scenery]}}" wx:if="{{needExposure&&!isRecommendNearby}}"></eventTrack>
+    <back-card-hotel listIndex="{{listIndex}}" sceneryInfo="{{scenery}}" wx:if="{{detailPageOpened&&showBackHotel}}"></back-card-hotel>
+</view>

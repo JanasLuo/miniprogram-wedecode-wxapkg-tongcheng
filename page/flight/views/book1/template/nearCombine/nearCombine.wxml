@@ -1,0 +1,50 @@
+<template name="nearCombine">
+    <view class="near-box" wx:if="{{rdData&&rdData.length>0}}">
+        <view class="near-list">
+            <view class="near-title align-center">临近日期出发</view>
+            <view catchtap="jumpRecentDir" class="near-item {{rdI==0?'':'border-top'}}" data-index="{{rdI}}" data-straight="{{rdItem}}" data-strategy-id="03" wx:for="{{rdData}}" wx:for-index="rdI" wx:for-item="rdItem" wx:key="rdI">
+                <view class="n1 align-center">
+                    <view class="near-city light">{{rdItem.sDate}}</view>
+                    <view class="near-city near-d">{{rdItem.w}}</view>
+                    <view class="flex near-p org-n">
+                        <view>¥</view>
+                        <view class="font38 lh-1">{{rdItem.p}}</view>
+                        <view>起</view>
+                    </view>
+                </view>
+                <view class="n2 align-center">
+                    <view class="remark">
+                        <text class="color-3 font-bold">{{moreTabs.dcn}}-{{moreTabs.acn}}</text>该日期有低价直飞航班</view>
+                    <view class="align-center tag" wx:if="{{rdItem.rtg}}">{{rdItem.rtg}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="near-box" wx:if="{{nearData&&nearData.length>0}}">
+        <view class="near-list">
+            <view class="near-title align-center">邻近城市出发或抵达</view>
+            <view catchtap="jumpNearLine" class="near-item {{nearI==0?'':'border-top'}}" data-index="{{nearI}}" data-lens="{{nearData.length}}" data-near="{{nearItem}}" data-strategy-id="06" wx:if="{{!nearItem.itemHidden}}" wx:for="{{nearData}}" wx:for-index="nearI" wx:for-item="nearItem" wx:key="nearI">
+                <view class="n1 align-center">
+                    <view class="near-city {{cWxs.judgeNearCity('NO',nearItem.ntp,'light')}}">{{nearItem.nf.dcn}}</view>
+                    <i class="near-arrow"></i>
+                    <view class="near-city {{cWxs.judgeNearCity('ND',nearItem.ntp,'light')}}">{{nearItem.nf.acn}}</view>
+                    <view class="flex near-p org-n">
+                        <view>¥</view>
+                        <view class="font38 lh-1">{{nearItem.fp}}</view>
+                        <view>起</view>
+                    </view>
+                </view>
+                <view class="n2 align-center">
+                    <view class="remark">{{cWxs.nearFlightTrain(nearItem)}}</view>
+                    <view class="align-center tag" wx:if="{{nearItem.rtg}}">{{nearItem.rtg}}</view>
+                </view>
+            </view>
+            <view catchtap="showAllNearItem" class="near-more flex-center border-top" wx:if="{{nearData.length>2&&!moreTabs.showAllNearList}}">
+                <view>查看更多邻近城市</view>
+                <iconx class="arrow-down" extendStyle="color:#999;font-size:24rpx;" name="arrow-down"></iconx>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="cWxs" src="../../../page/flight/views/common/common.wxs"/>

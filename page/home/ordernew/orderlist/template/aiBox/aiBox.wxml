@@ -1,0 +1,11 @@
+<template name="ai-box">
+    <view catch:tap="handleCallAI" class="ai-box" wx:if="{{ExtendData.DestGuideInfo.tips}}">
+        <image class="ai-box__icon" src="{{ExtendData.DestGuideInfo.icon}}"></image>
+        <view class="tip-wrapper">
+            <view class="tip-content {{ExtendData.DestGuideInfo.tips.length>1?'aniamte':''}}">
+                <view class="tip-item" wx:for="{{ExtendData.DestGuideInfo.tips}}" wx:key="index">{{item}}<text class="iconfont icon-right"></text>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

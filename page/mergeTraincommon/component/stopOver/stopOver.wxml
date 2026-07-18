@@ -1,0 +1,16 @@
+<popMask id="stopOverPop">
+    <view class="stop-over-title flex" slot="head">
+        <span class="flex1">站名</span>
+        <span class="flex1">到达</span>
+        <span class="flex1">发车</span>
+        <span class="flex1">停留</span>
+    </view>
+    <view class="line-list">
+        <view class="stop-over-list {{item.curClass}}" id="{{item.tid}}" wx:for="{{stopOverData}}" wx:key="item">
+            <span>{{item.place}}</span>
+            <span>{{item.fromTime}} </span>
+            <span>{{item.toTime}}</span>
+            <span>{{item.waitTime}}</span>
+        </view>
+    </view>
+</popMask>

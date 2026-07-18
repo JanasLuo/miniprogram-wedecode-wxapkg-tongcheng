@@ -1,0 +1,7 @@
+.cvt-inline {
+    word-wrap: break-word
+}
+
+.cvt-img {
+    width: 100%
+}

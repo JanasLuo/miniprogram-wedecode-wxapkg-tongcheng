@@ -1,0 +1,7 @@
+var getStation = (function(t) {
+  var e = t;
+  return (t.length > 4 && (e = t.slice(0, 4) + "..."), e)
+});
+module.exports = ({
+  getStation: getStation,
+});

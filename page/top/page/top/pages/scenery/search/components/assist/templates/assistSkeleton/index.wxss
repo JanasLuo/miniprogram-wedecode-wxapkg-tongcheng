@@ -1,0 +1,29 @@
+.assist-skeleton {
+    margin-top: 48rpx
+}
+
+.assist-skeleton .row-1 {
+    background: #f7f7f7;
+    border-radius: 4rpx;
+    height: 28rpx;
+    width: 112rpx
+}
+
+.assist-skeleton .row-2 {
+    margin-top: 38rpx
+}
+
+.assist-skeleton .row-3 {
+    margin-top: 18rpx
+}
+
+.row-2 .item,.row-3 .item {
+    background: #f7f7f7;
+    border-radius: 26rpx;
+    flex-shrink: 0;
+    height: 50rpx
+}
+
+.row-2 .item:not(:first-child),.row-3 .item:not(:first-child) {
+    margin-left: 20rpx
+}

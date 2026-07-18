@@ -1,0 +1,8 @@
+<view>
+    <label bindtap="labelTap" class="box-label">
+        <view class="flex-box">
+            <view class="box-item {{index==nextIndex?'box-cur':''}}" wx:for="{{inputArr}}" wx:key="index">{{item.value}}</view>
+        </view>
+        <input alwaysEmbed="{{!0}}" bindblur="inputBlur" bindfocus="inputTap" bindinput="inputTap" class="input-main" focus="{{inputFocus}}" maxlength="{{strLen}}" type="number" value="{{valArr}}"></input>
+    </label>
+</view>

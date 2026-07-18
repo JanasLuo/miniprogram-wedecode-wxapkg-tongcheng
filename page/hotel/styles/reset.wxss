@@ -1,0 +1,38 @@
+page {
+    background: #f2f3f8;
+    color: #19293f;
+    font: 24rpx/1.5 Helvetica Neue,Helvetica,Microsoft YaHei,STHeiTi,sans-serif;
+    min-height: 100%;
+    position: relative!important
+}
+
+wx-b {
+    font-weight: 700
+}
+
+wx-image {
+    border: 0
+}
+
+wx-audio,wx-canvas,wx-progress,wx-video {
+    display: inline-block;
+    vertical-align: initial
+}
+
+wx-dd,wx-dl,wx-li,wx-ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0
+}
+
+wx-a,wx-dd,wx-dl,wx-dt,wx-i,wx-scroll-view,wx-span {
+    box-sizing: border-box
+}
+
+wx-dd,wx-dl,wx-dt,wx-li,wx-p,wx-ul {
+    display: block
+}
+
+wx-a {
+    color: #576b95
+}

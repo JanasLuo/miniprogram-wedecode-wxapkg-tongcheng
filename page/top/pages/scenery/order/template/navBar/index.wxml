@@ -1,0 +1,12 @@
+<template name="navBar">
+    <view class="nav-bar" id="navBarBox" style="padding-top:{{fromAgent?10:statusBarHeight}}px">
+        <view class="navbar-cont">
+            <mpImage bindtap="goBackAgain" myClass="home-btn" src="https://file.40017.cn/img140017cnproduct/2023/mini/btn_home.png" wx:if="{{firstPage&&!fromAgent}}"></mpImage>
+            <eventTrack trackData="100397" wx:elif="{{!fromAgent}}">
+                <mpImage bindtap="goBackAgain" mark:trackId="100398" myClass="nav-img" src="https://img1.40017.cn/cn/s/2018/miniprogram/tcyl/detail/back.png"></mpImage>
+            </eventTrack>
+            <view class="nav-img" wx:else></view>
+            <text>{{sceneryName||'订单填写'}}</text>
+        </view>
+    </view>
+</template>

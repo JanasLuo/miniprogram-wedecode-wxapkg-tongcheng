@@ -1,0 +1,11 @@
+<view class="edit-cert-type">
+    <action-sheet bindclose="close" contentStyle="padding: 0 32rpx;" show="{{show}}" title="选择证件类型" transitionStyle="min-height: 28vh;" zIndex="{{25000}}">
+        <view class="list">
+            <view bindtap="checkCert" class="item {{cert.disable?'disable':''}} {{cert.checked?'checked':''}}" data-cert="{{cert}}" wx:for="{{certCanUse}}" wx:for-item="cert" wx:key="certType">
+                <view class="lbl">{{cert.certName}}</view>
+                <view class="tip" wx:if="{{cert.describe}}">{{cert.describe}}</view>
+                <view class="tag" wx:if="{{cert.disable||cert.checked}}">{{cert.checked?'已选':cert.disable?'已添加':''}}</view>
+            </view>
+        </view>
+    </action-sheet>
+</view>

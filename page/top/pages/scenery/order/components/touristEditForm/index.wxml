@@ -1,0 +1,53 @@
+<view class="touristForm">
+    <view class="formItemContainer" wx:for="{{formConfig}}" wx:key="index">
+        <view class="labelArea">
+            <view class="mainLabel">{{item.label}}</view>
+            <view class="subLabel" wx:if="{{item.subLabel}}">{{item.subLabel}}</view>
+        </view>
+        <block wx:if="{{item.type===1||item.type===2||item.type===3||item.type===7}}">
+            <view bindtap="openPopup" class="phoneCodeArea" data-item="{{item}}" wx:if="{{item.type===7&&item.phoneType!==2}}">
+                <text wx:if="{{formVal.phoneAreaNo}}">+{{formVal.phoneAreaNo.countryCode}}</text>
+                <image class="phoneArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/phone_arrow.png"></image>
+            </view>
+            <view class="inputArea">
+                <Input bindblur="verifyFormItem" bindinput="handleInput" class="formInput" data-key="{{item.valueKey}}" data-type="{{item.type}}" data-value="{{formVal[item.valueKey]}}" maxlength="20" placeholder="{{item.placeholder}}" type="{{item.type!==7?'text':'number'}}" value="{{formVal[item.valueKey]}}"></Input>
+                <TransitionInsert visible="{{formVal.errorTips&&formVal.errorTips[item.type]}}">
+                    <eventTrack trackData="{{[ 100848,{ noTourists:noTourists,model:'游客信息',label:item.label,errorTips:formVal.errorTips[item.type] } ]}}">
+                        <view class="errorText">
+                            <mpImage myClass="explainIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/explain_icon.png" wx:if="{{formVal.errorTips[item.type]}}"></mpImage>
+                            <text class="tipsText">{{formVal.errorTips[item.type]}}</text>
+                        </view>
+                    </eventTrack>
+                </TransitionInsert>
+            </view>
+            <view bindtap="changePinYin" class="pinyinButton" wx:if="{{item.type===1&&showTransformPinyin}}">转拼音</view>
+            <view class="phoneIconContainer" wx:if="{{!fromAgent}}">
+                <image bindtap="openContact" class="phoneIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/phone_icon.png" wx:if="{{item.type===7}}"></image>
+            </view>
+        </block>
+        <view class="certInputArea" wx:elif="{{item.type===6}}">
+            <Input bindblur="verifyFormItem" bindinput="handleCertNumberInput" class="formInput" data-type="{{item.type}}" data-value="{{formVal.certNumber[formVal.certType]}}" placeholder="{{item.placeholder}}" type="'text'" value="{{formVal.certNumber[formVal.certType]}}"></Input>
+            <TransitionInsert visible="{{formVal.errorTips&&formVal.errorTips[item.type]&&formVal.errorTips[item.type]!=='学信未认证'}}">
+                <eventTrack trackData="{{[ 100848,{ noTourists:noTourists,model:'游客信息',label:item.label,errorTips:formVal.errorTips[item.type] } ]}}">
+                    <view bindtap="openBookInfoPop" class="errorText">
+                        <mpImage myClass="explainIcon" src="https://file.40017.cn/img140017cnproduct/mpwl/order/explain_icon.png" wx:if="{{formVal.errorTips[item.type]}}"></mpImage>
+                        <view class="tipsText">{{formVal.errorTips[item.type]}}<mpImage myClass="errorArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/icon_arr_orange.png" wx:if="{{showBookInfoArrow&&formVal.errorTips[item.type]}}"></mpImage>
+                        </view>
+                    </view>
+                </eventTrack>
+            </TransitionInsert>
+        </view>
+        <view bindtap="openPopup" class="selectArea" data-item="{{item}}" wx:else>
+            <view class="selectText" wx:if="{{item.type===4}}">
+                <text wx:if="{{formVal.nationalityInfo&&formVal.nationalityInfo.nationality}}">{{formVal.nationalityInfo.nationality}}</text>
+                <text class="placeholderText" wx:else>请选择国籍</text>
+            </view>
+            <view class="selectText" wx:if="{{item.type===5}}">{{selectedCertText}}</view>
+            <image class="selectArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/arrow_bottom@2x.png" wx:if="{{item.options&&item.options.length>1}}"></image>
+        </view>
+    </view>
+</view>
+<choice-list-popup bind:select="select" id="list-popup"></choice-list-popup>
+<choice-area-code bind:select="areaCodeSelect" id="area-code"></choice-area-code>
+<choice-regions bind:select="regionsSelect" id="regions"></choice-regions>
+<toast id="toast"></toast>

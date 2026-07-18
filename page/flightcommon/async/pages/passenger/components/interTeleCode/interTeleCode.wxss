@@ -1,0 +1,98 @@
+.national-sheet {
+    position: relative
+}
+
+.national-sheet .top-box {
+    background: #fff;
+    left: 0;
+    padding-bottom: 30rpx;
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 100%;
+    z-index: 1000
+}
+
+.hot-list {
+    padding: 0 30rpx
+}
+
+.national-sheet .national-box {
+    position: relative
+}
+
+.national-sheet .national-box .letter-list .letter-col {
+    color: #333;
+    font-size: 28rpx;
+    line-height: 40rpx;
+    position: relative
+}
+
+.national-sheet .national-box .letter-list .letter-col.active .letter-head {
+    border: none
+}
+
+.national-sheet .national-box .letter-list .letter-col.active .letter-page {
+    display: block
+}
+
+.national-sheet .hot-title,.national-sheet .national-box .letter-list .letter-col .letter-head {
+    align-items: center;
+    background: #f5f5f5;
+    color: #333;
+    display: flex;
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 34rpx;
+    padding: 0 30rpx
+}
+
+.national-sheet .national-box .letter-list .letter-col .letter-page {
+    background: #fff;
+    display: none;
+    padding: 0 30rpx;
+    position: relative
+}
+
+.national-sheet .hot-item,.national-sheet .national-box .letter-list .letter-col .letter-body .letter-item {
+    border-bottom: 1rpx solid #dcdcdc;
+    color: #333;
+    padding: 24rpx 0
+}
+
+.national-sheet .hot-item.checked,.national-sheet .national-box .letter-list .letter-col .letter-body .letter-item.checked {
+    color: #06c584
+}
+
+.national-sheet .hot-item:last-of-type,.national-sheet .national-box .letter-list .letter-col .letter-body .letter-item:last-child {
+    border-bottom: none
+}
+
+.national-sheet .national-box .right-box {
+    color: #38a87e;
+    display: flex;
+    flex-flow: column;
+    font-size: 20rpx;
+    line-height: 30rpx;
+    position: fixed;
+    right: 6rpx;
+    text-align: center;
+    width: 44rpx;
+    z-index: 1000
+}
+
+.national-sheet .swipe-letter {
+    background: rgba(0,0,0,.5);
+    border-radius: 50rpx;
+    color: #fff;
+    font-size: 38rpx;
+    height: 100rpx;
+    left: 50%;
+    line-height: 100rpx;
+    margin: -50rpx 0 0 -50rpx;
+    position: fixed;
+    text-align: center;
+    top: 50%;
+    width: 100rpx;
+    z-index: 11
+}

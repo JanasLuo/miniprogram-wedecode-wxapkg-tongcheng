@@ -1,0 +1,26 @@
+<template name="OneDayTravelNotice">
+    <popup-base bind:close="closeOneDayTravelNotice" visible="{{true}}">
+        <view class="alltravel">
+            <view class="travelbox">
+                <image bindtap="closeOneDayTravelNotice" class="close" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/icon_alert_close.png"></image>
+                <view class="titleline">
+                    <text>线路须知</text>
+                </view>
+                <scroll-view scrollWithAnimation class="srollinfo" enableFlex="{{true}}" enhanced="{{true}}" scrollTop="20" scrollY="{{true}}" showScrollbar="{{true}}">
+                    <view class="infoitem">
+                        <rich-text class="detailinfo" nodes="{{itemtravelInfo.lineDetail}}"></rich-text>
+                    </view>
+                </scroll-view>
+                <view class="bottomprice">
+                    <view class="price">
+                        <text class="yen">￥</text>
+                        <text class="num">{{itemtravelInfo.minSalePrice}}</text>
+                        <text class="qi">起</text>
+                    </view>
+                    <view catchtap="gotoOnedetail" class="btn" data-lineid="{{itemtravelInfo.lineId}}">预订</view>
+                </view>
+                <view class="iponex"></view>
+            </view>
+        </view>
+    </popup-base>
+</template>

@@ -1,0 +1,112 @@
+.ssel .card {
+    background-color: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    margin: 16rpx;
+    padding: 0 30rpx
+}
+
+.ssel .card,.ssel .cert-info {
+    overflow: hidden;
+    position: relative
+}
+
+.ssel .cert-info {
+    border-radius: 4rpx;
+    box-shadow: 0 -2px 10px 0 rgba(0,0,0,.04),0 2px 10px 0 rgba(0,0,0,.04);
+    margin-top: 20rpx;
+    padding-left: 30rpx
+}
+
+.ssel .add-cert {
+    padding-bottom: 20rpx
+}
+
+.ssel .add-cert .add-btn {
+    left: 50%;
+    margin-left: -130rpx;
+    margin-top: 30rpx;
+    width: 260rpx
+}
+
+.ssel .cert-info .right {
+    margin-right: 30rpx
+}
+
+.ssel .cert-info .item:last-child,.ssel .sub-info .item:last-child {
+    border: none
+}
+
+.ssel .setself .label {
+    width: 190rpx
+}
+
+.ssel .setself .right {
+    margin-left: auto;
+    width: 270rpx
+}
+
+.ssel .item {
+    border-bottom: 1rpx solid hsla(0,0%,87%,.5);
+    padding: 30rpx 0;
+    position: relative
+}
+
+.ssel .item:after {
+    clear: both;
+    content: "";
+    display: block
+}
+
+.ssel .item.setself {
+    border: none;
+    padding: 20rpx 0
+}
+
+.ssel .label {
+    float: left;
+    width: 150rpx
+}
+
+.ssel .right {
+    margin-left: 180rpx
+}
+
+.ssel .add-btn,.ssel .label,.ssel .right {
+    background: linear-gradient(90deg,rgba(242,244,246,.8),rgba(225,229,235,.8));
+    border-radius: 5rpx;
+    height: 42rpx;
+    position: relative
+}
+
+.ssel .add-btn:after,.ssel .label:after,.ssel .right:after {
+    animation: item-anim 1.3s ease-out infinite;
+    background: -webkit-linear-gradient(right,hsla(0,0%,100%,0),hsla(0,0%,100%,.4) 50%,hsla(0,0%,100%,0));
+    content: "";
+    height: 300%;
+    left: 0;
+    position: absolute;
+    top: -50%;
+    width: 200rpx;
+    z-index: 10
+}
+
+@keyframes item-anim {
+    0% {
+        transform: translateX(-400rpx) rotate(35deg)
+    }
+
+    100%,50% {
+        transform: translateX(800rpx) rotate(35deg)
+    }
+}
+
+@-webkit-keyframes item-anim {
+    0% {
+        transform: translateX(-400rpx) rotate(35deg)
+    }
+
+    100%,50% {
+        transform: translateX(800rpx) rotate(35deg)
+    }
+}

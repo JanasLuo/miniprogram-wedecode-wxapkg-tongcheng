@@ -1,0 +1,307 @@
+.ml2 {
+    margin-left: 2rpx
+}
+
+.ml4 {
+    margin-left: 4rpx
+}
+
+.ml6 {
+    margin-left: 6rpx
+}
+
+.ml8 {
+    margin-left: 8rpx
+}
+
+.ml10 {
+    margin-left: 10rpx
+}
+
+.ml12 {
+    margin-left: 12rpx
+}
+
+.ml14 {
+    margin-left: 14rpx
+}
+
+.ml16 {
+    margin-left: 16rpx
+}
+
+.ml18 {
+    margin-left: 18rpx
+}
+
+.ml20 {
+    margin-left: 20rpx
+}
+
+.ml22 {
+    margin-left: 22rpx
+}
+
+.ml24 {
+    margin-left: 24rpx
+}
+
+.ml26 {
+    margin-left: 26rpx
+}
+
+.ml30 {
+    margin-left: 30rpx
+}
+
+.ml32 {
+    margin-left: 32rpx
+}
+
+.ml34 {
+    margin-left: 34rpx
+}
+
+.ml36 {
+    margin-left: 36rpx
+}
+
+.ml38 {
+    margin-left: 38rpx
+}
+
+.ml40 {
+    margin-left: 40rpx
+}
+
+.mt2 {
+    margin-top: 2rpx
+}
+
+.mt4 {
+    margin-top: 4rpx
+}
+
+.mt6 {
+    margin-top: 6rpx
+}
+
+.mt8 {
+    margin-top: 8rpx
+}
+
+.mt10 {
+    margin-top: 10rpx
+}
+
+.mt12 {
+    margin-top: 12rpx
+}
+
+.mt14 {
+    margin-top: 14rpx
+}
+
+.mt16 {
+    margin-top: 16rpx
+}
+
+.mt18 {
+    margin-top: 18rpx
+}
+
+.mt20 {
+    margin-top: 20rpx
+}
+
+.mt22 {
+    margin-top: 22rpx
+}
+
+.mt24 {
+    margin-top: 24rpx
+}
+
+.mt26 {
+    margin-top: 26rpx
+}
+
+.mt30 {
+    margin-top: 30rpx
+}
+
+.mt32 {
+    margin-top: 32rpx
+}
+
+.mt34 {
+    margin-top: 34rpx
+}
+
+.mt36 {
+    margin-top: 36rpx
+}
+
+.mt38 {
+    margin-top: 38rpx
+}
+
+.mt40 {
+    margin-top: 40rpx
+}
+
+.mr2 {
+    margin-right: 2rpx
+}
+
+.mr4 {
+    margin-right: 4rpx
+}
+
+.mr6 {
+    margin-right: 6rpx
+}
+
+.mr8 {
+    margin-right: 8rpx
+}
+
+.mr10 {
+    margin-right: 10rpx
+}
+
+.mr12 {
+    margin-right: 12rpx
+}
+
+.mr14 {
+    margin-right: 14rpx
+}
+
+.mr16 {
+    margin-right: 16rpx
+}
+
+.mr18 {
+    margin-right: 18rpx
+}
+
+.mr20 {
+    margin-right: 20rpx
+}
+
+.mr22 {
+    margin-right: 22rpx
+}
+
+.mr24 {
+    margin-right: 24rpx
+}
+
+.mr26 {
+    margin-right: 26rpx
+}
+
+.mr30 {
+    margin-right: 30rpx
+}
+
+.mr32 {
+    margin-right: 32rpx
+}
+
+.mr34 {
+    margin-right: 34rpx
+}
+
+.mr36 {
+    margin-right: 36rpx
+}
+
+.mr38 {
+    margin-right: 38rpx
+}
+
+.mr40 {
+    margin-right: 40rpx
+}
+
+.mb2 {
+    margin-bottom: 2rpx
+}
+
+.mb4 {
+    margin-bottom: 4rpx
+}
+
+.mb6 {
+    margin-bottom: 6rpx
+}
+
+.mb8 {
+    margin-bottom: 8rpx
+}
+
+.mb10 {
+    margin-bottom: 10rpx
+}
+
+.mb12 {
+    margin-bottom: 12rpx
+}
+
+.mb14 {
+    margin-bottom: 14rpx
+}
+
+.mb16 {
+    margin-bottom: 16rpx
+}
+
+.mb18 {
+    margin-bottom: 18rpx
+}
+
+.mb20 {
+    margin-bottom: 20rpx
+}
+
+.mb22 {
+    margin-bottom: 22rpx
+}
+
+.mb24 {
+    margin-bottom: 24rpx
+}
+
+.mb26 {
+    margin-bottom: 26rpx
+}
+
+.mb30 {
+    margin-bottom: 30rpx
+}
+
+.mb32 {
+    margin-bottom: 32rpx
+}
+
+.mb34 {
+    margin-bottom: 34rpx
+}
+
+.mb36 {
+    margin-bottom: 36rpx
+}
+
+.mb38 {
+    margin-bottom: 38rpx
+}
+
+.mb40 {
+    margin-bottom: 40rpx
+}
+
+.mbsafe {
+    margin-bottom: env(safe-area-inset-bottom)
+}

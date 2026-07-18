@@ -1,0 +1,18 @@
+<view class="container-box" wx:if="{{list&&list.length>0}}">
+    <view class="box-title">
+        <view class="title-left">
+            <view class="title-content">
+                <view class="title-icon"></view>
+                <view class="title-text">使用常用旅客信息，一键填写</view>
+            </view>
+        </view>
+        <view bind:tap="popShow" class="title-right">选择乘客</view>
+    </view>
+    <view class="list">
+        <view bindtap="selected" class="item {{selectedIndex==index?' item-seclected':''}} {{index!=0?' item-marginleft':''}}" data-index="{{index}}" data-item="{{item}}" wx:if="{{index<4}}" wx:for="{{list}}" wx:key="{{item.CertNo}}">
+            <view class="item-name">{{item.LinkerName}}</view>
+            <view class="{{selectedIndex==index&&'rev-change-tick'}}"></view>
+        </view>
+    </view>
+</view>
+<popPassengerList bindselected="selectedPassenger" id="popPassengerList" list="{{list}}" page="{{page}}" selectedIndex="{{selectedIndex}}"></popPassengerList>

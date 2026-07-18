@@ -1,0 +1,10 @@
+<view class="screen-share" wx:if="{{shareScreen&&shareScreen.show}}">
+    <view bindtap="closeScreen" class="close-btn"></view>
+    <view class="img" style="background: url('https://file.40017.cn/assets/miniApp/common/screen-{{shareScreen.from}}.png?v=20221011') no-repeat;background-size: cover"></view>
+    <view class="btn-con {{shareScreen.code?'double':''}}">
+        <button bindtap="goShare" class="trip align-center" data-type="strip" openType="share">
+            <iconx extendStyle="font-size:32rpx;" name="share-line"></iconx>
+            <text>分享行程</text>
+        </button>
+    </view>
+</view>

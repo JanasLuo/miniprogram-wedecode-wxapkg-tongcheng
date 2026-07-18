@@ -1,0 +1,1328 @@
+@import "../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../page/mergeTrain/wisdomtravel/common/style/font.wxss";
+
+@import "../../page/traincommon/style/common.wxss";
+
+.p-detail-placeholder {
+    box-sizing: initial;
+    height: 110rpx
+}
+
+.p-detail-box,.p-detail-placeholder {
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.p-detail-box {
+    background-color: #fff;
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 92
+}
+
+.p-footer-content {
+    background-color: #fff;
+    padding: 20rpx 28rpx
+}
+
+.p-footer-btn {
+    background-color: #06c584;
+    border-radius: 45rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 80rpx;
+    line-height: 1;
+    margin-left: 24rpx;
+    width: 210rpx
+}
+
+.p-footer-btn.bigger {
+    border-radius: 45rpx;
+    height: 90rpx;
+    margin-right: -8rpx;
+    width: 360rpx
+}
+
+.footer-btn-content {
+    text-align: center
+}
+
+.footer-btn-content-disable {
+    box-shadow: 0 2rpx 20rpx 0 rgba(0,119,182,.06);
+    opacity: .5
+}
+
+.footer-tip {
+    font-size: 18rpx;
+    font-weight: 400;
+    margin-top: 4rpx
+}
+
+.p-footer-detail {
+    color: #999;
+    flex: 1;
+    font-size: 22rpx
+}
+
+.footer-detail-info {
+    align-items: flex-end;
+    display: flex;
+    line-height: 1;
+    position: relative
+}
+
+.footer-detail-info .empty-tips {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 400
+}
+
+.price-mark {
+    font-size: 24rpx;
+    margin: 0 2rpx 0 6rpx
+}
+
+.footer-price,.price-mark {
+    color: #ff6a39;
+    font-weight: 700
+}
+
+.footer-price {
+    font-size: 40rpx;
+    transform: translateY(2rpx)
+}
+
+.price-mark_black {
+    color: #333
+}
+
+.footer-price_black {
+    color: #333;
+    font-weight: 400
+}
+
+.reduce-text {
+    background-color: rgba(255,106,57,.1);
+    border-radius: 6rpx;
+    font-size: 20rpx;
+    line-height: 28rpx;
+    margin-right: 12rpx;
+    padding: 0 4rpx
+}
+
+.amount,.reduce-text {
+    color: #ff6a39
+}
+
+.p-detail-block {
+    margin-bottom: 32rpx
+}
+
+.p-detail-block-h {
+    padding-top: 24rpx
+}
+
+.text-detail-count {
+    display: inline-block;
+    padding-left: 8rpx
+}
+
+.p-title {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 1
+}
+
+.p-title wx-text {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    margin-left: 8rpx
+}
+
+.p-trip-info {
+    line-height: 1;
+    margin-top: 32rpx;
+    padding-left: 52rpx;
+    position: relative
+}
+
+.p-trip-mark {
+    align-items: center;
+    background-color: rgba(0,201,126,.1);
+    border-radius: 4rpx;
+    color: #06c584;
+    display: flex;
+    font-size: 22rpx;
+    height: 100%;
+    left: 0;
+    line-height: 32rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 38rpx
+}
+
+.ticket-box {
+    flex-wrap: wrap;
+    min-height: 120rpx
+}
+
+.ticket-detail-list,.ticket-list {
+    color: #333;
+    flex-shrink: 0;
+    font-size: 28rpx;
+    width: 100%
+}
+
+.ticket-list.ticket-list-other {
+    font-size: 28rpx;
+    font-weight: 600;
+    margin-top: 32rpx
+}
+
+.ticket-list.ticket-list-other:first-child {
+    margin-top: 0
+}
+
+.ticket-detail-list {
+    margin-top: 24rpx
+}
+
+.ticket-detail-list .month-card-tag,.ticket-list .month-card-tag {
+    align-items: center;
+    border: 1rpx solid #009be2;
+    border-radius: 6rpx;
+    color: #009be2;
+    display: flex;
+    font-size: 20rpx;
+    line-height: 1;
+    margin-left: 8rpx;
+    padding: 4rpx 8rpx;
+    text-align: center
+}
+
+.ticket-detail-list .senior-discount-tag,.ticket-list .senior-discount-tag {
+    align-items: center;
+    background: #fff;
+    border: 1rpx solid #ffb59a;
+    border-radius: 6rpx;
+    color: #ff6a39;
+    display: flex;
+    font-size: 20rpx;
+    line-height: 1;
+    margin-right: 8rpx;
+    padding: 4rpx;
+    text-align: center
+}
+
+.ticket-detail-list .ancillarie-price .a-price,.ticket-list .ancillarie-price .a-price {
+    color: #ff6a39
+}
+
+.ticket-detail-list .ancillarie-price .a-price-hxj,.ticket-list .ancillarie-price .a-price-hxj {
+    color: #c7c7c7;
+    margin-left: 14rpx;
+    text-decoration: line-through
+}
+
+.gray {
+    color: #999
+}
+
+.t-checkbox-icon {
+    color: #999;
+    margin-right: 8rpx
+}
+
+.t-checkbox-icon.active {
+    color: #06c584
+}
+
+.t-tip-icon {
+    color: #999;
+    font-size: 24rpx;
+    margin-left: 10rpx
+}
+
+.t-tip-icon.deductInfo-icon {
+    margin-left: 4rpx
+}
+
+.t-line {
+    border-top: 1px dashed #f0f0f0;
+    flex: 1;
+    margin: 0 16rpx
+}
+
+.margin-top-32 {
+    margin-top: 32rpx
+}
+
+.sub-info-list {
+    color: #666;
+    margin-top: 24rpx
+}
+
+.ticket-tip {
+    color: #666;
+    flex: 1;
+    font-size: 22rpx;
+    margin-top: 8rpx
+}
+
+.discount-info {
+    background-image: url(https://file.40017.cn/trainwechat/icon/icon-border-line.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 100% 30rpx!important;
+    color: #06c584;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-bottom: 3rpx;
+    margin-left: 8rpx;
+    padding: 0 8rpx 0 10rpx;
+    position: relative
+}
+
+.discount-tips {
+    left: 120rpx;
+    position: absolute;
+    top: -50rpx;
+    white-space: nowrap;
+    z-index: 2
+}
+
+.discount-tips wx-view {
+    background: rgba(44,44,44,.78);
+    border-radius: 8rpx;
+    box-shadow: 0rpx 0rpx 4rpx 0rpx hsla(0,0%,49%,.57);
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 400;
+    padding: 12rpx;
+    position: relative;
+    text-align: center
+}
+
+.discount-tips wx-view::before {
+    border: 8rpx solid transparent;
+    border-top-color: rgba(44,44,44,.78);
+    bottom: -16rpx;
+    content: "";
+    height: 0;
+    position: absolute;
+    right: 100rpx;
+    width: 0;
+    z-index: 2
+}
+
+.cashback-info {
+    border: 1rpx solid #ffb49c;
+    border-radius: 4rpx;
+    color: #ff6a39;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-left: 8rpx;
+    padding: 0 4rpx;
+    position: relative
+}
+
+.detail-arrow {
+    margin-left: 6rpx
+}
+
+.other-box {
+    padding: 40rpx 0
+}
+
+.other-box .ticket-list {
+    margin-bottom: 32rpx
+}
+
+.other-box .ticket-list:last-child {
+    margin-bottom: 0rpx
+}
+
+.other-box::before {
+    border-top-color: #f0f0f0!important
+}
+
+.p-check-btn {
+    padding: 0rpx 2rpx 0rpx 12rpx
+}
+
+.agreement-bar-box {
+    box-shadow: 0 -1rpx 1rpx #f0f0f0
+}
+
+.double-button-container {
+    background-color: #fff;
+    line-height: 1;
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.double-btn {
+    background-color: #fff;
+    flex: 1;
+    height: 130rpx;
+    text-align: center
+}
+
+.double-btn-title {
+    font-size: 30rpx;
+    font-weight: 700
+}
+
+.double-btn-text {
+    font-size: 20rpx;
+    margin-top: 4rpx
+}
+
+.double-btn-main {
+    background-color: #06c584;
+    position: relative
+}
+
+.double-btn-main .double-btn-text,.double-btn-main .double-btn-title {
+    color: #fff
+}
+
+.double-price-detail {
+    color: #333;
+    font-size: 24rpx;
+    height: 78rpx;
+    padding: 0 28rpx
+}
+
+.double-arrow,.double-price-detail wx-text:first-child {
+    color: #999;
+    font-size: 22rpx;
+    margin-right: 4rpx
+}
+
+.double-arrow {
+    padding: 0 12rpx
+}
+
+.double-btn-ab-flex {
+    align-items: center;
+    display: flex;
+    justify-content: space-around
+}
+
+.double-btn-ab {
+    flex: 1;
+    height: 130rpx;
+    text-align: center
+}
+
+.double-btn-ab-flex .left .double-btn-border-radius {
+    border: 1rpx solid #f0f0f0
+}
+
+.double-btn-border-radius {
+    border-radius: 45rpx
+}
+
+.double-btn-ab-flex .double-btn-border {
+    border: 1rpx solid #d3d3d3
+}
+
+.double-btn-ab-flex .double-btn-border .double-btn-text-ab {
+    margin-top: 12rpx
+}
+
+.double-btn-text-ab {
+    margin-top: 0
+}
+
+.double-btn-left {
+    border: 1rpx solid rgba(49,58,90,.2);
+    padding: 10rpx 0;
+    width: 90%
+}
+
+.double-btn-right {
+    background-color: #06c584;
+    color: #fff;
+    padding: 10rpx 0;
+    width: 90%
+}
+
+.double-btn-main .double-btn-text-tag {
+    font-size: 20rpx;
+    font-weight: 600;
+    position: absolute;
+    right: 38rpx;
+    top: -20rpx
+}
+
+.dbtt-tag {
+    background: linear-gradient(288deg,#ff3e5d,#ff6244 97%);
+    color: #fff;
+    padding: 6rpx;
+    z-index: 2
+}
+
+.dbtt-tag,.dbtt-text {
+    border-radius: 8rpx;
+    position: relative
+}
+
+.dbtt-text {
+    background: #fff;
+    border: 2rpx solid #ffa688;
+    box-sizing: border-box;
+    color: #ff6a39;
+    margin-left: -10rpx;
+    padding: 4rpx 4rpx 4rpx 14rpx;
+    z-index: 1
+}
+
+.p-mask-container {
+    background-color: #fff;
+    line-height: 1;
+    padding: 16rpx 32rpx 20rpx
+}
+
+.new-p-mask-container {
+    border-radius: 16rpx
+}
+
+.p-mask-footer {
+    background-color: #fff;
+    box-sizing: initial;
+    height: 80rpx;
+    padding-bottom: env(safe-area-inset-bottom)
+}
+
+.flight-discount-box {
+    padding: 40rpx 0 80rpx
+}
+
+.flight-discount-box .ticket-list {
+    line-height: 28rpx
+}
+
+.flight-discount-box .ticket-list+.ticket-list {
+    margin-top: 32rpx
+}
+
+.footer-detail-tips {
+    color: #999;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx;
+    margin-top: 8rpx
+}
+
+.cash-back-title {
+    background-image: url(https://file.40017.cn/trainwechat/hx/bg_cashback2.png);
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 100% 173rpx;
+    color: #333;
+    font-size: 34rpx;
+    font-weight: 600;
+    line-height: 34rpx;
+    padding: 58rpx 0 32rpx 30rpx;
+    text-align: center
+}
+
+.cash-back-title-h1 {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    text-align: left
+}
+
+.cash-back-title-h1 wx-text {
+    color: #ff6a39
+}
+
+.cash-back-title-h2 {
+    align-items: center;
+    color: #b0553f;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 400;
+    margin-top: 17rpx
+}
+
+.cash-back-title-h2-txt {
+    background: linear-gradient(87deg,rgba(255,199,185,.5),rgba(255,242,206,0));
+    border-color: currentcolor;
+    border-image: linear-gradient(90deg,rgba(176,85,63,.1),rgba(176,85,63,0)) 1 1;
+    border-radius: 0rpx 4rpx 4rpx 0rpx;
+    border-style: solid;
+    border-width: 1rpx 0;
+    margin-left: -10rpx;
+    padding-left: 18rpx;
+    z-index: 1
+}
+
+.cash-back-title-h2-txt,.cash-back-title-tag {
+    height: 32rpx;
+    line-height: 32rpx;
+    position: relative
+}
+
+.cash-back-title-tag {
+    background: linear-gradient(317deg,#ff3939,#ff6a39);
+    border-radius: 14rpx 4rpx 14rpx 4rpx;
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 600;
+    padding: 0 12rpx;
+    z-index: 2
+}
+
+.cash-back-values {
+    color: #999;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    padding: 16rpx 0 8rpx
+}
+
+.ticket-list-cash-back {
+    color: #333;
+    font-size: 30rpx;
+    font-weight: 600;
+    line-height: 30rpx
+}
+
+.ticket-list-cash-back .t-line {
+    border-top: 0
+}
+
+.ticket-grey {
+    color: #999;
+    flex: 1;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 8rpx
+}
+
+.ff-child-tip,.ticket-grey {
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-weight: 400
+}
+
+.ff-child-tip {
+    background: linear-gradient(270deg,rgba(251,255,254,0),rgba(248,255,253,.85) 9%,#f8fffd 51%,rgba(247,255,253,.88) 93%,rgba(245,255,252,0));
+    border-radius: 8rpx;
+    color: rgba(5,148,99,.7);
+    letter-spacing: 1px;
+    margin-bottom: 8rpx;
+    padding: 16rpx 80rpx;
+    text-align: center
+}
+
+.ff-child-icon,.ff-child-tip {
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.ff-child-icon {
+    align-items: center;
+    color: #059463;
+    display: flex;
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-weight: 600;
+    justify-content: center;
+    margin-bottom: 12rpx
+}
+
+.ff-child-icon wx-view::after {
+    content: "+";
+    font-size: 24rpx;
+    font-weight: 400;
+    height: 24rpx;
+    line-height: 24rpx;
+    margin: 0 6rpx
+}
+
+.ff-child-icon wx-view:nth-last-child(1)::after {
+    content: ""
+}
+
+.tf-deductInfo {
+    align-self: flex-start;
+    font-size: 24rpx;
+    margin-top: 16rpx
+}
+
+.ticket-tip_new {
+    color: #666;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 40rpx;
+    margin-bottom: 32rpx
+}
+
+.ff-detail {
+    padding-bottom: 60rpx
+}
+
+.ff-detail_title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx;
+    margin-bottom: 32rpx
+}
+
+.ff-detail_block {
+    margin-bottom: 40rpx;
+    padding-left: 54rpx
+}
+
+.ff-detail_item {
+    align-items: center;
+    color: #999;
+    display: flex;
+    font-size: 28rpx;
+    justify-content: space-between;
+    line-height: 28rpx;
+    margin-bottom: 24rpx
+}
+
+.ff-detail_item.main {
+    color: #333
+}
+
+.ff-detail_item_line {
+    border-top: 1rpx dashed #e6e6e6;
+    flex: 1;
+    height: 1rpx;
+    margin: 0 16rpx
+}
+
+.ff-detail_item_price>wx-text:first-child {
+    margin-right: 4rpx
+}
+
+.ff-detail_others {
+    border-top: 1rpx solid #f0f0f0;
+    padding: 40rpx 0rpx
+}
+
+.ff-detail_others_item {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    justify-content: space-between;
+    line-height: 28rpx;
+    margin-bottom: 32rpx
+}
+
+.ff-detail_others_item:last-child {
+    margin-bottom: 0rpx
+}
+
+.ff-detail_others_item_price>wx-text:first-child {
+    margin-right: 4rpx
+}
+
+.ff-detail_discount {
+    border-top: 1rpx solid #f0f0f0;
+    padding: 40rpx 0rpx
+}
+
+.ff-detail_discount_item {
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    justify-content: space-between;
+    line-height: 28rpx;
+    margin-bottom: 32rpx
+}
+
+.ff-detail_discount_item:last-child {
+    margin-bottom: 0rpx
+}
+
+.ff-detail_discount_item_price {
+    color: #ff6a39
+}
+
+.p-mask-container.flight-mask-container {
+    border-radius: 20rpx 20rpx 0 0;
+    padding-top: 40rpx
+}
+
+.p-mask-container.flight-mask-container.no-rd {
+    border-radius: 0
+}
+
+.ticket-list .amount {
+    align-items: center;
+    display: flex;
+    line-height: 32rpx
+}
+
+.new-ticket-list {
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.reduce-style {
+    align-items: center;
+    display: flex
+}
+
+.reduce-box {
+    display: inline-block;
+    font-weight: 400!important
+}
+
+.reduce-tag {
+    background: #ff6a39;
+    border-radius: 8rpx;
+    color: #fff;
+    padding: 0 8rpx 0 16rpx
+}
+
+.reduce-tag,.use {
+    display: inline-block;
+    font-size: 24rpx;
+    height: 36rpx;
+    line-height: 36rpx;
+    position: relative
+}
+
+.use {
+    color: #ff6a39;
+    font-family: PingFangSC,PingFang SC;
+    font-weight: 400;
+    text-align: center;
+    z-index: 1
+}
+
+.use::before {
+    background: url("https://file.40017.cn/trainwechat/hx/hx-strbg.png");
+    background-size: 98rpx 36rpx;
+    content: "";
+    height: 36rpx;
+    left: -8rpx;
+    position: absolute;
+    top: 0;
+    width: 98rpx;
+    z-index: -1
+}
+
+.reduce-check {
+    align-items: center;
+    background: linear-gradient(270deg,hsla(0,0%,100%,0),rgba(255,106,57,.06));
+    border-radius: 12rpx;
+    display: flex;
+    height: 80rpx;
+    justify-content: space-between;
+    padding-left: 32rpx;
+    position: relative
+}
+
+.reduce-check::before {
+    background: #fff;
+    border-radius: 50%;
+    content: "";
+    height: 24rpx;
+    left: 0;
+    margin-left: -12rpx;
+    margin-top: -12rpx;
+    position: absolute;
+    top: 50%;
+    width: 24rpx
+}
+
+.reduce-check .left {
+    color: #ff6a39;
+    font-size: 28rpx;
+    font-weight: 400
+}
+
+.agreement-icon {
+    color: #b2b2b2;
+    font-size: 38rpx;
+    margin-right: 8rpx
+}
+
+.agreement-icon.checked {
+    color: #00c777
+}
+
+.footer-reduce-price {
+    align-items: center;
+    color: #ff6a39;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 32rpx;
+    white-space: nowrap
+}
+
+.footer-reduce-price.thin-border-all::before {
+    border-color: #fae2d9;
+    border-radius: 4px
+}
+
+.footer-reduce-price wx-image {
+    background: linear-gradient(90deg,#fff4ed,#fffaf8);
+    height: 20rpx;
+    padding: 8rpx 5rpx;
+    width: 90rpx
+}
+
+.ticket-list .right {
+    color: #666;
+    display: flex;
+    font-family: PingFang SC;
+    font-size: 28rpx;
+    font-weight: 400;
+    justify-content: flex-end;
+    letter-spacing: 0
+}
+
+.reduce-style .arrow,.ticket-list .right .arrow {
+    color: #b2b2b2
+}
+
+.price-style {
+    margin-right: 30rpx
+}
+
+.airport-subsidies {
+    height: 182rpx;
+    width: 100%
+}
+
+.airport-subsidies wx-image {
+    height: 100%;
+    width: 100%
+}
+
+.ff-detail_discount .new-ticket-list {
+    margin-top: 20rpx
+}
+
+.discount-sub {
+    color: #ff6a39;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    margin-left: 8rpx;
+    padding: 4rpx 6rpx
+}
+
+.discount-sub::before {
+    border: 1rpx solid #ffc4b0!important;
+    border-radius: 4px
+}
+
+.price-labels {
+    margin-bottom: 7rpx
+}
+
+.price-count,.price-labels {
+    align-items: flex-end;
+    display: flex
+}
+
+.price-count {
+    color: #333;
+    height: 40rpx;
+    margin-bottom: -2rpx;
+    margin-right: 7rpx
+}
+
+.price-count .prefix {
+    font-size: 24rpx;
+    line-height: 1em
+}
+
+.price-count .num {
+    font-size: 40rpx;
+    line-height: 1em
+}
+
+.amout-count {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 1em
+}
+
+.amout-guide {
+    align-items: center;
+    background: linear-gradient(90deg,rgba(255,101,49,.1),#fff);
+    border-radius: 14rpx;
+    color: #ff6b46;
+    display: flex;
+    font-size: 20rpx;
+    height: 28rpx;
+    padding: 0 14rpx 0 12rpx
+}
+
+.amout-guide_icon {
+    font-size: 22rpx
+}
+
+.db-btn_guide {
+    align-items: flex-end;
+    display: flex;
+    padding: 24rpx 28rpx
+}
+
+.db-btn_guide .price-labels {
+    margin-bottom: 0rpx;
+    padding: 0rpx
+}
+
+.db-btn_guide .gude-arrow {
+    color: #b2b2b2;
+    display: inline-block;
+    font-size: 22rpx;
+    height: 22rpx;
+    margin-bottom: 8rpx;
+    margin-left: 6rpx
+}
+
+.db-btn_guide .amout-count {
+    margin-bottom: 2rpx
+}
+
+.guide-show-detail {
+    align-items: flex-end;
+    display: flex;
+    height: 40rpx;
+    justify-content: flex-start;
+    width: 40rpx
+}
+
+.new-price-d-mark {
+    background-color: initial;
+    padding: 16rpx 24rpx 20rpx!important
+}
+
+.new-price-d-ticket {
+    background-color: #fff;
+    border-radius: 16rpx;
+    display: flex;
+    flex-direction: column;
+    padding: 32rpx 28rpx 4rpx
+}
+
+.new-price-d-ticket .ticket-box {
+    flex-wrap: wrap;
+    min-height: 88rpx
+}
+
+.new-price-d-ticket .mb32 {
+    margin-bottom: 32rpx!important
+}
+
+.new-price-d-ticket .p-trip-mark {
+    background-color: rgba(0,201,126,.05);
+    min-height: 88rpx
+}
+
+.new-price-d-mark .ticket-list {
+    margin-bottom: 32rpx
+}
+
+.new-price-d-mark .ff-price-line {
+    border-top: 1rpx solid #f0f0f0;
+    padding-bottom: 32rpx;
+    width: 100%
+}
+
+.new-price-d-mark .ticket-detail-list {
+    align-items: normal;
+    line-height: 38rpx
+}
+
+.new-price-d-mark .font-bold {
+    font-weight: 400
+}
+
+.new-price-d-ticket-box {
+    position: relative
+}
+
+.new-price-d-ticket-box::after {
+    border-top: 2rpx solid #f0f0f0;
+    bottom: -32rpx;
+    content: " ";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    -webkit-transform: scaleY(.5);
+    transform: scaleY(.5);
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0
+}
+
+.new-price-d-ticket .p-detail-block:first-child {
+    margin-top: 0
+}
+
+.new-price-d-ticket .p-detail-block:last-child .new-price-d-ticket-box::after {
+    content: none
+}
+
+.mb32 .ticket-list:last-child,.new-price-d-ticket-box .ticket-list:last-child {
+    margin-bottom: 0
+}
+
+.new-price-d-ticket-box .ticket-list_top {
+    font-size: 28rpx;
+    margin-top: 32rpx
+}
+
+.new-price-d-ticket-box .ticket-list_top:first-child {
+    margin-top: 0
+}
+
+.p-title-frame {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.p-title-frame .p-price {
+    color: #ff6a39;
+    font-size: 32rpx;
+    font-weight: 600;
+    letter-spacing: 1rpx;
+    line-height: 32rpx
+}
+
+.p-title-frame .p-price_line {
+    color: #ccc;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 24rpx;
+    margin-right: 4rpx;
+    text-decoration: line-through
+}
+
+.new-price-d-ticket .ff-detail_item {
+    margin-bottom: 0
+}
+
+.new-price-d-ticket .ff-detail_others {
+    border-top: 0;
+    padding: 32rpx 0
+}
+
+.new-price-d-ticket .ff-detail_discount_item,.new-price-d-ticket .ff-detail_others_item {
+    font-weight: 400;
+    line-height: 38rpx
+}
+
+.airport-subsidies-normal {
+    height: 376rpx;
+    margin-bottom: -246rpx;
+    width: 100%
+}
+
+.p-mask-footer_ff {
+    background-color: initial
+}
+
+.footer-detail-i-ff,.footer-detail-i-ff-left {
+    align-items: flex-end
+}
+
+.footer-detail-i-ff {
+    display: flex
+}
+
+.p-check-btn_ff {
+    font-size: 22rpx;
+    margin-left: 6rpx
+}
+
+.p-mask-ffdisocunt-banner {
+    align-items: center;
+    background: linear-gradient(276deg,rgba(255,68,57,.06) 1%,rgba(255,163,57,.08) 99%),#fff;
+    border: 4rpx solid #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    color: #ff6a39;
+    display: flex;
+    font-weight: 600;
+    margin: 0 24rpx;
+    padding: 20rpx 24rpx
+}
+
+.p-mask-ffdisocunt-banner .discount-img {
+    height: 32rpx;
+    margin-right: 8rpx;
+    width: 96rpx
+}
+
+.p-mask-ffdisocunt-banner .discount-img_full {
+    height: 45rpx;
+    margin-right: 8rpx;
+    margin-top: -12rpx;
+    width: 345rpx
+}
+
+.p-mask-ffdisocunt-banner .p-mask-ffdisocunt-banner-sub {
+    color: #666;
+    font-size: 24rpx
+}
+
+.footer-reduce-price_ff {
+    margin-top: 8rpx;
+    width: min-content
+}
+
+.footer-detail-i-ff-left .footer-price {
+    line-height: 40rpx;
+    transform: translateY(0)
+}
+
+.wd100 {
+    width: 100%
+}
+
+.ml10,.ml8 {
+    margin-left: 8rpx
+}
+
+.f22 {
+    font-size: 22rpx!important
+}
+
+.mt32 {
+    margin-top: 32rpx
+}
+
+.mt16 {
+    margin-top: 16rpx
+}
+
+.pt0 {
+    padding-top: 0!important
+}
+
+.pb32 {
+    padding-bottom: 32rpx!important
+}
+
+.lh40 {
+    line-height: 40rpx!important
+}
+
+.pd0 {
+    padding: 0!important
+}
+
+.lh28 {
+    line-height: 28rpx!important
+}
+
+.lh22 {
+    line-height: 22rpx!important
+}
+
+.iflight-price-equal-1 {
+    background: #fafafa;
+    border-radius: 8rpx;
+    color: #666;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin: 0 0 24rpx;
+    padding: 24rpx 0 24rpx 21rpx
+}
+
+.discount-icon {
+    background: url("https://file.40017.cn/iflight/common/img/newminiapp/icon-discount-label.png") 0 0 no-repeat;
+    background-size: contain;
+    height: 22rpx;
+    margin-right: 4rpx;
+    width: 22rpx
+}
+
+.cashback-info-ti {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(255,106,57,.08),rgba(255,106,57,0));
+    border-radius: 6rpx;
+    color: #ff6a39!important;
+    display: flex;
+    font-weight: 400;
+    margin-top: 9rpx;
+    padding-right: 6rpx
+}
+
+.p-mask-container.jiage-gaiban {
+    padding-bottom: 92rpx
+}
+
+.ff-oilandother-price {
+    align-items: center;
+    display: flex
+}
+
+.footer-reduce-price_ff_new {
+    background: linear-gradient(157deg,#fff,#ffeee8);
+    border: 0!important;
+    border-radius: 6rpx;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 34rpx!important;
+    margin-bottom: 4rpx!important;
+    margin-top: 0!important;
+    padding: 6rpx 6rpx 6rpx 0
+}
+
+.footer-reduce-price_ff_new wx-image {
+    background: 0 0!important;
+    height: 22rpx!important;
+    padding: 0 4rpx 0 8rpx!important;
+    width: 22rpx!important
+}
+
+.footer-reduce-price_ff_new .arrow {
+    color: #ff6a39;
+    font-size: 18rpx;
+    margin-bottom: -1rpx
+}
+
+.ff-pricedetail-frame {
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 32rpx;
+    padding-bottom: 32rpx
+}
+
+.ff-pricedetail-frame:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0
+}
+
+.mt8 {
+    margin-top: 8rpx
+}
+
+.ft22 {
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.footer-price_bt {
+    transform: translateY(0)!important
+}

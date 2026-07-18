@@ -1,0 +1,106 @@
+<template name="footer">
+    <view class="p-footer-content border-top flex-center-between">
+        <view class="p-footer-detail flex-center-between">
+            <view class="footer-detail-info" hidden="{{passengersLength>0}}">
+                <text class="empty-tips">请添加乘客</text>
+            </view>
+            <view class="footer-detail-info-l" hidden="{{passengersLength<1}}">
+                <view wx:if="{{transferType==='FF'||transferType==='TF'||transferType==='FT'}}">
+                    <view bindtap="showPriceDetail" class="footer-detail-i-ff" wx:if="{{transferType==='FF'&&newTicketPirce}}">
+                        <view class="flex-center footer-detail-i-ff-left">
+                            <text class="price-mark lh28 font-tc-currency-bold">¥</text>
+                            <text class="footer-price font-tc-currency-bold">{{newTicketPirce.baseTitcketPrice}}</text>
+                            <block wx:if="{{!oilAndOtherPriceAB}}">
+                                <text class="price-mark f22 ml10 lh28 font-tc-currency-bold">+¥</text>
+                                <text class="footer-price f22 lh28 font-tc-currency-bold">{{newTicketPirce.otherPrice}}</text>
+                            </block>
+                            <view bindtap="scrollToCoupon" class="footer-reduce-price footer-reduce-price_ff footer-reduce-price_ff_new" wx:if="{{(discountPrice||flightMilesPrice||flightVoucherPrice)&&oilAndOtherPriceAB}}">
+                                <image mode="aspectFit" src="https://file.40017.cn/trainwechat/icon_ff_pirce_discount_new.png"></image>
+                                <view>
+                                    <text wx:if="{{flightMilesPrice+flightVoucherPrice<=0}}">已优惠¥{{discountPrice}}</text>
+                                    <text wx:if="{{(flightMilesPrice||flightVoucherPrice)&&flightMilesPrice+flightVoucherPrice>0}}">预计可再省¥{{flightMilesPrice+flightVoucherPrice}}</text>
+                                </view>
+                                <hxIcon class="arrow" name="caret-right" wx:if="{{flightMilesPrice+flightVoucherPrice>0}}"></hxIcon>
+                            </view>
+                        </view>
+                        <view bindtap="showPriceDetail" class="p-check-btn_ff" hidden="{{passengersLength<1&&transferType!=='FF'||oilAndOtherPriceAB}}">含机建燃油<hxIcon class="detail-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}"></hxIcon>
+                        </view>
+                    </view>
+                    <view bindtap="showPriceDetail" wx:else>
+                        <text>总额{{hasPredictChdTip?'约':''}}</text>
+                        <text class="price-mark">¥</text>
+                        <text class="footer-price">{{totalPrice}}</text>
+                    </view>
+                    <block wx:if="{{!oilAndOtherPriceAB}}">
+                        <view bindtap="showPriceDetail" class="thin-border-all footer-reduce-price {{transferType==='FF'&&'footer-reduce-price_ff'}}" wx:if="{{discountPrice||flightMilesPrice||flightVoucherPrice}}">
+                            <image mode="aspectFit" src="https://file.40017.cn/trainwechat/hxicons/flight-reduce-icon.png"></image>
+                            <view>已优惠¥{{discountPrice}}<text wx:if="{{flightMilesPrice||flightVoucherPrice}}">，预计可再省¥{{flightMilesPrice+flightVoucherPrice}}</text>
+                            </view>
+                            <hxIcon class="arrow" name="arrow-right"></hxIcon>
+                        </view>
+                    </block>
+                    <view class="ff-oilandother-price" wx:if="{{transferType==='FF'&&oilAndOtherPriceAB}}">
+                        <text class="price-mark f22 ml10 font-tc-currency-bold">+¥</text>
+                        <text class="footer-price f22 font-tc-currency-bold footer-price_bt">{{newTicketPirce.otherPrice}}</text>
+                        <view bindtap="showPriceDetail" class="p-check-btn_ff lh28" hidden="{{passengersLength<1&&transferType!=='FF'}}">含机建燃油<hxIcon class="detail-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}"></hxIcon>
+                        </view>
+                    </view>
+                </view>
+                <view wx:elif="{{isPriceNormalization&&normaliedPriceDetail}}">
+                    <view class="price-labels">
+                        <block wx:if="{{priceNormalizeConf&&(priceNormalizeConf.type==1||priceNormalizeConf.type==2)}}">
+                            <view class="price-count">
+                                <text class="prefix">¥</text>
+                                <text class="num">{{normaliedPriceDetail.totalTicketPrice}}</text>
+                            </view>
+                            <view bindtap="showPriceDetail" class="amout-count">
+                                <text wx:if="{{normaliedPriceDetail.plugingPrice}}">+¥{{normaliedPriceDetail.plugingPrice}}</text>
+                                <text style="margin-right: 6rpx" wx:if="{{normaliedPriceDetail.plugingPrice&&b2jiageAB==='C'}}">增值</text>
+                                <hxIcon class="detail-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}" wx:if="{{b2jiageAB==='C'}}"></hxIcon>
+                            </view>
+                        </block>
+                        <view bindtap="showPriceDetail" class="price-count" wx:else>
+                            <text class="prefix">¥</text>
+                            <text class="num">{{hasSeniorPredictTip?displayTotalPrice:totalPrice}}</text>
+                            <hxIcon class="detail-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}" wx:if="{{b2jiageAB==='C'}}"></hxIcon>
+                        </view>
+                    </view>
+                    <view catchtap="guideToDiscout" class="amout-guide" wx:if="{{priceNormalizeConf&&(priceNormalizeConf.type==1||priceNormalizeConf.type==3)&&(normaliedPriceDetail.discount||guideDiscoutPlan&&guideDiscoutPlan.balanceOfDiscounts)}}">
+                        <text class="amout-guide_label" wx:if="{{normaliedPriceDetail.discount}}">已优惠{{normaliedPriceDetail.discount}}元</text>
+                        <text wx:if="{{normaliedPriceDetail.discount&&guideDiscoutPlan&&guideDiscoutPlan.balanceOfDiscounts}}">，</text>
+                        <block wx:if="{{guideDiscoutPlan&&guideDiscoutPlan.balanceOfDiscounts}}">
+                            <text class="amout-guide_label">可再省{{guideDiscoutPlan.balanceOfDiscounts}}元</text>
+                            <hxIcon class="amout-guide_icon" name="arrow-right"></hxIcon>
+                        </block>
+                    </view>
+                </view>
+                <view class="footer-detail-info" wx:else>
+                    <text wx:if="{{!(transferType==='TI'||transferType==='IT')}}">总额{{hasPredictChdTip||hasSeniorPredictTip?'约':''}}</text>
+                    <text class="price-mark {{ttbookPirceAbTestBoolean&&transferType==='TT'?'price-mark_black':''}}">¥</text>
+                    <text class="footer-price {{ttbookPirceAbTestBoolean&&transferType==='TT'?'footer-price_black':''}}">{{hasSeniorPredictTip?displayTotalPrice:totalPrice}}</text>
+                    <text class="cashback-info" wx:if="{{tfCashBackInfo&&tfCashBackInfo.amount&&tfCashBackInfo.passengerNum}}">可再返现¥{{tfCashBackInfo.amount*tfCashBackInfo.passengerNum}}</text>
+                    <text class="cashback-info" wx:elif="{{discountPrice&&!(transferType==='TI'||transferType==='IT')}}">已优惠{{discountPrice}}元</text>
+                    <view class="discount-tips" wx:if="{{discountPrice&&isShowDiscountTips}}">
+                        <view>已为您优惠¥{{discountPrice}}</view>
+                    </view>
+                </view>
+                <view class="cashback-info-ti" wx:if="{{discountPrice&&(transferType==='TI'||transferType==='IT')}}">
+                    <view class="discount-icon"></view>已省¥{{discountPrice}}元</view>
+                <view class="footer-detail-tips" wx:if="{{priceTips&&transferType=='FF'}}">{{priceTips}}</view>
+            </view>
+            <view bindtap="showPriceDetail" class="p-check-btn" hidden="{{passengersLength<1||transferType==='FF'||b2jiageAB==='C'&&priceNormalizeConf&&priceNormalizeConf.type!=-1}}">明细<hxIcon class="detail-arrow" name="{{isShowDetail?'arrow-down':'arrow-up'}}"></hxIcon>
+            </view>
+        </view>
+        <view catchtap="{{passengersLength<1?'':page=='book2_5'?'submit':'nextStep'}}" class="p-footer-btn flex-center {{passengersLength<1?'footer-btn-content-disable':''}} {{b2jiageAB==='C'&&isPriceNormalization&&'bigger'}}" wx:if="{{isPriceNormalization}}">
+            <view class="footer-btn-content">{{page=='book2_5'?'提交订单':'下一步'}}</view>
+        </view>
+        <view catchtap="{{passengersLength<1&&transferType=='FF'?'':'submit'}}" class="p-footer-btn flex-center {{passengersLength<1?'footer-btn-content-disable':''}} {{b2jiageAB==='C'&&isPriceNormalization&&'bigger'}}" wx:if="{{!isPriceNormalization}}">
+            <view class="footer-btn-content">
+                <view wx:if="{{transferType=='FF'}}">{{page=='book2_5'?'去付款':'提交订单'}}</view>
+                <view wx:else>提交订单</view>
+                <view class="footer-tip" wx:if="{{(transferType=='TF'||transferType=='FT')&&restMin>0&&restMin<10}}">余{{restMin}}张</view>
+                <view class="footer-tip" wx:elif="{{transferType=='FF'&&numberOfTickets&&numberOfTickets!='A'}}">余{{numberOfTickets}}张</view>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,23 @@
+<view class="marquee_box" id="marquee" style="{{marqueeStyle}}">
+    <swiper autoplay="{{true}}" class="swiper" duration="{{noticeData.duration}}" interval="{{noticeData.interval}}" vertical="{{true}}">
+        <swiper-item wx:for="{{noticeData.notices}}" wx:for-item="notice">
+            <view bindtap="jumpnotice" class="item-block" data-item="{{notice}}">
+                <image class="swiper-notice-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/gonggao/notice_icon.png"></image>
+                <view class="swiper-text">{{notice.title}}</view>
+                <image class="swiper-notice-icon" src="https://file.40017.cn/tcservice/wxapp/xcx/order/gonggao/notice_arrow.png"></image>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>
+<view catchtap="stopPierce" catchtouchmove="stopPierce" class="modal-warp" wx:if="{{isShowModal}}">
+    <view class="modal-mask"></view>
+    <view class="modal-main" style="padding-bottom: 10rpx">
+        <view class="modal-title">{{modalData.title}}</view>
+        <scroll-view scrollY class="modal-scroll" id="scrollBox">
+            <view class="modal-content" wx:for="{{modalData.contents}}" wx:for-item="content">{{content}}</view>
+        </scroll-view>
+        <view class="modal-bottom">
+            <view catchtap="modalSubmit" class="modal-btn">知道了</view>
+        </view>
+    </view>
+</view>

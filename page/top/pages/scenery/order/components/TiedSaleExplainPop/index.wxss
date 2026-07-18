@@ -1,0 +1,410 @@
+.title-container {
+    box-sizing: border-box;
+    padding: 31rpx 0 21rpx 30rpx;
+    width: 100%
+}
+
+.title-image {
+    height: 55rpx;
+    width: 302rpx
+}
+
+.content-container {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 0 16rpx
+}
+
+.benefit-container {
+    background-color: #fff;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    margin-bottom: 16rpx;
+    padding-bottom: 23rpx;
+    padding-top: 2rpx;
+    width: 718rpx
+}
+
+.benefit-header {
+    align-items: center;
+    display: flex;
+    height: 47rpx;
+    margin-left: 2rpx
+}
+
+.benefit-header-tag {
+    background-color: #fff1e4;
+    border-bottom-right-radius: 20rpx;
+    border-top-left-radius: 20rpx;
+    box-sizing: border-box;
+    height: 47rpx;
+    line-height: 47rpx;
+    padding: 0 17rpx;
+    text-align: center
+}
+
+.benefit-header-tag,.benefit-header-text {
+    color: #111;
+    font-size: 26rpx;
+    font-weight: 500
+}
+
+.benefit-header-text {
+    height: 37rpx;
+    line-height: 37rpx;
+    margin-left: 10rpx
+}
+
+.benefit-image {
+    height: 176rpx;
+    width: 718rpx
+}
+
+.benefit-card-container {
+    box-sizing: border-box;
+    display: flex;
+    margin-top: 19rpx;
+    overflow-x: auto;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.error-image {
+    height: 77rpx;
+    width: 355rpx
+}
+
+.gap-14 {
+    gap: 14rpx
+}
+
+.gap-8 {
+    gap: 8rpx
+}
+
+.benefit-card {
+    background-image: url(https://file.40017.cn/img140017cnproduct/mpwl/order/card_bg.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 16rpx;
+    flex-shrink: 0;
+    height: 173rpx;
+    width: 154rpx
+}
+
+.benefit-card-intelligent {
+    box-sizing: border-box;
+    height: 113rpx;
+    padding-top: 42rpx;
+    text-align: center;
+    width: 154rpx
+}
+
+.benefit-card-intelligent-title {
+    color: #bc7f3e;
+    font-size: 28rpx;
+    font-weight: 500;
+    height: 40rpx;
+    line-height: 40rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.benefit-card-intelligent-desc {
+    box-sizing: border-box;
+    color: #666;
+    font-size: 22rpx;
+    height: 60rpx;
+    line-height: 60rpx;
+    overflow: hidden;
+    padding: 0 20rpx;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 154rpx
+}
+
+.benefit-card-other {
+    height: 113rpx;
+    text-align: center;
+    width: 154rpx
+}
+
+.benefit-card-other-price {
+    align-items: flex-end;
+    box-sizing: border-box;
+    color: #bc7f3e;
+    display: flex;
+    height: 67rpx;
+    justify-content: center;
+    padding: 0 24rpx
+}
+
+.benefit-card-other-price-symbol {
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: normal
+}
+
+.benefit-card-other-price-number {
+    font-family: tc-currency-bold;
+    line-height: 54rpx
+}
+
+.benefit-card-other-name {
+    height: 31rpx;
+    line-height: 31rpx;
+    margin: 0 12rpx;
+    width: 130rpx
+}
+
+.benefit-card-other-desc,.benefit-card-other-name {
+    color: #666;
+    font-size: 22rpx;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.benefit-card-other-desc {
+    box-sizing: border-box;
+    height: 60rpx;
+    line-height: 60rpx;
+    padding: 0 20rpx;
+    width: 154rpx
+}
+
+.benefit-rule {
+    box-sizing: border-box;
+    padding: 0 30rpx
+}
+
+.benefit-rule-desc {
+    color: #666;
+    font-size: 24rpx
+}
+
+.benefit-rule-title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-bottom: 11rpx;
+    margin-top: 40rpx
+}
+
+.benefit-rule-item {
+    color: #666;
+    font-size: 24rpx;
+    margin-bottom: 10rpx
+}
+
+.active-rule-container {
+    background-color: #fff;
+    border-radius: 20rpx;
+    box-sizing: border-box;
+    margin-bottom: 16rpx;
+    padding: 20rpx 30rpx 23rpx;
+    width: 718rpx
+}
+
+.active-rule-title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-bottom: 11rpx
+}
+
+.active-rule-item {
+    color: #666;
+    font-size: 24rpx;
+    margin-bottom: 10rpx
+}
+
+.footer-container {
+    box-sizing: border-box;
+    padding-top: 20rpx;
+    width: 100%
+}
+
+.footer-button {
+    background: linear-gradient(90deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 90rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 500;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 0 auto;
+    text-align: center;
+    width: 684rpx
+}
+
+::-webkit-scrollbar {
+    display: none
+}
+
+.otherCardSingle {
+    background-image: url(https://file.40017.cn/img140017cnproduct/mpwl/order/othercardsingle_bg_new.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    flex-shrink: 0;
+    justify-content: space-between;
+    width: 658rpx
+}
+
+.otherCardSingle,.otherCardSingle-left {
+    align-items: center;
+    display: flex;
+    height: 120rpx
+}
+
+.otherCardSingle-left {
+    box-sizing: border-box;
+    color: #bc7f3e;
+    justify-content: center;
+    padding: 0 2rpx 0 12rpx;
+    width: 182rpx
+}
+
+.otherCard-left-box {
+    align-items: flex-end;
+    display: flex
+}
+
+.baseLine {
+    align-items: baseline;
+    display: flex
+}
+
+.benefit-card-other-single-price-number {
+    font-family: tc-currency-bold;
+    font-size: 64rpx;
+    line-height: 64rpx
+}
+
+.otherCard-right {
+    box-sizing: border-box;
+    color: #666;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 29rpx;
+    padding: 0 12rpx 0 2rpx
+}
+
+.otherCard-right-name {
+    color: #666;
+    font-size: 24rpx
+}
+
+.otherCard-right-desc {
+    color: #666;
+    font-size: 20rpx;
+    margin-top: 4rpx
+}
+
+.otherCardDouble {
+    background-image: url(https://file.40017.cn/img140017cnproduct/mpwl/order/othercarddouble_bg_new.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    flex-shrink: 0;
+    justify-content: space-between;
+    width: 322rpx
+}
+
+.otherCardDouble,.otherCardDouble-left {
+    align-items: center;
+    display: flex;
+    height: 120rpx
+}
+
+.otherCardDouble-left {
+    box-sizing: border-box;
+    color: #bc7f3e;
+    justify-content: center;
+    padding: 0 2rpx 0 12rpx;
+    width: 114rpx
+}
+
+.benefit-card-other-double-price-number {
+    font-family: tc-currency-bold;
+    font-size: 54rpx;
+    line-height: 54rpx
+}
+
+.otherCardMore {
+    align-items: center;
+    border-radius: 16rpx;
+    display: flex
+}
+
+.otherCardMore-left {
+    align-items: center;
+    border: 2rpx solid #fce7d0;
+    border-bottom-left-radius: 16rpx;
+    border-right: none;
+    border-top-left-radius: 16rpx;
+    box-sizing: border-box;
+    color: #bc7f3e;
+    display: flex;
+    flex-shrink: 0;
+    height: 120rpx;
+    justify-content: center;
+    min-width: 68rpx;
+    padding: 0 2rpx 0 12rpx
+}
+
+.otherCardMore-split {
+    flex-shrink: 0;
+    height: 120rpx;
+    width: 24rpx
+}
+
+.otherMoreCard-right {
+    border: 2rpx solid #fce7d0;
+    border-bottom-right-radius: 16rpx;
+    border-left: none;
+    border-top-right-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 120rpx;
+    justify-content: center;
+    padding: 0 12rpx 0 2rpx;
+    width: 122rpx
+}
+
+.benefit-guide-1 {
+    flex: none;
+    height: 120rpx;
+    width: 658rpx
+}
+
+.benefit-guide-2 {
+    flex: none;
+    height: 120rpx;
+    width: 322rpx
+}
+
+.benefit-guide-3 {
+    flex: none;
+    height: 120rpx;
+    width: 214rpx
+}
+
+.benefit-guide-4 {
+    flex: none;
+    height: 173rpx;
+    width: 154rpx
+}

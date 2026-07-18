@@ -1,0 +1,9 @@
+<hxModal bind:cancel="handleOther" bind:confirm="handleMain" bindclose="handleClose" btnCount="{{otherText?2:btnCount}}" cancelColor="{{otherColor}}" cancelText="{{otherText}}" closeOnClickOverlay="{{closeOnClickOverlay}}" confirmColor="{{mainColor}}" confirmText="{{mainText}}" visible="{{visible}}" zIndex="{{zIndex}}">
+    <view class="hx-alert-title" wx:if="{{title}}">{{title}}</view>
+    <view class="hx-alert-message" wx:if="{{message}}">
+        <text>{{message}}</text>
+    </view>
+    <slot></slot>
+    <slot name="main" slot="confirm" wx:if="{{!mainText}}"></slot>
+    <slot name="other" slot="cancel" wx:if="{{!otherText&&btnCount>1}}"></slot>
+</hxModal>

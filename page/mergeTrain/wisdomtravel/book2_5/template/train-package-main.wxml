@@ -1,0 +1,47 @@
+<template name="train-package">
+    <view class="main-add-value">
+        <view class="main-add-title {{shelfMain.isTrainTicketPackage?'border-bottom':''}}">
+            <image src="{{shelfMain.configTextList.proRightsDetailUrl}}"></image>
+            <view wx:for="{{shelfMain.configTextList.recommendPoint}}" wx:key="index">{{item}}</view>
+        </view>
+        <view class="main-add-content">
+            <view class="flex-center-between">
+                <view class="align-center">
+                    <image class="add-value-icon" src="{{shelfMain.configTextList.recommendIconUrl}}"></image>
+                    <text class="add-value-title">{{shelfMain.productName}}</text>
+                    <hxIcon bindtap="checkInsDesc" class="tip-icon" data-item="{{shelfMain}}" name="information-line" wx:if="{{shelfMain.configTextList.productServiceDes}}"></hxIcon>
+                    <text class="add-value-tag" wx:if="{{shelfMain.configTextList.recommendTag}}">{{shelfMain.configTextList.recommendTag}}</text>
+                </view>
+                <view class="add-price">
+                    <span wx:if="{{!shelfMain.isTrainTicketPackage}}">{{shelfMain.configTextList.priceText}}</span>
+                    <text wx:if="{{shelfMain.isTrainTicketPackage}}">{{shelfMain.configTextList.salePrice}}</text>
+                    <text wx:if="{{shelfMain.isTrainTicketPackage}}">{{shelfMain.configTextList.marketPrice}}</text>
+                </view>
+            </view>
+            <view class="ticket-box" wx:if="{{shelfMain.isTrainTicketPackage}}">
+                <view class="ticket-list border-all flex-center" wx:for="{{shelfMain.configTextList.selectedQuantityCount}}" wx:key="index">
+                    <view class="circle-icon"></view>
+                    <view class="ticket-price">
+                        <text>{{wxsTools.sliceAmount(shelfMain.configTextList.CouponsMarketPrice).unit}}</text>
+                        <text>{{wxsTools.sliceAmount(shelfMain.configTextList.CouponsMarketPrice).amount}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="{{shelfMain.isTrainTicketPackage?'flex-center-between':'new-btm-box'}}">
+                <view class="{{shelfMain.isTrainTicketPackage?'add-value-tip':'new-add-value-tip'}}">{{shelfMain.configTextList.salePointSummary}}</view>
+                <view class="{{shelfMain.isTrainTicketPackage?'':'flex-center-between'}}">
+                    <view class="buyersQuantity" wx:if="{{!shelfMain.isTrainTicketPackage}}">{{shelfMain.configTextList.selectedQuantityCount}}</view>
+                    <view bindtap="handleShelfMainClick" class="add-select-btn border-all flex-center font-bold align-center {{shelfMain.selected?'active':''}}" data-item="{{shelfMain}}">
+                        <text wx:if="{{shelfMain.selected}}">已选择</text>
+                        <block wx:else>
+                            <view class="add-icon"></view>
+                            <view>选择</view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+
+<wxs module="wxsTools" src="../../page/mergeTrain/wisdomtravel/book2_5/wxsTools.wxs"/>

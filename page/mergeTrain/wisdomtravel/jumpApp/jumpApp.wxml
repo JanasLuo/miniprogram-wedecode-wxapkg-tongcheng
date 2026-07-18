@@ -1,0 +1,4 @@
+<view bindtap="jumpWxApp" class="bg-img" style="background-image:url({{bgImage}})" wx:if="{{bgImage}}"></view>
+<view class="app-container" wx:if="{{!bgImage}}">
+    <view bindtap="jumpWxApp" class="btn">点击打开新小程序</view>
+</view>

@@ -1,0 +1,18 @@
+<view class="search-body safe-padding-bottom">
+    <header-navbar bind:trackBackClick="trackBackClick" bind:trackBackExposure="trackBackExposure" isDarkBtn="{{true}}" path="page/top/pages/scenery/search/search" title="景点搜索"></header-navbar>
+    <view class="search" style="margin-top: {{statusBarHeight+navBarHeight}}px">
+        <view class="search-main flex flex-col">
+            <search-header bind:navigateToResource="useNavigateToResource" class="search-header"></search-header>
+            <search-suggest bind:useItemClick="useItemClick" class="search-suggest" keyword="{{keyword}}" offsetTop="{{searchHeaderHeight}}"></search-suggest>
+        </view>
+    </view>
+    <scroll-view bounces="{{false}}" class="assist-rank {{keyword&&'invisible'}}" enhanced="{{true}}" scrollY="true" showScrollbar="{{false}}" style="height: calc(100vh - {{statusBarHeight+navBarHeight}}px)">
+        <view class="safe-padding-bottom">
+            <view class="assist-body">
+                <search-assist-history bind:navigateToResource="useNavigateToResource"></search-assist-history>
+                <search-assist-recommend bind:navigateToResource="useNavigateToResource" cityId="{{cityId}}"></search-assist-recommend>
+            </view>
+            <search-rank bind:navigateToResource="useNavigateToResource" pageInited="{{pageInited}}"></search-rank>
+        </view>
+    </scroll-view>
+</view>

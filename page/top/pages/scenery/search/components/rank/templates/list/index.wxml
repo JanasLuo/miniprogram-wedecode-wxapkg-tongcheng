@@ -1,0 +1,21 @@
+<import src="../../../suggest/templates/tags/index.wxml"></import>
+<template name="search_rank_list">
+    <view class="rank-item" style="background-image: url(https://file.40017.cn/img140017cnproduct/cn/s/2025/0124/{{type==3?'new':'hote'}}_bg.png);background-size: 100% auto;background-repeat: no-repeat">
+        <view class="rank-item-pic">
+            <mpImage myClass="pic" src="{{listInfo.titleImg}}"></mpImage>
+        </view>
+        <eventTrack trackData="{{[ listInfo.trackEventIds[0],{item:item,index:index} ]}}" wx:for="{{list}}" wx:key="index">
+            <view bind:tap="onItemClick" class="rank-list-item flex" data-item="{{item}}" data-list-info="{{listInfo}}" data-track="{{({item:item,index:index})}}" mark:trackId="{{listInfo.trackEventIds[1]}}">
+                <view class="item-no flex-center rank-item-{{index+1}}">{{index+1}}</view>
+                <view class="item-content flex-1">
+                    <view class="name ellipsis">{{item.name}}</view>
+                    <view class="desc flex-center-start">
+                        <mpImage myClass="icon-rank-up" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_rank_up.png" wx:if="{{type==3}}"></mpImage>
+                        <mpImage myClass="icon-rank-hot" src="https://file.40017.cn/img140017cnproduct/mpwl/search/icon_rank_hot.png" wx:else></mpImage>
+                        <template is="search_suggest_tags" data="{{ list:[item.sortValue,item.distance] }}"></template>
+                    </view>
+                </view>
+            </view>
+        </eventTrack>
+    </view>
+</template>

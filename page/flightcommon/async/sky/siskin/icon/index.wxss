@@ -1,0 +1,123 @@
+@font-face {
+    font-family: icon;
+    src: url("https://file.40017.cn/flightnew/icons/iconfont.woff2?t=2022092001") format("woff2"),url("https://file.40017.cn/flightnew/icons/iconfont.woff?t=2022092001") format("woff"),url("https://file.40017.cn/flightnew/icons/iconfont.ttf?t=2022092001") format("truetype")
+}
+
+.icon {
+    color: #b2b2b2;
+    font-family: icon!important;
+    font-style: normal;
+    line-height: 1
+}
+
+.icon-arrow-right::before {
+    content: "\e6a8"
+}
+
+.icon-arrow-left::before {
+    content: "\e6d2"
+}
+
+.icon-arrow-down::before {
+    content: "\e7b4"
+}
+
+.icon-arrow-up::before {
+    content: "\e6cf"
+}
+
+.icon-clear::before {
+    content: "\e733"
+}
+
+.icon-clear-line::before {
+    content: "\e7c2"
+}
+
+.icon-explain-line::before {
+    content: "\e6ee"
+}
+
+.icon-doubt-line::before {
+    content: "\e6ef"
+}
+
+.icon-information-line::before {
+    content: "\e7b8"
+}
+
+.icon-add-line::before {
+    content: "\e7be"
+}
+
+.icon-login-line::before {
+    content: "\e66f"
+}
+
+.icon-scan::before {
+    content: "\e7bb"
+}
+
+.icon-uncheck::before {
+    content: "\e7bf"
+}
+
+.icon-checked::before {
+    content: "\e7c1"
+}
+
+.icon-close::before {
+    content: "\e6a3"
+}
+
+.icon-edit-line::before {
+    content: "\e730"
+}
+
+.icon-camera-line::before {
+    content: "\e635"
+}
+
+.icon-wechat-line::before {
+    content: "\e621"
+}
+
+.icon-delete-line::before {
+    content: "\e735"
+}
+
+.icon-plus::before {
+    content: "\e605"
+}
+
+.icon-trash-line::before {
+    content: "\e762"
+}
+
+.icon-magnifier::before {
+    content: "\e747"
+}
+
+.icon-car-service::before {
+    content: "\e729"
+}
+
+.icon-safeguard-line::before {
+    content: "\e7a4"
+}
+
+.icon-doubt::before {
+    content: "\e6eb"
+}
+
+.icon-fire::before {
+    content: "\e6f3"
+}
+
+.icon-money-line::before {
+    content: "\e78f"
+}
+
+.icon-vcard::before {
+    content: "\e685"
+}

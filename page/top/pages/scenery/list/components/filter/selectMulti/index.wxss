@@ -1,0 +1,74 @@
+@import "../../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../../page/top/styles/ellipsis.wxss";
+
+@import "../../../../../../page/top/pages/scenery/list/components/filter/templates/tag/index.wxss";
+
+.select-multi {
+    margin-top: 18rpx
+}
+
+.select-multi:first-child {
+    margin-top: 26rpx
+}
+
+.select-multi-title {
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.select-multi-expand {
+    color: #00b075;
+    font-size: 24rpx;
+    margin-left: 8rpx
+}
+
+.select-multi-expand .arrow-icon {
+    height: 10rpx;
+    margin-left: 8rpx;
+    width: 16rpx
+}
+
+.select-multi-expand .arrow-icon-expand {
+    transform: rotate(180deg)
+}
+
+.select-multi-list {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 14rpx 0 12rpx;
+    width: calc(100% + 20rpx)
+}
+
+.select-multi-item {
+    margin-bottom: 10rpx;
+    margin-right: 10rpx
+}
+
+.select-multi-item .filter-tag {
+    border: 1.5rpx solid #f7f8fb;
+    box-sizing: border-box;
+    height: 100%;
+    max-height: 76rpx;
+    min-height: 60rpx;
+    padding: 10rpx 19rpx;
+    width: 165rpx
+}
+
+.select-multi-item .filter-tag .filter-tag-title {
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    border: 1.5rpx solid #f7f8fb;
+    display: -webkit-box;
+    font-size: 24rpx;
+    line-height: 28rpx;
+    overflow: hidden;
+    text-align: center;
+    white-space: normal;
+    word-break: break-all
+}
+
+.select-multi-item .filter-tag-active {
+    border-color: #00b075
+}

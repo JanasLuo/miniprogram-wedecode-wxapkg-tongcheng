@@ -1,0 +1,36 @@
+<template name="hotsRankPop">
+    <popup-base closeIcon footerSlot safeArea titleSlot bind:close="closeHotsRankPop" bounces="{{false}}" containerStyle="" contentStyle="display: flex; flex-direction: column;" data-type="0" enhanced="{{true}}" id="hotsPopBase" maxHeight="85vh" minHeight="50vh" showScrollbar="{{false}}" visible="{{showHotsRankPop}}">
+        <view slot="title">
+            <view class="hotsRankPopBodyTitle">
+                <mpImage myClass="img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/hots_pop_title2x.png"></mpImage>
+            </view>
+        </view>
+        <view class="hotsRankPopBody">
+            <view class="scroll-content">
+                <view class="inner">
+                    <view class="item" wx:for="{{topHots.itemList}}" wx:key="index">
+                        <eventTrack trackData="{{[ 100929,{item:item} ]}}"></eventTrack>
+                        <text class="titletxt">#{{item.title}}</text>
+                        <view class="tags">
+                            <image class="mr8 icon iconwidth{{item.subType}}" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/{{item.subType==3?'type-xinkaiyuan2x':item.subType==1?'type-xianshi2x':'type-dangji2x'}}.png" wx:if="{{item.subType>=1&&item.subType<=3}}"></image>
+                            <view class="mr8 numdesc" wx:if="{{item.readDesc}}">
+                                <image class="person" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/type-tag-num2x.png"></image>
+                                <text>{{item.readDesc}}</text>
+                            </view>
+                            <image class="iconnew" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/tag-new2x.png" wx:if="{{item.newOnline==1}}"></image>
+                        </view>
+                        <rich-text class="richtxt" nodes="{{item.content}}"></rich-text>
+                        <view class="imgcontain" style="font-size: 0">
+                            <mpImage mode="widthFix" myClass="contimg" src="{{item.imageUrl}}" wx:if="{{item.imageUrl}}"></mpImage>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view slot="footer">
+            <view class="rankfoot-bottom-bar">
+                <view bindtap="handleHotsPopClose" class="rankfoot-bottom-bar-btn" data-type="1">返回预订</view>
+            </view>
+        </view>
+    </popup-base>
+</template>

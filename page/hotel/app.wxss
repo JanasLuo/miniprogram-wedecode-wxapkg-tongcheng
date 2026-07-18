@@ -1,0 +1,50 @@
+@import "styles/app.wxss";
+
+._x_c,.w100 {
+    width: 100%
+}
+
+._x_p,.h100 {
+    height: 100%
+}
+
+._x_p {
+    width: 100%
+}
+
+.clear:after,.clear:before {
+    content: " ";
+    display: table
+}
+
+.clear:after {
+    clear: both
+}
+
+.line1Hidden {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.line2Hidden {
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden
+}
+
+.line2Hidden-sky {
+    line-clamp: 2;
+    box-orient: vertical;
+    display: box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.safe-area-inset-bottom-height {
+    height: env(safe-area-inset-bottom);
+    height: constant(safe-area-inset-bottom);
+    min-height: 40rpx
+}

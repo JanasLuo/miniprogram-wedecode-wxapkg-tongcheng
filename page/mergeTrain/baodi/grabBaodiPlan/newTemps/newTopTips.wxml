@@ -1,0 +1,11 @@
+<template name="newTopTips">
+    <view bindtap="showExplain" class="bdp-tips multiple">
+        <view class="flex-box v-flex-center">
+            <view class="robot"></view>
+            <view class="tips flex1">
+                <view class="sub">抢到票火车出行，抢不到票{{guaranteeInfo._name1}}出行</view>
+            </view>
+            <view class="arrow"></view>
+        </view>
+    </view>
+</template>

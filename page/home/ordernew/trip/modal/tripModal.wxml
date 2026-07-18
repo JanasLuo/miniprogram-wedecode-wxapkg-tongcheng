@@ -1,0 +1,97 @@
+<import src="../card/template/general.wxml"></import>
+<template name="flight-stop-transfer">
+    <view catchtouchmove="return;" class="ip-shadow" style="background: rgba(0, 0, 0, 0.6)"></view>
+    <view class="st-wrap {{only?'st-wrap-only':''}}">
+        <view catchtouchmove="return;" class="st-header">
+            <view class="st-title fac">
+                <view class="st-t-lf fs32 fc0 fb text-ellipsis">{{sCity}}</view>
+                <view class="st-t-md fs32 fc0 fb no-shrink">-</view>
+                <view class="st-t-rt fs32 fc0 fb text-ellipsis">{{eCity}}</view>
+            </view>
+            <view class="st-info fac">
+                <image class="st-inf-img" src="https://pic5.40017.cn/i/ori/1zY73dI2DgQ.png"></image>
+                <view class="fs20 fc9">航班起降均为当地时间</view>
+            </view>
+        </view>
+        <view catchtouchmove="{{canScroll?'':'return;'}}" class="st-content flc fdc {{only?'st-cont-only':''}}">
+            <block wx:for="{{ls}}" wx:key="{{index}}">
+                <view class="st-slice flc no-shrink" id="stScrollItem_{{index}}_t" wx:if="{{item.sTransfer}}">
+                    <view class="st-sle-time flex-between fdc no-shrink"></view>
+                    <view class="st-sle-dott-line">
+                        <view class="circle"></view>
+                    </view>
+                    <view class="st-sle-tranf fs20 fc0 no-shrink text-ellipsis">{{item.sTransfer}}</view>
+                </view>
+                <view class="st-slice flc no-shrink" id="stScrollItem_{{index}}">
+                    <view class="st-sle-time flex-between fdc no-shrink">
+                        <view class="st-tm fs28 fc0 fb">{{item.sTime}}<text class="st-dt fs16 fn" wx:if="{{item.sDate}}">{{item.sDate}}</text>
+                        </view>
+                        <view class="st-dr fs16 fc9 text-ellipsis">{{item.duration}}</view>
+                        <view class="st-tm fs28 fc0 fb">{{item.eTime}}<text class="st-dt fs16 fn" wx:if="{{item.eDate}}">{{item.eDate}}</text>
+                        </view>
+                    </view>
+                    <view class="st-sle-line"></view>
+                    <view class="st-sle-airport flx1">
+                        <view class="st-s-main flc">
+                            <view class="fs28 fc0 fb text-ellipsis">{{item.sAirport}}</view>
+                            <view class="fs28 fc0 fb no-shrink" wx:if="{{item.sTerminal}}">{{item.sTerminal}}</view>
+                        </view>
+                        <view class="st-air fs20 fc9 no-shrink text-ellipsis" wx:if="{{item.sSub}}">{{item.sSub}}</view>
+                        <view class="st-stop fs20 text-ellipsis" wx:if="{{item.eStop}}">{{item.eStop}}</view>
+                        <view class="st-e-main flc">
+                            <view class="fs28 fc0 fb text-ellipsis">{{item.eAirport}}</view>
+                            <view class="fs28 fc0 fb no-shrink" wx:if="{{item.eTerminal}}">{{item.eTerminal}}</view>
+                        </view>
+                    </view>
+                </view>
+            </block>
+            <view catchtouchmove="return;" class="btm-shadow"></view>
+        </view>
+        <view catchtouchmove="return;" style="width: 100%; height: 50rpx"></view>
+    </view>
+    <image bindtap="btnTransferClose" catchtouchmove="return;" class="st-close {{only?'st-clos-only':''}}" src="https://pic5.40017.cn/i/ori/1zY72EP4SNW.png"></image>
+</template>
+<template name="flight-info-popup">
+    <view catchtouchmove="return;" class="ip-shadow" wx:if="{{showFlightInfo}}"></view>
+    <view class="info-popup {{showFlightInfo?'info-popup-motion':''}} po-pdb">
+        <view class="iptitle fs36 fb fc3 flex-between-vc pop-wdt">
+            <text>{{title}}</text>
+            <view bindtap="btnTransferClose" class="ip-clos-btn clos-btn mrg-0"></view>
+        </view>
+        <text class="disclaimer" wx:if="{{tips}}">{{tips}}</text>
+        <view class="ipc-scrl pop-wdt">
+            <view class="ipctaner po-scl">
+                <view class="ipcotent" wx:for="{{list}}" wx:key="index">
+                    <view class="left-info" wx:if="{{popType=='3'}}">
+                        <text class="psg-name fc3 mar-20 dib">{{item.name}}</text>
+                        <text class="psg-type fs28 fc9 mar-20 dib" wx:if="{{item.type}}">{{item.type}}</text>
+                        <text class="psg-seat fc3 dib">{{item.seatNo||'--'}}</text>
+                    </view>
+                    <view class="rigt-info" wx:if="{{popType!='3'}}">
+                        <text class="psg-seat fc3">{{item||'--'}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="share-panel">
+    <view catchtouchmove="return;" class="share-guide fac fdc" wx:if="{{showSharePanel}}">
+        <view class="preview flx jcc">
+            <view class="pre-wrap {{!imgurl&&'prv-def'}}">
+                <image class="pre-img" src="{{imgurl||defImg}}"></image>
+            </view>
+        </view>
+        <view class="share-info fac">
+            <button catchtap="toShareCard" data-imgurl="{{imgurl||defImg}}" data-opt="{{opt}}" data-pj="{{pj}}" data-shareid="{{shareid}}" data-shmny="{{isShMny}}" openType="share">
+                <image class="sh-btn-img" src="https://pic5.40017.cn/i/ori/1E3KpuyaKcg.png"></image>
+            </button>
+            <image class="sh-mark" src="https://pic5.40017.cn/i/ori/1DZl0lgEKM8.png" wx:if="{{isShMny}}"></image>
+        </view>
+        <view catchtap="checkSharePsg" class="check-passenger flc" data-check="{{isShowPsg}}" data-opt="{{opt}}" data-pj="{{pj}}" data-shareid="{{shareid}}">
+            <image class="psg-check" src="{{isShowPsg?'https://pic5.40017.cn/i/ori/1E3Kq0SJGEM.png':'https://pic5.40017.cn/i/ori/1E3KpLBwtsk.png'}}"></image>
+            <view class="psg-inf fs24 fcf">{{pj=='jiudian'?'公开入住人预订房型':'公开乘客姓名、座位'}}</view>
+        </view>
+        <image bindtap="btnTransferClose" class="share-pan-clos" data-opt="{{opt}}" data-pj="{{pj}}" data-shareid="{{shareid}}" src="https://pic5.40017.cn/i/ori/1DZk80CTVuM.png"></image>
+    </view>
+</template>

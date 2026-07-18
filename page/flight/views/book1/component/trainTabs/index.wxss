@@ -1,0 +1,81 @@
+@import "../../../page/flight/fcommon/styles/base.wxss";
+
+.tabs_flow {
+    height: 104rpx;
+    position: relative
+}
+
+.tabs {
+    background: linear-gradient(182deg,#fbfcfd,#f6f8fb);
+    height: 104rpx;
+    width: 100%
+}
+
+.tabs.fixed {
+    position: fixed;
+    z-index: 3
+}
+
+.tab-list {
+    display: flex;
+    height: 100%
+}
+
+.tab-item {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 13
+}
+
+.tab-item .name {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 700;
+    line-height: 1
+}
+
+.tab-item .price {
+    color: #333;
+    font-size: 22rpx;
+    letter-spacing: 1rpx;
+    line-height: 1;
+    margin-top: 8rpx
+}
+
+.tab-item.tab-check .name,.tab-item.tab-check .price {
+    color: #06c584
+}
+
+.item-bg {
+    background: #fff;
+    bottom: 0;
+    position: absolute;
+    top: 0;
+    transition: left .3s ease-out;
+    z-index: 10
+}
+
+.item-bg::before {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/tab-bg-left.png") no-repeat;
+    background-size: 72rpx 104rpx;
+    left: -72rpx
+}
+
+.item-bg::after,.item-bg::before {
+    bottom: 0;
+    content: " ";
+    position: absolute;
+    top: 0;
+    width: 72rpx;
+    z-index: 10
+}
+
+.item-bg::after {
+    background: url("https://file.40017.cn/assets/miniApp/book1/moretravel/tab-bg-right.png") no-repeat;
+    background-size: 72rpx 104rpx;
+    right: -72rpx
+}

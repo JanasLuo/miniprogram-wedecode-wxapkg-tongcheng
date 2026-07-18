@@ -1,0 +1,15 @@
+@import "../../../page/flight/fcommon/styles/base.wxss";
+
+.train-box {
+    line-height: 1
+}
+
+.single-list-title {
+    align-items: center;
+    background: #fff;
+    color: #333;
+    display: flex;
+    font-weight: 600;
+    height: 88rpx;
+    padding-left: 28rpx
+}

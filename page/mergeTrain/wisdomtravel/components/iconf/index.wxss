@@ -1,0 +1,68 @@
+@font-face {
+    font-family: iconx;
+    src: url("https://file.40017.cn/trainwechat/hx/iconfont.woff2?t=2025012201") format("woff2"),url("https://file.40017.cn/trainwechat/hx/iconfont.woff?t=2025012201") format("woff"),url("https://file.40017.cn/trainwechat/hx/iconfont.ttf?t=2025012201") format("truetype")
+}
+
+.iconx {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: iconx!important;
+    font-size: 40rpx;
+    font-style: normal
+}
+
+.iconx-uncheck::before {
+    content: "\e7bf"
+}
+
+.iconx-checked::before {
+    content: "\e7c1"
+}
+
+.iconx-edit-line::before {
+    content: "\e730"
+}
+
+.iconx-arrow-right::before {
+    content: "\e6a8"
+}
+
+.iconx-arrow-left::before {
+    content: "\e6d2"
+}
+
+.iconx-arrow-down::before {
+    content: "\e7b4"
+}
+
+.iconx-add::before {
+    content: "\e717"
+}
+
+.iconx-clear::before {
+    content: "\e733"
+}
+
+.iconx-explain-line::before {
+    content: "\e6ee"
+}
+
+.iconx-close::before {
+    content: "\e6a3"
+}
+
+.iconx-trash::before {
+    content: "\e765"
+}
+
+.iconx-add-line::before {
+    content: "\e7be"
+}
+
+.iconx-horn-line:before {
+    content: "\e6b2"
+}
+
+.iconx-information-line:before {
+    content: "\e7b8"
+}

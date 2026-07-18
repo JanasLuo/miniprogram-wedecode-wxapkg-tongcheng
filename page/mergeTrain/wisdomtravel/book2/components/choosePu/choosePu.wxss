@@ -1,0 +1,127 @@
+.route-container,.route-container1 {
+    padding: 32rpx 24rpx
+}
+
+.route-title-container {
+    color: #333;
+    justify-content: space-between
+}
+
+.route-title-container,.route-title-info {
+    align-items: center;
+    display: flex;
+    font-size: 28rpx
+}
+
+.route-title-info {
+    line-height: 28rpx
+}
+
+.route-nb {
+    color: #999;
+    font-size: 24rpx
+}
+
+.active-nb {
+    color: #333
+}
+
+.marL8,.title-tag {
+    margin-left: 8rpx
+}
+
+.title-tag {
+    border: 1rpx solid rgba(0,155,226,.4);
+    border-radius: 4rpx;
+    color: #009be2;
+    font-size: 20rpx;
+    padding: 0 4rpx
+}
+
+.title-tag.title-tag-free {
+    border: 1rpx solid rgba(6,197,132,.4);
+    color: #06c584
+}
+
+.pu-item-container {
+    display: flex;
+    margin-top: 32rpx
+}
+
+.pu-item {
+    background: #fafafa;
+    border-radius: 16rpx;
+    flex: 1;
+    justify-content: center;
+    margin-left: 24rpx;
+    padding: 24rpx 12rpx
+}
+
+.pu-item:first-child {
+    margin-left: 0rpx
+}
+
+.seat-class {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.seat-title {
+    color: #333;
+    font-size: 26rpx;
+    font-weight: 700
+}
+
+.seat-price {
+    color: #666;
+    font-size: 22rpx;
+    margin-left: 8rpx
+}
+
+.seat-nb-content {
+    display: flex;
+    justify-content: center;
+    margin-top: 20rpx
+}
+
+.seat-nb-container {
+    background: #fff;
+    border: 1rpx solid #f0f0f0;
+    border-radius: 28rpx;
+    color: #333;
+    font-size: 28rpx;
+    height: 56rpx;
+    justify-content: space-between;
+    line-height: 32rpx;
+    padding: 0 10rpx;
+    width: 148rpx
+}
+
+.seat-grey,.seat-nb-container {
+    align-items: center;
+    display: flex
+}
+
+.seat-grey {
+    color: #b2b2b2
+}
+
+.seat-active,.seat-grey {
+    height: 50rpx;
+    justify-content: center;
+    opacity: .8;
+    width: 50rpx
+}
+
+.seat-active {
+    align-items: center;
+    color: #00c777;
+    display: flex
+}
+
+.seat-number {
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 28rpx
+}

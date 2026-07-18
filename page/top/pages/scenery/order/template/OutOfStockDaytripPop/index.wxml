@@ -1,0 +1,33 @@
+<template name="outOfStockDaytripPop">
+    <popupBase safeArea bind:close="outOfStockDaytripPop_closePopBack" visible="{{true}}">
+        <view class="outofstock">
+            <view class="title">当前日期门票售罄</view>
+            <view class="title-sub">推荐包含<text class="green">「景点门票」</text>的其他产品</view>
+            <view class="card-box">
+                <view class="card-border {{item.status===2?'disabled':''}}" wx:for="{{recommendInfoVos}}" wx:key="index">
+                    <view class="tag">{{item.status===2?'原票售罄':'有票推荐'}}</view>
+                    <view class="card">
+                        <view class="card-title">{{item.titleName}}</view>
+                        <view class="price-row">
+                            <view class="price" wx:if="{{item.focusPrice>=0}}">
+                                <view class="yuan">¥</view>
+                                <view class="number">{{item.focusPrice}}</view>
+                            </view>
+                            <view class="price-tag" wx:if="{{item.addPrice}}">{{item.addPrice>0?'仅+¥'+item.addPrice:'价格更低'}}</view>
+                        </view>
+                        <view class="list-box">
+                            <view class="list {{subitem.hasOrNo===1?'':'no'}}" wx:for="{{item.highLightInfoVos}}" wx:for-index="i" wx:for-item="subitem" wx:key="i">{{subitem.name}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="icon-arr">
+                    <mpImage myClass="img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_arr_right.png"></mpImage>
+                </view>
+            </view>
+            <view class="btn-box">
+                <view bindtap="outOfStockDaytripData_goBack" class="btn">狠心离开</view>
+                <view bindtap="outOfStockDaytripData_goDaytrip" class="btn">前往预订</view>
+            </view>
+        </view>
+    </popupBase>
+</template>

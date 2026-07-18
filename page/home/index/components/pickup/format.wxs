@@ -1,0 +1,66 @@
+function pad(t) {
+  return (10 > +t && +t >= 0 ? "0" + t : t)
+};
+
+function time(t, n) {
+  var e = getDate(t.replace(getRegExp("-", "g"), "/"));
+  var i = e.getMonth() + 1;
+  var r = e.getDate();
+  var s = e.getHours();
+  var u = e.getMinutes();
+  return (i + "月" + r + "日 " + (n || "") + " " + pad(s) + ":" + pad(u))
+};
+
+function clip(t) {
+  return (t && t.length > 6 ? t.substring(0, 3) + "…" + t.substring(t.length - 2) : t)
+};
+
+function clip2(t) {
+  return (t && t.length > 16 ? t.substring(0, 8) + "…" + t.substring(t.length - 7) : t)
+};
+
+function clip3(t) {
+  return (t && t.length > 17 ? t.substring(0, 8) + "…" + t.substring(t.length - 8) : t)
+};
+
+function clip4(t) {
+  return (t && t.length > 10 ? t.substring(0, 5) + "…" + t.substring(t.length - 4) : t)
+};
+
+function clip5(t) {
+  return (t && t.length > 15 ? t.substring(0, 7) + "…" + t.substring(t.length - 7) : t)
+};
+
+function clip6(t) {
+  return (t && t.length > 6 ? t.substring(0, 3) + "…" + t.substring(t.length - 3) : t)
+};
+
+function getTab(t) {
+  var n = 0;
+  return (t.forEach((function(t, e) {
+    t.active && (n = t.tabId)
+  })), n)
+};
+
+function isShowTime(t, n, e) {
+  var i = !1;
+  if ("sj" == e || "sz" == e) {
+    var r = n.marker ? n.startAddress : n.endAddress;
+    t.startAddress && r && (i = !0)
+  } else if ("jz" == e) {
+    var s = n.marker ? n.endAddress : n.startAddress;
+    t.endAddress && s && (i = !0)
+  };
+  return (i)
+};
+module.exports = ({
+  clip: clip,
+  clip2: clip2,
+  clip3: clip3,
+  clip4: clip4,
+  clip5: clip5,
+  time: time,
+  getTab: getTab,
+  isShowTime: isShowTime,
+  clip6: clip6,
+});

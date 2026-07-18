@@ -1,0 +1,220 @@
+.bto-banner {
+    align-items: center;
+    background: linear-gradient(180deg,#fff8f8,#fff);
+    border: 3rpx solid #fff;
+    border-radius: 16rpx;
+    display: flex;
+    justify-content: space-between;
+    padding: 14rpx 28rpx;
+    position: relative
+}
+
+.bto-banner-new {
+    padding-right: 28rpx
+}
+
+.bto-banner-new::after {
+    content: "";
+    display: none
+}
+
+.bto-banner-gradient {
+    background: linear-gradient(90deg,rgba(255,254,254,0),#fffbfa);
+    height: 32rpx;
+    position: absolute;
+    right: 126rpx;
+    top: 58rpx;
+    width: 28rpx;
+    z-index: 100
+}
+
+.bto-banner-top {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.bto-banner-rt {
+    background: url("https://file.40017.cn/flightnew/bto/packet-bg2.png");
+    background-size: 100% 100%;
+    color: #ff6a39;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 74rpx;
+    letter-spacing: normal;
+    padding: 4rpx;
+    text-align: center;
+    width: 82rpx
+}
+
+.bto-banner-text {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 28rpx
+}
+
+.bto-banner-price {
+    color: #ff6a39;
+    margin-left: 8rpx
+}
+
+.bto-banner-priceNew {
+    color: #ff6a39
+}
+
+.bto-banner-icon {
+    display: flex;
+    margin-left: 6rpx
+}
+
+.bto-banner-bot {
+    align-items: center;
+    display: flex;
+    margin-top: 10rpx
+}
+
+.bto-banner-img {
+    flex-shrink: 0;
+    height: 28rpx;
+    width: 191rpx
+}
+
+.bto-banner-imgNew {
+    flex-shrink: 0;
+    height: 28rpx;
+    margin-right: 8rpx;
+    width: 84rpx
+}
+
+.bto-banner-list {
+    display: flex;
+    flex-direction: row;
+    height: 28rpx;
+    margin-left: 8rpx
+}
+
+.bto-banner-list::-webkit-scrollbar {
+    color: transparent;
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.bto-banner-item {
+    border: 1rpx solid #e0e0e0;
+    border-radius: 4rpx;
+    color: #666;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 18rpx;
+    font-weight: 400;
+    height: 28rpx;
+    line-height: 28rpx;
+    margin-left: 8rpx;
+    padding: 0 6rpx
+}
+
+.bto-banner-item:first-child {
+    margin-left: 0
+}
+
+.bto-banner-item-box {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 28rpx
+}
+
+.bto-banner-select {
+    color: #333
+}
+
+.bto-banner-select,.bto-banner-tips {
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx
+}
+
+.bto-banner-tips {
+    color: #999
+}
+
+.bto-banner-saving {
+    background: url(https://file.40017.cn/flightnew/bto/saving-train-bg.png) no-repeat top 12rpx right 20rpx/68rpx 80rpx,linear-gradient(180deg,#f1fffa,#fff);
+    border: 3rpx solid #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 104rpx;
+    padding-left: 30rpx
+}
+
+.bto-banner-saving.new-ui {
+    align-items: center;
+    background: url(https://file.40017.cn/flightnew/bto/saving-train-bg.png) no-repeat top 8rpx right 12rpx/45rpx 52rpx,linear-gradient(180deg,#f1fffa,#fff);
+    display: flex;
+    height: 68rpx;
+    padding-left: 20rpx
+}
+
+.bto-banner-saving-icon {
+    display: block;
+    height: 28rpx;
+    margin-top: 15rpx;
+    width: 152rpx
+}
+
+.bto-banner-saving.new-ui .bto-banner-saving-icon {
+    margin-top: 0
+}
+
+.bto-banner-saving-text {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 13rpx
+}
+
+.bto-banner-saving.new-ui .bto-banner-saving-text {
+    font-size: 24rpx;
+    margin: 0 0 0 12rpx
+}
+
+.bto-banner-saving-text .text {
+    display: flex;
+    flex-direction: row;
+    white-space: nowrap
+}
+
+.bto-banner-saving-text .b {
+    color: #06c584
+}
+
+.bto-banner-saving-img {
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    overflow: hidden
+}
+
+.bto-banner-saving-img.heightfix .img {
+    height: 104rpx
+}
+
+.bto-banner-saving-img .img {
+    display: block;
+    width: 100%
+}
+
+.bto-bannerpop {
+    width: 600rpx
+}
+
+.bto-bannerpop wx-image {
+    height: auto;
+    width: 100%
+}

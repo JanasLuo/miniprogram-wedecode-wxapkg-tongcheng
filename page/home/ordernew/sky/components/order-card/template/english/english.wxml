@@ -1,0 +1,18 @@
+<import src="../title-label/title-label"></import>
+<template name="english">
+    <view class="english-order" wx:for="{{Contents}}" wx:key="index">
+        <view wx:for="{{item.Titles}}" wx:for-index="titleIndex" wx:for-item="title" wx:key="Title">
+            <view class="title-box">
+                <view class="title i-multi-ellipsis--l2 {{titleIndex===0?'first':''}} gray">
+                    <text maxLines="{{2}}" overflow="ellipsis">{{title.Title}}</text>
+                </view>
+                <template is="titleLabel" data="{item.TitleLabel}" wx:if="{{item.TitleLabel&&titleIndex===0}}"></template>
+            </view>
+        </view>
+        <view class="desc-wrapper">
+            <view class="desc-item i-multi-ellipsis--l3 gray {{item.Descriptions.length-1===descIndex?'last':''}}" wx:for="{{item.Descriptions}}" wx:for-index="descIndex" wx:for-item="descItem" wx:key="Desc">
+                <text maxLines="{{3}}" overflow="ellipsis">{{descItem.Desc}}</text>
+            </view>
+        </view>
+    </view>
+</template>

@@ -1,0 +1,90 @@
+var cnKey = ({
+  '二等座': '二等',
+  '一等座': '一等',
+  '特等座': '特等',
+  '商务座': '商务',
+});
+module.exports = ({
+  price: (function(upPrice, price) {
+    var defPrice = upPrice || price;
+    return (({
+      cny: defPrice > 0,
+      txt: defPrice < 0 ? '--' : defPrice,
+    }))
+  }),
+  getDiffPrice: (function(manyPrice, price) {
+    if (manyPrice > 0 && price > 0) {
+      return (parseFloat((manyPrice - price).toFixed(2)))
+    };
+    return (0)
+  }),
+  getClass: (function(train, index, lastSelectedTrain, trainFilter, isCareMode, isNewUI, listType, hotToplistLen, listUIAB, noGrab) {
+    var classList = ['train-item'];
+    if (train.uniqueId + train.ToDateTime == lastSelectedTrain) {
+      classList.push('visted')
+    };
+    if (trainFilter.trainType == 6 || trainFilter.trainType == 7) {
+      classList.push('not-on-sale')
+    };
+    if (isCareMode) {
+      classList.push('caring-model')
+    };
+    if (isNewUI) {
+      classList.push('uinew')
+    };
+    if (listUIAB) {
+      classList.push('uiv1')
+    };
+    if (listType) {
+      classList.push(listType)
+    };
+    if (hotToplistLen > 1) {
+      classList.push('hot-small hot-' + index)
+    };
+    if (train._tagInfo._tag || trainFilter._showPreBookType) {
+      classList.push('commute-b')
+    };
+    if (trainFilter._checkedFlag || trainFilter._showShareTag) {
+      classList.push('share-checked thin-border-all')
+    };
+    if (trainFilter._showShareTag) {
+      classList.push('show-share-tag')
+    };
+    if (noGrab) {
+      classList.push('no-grab')
+    };
+    return (classList.join(' '))
+  }),
+  showPreGrabBuyMore: (function(trainType, hasGetHxPlan, hxDownData, isCareMode) {
+    return ([2, 3, 4].indexOf(trainType) > -1 && hasGetHxPlan && hxDownData && hxDownData[(0)] && hxDownData[(0)].type == 'buyMore' && hxDownData[(0)].isPreSale && !isCareMode)
+  }),
+  showIcon: (function(SeatFlags, type) {
+    return ((SeatFlags || []).indexOf(type) > -1)
+  }),
+  duomaiTxt: (function(hxData) {
+    if (hxData.flag == 5) {
+      return ('在' + hxData.fromStation + '站上车，在' + hxData.middleStation + '站下车')
+    };
+    return ('在' + (hxData.flag == 2 ? hxData.middleStation : hxData.fromStation) + '站' + (hxData.flag == 2 ? '下车' : '上车'))
+  }),
+  grabShowHxTag: (function(seatList, hxTag) {
+    var show = false;
+    for (var i = 0; i < seatList.length; i++) {
+      var ticket = seatList[((nt_3 = (i), null == nt_3 ? undefined : 'number' === typeof nt_3 ? nt_3 : "" + nt_3))] || ({});
+      if (hxTag[((nt_4 = (ticket.cn), null == nt_4 ? undefined : 'number' === typeof nt_4 ? nt_4 : "" + nt_4))]) {
+        show = true;
+        break
+      }
+    };
+    return (show)
+  }),
+  simpleSeatCn: (function(cn, listUIAB) {
+    if (listUIAB) {
+      return (cnKey[((nt_5 = (cn), null == nt_5 ? undefined : 'number' === typeof nt_5 ? nt_5 : "" + nt_5))] || cn)
+    };
+    return (cn)
+  }),
+  rateClass: (function(preGrabRate) {
+    return (preGrabRate == '高' || preGrabRate == '较高' ? 'grab-ticket' : '')
+  }),
+});

@@ -1,0 +1,18 @@
+<import src="template/index.wxml"></import>
+<fd-actionsheet bind:close="closeAction" bottomOffset="{{0}}" contentStyle="{{em._contentStyle||''}}" dragClose="{{true}}" footer="slot" footerHeight="{{0}}" id="actionSheet" nativeScroll="{{true}}" offset="0" placeholderHeight="{{0}}" show="{{showActionSheet}}" title="" titleHeight="{{0}}" transitionStyle="{{em._transitionStyle||''}}" zIndex="25000">
+    <template is="POP-ACTIONSHEET" data="{{em:em}}" wx:if="{{em.ICON&&em.ICON.url}}"></template>
+    <template is="POP-ACTIONSHEET2" data="{{em:em}}" wx:else></template>
+    <view class="btn-list" slot="footer" wx:if="{{(em.BOTTOM_NORMAL_BUTTON||em.BOTTOM_HIGHLIGHT_BUTTON)&&(em.BOTTOM_NORMAL_BUTTON.text||em.BOTTOM_HIGHLIGHT_BUTTON.text)}}">
+        <view bindtap="asBtnHandle" class="err-btn" data-type="BOTTOM_NORMAL_BUTTON" wx:if="{{em.BOTTOM_NORMAL_BUTTON.text}}">
+            <fd-button style="width: 100%">{{em.BOTTOM_NORMAL_BUTTON.text}}</fd-button>
+        </view>
+        <view class="btn-gap" wx:if="{{em.BOTTOM_NORMAL_BUTTON&&em.BOTTOM_NORMAL_BUTTON.text&&em.BOTTOM_HIGHLIGHT_BUTTON&&em.BOTTOM_HIGHLIGHT_BUTTON.text}}"></view>
+        <view bindtap="asBtnHandle" class="err-btn" data-type="BOTTOM_HIGHLIGHT_BUTTON" wx:if="{{em.BOTTOM_HIGHLIGHT_BUTTON.text}}">
+            <fd-button style="width: 100%" type="primary">{{em.BOTTOM_HIGHLIGHT_BUTTON.text}}</fd-button>
+        </view>
+    </view>
+</fd-actionsheet>
+<fd-dialog bind:cancel="cancelHandle" bind:close="closeDialog" bind:confirm="confirmHandle" cancelText="{{em._cancelText}}" confirmText="{{em._confirmText}}" contentStyle="{{em._contentStyle}}" overlayClose="{{true}}" show="{{showDialog}}" title="{{em.title||''}}" transitionStyle="{{em._dialogBStyle}}" zIndex="21000">
+    <template is="POP-DIALOG" data="{{em:em}}" wx:if="{{em.ICON&&em.ICON.url}}"></template>
+    <template is="POP-DIALOG2" data="{{em:em}}" wx:else></template>
+</fd-dialog>

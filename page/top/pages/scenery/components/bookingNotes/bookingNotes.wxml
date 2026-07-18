@@ -1,0 +1,386 @@
+<popup-base heightFull bind:afterleave="afterleave" bind:close="closeBookinfo" visible="{{showBookingNotes&&bookingNotes}}">
+    <view class="bookPop">
+        <eventTrack trackData="100180">
+            <view class="bTicket">
+                <view class="btMiddle" wx:if="{{bookingNotes.resourceName&&bookingNotes.productName}}">
+                    <view class="title">{{bookingNotes.resourceName+'—'+bookingNotes.productName}}</view>
+                    <view class="txt">
+                        <Text wx:if="{{bookingNotes.official}}">{{bookingNotes.official}}</Text>
+                        <Text class="t1" wx:if="{{bookingNotes.official&&bookingNotes.orderNum>0}}">|</Text>
+                        <Text wx:if="{{bookingNotes.orderNum>0}}">近期已售<Text class="t2">{{bookingNotes.orderNum}}</Text>
+                        </Text>
+                    </view>
+                </view>
+                <view bindtap="closeBookinfo" class="btRight"></view>
+            </view>
+        </eventTrack>
+        <view class="scroll-box" id="scroll-box">
+            <scroll-view scrollWithAnimation scrollY class="scroll-view" scrollIntoView="{{scrollIntoViewId}}" style="height: {{scrollViewHeight?scrollViewHeight+'px':'auto'}}">
+                <view class="bookBottom margin30">
+                    <view class="bmBlock">
+                        <view class="bmTitle mb0">预订说明</view>
+                        <view class="bm-order" wx:if="{{pagetype=='detail'&&!isMountList&&bookingNotes.productMode&&bookingNotes.productMode!=23239&&bookingNotes.productId}}">具体详情信息在下单页须知内查看</view>
+                        <view class="bmOrderTime" wx:else>
+                            <view class="{{bookingNotes.isSry?'shanruyuan':'shanruyuan-hidden'}}">
+                                <view class="new-image-title" wx:if="{{bookingNotes.isSry}}">
+                                    <image class="image" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/new_sry.png"></image>
+                                </view>
+                                <view class="body">
+                                    <view class="bmLine" wx:if="{{bookingNotes.orderLimitVo&&bookingNotes.orderLimitVo.tagDesc}}">
+                                        <view>
+                                            <view class="bmLabel label">{{bookingNotes.orderLimitVo.tagDesc.tag}}</view>
+                                        </view>
+                                        <view class="bmCont {{bookLimitIndexCopy>=bookLimitIndex?'bookMaxHeight':'up'}} more-fix" id="bookLimitCont">
+                                            <view class="bm-text">
+                                                <rich-text nodes="{{bookingNotes.orderLimitVo.tagDesc.desc}}"></rich-text>
+                                                <view wx:if="{{bookingNotes.orderLimitVo.tagDesc.termOfValidity}}">有效期：{{bookingNotes.orderLimitVo.tagDesc.termOfValidity}}</view>
+                                                <view wx:if="{{bookingNotes.orderLimitVo.tagDesc.useDateLimitDesc}}">使用限制：{{bookingNotes.orderLimitVo.tagDesc.useDateLimitDesc}}</view>
+                                            </view>
+                                            <view bindtap="showBookLimitMoreBoxFn" class="other-more-btn" wx:if="{{bookLimitIndex>-1}}">
+                                                <image class="more-icon {{bookLimitIndex>bookLimitIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <view class="bmLine" wx:if="{{bookingNotes.enterVo}}">
+                                        <view>
+                                            <view class="bmLabel label">{{bookingNotes.enterVo.enterTypeName}}</view>
+                                        </view>
+                                        <view class="bmCont">
+                                            <view class="bm-text" wx:if="{{bookingNotes.enterVo.enterDesc}}">{{bookingNotes.enterVo.enterDesc}}</view>
+                                            <block wx:if="{{bookingNotes.enterVo.supplementDescList&&bookingNotes.enterVo.supplementDescList.length}}">
+                                                <view class="bm-text" wx:for="{{bookingNotes.enterVo.supplementDescList}}" wx:key="index">{{item}}</view>
+                                            </block>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="{{refundType==1?'tuiwuyou':'tuiwuyou-hidden'}}">
+                                <view class="new-image-title" wx:if="{{refundType==1}}">
+                                    <image class="image" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/new_twy.png"></image>
+                                </view>
+                                <view class="body">
+                                    <view class="bmLine">
+                                        <view>
+                                            <view class="bmLabel label">{{refundType==0?'不可退':refundType==1?'随时退':'有条件退'}}</view>
+                                        </view>
+                                        <view wx:if="{{refundRuleDetailList.length}}">
+                                            <view class="{{refundRuleDetailList.length?'rm-table-box':''}}">
+                                                <view class="rm-table">
+                                                    <view class="rm-thead">
+                                                        <view class="rm-time-value">取消时间(当地时间)</view>
+                                                        <view class="rm-charge-value">损失费用</view>
+                                                    </view>
+                                                    <view class="rm-rows" wx:for="{{refundRuleDetailList}}" wx:key="index">
+                                                        <view class="rm-time-value">{{item.rule}}</view>
+                                                        <view class="rm-charge-value">{{item.fee}}</view>
+                                                    </view>
+                                                </view>
+                                                <view class="rm-added" wx:if="{{refundSupplementList.length}}">
+                                                    <view class="rm-added-text">补充说明</view>
+                                                    <view class="rm-added-text" wx:for="{{refundSupplementList}}" wx:key="index">{{refundSupplementList.length!=1?index+1+'.':''}}{{item}}</view>
+                                                </view>
+                                            </view>
+                                        </view>
+                                        <view wx:elif="{{refundSupplementList.length}}">
+                                            <view class="bm-text" wx:for="{{refundSupplementList}}" wx:key="index">{{refundSupplementList.length!=1?index+1+'.':''}}{{item}}</view>
+                                        </view>
+                                    </view>
+                                    <view class="bmLine" wx:if="{{changeType==1&&changeRuleDetailList.length}}">
+                                        <view>
+                                            <view class="bmLabel label">有条件改</view>
+                                        </view>
+                                        <view class="rm-table-box">
+                                            <view class="rm-table">
+                                                <view class="rm-thead">
+                                                    <view class="rm-time-value">改期时间</view>
+                                                    <view class="rm-charge-value">修改范围</view>
+                                                </view>
+                                                <view class="rm-rows" wx:for="{{changeRuleDetailList}}" wx:key="index">
+                                                    <view class="rm-time-value">{{item.rule}}</view>
+                                                    <view class="rm-charge-value">{{item.fee}}</view>
+                                                </view>
+                                            </view>
+                                            <view class="rm-added" wx:if="{{changSupplementList.length}}">
+                                                <view class="rm-added-text">补充说明</view>
+                                                <view class="rm-added-text" wx:for="{{changSupplementList}}" wx:key="index">{{changSupplementList.length!=1?index+1+'.':''}}{{item}}</view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <view class="bmLine" wx:if="{{!!holidayRefundContent}}">
+                                        <view>
+                                            <view class="bmLabel label">小贴士</view>
+                                        </view>
+                                        <view class="bmCont">
+                                            <view class="bm-text">{{holidayRefundContent}}</view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bmBlock" id="crowdLimitId" wx:if="{{bookingNotes.crowdInfo&&bookingNotes.crowdInfo.crowdLimit&&bookingNotes.crowdInfo.crowdLimit.length}}">
+                        <view class="bmTitle">人群限制</view>
+                        <view class="bn-table-box">
+                            <view class="bn-table">
+                                <view class="bn-thead">
+                                    <view class="bn-th">
+                                        <view>人群<text wx:if="{{bookingNotes.crowdInfo.crowdLimit.length>1&&bookingNotes.crowdInfo.crowdNumType==1}}">(满足其一即可)</text>
+                                        </view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view>使用条件</view>
+                                    </view>
+                                </view>
+                                <view class="bn-rows" wx:for="{{bookingNotes.crowdInfo.crowdLimit}}" wx:key="index">
+                                    <view class="bn-th">
+                                        <view class="bn-cols center">{{item.crowdTypeName}}<block wx:if="{{item.limitList.length>1}}">(满足其一即可)</block>
+                                        </view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view class="bn-cols {{subIndex==item.limitList.length-1?'':'bb'}}" wx:for="{{item.limitList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">{{subItem}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bmBlock" wx:if="{{bookingNotes.feeIncludeVoList&&bookingNotes.feeIncludeVoList.length}}">
+                        <view class="bmTitle">费用说明</view>
+                        <view class="bn-table-box">
+                            <view class="bn-table">
+                                <view class="bn-thead">
+                                    <view class="bn-th">
+                                        <view>费用</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view>费用说明</view>
+                                    </view>
+                                </view>
+                                <view class="bn-rows" wx:for="{{bookingNotes.feeIncludeVoList}}" wx:key="index">
+                                    <view class="bn-th">
+                                        <view class="bn-cols center">{{item.freeName}}</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view class="bn-cols {{subIndex==item.freeList.length-1?'':'bb'}}" wx:for="{{item.freeList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                                            <view wx:if="{{subItem.includeDescList&&subItem.includeDescList.length}}">
+                                                <text wx:if="{{subItem.type}}">{{subItem.type}}:</text>
+                                                <view class="{{includeDescIndexCopy>=includeDescIndex?'maxHeight2':''}} includeDesc more-fix {{includeDescIndex>includeDescIndexCopy&&'up'}}">
+                                                    <view class="bm-text" wx:if="{{includeDescIndex==-1||includeDescIndex>-1&&includeDescIndex>=idx}}" wx:for="{{subItem.includeDescList}}" wx:for-index="idx" wx:for-item="itm" wx:key="idx">
+                                                        <rich-text nodes="{{itm}}"></rich-text>
+                                                    </view>
+                                                    <view bindtap="includeDescIndexMoreBoxFn" class="other-more-btn" wx:if="{{includeDescIndex>-1}}">
+                                                        <image class="more-icon {{includeDescIndex>includeDescIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                            <view wx:elif="{{subItem.sceneryExcludeList&&subItem.sceneryExcludeList.length}}">
+                                                <view class="{{excludeListIndexCopy>=excludeListIndex?'maxHeight2':''}} excludeList more-fix {{excludeListIndex>excludeListIndexCopy&&'up'}}">
+                                                    <view class="bm-text" wx:if="{{excludeListIndex==-1||excludeListIndex>-1&&excludeListIndex>=idx}}" wx:for="{{subItem.sceneryExcludeList}}" wx:for-index="idx" wx:for-item="itm" wx:key="idx">
+                                                        <text>{{itm}}</text>
+                                                    </view>
+                                                    <view bindtap="excludeListIndexMoreBoxFn" class="other-more-btn" wx:if="{{excludeListIndex>-1}}">
+                                                        <image class="more-icon {{excludeListIndex>excludeListIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                            <block wx:elif="{{!!subItem.name}}">
+                                                <text wx:if="{{subItem.type}}">{{subItem.type}}:</text>{{subItem.name}}<text wx:if="{{subItem.num&&subItem.unit}}">{{subItem.num}}{{subItem.unit}}</text>
+                                            </block>
+                                            <block wx:else>{{subItem}}</block>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bmBlock" wx:if="{{bookingNotes.addressTimeVo&&bookingNotes.addressTimeVo.enterAddressList&&bookingNotes.addressTimeVo.enterAddressList.length>0||bookingNotes.addressTimeVo.changeAddressList&&bookingNotes.addressTimeVo.changeAddressList.length>0}}">
+                        <view class="bmTitle {{bookingNotes.addressTimeVo.ifSameAddress==1?'mb6':''}}">入园{{bookingNotes.addressTimeVo.ifSameAddress==1?'/换票':''}}说明</view>
+                        <view class="bm-text gray" wx:if="{{bookingNotes.addressTimeVo.ifSameAddress==1}}">*入园和换票的{{bookingNotes.addressTimeVo.hasChangeTime?'时间':''}}地址相同</view>
+                        <view class="bn-table-box {{bookingNotes.addressTimeVo.ifSameAddress==1?'mt':''}}" wx:if="{{bookingNotes.addressTimeVo.changeAddressList&&bookingNotes.addressTimeVo.changeAddressList.length>0}}">
+                            <view class="bn-table">
+                                <view class="bn-thead">
+                                    <view class="bn-th">
+                                        <view>{{bookingNotes.addressTimeVo.ifSameAddress==1?'':'换票'}}时间</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view>{{bookingNotes.addressTimeVo.ifSameAddress==1?'':'换票'}}地址</view>
+                                    </view>
+                                </view>
+                                <view class="bn-rows" wx:for="{{bookingNotes.addressTimeVo.changeAddressList}}" wx:key="index">
+                                    <view class="bn-th">
+                                        <block wx:if="{{item.timeList.length}}">
+                                            <view class="bn-cols {{subIndex==item.timeList.length-1?'':'bb'}}" wx:for="{{item.timeList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">{{subItem.startEndTime}} {{subItem.desc?'('+subItem.desc+')':''}}</view>
+                                        </block>
+                                        <view class="bn-cols" wx:else>具体时间请咨询景区</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view class="bn-cols center" wx:if="{{item.address}}">{{item.address}}{{item.addressType?'('+item.addressType+')':''}}</view>
+                                        <view class="bn-cols center" wx:else>{{item.addressType?item.addressType:''}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="bn-table-box {{bookingNotes.addressTimeVo.changeAddressList&&bookingNotes.addressTimeVo.changeAddressList.length>0?'mt':''}}" wx:if="{{bookingNotes.addressTimeVo.ifSameAddress!=1&&bookingNotes.addressTimeVo.enterAddressList&&bookingNotes.addressTimeVo.enterAddressList.length>0}}">
+                            <view class="bn-table">
+                                <view class="bn-thead">
+                                    <view class="bn-th">
+                                        <view>入园时间</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view>入园地址</view>
+                                    </view>
+                                </view>
+                                <view class="bn-rows" wx:for="{{bookingNotes.addressTimeVo.enterAddressList}}" wx:key="index">
+                                    <view class="bn-th">
+                                        <block wx:if="{{item.timeList.length}}">
+                                            <view class="bn-cols {{subIndex==item.timeList.length-1?'':'bb'}}" wx:for="{{item.timeList}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">{{subItem.startEndTime}} {{subItem.desc?'('+subItem.desc+')':''}}</view>
+                                        </block>
+                                        <view class="bn-cols" wx:else>具体时间请咨询景区</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view class="bn-cols center" wx:if="{{item.address}}">{{item.address}}{{item.addressType?'('+item.addressType+')':''}}</view>
+                                        <view class="bn-cols center" wx:else>{{item.addressType?item.addressType:''}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bmBlock" wx:if="{{bookingNotes.useDescVoList&&bookingNotes.useDescVoList.length>0}}">
+                        <view class="bmTitle">使用说明</view>
+                        <view class="bn-table-box">
+                            <view class="bn-table">
+                                <view class="bn-thead">
+                                    <view class="bn-th">
+                                        <view>说明</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view>具体描述</view>
+                                    </view>
+                                </view>
+                                <view class="bn-rows" wx:for="{{bookingNotes.useDescVoList}}" wx:key="index">
+                                    <view class="bn-th">
+                                        <view class="bn-cols center">{{item.name}}</view>
+                                    </view>
+                                    <view class="bn-th flex">
+                                        <view class="bn-cols">{{item.desc}}</view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="bmBlock bmBlockWidth" id="otherLimitId" wx:if="{{!!bookingNotes.supplierBaseInfo.supplierBillRemark||bookingNotes.limitDescList.length>0||!!bookingNotes.otherDesc}}">
+                        <view class="bmTitle">其他说明</view>
+                        <view class="bmBlock pt0" wx:if="{{bookingNotes.limitDescList.length>0}}">
+                            <view class="bn-table-box mb20">
+                                <view class="bn-table">
+                                    <view class="bn-thead">
+                                        <view class="bn-th">
+                                            <view>限购规则</view>
+                                        </view>
+                                        <view class="bn-th flex">
+                                            <view>限购说明</view>
+                                        </view>
+                                    </view>
+                                    <view class="bn-rows" wx:for="{{bookingNotes.limitDescList}}" wx:key="index">
+                                        <view class="bn-th">
+                                            <view class="bn-cols center">限购规则{{bookingNotes.limitDescList.length>1?index+1:''}}</view>
+                                        </view>
+                                        <view class="bn-th flex">
+                                            <view class="bn-cols">{{item}}</view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="bm-text mb20" wx:if="{{bookingNotes.limitDescList.length>1}}">*游客限购满足规则中其一即可</view>
+                        </view>
+                        <view class="bmLine" wx:if="{{!!bookingNotes.supplierBaseInfo.supplierBillRemark}}">
+                            <view class="bmLabel">发票说明</view>
+                            <view class="bmCont">
+                                <view class="bm-text">{{bookingNotes.supplierBaseInfo.supplierBillRemark}}</view>
+                            </view>
+                        </view>
+                        <view class="bmLine" wx:if="{{bookingNotes.otherDescList&&bookingNotes.otherDescList.length}}">
+                            <view class="bmLabel">其他说明</view>
+                            <view class="bmCont {{showOtherDescIndexCopy>=showOtherDescIndex?'maxHeight2':''}} more-fix {{showOtherDescIndex>showOtherDescIndexCopy&&'up'}}" id="otherProjectDesc">
+                                <view class="bm-text" wx:if="{{showOtherDescIndex==-1||showOtherDescIndex>-1&&showOtherDescIndex>=idx}}" wx:for="{{bookingNotes.otherDescList}}" wx:for-index="idx" wx:for-item="itm" wx:key="idx">
+                                    <rich-text nodes="{{itm}}"></rich-text>
+                                </view>
+                                <view bindtap="showOtherDescMoreBoxFn" class="other-more-btn" wx:if="{{showOtherDescIndex>-1}}">
+                                    <image class="more-icon {{showOtherDescIndex>showOtherDescIndexCopy?'active':''}}" mode="widthFix" src="https://file.40017.cn/img140017cnproduct/mpwl/bookingnotes/down_arrow@2x.png"></image>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="btnRow" wx:if="{{!fromAgent}}">
+                    <button bindtap="showSupplierTelphoneFn" class="btn" mark:trackId="100317" wx:if="{{(bookingNotes.cooperationType==72902||bookingNotes.cooperationType==72905)&&bookingNotes.supplierBaseInfo.telPhone}}">
+                        <eventTrack trackData="100316">
+                            <view class="content">
+                                <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/detail/zixunicon@2x.png"></image>
+                                <text>联系商家</text>
+                            </view>
+                        </eventTrack>
+                    </button>
+                    <button bindtap="goSupplierInfoPage" class="btn" mark:trackId="100187">
+                        <eventTrack trackData="100186">
+                            <view class="content">
+                                <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/detail/shangjiaicon@2x.png"></image>
+                                <text>商家信息</text>
+                            </view>
+                        </eventTrack>
+                    </button>
+                    <button bindtap="goSafetyTipsPage" class="btn" mark:trackId="100189">
+                        <eventTrack trackData="100188">
+                            <view class="content">
+                                <image class="icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2022/detail/safeicon@2x.png"></image>
+                                <text>安全须知</text>
+                            </view>
+                        </eventTrack>
+                    </button>
+                </view>
+                <view bindtap="goOrderServicePage" class="secureBox margin30" wx:if="{{!fromAgent}}">
+                    <image class="image" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/slogan.png?v=1"></image>
+                    <view class="iconList">
+                        <view class="iconItem">入园保障</view>
+                        <view class="iconItem" wx:if="{{!isHideresourceId&&bookingNotes.supplierTypeId!=1}}">特殊退订保障</view>
+                        <view class="iconItem" wx:if="{{bookingNotes.hasExpensive&&bookingNotes.supplierTypeId!=1}}">贵就赔</view>
+                        <view class="iconItem" wx:if="{{bookingNotes.supplierTypeId!=1}}">低价保障</view>
+                        <view class="iconItem" wx:if="{{bookingNotes.supplierTypeId!=1}}">消费透明</view>
+                        <view class="iconItem" wx:if="{{bookingNotes.supplierTypeId!=1}}">如实描述</view>
+                    </view>
+                </view>
+                <view style="height: 30rpx"></view>
+            </scroll-view>
+        </view>
+        <view class="btnBox" wx:if="{{pagetype=='detail'&&!bookingNotes.isChangCi}}">
+            <view class="twrap">
+                <view class="tc-price">
+                    <text class="t1">¥</text>
+                    <text class="t2">{{bookingNotes.focusPrice}}</text>
+                    <text class="t3">起</text>
+                    <view class="price" wx:if="{{bookingNotes.price>0&&bookingNotes.price>bookingNotes.focusPrice}}">¥{{bookingNotes.price}}</view>
+                </view>
+                <view class="label-box" wx:if="{{bookingNotes.reduceAmount}}">
+                    <view bindtap="showBenefits" class="label">
+                        <text>已减{{bookingNotes.reduceAmount}}元</text>
+                        <image class="coupon-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_coupon_arrow.png"></image>
+                    </view>
+                </view>
+            </view>
+            <button bindtap="clickBtn" class="btn {{bookingNotes.qg&&bookingNotes.QGstate!=0?'disabled':''}} {{bookingNotes.isYS&&bookingNotes.QGstate!=0?'disabled':''}} {{bookingNotes.payType==0?'yellow':''}} blue" data-btn="{{bookingNotes.bookBtnTxt}}">{{bookingNotes.bookBtnTxt}}</button>
+        </view>
+        <view class="iponex"></view>
+    </view>
+</popup-base>
+<popup-base bind:close="showSupplierTelphoneFn" visible="{{showSupplierTelphone}}">
+    <view class="supplierInfosBox">
+        <view class="supplierInfosBoxTitle">联系商家</view>
+        <view class="supplierInfosBoxContent">
+            <view bindtap="makecall" class="row" data-num="{{bookingNotes.supplierBaseInfo.telPhone}}" wx:if="{{bookingNotes.supplierBaseInfo.telPhone}}">
+                <view class="telephone">{{bookingNotes.supplierBaseInfo.telPhone}}</view>
+                <view class="telephoneBtn">拨打</view>
+            </view>
+            <view class="workTime" wx:if="{{bookingNotes.supplierBaseInfo.time}}">服务时间{{bookingNotes.supplierBaseInfo.time}}</view>
+        </view>
+        <view bindtap="showSupplierTelphoneFn" class="cancelBtn">取消</view>
+    </view>
+</popup-base>

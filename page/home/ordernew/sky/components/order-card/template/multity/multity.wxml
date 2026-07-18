@@ -1,0 +1,53 @@
+<import src="../title-label/title-label"></import>
+<template name="multity">
+    <view class="multi-trip" wx:for="{{Contents}}" wx:for-index="idx" wx:for-item="items" wx:key="idx">
+        <view class="title-box" wx:if="{{!items.TitleType}}">
+            <view class="multi-trip__title gray i-multi-ellipsis--l2">
+                <text maxLines="2" overflow="ellipsis" wx:if="{{items.Titles.length===1}}">{{items.Titles[0].Title}}</text>
+                <block wx:else>
+                    <view class="tip" wx:if="{{items.TitleTip}}">{{items.TitleTip}}</view>
+                    <view class="label i-multi-ellipsis--l2" style="max-width: {{items.Titles[1]&&items.Titles[1].Title?'45%':'90%'}}">
+                        <text maxLines="2" overflow="ellipsis">{{items.Titles[0].Title}}</text>
+                    </view>
+                    <block wx:if="{{items.Titles[1]&&items.Titles[1].Title}}">
+                        <text>-</text>
+                        <view class="label i-multi-ellipsis--l2" style="max-width: 45%">
+                            <text maxLines="2" overflow="ellipsis">{{items.Titles[1].Title}}</text>
+                        </view>
+                    </block>
+                </block>
+            </view>
+            <template is="titleLabel" data="{items.TitleLabel}" wx:if="{{items.TitleLabel}}"></template>
+        </view>
+        <view class="multi-startend-title" wx:elif="{{items.TitleType==='startend'}}">
+            <view class="tip" wx:if="{{items.Titles.length>1&&items.TitleTip}}">{{items.TitleTip}}</view>
+            <view>
+                <view class="start-end__title-warpper" wx:if="{{items.Titles.length===2}}">
+                    <view class="title-line">
+                        <view class="title-box">
+                            <view class="title i-multi-ellipsis--l2 gray">
+                                <text maxLines="{{2}}" overflow="ellipsis">{{items.Titles[0].Title}}</text>
+                            </view>
+                            <template is="titleLabel" data="{items.TitleLabel}" wx:if="{{items.TitleLabel}}"></template>
+                        </view>
+                        <view class="circle"></view>
+                        <view class="line"></view>
+                    </view>
+                </view>
+                <view class="start-end__title-warpper second" wx:if="{{items.Titles.length===2}}">
+                    <view class="title-line">
+                        <view class="title i-multi-ellipsis--l2 gray">
+                            <text maxLines="{{2}}" overflow="ellipsis">{{items.Titles[1].Title}}</text>
+                        </view>
+                        <view class="circle end gray"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="multi-trip__desc" wx:if="{{items.Descriptions&&items.Descriptions.length}}">
+            <view class="desc-text i-ellipsis gray" wx:if="{{item.Desc}}" wx:for="{{items.Descriptions}}" wx:key="index">
+                <text maxLines="1" overflow="ellipsis">{{item.Desc}}</text>
+            </view>
+        </view>
+    </view>
+</template>

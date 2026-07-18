@@ -1,0 +1,19 @@
+<template name="reource_skeleton">
+    <view class="resource-skeleton">
+        <view class="resource-item-skeleton" wx:for="{{6}}" wx:key="*this">
+            <view class="resource-item-left-skeleton skeleton-box"></view>
+            <view class="resource-item-right-skeleton">
+                <view class="resource-item-right-title-skeleton skeleton-box"></view>
+                <view class="resource-item-right-subtitle-skeleton skeleton-box"></view>
+                <view class="resource-item-right-location-skeleton skeleton-box"></view>
+                <view class="resource-item-right-tags-skeleton">
+                    <view class="resource-item-right-tag-skeleton skeleton-box" wx:for="{{3}}" wx:key="*this"></view>
+                </view>
+                <view class="resource-item-right-price-skeleton">
+                    <view class="resource-item-right-price-left-skeleton skeleton-box"></view>
+                    <view class="resource-item-right-price-right-skeleton skeleton-box"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+</template>

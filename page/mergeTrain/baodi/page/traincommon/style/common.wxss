@@ -1,0 +1,334 @@
+@import "border.wxss";
+
+page {
+    background-color: #f1f4f9;
+    color: #333;
+    font-size: 32rpx
+}
+
+.page-head-bg {
+    background: #06c584;
+    height: 30vh;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: -1
+}
+
+.v-middle {
+    vertical-align: middle!important
+}
+
+.flex-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.flex-column {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 100%
+}
+
+.absoult-box {
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.h-flex-start {
+    -webkit-box-pack: start;
+    -webkit-justify-content: flex-start;
+    justify-content: flex-start
+}
+
+.h-flex-center {
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    justify-content: center
+}
+
+.h-flex-end {
+    -webkit-box-pack: end;
+    -webkit-justify-content: flex-end;
+    justify-content: flex-end
+}
+
+.v-flex-start {
+    -webkit-box-align: start;
+    -webkit-align-items: flex-start;
+    align-items: flex-start
+}
+
+.v-flex-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.v-flex-end {
+    -webkit-box-align: end;
+    -webkit-align-items: flex-end;
+    align-items: flex-end
+}
+
+.flex1 {
+    -webkit-box-flex: 1;
+    -webkit-flex: 1;
+    flex: 1
+}
+
+.flex2 {
+    -webkit-box-flex: 2;
+    -webkit-flex: 2;
+    flex: 2
+}
+
+.v-self-start {
+    -webkit-align-self: flex-start;
+    align-self: flex-start
+}
+
+.v-self-center {
+    -webkit-align-self: center;
+    align-self: center
+}
+
+.v-self-end {
+    -webkit-align-self: flex-end;
+    align-self: flex-end
+}
+
+.card-container {
+    padding: 20rpx 20rpx 0
+}
+
+.card-container .card-title {
+    font-size: 40rpx;
+    font-weight: 700;
+    line-height: 1;
+    padding: 40rpx 0 20rpx
+}
+
+.card-container .card-content {
+    background: #fff;
+    border-radius: 20rpx;
+    overflow: hidden;
+    padding: 0 30rpx
+}
+
+.train-checkbox,.train-radio {
+    border: 2rpx solid #b2b2b2;
+    border-radius: 6rpx;
+    box-sizing: border-box;
+    display: inline-block;
+    height: 36rpx;
+    position: relative;
+    width: 36rpx
+}
+
+.train-checkbox.disabled,.train-radio.disabled {
+    background: rgba(0,0,0,.1);
+    border-width: 0
+}
+
+.train-checkbox-disabled,.train-checkbox.checked,.train-radio-disabled,.train-radio.checked {
+    background: #00c777;
+    border-width: 0
+}
+
+.train-checkbox-disabled,.train-radio-disabled {
+    background: #f5f5f5;
+    border: 2rpx solid #ddd
+}
+
+.train-checkbox.checked::after,.train-checkbox.disabled::after,.train-radio.checked::after,.train-radio.disabled::after {
+    border-color: #fff;
+    border-radius: 2rpx;
+    border-style: solid;
+    border-width: 0 0 4rpx 4rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 10rpx;
+    left: 50%;
+    margin-top: -1rpx;
+    position: absolute;
+    top: 50%;
+    -webkit-transform: translate(-50%,-50%) rotate(-45deg);
+    transform: translate(-50%,-50%) rotate(-45deg);
+    width: 20rpx
+}
+
+.train-radio {
+    border-radius: 50%
+}
+
+.train-switch {
+    background-color: #dfdfdf;
+    border: 1px solid #dfdfdf;
+    border-radius: 14px;
+    box-sizing: border-box;
+    height: 28px;
+    outline: 0;
+    position: relative;
+    -webkit-transition: background-color .1s,border .1s;
+    transition: background-color .1s,border .1s;
+    width: 48px
+}
+
+.train-switch::before {
+    background-color: #fdfdfd;
+    -webkit-transition: transform .35s cubic-bezier(.45,1,.4,1);
+    transition: transform .35s cubic-bezier(.45,1,.4,1);
+    width: 46px
+}
+
+.train-switch::after,.train-switch::before {
+    border-radius: 13px;
+    content: " ";
+    height: 26px;
+    left: 0;
+    position: absolute;
+    top: 0
+}
+
+.train-switch::after {
+    background-color: #fff;
+    box-shadow: 0 2rpx 6rpx rgba(0,0,0,.4);
+    -webkit-transition: transform .35s cubic-bezier(.4,.4,.25,1.35);
+    transition: transform .35s cubic-bezier(.4,.4,.25,1.35);
+    width: 26px
+}
+
+.train-switch.on {
+    background-color: #00c777;
+    border-color: #00c777
+}
+
+.train-switch.on::before {
+    -webkit-transform: scale(0);
+    transform: scale(0)
+}
+
+.train-switch.on::after {
+    -webkit-transform: translateX(20px);
+    transform: translateX(20px)
+}
+
+.btn-small {
+    background: #00c777;
+    border-radius: 30rpx;
+    color: #fff;
+    font-size: 28rpx;
+    font-weight: 700;
+    height: 60rpx;
+    line-height: 60rpx;
+    text-align: center;
+    width: 120rpx
+}
+
+.icon-1th {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/common/icon-1th.png?v=201812121516") no-repeat;
+    background-size: 320px;
+    display: inline-block
+}
+
+.icon-1th.icon-arrow-down,.icon-1th.icon-arrow-rigth,.icon-1th.icon-arrow-up {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/common/arrow-right.png") 50%;
+    background-size: 24rpx 24rpx;
+    height: 20rpx;
+    width: 12rpx
+}
+
+.icon-1th.icon-arrow-up {
+    transform: rotate(-90deg);
+    width: 20rpx
+}
+
+.icon-1th.icon-arrow-down {
+    transform: rotate(90deg);
+    width: 20rpx
+}
+
+.icon-1th.icon-change {
+    background-position: -9px -15px;
+    height: 20px;
+    width: 14px
+}
+
+.icon-1th.icon-clock {
+    background-position: -37px -18px;
+    height: 14px;
+    width: 14px
+}
+
+.icon-1th.icon-filter {
+    background-position: -62px -18px;
+    height: 14px;
+    width: 14px
+}
+
+.icon-1th.icon-orders {
+    background-position: -6px -43px;
+    height: 20px;
+    width: 19px
+}
+
+.icon-1th.icon-grab-cyc {
+    background-position: -36.5px -45px;
+    height: 15px;
+    width: 15px
+}
+
+.icon-1th.icon-explain {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/common/icon/icon-explain.png");
+    background-size: 100% 100%;
+    height: 30rpx;
+    width: 30rpx
+}
+
+.icon-1th.icon-delete {
+    background-position: -9px -87.5px;
+    height: 20px;
+    width: 18px
+}
+
+.bottombar {
+    box-sizing: border-box;
+    padding-bottom: 34px
+}
+
+.bottombar::after {
+    background: #fff;
+    bottom: 0;
+    content: "";
+    height: 34px;
+    left: 0;
+    position: fixed;
+    right: 0;
+    z-index: 20
+}
+
+.bottom-34 {
+    bottom: 34px!important
+}
+
+.no-scroll {
+    height: 100%;
+    overflow: hidden
+}
+
+wx-button::after {
+    border: none
+}
+
+.layer-mask-content {
+    padding: 16rpx 32rpx 60rpx
+}

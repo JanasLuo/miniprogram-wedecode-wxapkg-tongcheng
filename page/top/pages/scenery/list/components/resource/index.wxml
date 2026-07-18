@@ -1,0 +1,33 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopOtherInfo.wxml"></import>
+<import src="./page/top/pages/scenery/detail/components/template/resource/priceList/policyItem/templates/richHotelComment/index.wxml"></import>
+<template is="reource_skeleton" data wx:if="{{!tabData||!tabData.resultInited||tabData.loading&&!list.length}}"></template>
+<block wx:else>
+    <view class="error-container" wx:if="{{tabData.requestStatus&&!list.length}}">
+        <network-error bind:refresh="refreshTabData" inner="{{true}}" pageType="list" requestStatus="{{tabData.requestStatus}}" tip="正在努力建设中,换个城市逛逛吧...."></network-error>
+    </view>
+    <block wx:elif="{{tabData.searchResult}}">
+        <block wx:if="{{list.length}}">
+            <template is="reource_content" data="{{listType:'list',item:item,tabIndex:tabIndex,index:index,backListFlag:backListFlag,tabData:tabData,list:list,locationInfo:locationInfo}}" wx:for="{{list}}" wx:key="resourceId"></template>
+        </block>
+        <filter-clear selectFilterItems="{{tabData.selectFilterItems}}" tabIndex="{{tabIndex}}" total="{{tabData.searchResult.total}}" wx:if="{{tabData.searchResult.fewResults&&tabData.selectFilterItems.length}}"></filter-clear>
+        <view class="list-recommend" wx:if="{{tabData.searchResult.recommendResources&&tabData.searchResult.recommendResources.length}}">
+            <view class="recommend-title-container">
+                <mpImage myClass="recommend-img flex-none" src="https://file.40017.cn/img140017cnproduct/mpwl/list/recommend@2x.png?v=2"></mpImage>
+                <view class="recommend-title" wx:if="{{!list.length}}">未找到{{keyword?'「'+keyword+'」':''}}相关内容，为您推荐以下内容</view>
+                <view class="recommend-title" wx:else>为您推荐相关内容</view>
+            </view>
+            <template is="reource_content" data="{{listType:'recommend',item:item,tabIndex:tabIndex,index:index,backListFlag:backListFlag,tabData:tabData,list:tabData.searchResult.recommendResources,locationInfo:locationInfo}}" wx:for="{{tabData.searchResult.recommendResources}}" wx:key="resourceId"></template>
+        </view>
+    </block>
+    <view class="list-finished flex-center" wx:if="{{tabData.requestStatus===0||list.length}}">
+        <block wx:if="{{tabData.pageFinished}}">
+            <view class="list-finished-line flex-1"></view>
+            <view class="list-finished-text">没有更多内容啦{{tabData.selectFilterItems.length?'，换个搜索条件试试':''}}～</view>
+            <view class="list-finished-line flex-1"></view>
+        </block>
+        <view class="list-loading flex-center" wx:elif="{{list.length}}">
+            <mpImage myClass="list-loading-icon" src="https://file.40017.cn/img140017cnproduct/mpwl/list/loading.gif"></mpImage>
+            <view>加载中...</view>
+        </view>
+    </view>
+</block>

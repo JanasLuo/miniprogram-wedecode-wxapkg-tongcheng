@@ -1,0 +1,37 @@
+<view class="nav-wrap {{fixed&&'fixed-wrap'}} {{fixedAni}}" style="top: {{fixedTop}}px; background: #eff2f8 url({{navTheme.bgImg}}) no-repeat center center/100% auto">
+    <view style="height: {{statusBarHeight+5}}px"></view>
+    <view class="nav-list flex-vc" style="padding-right: {{navPaddingRight+6}}px">
+        <view class="flex-vc nav-wrap__left thin-border-all">
+            <block wx:if="{{!isTabbarPage}}">
+                <image catchtap="goBack" class="left-icon" mode="widthFix" src="https://pic5.40017.cn/i/ori/1HTdngUDugw.png"></image>
+                <view class="space-line"></view>
+            </block>
+            <image catchtap="handlePop" class="msg-icon" mode="widthFix" src="https://pic5.40017.cn/i/ori/1HTdraRprBm.png"></image>
+            <view catchtap="handlePop" class="msg-dot" wx:if="{{unRead>0}}"></view>
+        </view>
+        <view class="nav-tab-fixed">
+            <view bindtap="jump" class="nav-tab-item flex0" data-id="{{item.id}}" data-index="{{index}}" id="nav-tab-item-{{index}}" wx:for="{{navList}}" wx:key="id">
+                <view class="active-block" wx:if="{{item.actived}}">
+                    <view class="active-width"></view>
+                </view>
+                <view class="active-line" style="background: url({{navTheme.activeIcon}}) no-repeat center center/100% auto" wx:if="{{item.actived}}"></view>
+                <view class="tab-name {{item.actived?'active':''}}" style="color: {{item.actived?navTheme.activeColor:''}}">
+                    <text>{{item.title}}</text>
+                    <image class="agent-mark" mode="aspectFit" src="{{item.icon}}" wx:if="{{item.id==='aiHome'}}"></image>
+                </view>
+                <view class="label" style="background-color: {{item.label.rgb}}" wx:if="{{item.label&&item.id!=='aiHome'}}">{{item.label.brief}}</view>
+            </view>
+        </view>
+    </view>
+</view>
+<view hidden="{{!fixed}}" style="height: {{statusBarHeight+titleHeight}}px"></view>
+<view class="popover" hidden="{{!isShowPop}}" style="top: {{statusBarHeight+10}}px">
+    <view catchtap="popSelect" class="pop-item flex-vc t14 fw6 c333333 relative" data-index="{{index}}" wx:for="{{popList}}" wx:key="id">
+        <view class="pop-image-box">
+            <image class="pop-img" src="{{item.icon}}" wx:if="{{item.icon}}"></image>
+            <view class="msg-num" wx:if="{{item.id==='message'&&unRead>0}}">{{unRead}}</view>
+        </view>
+        <view>{{item.name}}</view>
+    </view>
+</view>
+<view class="mask" hidden="{{!isShowPop}}"></view>

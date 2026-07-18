@@ -1,0 +1,34 @@
+<view class="headDiscount" wx:if="{{crossInterestInfo}}">
+    <view bind:tap="openInterestPop" class="headDiscountBox">
+        <mpImage myClass="leftImg" src="https://file.40017.cn/img140017cnproduct/mpwl/list/cross_right_title.png"></mpImage>
+        <view class="cardsList">
+            <city-card-in-banner amount="{{crossInterestInfo.cityCard.totalAmount}}" type="{{crossInterestInfo.cityCard.activityType}}" wx:if="{{crossInterestInfo.cityCard&&crossInterestInfo.cityCard.ifActivity===1}}"></city-card-in-banner>
+            <view class="blackWhale" wx:if="{{crossInterestInfo.hasBlackWhale95Discount===1}}">
+                <view class="blackWhaleText">
+                    <text class="font-tc-currency-bold numText">95</text>
+                    <text class="strText">折</text>
+                </view>
+                <mpImage myClass="blackWhaleImg" src="https://file.40017.cn/img140017cnproduct/mpwl/changyou/heijing.png"></mpImage>
+            </view>
+            <view class="redPacket" wx:for="{{crossInterestInfo.headCrossDiscount}}" wx:for-index="idx" wx:key="idx">
+                <view class="left_border"></view>
+                <view class="container">
+                    <block wx:if="{{item.batchNo}}">
+                        <view class="price" wx:if="{{item.amount}}">
+                            <text class="yang">¥</text>
+                            <text>{{item.amount}}</text>
+                        </view>
+                        <mpImage myClass="partingLine" src="https://file.40017.cn/img140017cnproduct/mpwl/list/cross_coupon_text_line.png"></mpImage>
+                    </block>
+                    <view class="redPacketName">{{item.title}}</view>
+                </view>
+                <view class="right_border"></view>
+            </view>
+        </view>
+        <view class="viewBtn flex-center-end">
+            <text class="look">查看</text>
+            <mpImage myClass="rightArrow" src="https://file.40017.cn/img140017cnproduct/mpwl/list/cross_coupon_line_arrow.png"></mpImage>
+        </view>
+    </view>
+</view>
+<red-packet-pop bind:closeRedPacketPop="closeRedPacketPop" bind:crossInterestJump="crossInterestJump" crossInterestInfo="{{crossInterestInfo}}" id="redPacketPopComponent" safeAreaBottom="{{safeAreaBottom}}" show="{{showRedPacketPop}}"></red-packet-pop>

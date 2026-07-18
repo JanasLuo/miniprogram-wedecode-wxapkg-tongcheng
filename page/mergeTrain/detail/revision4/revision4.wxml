@@ -1,0 +1,282 @@
+<import src="./page/mergeTrain/detail/components/skuDescV3/skuDescV3.wxml"></import>
+<import src="./page/mergeTrain/detail/components/travelRecommend/bdpOtherPlan/bdpOtherPlan.wxml"></import>
+<import src="./otherTemp.wxml"></import>
+<import src="./page/mergeTrain/detail/components/travelRecommend/bdpPlans/bdpPlans.wxml"></import>
+<template name="revision4">
+    <view class="new-nt-box {{!isWork&&!nightListToDetail&&'night'}}" wx:if="{{tdInfo&&tdInfo.trainAvs.length>0}}">
+        <view class="new-nt">
+            <duomaiTop duomaiItem="{{duomaiItem}}" isDuomaiSearch="{{isDuomaiSearch}}" loveCare="{{loveCare}}" paramsCrossDay="{{paramsCrossDay}}" trainData="{{trainData}}" wx:if="{{isDuomaiSearch}}"></duomaiTop>
+            <view class="flex" wx:else>
+                <view class="new-left">
+                    <view class="time-tag {{tdInfo.depTimeTag=='当地时间'?'localtime':''}}" wx:if="{{tdInfo.depTimeTag}}">{{tdInfo.depTimeTag}}</view>
+                    <view class="new-train-time">{{trainData.fromTime}}</view>
+                    <view class="new-train-name">{{trainData.fromName}}站<text class="item-start-mark" wx:if="{{tdInfo.startMark}}">始</text>
+                    </view>
+                </view>
+                <view class="new-center">
+                    <view class="new-left-margin">{{tdInfo._usedTime}}</view>
+                    <view catch:tap="openStopOver" class="new-stop-v3"></view>
+                    <view catch:tap="jumpTrainUtils" class="new-fuxing new-left-margin" wx:if="{{isFitTrainType}}">
+                        <view>{{trainData.trainNo}}</view>
+                        <view wx:if="{{tdInfo._isFuXin}}">复兴号</view>
+                        <view wx:elif="{{tdInfo._isIntellect}}">智能动车组</view>
+                        <view class="new-right-arrow"></view>
+                    </view>
+                    <view class="new-fuxing new-left-margin" wx:else>
+                        <view>{{trainData.trainNo}}</view>
+                        <block wx:if="{{tdInfo._isFuXin}}">
+                            <view catch:tap="jumpToTrainDetailH5" data-type="复兴号">复兴号</view>
+                            <view class="new-right-arrow"></view>
+                        </block>
+                        <view wx:elif="{{tdInfo._isIntellect}}">智能动车组</view>
+                    </view>
+                </view>
+                <view class="new-right">
+                    <view class="time-tag {{tdInfo.arrTimeTag=='当地时间'?'localtime':''}}" wx:if="{{tdInfo.arrTimeTag}}">{{tdInfo.arrTimeTag}}</view>
+                    <view class="new-train-time">{{trainData.toTime}}<view class="hx-crossDay" wx:if="{{tdInfo.arrivalDays>0}}">
+                            <text class="new-day">+{{tdInfo.arrivalDays}}</text>
+                            <text wx:if="{{!loveCare}}">天</text>
+                        </view>
+                    </view>
+                    <view class="new-train-name">
+                        <text class="item-start-mark" wx:if="{{tdInfo.endMark}}">终</text>{{trainData.toName}}站</view>
+                </view>
+            </view>
+            <view class="flex-box v-flex-center new-nt-feature-box" wx:if="{{isShowMyFavoritesTrain||isShowSalesReminder}}">
+                <view class="flex-box v-flex-center new-nt-feature">
+                    <view>{{tdInfo.feature.checkInByIdCard==1?(crossCountryType==1?'刷证件':'刷身份证')+'进出站':'需车站取票乘车'}}</view>
+                    <view class="new-nt-split"></view>
+                    <block wx:if="{{tdInfo.feature.payByPoint=='Y'}}">
+                        <view catch:tap="bottomLink" class="new-flex" data-type="jf">
+                            <view>12306积分兑换</view>
+                            <view class="new-nt-xz-1th"></view>
+                        </view>
+                        <view class="new-nt-split"></view>
+                    </block>
+                    <view catch:tap="bottomLink" class="new-flex" data-type="pq">
+                        <view>购票须知</view>
+                        <view class="new-nt-xz-1th"></view>
+                    </view>
+                </view>
+                <view catch:tap="handleCollect" class="shop-cart-base {{isCollect?'followed':''}}" wx:if="{{showShopCart}}"></view>
+                <view catch:tap="handleCollect" class="flex-box v-flex-center follow-base followed" wx:elif="{{isCollect}}">我的关注<view class="icon"></view>
+                </view>
+                <view catch:tap="handleCollect" class="flex-box v-flex-center follow-base {{isShowSalesReminder?'sales-reminder':'follow'}}" wx:else>{{isShowSalesReminder?'开售提醒':'关注'}}<view class="icon"></view>
+                </view>
+            </view>
+            <view class="flex-box v-flex-center new-nt-feature" wx:else>
+                <block wx:if="{{tdInfo.feature.payByPoint=='Y'}}">
+                    <view catch:tap="bottomLink" class="new-flex" data-type="jf">
+                        <view class="new-nt-gou"></view>
+                        <view>支持12306积分兑换</view>
+                        <view class="new-nt-xz-1th"></view>
+                    </view>
+                    <view class="new-nt-split"></view>
+                </block>
+                <view>{{tdInfo.feature.checkInByIdCard==1?(crossCountryType==1?'刷证件':'刷身份证')+'进出站':'需车站取票乘车'}}</view>
+                <view class="new-nt-split"></view>
+                <view catch:tap="bottomLink" class="new-flex" data-type="pq">
+                    <view>购票须知</view>
+                    <view class="new-nt-xz-1th"></view>
+                </view>
+            </view>
+        </view>
+        <view class="more-jt-tips-box" wx:if="{{isDuomaiSearch&&!loveCare}}">
+            <view class="flex-box v-flex-center">
+                <view class="more-jt-left">
+                    <view class="more-jt-tips" wx:if="{{duomaiItem.Type==4}}">您将购买{{duomaiItem.TrainNo}}<text>{{duomaiItem.From}}站-{{duomaiItem.To}}站</text>的车票，上车须找列车员补票{{duomaiItem.diffSequence}}站，请遵守铁路政策！<sapn catch:tap="showBuyLessPop" class="buy-less-tips">更多></sapn>
+                    </view>
+                    <view class="more-jt-tips" wx:elif="{{duomaiItem.flag==5}}">
+                        <view class="more-tag"></view>推荐多买{{duomaiItem.diffSequence}}站，仍在<text>{{duomaiItem.From}}</text>上车，<text>{{duomaiItem.MiddleStation}}</text>下车</view>
+                    <view class="more-jt-tips" wx:else>
+                        <view class="more-tag"></view>推荐多买{{duomaiItem.diffSequence}}站，仍在<text>{{duomaiItem.MiddleStation}}站</text>{{duomaiItem.flag==3?'上车':'下车'}}</view>
+                </view>
+                <view class="more-jt-right flex-box v-flex-center">
+                    <view catch:tap="openStopOver" class="more-jt">经停站</view>
+                </view>
+            </view>
+        </view>
+        <block wx:if="{{!isDisPlay&&!loveCare}}">
+            <view class="new-hotel-ugc-box" hidden="{{!trainHotelAd.show&&!trainX.bannerShow}}" wx:if="{{!isDuomaiSearch}}">
+                <fc-ad-swiper bind:showAdDetail="showAdDetail" bind:trainXBannerPopClose="trainXBannerPopClose" bind:trainXbannerClick="trainXbannerClick" bind:trainXbannerPop="trainXbannerPop" bind:trainXbannerShow="trainXbannerShow" bind:willShow="willShow" date="{{tdInfo.depDate}}" fromCity="{{tdInfo.depStationName}}" pageFrom="traindetail" toCity="{{tdInfo.arrStationName}}" traceInfo="{{traceInfo}}" trainHotelAd="{{trainHotelAd}}" trainX="{{trainX}}"></fc-ad-swiper>
+            </view>
+        </block>
+        <preGrabDuomai bind:switchOpen="switchPreGrabDuomai" preDuoMaiData="{{preDuoMaiData}}"></preGrabDuomai>
+    </view>
+    <view class="body-box {{(sellOutData||isStopSale||isPreRob||stuTipConfig.mainTitle||countdown||nightListToDetail)&&'new-rev-banner'}} {{!(showSeatsConfig&&showShelfConfig)?'no-show':''}}">
+        <view class="banner-backimg-box">
+            <view class="rev-seats-top-title rev-stop-sale-bg" wx:if="{{isStopSale}}">
+                <view class="rev-pre-rob-title new-rev-style">该车次因线路调整，已暂停售票</view>
+                <view class="rev-pre-rob-desc">建议选择其它车次</view>
+            </view>
+            <view class="rev-seats-top-title {{hasPrebookSeat&&preRobDate&&wxstudentV2?'pre-stu-bg-v2':'new-pre-rob-bg-1'}}" wx:elif="{{isPreRob}}">
+                <block wx:if="{{hasPrebookSeat&&preRobDate}}">
+                    <view bindtap="gotoPreStuNotice" class="rev-pre-rob-cash" wx:if="{{wxstudentV2}}">
+                        <view class="pre-cash-in-icon"></view>
+                        <view class="rev-pre-rob-cash-content">
+                            <image class="pre-stu-v2-image" mode="widthFix" src="https://file.40017.cn/huochepiao/tinyAuto/3wouq8hpn.tiny01.png"></image>
+                            <view class="rev-pre-rob-desc" wx:if="{{preRobText}}">{{preRobText}}</view>
+                        </view>
+                        <view class="pre-cash-in-arrow"></view>
+                    </view>
+                    <block wx:else>
+                        <view class="rev-pre-rob-title new-rev-style">{{isStu?'学生可':'部分座席'}}<text class="pre-rob-light">提前1天放票</text>，预计{{preRobDate}}获取结果</view>
+                        <view class="rev-pre-rob-desc" wx:if="{{preRobText}}">{{preRobText}}</view>
+                    </block>
+                </block>
+                <block wx:elif="{{preGrabCountdown||preRateLv}}">
+                    <view class="rev-pre-rob-title new-rev-style">{{preRobText}}，{{grabFitRule?'出行':'抢票'}}<text class="{{fns.rateClass(preRateLv)}}">成功率{{preRateLv||'较高'}}</text>
+                    </view>
+                    <view class="rev-pre-rob-desc" wx:if="{{preGrabCountdown}}">开售倒计时<text class="pre-rob-light">{{preGrabCountdown}}</text>
+                    </view>
+                    <view class="rev-pre-rob-desc" wx:else>{{hasPrebookSeat?revPreGrabTextCfg.topContent:'开售自动抢，享候补保障+余票监控'}}</view>
+                </block>
+                <block wx:else>
+                    <view class="rev-pre-rob-title new-rev-style">{{revPreGrabTextCfg.topTitle||preRobText}}</view>
+                    <view class="rev-pre-rob-desc">{{revPreGrabTextCfg.topContent||'提前预约，出票快人一步'}}</view>
+                </block>
+            </view>
+            <view class="rev-seats-top-title night-top-bg" wx:elif="{{nightListToDetail}}">
+                <view class="rev-pre-rob-title new-rev-style">夜间购票提示</view>
+                <view class="rev-pre-rob-desc night-subtitle">{{nightObj.tip}}</view>
+            </view>
+            <view class="near-ticket" wx:elif="{{countdown}}">
+                <view class="near-ticket-tip">{{nearStartTip}}</view>
+                <view class="near-ticket-countdown">距购票截止时间<span>{{countdown}}</span>
+                </view>
+            </view>
+            <view catchtap="goToSutNotice" class="new-st-tips v-flex-center" wx:elif="{{stuTipConfig.mainTitle}}">
+                <view class="new-st-icon" wx:if="{{!stuTipConfig.isNew}}"></view>
+                <view class="new-sttt-icon v-flex-center" wx:else>
+                    <image class="new-stu-head-icon" src="{{stuTipConfig.icon1}}"></image>
+                    <image class="new-stu-title-icon" src="{{stuTipConfig.icon2}}"></image>
+                    <view class="new-stu-title-split"></view>
+                </view>
+                <view class="sttt-tips {{stuTipConfig.isNew?'new-sttt-tips':''}}">
+                    <view class="new-tips-main" wx:if="{{!stuTipConfig.isNew}}">{{stuTipConfig.mainTitle}}</view>
+                    <view class="tips-sub">{{stuTipConfig.subTitle}}</view>
+                </view>
+                <view class="new-stu-tip-detail" wx:if="{{stuTipConfig.isNew==1}}">详情</view>
+                <view class="{{stuTipConfig.isNew?'new-icon-arrow-rigth':''}} icon-1th icon-arrow-rigth"></view>
+            </view>
+            <sellOutTip sellOutData="{{sellOutData}}" wx:elif="{{sellOutData}}"></sellOutTip>
+        </view>
+        <view class="scroll-part" wx:if="{{tdInfo&&tdInfo.trainAvs.length>0}}">
+            <view class="left-box">
+                <view bindtap="revChooseSeat" class="item-seat-box" data-index="{{item._index}}" data-num="{{item.num}}" data-revindex="{{index}}" wx:for="{{revSeats}}" wx:key="index">
+                    <template is="hxTagTmp" data="{{seat:item,...{checked:revCurrSeatIdx==index},hxPlanTabData:hxPlanTabData,hxCombinationPlans:hxCombinationPlans,tdInfo:tdInfo,index:index,yxConfig:yxConfig,ticketScene:ticketScene}}" wx:if="{{item._type=='sameTrain'||item._type=='hxPlanTab'}}"></template>
+                    <view class="item-seat-info {{revCurrSeatIdx==index?'checked':''}} {{!item.num&&(isFitTime||noGrab)?'disabled':''}}" wx:else>
+                        <view class="item-seat-name">
+                            <view>{{item.cn}}</view>
+                            <view class="item-seat-tag" wx:if="{{isStu&&item._isStu}}">学</view>
+                            <view class="item-seat-tag" wx:elif="{{tdInfo._isQuiet&&item.cn=='二等座'}}">静</view>
+                        </view>
+                        <view class="item-seat-price">
+                            <text wx:if="{{item.price<=0}}">--</text>
+                            <block wx:else>
+                                <text wx:if="{{isStu&&newStudentPrice=='A'&&item.price_stu!=item.price&&item.price_stu>0}}">约¥{{item.price_stu}}</text>
+                                <text wx:else>¥{{item.price}}</text>
+                            </block>
+                        </view>
+                        <view class="item-seat-sub">
+                            <text wx:if="{{countEnd}}">停售</text>
+                            <text class="item-seat-grab" wx:elif="{{isPreRob&&!noGrab}}">{{item.showPreBookType&&preRobDate?'提前兑现':'预约'}}</text>
+                            <block wx:else>
+                                <text class="item-seat-normal" wx:if="{{item.num}}">{{item._number}}</text>
+                                <text class="item-seat-grab" wx:else>{{noGrab?'无':'抢'}}</text>
+                            </block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="right-box {{resetScroll?'reset-scroll':''}}" wx:if="{{revCurrSeat}}">
+                <view class="render-box">
+                    <view class="shrink0">
+                        <template is="hxPlanTmp" data="{{seat:revCurrSeat,hxPlanTabData:hxPlanTabData,hxCombinationPlans:hxCombinationPlans,tdInfo:tdInfo,urlOptions:urlOptions,yxConfig:yxConfig,ticketScene:ticketScene}}" wx:if="{{revCurrSeat._type==='sameTrain'||revCurrSeat._type=='hxPlanTab'}}"></template>
+                        <view class="new-rev-choose-tip-box" wx:elif="{{sellSolutionConfig}}">
+                            <block wx:for="{{sellSolutionConfig[revCurrSeat.cn]}}" wx:for-item="o" wx:key="index">
+                                <sameTrainList bind:duomaiSearch="duomaiSearch" ckSeatInfo="{{revCurrSeat}}" position="tdModel" revision4="{{true}}" tdInfo="{{tdInfo}}" urlOptions="{{urlOptions}}" yxConfig="{{yxConfig}}" wx:if="{{revCurrSeat._type=='rob'&&index==0&&!isHkStation&&!loveCare&&!isDuomaiSearch}}"></sameTrainList>
+                                <view class="new-goods-box {{index==0?'no-top':''}} {{o.channelHighlightA1=='Channel_Highlight_A1'&&!( o.isXGSell&&xgSellData[revCurrSeat.cn] )?'new-goods-box-shadow':''}} {{o.channelColors?'box-theme':''}}" wx:if="{{o.shelfType=='2'&&(o.identificationCode!='trainXChannel'||o.identificationCode=='trainXChannel'&&!countEnd)}}">
+                                    <template is="goodsBoxView" data="{{o:o,revCurrSeat:revCurrSeat,yxConfig:yxConfig,xgSellData:xgSellData,countEnd:countEnd,nightObj:nightObj,isWork:isWork,nightListToDetail:nightListToDetail,b15DiscountMaxAb:b15DiscountMaxAb}}" wx:if="{{!countEnd&&(revCurrSeat._type=='rob'||revCurrSeat._type=='preRob'?qp_b15DiscountMax:b15DiscountMax)}}"></template>
+                                    <block wx:else>
+                                        <view class="new-goods-head" wx:if="{{o.recommendTag}}">
+                                            <image mode="heightFix" src="{{o.recommendTag}}"></image>
+                                            <view bind:tap="trainXbannerClick" class="cash-back-explain" wx:if="{{!o.attach12306&&o.identificationCode=='trainXChannel'}}">
+                                                <view class="icon-1th icon-explain"></view>
+                                            </view>
+                                        </view>
+                                        <view class="new-goods-box-view {{o.recommendTag?'main-goods':''}}" style="{{fns.themeBg(o.channelColors)}}">
+                                            <view class="new-goods-box-left">
+                                                <view class="new-goods-price">
+                                                    <text>¥</text>{{o.goodsTicketPrice}}</view>
+                                                <view bind:tap="showMarketingPop" class="discount-tags action" data-opt="{{o}}" data-seat="{{revCurrSeat}}" wx:if="{{o.marketingDetails&&o.marketingDetails.tags.length}}">
+                                                    <rich-text class="discount-tag" nodes="{{fns.discountAmountToHtml(item,'¥')}}" wx:for="{{o.marketingDetails.tags}}" wx:key="index"></rich-text>
+                                                </view>
+                                                <view class="new-goods-discount" wx:elif="{{o.identificationCode=='trainXChannel'&&o.saveMoneyAmount>0}}">
+                                                    <text class="discount-text">返现</text>
+                                                    <text class="discount-amount">¥{{o.saveMoneyAmount}}</text>
+                                                </view>
+                                                <view class="new-goods-discount" wx:elif="{{o.discountAmount}}">
+                                                    <text class="discount-text">{{o.removeSeatPriceReduce?'可立减':'已优惠'}}</text>
+                                                    <text class="discount-amount">¥{{o.discountAmount}}</text>
+                                                </view>
+                                                <view class="new-goods-point" style="{{yxConfig.color?'color:'+yxConfig.color+';':''}}" wx:if="{{o.salePrice&&!o.addPriceItemSwitch}}">{{fns.goodsPointTxt(o,yxConfig)}}<view catch:tap="getMoreGoods" class="new-goods-change" data-item="{{o}}" wx:if="{{o.identificationCode=='youxiangExchange'}}"></view>
+                                                </view>
+                                            </view>
+                                            <view bind:tap="showV3Explain" class="new-goods-box-center new-goods-sell {{!o.salePrice||!o.saleReduce?'new-goods-sell-center':''}}" data-index="{{revCurrSeat._index}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}">
+                                                <view>
+                                                    <view class="new-goods-li {{o.productTag3&&o.productTag3.icon?'new-goods-rich':''}}" wx:if="{{o.addPriceItemSwitch}}">
+                                                        <image class="sell-img" src="{{o.productTag3.icon}}" wx:if="{{o.productTag3&&o.productTag3.icon}}"></image>
+                                                        <view class="{{o.productTag3&&o.productTag3.bold==='bold'?'new-goods-li-bold':''}}">{{o.mainTitle}}{{o.salePrice>0?'+¥'+o.salePrice:''}}</view>
+                                                        <view catch:tap="getMoreGoods" class="new-goods-change" data-item="{{o}}" wx:if="{{o.identificationCode=='youxiangExchange'}}"></view>
+                                                    </view>
+                                                    <view class="new-goods-li {{sp.i?'new-goods-rich':''}}" wx:if="{{sIdx<=3}}" wx:for="{{o.sellingPoints}}" wx:for-index="sIdx" wx:for-item="sp" wx:key="sIdx">
+                                                        <image class="sell-img" src="{{sp.i}}" wx:if="{{sp.i}}"></image>
+                                                        <view class="{{fns.goodsPointTxtIsBold(o,sp)?'new-goods-li-bold':''}}">{{sp.t}}</view>
+                                                        <view class="new-goods-li-sub" wx:if="{{o.packageBeneNum&&(sIdx==o.sellingPoints.length-1||sIdx==3)}}">
+                                                            <view class="new-goods-li-line"></view>
+                                                            <view class="new-goods-li-num">共{{o.packageBeneNum}}项</view>
+                                                            <view class="new-goods-li-arrow"></view>
+                                                        </view>
+                                                    </view>
+                                                </view>
+                                            </view>
+                                            <view class="new-goods-box-right">
+                                                <view bindtap="seatBtnTap" class="new-goods-btn new-goods-btn-grab {{revCurrSeat._type=='preRob'?'pre-grab-btn':''}}" data-index="{{revCurrSeat._index}}" data-sku="{{o}}" wx:if="{{revCurrSeat._type=='rob'||revCurrSeat._type=='preRob'}}">{{revCurrSeat._btnTextV3}}</view>
+                                                <view bindtap="optBtnTap" class="new-goods-btn {{fns.disabledBtn(o,countEnd,nightObj,isWork,nightListToDetail)}}" data-opt="{{o}}" data-seat="{{revCurrSeat}}" wx:elif="{{countEnd||!o.isXGSell}}">{{countEnd?'停售':o.buttonText}}</view>
+                                                <block wx:else>
+                                                    <view bindtap="optBtnTap" class="new-goods-btn {{o.xgBtnClass}} {{fns.disabledBtn(o,countEnd,nightObj,isWork,nightListToDetail)}}" data-addsku="channel" data-opt="{{o}}" data-seat="{{revCurrSeat}}" hidden="{{xgSellData[revCurrSeat.cn].showXGSell}}">{{o.xgBtnTxt}}</view>
+                                                    <view bindtap="optBtnTap" class="xg-shouqi" data-addsku="channel" data-opt="{{o}}" data-seat="{{revCurrSeat}}" hidden="{{!xgSellData[revCurrSeat.cn].showXGSell}}">收起<view class="xg-shouqi-arrow"></view>
+                                                    </view>
+                                                </block>
+                                            </view>
+                                        </view>
+                                    </block>
+                                    <view wx:if="{{o.isXGSell&&xgSellData[revCurrSeat.cn]}}">
+                                        <template is="xgSell" data="{{...xgSellData[revCurrSeat.cn],revCurrSeat:revCurrSeat,o:o,countEnd:countEnd}}"></template>
+                                    </view>
+                                    <view class="tips-box flex v-flex-center" wx:if="{{o.stickText}}">
+                                        <image class="tips-titile" mode="heightFix" src="{{o.tagPic}}" wx:if="{{o.tagPic}}"></image>
+                                        <view class="tips-content" wx:if="{{o.stickText}}">{{o.stickText}}</view>
+                                    </view>
+                                </view>
+                            </block>
+                            <marketingPop id="marketingDetailsPop" wx:if="{{!countEnd&&(!(revCurrSeat._type=='rob'||revCurrSeat._type=='preRob')||qp_b15DiscountMax)}}"></marketingPop>
+                        </view>
+                        <view hidden="{{isDuomaiSearch||!(showSeatsConfig&&showShelfConfig)||!isWork&&!nightListToDetail}}">
+                            <travelRecommend bindduomaiSearch="duomaiSearch" bindjumpToBd="jumpToBd" bindtravelPlanCb="handleTravelPlan" fromMiniSource="3" id="travelRecommendNew" isStu="{{isStu}}" loveCare="{{loveCare}}" planInfo="{{hxCombinationPlans}}" queryDate="{{queryDateF}}" revCurrSeat="{{revCurrSeat}}" revision4="{{true}}" showSeatsConfig="{{showSeatsConfig}}" tdInfo="{{tdInfo}}" train="{{train}}" wx:if="{{!( revCurrSeat._type==='hxPlanTab'&&(revCurrSeat.category==='FREE_RIDE'||revCurrSeat.category==='BUS'||revCurrSeat.category==='FLIGHT') )}}"></travelRecommend>
+                        </view>
+                    </view>
+                    <view class="flex1"></view>
+                    <view class="foot-logo"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="new-loading rev-loading flex v-flex-center" hidden="{{showSeatsConfig&&showShelfConfig||noResult}}">
+        <image src="https://file.40017.cn/trainwechat/icon/loading.gif"></image>
+        <view>努力加载中…</view>
+    </view>
+</template>
+
+<wxs module="fns" src="../page/mergeTrain/detail/revision/fns.wxs"/>

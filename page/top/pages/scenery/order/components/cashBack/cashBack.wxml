@@ -1,0 +1,27 @@
+<popupBase bind:close="onClose" visible="{{showCashBackPop}}">
+    <view style="display: flex; justify-content: space-between; align-items: center; height: 108rpx; border-bottom: 2rpx solid #e4e4e4; padding-left: 40rpx; padding-right: 40rpx">
+        <view style="font-size: 36rpx; font-weight: 600; color: #111">{{cashBackData.title}}</view>
+        <view bind:tap="onClose">
+            <image src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png" style="width: 40rpx; height: 40rpx"></image>
+        </view>
+    </view>
+    <scroll-view enhanced scrollY showScrollbar="{{false}}" style="height: 80vh">
+        <view style="margin-top: 30rpx; margin-bottom: 33rpx; padding: 0 38rpx; box-sizing: border-box">
+            <view style="font-size: 32rpx; color: #111; font-weight: 600; margin-bottom: 17rpx; line-height: 45rpx">活动步骤</view>
+            <view style="display: flex" wx:for="{{cashBackData.step}}" wx:key="index">
+                <view style="position: relative; margin-right: 8rpx; flex-shrink: 0">
+                    <view style="text-align: center; width: 34rpx; height: 34rpx; line-height: 34rpx; background: #FF4800; border-radius: 50%; font-size: 20rpx; color: white; margin-top: 4rpx; font-family: 'PingFang SC Bold'">{{index+1}}</view>
+                    <view style="position: absolute; left: 50%; width: 1rpx; height: 100%; background: #FFE4DA" wx:if="{{index!==cashBackData.step.length-1}}"></view>
+                </view>
+                <view style="{{index!==cashBackData.step.length-1?'padding-bottom: 43rpx':''}}">
+                    <rich-text nodes="{{item.title}}" style="color: #111; font-size: 30rpx; margin-bottom: 16rpx"></rich-text>
+                    <rich-text nodes="{{item.description}}" style="color: #727272; font-size: 24rpx"></rich-text>
+                </view>
+            </view>
+        </view>
+        <view style="padding: 0 38rpx 170rpx; box-sizing: border-box">
+            <view style="font-size: 32rpx; color: #111; font-weight: 600; margin-bottom: 17rpx; line-height: 45rpx">活动规则</view>
+            <rich-text nodes="{{cashBackData.rules}}" style="color: #666; font-size: 28rpx" wx:if="{{cashBackData.rules}}"></rich-text>
+        </view>
+    </scroll-view>
+</popupBase>

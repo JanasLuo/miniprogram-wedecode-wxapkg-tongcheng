@@ -1,0 +1,272 @@
+.scene-info {
+    margin-bottom: 20rpx;
+    min-height: 56rpx;
+    padding-right: 30rpx
+}
+
+.bg-gray {
+    background: linear-gradient(90deg,#fff,#f7f8fb 36%,#fff 89%)
+}
+
+.bg-gray,.bg-red {
+    padding-left: 30rpx
+}
+
+.bg-red {
+    background: linear-gradient(270deg,hsla(10,85%,95%,0),hsla(10,85%,95%,.284) 32%,hsla(10,85%,95%,.451) 88%,hsla(10,85%,95%,0))
+}
+
+.icon-schedule {
+    flex: none;
+    height: 27rpx;
+    margin-right: 12rpx;
+    width: 28rpx
+}
+
+.scene-info-title {
+    color: #111;
+    font-size: 32rpx;
+    padding-left: 30rpx
+}
+
+.scene-info-txt {
+    color: #111;
+    font-size: 30rpx
+}
+
+.scene-info-txt.gray {
+    background: linear-gradient(90deg,#fff,#f7f8fb 36%,#fff 89%);
+    margin-top: 20rpx;
+    padding-left: 30rpx
+}
+
+.scene-info-right {
+    align-items: center;
+    color: #00b075;
+    display: flex;
+    flex: none;
+    font-size: 26rpx;
+    margin-left: 6rpx
+}
+
+.bg-red .scene-info-txt {
+    color: #ff6b22
+}
+
+.bg-red .scene-info-right {
+    color: #ff6b22;
+    font-size: 26rpx
+}
+
+.scene-info-right wx-image {
+    height: 18rpx;
+    width: 18rpx
+}
+
+.icon-question {
+    margin-left: 8rpx
+}
+
+.icon-book-tips,.icon-question {
+    flex: none;
+    height: 26rpx;
+    width: 26rpx
+}
+
+.icon-book-tips {
+    margin-left: 6rpx;
+    margin-right: 12rpx
+}
+
+.dates-info {
+    border-left: 2rpx solid #fff;
+    border-right: 2rpx solid #fff;
+    border-top: 1rpx solid #f0f0f0;
+    padding: 30rpx 0
+}
+
+.sel-title {
+    color: #111;
+    flex: none;
+    font-size: 32rpx;
+    font-weight: 500;
+    padding-left: 30rpx
+}
+
+.dates-tips {
+    align-items: center;
+    background: #fff7f1;
+    border-radius: 4rpx;
+    display: inline-flex;
+    margin-left: 8rpx;
+    padding: 0 8rpx
+}
+
+.dates-tips wx-text,.lucky-tips {
+    color: #ff6b22;
+    font-size: 22rpx
+}
+
+.lucky-tips {
+    align-items: center;
+    background: linear-gradient(270deg,#fff 2%,hsla(10,85%,95%,.4) 98%);
+    border-radius: 36rpx;
+    display: inline-flex;
+    margin-left: 8rpx;
+    padding: 0 8rpx 0 48rpx;
+    position: relative
+}
+
+.lucky-tips wx-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.lucky-tips .icon-lucky {
+    bottom: 0;
+    height: 52rpx;
+    left: -5rpx;
+    position: absolute;
+    width: 53rpx
+}
+
+.dates-skeleton-30 {
+    background: #f7f7f7;
+    border-radius: 8rpx;
+    height: 44rpx;
+    margin-left: 30rpx;
+    width: 30%
+}
+
+.dates-skeleton {
+    align-items: center;
+    display: flex;
+    margin-top: 30rpx;
+    padding: 0 30rpx
+}
+
+.dates-skeleton wx-view {
+    background: #f7f7f7;
+    border-radius: 8rpx;
+    height: 140rpx;
+    margin-right: 10rpx;
+    width: 120rpx
+}
+
+.dates-redbg {
+    background: linear-gradient(180deg,#ffedef,#fef4f5);
+    border-left: 2rpx solid #fff;
+    border-right: 2rpx solid #fff;
+    border-top: 1rpx solid transparent
+}
+
+.precast-info {
+    display: flex;
+    padding: 0 30rpx 22rpx
+}
+
+.precast-info wx-image {
+    flex: none;
+    height: 36rpx;
+    margin-right: 16rpx;
+    width: 36rpx
+}
+
+.precast-info wx-text,.precast-info-text {
+    color: #666;
+    font-size: 24rpx
+}
+
+.precast-info-text {
+    margin-bottom: 10rpx;
+    padding: 0 30rpx
+}
+
+.recommend-info {
+    background: #f7f8fb;
+    border-radius: 20rpx;
+    height: 80rpx;
+    margin: 0 30rpx 20rpx;
+    padding: 0 24rpx
+}
+
+.recommend-info wx-image {
+    flex: none;
+    height: 36rpx;
+    margin-right: 16rpx;
+    width: 36rpx
+}
+
+.recommend-info wx-text {
+    color: #111;
+    font-size: 26rpx
+}
+
+.limit-info {
+    color: #111;
+    margin: 0 30rpx 24rpx;
+    overflow: hidden
+}
+
+.text-with-icon {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    margin-top: 8rpx;
+    position: relative
+}
+
+.text-with-icon wx-text {
+    margin-right: 18rpx
+}
+
+.text-with-icon .ellipsis {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 0
+}
+
+.text-with-icon .multi-line {
+    -webkit-line-clamp: var(--max-lines,2);
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    flex: 1;
+    overflow: hidden;
+    width: 0
+}
+
+.text-with-icon .icon {
+    bottom: 8rpx;
+    flex-shrink: 0;
+    height: 18rpx;
+    position: absolute;
+    right: 0;
+    width: 18rpx
+}
+
+.standby-info {
+    background: #f7f8fb;
+    border-radius: 16rpx;
+    color: #666;
+    font-size: 24rpx;
+    margin: -10rpx 30rpx 22rpx;
+    padding: 16rpx 20rpx
+}
+
+.standby-info .standby-txt {
+    background: #ff6b22;
+    border-radius: 4rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 30rpx;
+    margin-right: 6rpx;
+    padding: 0 8rpx;
+    position: relative;
+    top: -2rpx
+}

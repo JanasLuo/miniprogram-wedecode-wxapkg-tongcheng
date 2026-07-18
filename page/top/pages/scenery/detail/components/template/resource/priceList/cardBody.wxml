@@ -1,0 +1,43 @@
+<import src="./resourceLoading.wxml"></import>
+<template name="cardBody">
+    <view class="card-body {{productItem.styleInfo&&productItem.styleInfo.borderStyle?'promotion-border':''}}" style="padding-bottom: {{!!(collapseBtnList[resourceIndex]&&collapseBtnList[resourceIndex][productIndex]&&collapseBtnList[resourceIndex][productIndex].show)?'20rpx':'30rpx'}};border-color: {{productItem.styleInfo&&productItem.styleInfo.borderStyle||'transparent'}}" wx:if="{{productItem.product&&!!(productItem.product.resourceHotelPolicyVoList&&productItem.product.resourceHotelPolicyVoList.length)||!!(productItem.product.mpInfoList&&productItem.product.mpInfoList.length)||!!(productItem.product.crossOutResourceData&&productItem.product.crossOutResourceData.dataList&&productItem.product.crossOutResourceData.dataList.length)||!!(productItem.product.freeTicketList&&productItem.product.freeTicketList.length)}}">
+        <block wx:if="{{resourceItem.navigationBarId==='29904'&&productItem.product.resourceHotelPolicyVoList.length>0}}">
+            <eventTrack trackData="{{[ 100142,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:item,policyIndex:index} ]}}" wx:for="{{productItem.product.resourceHotelPolicyVoList}}" wx:key="index">
+                <scenery-hotel bind:showDiscountInfoPop="visibleSceneryHotelDiscountPop" detailPriceStyle="{{detailPriceStyle}}" productItem="{{productItem}}" resourceIndex="{{resourceIndex}}" resourceItem="{{resourceItem}}" sceneryHotelIndex="{{index}}" sceneryHotelInfo="{{item}}" sceneryHotelLength="{{productItem.product.resourceHotelPolicyVoList.length}}"></scenery-hotel>
+            </eventTrack>
+        </block>
+        <block wx:elif="{{productItem.product.mpInfoList&&productItem.product.mpInfoList.length}}">
+            <eventTrack trackData="{{[ 100142,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:item,policyIndex:index} ]}}" wx:for="{{productItem.product.mpInfoList}}" wx:key="index">
+                <policyItem alleTaskObj="{{alleTaskObj}}" beginDay="{{beginDay}}" benefitsAbRes="{{benefitsAbRes}}" bind:finishTaskFront="finishTaskFront" bind:initDateScenePopLoaded="initDateScenePopLoaded" bind:openBookinfo="openBookinfo" bind:openCitypassPop="openCitypassPop" bind:openSceneInfoPop="openSceneInfoPop" bind:openUnionScenePop="openUnionScenePop" bind:showBackCardLabel="setShowBackCardLabel" bind:showBenefits="showBenefits" bind:showPeopleIntroPop="showPeopleIntroPop" bind:subscribeUnpricedPolicy="subscribeUnpricedPolicyInfo" detailPriceStyle="{{detailPriceStyle}}" endDay="{{endDay}}" firstName="{{productItem.classTypeName}}" from="{{from}}" fromAgent="{{fromAgent}}" hasCollapse="{{!!(collapseBtnList[resourceIndex]&&collapseBtnList[resourceIndex][productIndex]&&collapseBtnList[resourceIndex][productIndex].show)}}" hasSideBar="{{hasSideBar}}" hotelCrossAbResult="{{hotelCrossAbResult}}" id="policyItem_{{resourceItem.anchorPointId+'_'+productIndex+'_'+index}}" newSysDate="{{newSysDate}}" openId="{{openId}}" policyIndex="{{index}}" policyInfo="{{item}}" policyLength="{{productItem.product.mpInfoList.length}}" productItem="{{productItem}}" refid="{{refid}}" renderid="policyItem_{{resourceItem.anchorPointId+'_'+productIndex+'_'+index}}" resourceIndex="{{resourceIndex}}" resourceItem="{{resourceItem}}" sceneryId="{{sceneryId}}" sceneryName="{{newSceneryInfo.sceneryName||''}}" serverTimeMS="{{serverTimeMS}}" showDateSceneData="{{showDateSceneData}}" showInitDateScenePop="{{showInitDateScenePop}}" traceToken="{{traceToken}}" unionId="{{unionId}}" unpricedSubscribeList="{{unpricedSubscribeList}}"></policyItem>
+            </eventTrack>
+        </block>
+        <block wx:elif="{{resourceItem.outNavigationBar===1&&resourceItem.navigationBarId!=='29909'&&resourceItem.navigationBarId!=='29904'&&productItem.product.crossOutResourceData&&productItem.product.crossOutResourceData.dataList.length>0}}">
+            <eventTrack trackData="{{[ 100142,{resourceItem:resourceItem,productItem:productItem,resourceIndex:resourceIndex,policyInfo:item,policyIndex:index} ]}}" wx:for="{{productItem.product.crossOutResourceData.dataList}}" wx:key="index">
+                <daytrip-card beginDay="{{beginDay}}" collapsed="{{collapseBtnList[resourceIndex]&&collapseBtnList[resourceIndex][productIndex]&&collapseBtnList[resourceIndex][productIndex].show?collapseBtnList[resourceIndex][productIndex].collapsed:true}}" dataListLength="{{productItem.product.crossOutResourceData.dataList.length}}" dayTripInfo="{{item}}" detailPriceStyle="{{detailPriceStyle}}" endDay="{{endDay}}" isSupportWebp="{{isSupportWebp}}" policyIndex="{{index}}" productItem="{{productItem}}" resourceIndex="{{resourceIndex}}" resourceItem="{{resourceItem}}"></daytrip-card>
+            </eventTrack>
+        </block>
+        <eventTrack trackData="{{[ resourceItem.navigationBarId==='29904'?101276:100153,{resourceItem:resourceItem,resourceIndex:resourceIndex,productItem:productItem,policyInfo:policyInfo} ]}}" wx:if="{{collapseBtnList[resourceIndex]&&collapseBtnList[resourceIndex][productIndex]&&collapseBtnList[resourceIndex][productIndex].show}}">
+            <view bind:tap="toggleMore" class="card-body-morebtn flex-center {{resourceItem.outNavigationBar===1&&resourceItem.navigationBarId!=='29909'&&resourceItem.navigationBarId!=='29912'?'dayTrip':''}}" data-product-index="{{productIndex}}" data-resource-index="{{resourceIndex}}" data-track="{{({resourceItem:resourceItem,productItem:productItem,policyInfo:policyInfo,btnName:collapseBtnList[resourceIndex][productIndex].collapsed?'更多':'收起'})}}" mark:trackId="{{100154}}">
+                <block wx:if="{{collapseBtnList[resourceIndex][productIndex].collapsed}}">
+                    <text wx:if="{{productItem.product.loadMoreText}}">{{productItem.product.loadMoreText}}</text>
+                    <text wx:else>查看更多</text>
+                </block>
+                <text wx:else>收起</text>
+                <image class="icon-array" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/down_arr@2x.png" style="transform:{{collapseBtnList[resourceIndex][productIndex].collapsed?'':'rotate(180deg)'}}"></image>
+            </view>
+        </eventTrack>
+        <eventTrack trackData="{{[ 100157,{ticketName:productItem.product.freeTicketDesc} ]}}" wx:if="{{productItem.product.freeTicketList&&productItem.product.freeTicketList.length}}">
+            <view bindtap="showFreeTicketIntroPop" class="free-ticket flex-center-between {{!!(collapseBtnList[resourceIndex]&&collapseBtnList[resourceIndex][productIndex]&&collapseBtnList[resourceIndex][productIndex].show)||productItem.product.mpInfoList&&productItem.product.mpInfoList.length===0?'':'hasLine'}}" data-list="{{productItem.product.freeTicketList[0].ticketGroupList}}" data-track="{{({ticketName:productItem.product.freeTicketDesc})}}" mark:trackId="100158">
+                <view class="free-ticket-left">
+                    <view class="groupTitle">{{productItem.product.freeTicketDesc}}</view>
+                    <view class="subTitle flex-center-start" wx:if="{{productItem.product.freeTicketList[0].ticketGroupList&&productItem.product.freeTicketList[0].ticketGroupList.length}}">
+                        <view>免费政策说明：{{productItem.product.freeTicketList[0].ticketGroupList[0].limitDesc}}</view>
+                        <image src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_free_ticket_tips_new.png"></image>
+                    </view>
+                </view>
+                <view class="free-ticket-right">免费</view>
+            </view>
+        </eventTrack>
+    </view>
+    <template is="resourceLoading" data wx:elif="{{resourceItem.outNavigationBar&&!resourceItem.outNavigationBarNoData}}"></template>
+</template>

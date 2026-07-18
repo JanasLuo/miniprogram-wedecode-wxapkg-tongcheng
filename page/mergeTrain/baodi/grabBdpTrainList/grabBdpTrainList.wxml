@@ -1,0 +1,64 @@
+<view class="page-head-bg"></view>
+<view class="main">
+    <view class="flex-box flex-column">
+        <view class="bdp-tips">
+            <view class="flex-box v-flex-center">
+                <view class="robot"></view>
+                <view class="tips flex1">
+                    <view class="title" wx:if="{{grabMatchRule}}">建议多选备选方案</view>
+                    <view class="title" wx:elif="{{grabRate}}">预估{{grabFitRule?'出行':'抢票'}}成功率<text>{{grabRate}}%</text>
+                    </view>
+                    <view class="sub">备选方案可极大提升{{grabFitRule?'出行':''}}成功率</view>
+                </view>
+            </view>
+        </view>
+        <view class="main-body flex1">
+            <view class="absoult-box">
+                <scroll-view class="scroll-view" scrollY="{{true}}">
+                    <view class="scroll-box">
+                        <view class="train-list-box" wx:if="{{sortTrainList&&sortTrainList.length}}">
+                            <view class="item-date" wx:for="{{sortTrainList}}" wx:for-index="sIdx" wx:for-item="sorts" wx:key="sIdx">
+                                <view class="departdate">{{sorts.dateInfo}} 出发</view>
+                                <view bindtap="checkItemEv" class="item" data-item="{{item}}" wx:for="{{sorts.data}}" wx:key="index">
+                                    <view class="flex-box v-flex-center">
+                                        <view class="from flex1">
+                                            <view class="time">{{item.depTime}}</view>
+                                            <view class="station">{{item.depStationName}}站</view>
+                                        </view>
+                                        <view class="info">
+                                            <view>{{item.trainCode}}</view>
+                                            <view class="line"></view>
+                                            <view>{{grabTrainInfoWxs.getRunTime(item.runTime)}}</view>
+                                        </view>
+                                        <view class="to flex1">
+                                            <view class="time">{{item.arrTime}}</view>
+                                            <view class="station">{{item.arrStationName}}站</view>
+                                        </view>
+                                        <view class="train-radio {{item.checked?'checked':''}}"></view>
+                                    </view>
+                                    <view class="flex-box v-flex-center" style="padding-top: 32rpx">
+                                        <view class="from flex1">
+                                            <view>{{item.seatClassName}}<text class="grab">抢</text>
+                                            </view>
+                                        </view>
+                                        <view class="to flex1">
+                                            <view>¥{{item._recommendPrice}}</view>
+                                        </view>
+                                        <view class="train-radio" style="visibility: hidden"></view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+        <view class="footer">
+            <view bindtap="confirmEv" class="btn-confirm">确定</view>
+        </view>
+        <view class="foot-bottom" wx:if="{{isIphoneX}}"></view>
+    </view>
+</view>
+<view class="{{isIphoneX?'bottombar':''}}"></view>
+
+<wxs module="grabTrainInfoWxs" src="../page/mergeTrain/baodi/grabBdpTrainList/bdp.wxs"/>

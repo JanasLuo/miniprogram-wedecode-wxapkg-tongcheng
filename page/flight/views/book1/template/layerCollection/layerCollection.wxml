@@ -1,0 +1,146 @@
+<import src="../flightList/flightList.wxml"></import>
+<template name="nearTrainNotice">
+    <view class="near-train-header" slot="title">
+        <view class="title">{{title}}</view>
+        <view class="sub-title">{{subTitle}}</view>
+        <view catchtap="closeNearTrainAs" class="close-btn">
+            <iconx extendStyle="color:#B2B2B2;font-size:28rpx;" name="none"></iconx>
+        </view>
+        <view class="align-center tabs">
+            <span catchtap="switchTraffic" class="flex-center tab" data-index="{{0}}">火车</span>
+            <span catchtap="switchTraffic" class="flex-center tab" data-index="{{1}}">汽车</span>
+            <view class="tab-line {{checkIndex==0?'tab-train':'tab-bus'}}"></view>
+        </view>
+    </view>
+    <view class="near-train">
+        <view class="load-icon" wx:if="{{loading}}"></view>
+        <view class="train-list" wx:else>
+            <block wx:if="{{checkIndex==0&&trainList.length}}">
+                <view class="train-item {{item.seatName?'normal':'zero'}}" wx:for="{{trainList}}" wx:key="index">
+                    <span class="time">{{item.fromTime}} - {{item.toTime}}</span>
+                    <span class="seatname">{{item.trainNo}} {{item.seatName}}</span>
+                    <span class="ticket">{{item.seatsDesc}}</span>
+                    <span class="price" wx:if="{{item.price}}">¥{{item.price}}</span>
+                </view>
+                <view class="remarks">
+                    <view>该页面仅提供部分座次信息作参考</view>
+                    <view>全部座次及余票信息以预订火车票时的查询结果为准</view>
+                </view>
+            </block>
+            <block wx:elif="{{checkIndex==1&&busList.length}}">
+                <view class="align-center bus-item" wx:for="{{busList}}" wx:key="index">
+                    <view class="flex-column depart">
+                        <span class="depart-time">{{item.dptTime}}</span>
+                        <span class="take-time" wx:if="{{item.runTimeDesc}}">约{{item.runTimeDesc}}</span>
+                    </view>
+                    <view class="flex-column connect-point">
+                        <i class="depart-point"></i>
+                        <i class="gray-point" wx:for="{{5}}" wx:key="pIndex"></i>
+                        <i class="arrive-point"></i>
+                    </view>
+                    <view class="flex-column stations">
+                        <i class="depart-city">{{item.dptStation}}</i>
+                        <i class="arrive-city">{{item.arrStation}}</i>
+                    </view>
+                    <view class="tickets">余票{{item.ticketLeft}}张</view>
+                    <view class="price">¥{{item.ticketPrice}}</view>
+                </view>
+                <view class="remarks">
+                    <view>该页面仅提供部分座次信息作参考</view>
+                    <view>全部座次及余票信息以预订{{checkIndex==0?'火车':'汽车'}}票时的查询结果为准</view>
+                </view>
+            </block>
+            <block wx:else>
+                <view class="no-result-img"></view>
+                <view class="no-result-tip">搜无结果</view>
+            </block>
+        </view>
+    </view>
+</template>
+<template name="stopSell">
+    <view>{{text}}</view>
+    <view class="stop-sell-remark">{{remark}}</view>
+</template>
+<template name="authBox">
+    <view class="auth_wrap">
+        <image mode="widthFix" src="https://file.40017.cn/assets/miniApp/book1/auth/pop_bg.png" style="width: 100%"></image>
+        <view class="auth_cont">
+            <view class="auth_title flex-center">
+                <span class="auth-t-icon"></span>
+                <span class="font36">尊敬的企业认证员工</span>
+                <span class="auth-t-icon atir"></span>
+            </view>
+            <view class="auth_desc font-bold">
+                <view class="font36 auth_d_t">购机票</view>
+                <view class="auth_d_s">享单单立减</view>
+            </view>
+        </view>
+    </view>
+</template>
+<template name="freeRfundAndChange">
+    <rich-text nodes="{{content}}"></rich-text>
+</template>
+<template name="transferInfoDialog">
+    <view class="d-transfer-title">中转航班</view>
+    <view class="d-transfer-desc">由同程旅行平台或航空公司将不同航班进行中转拼接实现客运运输</view>
+    <view class="d-transfer-title">通程航班</view>
+    <view class="d-transfer-desc">中转航班的一种，由航空公司指定拼接航班</view>
+    <view class="d-transfer-title">华夏联程</view>
+    <view class="d-transfer-desc">中转航班的一种，由华夏航空公司指定拼接航班</view>
+</template>
+<template name="transferRuleDialog">
+    <view class="d-rule-cnt">
+        <rich-text nodes="{{ruleDesc}}" style="white-space: pre-wrap"></rich-text>
+    </view>
+</template>
+<template name="Notices_Pop">
+    <notice-ceiling bind:close-ceil="closeQuoteCeil" bind:show-commom-question="showCommomQuestion" bind:show-tel-list="showTelList" bind:tab-change="layerTabChange" confirmButtonText="{{confirmButtonText}}" name="{{name}}" show="{{show}}" titleList="{{titleList}}" zIndex="{{zIndex}}"></notice-ceiling>
+</template>
+<template name="Notice_Commom_Question">
+    <notice-questions list="{{list}}"></notice-questions>
+</template>
+<template name="Notice_Tels">
+    <notice-tels list="{{list}}"></notice-tels>
+</template>
+<template name="YX_PCKS_LAYER_N">
+    <yx-packages-n bind:book-yx-pck-cabin="layerYxPcksBookFun" bind:check-yx-detail="checkYxDetail" bind:xy-pcks-track="xyPcksTrack" bind:yx-goods-track="yxGoodsTrack" cabinIndex="{{ci}}" cabins="{{cabins}}"></yx-packages-n>
+</template>
+<template name="YX_PCKS_LAYER_N3">
+    <view class="yx-change-header" slot="title">
+        <image class="yx-change-title" mode="heightFix" src="https://file.40017.cn/assets/miniApp/vbook1_5/yc-change-n2-titlename2.png"></image>
+        <view class="yx-change-desc">所购礼包起飞前未过期·未使用<text>免费退</text>
+        </view>
+        <view catchtap="closeActionSheet" class="yx-change-close-icon"></view>
+    </view>
+    <yx-packages-n3 abModel="{{abModel}}" atag="{{atag}}" bind:book-yx-pck-cabin="layerYxPcksBookFun" bind:check-yx-detail="checkYxDetail" bind:xy-pcks-track="xyPcksTrack" bind:yx-goods-track="yxGoodsTrack" cabinIndex="{{ci}}" cabins="{{cabins}}"></yx-packages-n3>
+</template>
+<template name="YX_PCKS_DETAIL_LAYER_N">
+    <view class="yx-header" slot="title">
+        <view class="yx-packname" wx:if="{{cabin.dp&&cabin.dp.pn}}">{{cabin.dp.pn}}</view>
+        <view class="yx-title" wx:else></view>
+        <view catchtap="{{secPop?'closeActionSheet2':'closeActionSheet'}}" class="yx-close-block" data-c="{{cabin}}" data-from-close-icon="{{true}}">
+            <view class="yx-close"></view>
+        </view>
+    </view>
+    <yx-details bind:show-yx-bw-agreement="showBWAgreement" bind:yx-clickproduct-track="yxClickProductTrack" c="{{cabin}}" ci="{{index}}" products="{{products}}" wx:if="{{products&&products.length}}"></yx-details>
+    <view slot="footer">
+        <footer-layer ancillary="{{ancillary}}" basePrice="{{basePrice}}" bind:book-yx="layerBookFun" bind:book-yx-one="layerYxPcksBookFun" bookMethod="book-yx-one" cabin="{{cabin}}" hideYT="{{hideYT}}" index="{{index}}" lastTicket="{{lastTicket}}" ppt="{{ppt}}" tag="{{tag}}" tt="{{tt}}" type="yx"></footer-layer>
+    </view>
+</template>
+<template name="BW_AGREEMENT">
+    <view class="flight-pop-header" slot="title">
+        <view catchtap="closeActionSheet3" class="flight-pop-back">
+            <font-icon extendStyle="color: #333333;" name="arrow"></font-icon>
+        </view>黑鲸会员用户协议</view>
+    <rich-text nodes="{{data}}"></rich-text>
+</template>
+<template name="DEFAULT_YX_PCKS_DETAIL_LAYER_N">
+    <view class="default-explain font28 color-6" wx:for="{{explains}}" wx:for-index="ei" wx:for-item="e" wx:key="ei">{{ei+1}}.{{e}}</view>
+    <view class="color-9 font24">注: 最终产品内容以下单为准</view>
+    <view slot="footer">
+        <footer-layer ancillary="{{ancillary}}" basePrice="{{basePrice}}" bind:book-yx-one="layerYxPcksBookFun" bookMethod="book-yx-one" cabin="{{cabin}}" hideYT="{{hideYT}}" index="{{index}}" lastTicket="{{lastTicket}}" ppt="{{ppt}}" tag="{{tag}}" tt="{{tt}}" type="yx"></footer-layer>
+    </view>
+</template>
+
+<wxs module="layerWxs" src="../../../page/flight/views/book1/template/layerCollection/layerCollection.wxs"/>
+<wxs module="recWxs" src="../../../page/flight/views/book1/template/recCollection/recCollection.wxs"/>

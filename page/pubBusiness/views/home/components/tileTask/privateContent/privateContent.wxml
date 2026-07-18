@@ -1,0 +1,17 @@
+<view class="private-content">
+    <view class="flex-vc">
+        <image class="avatar" mode="aspectFill" src="{{info.joined?info.avatar:avatarPic}}"></image>
+        <view class="main-title">{{data.mainTitle}}</view>
+        <view class="tips-1" wx:if="{{data.isShowTip}}">{{data.tipText||1}}</view>
+    </view>
+    <view class="coupon-info">
+        <image class="coupon-img" mode="aspectFill" src="{{data.pic}}"></image>
+        <view>
+            <view class="coupon-text">{{data.subTitle}}</view>
+            <view class="coupon-btn">
+                <view>{{data.btnText}}</view>
+                <image class="arrow-icon" mode="aspectFill" src="https://pic5.40017.cn/i/ori/1JVbqvxoWM8.png"></image>
+            </view>
+        </view>
+    </view>
+</view>

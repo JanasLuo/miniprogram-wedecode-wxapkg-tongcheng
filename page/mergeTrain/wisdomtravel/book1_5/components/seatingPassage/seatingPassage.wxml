@@ -1,0 +1,141 @@
+<import src="./page/mergeTrain/wisdomtravel/book2/components/kyfwLogin/kyfwLogin.wxml"></import>
+<view class="new-shelf-wrap">
+    <view class="ns-goods-box" wx:if="{{saleFlag>0||isSingleChannel&&!item.isGrab||!isSingleChannel&&item.isGrab}}" wx:for="{{channelShowShelf}}" wx:key="index">
+        <view class="ns-goods-head" wx:if="{{item.recommendTag}}">
+            <image mode="heightFix" src="{{item.recommendTag}}"></image>
+        </view>
+        <view class="ns-goods-box-view main-goods">
+            <view class="ns-goods-box-left">
+                <view class="ns-goods-price">
+                    <text>¥</text>{{item._totalPrice}}</view>
+                <block wx:if="{{item.realSaleReduce||item._hxMixDiscountTag&&item._hxMixDiscountTag.maxDiscountAmount}}">
+                    <view class="channel-tag {{!youhuiPriceUIAB&&'thin-border-all'}} {{youhuiPriceUIAB&&'channel-tag-new'}}" wx:if="{{youhuiPriceLayerAB?discountTagsLoaded:true}}">
+                        <view bindtap="showDiscountGuide" class="channel-tag_box {{youhuiPriceUIAB&&'channel-tag_sale_box'}}" data-attach12306="{{item.extendInfo.attach12306}}" data-currentshelf="{{item}}" data-discount="{{item._hxMixDiscountTag}}" data-id="{{index}}" data-product="{{item.productName}}" data-seating="{{seating}}" data-type="{{bookTypeEm[item.huiXingMutexCode]}}" wx:if="{{item._justOneNewTag?item._allDiscoutPrice:item.realSaleReduce}}">
+                            <block wx:if="{{item._justOneNewTag}}">
+                                <text class="channel-tag_sale_box_label">{{youhuiPriceLayerAB&&item._hadReduceAndAmount?'可优惠':'可立减'}}</text>
+                                <text class="channel-tag_sale_box_num">¥{{item._allDiscoutPrice}}</text>
+                            </block>
+                            <block wx:if="{{!item._justOneNewTag}}">
+                                <text class="channel-tag_sale_box_label">{{youhuiPriceLayerAB&&item._hadReduceAndAmount?'可优惠':'可立减'}}</text>
+                                <text class="channel-tag_sale_box_num">¥{{youhuiPriceLayerAB&&item._hadReduceAndAmount?item._allDiscoutPrice:item.realSaleReduce}}</text>
+                            </block>
+                        </view>
+                        <block wx:if="{{item._justOneNewTag?false:!(youhuiPriceLayerAB&&item._hadReduceAndAmount)}}">
+                            <view bindtap="showDiscountGuide" class="channel-tag_box {{youhuiPriceUIAB&&'channel-tag_discount_box'}}" data-attach12306="{{item.extendInfo.attach12306}}" data-currentshelf="{{item}}" data-discount="{{item._hxMixDiscountTag}}" data-id="{{index}}" data-product="{{item.productName}}" data-seating="{{seating}}" data-type="{{bookTypeEm[item.huiXingMutexCode]}}" wx:if="{{item._hxMixDiscountTag&&item._hxMixDiscountTag.maxDiscountAmount}}">
+                                <text class="channel-tag_can_label" wx:if="{{youhuiPriceComplianceAB}}">{{item.realSaleReduce?'再优惠¥':'可优惠¥'}}{{item._hxMixDiscountTag.maxDiscountAmount}}</text>
+                                <text class="channel-tag_can_label" wx:if="{{!youhuiPriceComplianceAB}}">{{item.realSaleReduce?'可再优惠¥':'可优惠¥'}}{{item._hxMixDiscountTag.maxDiscountAmount}}</text>
+                                <image class="channel-tag_can_icon" src="https://file.40017.cn/trainwechat/miniapp/icon-arrow-tiny-hilight.png"></image>
+                            </view>
+                        </block>
+                    </view>
+                </block>
+                <block wx:if="{{!youhuiPriceComplianceAB}}">
+                    <view class="ns-goods-point" wx:if="{{item.productName&&(item.realSaleReduce&&item.salePriceAndSaleReduce||item.salePrice)}}">
+                        <view wx:if="{{!item.unitPrice}}">+¥{{item.realSaleReduce&&item._displaySalePriceAndSaleReduce?item._displaySalePriceAndSaleReduce:item._displaySalePrice}}{{item.productName}}</view>
+                        <view wx:else>{{item.productName}}+¥{{item.realSaleReduce&&item._displaySalePriceAndSaleReduce?item._displaySalePriceAndSaleReduce:item._displaySalePrice}}{{item.unitPrice||''}}</view>
+                        <view catchtap="changeShelf" class="ns-goods-change" data-item="{{item}}" wx:if="{{item.identificationCode=='youxiangExchange'}}"></view>
+                    </view>
+                </block>
+            </view>
+            <view class="ns-goods-box-center ns-goods-sell ns-goods-sell-center">
+                <view bind:tap="showV3Explain" class="ns-goods-li {{item.productTag3&&item.productTag3.icon?'ns-goods-rich':''}}" data-action="wx-wisdom-detail-click" data-custom="{{item.custom}}" data-id="{{index}}" data-shelf="{{item}}" wx:if="{{youhuiPriceComplianceAB&&(item.salePrice||item.productTag3&&item.productTag3.bold)}}">
+                    <image class="sell-img" src="{{item.productTag3.icon}}" wx:if="{{item.productTag3&&item.productTag3.icon}}"></image>
+                    <view class="ns-goods-li-t {{item.productTag3&&item.productTag3.bold==='bold'&&'ns-goods-li-bold'}}">{{item.productName}}</view>
+                    <view class="ns-goods-li-t {{item.productTag3&&item.productTag3.bold==='bold'&&'ns-goods-li-bold'}}" wx:if="{{item.salePrice}}">+¥{{item._displaySalePrice}}{{item.unitPrice}}</view>
+                    <view catchtap="changeShelf" class="ns-goods-change" data-item="{{item}}" wx:if="{{item.identificationCode=='youxiangExchange'}}"></view>
+                </view>
+                <view bind:tap="showV3Explain" class="ns-goods-li {{point.i&&point.i!='-'?'ns-goods-rich':''}}" data-action="wx-wisdom-detail-click" data-custom="{{item.custom}}" data-id="{{index}}" data-shelf="{{item}}" wx:if="{{index<4}}" wx:for="{{item.sellingPoints}}" wx:for-item="point" wx:key="sIndex">
+                    <image class="sell-img" src="{{point.i}}" wx:if="{{point.i&&point.i!='-'}}"></image>
+                    <rich-text class="ns-goods-li-t {{point.s=='bold'?'ns-goods-li-bold':''}}" nodes="{{point.t}}" space="nbsp"></rich-text>
+                    <view class="ns-goods-li-sub" wx:if="{{index==3&&item.packageBenefits&&item.packageBenefits.length}}">
+                        <view class="ns-goods-li-line"></view>
+                        <view class="ns-goods-li-num">共{{item.packageBenefits.length}}项</view>
+                        <view class="ns-goods-li-arrow"></view>
+                    </view>
+                </view>
+            </view>
+            <view class="ns-goods-box-right">
+                <view bind:tap="handleXGShell" class="ns-goods-btn {{item.xgData.showXGSell?'ns-goods-btn-shouqi':''}}" data-currentshelf="{{item}}" wx:if="{{item.xgData&&saleFlag<=0&&!(noBianjieEntranceYejianAB?!isWorkTime&&item._disable:!isWorkTime&&item.extendInfo.attach12306)}}">{{item.xgData.showXGSell?'收起':'订'}}<hxIcon extendStyle="margin-left: 4rpx;font-size: 18rpx" name="arrow-up" newStyle="true"></hxIcon>
+                </view>
+                <view bind:tap="bookType" class="ns-goods-btn {{(noBianjieEntranceYejianAB?!isWorkTime&&item._disable:!isWorkTime&&item.extendInfo.attach12306)&&'ns-goods-btn-disabled'}} {{saleFlag>0?'ns-goods-btn-yuyue':''}}" data-attach12306="{{item.extendInfo.attach12306}}" data-currentshelf="{{item}}" data-id="{{index}}" data-product="{{item.productName}}" data-seating="{{seating}}" data-tag="threeTrain" data-type="{{bookTypeEm[item.huiXingMutexCode]}}" wx:else>{{saleFlag>0?'预约':'订'}}</view>
+            </view>
+        </view>
+        <template is="xgSell" data="{{shelf:item,xgData:item.xgData,bookTypeEm:bookTypeEm,seating:seating,index:index}}"></template>
+    </view>
+    <view class="ns-goods-box split-prebook-box" wx:if="{{splitPrebookCard}}">
+        <view class="ns-goods-box-view main-goods">
+            <view class="ns-goods-box-left">
+                <view class="ns-goods-price">
+                    <text>¥</text>{{splitPrebookCard.price}}</view>
+            </view>
+            <view class="ns-goods-box-center ns-goods-sell ns-goods-sell-center">
+                <view class="ns-goods-li ns-goods-rich">
+                    <image class="sell-img split-prebook-icon" src="https://file.40017.cn/trainwechat/hx/icon_12306_3.svg"></image>
+                    <view class="ns-goods-li-t ns-goods-li-bold">需两程分开预订</view>
+                </view>
+                <view class="ns-goods-li">
+                    <view class="ns-goods-li-t split-prebook-sub">仅支持05:00-次日01:00出票</view>
+                </view>
+            </view>
+            <view class="ns-goods-box-right">
+                <view bindtap="toggleSplitPrebook" class="ns-goods-btn ns-goods-btn-yuyue" wx:if="{{!splitPrebookExpand}}">预约</view>
+                <view bindtap="toggleSplitPrebook" class="split-prebook-fold" wx:else>收起<hxIcon extendStyle="margin-left: 4rpx;font-size: 18rpx" name="arrow-up" newStyle="true"></hxIcon>
+                </view>
+            </view>
+        </view>
+        <view class="split-prebook-legs" wx:if="{{splitPrebookExpand}}">
+            <view class="split-prebook-legs-card">
+                <view class="split-prebook-leg" wx:for="{{splitPrebookCard.legs}}" wx:for-item="leg" wx:key="index">
+                    <view class="split-prebook-leg-main">
+                        <view class="split-prebook-leg-head">
+                            <text class="split-prebook-leg-tag">第{{leg.index}}程</text>
+                            <text class="split-prebook-leg-title">{{leg.fromStation}}–{{leg.toStation}}</text>
+                        </view>
+                        <view class="split-prebook-leg-desc">{{leg.descText}}</view>
+                    </view>
+                    <view bindtap="onClickSplitPrebookLeg" class="ns-goods-btn split-prebook-leg-btn {{leg.isYuYue?'ns-goods-btn-yuyue':'split-prebook-leg-btn-book'}}" data-index="{{index}}">{{leg.btnText}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="hk-tips" wx:if="{{isHKTrain&&isSameTrain}}">
+        <hxIcon extendStyle="color: #FF6A39;margin-right: 8rpx;" name="explain-line"></hxIcon>因铁路局规则限制，本方案暂不支持12306购票，敬请谅解</view>
+</view>
+<channelRecommend bind:cancel="cancel" bind:confirm="confirm" closeOnClickOverlay="{{false}}" data-type="12306split" splitPopShelf="{{splitPopShelf}}" visible="{{splitVisible}}"></channelRecommend>
+<combineRecommend bind:cancel="confirm" bind:confirm="cancel" closeOnClickOverlay="{{false}}" combinePopShelf="{{currentChannelData.channelShelf}}" data-type="12306youxiang" goBuyShelf="{{combinePopShelf}}" visible="{{mergeVisible}}"></combineRecommend>
+<specialRecommend bind:cancel="confirm" bind:confirm="cancel" closeOnClickOverlay="{{false}}" data-channelType="special" data-type="{{channelId}}" specialPopShelf="{{specialPopShelf}}" visible="{{specialVisible}}"></specialRecommend>
+<cancelMaxKp bind:noVerify12306Cancel="noVerify12306Cancel" bind:noVerify12306Confirm="noVerify12306Confirm" id="cancelMaxKpTemp" noVerify12306="{{noVerify12306PopShelf}}"></cancelMaxKp>
+<routeTransfer bind:cancelClick="optBtnCancelClick" bind:optBtnTap="optBtnTap" id="routeTransferPop" transfer="{{rtData}}"></routeTransfer>
+<popMask id="newShelfPop">
+    <view class="ex-goods-head" slot="head"></view>
+    <view class="ex-goods-list">
+        <view class="ex-goods-item" wx:for="{{addValPopShelf}}">
+            <view class="ex-goods-item-left">
+                <view class="ex-goods-item-head">
+                    <view class="ex-goods-item-title">{{item.productName}}</view>
+                    <view class="ex-goods-item-sale" wx:if="{{item.salePriceAndSaleReduce||item.salePrice}}">+¥{{item.salePriceAndSaleReduce||item.salePrice}}</view>
+                    <hxIcon bind:tap="showV3Explain" data-action="wx-wisdom-HXP15HG-detail-click" data-shelf="{{item}}" extendStyle="margin-left: 5rpx;color: #b2b2b2;font-size: 22rpx !important;" name="information-line" style="display: flex" wx:if="{{item.configTextList&&item.configTextList.packageBenefits&&item.configTextList.packageBenefits.length}}"></hxIcon>
+                </view>
+                <view class="ex-goods-ul">
+                    <view class="ex-goods-li" wx:for="{{item.configTextList.sp}}" wx:for-item="sItem" wx:key="index">
+                        <view class="ex-goods-tag {{point.i&&point.i!='-'?'ex-goods-rich':''}}" wx:for="{{sItem}}" wx:for-item="point" wx:key="index">
+                            <image class="sell-img" src="{{point.i}}" wx:if="{{point.i&&point.i!='-'}}"></image>
+                            <view class="ex-goods-txt">{{point.t}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="ex-goods-item-right">
+                <view bind:tap="bookType" class="ns-goods-btn {{!isWorkTime&&item.extendInfo.attach12306?'ns-goods-btn-disabled':''}} {{saleFlag>0?'ns-goods-btn-yuyue':''}}" data-attach12306="{{item.extendInfo.attach12306}}" data-cs="{{true}}" data-currentshelf="{{item}}" data-id="{{index}}" data-product="{{item.productName}}" data-seating="{{seating}}" data-type="{{bookTypeEm[item.huiXingMutexCode]}}">{{saleFlag>0?'预约':'订'}}</view>
+            </view>
+        </view>
+    </view>
+</popMask>
+<skuDescHx id="skuDescHxSP">
+    <view slot="skuFoot">
+        <view class="foot-goods-box" wx:if="{{currentShelf&&currentShelf.extendInfo}}">
+            <view bindtap="popOrderBook" class="foot-goods-btn {{saleFlag>0&&'yuyue'}} {{!isWorkTime&&currentShelf.extendInfo.attach12306?'ns-goods-btn-disabled':''}}">{{saleFlag>0?'抢票':'预订'}}</view>
+        </view>
+    </view>
+</skuDescHx>
+<sellGood id="xgShellPop" sellGood="{{xgShelf}}"></sellGood>

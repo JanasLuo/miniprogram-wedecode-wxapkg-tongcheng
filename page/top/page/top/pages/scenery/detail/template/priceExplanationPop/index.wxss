@@ -1,0 +1,85 @@
+.price-breakdown-footer .bottom-view {
+    background-color: #fff;
+    border-top: 1px solid #e4e4e4;
+    bottom: 0;
+    position: relative;
+    width: 100%
+}
+
+.price-breakdown-footer .action-box {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    padding: 15rpx 30rpx 0
+}
+
+.price-breakdown-footer .l-box {
+    display: flex;
+    flex-direction: column;
+    height: 74rpx;
+    justify-content: center
+}
+
+.price-breakdown-footer .price-box {
+    align-items: flex-end;
+    display: flex
+}
+
+.price-breakdown-footer .qian {
+    color: #f30;
+    font-size: 30rpx;
+    font-weight: 500;
+    line-height: 1
+}
+
+.price-breakdown-footer .amount {
+    color: #f30;
+    font-size: 42rpx;
+    font-weight: 500;
+    line-height: 42rpx
+}
+
+.price-breakdown-footer .o-price {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    padding-left: 6rpx;
+    text-decoration: line-through
+}
+
+.price-breakdown-footer .label-box {
+    display: flex;
+    width: fit-content
+}
+
+.price-breakdown-footer .label {
+    align-items: center;
+    background-color: #ffe5e7;
+    background-size: 100% 100%;
+    border-radius: 4rpx;
+    display: flex;
+    font-weight: 500;
+    height: 32rpx;
+    line-height: 32rpx;
+    margin-right: 8rpx;
+    padding: 0 8rpx;
+    position: relative
+}
+
+.price-breakdown-footer .label wx-text {
+    color: #f30;
+    display: block;
+    font-size: 20rpx;
+    font-weight: 500
+}
+
+.price-breakdown-footer .btn {
+    background: #ff6b22;
+    border-radius: 40rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 500;
+    line-height: 80rpx;
+    text-align: center;
+    width: 250rpx
+}

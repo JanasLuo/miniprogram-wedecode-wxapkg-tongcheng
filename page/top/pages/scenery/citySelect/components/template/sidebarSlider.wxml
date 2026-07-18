@@ -1,0 +1,10 @@
+<template name="sidebar-slider">
+    <div class="slider" style="transform: translateY({{currentIndex*100}}%)">
+        <div class="slider-top">
+            <span class="slider-content"></span>
+        </div>
+        <div class="slider-bottom">
+            <span class="slider-content"></span>
+        </div>
+    </div>
+</template>

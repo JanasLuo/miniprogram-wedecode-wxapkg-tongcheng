@@ -1,0 +1,44 @@
+.f-center {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.tp-box {
+    font-size: 30rpx;
+    padding: 0 32rpx
+}
+
+.selected {
+    color: #00c777;
+    font-size: 36rpx
+}
+
+.finish {
+    background-color: #fff;
+    height: 130rpx
+}
+
+.finish-btn {
+    background-color: #00c777;
+    border-radius: 60rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    width: 95%
+}
+
+.tp-tips {
+    background-color: #fef6f4;
+    border-radius: 16rpx;
+    color: #666;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    padding: 16rpx 24rpx
+}
+
+.tp-tips-dot {
+    color: #ff7864
+}

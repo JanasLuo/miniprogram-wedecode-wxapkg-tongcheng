@@ -1,0 +1,72 @@
+@import "../../page/traincommon/style/common.wxss";
+
+.mileage-deduction {
+    color: #333;
+    font-size: 26rpx;
+    line-height: 1;
+    padding-bottom: 35rpx
+}
+
+.mileage-flex {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex
+}
+
+.mileage {
+    color: #333;
+    letter-spacing: 0;
+    padding-right: 12rpx
+}
+
+.disabled {
+    color: #999
+}
+
+.contact-item-border-top::after {
+    border-bottom: 2rpx solid rgba(0,0,0,.06);
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: scaleY(.5);
+    transform-origin: 0 0;
+    width: calc(100% + 30rpx);
+    z-index: 9
+}
+
+.mile-tag {
+    border-radius: 4rpx;
+    color: #ff6a39;
+    display: inline-block;
+    font-size: 20rpx;
+    line-height: 1;
+    margin: -1rpx 8rpx 0 0;
+    padding: 4rpx;
+    vertical-align: middle
+}
+
+.mile-tag.thin-border-all:before {
+    border-color: #ffb49c;
+    border-radius: 8rpx
+}
+
+.new-ui-sub-title {
+    color: #333;
+    letter-spacing: 0;
+    margin-right: 10rpx
+}
+
+.mileage-flex .icon-explain {
+    height: 24rpx;
+    width: 24rpx
+}
+
+.mile-train-radio.train-radio {
+    height: 32rpx;
+    width: 32rpx
+}

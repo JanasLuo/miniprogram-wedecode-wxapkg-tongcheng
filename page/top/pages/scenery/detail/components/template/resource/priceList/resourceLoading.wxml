@@ -1,0 +1,5 @@
+<template name="resourceLoading">
+    <view class="resource-loading">
+        <image class="resource-loading-img" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/resource_card_loading.png"></image>
+    </view>
+</template>

@@ -1,0 +1,22 @@
+.peopleIntro .info-view {
+    padding: 0 30rpx
+}
+
+.peopleIntro .info {
+    color: #111;
+    font-size: 26rpx;
+    padding-bottom: 30rpx
+}
+
+.peopleIntro .info .stitle,.peopleIntro .info-title {
+    font-weight: 500;
+    margin-bottom: 10rpx
+}
+
+.peopleIntro .info-title {
+    box-sizing: border-box;
+    color: #111;
+    font-size: 30rpx;
+    line-height: 42rpx;
+    padding: 0 30rpx
+}

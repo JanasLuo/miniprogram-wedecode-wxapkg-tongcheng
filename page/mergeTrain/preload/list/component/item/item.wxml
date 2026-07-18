@@ -1,0 +1,295 @@
+<block wx:if="{{train.fmcity}}">
+    <hxTrain blockMixSFC="{{blockMixSFC}}" gaibanAB="{{listUIAB}}" hxDataList="{{hxUpData}}" hxItemMixCount="{{hxItemMixCount}}" hxListMixStyle="{{hxListMixStyle}}" hxListMixStyleType="{{hxListMixStyleType}}" hxMixDiscountTags="{{hxMixDiscountTags}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" listInfo="{{listInfo}}" ps="up" train="{{train}}" urlOptions="{{urlOptions}}" wx:if="{{!shareCheckStatus&&hasGetHxPlan&&hxUpData&&hxUpData.length}}"></hxTrain>
+    <view class="{{tItem.getClass(train,index,lastSelectedTrain,trainFilter,isCareMode,isNewUI,listType,hotToplistLen,listUIAB,noGrab)}} {{!shareCheckStatus&&tItem.isShowMixTag(hxTagBtmTip,mixTag)&&'show-btm-tag'}}">
+        <view class="share-tag" wx:if="{{trainFilter._showShareTag}}">好友分享</view>
+        <view class="{{listType=='special'?'special-tag':'hot-tag-tq-b'}} {{listType=='special'&&trainFilter.minDiscount?'special-tag-b':''}}" wx:elif="{{train._tagInfo._tag}}">
+            <view class="{{listType=='special'?'special-tag-text':''}}">{{train._tagInfo._tag}}</view>
+            <view class="{{'special-icon '+(trainFilter.minDiscount?'special-icon-with-bg ':'')}}" wx:if="{{listType=='special'}}"></view>
+            <view class="special-sale" wx:if="{{trainFilter.minDiscount&&listType=='special'}}">{{trainFilter.minDiscount}}折</view>
+        </view>
+        <view class="hot-tag-tq-b" wx:elif="{{trainFilter._showPreBookType}}">
+            <view class="{{trainFilter._preCashInTagClass}}">{{trainFilter._preCashInTag}}</view>
+        </view>
+        <view catch:tap="toggleCollect" class="icon-collect {{collectState.collected?'collected':''}} {{collectState.iconUrl?'icon-collect-custom':''}}" wx:if="{{collectState.show&&!shareCheckStatus}}">
+            <image class="icon-collect-img" mode="aspectFit" src="{{collectState.collected?collectState.iconCheckedUrl:collectState.iconUrl}}" wx:if="{{collectState.iconUrl}}"></image>
+        </view>
+        <view catchtap="trainItemClickFn" class="item-wrap">
+            <view class="item-row flex-box v-flex-center {{train.SaleFlag==4&&trainFilter.trainType==6||trainFilter.showseat?'':''}}">
+                <view class="flex1">
+                    <view class="time-tag {{trainFilter.depTimeTag=='当地时间'?'localtime':''}}" wx:if="{{trainFilter.depTimeTag}}">{{trainFilter.depTimeTag}}</view>
+                    <view class="start-time font-size-52" wx:if="{{train.SaleFlag!=4}}">{{train.SaleFlag==1?'--':train.fmtime}}</view>
+                    <view class="from-city-new font-size-32 flex-box v-flex-center">{{xTrain.removeSpaces(train.fmcity)}}站<text class="item-start-mark" wx:if="{{train.startMark}}">始</text>
+                    </view>
+                </view>
+                <view class="flex1 text-center">
+                    <view class="train-taking font-size-32">
+                        <block wx:if="{{train.SaleFlag==1}}">--</block>
+                        <block wx:else>{{train.SaleFlag!=4?trainFilter.usedtime:''}}</block>
+                    </view>
+                    <view class="trainNo-arrow"></view>
+                    <view class="train-no font-size-32">
+                        <view>{{train.trainno}}</view>
+                        <block wx:if="{{!isCareMode&&(hotToplistLen<=1||listType=='special')}}">
+                            <view class="point-dui" wx:if="{{train.PayByPoint=='Y'}}">兑</view>
+                            <view class="point-dui" wx:if="{{train.containSelectableBerth}}">铺</view>
+                            <view class="fu-xing" wx:if="{{tItem.showIcon(train.SeatFlag,'1')}}">复兴号</view>
+                            <view class="intell" wx:if="{{tItem.showIcon(train.SeatFlag,'5')}}">智能动车</view>
+                            <view class="point-dui elder" wx:if="{{trainFilter.isOlderSeatAB&&tItem.showIcon(train.SeatFlag,'J')}}">敬</view>
+                        </block>
+                    </view>
+                </view>
+                <view class="flex1 text-right">
+                    <view class="time-tag {{trainFilter.arrTimeTag=='当地时间'?'localtime':''}}" wx:if="{{trainFilter.arrTimeTag}}">{{trainFilter.arrTimeTag}}</view>
+                    <view class="end-time font-size-52" wx:if="{{train.SaleFlag!=4}}">
+                        <block wx:if="{{train.SaleFlag==1}}">--</block>
+                        <block wx:else>{{train.totime}}<text class="cross-day" wx:if="{{train.CrossDay}}">+{{train.CrossDay}}</text>
+                        </block>
+                    </view>
+                    <view class="to-city-new font-size-32">
+                        <text class="item-start-mark" wx:if="{{train.endMark}}">终</text>{{xTrain.removeSpaces(train.tocity)}}站</view>
+                </view>
+                <view class="flex1 text-right" wx:if="{{!isCareMode&&(hotToplistLen<=1||listType=='special')}}">
+                    <view class="time-tag-1th" wx:if="{{trainFilter.arrTimeTag}}">{{trainFilter.arrTimeTag}}</view>
+                    <view class="item-price {{shareCheckStatus?'checking':''}}">
+                        <block wx:if="{{trainFilter.trainType!=6}}">
+                            <view class="item-price-black" wx:if="{{(studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice)<=0}}">--</view>
+                            <view class="item-price-detail" wx:else>{{studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice}}</view>
+                            <block wx:if="{{!shareCheckStatus}}">
+                                <view class="train-x-tag thin-border-all" wx:if="{{trainXminiPrice>0&&trainFilter.maxPrice>=trainXminiPrice&&trainXbackMoney>0}}">
+                                    <image class="train-x-tag-icon" src="https://file.40017.cn/huochepiao/app-fe/tc/app-train-list-yqd-icon.png"></image>
+                                    <span class="train-x-money">返现¥{{trainXbackMoney}}</span>
+                                </view>
+                                <view catchtap="showMarketingPop" class="item-marketing-amount thin-border-all" wx:elif="{{marketingData}}">{{marketingData.tag}}</view>
+                                <view class="item-discount" wx:elif="{{trainFilter.minDiscount}}">{{trainFilter.minDiscount}}折</view>
+                            </block>
+                            <view class="share-train-radio {{trainFilter._checkedFlag?'checked':''}}" wx:if="{{shareCheckStatus}}"></view>
+                        </block>
+                        <block wx:else>
+                            <view class="tag-btn" wx:if="{{train.SaleFlag==4}}">列车停运</view>
+                            <view class="tag-btn" wx:else>暂停发售</view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+            <view class="explain-caret" wx:if="{{trainFilter.showseat}}"></view>
+        </view>
+        <block wx:if="{{!trainFilter.showseat}}">
+            <view catchtap="trainItemClickFn" class="train-seats-box" wx:if="{{HKDepartureDesc}}">
+                <view class="seats-simple" style="color: #FF6A39">{{HKDepartureDesc}}</view>
+            </view>
+            <view catchtap="trainItemClickFn" class="train-seats-box {{isCareMode?'flex-box flex-center':''}} {{hxTagBtmTip&&isShowBtmTip&&'has-btm-tip'}}" style="{{train.SaleFlag==4&&trainFilter.trainType==6?'display:none':''}}" wx:else>
+                <view class="seats-simple font-size-32" wx:if="{{trainFilter.trainType==3}}">
+                    <block wx:if="{{hotToplistLen>1}}">
+                        <view class="bespoke-rob" style="padding-right: 0">{{trainFilter.domnotetime}}</view>
+                        <view class="hot-price">
+                            <text wx:if="{{(studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice)<=0}}"></text>
+                            <text wx:else>￥{{studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice}}</text>
+                        </view>
+                    </block>
+                    <view class="bespoke-rob" wx:elif="{{noGrab}}">{{trainFilter.domnotetime}}</view>
+                    <block wx:else>
+                        <view class="bespoke-rob {{trainFilter._preStuV2Type?'pre-stu-v2-type':''}}" wx:if="{{trainFilter._showPreBookType}}">
+                            <block wx:if="{{trainFilter._preCashInTip}}">{{trainFilter._preCashInTip}}<span>，买票更安心</span>
+                            </block>
+                            <block wx:else>{{trainFilter.domnotetime}}<span>，{{isStuFromIndex?'学生票':'该车次'}}可提前1天预约出票</span>
+                            </block>
+                        </view>
+                        <view class="bespoke-rob" wx:elif="{{trainFilter._preFillSwitch}}">{{trainFilter.domnotetime}}<span>，预填信息，开售后系统自动出票</span>
+                        </view>
+                        <view class="bespoke-rob" wx:elif="{{preGrabRate}}">{{trainFilter.domnotetime}}<span>，预估<text class="{{tItem.rateClass(preGrabRate)}}">{{grabFitRule?'出行':''}}成功率{{preGrabRate}}</text>，开售自动抢</span>
+                        </view>
+                        <view class="bespoke-rob" wx:else>{{trainFilter.domnotetime}}<span style="{{isCareMode?'color: #333;':''}}">，{{isCareMode?'':'预约后'}}开售自动抢</span>
+                        </view>
+                        <view catchtap="trainItemClickFn" class="go-rob-sticky" wx:if="{{!isCareMode}}">预约抢票</view>
+                    </block>
+                </view>
+                <view class="seats-simple font-size-32" wx:elif="{{trainFilter.trainType==4}}">
+                    <block wx:if="{{hotToplistLen>1}}">
+                        <view class="bespoke-rob" style="padding-right: 0">{{trainFilter.domnotetime}}</view>
+                        <view class="hot-price">
+                            <text wx:if="{{(studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice)<=0}}"></text>
+                            <text wx:else>￥{{studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice}}</text>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="bespoke-rob {{trainFilter._preStuV2Type?'pre-stu-v2-type':''}}" wx:if="{{trainFilter._showPreBookType}}">
+                            <block wx:if="{{trainFilter._preCashInTip}}">{{trainFilter._preCashInTip}}<span>，买票更安心</span>
+                            </block>
+                            <block wx:else>{{trainFilter.domnotetime}}<span>，{{isStuFromIndex?'学生票':'该车次'}}可提前1天预约出票</span>
+                            </block>
+                        </view>
+                        <view class="bespoke-rob" wx:elif="{{trainFilter._preFillSwitch}}">{{trainFilter.domnotetime}}<span>，预填信息，开售后系统自动出票</span>
+                        </view>
+                        <view class="bespoke-rob" wx:elif="{{preGrabRate}}">{{trainFilter.domnotetime}}<span>，预估<text class="{{tItem.rateClass(preGrabRate)}}">{{grabFitRule?'出行':''}}成功率{{preGrabRate}}</text>，开售自动抢</span>
+                        </view>
+                        <view class="bespoke-rob" wx:else>{{trainFilter.domnotetime}}，可预约抢票，开售自动抢</view>
+                        <view catchtap="trainItemClickFn" class="go-rob-sticky" wx:if="{{!isCareMode}}">预约抢票</view>
+                    </block>
+                </view>
+                <view class="seats-simple font-size-32" wx:elif="{{trainFilter.trainType==2}}">
+                    <block wx:if="{{hotToplistLen>1}}">
+                        <view class="bespoke-rob" style="padding-right: 0">列车运行图调整</view>
+                        <view class="hot-price">
+                            <text wx:if="{{(studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice)<=0}}"></text>
+                            <text wx:else>￥{{studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice}}</text>
+                        </view>
+                    </block>
+                    <block wx:else>
+                        <view class="bespoke-rob {{trainFilter._preStuV2Type?'pre-stu-v2-type':''}}" wx:if="{{trainFilter._showPreBookType}}">列车运行图调整<span>，{{isStuFromIndex?'学生票':'该车次'}}可提前1天预约出票</span>
+                        </view>
+                        <view class="bespoke-rob" wx:elif="{{trainFilter._preFillSwitch}}">列车运行图调整<span>，预填信息，开售后系统自动出票</span>
+                        </view>
+                        <view class="bespoke-rob" wx:else>列车运行图调整<span>，您可预约抢票，开售自动抢</span>
+                        </view>
+                        <view catchtap="trainItemClickFn" class="go-rob-sticky" wx:if="{{!isCareMode}}">预约抢票</view>
+                    </block>
+                </view>
+                <view class="seats-simple-new font-size-32" wx:elif="{{trainFilter.trainType==5||trainFilter.trainType==8}}">
+                    <view class="hx-tag-seat" wx:if="{{!hotToplistLen&&hxTagLen&&tItem.grabShowHxTag(trainFilter.ticketFilter,hxTag)}}">
+                        <view class="seats-info no-seat {{index==1?'text-center':''}} {{index==2?'text-right':''}} {{index==3?'text-right':''}} font-size-32" wx:if="{{index<4}}" wx:for="{{trainFilter.ticketFilter}}" wx:for-item="ticket" wx:key="index">
+                            <text class="{{hxTag[ticket.cn]?'hx-ticket':''}}">{{tItem.simpleSeatCn(ticket.cn,listUIAB)}}</text>
+                            <view class="has-ticket" wx:if="{{hxTag[ticket.cn]}}">{{hxTag[ticket.cn]}}<trainMixBtmTip bindloaded="btmTipLoaded" desc="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}" seatIndex="{{index}}" wx:if="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}"></trainMixBtmTip>
+                            </view>
+                            <view class="grab-ticket {{noGrab||trainFilter.less10Mintues?'no-seat':''}}" wx:else>
+                                <text class="uinew-space" wx:if="{{isNewUI}}"></text>{{noGrab?'无':ticket.houBuSeatFlag==1&&!trainFilter.less1hours?'候补':'抢'}}</view>
+                        </view>
+                    </view>
+                    <view class="flex-box v-flex-center" wx:elif="{{trainFilter.freeLightSpeed&&!isCareMode}}">
+                        <view class="bespoke-rob flex1">暂无余票，建议光速抢票(限时免费)</view>
+                        <view catchtap="trainItemClickFn" class="go-rob-sticky">光速抢票</view>
+                    </view>
+                    <view class="flex-box v-flex-center" wx:else>
+                        <view class="bespoke-rob flex1">{{trainListGrabTxt}}</view>
+                        <view catchtap="hxPlaneTap" class="buy-more-btn" wx:if="{{hasGetHxPlan&&hxDownData&&hxDownData[0]&&hxDownData[0].type=='buyMore'&&!hxDownData[0].isPreSale&&!isCareMode}}">
+                            <view class="hx-plan">{{showHxPlane?'收起':'同车次多买方案'}}</view>
+                            <view class="hx-plan-tag {{showHxPlane?'off':''}}"></view>
+                        </view>
+                        <view catchtap="trainItemClickFn" class="go-rob-sticky" wx:elif="{{trainFilter.trainType==5&&!isCareMode}}">{{train.HouBuTrainFlag==1?'候补抢票':'去抢票'}}</view>
+                        <view catchtap="trainItemClickFn" class="go-rob-sticky" wx:elif="{{trainFilter.trainType==8&&!isCareMode}}">抢票</view>
+                    </view>
+                </view>
+                <view class="seats-simple font-size-32" wx:elif="{{trainFilter.trainType==6}}">
+                    <view class="bespoke-rob">
+                        <view class="font-size-28" wx:if="{{train.SaleFlag==1}}">列车运行图调整，开放时间以铁路局公布为准</view>
+                        <view style="{{isCareMode?'color: #FF6A39':''}}" wx:elif="{{train.SaleFlag!=4}}">暂停发售</view>
+                    </view>
+                </view>
+                <view class="seats-simple {{isCareMode?'new-layout-seats':''}}" wx:else>
+                    <view class="seats-info {{ticket.num==='0'?'no-seat':''}} {{index==1?'text-center':''}} {{index==2?'text-right':''}} {{index==3?'text-right':''}} font-size-32" wx:if="{{(hotToplistLen<=1||listType=='special'||hotToplistLen>1&&index==0)&&index<4&&(isWorkTime&&!(!ticket.upPrice&&!ticket.price&&ticket.num==='0')||!isWorkTime&&(ticket.upPrice||ticket.price)&&ticket.num!=='')}}" wx:for="{{trainFilter.ticketFilter}}" wx:for-item="ticket" wx:key="index">
+                        <text class="{{hxTag[ticket.cn]&&(ticket.num===''||ticket.num==0)?'hx-ticket':''}}">{{tItem.simpleSeatCn(ticket.cn,listUIAB)}}</text>
+                        <view class="has-ticket" wx:if="{{ticket.num>=21}}">
+                            <text class="uinew-space" wx:if="{{isNewUI}}"></text>有票</view>
+                        <view class="has-ticket" wx:elif="{{ticket.num===''}}">
+                            <text class="uinew-space" wx:if="{{isNewUI&&!hxTag[ticket.cn]}}"></text>{{hxTag[ticket.cn]||'--'}}<trainMixBtmTip bindloaded="btmTipLoaded" desc="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}" seatIndex="{{index}}" wx:if="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}"></trainMixBtmTip>
+                        </view>
+                        <block wx:elif="{{ticket.num==0&&trainFilter.less1hours}}">
+                            <view class="has-ticket" wx:if="{{hxTag[ticket.cn]}}">{{hxTag[ticket.cn]}}<trainMixBtmTip bindloaded="btmTipLoaded" desc="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}" seatIndex="{{index}}" wx:if="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}"></trainMixBtmTip>
+                            </view>
+                            <view class="grab-ticket {{noGrab||trainFilter.less10Mintues?'no-seat':''}}" wx:else>
+                                <text class="uinew-space" wx:if="{{isNewUI}}"></text>{{noGrab?'无':'抢'}}</view>
+                        </block>
+                        <block wx:elif="{{ticket.num==0}}">
+                            <view class="has-ticket" wx:if="{{hxTag[ticket.cn]}}">{{hxTag[ticket.cn]}}<trainMixBtmTip bindloaded="btmTipLoaded" desc="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}" seatIndex="{{index}}" wx:if="{{hxTagBtmTip&&hxTagBtmTip[ticket.cn]}}"></trainMixBtmTip>
+                            </view>
+                            <view class="grab-ticket {{noGrab||trainFilter.less10Mintues?'no-seat':''}}" wx:else>
+                                <text class="uinew-space" wx:if="{{isNewUI}}"></text>{{noGrab?'无':ticket.houBuSeatFlag==1?'候补':'抢'}}</view>
+                        </block>
+                        <view class="num-ticket" wx:else>
+                            <text class="uinew-space" wx:if="{{isNewUI}}"></text>{{ticket.num}}<text wx:if="{{listUIAB}}">张</text>
+                        </view>
+                        <block wx:if="{{train.SeatFlag&&train.SeatFlag.length>0}}" wx:for="{{train.SeatFlag}}" wx:for-item="SeatFlag" wx:key="index">
+                            <view class="train-silent thin-border-all" wx:if="{{SeatFlag=='Q'&&ticket.cn=='二等座'&&!isCareMode}}">静</view>
+                        </block>
+                        <view class="hot-price" wx:if="{{hotToplistLen>1&&index==0&&trainFilter.trainType!=6}}">
+                            <text wx:if="{{(studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice)<=0}}"></text>
+                            <text wx:else>￥{{studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="flex1 text-right" wx:if="{{isCareMode}}">
+                    <view class="item-price {{isCareMode?'new-layout':''}}">
+                        <block wx:if="{{trainFilter.trainType!=6}}">
+                            <view class="item-price-black" wx:if="{{(studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice)<=0}}">--</view>
+                            <view class="item-price-detail font-size-52" wx:else>{{studentTicketType==1&&trainFilter.minPriceStu?trainFilter.minPriceStu:trainFilter.minPrice}}</view>
+                        </block>
+                        <block wx:else>
+                            <view class="tag-btn" wx:if="{{train.SaleFlag==4}}">列车停运</view>
+                            <view class="tag-btn" wx:else>暂停发售</view>
+                        </block>
+                    </view>
+                </view>
+            </view>
+        </block>
+        <view class="seats-list-box" wx:else>
+            <view class="seats-list">
+                <view class="seat-wrap flex-box" wx:if="{{isWorkTime&&!(!item.upPrice&&!item.price&&item.num==='0')||!isWorkTime&&(item.upPrice||item.price)&&item.num!==''}}" wx:for="{{trainFilter.ticketFilter}}" wx:key="cn">
+                    <view class="seat-name flex1 font-size-36">
+                        <label class="seat-name-label">{{tItem.simpleSeatCn(item.cn,listUIAB)}}</label>
+                        <view class="stu-icon" wx:if="{{(item.cn==='二等座'||item.cn==='硬座'||item.cn==='硬卧'||item.cn==='无座')&&urlOptions.stu==1}}"></view>
+                    </view>
+                    <view class="seat-price-new flex1 text-center">
+                        <view class="flex-column" wx:if="{{studentTicketType==1&&!item._disabledStudent&&item.upPrice_stu}}">
+                            <view class="flex1-column price-stu">
+                                <view class="price-icon font-size-32" wx:if="{{tItem.price(item.upPrice_stu,item.price_stu).cny}}">¥</view>
+                                <view class="font-size-52">{{tItem.price(item.upPrice_stu,item.price_stu).txt}}</view>
+                            </view>
+                            <view class="flex1-column price-org">
+                                <text wx:if="{{tItem.price(item.upPrice,item.price).cny}}">原价¥</text>
+                                <text>{{tItem.price(item.upPrice,item.price).txt}}</text>
+                            </view>
+                        </view>
+                        <view class="org-price" wx:else>
+                            <view class="price-icon font-size-32" wx:if="{{tItem.price(item.upPrice,item.price).cny}}">¥</view>
+                            <view class="font-size-52">{{tItem.price(item.upPrice,item.price).txt}}</view>
+                        </view>
+                        <view catchtap="showPriceDetail" class="sleeper-detail" data-index="{{index}}" wx:if="{{item.upPrice>0}}">
+                            <view class="detailbtn-new">详情</view>
+                            <view class="detailtri-new"></view>
+                        </view>
+                    </view>
+                    <view class="seat-num flex1 text-right font-size-36 {{item.num>=21?'num-light':''}}" style="{{isCareMode&&item.num==0?'color: #999':''}}">
+                        <view>{{item.num>=21?'有票':item.num?item.num:'--'}}{{item.num>=21?'':item.num?'张':''}}</view>
+                    </view>
+                    <view class="seat-btn flex1 text-right">
+                        <block wx:if="{{item.price&&item.price!=0&&item.num!==''}}">
+                            <block wx:if="{{trainFilter.trainType==1}}">
+                                <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:if="{{item.num>0}}">
+                                    <button class="button" formType="submit">预订</button>
+                                </form>
+                                <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:elif="{{trainFilter.less1hours}}">
+                                    <button class="button btn-rob" formType="submit">抢票</button>
+                                </form>
+                                <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:else>
+                                    <button class="button btn-rob" formType="submit">{{item.houBuSeatFlag==1?'候补抢票':'抢票'}}</button>
+                                </form>
+                            </block>
+                            <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:elif="{{trainFilter.trainType==2||trainFilter.trainType==3||trainFilter.trainType==4}}">
+                                <button class="button btn-rob" formType="submit">预约抢票</button>
+                            </form>
+                            <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:elif="{{trainFilter.trainType==5}}">
+                                <button class="button btn-rob" formType="submit">{{item.houBuSeatFlag==1?'候补抢票':'抢票'}}</button>
+                            </form>
+                            <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:elif="{{trainFilter.trainType==8}}">
+                                <button class="button btn-rob" formType="submit">抢票</button>
+                            </form>
+                        </block>
+                        <form bindsubmit="seatItemClickFn" data-index="{{index}}" reportSubmit="true" wx:elif="{{(item.num>0||item.num==='')&&trainFilter.trainType==1}}">
+                            <button class="button" formType="submit">预订</button>
+                        </form>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view wx:if="{{!shareCheckStatus&&tItem.showPreGrabBuyMore(trainFilter.trainType,hasGetHxPlan,hxDownData,isCareMode)}}">
+            <hxTrain bind:buyMorePlan="buyMorePlan" blockMixSFC="{{blockMixSFC}}" gaibanAB="{{listUIAB}}" hxDataList="{{hxDownData}}" hxItemMixCount="{{hxItemMixCount}}" hxListMixStyle="{{hxListMixStyle}}" hxListMixStyleType="{{hxListMixStyleType}}" hxMixDiscountTags="{{hxMixDiscountTags}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" listInfo="{{listInfo}}" preDuoMai="{{true}}" urlOptions="{{urlOptions}}"></hxTrain>
+        </view>
+        <hxTrain bind:buyMorePlan="buyMorePlan" blockMixSFC="{{blockMixSFC}}" gaibanAB="{{listUIAB}}" hxDataList="{{hxDownData}}" hxItemMixCount="{{hxItemMixCount}}" hxListMixStyle="{{hxListMixStyle}}" hxListMixStyleType="{{hxListMixStyleType}}" hxMixDiscountTags="{{hxMixDiscountTags}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" listInfo="{{listInfo}}" showHxPlane="{{showHxPlane}}" urlOptions="{{urlOptions}}" wx:elif="{{!shareCheckStatus&&!listUIAB&&hasGetHxPlan&&hxDownData&&hxDownData.length&&!isCareMode}}"></hxTrain>
+    </view>
+    <block wx:if="{{listUIAB}}">
+        <hxTrain bind:buyMorePlan="buyMorePlan" blockMixSFC="{{blockMixSFC}}" gaibanAB="{{listUIAB}}" hxDataList="{{hxDownData}}" hxItemMixCount="{{hxItemMixCount}}" hxListMixStyle="{{hxListMixStyle}}" hxListMixStyleType="{{hxListMixStyleType}}" hxMixDiscountTags="{{hxMixDiscountTags}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" listInfo="{{listInfo}}" showHxPlane="{{showHxPlane}}" urlOptions="{{urlOptions}}" wx:if="{{!shareCheckStatus&&!tItem.showPreGrabBuyMore(trainFilter.trainType,hasGetHxPlan,hxDownData,isCareMode)&&hasGetHxPlan&&hxDownData&&hxDownData.length&&!isCareMode}}"></hxTrain>
+    </block>
+    <hxTrain bind:buyMorePlan="buyMorePlan" blockMixSFC="{{blockMixSFC}}" gaibanAB="{{listUIAB}}" hxDataList="{{hxDownData}}" hxItemMixCount="{{hxItemMixCount}}" hxListMixStyle="{{hxListMixStyle}}" hxListMixStyleType="{{hxListMixStyleType}}" hxMixDiscountTags="{{hxMixDiscountTags}}" index="{{index}}" isCareMode="{{isCareMode}}" isNewUI="{{isNewUI}}" listInfo="{{listInfo}}" outside="{{true}}" showHxPlane="{{showHxPlane}}" urlOptions="{{urlOptions}}" wx:if="{{!shareCheckStatus&&hasGetHxPlan&&hxDownData&&hxDownData.length&&isCareMode}}"></hxTrain>
+</block>
+
+<wxs module="tItem" src="../../../page/mergeTrain/preload/list/component/item/item.wxs"/>
+<wxs module="xTrain" src="../../../page/mergeTrain/preload/list/train.wxs"/>

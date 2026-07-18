@@ -1,0 +1,39 @@
+<import src="../train_bus_tpl.wxml"></import>
+<block wx:if="{{util.judgeTrainModule(active,trainActive)}}">
+    <view class="topBanner new_top_banner {{bigEvent?'big-event-gray':''}}" hidden="{{trainActive!=1}}" wx:if="{{!closeTopAdv&&metroTopAdvertList.length>0}}">
+        <view>
+            <template is="swiper" data="{{swiperImgs:metroTopAdvertList,operationJump:'operationJump',closeBanner:'closeBanner',jumpAppSucc:'jumpAppSucc',jumpAppFail:'jumpAppFail',project:'metro',autoplay:active==0&&pageShow,current:metroBannercurrent}}"></template>
+        </view>
+    </view>
+    <traincrowd bind:receiveRights="receiveTrainRights" trainCrowdData="{{trainCrowdData}}" wx:if="{{trainCrowdData.bgImage}}"></traincrowd>
+    <view class="train_tool_box">
+        <traintoolbox traintoolbox="{{trainToolBox}}" wx:if="{{trainToolBox.main&&trainToolBox.main.length>0}}"></traintoolbox>
+    </view>
+    <view class="train_discount">
+        <traindiscount trainHourInfo="{{trainHourInfo}}" wx:if="{{trainHourInfo.departureDate}}"></traindiscount>
+    </view>
+    <view class="flex jpModule-new" wx:if="{{trainAdList&&(trainAdList.length==3||trainAdList.length==4)}}">
+        <view class="f-m-box">
+            <view class="train-crowd">
+                <view class="crowd-activity flex">
+                    <view class="ope-left flex">
+                        <imgLazy bindtap="jumpCrowdAc" data-from="0" imgclass="ope-big-img" src="{{trainAdList[0].img}}" transbg="{{true}}"></imgLazy>
+                    </view>
+                    <view class="ope-right flex" wx:if="{{trainAdList.length==3}}">
+                        <imgLazy bindtap="jumpCrowdAc" data-from="1" imgclass="ope-img-top" src="{{trainAdList[1].img}}" transbg="{{true}}"></imgLazy>
+                        <imgLazy bindtap="jumpCrowdAc" data-from="2" imgclass="ope-img" src="{{trainAdList[2].img}}" transbg="{{true}}"></imgLazy>
+                    </view>
+                    <view class="ope-right flex" wx:else>
+                        <imgLazy bindtap="jumpCrowdAc" data-from="1" imgclass="ope-img-top" src="{{trainAdList[1].img}}" transbg="{{true}}"></imgLazy>
+                        <view class="ope-right-bottom">
+                            <imgLazy bindtap="jumpCrowdAc" data-from="2" imgclass="ope-right-bottom-img r10" src="{{trainAdList[2].img}}" transbg="{{true}}"></imgLazy>
+                            <imgLazy bindtap="jumpCrowdAc" data-from="3" imgclass="ope-right-bottom-img" src="{{trainAdList[3].img}}" transbg="{{true}}"></imgLazy>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</block>
+
+<wxs module="util" src="../index.wxs"/>

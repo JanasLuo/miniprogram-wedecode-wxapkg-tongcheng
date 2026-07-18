@@ -1,0 +1,5 @@
+<template name="loadingView">
+    <view class="loading-view">
+        <image class="loading-img" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/cyc.png"></image>
+    </view>
+</template>

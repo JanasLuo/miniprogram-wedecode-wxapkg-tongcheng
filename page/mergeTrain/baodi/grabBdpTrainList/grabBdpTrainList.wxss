@@ -1,0 +1,173 @@
+@import "../page/traincommon/style/common.wxss";
+
+.main {
+    background: #f1f4f9 linear-gradient(#06c584,#06c584 67%,rgba(6,197,132,0)) 0 0/100% 50vh no-repeat;
+    height: 100%;
+    position: relative
+}
+
+.bdp-tips {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/bdp/bg-1th.png") 0 0/100% 100% no-repeat;
+    margin: 8rpx 0 -4rpx 16rpx;
+    padding: 24rpx 24rpx 28rpx
+}
+
+.bdp-tips .robot {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/bdp/robot.png") no-repeat;
+    background-size: 100%;
+    height: 64rpx;
+    width: 64rpx
+}
+
+.bdp-tips .tips {
+    color: #fff;
+    font-size: 24rpx;
+    line-height: 1;
+    padding-left: 12rpx
+}
+
+.bdp-tips .tips .title {
+    font-size: 32rpx;
+    font-weight: 700
+}
+
+.bdp-tips .tips .title wx-text {
+    color: #fff44a;
+    padding-left: 8rpx
+}
+
+.bdp-tips .tips .sub {
+    padding-top: 12rpx
+}
+
+.bd-explain-image {
+    height: 1040rpx;
+    width: 100%
+}
+
+.main-page {
+    background: #f1f4f9 linear-gradient(#fff,#f1f4f9) 0 0/100% 128rpx no-repeat;
+    border-radius: 20rpx 20rpx 0 0;
+    overflow: hidden;
+    position: relative
+}
+
+.scroll-view {
+    -webkit-overflow-scrolling: touch;
+    height: 100%
+}
+
+.scroll-box {
+    padding-bottom: 60rpx
+}
+
+.train-list-box {
+    line-height: 1
+}
+
+.train-list-box .item-date {
+    background: #fff;
+    border-radius: 20rpx;
+    margin: 16rpx 16rpx 0;
+    padding: 0 16rpx 16rpx
+}
+
+.train-list-box .item-date .departdate {
+    background: url("https://file.40017.cn/trainwechat/product/miniapp/bdp/time.png") 16rpx/32rpx 32rpx no-repeat;
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 80rpx;
+    line-height: 80rpx;
+    padding-left: 56rpx
+}
+
+.train-list-box .item-date .item {
+    background: #fafafa;
+    border-radius: 20rpx;
+    font-size: 24rpx;
+    margin-top: 16rpx;
+    padding: 24rpx 32rpx 24rpx 20rpx
+}
+
+.train-list-box .item-date .item:nth-child(2) {
+    margin-top: 0
+}
+
+.train-list-box .item .time {
+    font-size: 40rpx;
+    font-weight: 700;
+    position: relative
+}
+
+.train-list-box .item .station {
+    padding-top: 16rpx
+}
+
+.train-list-box .item .grab {
+    color: #ff7864;
+    padding-left: 4rpx
+}
+
+.train-list-box .item .info {
+    color: #666;
+    font-size: 22rpx;
+    text-align: center
+}
+
+.train-list-box .item .info .line {
+    background: #dfdfdf;
+    height: 2rpx;
+    margin: 8rpx auto;
+    position: relative;
+    width: 110rpx
+}
+
+.train-list-box .item .info .line:after,.train-list-box .item .info .line:before {
+    border: 2rpx solid #dcdcdc;
+    border-radius: 50%;
+    box-sizing: border-box;
+    content: "";
+    height: 12rpx;
+    left: -12rpx;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12rpx
+}
+
+.train-list-box .item .info .line:after {
+    left: auto;
+    right: -12rpx
+}
+
+.train-list-box .item .to {
+    margin-right: 104rpx;
+    text-align: right
+}
+
+.footer {
+    background: #fff;
+    height: 130rpx;
+    padding: 0 20rpx
+}
+
+.footer .btn-confirm {
+    background: #00c777;
+    border-radius: 60rpx;
+    color: #fff;
+    font-size: 36rpx;
+    font-weight: 700;
+    height: 90rpx;
+    line-height: 90rpx;
+    margin-top: 20rpx;
+    text-align: center
+}
+
+.footer .btn-confirm.disabled {
+    background: rgba(0,199,119,.4)
+}
+
+.foot-bottom {
+    height: 34px
+}

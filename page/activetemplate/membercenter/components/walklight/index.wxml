@@ -1,0 +1,13 @@
+<view class="notice" wx:if="{{showNotice&&noticeList&&noticeList.length>0}}">
+    <image bindtap="closeNotice" class="img" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/memberpro/home/icon_close.png"></image>
+    <swiper circular vertical class="content" current="{{noticeSwiperIndex}}">
+        <swiper-item class="flex" wx:for="{{noticeList}}" wx:key="sortNo">
+            <view class="noticeWrap">
+                <view bind:transitionend="noticeTransitionEnd" class="noticeCont {{'noticeCont'+index}} {{item.positionStart?'start':'end'}}" style="transition: {{item.noticeTransition}};-webkit-transition: {{item.noticeTransition}}">
+                    <rich-text class="noticeTxt {{'noticeTxt'+index}}" nodes="{{item.noticeContent}}"></rich-text>
+                </view>
+            </view>
+            <view bindtap="clickNoticeJump" class="btn" data-item="{{item}}" wx:if="{{item.linkAddr}}">查看</view>
+        </swiper-item>
+    </swiper>
+</view>

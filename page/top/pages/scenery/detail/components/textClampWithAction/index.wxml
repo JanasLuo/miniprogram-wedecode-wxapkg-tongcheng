@@ -1,0 +1,21 @@
+<view class="clamp-wrapper {{textClass}}">
+    <view class="content-container" style="{{!isExpanded&&hasOverflow&&exactLineHeight?'max-height:'+exactLineHeight*2+'px; overflow: hidden;':''}}">
+        <rich-text nodes="{{contentText}}"></rich-text>
+        <view class="w-full flex justify-end mt-1" wx:if="{{isMeasured&&isExpanded&&hasOverflow}}">
+            <view catchtap="toggleExpand" class="action-btn click-area" hoverClass="btn-hover">收起<mpImage myClass="arrow rotate-180" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/expand_arrow_top_new@2x.png"></mpImage>
+            </view>
+        </view>
+    </view>
+    <view class="absolute-action" wx:if="{{isMeasured&&!isExpanded&&hasOverflow}}">
+        <view class="fade-mask"></view>
+        <view catchtap="toggleExpand" class="btn-content click-area" hoverClass="btn-hover">
+            <view class="ellipsis">...</view>
+            <text class="btn-text">展开</text>
+            <mpImage myClass="arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/expand_arrow_top_new@2x.png"></mpImage>
+        </view>
+    </view>
+    <view class="measure-container">
+        <rich-text nodes="{{contentText}}"></rich-text>
+    </view>
+    <view class="measure-line">A</view>
+</view>

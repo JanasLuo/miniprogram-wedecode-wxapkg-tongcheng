@@ -1,0 +1,35 @@
+.bg1 {
+    background: rgba(255,106,57,.5)
+}
+
+.no-repeat {
+    background-repeat: no-repeat
+}
+
+.cover {
+    background-size: cover
+}
+
+.contain {
+    background-size: contain
+}
+
+.bg-center .center {
+    background-position: 50%
+}
+
+.bg-fafafa {
+    background: #fafafa
+}
+
+.bg-fff,.bg-white {
+    background: #fff
+}
+
+.bg-size100 {
+    background-size: 100% 100%
+}
+
+.bg-e6e6e6 {
+    background: #e6e6e6
+}

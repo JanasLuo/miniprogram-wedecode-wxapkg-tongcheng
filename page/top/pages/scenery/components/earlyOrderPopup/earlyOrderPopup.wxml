@@ -1,0 +1,14 @@
+<popupPageContainer bind:close="closeEarlyPopup" visible="{{visiableEarlyPopup}}">
+    <view class="early-popup" wx:if="{{visiableEarlyPopup}}">
+        <view class="early-popup-content">
+            <image class="early-popup-content-bg-image" src="https://file.40017.cn/img140017cnproduct/2023/main_mini/early-popup-img.png"></image>
+            <view class="early-popup-content-title">
+                <text class="title-text">{{title}}</text>
+            </view>
+            <view class="early-popup-content-description">
+                <view class="early-popup-content-description-text">{{earlyBookDes}}</view>
+            </view>
+            <view bindtap="closeEarlyPopup" class="early-popup-content-btn" data-type="btn">知道了</view>
+        </view>
+    </view>
+</popupPageContainer>

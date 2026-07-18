@@ -1,0 +1,13 @@
+<popMask id="pop">
+    <view class="item-wrap">
+        <view class="tips flex-box v-flex-center" wx:if="{{tips}}">{{tips}}</view>
+        <view bindtap="selected" class="item" data-index="{{index}}" wx:for="{{certTypes}}" wx:key="id">
+            <view class="{{selectedIndex==index&&'checked'}} {{item.disabled&&'disabled'}}">{{item.text}}</view>
+            <view class="checked-icon" wx:if="{{selectedIndex==index&&!item.disabled}}">
+                <image class="checked-img" src="https://file.40017.cn/trainwechat/product/img/20190716/yesIcon.png"></image>
+            </view>
+            <view class="thin-border-bottom" wx:if="{{index<certTypes.length-1}}"></view>
+        </view>
+        <view class="pad"></view>
+    </view>
+</popMask>

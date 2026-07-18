@@ -1,0 +1,1 @@
+{"component":true,"styleIsolation":"apply-shared","usingComponents":{"virtual-render-control":"/page/hotelfw/components/virtual-render-control/index","better-snapshot":"/page/hotelfw/components/better-snapshot/index","biz-filter-clander":"./components/biz-filter-clander/index","biz-filter-fast":"./components/biz-filter-fast/index"},"componentPlaceholder":{},"renderer":"skyline"}

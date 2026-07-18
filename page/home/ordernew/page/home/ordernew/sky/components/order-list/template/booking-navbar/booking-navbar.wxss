@@ -1,0 +1,40 @@
+.book-navbar {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20rpx;
+    display: flex;
+    height: 90rpx;
+    margin: 0 auto 16rpx;
+    padding: 20rpx;
+    width: 710rpx
+}
+
+.book-navbar .book-navbar__icon {
+    flex-shrink: 0;
+    height: 57rpx;
+    width: 57rpx
+}
+
+.book-navbar .book-navbar__content {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    margin-left: 10rpx
+}
+
+.book-navbar .book-navbar__content .content-label {
+    color: #000;
+    font-size: 24rpx;
+    line-height: 28rpx
+}
+
+.book-navbar .book-navbar__aside {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0
+}
+
+.book-navbar .book-navbar__aside .detail-icon {
+    height: 20rpx;
+    width: 20rpx
+}

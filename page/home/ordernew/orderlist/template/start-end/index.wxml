@@ -1,0 +1,20 @@
+<template name="start-end">
+    <view class="start-end-trip {{LightStatus==='zhihui'?'canceled':''}}" wx:for="{{Contents}}" wx:for-index="idx" wx:for-item="items" wx:key="idx">
+        <view class="titles">
+            <view class="start-end">
+                <view class="title-box" wx:for="{{items.Titles}}" wx:key="index">
+                    <text class="cricle"></text>
+                    <text class="title">{{item.Title}}</text>
+                </view>
+            </view>
+            <view class="right">
+                <view class="price {{IsPayBtnShow==1?'price-pay':''}}" vIf="{{OrderAmount}}">
+                    <text class="price-symbol" wx:if="{{OrderAmount.Currency&&OrderAmount.CostAmount>0}}">{{OrderAmount.Currency}}</text>
+                    <text class="price-num" wx:if="{{OrderAmount.CostAmount>0}}">{{OrderAmount.CostAmount}}</text>
+                    <view class="price-member" wx:if="{{OrderAmount.Desc}}">{{OrderAmount.Desc}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="desc" wx:for="{{items.Descriptions}}" wx:key="index">{{item.Desc}}</view>
+    </view>
+</template>

@@ -1,0 +1,95 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.main-entry-scroller {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 8rpx 0 24rpx
+}
+
+.msg-box {
+    position: relative
+}
+
+.msg-box .text {
+    background: #ff6257;
+    border-radius: 12rpx;
+    color: #fff;
+    font-size: 18rpx;
+    font-weight: 500;
+    line-height: 24rpx;
+    padding: 0 6rpx;
+    position: absolute;
+    right: 6rpx;
+    text-align: center;
+    top: -4rpx
+}
+
+.main-entry-scroller.width-equal {
+    padding: 8rpx 20rpx 24rpx
+}
+
+.main-entry-scroller.width-equal .main-entry-item {
+    flex-grow: 0;
+    width: var(--width)
+}
+
+.main-entry-scroller.width-auto .main-entry-item {
+    box-sizing: initial;
+    flex-grow: 1;
+    min-width: 104rpx
+}
+
+.main-entry-scroller.width-auto .main-entry-item:first-child {
+    padding-left: 24rpx
+}
+
+.main-entry-scroller.width-auto .main-entry-item:last-child {
+    padding-right: 24rpx
+}
+
+.main-entry-item {
+    flex-shrink: 0;
+    padding: 0 4rpx;
+    position: relative
+}
+
+.main-entry-content {
+    background: #fff;
+    border-radius: 24rpx;
+    box-shadow: 0 8rpx 16rpx 0 rgba(0,0,0,.04);
+    height: 104rpx;
+    padding: 10rpx;
+    text-align: center
+}
+
+.main-entry-icon {
+    height: 48rpx;
+    vertical-align: middle;
+    width: 48rpx
+}
+
+.main-entry-text {
+    color: #333;
+    font-size: 22rpx;
+    line-height: 36rpx;
+    text-align: center
+}
+
+.main-entry-popover {
+    background: #ff6257;
+    border-radius: 14rpx 14rpx 14rpx 0;
+    box-sizing: initial;
+    color: #fff;
+    font-size: 18rpx;
+    font-weight: 600;
+    line-height: 1;
+    max-width: 90rpx;
+    padding: 6rpx 8rpx;
+    position: absolute;
+    right: -6rpx;
+    top: -6rpx
+}
+
+.main-entry-item:last-child .main-entry-popover {
+    right: 18rpx
+}

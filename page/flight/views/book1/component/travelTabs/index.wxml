@@ -1,0 +1,23 @@
+<import src="./page/flight/views/book1/modules/passenger/template/passenger-selector.wxml"></import>
+<view class="tabs_flow {{isFixed?'':'tabs_flow_relative'}} {{careModeFlag?'care-mode':''}} {{wxs.getHeight(isFixed&&tabList[cIndex].t==='kk',kkNewFilters,transferFilters)}}">
+    <view id="tabs-bar" wx:if="{{!isOpenToFixed||isFixed}}">
+        <view class="tabs">
+            <view class="align-center tab-inner">
+                <block wx:for="{{tabList}}" wx:key="index">
+                    <block wx:if="{{tabList.length>2}}">
+                        <view class="v-line" wx:if="{{cIndex==0&&index==2||cIndex==2&&index==1}}"></view>
+                    </block>
+                    <view catchtap="switchTab" class="flex-center tab-item {{index==cIndex?'tab-check':''}}" data-index="{{index}}" data-type="{{item.t}}">
+                        <view class="name lh-1">{{item.n}}<iconx class="explain" extendStyle="color:{{index==cIndex?'#06C584':'#666666'}};font-size:22rpx;" name="information-line" wx:if="{{item.t=='kk'}}"></iconx>
+                        </view>
+                        <view class="price lh-1">¥{{item.p}}起</view>
+                    </view>
+                </block>
+                <view class="item-bg" style="left:{{wxs.getL(tabList.length,cIndex)}}rpx;width:{{wxs.getW(tabList.length,cIndex)}}rpx"></view>
+            </view>
+            <template is="KK_FILTERS" data="{{transferFilters:transferFilters,kkNewFilters:kkNewFilters,isFixed:isFixed}}" wx:if="{{tabList[cIndex].t==='kk'&&transferFilters&&transferFilters.length}}"></template>
+        </view>
+    </view>
+</view>
+
+<wxs module="wxs" src="../../../page/flight/views/book1/component/travelTabs/index.wxs"/>

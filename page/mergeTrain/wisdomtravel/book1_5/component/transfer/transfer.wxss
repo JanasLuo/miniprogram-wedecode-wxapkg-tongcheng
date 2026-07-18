@@ -1,0 +1,326 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+.transfer-wrap {
+    padding-top: 28rpx
+}
+
+.trip-time {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 36rpx;
+    position: relative;
+    width: 100rpx
+}
+
+.trip-time-end {
+    text-align: right
+}
+
+.trip-time-first {
+    position: relative
+}
+
+.trip-time-second {
+    padding-left: 40rpx;
+    position: relative
+}
+
+.trip-time-second.trip-time-second-ttt {
+    padding-left: 0rpx
+}
+
+.trip-date {
+    display: flex;
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    position: absolute;
+    top: -22rpx;
+    white-space: nowrap
+}
+
+.trip-date wx-text {
+    display: inline-block;
+    margin-left: 4rpx
+}
+
+.trip-date.trip-date-3,.trip-time-first .trip-date {
+    right: 0
+}
+
+.trip-time-second .trip-date {
+    left: 40rpx
+}
+
+.trip-bottom-center,.trip-top-center {
+    color: #999;
+    font-size: 28rpx;
+    font-weight: 400;
+    line-height: 28rpx;
+    text-align: center
+}
+
+.trip-station {
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 22rpx;
+    line-height: 22rpx;
+    min-width: 120rpx
+}
+
+.trip-station-second {
+    padding-left: 40rpx
+}
+
+.trip-station-third {
+    text-align: right
+}
+
+.trip-segment-wrap {
+    align-items: center;
+    display: flex;
+    min-width: 168rpx
+}
+
+.trip-segment-wrap .trip-segment:first-child {
+    justify-content: flex-start
+}
+
+.trip-segment-wrap .trip-segment:last-child {
+    justify-content: flex-end
+}
+
+.trip-segment wx-text {
+    display: inline-block;
+    margin-left: 11rpx
+}
+
+.trip-bottom-center {
+    font-size: 22rpx;
+    line-height: 22rpx;
+    white-space: nowrap
+}
+
+.trip-middle {
+    height: 36rpx;
+    margin: 8rpx 0;
+    position: relative;
+    z-index: 0
+}
+
+.trip-middle-line {
+    height: 4rpx;
+    left: 0;
+    position: absolute;
+    top: 16rpx;
+    width: 100%;
+    z-index: 1
+}
+
+.trip-middle-line wx-view {
+    background: #e6e6e6;
+    height: 4rpx;
+    position: relative;
+    width: 100%
+}
+
+.trip-middle-line wx-view::after,.trip-middle-line wx-view::before {
+    background: #d8d8d8;
+    border-radius: 12rpx;
+    content: "";
+    height: 12rpx;
+    position: absolute;
+    top: -4rpx;
+    width: 12rpx
+}
+
+.trip-middle-line wx-view::before {
+    left: 0
+}
+
+.trip-middle-line wx-view::after {
+    right: 0
+}
+
+.trip-middle-info {
+    padding: 0 48rpx;
+    width: 100%;
+    z-index: 2
+}
+
+.trip-segment {
+    align-items: center;
+    background: #fff;
+    border-radius: 22rpx;
+    display: flex;
+    font-weight: 400;
+    height: 36rpx;
+    padding: 0 16rpx
+}
+
+.trip-segment,.trip-segment .segment-arrow-right {
+    color: #333;
+    font-size: 22rpx
+}
+
+.trip-segment::before {
+    border-color: #ddd;
+    border-radius: 44rpx
+}
+
+.trip-segment-center .border-all {
+    background: #f5f8fc;
+    border-radius: 22rpx;
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 36rpx;
+    padding: 0 16rpx
+}
+
+.trip-segment-center .border-all::before {
+    border-color: #ddd;
+    border-radius: 44rpx
+}
+
+.segment-transfer-icon {
+    background-image: url(//file.40017.cn/trainwechat/hx/icon-bk15-transfer.png);
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 20rpx;
+    margin-right: 4rpx;
+    width: 20rpx
+}
+
+.transfer-split {
+    height: 0rpx;
+    margin-top: 32rpx;
+    padding-bottom: 32rpx;
+    position: relative;
+    width: 100%
+}
+
+.transfer-split::before {
+    background-image: linear-gradient(90deg,#d9dee2 0,#d9dee2 40%,transparent 0);
+    background-repeat: repeat-x;
+    background-size: 10rpx 1rpx;
+    content: "";
+    display: block;
+    height: 1rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0rpx
+}
+
+.transfer-bottom {
+    align-items: center;
+    display: flex
+}
+
+.transfer-bottom-time,.transfer-bottom-type {
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 22rpx;
+    line-height: 22rpx
+}
+
+.transfer-bottom-type wx-text {
+    color: #ff6a39
+}
+
+.transfer-bottom-time {
+    font-weight: 400
+}
+
+.transfer-bottom-time wx-text.tred {
+    color: #ff6a39
+}
+
+.transfer-bottom-action {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 400;
+    height: 22rpx;
+    line-height: 22rpx;
+    margin-left: 12rpx
+}
+
+.transfer-bottom-action wx-text {
+    color: #5680e9
+}
+
+.highlight-right-arrow {
+    background-image: url("https://file.40017.cn/wisdomtravel/icon/wismini/flight-info-highlight-arrow-right.png");
+    background-position: 0 0;
+    background-repeat: no-repeat;
+    background-size: 20rpx;
+    height: 22rpx;
+    width: 22rpx
+}
+
+.trip-segment-center .border-all.trip-huancheng {
+    background: #f5f8fc;
+    border-radius: 4rpx;
+    color: #333;
+    font-size: 20rpx;
+    font-weight: 500;
+    height: 52rpx;
+    text-align: center;
+    width: 52rpx
+}
+
+.trip-segment-center .border-all.trip-huancheng::before {
+    border-color: #ddd;
+    border-radius: 8rpx
+}
+
+.huancheng-text {
+    line-height: 20rpx;
+    white-space: nowrap
+}
+
+.transfer-wrap-ttt .trip-segment {
+    padding: 0 8rpx
+}
+
+.transfer-wrap-ttt .trip-segment-wrap {
+    min-width: 146rpx
+}
+
+.transfer-wrap-ttt .trip-middle {
+    height: 52rpx;
+    margin: 0rpx 0 2rpx
+}
+
+.transfer-wrap-ttt .trip-middle-line {
+    top: 24rpx
+}
+
+.transfer-wrap-ttt .trip-top-center {
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.transfer-wrap-ttt .trip-time-first .trip-date {
+    left: 0;
+    right: none
+}
+
+.transfer-wrap-ttt .trip-station-second {
+    padding-left: 0rpx
+}
+
+.transfer-bottom-2 {
+    margin-top: 16rpx
+}
+
+.l0 {
+    left: 0!important
+}

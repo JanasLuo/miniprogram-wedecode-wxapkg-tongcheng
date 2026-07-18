@@ -1,0 +1,145 @@
+.omission1 {
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-all
+}
+
+.limited-rights {
+    align-items: center;
+    background: #fdf3f3;
+    border-radius: 12rpx;
+    box-sizing: border-box;
+    display: flex;
+    height: 72rpx;
+    margin: 0 30rpx;
+    padding: 10rpx 20rpx;
+    position: relative
+}
+
+.limited-rights .countD {
+    background: #ffe1e1;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    color: #ff5346;
+    flex-shrink: 0;
+    font-size: 20rpx;
+    height: 36rpx;
+    margin-right: 10rpx;
+    min-width: 185rpx;
+    padding: 0 10rpx
+}
+
+.limited-rights .p {
+    color: #000;
+    flex: 1;
+    font-size: 24rpx;
+    font-weight: 600
+}
+
+.limited-rights .btn {
+    align-items: center;
+    border: 2rpx solid #ff5346;
+    border-radius: 22rpx;
+    box-sizing: border-box;
+    color: #ff5346;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 20rpx;
+    font-weight: 600;
+    height: 44rpx;
+    justify-content: center;
+    width: 100rpx
+}
+
+.limited-task {
+    margin: 30rpx;
+    position: relative
+}
+
+.limited-task .title-m {
+    color: #000;
+    font-size: 32rpx;
+    font-weight: 500;
+    margin-bottom: 25rpx
+}
+
+.limited-task .title-m .p {
+    color: #666;
+    display: inline-block;
+    font-size: 24rpx;
+    margin-left: 4rpx
+}
+
+.limited-task .content {
+    align-items: center;
+    background: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0rpx 4rpx 24rpx 0rpx rgba(0,0,0,.1);
+    box-sizing: border-box;
+    display: flex;
+    padding: 20rpx 30rpx
+}
+
+.limited-task .content .left {
+    flex: 1
+}
+
+.limited-task .content .left .p {
+    color: #000;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.limited-task .content .left .sub {
+    align-items: center;
+    color: #b19160;
+    display: flex;
+    font-size: 24rpx;
+    margin: 5rpx 0 10rpx
+}
+
+.limited-task .content .left .sub wx-image {
+    height: 25rpx;
+    margin-right: 4rpx;
+    width: 20rpx
+}
+
+.limited-task .content .left .ul {
+    display: flex;
+    overflow-x: scroll;
+    width: 100%
+}
+
+.limited-task .content .left .ul .li {
+    align-items: center;
+    background: #ffeaea;
+    border-radius: 8rpx;
+    color: #ff5346;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 20rpx;
+    height: 36rpx;
+    justify-content: center;
+    padding: 0 10rpx
+}
+
+.limited-task .content .left .ul .li:not(:last-child) {
+    margin-right: 5rpx
+}
+
+.limited-task .content .btn {
+    align-items: center;
+    background: #ff5346;
+    border-radius: 8rpx;
+    color: #fff;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    height: 54rpx;
+    justify-content: center;
+    margin-left: 20rpx;
+    width: 120rpx
+}

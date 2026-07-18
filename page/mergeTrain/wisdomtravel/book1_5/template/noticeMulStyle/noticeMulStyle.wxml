@@ -1,0 +1,67 @@
+<template name="book15TcDuomaiNotice">
+    <view catchtap="showTransferInfo" class="remind-notice-box duomai" data-type="tcDuomai">
+        <view class="remind-notice-title duomai">
+            <view>
+                <text class="bloder">{{tcDuomaiInfo.onStation}}站</text>上车，在<text class="bloder">{{tcDuomaiInfo.transferStation}}站</text>换座，在<text class="bloder">{{tcDuomaiInfo.offStation}}站</text>下车</view>
+            <view class="learn-more-box tcduomai-learn-more">
+                <view>第{{tcDuomaiInfo.buyMoreSegment}}程向{{tcDuomaiInfo.buyMoreDire}}多买{{tcDuomaiInfo.buyMoreStep}}站</view>
+                <view class="learn-more">实景指引<i class="highlight-right-arrow"></i>
+                </view>
+            </view>
+        </view>
+        <view class="u-candy">
+            <image class="image-item1" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/candy.png"></image>
+        </view>
+    </view>
+</template>
+<template name="book15RemindNotice">
+    <view class="remind-notice-box" wx:if="{{trafficInfos[0]&&trafficInfos[1]&&trafficInfos[0].trainCode!==trafficInfos[1].trainCode}}">
+        <view catchtap="showTransferInfo" class="remind-notice-title" data-type="1">列车抵达「{{trafficInfos[1].fromStation}}站」后车次号变更为{{trafficInfos[1].trafficNo}}，无需换车，仅需在车内换个座<view class="learn-more-box">
+                <span class="learn-more">查看详情<i class="highlight-right-arrow"></i>
+                </span>
+            </view>
+        </view>
+        <view class="u-candy">
+            <image class="image-item1" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/candy.png"></image>
+        </view>
+    </view>
+    <view catchtap="showTransferInfo" class="remind-notice-box" data-list="{{list}}" data-type="{{type}}" wx:elif="{{list&&list.length}}">
+        <view class="remind-notice-title" wx:if="{{list&&list.length==1}}">
+            <span class="notice-t-name" wx:if="{{list[0].nd}}">{{list[0].nd}}：</span>
+            <span class="remind-notice-content" wx:if="{{list[0].nr}}">{{list[0].nr}}</span>
+            <view class="learn-more-box">
+                <span class="learn-more">
+                    <block wx:if="{{type==1}}">实景指引</block>
+                    <block wx:else>了解更多</block>
+                    <i class="highlight-right-arrow"></i>
+                </span>
+            </view>
+        </view>
+        <view class="remind-notice-title" wx:if="{{list&&list.length>1}}">
+            <span class="notice-t-name" wx:for="{{list}}" wx:for-index="listIndex" wx:for-item="listItem" wx:key="listIndex">{{listItem.nd}}{{listIndex+1!=list.length?'、':''}}</span>
+            <span class="remind-notice-content mul-notice">等{{list.length}}条提醒</span>
+        </view>
+        <view class="u-candy">
+            <image class="image-item1" mode="aspectFit" src="https://file.40017.cn/wisdomtravel/icon/wismini/candy.png"></image>
+        </view>
+    </view>
+</template>
+<template name="book15FFRemindNotice">
+    <view class="border-top fr-notice-top"></view>
+    <view class="align-center notice-wrapper notice-wrapper-ff">
+        <view class="ff-flex-col">
+            <block wx:if="{{list&&list.length}}" wx:for="{{list}}">
+                <view catchtap="showFFRemindNotice" class="fr-notice-box" data-list="{{list}}" data-type="frbook15" wx:if="{{index===0}}">
+                    <view class="fr-notice-item ov1">
+                        <text class="font-bold font22 color-3" style="margin-right:8rpx">{{item.nd}}:</text>
+                        <text class="color-3 font22">{{item.nr}}</text>
+                    </view>
+                    <view class="fr-notice-more align-center">了解更多<hxIcon extendStyle="color:#5680E9;font-size:20rpx;line-height:20rpx" name="arrow-right"></hxIcon>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+</template>
+
+<wxs module="recWxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/template/noticeMulStyle/noticeMulStyle.wxs"/>

@@ -1,0 +1,14 @@
+<template name="maxReducePricePop">
+    <view class="max-reduce-price-pop">
+        <view class="mrpp-bg"></view>
+        <view class="mrpp-header"></view>
+        <view class="mrpp-body">
+            <view class="mrpp-body-title">恭喜您选中大额优惠的中转航班</view>
+            <view class="mrpp-body-content">最高可优惠¥{{maxReducePrice}}</view>
+            <view class="mrpp-body-tip">价格实时变动，手慢无～</view>
+        </view>
+        <view class="mrpp-footer">
+            <view catchtap="hideMaxReducePricePop" class="mrpp-footer-btn">知道了</view>
+        </view>
+    </view>
+</template>

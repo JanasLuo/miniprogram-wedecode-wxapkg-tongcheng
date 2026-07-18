@@ -1,0 +1,15 @@
+<view class="modal-mask" wx:if="{{visible}}">
+    <view class="modal-content {{visible?'modal-content--show':''}}">
+        <view class="modal-main">
+            <view class="modal-title">{{title}}<image bindtap="titleIconClick" class="modal-title-icon" mode="widthFix" src="../assets/img/info-{{titleIcon}}.png" wx:if="{{titleIcon}}"></image>
+            </view>
+            <view class="modal-body" style="text-align:{{contentAlign}}">{{content}}</view>
+            <slot wx:if="{{!modalContent}}"></slot>
+        </view>
+        <view class="modal-buttons">
+            <view bindtap="onCancel" class="modal-btn modal-btn-cancel {{!hasConfirmBtn&&'modal-btn-cancel-single'}}" wx:if="{{hasCancelBtn}}">{{cancelText}}</view>
+            <view bindtap="onConfirm" class="modal-btn modal-btn-confirm" wx:if="{{hasConfirmBtn}}">{{confirmText}}</view>
+        </view>
+        <image bindtap="onCancel" class="modal-close" src="../assets/img/modal-close.png" wx:if="{{!hideCloseIcon}}"></image>
+    </view>
+</view>

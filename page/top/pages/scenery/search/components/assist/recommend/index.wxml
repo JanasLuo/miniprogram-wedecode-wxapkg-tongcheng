@@ -1,0 +1,3 @@
+<import src="./page/top/pages/scenery/components/bookInfoLp/template/bookInfoPopCrowdRest.wxml"></import>
+<template is="sug_assist_skeleton" data wx:if="{{loading}}"></template>
+<search-assist-list bind:onItemClick="onItemClick" list="{{list}}" title="热门推荐" wx:elif="{{list.length>1}}"></search-assist-list>

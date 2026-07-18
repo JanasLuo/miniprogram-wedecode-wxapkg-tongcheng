@@ -1,0 +1,77 @@
+.item-wrap {
+    background: #fff;
+    padding-top: 46rpx
+}
+
+.item {
+    box-sizing: border-box;
+    color: #333;
+    font-size: 30rpx;
+    height: 116rpx;
+    padding-left: 32rpx;
+    padding-top: 36rpx;
+    position: relative
+}
+
+.thin-border-bottom {
+    margin-top: 35rpx;
+    position: relative
+}
+
+.thin-border-bottom:before {
+    border-bottom: 2rpx solid #e9e9e9;
+    bottom: 0;
+    box-sizing: border-box;
+    content: "";
+    height: 1rpx;
+    position: absolute;
+    transform: scale(.5,.5);
+    transform-origin: 0 0;
+    width: 200%
+}
+
+.checked {
+    color: #00c777;
+    font-weight: 700
+}
+
+.checked-icon {
+    position: absolute;
+    right: 32rpx;
+    top: 36rpx
+}
+
+.checked-img {
+    height: 36rpx;
+    width: 36rpx
+}
+
+.pad {
+    height: 30rpx
+}
+
+.tips {
+    background-color: #ede8ff;
+    color: #6654e0;
+    font-size: 24rpx;
+    height: 68rpx;
+    margin-top: 28rpx;
+    padding-left: 32rpx
+}
+
+.flex-box {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: flex;
+    width: 100%
+}
+
+.v-flex-center {
+    -webkit-box-align: center;
+    -webkit-align-items: center;
+    align-items: center
+}
+
+.disabled {
+    color: #999
+}

@@ -1,0 +1,320 @@
+@import "../../../../../page/top/styles/font.wxss";
+
+@import "../../../../../page/top/styles/flex.wxss";
+
+@import "../../../../../page/top/styles/ellipsis.wxss";
+
+.hotel-header-coupon {
+    padding-top: 20rpx
+}
+
+.hotel-header-coupon .coupon-scroll,.hotel-header-coupon .rights-scroll {
+    padding-left: 24rpx
+}
+
+.hotel-header-coupon .coupon-scroll.between {
+    padding-right: 24rpx
+}
+
+.hotel-header-coupon .hotel-coupon-container {
+    height: 158rpx;
+    overflow: hidden;
+    position: relative
+}
+
+.hotel-header-coupon .hotel-coupon-container.small {
+    width: 186rpx
+}
+
+.hotel-header-coupon .hotel-coupon-container.middle {
+    margin-right: 10rpx;
+    width: 200rpx
+}
+
+.hotel-header-coupon .hotel-coupon-container.middle:last-child {
+    margin-right: 24rpx
+}
+
+.hotel-header-coupon .hotel-coupon-container.big {
+    width: 226rpx
+}
+
+.hotel-header-coupon .hotel-small-coupon {
+    background: #fffaf9;
+    border: 1rpx solid #ffcec7;
+    border-radius: 20rpx;
+    height: 100%;
+    width: 100%
+}
+
+.hotel-header-coupon .hotel-small-coupon .coupon-price {
+    color: #f30;
+    font-weight: 500;
+    margin-top: 17rpx
+}
+
+.hotel-header-coupon .hotel-small-coupon .coupon-price .pre {
+    font-size: 26rpx
+}
+
+.hotel-header-coupon .hotel-small-coupon .coupon-price .num {
+    font-size: 40rpx;
+    line-height: 40rpx
+}
+
+.hotel-header-coupon .hotel-small-coupon .coupon-title {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    margin-bottom: 9rpx;
+    margin-top: -7rpx;
+    padding: 0 10rpx;
+    text-align: center;
+    width: 100%
+}
+
+.hotel-header-coupon .coupon-to-use {
+    background: linear-gradient(270deg,#ff5526,#ff8133);
+    border-radius: 40rpx;
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 500;
+    line-height: 22rpx
+}
+
+.hotel-header-coupon .hotel-small-coupon .coupon-to-use {
+    height: 46rpx;
+    width: 120rpx
+}
+
+.hotel-big-container {
+    overflow: hidden;
+    position: relative
+}
+
+.hotel-big-container.short {
+    height: 121rpx;
+    width: 346rpx
+}
+
+.hotel-big-container.long {
+    height: 140rpx;
+    width: 702rpx
+}
+
+.hotel-header-coupon .hotel-big-coupon {
+    background: #fffaf9;
+    border: 1rpx solid #ffcec7;
+    border-radius: 20rpx;
+    height: 100%;
+    width: 100%
+}
+
+.hotel-header-coupon .hotel-big-coupon .coupon-price {
+    color: #f30;
+    font-weight: 500;
+    width: 130rpx
+}
+
+.hotel-header-coupon .long .hotel-big-coupon .coupon-price {
+    width: 150rpx
+}
+
+.hotel-header-coupon .hotel-big-coupon .coupon-price .pre {
+    font-size: 26rpx
+}
+
+.hotel-header-coupon .hotel-big-coupon .coupon-info {
+    width: 0
+}
+
+.hotel-header-coupon .long .hotel-big-coupon .coupon-info {
+    margin-left: 58rpx;
+    margin-right: 30rpx
+}
+
+.hotel-header-coupon .short .hotel-big-coupon .coupon-info {
+    margin-left: 28rpx
+}
+
+.hotel-header-coupon .hotel-big-coupon .coupon-info .coupon-info-content {
+    padding-right: 10rpx;
+    width: 100%
+}
+
+.hotel-header-coupon .long .hotel-big-coupon .coupon-info .coupon-info-content {
+    margin-top: -10rpx
+}
+
+.hotel-header-coupon .hotel-big-coupon .coupon-info .coupon-title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-bottom: 9rpx;
+    width: 100%
+}
+
+.hotel-header-coupon .long .hotel-big-coupon .coupon-info .coupon-title {
+    line-height: 42rpx
+}
+
+.hotel-header-coupon .hotel-big-coupon .coupon-info .countdown {
+    color: #ff6b22;
+    font-size: 24rpx;
+    line-height: 24rpx
+}
+
+.hotel-header-coupon .short .hotel-big-coupon .coupon-to-use {
+    height: 40rpx;
+    width: 110rpx
+}
+
+.hotel-header-coupon .long .hotel-big-coupon .coupon-to-use {
+    flex-shrink: 0;
+    font-size: 28rpx;
+    font-weight: 600;
+    height: 64rpx;
+    line-height: 28rpx;
+    width: 168rpx
+}
+
+.hotel-header-coupon .circle {
+    background-color: #fff;
+    border: 1rpx solid #ffe5d5;
+    border-radius: 50%;
+    height: 16rpx;
+    position: absolute;
+    width: 16rpx;
+    z-index: 100
+}
+
+.hotel-header-coupon .hotel-coupon-container .circle {
+    top: 90rpx
+}
+
+.hotel-header-coupon .hotel-big-container.short .circle {
+    left: 122rpx
+}
+
+.hotel-header-coupon .hotel-big-container.long .circle {
+    left: 142rpx
+}
+
+.hotel-coupon-container .circle.left {
+    left: -8rpx
+}
+
+.hotel-coupon-container .circle.right {
+    right: -8rpx
+}
+
+.hotel-big-container .circle.left {
+    top: -8rpx
+}
+
+.hotel-big-container .circle.right {
+    bottom: -8rpx
+}
+
+.hotel-header-coupon .hotel-big-container .line {
+    background-color: #844733;
+    bottom: 0;
+    height: 70rpx;
+    left: 130rpx;
+    margin: auto 0;
+    opacity: .2;
+    position: absolute;
+    top: 0;
+    width: 1rpx
+}
+
+.hotel-header-coupon .hotel-big-container.long .line {
+    height: 80rpx;
+    left: 150rpx
+}
+
+.more-rights-line {
+    height: 100%;
+    width: 22rpx
+}
+
+.more-rights {
+    display: flex;
+    overflow-x: auto
+}
+
+.hotel-rights-container .right-item {
+    width: 160rpx
+}
+
+.more-rights .hotel-rights-container .right-item {
+    width: 140rpx
+}
+
+.hotel-rights-container .right-icon {
+    border-radius: 50%;
+    height: 70rpx;
+    opacity: .7;
+    width: 70rpx
+}
+
+.hotel-rights-container .right-info {
+    margin-top: 15rpx;
+    width: 100%
+}
+
+.right-info .right-title {
+    color: #111;
+    font-size: 24rpx;
+    line-height: 1
+}
+
+.right-info .right-sub-title,.right-info .right-title {
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    word-break: break-all
+}
+
+.right-info .right-sub-title {
+    color: #666;
+    font-size: 20rpx;
+    line-height: 20rpx;
+    margin-top: 10rpx
+}
+
+.hotel-rights-only .right-info .right-sub-title,.hotel-rights-only .right-info .right-title {
+    text-align: start
+}
+
+.hotel-rights-only .right-item {
+    background-color: #fffaf7;
+    border-radius: 12rpx;
+    height: 90rpx;
+    margin-right: 10rpx;
+    padding: 0 20rpx;
+    width: 227rpx
+}
+
+.hotel-rights-only .right-item.more {
+    padding: 0 10rpx;
+    width: 200rpx
+}
+
+.hotel-rights-only .right-item:last-child {
+    margin-right: 24rpx
+}
+
+.hotel-rights-only .right-icon {
+    border-radius: 50%;
+    height: 70rpx;
+    margin-right: 10rpx;
+    opacity: .7;
+    width: 70rpx
+}
+
+.hotel-rights-only .right-info .right-sub-title {
+    margin-top: 14rpx
+}

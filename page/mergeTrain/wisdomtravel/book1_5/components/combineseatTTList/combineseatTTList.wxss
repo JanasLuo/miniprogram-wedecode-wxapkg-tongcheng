@@ -1,0 +1,834 @@
+.thin-border-all,.thin-border-all2 {
+    position: relative;
+    z-index: 1
+}
+
+.thin-border-all2::before,.thin-border-all::before {
+    border: 1px solid rgba(6,197,132,.4);
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    content: "";
+    height: 200%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    -webkit-transform: scale(.5);
+    transform: scale(.5);
+    -webkit-transform-origin: left top;
+    transform-origin: left top;
+    width: 200%;
+    z-index: 1
+}
+
+.tt-routes {
+    background: linear-gradient(180deg,#fff,#fff calc(100% - 155rpx),#eff1f4);
+    border-radius: 32rpx 32rpx 0rpx 0rpx;
+    margin-bottom: -74rpx;
+    padding: 16rpx 32rpx 74rpx;
+    width: 750rpx
+}
+
+.tt-routes2 {
+    padding: 0 16rpx
+}
+
+.tt-inner {
+    background: #fff;
+    border-radius: 20rpx;
+    padding: 16rpx;
+    width: 100%
+}
+
+.tt-seats {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 16rpx;
+    position: relative
+}
+
+.tt-seats.b15-new-style:last-child {
+    margin-bottom: 0
+}
+
+.seats-wrap {
+    display: flex;
+    flex: 1;
+    height: 112rpx;
+    overflow-x: scroll;
+    position: relative
+}
+
+.tt-seats .seat-no {
+    background-color: #f6f6f6;
+    border-radius: 4rpx
+}
+
+.tt-seats .seat-no,.tt-seats .seat-no2 {
+    align-items: center;
+    color: #666;
+    display: flex;
+    flex-direction: column;
+    font-size: 22rpx;
+    height: 110rpx;
+    justify-content: space-around;
+    margin-right: 16rpx;
+    padding: 4rpx 8rpx
+}
+
+.tt-seats .seat-no2 {
+    background: linear-gradient(269deg,#f6f6f6 8%,hsla(0,0%,96%,0) 85%);
+    border-radius: 12rpx
+}
+
+.tt-seats .seat-info {
+    align-items: center;
+    background: #f8f8f8;
+    border-radius: 16rpx;
+    display: flex;
+    flex-direction: column;
+    height: 110rpx;
+    justify-content: center;
+    margin-right: 12rpx;
+    min-width: 190rpx;
+    padding: 24rpx 0;
+    position: relative
+}
+
+.tt-seats.b15-new-style .seat-no2 {
+    height: 102rpx
+}
+
+.tt-seats .seat-info2 {
+    align-items: center;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: 110rpx;
+    justify-content: center;
+    margin-right: 9rpx;
+    padding: 24rpx 32rpx;
+    position: relative
+}
+
+.tt-seats.b15-new-style .seat-info2 {
+    height: auto;
+    padding: 20rpx 32rpx
+}
+
+.seat-info-disable {
+    color: #999
+}
+
+.seat-info .name,.seat-info2 .name {
+    align-items: center;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 600;
+    justify-content: center;
+    line-height: 28rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.seat-info2 .icon-extname {
+    margin-left: 8rpx
+}
+
+.seat-info .name>wx-text,.seat-info2 .name>wx-text {
+    position: relative;
+    z-index: 2
+}
+
+.seat-info .price-discount,.seat-info2 .price-discount {
+    color: #999;
+    font-size: 20rpx;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20rpx;
+    margin-left: 4rpx
+}
+
+.green,.seat-info.seat-active .price-discount,.seat-info2.seat-active .price-discount {
+    color: #06c584
+}
+
+.seat-info .info,.seat-info2 .info {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-top: 12rpx;
+    white-space: nowrap
+}
+
+.seat-active,.seat-active2 {
+    background: #f6fffc url("https://file.40017.cn/trainwechat/hx/icon_tt_seats_checked.png") no-repeat!important;
+    background-position: calc(100% + 2rpx) calc(100% + 2rpx)!important;
+    background-size: 32rpx!important;
+    border: 2rpx solid #06c584;
+    color: #06c584
+}
+
+.seat-active2 {
+    margin-right: 0
+}
+
+.seats-more {
+    border-radius: 12rpx;
+    display: flex;
+    flex-basis: 100%;
+    flex-direction: column;
+    margin: 16rpx 0rpx 0 53rpx;
+    position: relative
+}
+
+.seats-more::before {
+    border-color: rgba(6,197,132,.6)!important;
+    border-radius: 16rpx!important;
+    border-width: 2rpx!important
+}
+
+.seats-more-inner {
+    padding: 20rpx 32rpx
+}
+
+.no-seat-bottom {
+    align-items: center;
+    background: #f8f9fc;
+    border-bottom-left-radius: 16rpx;
+    border-bottom-right-radius: 16rpx;
+    display: flex;
+    justify-content: space-between;
+    line-height: 1;
+    padding: 14rpx 38rpx 14rpx 32rpx;
+    position: relative;
+    z-index: 1
+}
+
+.nsb-left-tip {
+    color: #999;
+    font-size: 20rpx
+}
+
+.nsb-right-btn {
+    align-items: center;
+    color: #5680e9;
+    display: flex;
+    font-size: 20rpx
+}
+
+.seats-more-tip {
+    font-size: 20rpx;
+    line-height: 22rpx
+}
+
+.st-icon {
+    align-items: center;
+    background: #5779a9;
+    border-radius: 4rpx;
+    color: #fff;
+    display: flex;
+    flex-direction: row;
+    font-size: 18rpx;
+    font-weight: 600;
+    line-height: 1;
+    margin-right: 8rpx;
+    padding: 4rpx 6rpx
+}
+
+.more-arrow,.more-arrow2 {
+    background-color: #fff;
+    border-right: 0;
+    border-top: 0;
+    height: 18rpx;
+    position: absolute;
+    top: 120rpx;
+    transform: rotate(135deg);
+    width: 18rpx;
+    z-index: 2
+}
+
+.more-arrow::before {
+    border-bottom-left-radius: 4px!important;
+    border-color: rgba(6,197,132,.6)!important;
+    border-width: 0 0 2rpx 2rpx!important
+}
+
+.more-arrow2::before {
+    border-bottom-left-radius: 4px!important;
+    border-color: #e2f0ff!important;
+    border-width: 0 0 2rpx 2rpx!important
+}
+
+.seats-more-line {
+    margin-top: 8rpx;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}
+
+.seats-more-line::after,.seats-more-line::before {
+    background: #d8d8d8;
+    border-radius: 8rpx;
+    content: "";
+    height: 8rpx;
+    position: absolute;
+    top: calc(50% - 4rpx);
+    width: 8rpx;
+    z-index: 1
+}
+
+.seats-more-line::before {
+    left: 0
+}
+
+.seats-more-line::after {
+    right: 0
+}
+
+.seats-more-line_line {
+    background: #d8d8d8;
+    content: "";
+    height: 2rpx;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: calc(50% - 0rpx);
+    z-index: 1
+}
+
+.seats-more-line.dm::after,.seats-more-line.dm::before,.seats-more-line_line.dm {
+    background: #d4e5fa
+}
+
+.seats-more-line .name {
+    background: #fff;
+    font-size: 16rpx;
+    line-height: 24rpx;
+    padding: 0 6rpx;
+    position: relative;
+    z-index: 22222
+}
+
+.seats-more-line.dm .name {
+    background: #f4f6fa;
+    border-radius: 24rpx;
+    color: #5779a9
+}
+
+.seats-more-line .name::before {
+    border-radius: 24rpx
+}
+
+.seats-more .same-train {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.seats-more .more-train-after {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.seats-more .more-train-after .seats-more-line_line {
+    right: 200rpx
+}
+
+.seats-more .more-train-after .off {
+    margin-left: 330rpx;
+    position: relative;
+    z-index: 2
+}
+
+.seats-more .more-train-after .off::after {
+    background-image: linear-gradient(90deg,#d8d8d8 0,#d8d8d8 50%,transparent 0);
+    background-repeat: repeat-x;
+    background-size: 15rpx 2rpx;
+    content: "";
+    height: 2rpx;
+    left: 48rpx;
+    position: absolute;
+    top: 12rpx;
+    width: 100%;
+    width: 120rpx;
+    z-index: 1
+}
+
+.seats-more .more-train-after.dm .off::after {
+    background-image: linear-gradient(90deg,#d4e5fa 0,#d4e5fa 50%,transparent 0)
+}
+
+.seats-more .more-train-before {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.seats-more .more-train-before .seats-more-line_line {
+    left: 200rpx
+}
+
+.seats-more .more-train-before .off {
+    background: #f6fffc;
+    margin-right: 330rpx;
+    position: relative;
+    z-index: 2
+}
+
+.seats-more .more-train-before.dm .off {
+    background: #f4f6fa
+}
+
+.seats-more .more-train-before .diff::after {
+    background-image: linear-gradient(90deg,#d8d8d8 0,#d8d8d8 50%,transparent 0);
+    background-repeat: repeat-x;
+    background-size: 15rpx 1rpx;
+    content: "";
+    height: 2rpx;
+    left: 100%;
+    position: absolute;
+    top: 12rpx;
+    width: 100%;
+    width: 124rpx;
+    z-index: 1
+}
+
+.seats-more .more-train-before.dm .diff::after {
+    background-image: linear-gradient(90deg,#d4e5fa 0,#d4e5fa 50%,transparent 0)
+}
+
+.seats-more-content {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8rpx;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}
+
+.seats-more-content .station {
+    background-color: #fff;
+    font-size: 20rpx
+}
+
+.station-before {
+    left: 200rpx
+}
+
+.station-after,.station-before {
+    bottom: 0;
+    position: absolute;
+    text-align: right;
+    z-index: 1
+}
+
+.station-after {
+    right: 200rpx
+}
+
+.border-gray {
+    background: #fafafa!important
+}
+
+.border-gray::before {
+    border-color: #ccc
+}
+
+.border-dm {
+    background: #fff!important;
+    color: #666!important
+}
+
+.border-dm::before {
+    border-color: #d4e5fa
+}
+
+.color-orange {
+    color: #ff6a39
+}
+
+.seat-info2.seat-active .color-orange {
+    color: #06c584
+}
+
+.journey-tip-number {
+    line-height: 18rpx;
+    text-align: center
+}
+
+.ft18 {
+    font-size: 18rpx
+}
+
+.f-gray {
+    color: #666
+}
+
+.seats-more-line-new {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32rpx
+}
+
+.seats-more-line-new_dot {
+    background: #f6fffc;
+    font-size: 16rpx;
+    height: 24rpx;
+    text-align: center;
+    width: 24rpx
+}
+
+.seats-more-line-new_dot2 {
+    align-items: center;
+    background: #f4f6fa;
+    border-radius: 50%;
+    color: #5779a9;
+    display: flex;
+    font-size: 16rpx;
+    justify-content: center;
+    line-height: 1;
+    overflow: hidden;
+    padding: 4rpx 6rpx
+}
+
+.seats-more-line-new_dot:before {
+    border-radius: 50%
+}
+
+.seats-more-line-new_tip {
+    background: #f6fffc;
+    font-size: 16rpx;
+    height: 24rpx;
+    line-height: 24rpx;
+    padding: 0rpx 6rpx;
+    text-align: center
+}
+
+.seats-more-line-new_tip2 {
+    background: #f4f6fa;
+    border-radius: 24rpx;
+    color: #5779a9;
+    font-size: 16rpx;
+    line-height: 1;
+    overflow: hidden;
+    padding: 4rpx 6rpx
+}
+
+.seats-more-line-new_tip:before {
+    border-radius: 24rpx
+}
+
+.seats-more-line-new_line {
+    background: #d8d8d8;
+    flex: 1;
+    height: 1rpx;
+    margin-top: 12rpx;
+    position: relative
+}
+
+.seats-more-line-new_line2 {
+    background: #d4e5fa;
+    flex: 1;
+    height: 2rpx;
+    margin-top: 12rpx;
+    position: relative
+}
+
+.seats-more-line-new_seat {
+    line-height: 1em;
+    margin-left: -2.5em;
+    width: 5em
+}
+
+.seats-more-line-new-more_seat,.seats-more-line-new_seat {
+    color: #333;
+    font-size: 16rpx;
+    left: 50%;
+    position: absolute;
+    text-align: center;
+    top: -24rpx
+}
+
+.seats-more-line-new_seat.diff {
+    color: #ff6a39
+}
+
+.seats-more-content-new .station {
+    line-height: 1em
+}
+
+.seats-more-station {
+    color: #06c584
+}
+
+.seats-more-station2 {
+    color: #597fb3;
+    font-weight: 700
+}
+
+.near-seat_tip::before {
+    border-color: #06c584;
+    border-radius: 8rpx
+}
+
+.near-seat_tip {
+    border-radius: 4px;
+    color: #06c584;
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    margin-left: 8rpx;
+    padding: 4rpx
+}
+
+.near-seats-more::before {
+    border-color: #c0d7ef!important
+}
+
+.near-seats-more {
+    background: linear-gradient(180deg,#c0d7ef,#e7eefa);
+    border-radius: 16rpx;
+    font-family: PingFangSC,PingFang SC;
+    height: 170rpx;
+    padding: 0rpx;
+    position: relative
+}
+
+.near-seats-more.new-style {
+    background: linear-gradient(180deg,#e2f0ff,#dae6f7)
+}
+
+.near-seats-more_content {
+    background: linear-gradient(180deg,#f6f8fb,#fff);
+    border-radius: 16rpx;
+    bottom: 1px;
+    left: 1px;
+    padding: 22rpx 20rpx 22rpx 32rpx;
+    position: absolute;
+    right: 1px;
+    top: 1px
+}
+
+.near-more-arrow,.near-more-arrow2 {
+    background-color: #f6f8fb!important;
+    border-bottom-left-radius: 8px!important
+}
+
+.near-more-arrow::before {
+    border-bottom-left-radius: 8px!important;
+    border-bottom-width: 2px!important;
+    border-color: #c0d7ef!important;
+    border-left-width: 2px!important
+}
+
+.near-more-arrow2::before {
+    border-bottom-left-radius: 8px!important;
+    border-bottom-width: 2px!important;
+    border-color: #e2f0ff!important;
+    border-left-width: 2px!important
+}
+
+.near-seats-more_content_title {
+    color: #333;
+    font-size: 22rpx;
+    font-weight: 600;
+    line-height: 30rpx;
+    margin-bottom: 20rpx
+}
+
+.new-style .near-seats-more_content_title {
+    font-weight: 400
+}
+
+.near-seats-more_content_title.near-seats-more_content_title_new {
+    margin-bottom: 30rpx
+}
+
+.near-seats-more_content_title>wx-text {
+    color: #6584b0;
+    margin-bottom: 20rpx
+}
+
+.new-style .near-seats-more_content_title>wx-text {
+    color: #597fb3;
+    font-weight: 600
+}
+
+.near-seats-more_main {
+    align-items: center;
+    display: flex
+}
+
+.near-seats-more_main_arrow {
+    background: url(https://file.40017.cn/wisdomtravel/hxmix/hx-book1.5-near-line-arrow.png) no-repeat 50%;
+    background-size: 123rpx;
+    flex: 1;
+    height: 6rpx;
+    margin-left: 22rpx;
+    margin-right: 44rpx
+}
+
+.near-seats-more_main_time {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 500;
+    line-height: 28rpx;
+    margin-bottom: 12rpx;
+    position: relative
+}
+
+.near-seats-more_main_station {
+    color: #333;
+    font-size: 22rpx;
+    line-height: 22rpx
+}
+
+.near-seats-more_main_station.end {
+    text-align: right
+}
+
+.near-seats-more_main_price {
+    color: #333;
+    font-size: 20rpx;
+    margin-left: 28rpx;
+    margin-right: 12rpx
+}
+
+.near-seats-more_main_price .num {
+    font-size: 28rpx
+}
+
+.new-style .near-seats-more_main_btn {
+    padding-left: 115rpx
+}
+
+.near-seats-more_main_btn .btn {
+    background: #5680e9;
+    border-radius: 24rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: bolder;
+    height: 46rpx;
+    line-height: 46rpx;
+    padding: 0 24rpx
+}
+
+.near-seat-tip {
+    align-items: center;
+    background: #fff;
+    border-radius: 20rpx;
+    box-shadow: 10rpx 10rpx 20rpx 20rpx #3333330d;
+    color: #333;
+    display: flex;
+    font-size: 24rpx;
+    line-height: 24rpx;
+    margin: 16rpx -16rpx;
+    padding: 32rpx
+}
+
+.near-seat-tip.new {
+    margin: 16rpx 0
+}
+
+.near-seat-tip_icon {
+    height: 28rpx;
+    margin-right: 13rpx;
+    width: 28rpx
+}
+
+.near-seats-more_main_cross {
+    color: #333;
+    font-size: 18rpx;
+    font-weight: 400;
+    line-height: 18rpx;
+    position: absolute;
+    top: -22rpx;
+    width: 95rpx
+}
+
+.near-seats-more_start {
+    text-align: left
+}
+
+.near-seats-more_start .near-seats-more_main_cross {
+    left: 0;
+    text-align: left
+}
+
+.near-seats-more_end {
+    text-align: right
+}
+
+.near-seats-more_end .near-seats-more_main_cross {
+    right: 0;
+    text-align: right
+}
+
+.ext-color {
+    color: hsla(0,0%,40%,.2);
+    font-size: 16rpx
+}
+
+.seat-active .ext-color {
+    color: rgba(6,197,132,.2)
+}
+
+.seat-info-line {
+    background: #eee;
+    height: 68rpx;
+    margin: 0 4rpx;
+    width: 1rpx
+}
+
+.seats-more2 {
+    background: linear-gradient(180deg,#f6f8fb,#fff);
+    position: relative
+}
+
+.seats-more2 .close {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/xiaochenxu/book15_seats_close.png") no-repeat 50%;
+    background-size: 20rpx;
+    height: 20rpx;
+    position: absolute;
+    right: 8rpx;
+    top: 8rpx;
+    width: 20rpx;
+    z-index: 1
+}
+
+.flex,.flex-ac {
+    display: flex
+}
+
+.flex-ac {
+    align-items: center
+}
+
+.mr5 {
+    margin-right: 5rpx
+}
+
+.mt24 {
+    margin-top: 24rpx
+}
+
+.mt8 {
+    margin-top: 8rpx
+}
+
+.t110 {
+    top: 110rpx
+}
+
+.t120 {
+    top: 120rpx
+}
+
+.seats-more2 {
+    border: 1rpx solid #e2f0ff!important;
+    border-radius: 16rpx!important
+}

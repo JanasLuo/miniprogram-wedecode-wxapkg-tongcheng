@@ -1,0 +1,200 @@
+<template name="daytripExplainPop">
+    <popContainer bind:afterleave="afterleaveExplainPop" bind:close="hideDaytripExplainPop" data-type="mask" visible="{{daytripExplainPopVisible}}">
+        <view class="daytripBoxPop">
+            <eventTrack trackData="{{[ 100656,{sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice} ]}}">
+                <view bindtap="hideDaytripExplainPop" class="pop-swiper-content" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'空白区域关闭'})}}" mark:trackId="100657">
+                    <swiper autoplay="{{true}}" circular="{{true}}" class="swiperBox" interval="3000" vertical="{{true}}">
+                        <swiper-item wx:if="{{explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat&&explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat.buyersCountDesc}}">
+                            <view class="swiperItem">
+                                <view class="avatar-content" wx:if="{{explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat&&explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat.avatars&&explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat.avatars.length}}">
+                                    <image alt="" class="avatar-img" src="{{item}}" style="z-index:{{explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat.avatars.length-index}};margin-left: {{index>0?'-10rpx':'0'}}" wx:for="{{explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat.avatars}}" wx:key="index"></image>
+                                </view>
+                                <view class="item-txt">{{explainSaleInfo.statItems[showExplainBookNotesIndex].buyersStat.buyersCountDesc}}</view>
+                            </view>
+                        </swiper-item>
+                        <swiper-item wx:if="{{explainSaleInfo.statItems[showExplainBookNotesIndex].saleCountDesc}}">
+                            <view class="swiperItem">
+                                <image alt="" class="item-icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_explain_hot.png"></image>
+                                <view class="item-txt">{{explainSaleInfo.statItems[showExplainBookNotesIndex].saleCountDesc}}</view>
+                            </view>
+                        </swiper-item>
+                        <swiper-item wx:if="{{explainSaleInfo.statItems[showExplainBookNotesIndex].commentStat&&explainSaleInfo.statItems[showExplainBookNotesIndex].commentStat.goodCountDesc}}">
+                            <view class="swiperItem">
+                                <image alt="" class="item-icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_explain_like.png"></image>
+                                <view class="item-txt">{{explainSaleInfo.statItems[showExplainBookNotesIndex].commentStat.goodCountDesc}}</view>
+                            </view>
+                        </swiper-item>
+                    </swiper>
+                </view>
+                <view class="pop-title">
+                    <image alt="" class="explain-title" mode="heightFix" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_explain_title.png"></image>
+                    <view bindtap="hideDaytripExplainPop" class="close-content" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'叉号关闭'})}}" data-type="close" mark:trackId="100657">
+                        <image alt="" class="close-icon" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_pop_close.png"></image>
+                    </view>
+                </view>
+                <scroll-view scrollY bounces="{{false}}" class="explain-content" enhanced="{{true}}" fastDeceleration="{{true}}" showScrollbar="{{false}}" wx:if="{{daytripExplainPopVisible}}">
+                    <view class="top-info">
+                        <view class="title">
+                            <text class="txt">{{basicInfo.resourceName}}{{daytripExplainList[showExplainBookNotesIndex].packageIconType=='10'?'人工':'电子'}}讲解</text>
+                        </view>
+                        <view class="num">数量：{{daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPriceDesc}}</view>
+                    </view>
+                    <view class="explain-detail">
+                        <view class="top-btn-content">
+                            <view class="flex-btn">
+                                <view bindtap="handleTabSelect" class="left {{selectedExplainTab==='journey'?'selected':''}}" data-tab="journey" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'行程tab点击'})}}" mark:trackId="100657">
+                                    <view class="btn">行程</view>
+                                </view>
+                                <view bindtap="handleTabSelect" class="right {{selectedExplainTab==='other'?'selected':''}}" data-tab="other" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'其他信息tab点击'})}}" mark:trackId="100657">
+                                    <view class="btn">其他信息</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="detail-content {{selectedExplainTab==='journey'?'left':'right'}}">
+                            <view class="detail-journey" wx:if="{{selectedExplainTab==='journey'}}">{{JSON.stringify(explainDetail)}}<view class="travelList" wx:if="{{explainDetail&&explainDetail.details&&explainDetail.details.length}}">
+                                    <view class="itemBox" wx:for="{{explainDetail.details}}" wx:key="index">
+                                        <view class="leftBox">
+                                            <view class="leftTime" wx:if="{{item.hiddenStartTime!==1&&item.startTime}}">{{item.startTime||''}}</view>
+                                            <image class="icon" src="{{item.iconUrl}}" wx:if="{{item.iconUrl}}"></image>
+                                        </view>
+                                        <view class="rightBox">
+                                            <view class="name {{item.contentList&&(item.contentList[0].type==2&&item.contentList[0].latitude&&item.contentList[0].longitude||item.contentList[0].type==3&&item.contentList[0].coordList)?'bright':''}}" wx:if="{{item.typeName}}">{{item.typeName}}<text class="site" data-item="{{item.contentList[0]}}" data-typeName="{{item.typeName}}" wx:if="{{item.contentList&&item.contentList.length&&item.contentList[0]&&item.contentList[0].type!=1}}">
+                                                    <text class="iconSite" wx:if="{{item.contentList[0].type==2||item.contentList[0].type==3}}"></text>
+                                                    <text class="iconMap" wx:if="{{item.contentList[0].type==3&&item.contentList[0].coordList}}"></text>
+                                                    <text class="empty" wx:if="{{item.contentList[0].type==0}}"></text>
+                                                    <text class="txt" wx:if="{{item.contentList[0].name}}">{{item.contentList[0].name}}</text>
+                                                </text>
+                                            </view>
+                                            <block wx:if="{{item.contentList&&item.contentList.length&&( !item.detailsInfoListMoreBtn||item.detailsInfoListMoreBtn&&(item.detailsInfoListOpen||!item.detailsInfoListOpen&&sindex<5) )}}" wx:for="{{item.contentList}}" wx:for-index="sindex" wx:for-item="sitem" wx:key="sindex">
+                                                <text class="iconMap2" wx:if="{{sitem.type==3&&sitem.coordList&&sindex!==0}}"></text>
+                                                <view class="mdBox address exposeTrack {{sitem.type==2&&sitem.latitude&&sitem.longitude||sitem.type==3&&sitem.coordList?'bright':''}}" data-item="{{sitem}}" data-track-action="View map_view" data-typeName="{{item.typeName}}" wx:if="{{(sitem.type==2||sitem.type==3)&&sindex!==0}}">
+                                                    <view class="txt">{{sitem.name}}</view>
+                                                </view>
+                                                <view class="mdBox sceneryBox exposeTrack" data-track-action="poi_view" data-track-value="{{sitem.sceneryId}}" wx:if="{{sitem.type==1&&sitem.name}}">
+                                                    <view class="imgBox">
+                                                        <image class="img" mode="aspectFill" src="{{utils.setImageSize(sitem.imgUrl,'260x180')}}" wx:if="{{sitem.imgUrl}}"></image>
+                                                    </view>
+                                                    <view class="rightCont">
+                                                        <view class="sceneryName" data-sceneryId="{{sitem.sceneryId}}" wx:if="{{sitem.name}}">
+                                                            <text class="txt {{sitem.imgUrl||sitem.sceneryId?'oneLine':''}}">{{sitem.name}}</text>
+                                                        </view>
+                                                        <view class="labelList" wx:if="{{sitem.imgUrl&&sitem.themes&&sitem.themes.length}}" wx:for="{{sitem.themes}}" wx:for-index="idx" wx:for-item="sti" wx:key="idx">
+                                                            <view class="labelItem">
+                                                                <text class="txt">{{sti}}</text>
+                                                            </view>
+                                                        </view>
+                                                        <view class="descRow" wx:if="{{sitem.imgUrl&&sitem.explainDesc}}">
+                                                            <view class="sceneryDesc">{{sitem.explainDesc}}</view>
+                                                        </view>
+                                                        <view class="descRow" wx:elif="{{sitem.imgUrl&&(sitem.score||sitem.desc)}}">
+                                                            <view class="score" wx:if="{{sitem.score}}">{{sitem.score}}分</view>
+                                                            <view class="sceneryDesc" wx:if="{{sitem.desc}}">{{sitem.desc}}</view>
+                                                        </view>
+                                                        <view class="hotTop" wx:if="{{!sitem.remark&&sitem.rankInfo&&sitem.imgUrl}}">
+                                                            <image class="cup" mode="" src="https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_cup@2x.png"></image>
+                                                            <text class="txt">{{sitem.rankInfo}}</text>
+                                                        </view>
+                                                    </view>
+                                                </view>
+                                                <view class="mdBox optionBox" wx:if="{{sitem.type==0&&sindex!==0}}">
+                                                    <text class="txt">{{sitem.name}}</text>
+                                                </view>
+                                            </block>
+                                            <view bindtap="showDetailInfoSceneryListFn" class="moreBtn {{item.detailsInfoListOpen?'':'upArr'}}" data-index="{{index}}" wx:if="{{item.detailsInfoListMoreBtn}}">{{item.detailsInfoListOpen?'收起':'查看更多'}}</view>
+                                            <view class="descWrap" wx:if="{{item.description&&item.description.length}}">
+                                                <rich-text class="desc" nodes="{{sitem}}" wx:for="{{item.description}}" wx:for-index="sindex" wx:for-item="sitem" wx:key="sindex"></rich-text>
+                                            </view>
+                                            <view class="useTime" wx:if="{{item.activityHour||item.activityMinute}}">
+                                                <text wx:if="{{item.activityDesc}}">{{item.activityDesc}}</text>
+                                                <text wx:if="{{item.activityHour||item.activityMinute}}">约</text>
+                                                <text wx:if="{{item.activityHour}}">{{item.activityHour}}小时</text>
+                                                <text wx:if="{{item.activityMinute}}">{{item.activityMinute}}分钟</text>
+                                            </view>
+                                        </view>
+                                    </view>
+                                    <view class="itemBox">
+                                        <view class="leftBox">
+                                            <view class="leftTime" wx:if="{{item.hiddenStartTime!==1&&item.startTime}}"></view>
+                                            <image class="icon lastIcon" src="https://file.40017.cn/img140017cnproduct/cn/s/2023/daytrip/detail/icon_logo.png"></image>
+                                        </view>
+                                        <view class="rightBox lastRightBox">
+                                            <view class="name">结束旅程，同程旅行祝您快乐每一程</view>
+                                        </view>
+                                    </view>
+                                    <view class="hint">*以上行程可能会因天气、路况等原因做相应调整，敬请谅解</view>
+                                </view>
+                            </view>
+                            <view class="detail-other" wx:else>
+                                <view class="other-item {{explainCostExpand?'expand':''}}">
+                                    <view bindtap="handleOtherExpandClick" class="title-content" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'费用包含'})}}" data-type="explainCostExpand" mark:trackId="100657">
+                                        <view class="title">费用包含</view>
+                                        <image alt="" class="title-arrow {{explainCostExpand?'expand':''}}" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_explain_arrow.png"></image>
+                                    </view>
+                                    <view class="item-detail">
+                                        <view class="peopleTypeTab" wx:if="{{explainDetail&&explainDetail.costIncludes&&explainDetail.costIncludes.length>1}}">
+                                            <view bindtap="changePeopleTypeTab" class="peopleTypeItem {{peopleTypeIndex===index?'on':''}}" data-index="{{index}}" wx:for="{{explainDetail.costIncludes}}" wx:key="index">
+                                                <text class="txt">{{item.name}}</text>
+                                            </view>
+                                        </view>
+                                        <view class="typeDesc" wx:if="{{explainDetail.costIncludes[peopleTypeIndex].desc}}">{{explainDetail.costIncludes[peopleTypeIndex].desc}}</view>
+                                        <view class="tableWrap" wx:if="{{explainDetail.costIncludes[peopleTypeIndex].details.length}}" wx:for="{{explainDetail.costIncludes[peopleTypeIndex].details}}" wx:key="index">
+                                            <view class="tableTit">{{item.typeName}}</view>
+                                            <view class="tableRow" wx:if="{{item.inclusionDescription.length}}" wx:for="{{item.inclusionDescription}}" wx:for-index="tableIndex" wx:for-item="tableItem" wx:key="tableIndex">
+                                                <text class="tableST">{{tableItem.clauseName}}</text>
+                                                <text class="tableCont">{{tableItem.clauseDesc}}</text>
+                                                <view class="line"></view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                                <view class="other-item {{explainRefundExpand?'expand':''}}">
+                                    <view bindtap="handleOtherExpandClick" class="title-content" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'退改须知'})}}" data-type="explainRefundExpand" mark:trackId="100657">
+                                        <view class="title">退改须知</view>
+                                        <image alt="" class="title-arrow {{explainRefundExpand?'expand':''}}" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_explain_arrow.png"></image>
+                                    </view>
+                                    <view class="item-detail refund">
+                                        <view class="desc" style="margin: 0 0 20rpx 0" wx:if="{{explainRefundDetail.ruleDesc}}">{{explainRefundDetail.ruleDesc}}</view>
+                                        <block wx:if="{{explainRefundDetail.detail.length}}">
+                                            <view class="tableName">用户取消</view>
+                                            <view class="tableWrap">
+                                                <view class="tableTit">
+                                                    <view class="tableST">取消时间</view>
+                                                    <view class="tableCont">损失费用</view>
+                                                </view>
+                                                <view class="tableRow" wx:for="{{explainRefundDetail.detail}}" wx:key="index">
+                                                    <text class="tableST">{{item.name}}</text>
+                                                    <text class="tableCont">{{item.fee}}</text>
+                                                    <view class="line"></view>
+                                                </view>
+                                            </view>
+                                        </block>
+                                        <view class="desc">*如需改期，请申请退订后重新预订</view>
+                                        <view class="desc">*订单不支持部分退</view>
+                                    </view>
+                                </view>
+                                <view class="other-item {{explainUseExpand?'expand':''}}">
+                                    <view bindtap="handleOtherExpandClick" class="title-content" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'使用方法'})}}" data-type="explainUseExpand" mark:trackId="100657">
+                                        <view class="title">使用方法</view>
+                                        <image alt="" class="title-arrow {{explainUseExpand?'expand':''}}" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/order/icon_explain_arrow.png"></image>
+                                    </view>
+                                    <view class="item-detail">
+                                        <block wx:for="{{explainDetail.useMethods}}" wx:key="index">
+                                            <view class="stit {{index===0?'first':''}}">{{item.typeName}}</view>
+                                            <view class="stitDesc" wx:if="{{item.useDetail.length}}" wx:for="{{item.useDetail}}" wx:for-index="sindex" wx:for-item="sitem" wx:key="sindex">{{sitem}}</view>
+                                        </block>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="safe-space"></view>
+                </scroll-view>
+                <view class="bottom-btn safe-padding-bottom">
+                    <view bindtap="hideDaytripExplainPop" class="btn" data-track="{{({sceneryName:basicInfo.resourceName,isHasCart:isHasCart,isAddCart:isAddCart,type:daytripExplainList[showExplainBookNotesIndex].packageIconType,id:daytripExplainList[showExplainBookNotesIndex].productCode,price:daytripExplainList[showExplainBookNotesIndex].packageList[explainSelectPackageIndex].packageTotalPrice,action:'返回预订'})}}" mark:trackId="100657">返回预订</view>
+                </view>
+            </eventTrack>
+        </view>
+    </popContainer>
+</template>
+
+<wxs module="utils" src="../../../../../page/top/utils/util.wxs"/>

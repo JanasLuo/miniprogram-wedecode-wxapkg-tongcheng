@@ -1,0 +1,19 @@
+.navbar {
+    align-items: center;
+    background: #fff;
+    color: #333;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 600;
+    justify-content: center;
+    position: relative
+}
+
+.navbar-back {
+    background: url("https://pic5.40017.cn/i/ori/1DA2zpbBZbW.png") no-repeat 50%;
+    background-size: 18rpx;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    width: 88rpx
+}

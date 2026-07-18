@@ -1,0 +1,104 @@
+.detainmentRed-mask {
+    background: #fff;
+    border-radius: 30rpx;
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 620rpx;
+    z-index: 10
+}
+
+.detainmentRed-mask .content-bg {
+    padding: 67rpx 48rpx 40rpx;
+    text-align: center;
+    width: 620rpx
+}
+
+.detainmentRed-mask .title {
+    color: #111;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 44rpx;
+    margin-bottom: 13rpx
+}
+
+.detainmentRed-mask .title wx-text {
+    color: #f30;
+    font-weight: 600;
+    margin-left: 14rpx
+}
+
+.detainmentRed-mask .sub-title-bg {
+    background: linear-gradient(270deg,hsla(14,97%,71%,0),hsla(14,97%,71%,.1) 47%,hsla(14,97%,71%,0));
+    display: inline-block
+}
+
+.detainmentRed-mask .sub-title {
+    align-items: center;
+    color: #111;
+    display: flex;
+    font-size: 26rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    padding: 0 5rpx
+}
+
+.detainmentRed-mask .sub-title .icon-time {
+    height: 20rpx;
+    margin-right: 6rpx;
+    position: relative;
+    top: 1rpx;
+    width: 20rpx
+}
+
+.detainmentRed-mask .sub-title .icon-hot {
+    height: 20rpx;
+    margin-right: 6rpx;
+    width: 18rpx
+}
+
+.detainmentRed-mask .sub-title .icon-quan {
+    height: 16rpx;
+    margin-right: 6rpx;
+    width: 20rpx
+}
+
+.detainmentRed-mask .sub-title .color-red {
+    color: #ff6b22;
+    font-weight: 600
+}
+
+.detainmentRed-mask .sub-title .txt-left {
+    min-width: 115rpx;
+    text-align: left
+}
+
+.detainmentRed-mask .btn-warp {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 59rpx
+}
+
+.detainmentRed-mask .btn-warp .btn {
+    border-radius: 88rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    text-align: center
+}
+
+.detainmentRed-mask .btn-warp .btn:nth-child(1) {
+    border: 1.5rpx solid hsla(0,0%,40%,.5);
+    color: #666;
+    font-size: 30rpx;
+    width: 218rpx
+}
+
+.detainmentRed-mask .btn-warp .btn:nth-child(2) {
+    background: linear-gradient(270deg,#ff5526,#ff8133);
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 600;
+    width: 293rpx
+}

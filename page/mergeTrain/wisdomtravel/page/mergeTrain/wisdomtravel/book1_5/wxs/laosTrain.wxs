@@ -1,0 +1,37 @@
+var dateParse = (function(e) {
+  var t = getRegExp("-", "g");
+  return (e.replace(t, "/"))
+});
+var toLocalTimeByZoneNum = (function(e, t) {
+  e || (e = getDate()), void(0 === t && (t = 8));
+  var o = "60000" * e.getTimezoneOffset();
+  var a = e.getTime() + o;
+  var r = a + "3600000" * t;
+  var n = getDate(r);
+  return (n)
+});
+var formatToLaosDate = (function(e) {
+  var t = dateParse(e);
+  var o = getDate(t);
+  var a = toLocalTimeByZoneNum(o, 7);
+  var r = a.getMonth() + 1;
+  var n = a.getDate();
+  return (r + "月" + n + "日")
+});
+var formatTimeToLaosTime = (function(e) {
+  var t = dateParse(e);
+  var o = getDate(t);
+  var a = toLocalTimeByZoneNum(o, 7);
+  var r = a.getHours();
+  var n = a.getMinutes();
+  return ((r > 9 ? r : "0" + r) + ":" + (n > 9 ? n : "0" + n))
+});
+var isLaosStation = (function(e, t) {
+  var e = e || [];
+  return (e.length ? e.indexOf(t) > -1 : !1)
+});
+module.exports = ({
+  formatToLaosDate: formatToLaosDate,
+  formatTimeToLaosTime: formatTimeToLaosTime,
+  isLaosStation: isLaosStation,
+});

@@ -1,0 +1,45 @@
+<popupBase closeIcon bind:close="onClose" footerSlot="{{footerSlot}}" maxHeight="70vh" safeArea="{{false}}" scrollAuto="{{true}}" title="{{title}}" visible="{{visible}}">
+    <view class="price-breakdown-body" wx:if="{{categorylist.length}}">
+        <view class="category {{index===0?'':'category-border-top'}}" wx:for="{{categorylist}}" wx:key="index">
+            <view class="category-row">
+                <view class="category-title">{{item.title}}</view>
+                <view class="category-total font-tc-currency">{{item.total}}</view>
+            </view>
+            <view class="category-subtotal" wx:for="{{item.subtotal}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                <view class="category-subtotal-left">{{subItem.left}}</view>
+                <view class="category-subtotal-right">
+                    <text class="price-type" wx:if="{{subItem.priceType}}">{{subItem.priceType}}</text>
+                    <text class="price" wx:if="{{subItem.isFree}}">免费</text>
+                    <text class="price" wx:else>{{subItem.left=='份数'?'':'¥'+subItem.amount}}</text>
+                    <text class="sign">x</text>
+                    <text>{{subItem.count}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="discount" wx:if="{{discountList.length}}">
+            <view class="discount-header">
+                <view class="discount-title-text">本单优惠</view>
+                <view class="discount-total-price">-¥{{savePrice}}</view>
+            </view>
+            <block wx:for="{{discountList}}" wx:key="index">
+                <view class="discount-item">
+                    <view class="discount-item-left">
+                        <span>{{item.left}}</span>
+                        <view class="discount-item-tag" wx:if="{{item.tagContent}}">{{item.tagContent}}</view>
+                    </view>
+                    <view class="discount-item-right">{{item.right}}</view>
+                </view>
+                <view class="discount-sub-list" wx:if="{{categorylist[0]&&categorylist[0].subtotal&&categorylist[0].subtotal.length>1&&item.subDiscount&&item.subDiscount.length}}">
+                    <mpImage myClass="discount-sub-arrow" src="https://file.40017.cn/img140017cnproduct/mpwl/order/price_desc_pop_arrow.png"></mpImage>
+                    <view class="discount-sub-item" wx:for="{{item.subDiscount}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                        <text class="discount-sub-item-left">{{subItem.left}}</text>
+                        <text class="discount-sub-item-right">{{subItem.right}}</text>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view slot="footer">
+        <slot name="footer"></slot>
+    </view>
+</popupBase>

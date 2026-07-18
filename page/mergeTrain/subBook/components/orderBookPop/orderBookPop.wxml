@@ -1,0 +1,32 @@
+<pop-mask id="bookPopMask">
+    <view class="order-pop-head" slot="head">
+        <view class="order-pop-head-info">{{trainInfo.trainCode}}{{seatInfo.seatClassName}}<text decode="{{true}}">&nbsp;</text>
+            <text class="order-pop-head-info-station">{{trainInfo.depStationName}}站</text>-<text class="order-pop-head-info-station">{{trainInfo.arrStationName}}站</text>
+        </view>
+        <view class="order-pop-head-info-seat" wx:if="{{seatInfo.hasSleepPrice}}">
+            <span wx:if="{{seatInfo.upPrice}}">上铺¥{{seatInfo.upPriceStu||seatInfo.upPrice}} </span>
+            <span wx:if="{{seatInfo.midPrice}}">中铺¥{{seatInfo.midPriceStu||seatInfo.midPrice}} </span>
+            <span wx:if="{{seatInfo.downPrice}}">下铺¥{{seatInfo.downPriceStu||seatInfo.downPrice}}</span>
+        </view>
+    </view>
+    <view class="order-pop-content">
+        <passenger binddatachange="onPassengerChange" id="passenger"></passenger>
+        <view hidden="{{passengerData.passengers.length===0}}">
+            <online-seat id="onlineSeat" sEntity="{{onlineSeatEntity}}" total="{{passengerData.passengers.length}}" trainInfo="{{trainInfo}}"></online-seat>
+            <select-seat id="selectSeat" sEntity="{{freeSelectSeatEntity}}" total="{{passengerData.passengers.length}}"></select-seat>
+            <order-book-discount id="orderBookDiscount" priceDetail="{{priceDetail}}" ticketPrice="{{seatInfo.price}}"></order-book-discount>
+            <pay-method bindchange="onPayMethodChange" id="payMethod" totalAmount="{{priceDetail.totalAmount}}"></pay-method>
+        </view>
+        <agreement id="agreement"></agreement>
+    </view>
+    <view class="order-pop-foot" slot="foot">
+        <view bindtap="onSubmit" class="order-pop-submit-btn">提交订单</view>
+    </view>
+</pop-mask>
+<wxModal id="wxModal"></wxModal>
+<ticket-discount-submit-guard id="ticketDiscountSubmitGuard"></ticket-discount-submit-guard>
+<limit-consume bind:changeSeat="onLimitChangeSeat" id="limitConsume"></limit-consume>
+<set-cno-main id="setCnoMain"></set-cno-main>
+<passenger-verify id="passengerVerify"></passenger-verify>
+<voucher-select-pop bind:checkitem="onVoucherCheckItem" bind:selectnone="onVoucherSelectNone" id="voucherSelectPop" voucherPopData="{{voucherPopData}}"></voucher-select-pop>
+<vip-mile-rule-pop id="vipMileRulePop" rule="{{vipMileage.rule}}" wx:if="{{vipMileage&&vipMileage.rule}}"></vip-mile-rule-pop>

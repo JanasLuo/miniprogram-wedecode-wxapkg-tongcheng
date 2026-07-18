@@ -1,0 +1,19 @@
+<private bind:getInfo="getInfo" position="homeDzLowValue" privateStrategy="{{privateStrategy}}">
+    <view class="private-card">
+        <view class="main">
+            <view class="flex-center top w-full">
+                <image alt="" class="top-pic" mode="aspectFill" src="{{joined?avatar:'https://pic5.40017.cn/i/ori/1GwkPpWxq1y.png'}}"></image>
+                <view class="top-title flex-1" wx:if="{{joined}}">您的专属旅行顾问<text class="top-title__name">{{nickname}}</text>随时为您服务</view>
+                <view class="top-title flex-1" wx:else>您的专属旅行顾问，免费为您服务</view>
+            </view>
+            <view class="flex-vc-hb mid">
+                <view class="flex-v flex-center" wx:for="{{DESC}}" wx:key="title">
+                    <image alt="" class="service-icon" mode="aspectFill" src="{{item.img}}"></image>
+                    <view class="mid-title">{{item.title}}</view>
+                    <view class="mid-desc">{{item.desc}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="submit">在线咨询</view>
+    </view>
+</private>

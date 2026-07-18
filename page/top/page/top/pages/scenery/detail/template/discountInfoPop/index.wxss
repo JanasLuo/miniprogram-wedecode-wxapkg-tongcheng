@@ -1,0 +1,613 @@
+@import "../../../../../styles/ellipsis.wxss";
+
+@import "../../../../../styles/font.wxss";
+
+@import "../priceIntro/index.wxss";
+
+.discountInfoPop {
+    position: relative;
+    z-index: 201
+}
+
+.discountInfo .couponlist {
+    background-color: #fff;
+    border-radius: 16rpx;
+    font-size: 0;
+    margin-bottom: 16rpx;
+    padding: 24rpx 30rpx;
+    position: relative;
+    z-index: 2
+}
+
+.price-line-content {
+    background: linear-gradient(106deg,#fff1ec,#fff9f6 51%,#fff1ec);
+    border: 1px solid #ffeeda;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 200rpx;
+    margin: 0 auto 46rpx;
+    padding-top: 58rpx;
+    position: relative
+}
+
+.price-line-content .price-line-img {
+    display: block;
+    height: 113rpx;
+    margin: 0 auto;
+    width: 556rpx
+}
+
+.price-line-content .price-line-desc {
+    left: 0;
+    position: absolute;
+    top: 34rpx;
+    width: 100%
+}
+
+.price-line-desc .desc-text {
+    color: #ff512e;
+    font-size: 26rpx;
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    width: 100%
+}
+
+.price-line-desc .price-line-price {
+    align-items: baseline;
+    color: #ff512e;
+    display: flex;
+    font-weight: 700;
+    justify-content: center;
+    width: 100%
+}
+
+.price-line-price .price-pre {
+    font-size: 26rpx;
+    position: relative;
+    top: 0rpx
+}
+
+.price-line-price .price-num {
+    font-size: 44rpx
+}
+
+.price-line-content .price-before {
+    left: 40rpx
+}
+
+.price-line-content .price-after,.price-line-content .price-before {
+    bottom: 24rpx;
+    color: #111;
+    font-size: 24rpx;
+    line-height: 34rpx;
+    position: absolute
+}
+
+.price-line-content .price-after {
+    right: 40rpx
+}
+
+.discountInfo .coupon-info {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40rpx
+}
+
+.coupon-info .men,.coupon-info .type {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 38rpx
+}
+
+.coupon-info .men {
+    font-weight: 400
+}
+
+.coupon-info .desc {
+    color: #999;
+    font-size: 24rpx;
+    margin-left: 18rpx;
+    margin-right: 20rpx;
+    text-align: right
+}
+
+.coupon-info .amt,.coupon-info .pre {
+    color: #ff512e;
+    font-size: 28rpx;
+    line-height: 38rpx
+}
+
+.discountInfo .bottom-price {
+    align-items: baseline;
+    border-top: 1rpx solid hsla(0,0%,84%,.4);
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20rpx;
+    width: 100%
+}
+
+.bottom-price .desc {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 38rpx;
+    margin-right: 6rpx
+}
+
+.bottom-price .pre-p {
+    color: #ff512e;
+    font-size: 24rpx;
+    font-weight: 500;
+    margin-top: 6rpx
+}
+
+.bottom-price .price {
+    color: #ff512e;
+    font-size: 40rpx;
+    font-weight: 700
+}
+
+.bottom-price .subsidy-tag {
+    background-color: #ffece8;
+    border-radius: 4rpx;
+    color: #ff512e;
+    font-size: 20rpx;
+    line-height: 100%;
+    margin-right: 10rpx;
+    padding: 5rpx 8rpx;
+    white-space: nowrap
+}
+
+.poster {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 301rpx;
+    margin: 0 30rpx;
+    padding-top: 67rpx;
+    width: 690rpx
+}
+
+.poster-bg {
+    background: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/discountposter.png") no-repeat 50%/100% 100%
+}
+
+.poster-title {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    text-align: center
+}
+
+.poster-title-highlight {
+    color: #f30
+}
+
+.poster-steps {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 30rpx 30rpx;
+    text-align: center
+}
+
+.poster-step,.poster-steps {
+    margin-top: auto
+}
+
+.poster-step-title {
+    color: #111;
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.poster-step-desc {
+    color: #666;
+    font-size: 22rpx
+}
+
+.transition {
+    overflow: hidden;
+    transition: all .3s ease-in-out
+}
+
+.city-pass-save {
+    margin: 0 30rpx 34rpx
+}
+
+.city-pass-save .left {
+    background: linear-gradient(132deg,#fff1ec,#fff9f6 51%,#fff1ec);
+    border: 1rpx solid #f7dbdb;
+    border-radius: 16rpx;
+    flex: none;
+    padding: 35rpx 0 40rpx;
+    position: relative;
+    width: 369rpx;
+    z-index: 1
+}
+
+.city-pass-save .left .arrow {
+    background-image: url("https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_citypass_arrow.png");
+    background-size: 100% 100%;
+    bottom: -18rpx;
+    height: 18rpx;
+    left: 60rpx;
+    position: absolute;
+    width: 50rpx
+}
+
+.city-pass-save .title-img {
+    height: 33rpx;
+    margin-bottom: 5rpx;
+    width: 178rpx
+}
+
+.city-pass-save .price-desc {
+    color: #f30
+}
+
+.city-pass-save .right .price-desc {
+    color: #444;
+    margin-bottom: 20rpx
+}
+
+.city-pass-save .price-desc .pre {
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 140%
+}
+
+.city-pass-save .price-desc .num {
+    font-size: 56rpx;
+    font-weight: 500;
+    line-height: 140%
+}
+
+.city-pass-save .price-desc .qi {
+    font-size: 24rpx;
+    font-weight: 500;
+    margin-left: 6rpx
+}
+
+.city-pass-save .tips {
+    background: #ff512e;
+    border-radius: 10rpx 10rpx 10rpx 0;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 40rpx;
+    line-height: 100%;
+    margin-bottom: 20rpx;
+    padding: 0 8rpx
+}
+
+.city-pass-save .ticket-list {
+    padding: 0 20rpx
+}
+
+.city-pass-save .right .ticket-list {
+    padding-left: 45rpx
+}
+
+.city-pass-save .ticket-list .ticket:last-of-type {
+    margin-bottom: 0
+}
+
+.city-pass-save .ticket {
+    margin-bottom: 20rpx
+}
+
+.city-pass-save .ticket .mark {
+    height: 26rpx;
+    margin-right: 20rpx;
+    width: 26rpx
+}
+
+.city-pass-save .ticket .name {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.city-pass-save .right {
+    background: #f6f8f9;
+    border: 1rpx solid #e3eaed;
+    border-radius: 16rpx;
+    flex: 1;
+    margin-left: -25rpx;
+    padding: 35rpx 0 40rpx;
+    width: 0
+}
+
+.city-pass .ticket-info {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    padding: 0 30rpx 20rpx;
+    width: 100%
+}
+
+.city-pass .ticket-info .price {
+    color: #444;
+    font-size: 36rpx;
+    margin-left: 40rpx
+}
+
+.city-pass .ticket-info .price .pre {
+    font-size: 24rpx
+}
+
+.city-pass .ticket-item {
+    color: #999;
+    font-size: 26rpx;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.city-pass .ticket-item:not(:last-child) {
+    margin-bottom: 16rpx
+}
+
+.city-pass .ticket-item .price {
+    margin-left: 40rpx
+}
+
+.city-pass .discount {
+    color: #111;
+    font-size: 30rpx;
+    font-weight: 500;
+    margin-top: 20rpx;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.city-pass .discount .price {
+    color: #f30;
+    font-size: 34rpx;
+    margin-left: 40rpx
+}
+
+.city-pass .coupon {
+    color: #999;
+    font-size: 26rpx;
+    margin-top: 18rpx;
+    padding: 0 30rpx
+}
+
+.city-pass .coupon .desc {
+    background: #ffece8;
+    border-radius: 4rpx;
+    color: #f30;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: none;
+    margin-left: 16rpx;
+    padding: 0 8rpx
+}
+
+.city-pass .coupon .price {
+    margin-left: 40rpx
+}
+
+.city-pass .price-line {
+    background-color: #d8d8d8;
+    height: 1rpx;
+    margin: 30rpx 30rpx 0
+}
+
+.city-pass .end-price {
+    margin-top: 30rpx;
+    padding: 0 30rpx 38rpx
+}
+
+.city-pass .end-price .desc {
+    color: #111;
+    font-size: 28rpx
+}
+
+.city-pass .end-price .price {
+    color: #f30;
+    font-size: 40rpx;
+    font-weight: 700
+}
+
+.city-pass .end-price .price .pre {
+    font-size: 24rpx;
+    font-weight: 500
+}
+
+.city-pass-promotion {
+    background: linear-gradient(180deg,#fdeae6,#fff);
+    border: 1rpx solid #f7dbdb;
+    border-radius: 16rpx;
+    margin: 0 30rpx 34rpx;
+    padding: 38rpx 0 30rpx
+}
+
+.city-pass-promotion .title-img {
+    align-self: flex-start;
+    height: 34rpx;
+    margin-bottom: 8rpx;
+    margin-left: 25rpx;
+    width: 250rpx
+}
+
+.city-pass-promotion .price {
+    height: 67rpx
+}
+
+.city-pass-promotion .price .price-desc {
+    color: #f30;
+    font-weight: 500
+}
+
+.city-pass-promotion .price .price-desc .pre {
+    font-size: 30rpx;
+    line-height: 30rpx
+}
+
+.city-pass-promotion .price .price-desc .sign {
+    font-size: 32rpx;
+    line-height: 32rpx
+}
+
+.city-pass-promotion .price .price-desc .num {
+    font-size: 56rpx;
+    line-height: 56rpx
+}
+
+.city-pass-promotion .price .tips {
+    background: #ff512e;
+    border-radius: 10rpx 10rpx 10rpx 0;
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 40rpx;
+    line-height: 100%;
+    margin-left: 16rpx;
+    padding: 0 8rpx
+}
+
+.city-pass-promotion .coupon-line {
+    height: 15rpx;
+    margin: 4rpx 0 20rpx;
+    width: 620rpx
+}
+
+.city-pass-promotion .price-content {
+    color: #f30
+}
+
+.city-pass-promotion .price-content .discount-desc {
+    background: #fdeae6;
+    border-radius: 12rpx;
+    height: 130rpx;
+    padding: 18rpx 0;
+    text-align: center;
+    width: 126rpx
+}
+
+.city-pass-promotion .price-content .discount-desc .pre {
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 140%
+}
+
+.city-pass-promotion .price-content .discount-desc .num {
+    font-size: 40rpx;
+    line-height: 56rpx
+}
+
+.city-pass-promotion .price-content .discount-desc {
+    font-size: 24rpx;
+    line-height: 140%
+}
+
+.city-pass-promotion .price-content .line {
+    margin: 0 6rpx
+}
+
+.city-pass-together {
+    margin: 0 30rpx 34rpx;
+    position: relative
+}
+
+.city-pass-together .tips {
+    background-color: #fff0ed;
+    border: 4rpx solid #fff;
+    border-radius: 50%;
+    color: #f30;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 110rpx;
+    left: 326rpx;
+    line-height: none;
+    position: absolute;
+    top: 53rpx;
+    transform: translateX(-50%);
+    width: 110rpx
+}
+
+.city-pass-together .tips .pri {
+    font-family: tc-currency
+}
+
+.city-pass-together .tips .yuan {
+    font-size: 18rpx
+}
+
+.city-pass-together .left {
+    background: #f6f8f9;
+    border: 1rpx solid #e3eaed;
+    border-radius: 16rpx;
+    margin-right: 10rpx;
+    padding: 30rpx 20rpx;
+    width: 321rpx
+}
+
+.city-pass-together .left .title-img {
+    height: 44rpx;
+    width: 146rpx
+}
+
+.city-pass-together .ticket-list .ticket:last-of-type {
+    margin-bottom: 0
+}
+
+.city-pass-together .ticket {
+    margin-bottom: 20rpx
+}
+
+.city-pass-together .ticket .mark {
+    height: 26rpx;
+    margin-right: 20rpx;
+    width: 26rpx
+}
+
+.city-pass-together .ticket .name {
+    color: #111;
+    font-size: 28rpx;
+    line-height: 28rpx
+}
+
+.city-pass-together .right {
+    background: #fff6f2;
+    border: 1rpx solid #f7dbdb;
+    border-radius: 16rpx;
+    flex: 1;
+    padding: 30rpx 20rpx
+}
+
+.city-pass-together .right .title-img {
+    height: 44rpx;
+    width: 216rpx
+}
+
+.city-pass-together .price-desc {
+    height: 86rpx
+}
+
+.city-pass-together .left .price-desc {
+    color: #444;
+    font-size: 48rpx;
+    line-height: 140%
+}
+
+.city-pass-together .right .price-desc {
+    color: #f30;
+    font-size: 56rpx;
+    line-height: 140%
+}
+
+.city-pass-together .price-desc .pre {
+    font-size: 32rpx;
+    font-weight: 500
+}
+
+.city-pass-together .price-desc .qi {
+    font-size: 24rpx;
+    font-weight: 500;
+    margin-left: 2rpx
+}

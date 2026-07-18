@@ -1,0 +1,3 @@
+<template name="tripGap">
+    <view class="trip-gap"></view>
+</template>

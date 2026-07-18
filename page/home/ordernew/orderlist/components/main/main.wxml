@@ -1,0 +1,21 @@
+<import src="./page/home/ordernew/care-old/components/card/templates/title-label.wxml"></import>
+<import src="./page/home/ordernew/care-old/templates/loadingView/loadingView.wxml"></import>
+<import src="./loadingView.wxss"></import>
+<import src="./page/home/ordernew/orderlist/template/activity-tag/activity-tag.wxml"></import>
+<view class="warp">
+    <block wx:if="{{cardData.CardType==='normal'}}">
+        <template is="normal" data="{cardData}" wx:if="{{cardData}}"></template>
+    </block>
+    <block wx:elif="{{cardData.CardType==='multiTrip'}}">
+        <template is="multi-trip" data="{cardData}" wx:if="{{cardData}}"></template>
+    </block>
+    <block wx:elif="{{cardData.CardType==='startEnd'}}">
+        <template is="start-end" data="{cardData}" wx:if="{{cardData}}"></template>
+    </block>
+    <block wx:elif="{{cardData.CardType==='english'}}">
+        <template is="english" data="{cardData}" wx:if="{{cardData}}"></template>
+    </block>
+    <block wx:else>
+        <template is="normal" data="{cardData}" wx:if="{{cardData}}"></template>
+    </block>
+</view>

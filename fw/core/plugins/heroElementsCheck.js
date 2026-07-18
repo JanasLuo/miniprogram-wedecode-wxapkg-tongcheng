@@ -1,0 +1,1 @@
+(0, require("../create-plugins/index").registerAsyncPlugin)("$heroElementsCheck", "/page/home/subPackages/finger/fw-plugins/heroElementsCheck.js");

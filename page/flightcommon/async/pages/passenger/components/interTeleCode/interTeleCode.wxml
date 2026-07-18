@@ -1,0 +1,32 @@
+<view class="national-wrap">
+    <actionsheet bindclose="toggleSheet" contentStyle="padding: 0;" dragClose="{{false}}" show="{{show}}" title="选择区号" transitionStyle="height: 85vh;" zIndex="{{25000}}">
+        <view class="national-sheet">
+            <scroll-view class="national-box" scrollIntoView="{{scrollLetter}}" scrollTop="{{scrollTop}}" scrollY="true" style="{{nationalBoxStyle}}">
+                <view class="box hot-box">
+                    <view class="hot-title" id="letter_rm">热门</view>
+                    <view class="hot-list">
+                        <view bindtap="hotCheckEv" class="hot-item {{currentCode==item.mc?'checked':''}}" data-code="{{item.mc}}" data-name="{{item.nm}}" wx:for="{{hotList}}" wx:key="mc">
+                            <view>{{item.nm}} {{item.mc}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="letter-list">
+                    <view class="letter-col {{item.open?'active':''}}" wx:for="{{codeList}}" wx:key="initial">
+                        <view bindtap="letterToggleEv" class="letter-head" data-initial="{{item.initial}}" id="letter_{{item.initial}}">
+                            <text>{{item.initial}}</text>
+                        </view>
+                        <view class="letter-body">
+                            <view bindtap="letterCheckEv" class="letter-item {{currentCode==nation.mc?'checked':''}}" data-code="{{nation.mc}}" data-name="{{nation.nm}}" wx:for="{{item.value}}" wx:for-index="nationIndex" wx:for-item="nation" wx:key="nm">
+                                <text>{{nation.nm}} {{nation.mc}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view bindtap="tapRightBox" class="right-box" style="top: {{rightBoxTop}}px">
+                    <view class="letter" wx:for="{{letterList}}" wx:key="item">{{item}}</view>
+                </view>
+            </scroll-view>
+            <view class="swipe-letter" hidden="{{!tapLetterFlag}}">{{swipeLetter}}</view>
+        </view>
+    </actionsheet>
+</view>

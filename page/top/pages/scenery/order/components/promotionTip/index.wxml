@@ -1,0 +1,6 @@
+<eventTrack trackData="{{[100414,...selectCouponTip]}}">
+    <view class="promotion-tip shake-animation">
+        <image class="icon-lucky" src="{{selectCouponTip.iconUrl}}" wx:if="{{selectCouponTip.iconUrl}}"></image>
+        <text>{{selectCouponTip.copyWriting}}</text>
+    </view>
+</eventTrack>

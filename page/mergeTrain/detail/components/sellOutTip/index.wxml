@@ -1,0 +1,6 @@
+<view class="sell-out-toast {{shown?'shown':''}}" wx:if="{{visible}}">
+    <image src="https://file.40017.cn/trainwechat/miniapp/detail/rev4/sell-off-icon-bell.png"></image>
+    <view class="rich-text">
+        <rich-text nodes="{{sellOutData.text}}"></rich-text>
+    </view>
+</view>

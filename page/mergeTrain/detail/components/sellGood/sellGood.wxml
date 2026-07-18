@@ -1,0 +1,141 @@
+<popMask id="sellGoodPop">
+    <view class="sell-good {{sellGood.sellGoodUpdatedStyle&&detailInfo.cateCode==cateCode.sellGoodCard?'sell-good-updated':''}}" slot="head">
+        <view class="sell-good-head-bg" style="background-image: url({{sellGood.extendInfo.configTextList.popIcon}})" wx:if="{{sellGood.extendInfo.configTextList.popIcon&&sellGood.sellGoodUpdatedStyle}}"></view>
+        <view class="sell-good-head-bg-icon" wx:if="{{sellGood.extendInfo.configTextList.popIcon&&sellGood.sellGoodUpdatedStyle}}"></view>
+        <view class="sell-good-bg" style="background-image: url({{sellGood.extendInfo.configTextList.popTitlePic}})"></view>
+        <view class="sell-good-box">
+            <view class="sell-good-top">
+                <view class="flex-box v-flex-center">
+                    <view class="sell-good-title">
+                        <rich-text nodes="{{sellGood.extendInfo.configTextList.titleName}}"></rich-text>
+                    </view>
+                    <view class="title-tag" wx:if="{{sellGood.sellGoodUpdatedStyle&&sellGood.extendInfo.configTextList.popTitleTag}}">{{sellGood.extendInfo.configTextList.popTitleTag}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="sell-good-content sell-good-content-updated {{detailInfo.openDetail?'updated-open':''}}" wx:if="{{sellGood.sellGoodUpdatedStyle&&detailInfo.cateCode==cateCode.sellGoodCard}}">
+        <view class="sell-good-item-updated">
+            <view class="sell-good-updated-box flex-box v-flex-start">
+                <view class="sell-swiper" wx:if="{{detailInfo.ecommercePackage.length>0}}">
+                    <swiper autoplay="true" circular="true" class="sell-swiper-content" duration="500" indicatorActiveColor="rgba(255, 255, 255, 1)" indicatorDots="{{detailInfo.ecommercePackage[0]._pictures.length>1}}" interval="3000">
+                        <swiper-item class="sell-swiper-item" data-index="{{idx}}" data-item="{{item}}" wx:if="{{item}}" wx:for="{{detailInfo.ecommercePackage[0]._pictures}}" wx:for-index="idx" wx:key="index">
+                            <image class="sell-swiper-img" src="{{item}}"></image>
+                        </swiper-item>
+                    </swiper>
+                </view>
+                <view class="flex1">
+                    <view>
+                        <view class="sell-good-updated-name">{{detailInfo.ecommercePackage[0].name}}</view>
+                        <view class="sell-good-info" wx:if="{{detailInfo.ecommercePackage[0].saleInfo}}">{{detailInfo.ecommercePackage[0].saleInfo}}</view>
+                        <view class="flex-box v-flex-center">
+                            <view class="sell-good-tag sell-good-tag-updated thin-border-all" wx:if="{{detailInfo.ecommercePackage[0].productTag1}}">{{detailInfo.ecommercePackage[0].productTag1}}</view>
+                            <view class="sell-good-tag sell-good-tag-updated thin-border-all" wx:if="{{detailInfo.ecommercePackage[0].productTag2}}">{{detailInfo.ecommercePackage[0].productTag2}}</view>
+                        </view>
+                    </view>
+                    <view class="sell-good-price-updated flex-box v-flex-center">
+                        <view class="sale-price-updated">
+                            <span class="sale-price-original">原价</span>
+                            <em>¥</em>
+                            <text>{{sellGood.marketPrice}}</text>
+                        </view>
+                        <view class="sale-price-tag" wx:if="{{detailInfo.ecommercePackage[0].priceTag}}">{{detailInfo.ecommercePackage[0].priceTag}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="sell-good-updated-benefits {{detailInfo.ecoPackage.length==1?'one-benefit':''}}" wx:if="{{detailInfo.ecoPackage.length}}">
+                <view class="sell-good-updated-subtitle" wx:if="{{detailInfo.subTitle}}">
+                    <rich-text nodes="{{detailInfo.subTitle}}"></rich-text>
+                </view>
+                <view class="flex-box">
+                    <view class="flex-box v-flex-center sell-good-updated-voucher {{detailInfo.ecoPackage.length==2?'two-updated-voucher':''}}" data-item="{{item}}" wx:for="{{detailInfo.ecoPackage}}" wx:for-index="idx" wx:key="index">
+                        <view class="voucher-price">
+                            <span>{{item.amount}}</span>{{item.unit}}</view>
+                        <view class="flex1 voucher-detail">
+                            <view class="voucher-name">{{item.name}}</view>
+                            <view class="voucher-info">{{item.saleInfo}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="goSellGoodDetail" class="sell-good-tip flex-box v-flex-center" wx:if="{{!detailInfo.openDetail}}">
+            <view class="sell-good-explain-icon"></view>
+            <view class="flex1">请在购票成功后，在订单详情页兑换</view>
+            <view class="sell-good-explain">商品说明</view>
+            <view class="icon-1th icon-arrow-down"></view>
+        </view>
+    </view>
+    <view class="sell-good-benefits" wx:elif="{{detailInfo.cateCode==cateCode.sellGoodCard}}">
+        <view class="benefits-item" wx:for="{{detailInfo.packageBenefits}}" wx:key="index">
+            <view class="sales-tag" wx:if="{{item.productTag1}}">
+                <text>{{item.productTag1}}</text>
+            </view>
+            <image src="{{item.picture}}"></image>
+            <view class="title">
+                <text>{{item.name}}</text>
+            </view>
+            <view class="sales-point">
+                <text>{{item.saleInfo}}</text>
+            </view>
+            <view class="plus"></view>
+        </view>
+    </view>
+    <view class="sell-good-content updated-content-pic" wx:if="{{detailInfo.cateCode==cateCode.sellGoodCard&&sellGood.sellGoodUpdatedStyle&&detailInfo.openDetail}}">
+        <image class="sell-good-pic-detail" mode="widthFix" src="{{detailInfo.productPicture}}" wx:if="{{detailInfo.productPicture}}"></image>
+        <image class="sell-good-pic-detail" mode="widthFix" src="{{detailInfo.productDesPic}}" wx:if="{{detailInfo.productDesPic}}"></image>
+        <view class="sell-good-updated-detail">
+            <rich-text nodes="{{detailInfo.saleDetail}}"></rich-text>
+        </view>
+        <view class="sell-good-tip-text" wx:if="{{detailInfo.tipText}}">
+            <image src="https://file.40017.cn/trainwechat/miniapp/icon-notice-hollow.png"></image>
+            <rich-text class="sell-good-updated-text" nodes="{{detailInfo.tipText}}"></rich-text>
+        </view>
+    </view>
+    <view class="sell-good-content content-pic" wx:if="{{detailInfo.cateCode==cateCode.sellGoodCard&&!sellGood.sellGoodUpdatedStyle}}">
+        <image class="sell-good-pic-detail" mode="widthFix" src="{{detailInfo.productPicture}}" wx:if="{{detailInfo.productPicture}}"></image>
+        <view class="sell-good-tip-text" wx:if="{{detailInfo.tipText}}">
+            <image src="https://file.40017.cn/trainwechat/miniapp/icon-notice-hollow.png"></image>
+            <text>{{detailInfo.tipText}}</text>
+        </view>
+    </view>
+    <view class="sell-good-content{{sellGood.sellGoodNewStyle?' content-new':''}}" wx:elif="{{!sellGood.sellGoodUpdatedStyle}}">
+        <view class="sell-good-item">
+            <view class="flex-box v-flex-start">
+                <image class="sell-good-pic" src="{{sellGood.extendInfo.configTextList.recomPic}}"></image>
+                <view class="flex1">
+                    <view class="sell-good-name">{{sellGood.extendInfo.configTextList.productName}}</view>
+                    <view class="flex-box v-flex-center {{sellGood.sellGoodNewStyle?'sell-good-tag-new':''}}">
+                        <view class="sell-good-tag thin-border-all">{{sellGood.extendInfo.configTextList.salePointSummary}}</view>
+                        <view class="sell-good-tag thin-border-all">{{sellGood.extendInfo.configTextList.salePointSummary2}}</view>
+                    </view>
+                    <view class="sell-good-price flex-box v-flex-center" wx:if="{{!sellGood.sellGoodNewStyle}}">
+                        <view class="sale-price">¥{{sellGood.salePrice}}</view>
+                        <view class="sale-tag">{{sellGood.extendInfo.configTextList.recommendTag}}</view>
+                        <view class="market-price">¥{{sellGood.marketPrice}}</view>
+                    </view>
+                </view>
+                <view class="sell-good-price-new-box" wx:if="{{sellGood.sellGoodNewStyle}}">
+                    <image class="sale-pic" src="{{sellGood.extendInfo.configTextList.salePic}}"></image>
+                    <view class="sell-good-price-new flex-box v-flex-center">
+                        <view class="sale-price">¥{{sellGood.salePrice}}</view>
+                        <view class="market-price">¥{{sellGood.marketPrice}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="sell-good-explain-tips flex-box v-flex-center" wx:if="{{sellGood.sellGoodNewStyle&&sellGood.extendInfo.configTextList.productIntro}}">
+                <view class="tips-icon"></view>
+                <view class="tips-text">{{sellGood.extendInfo.configTextList.productIntro}}</view>
+            </view>
+        </view>
+        <view bindtap="goSellGoodDetail" class="sell-good-tip flex-box v-flex-center" wx:if="{{!sellGood.sellGoodNewStyle}}">
+            <view class="sell-good-explain-icon"></view>
+            <view class="flex1">请在购票成功后，在订单详情页兑换</view>
+            <view class="sell-good-explain">商品说明</view>
+            <view class="icon-1th icon-arrow-rigth"></view>
+        </view>
+        <view class="sell-good-detail" wx:if="{{sellGood.sellGoodNewStyle}}">
+            <sellGoodDetail bind:goSellGoodDetail="goSellGoodDetail" detailInfo="{{detailInfo}}"></sellGoodDetail>
+        </view>
+    </view>
+</popMask>

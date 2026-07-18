@@ -1,0 +1,7 @@
+function getContainerClass(e, a, n) {
+  var r = ["free-acc-buy"];
+  return (e && r.push("free-acc-buy-bg"), a && r.push("love-care"), n && r.push("new-car-ui"), r.join(" "))
+};
+module.exports = ({
+  getContainerClass: getContainerClass,
+});

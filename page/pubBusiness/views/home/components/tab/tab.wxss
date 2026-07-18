@@ -1,0 +1,110 @@
+@import "../../../../page/pubBusiness/style/common.wxss";
+
+.tab-wrap {
+    background: #fff;
+    bottom: 0;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    width: 100%;
+    z-index: 200
+}
+
+.warp-item {
+    height: 104rpx
+}
+
+.item-icon {
+    border-radius: 16rpx;
+    height: 48rpx;
+    width: 100%
+}
+
+.act-tabbar-icon {
+    width: 90rpx
+}
+
+.icon-wrap {
+    align-items: center;
+    display: flex;
+    height: 64rpx;
+    justify-content: center;
+    width: 64rpx
+}
+
+.item-name {
+    color: #666;
+    font-size: 20rpx;
+    font-weight: 500;
+    text-align: center
+}
+
+.un-read {
+    background: #ff6257;
+    border-radius: 100rpx;
+    color: #fff;
+    font-size: 18rpx;
+    font-weight: 500;
+    left: 60%;
+    padding: 0 10rpx;
+    position: absolute;
+    top: 6rpx
+}
+
+.back-icon-wrap {
+    background: #7aec80;
+    border-radius: 72rpx;
+    height: 72rpx;
+    width: 72rpx
+}
+
+.back-icon {
+    height: 56rpx;
+    width: 56rpx
+}
+
+.poster-icon-wrap {
+    height: 84rpx;
+    position: relative;
+    width: 84rpx
+}
+
+.text-tip {
+    background: #fe5102;
+    border-radius: 12rpx 12rpx 12rpx 0;
+    color: #fff;
+    font-size: 18rpx;
+    font-weight: 600;
+    height: 24rpx;
+    line-height: 24rpx;
+    padding: 0 8rpx;
+    position: absolute;
+    right: -30rpx;
+    top: -8rpx;
+    z-index: 2
+}
+
+.light-wave-ani,.pic-gif {
+    border-radius: 100px;
+    height: 100%;
+    position: absolute;
+    width: 100%
+}
+
+.light-wave-ani {
+    animation: lightWaveAnimation 1.5s ease-in-out infinite;
+    background: #fff;
+    border: 2rpx solid #fe5102;
+    box-sizing: border-box
+}
+
+@keyframes lightWaveAnimation {
+    50% {
+        border-color: #fe5102
+    }
+
+    100% {
+        border-color: transparent;
+        transform: scale(1.2)
+    }
+}

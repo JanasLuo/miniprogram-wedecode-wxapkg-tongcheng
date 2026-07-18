@@ -1,0 +1,65 @@
+page {
+    background: #fff;
+    height: 100vh
+}
+
+.page {
+    padding: 80rpx 70rpx;
+    position: relative
+}
+
+.logo {
+    border-radius: 50%;
+    display: block;
+    height: 200rpx;
+    margin: auto;
+    width: 200rpx
+}
+
+wx-button {
+    background: #09bb07;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 36rpx;
+    line-height: 88rpx;
+    margin: 70rpx auto 50rpx;
+    width: 60%
+}
+
+.btn-hover {
+    background: #09aa07
+}
+
+.appname {
+    color: #333;
+    font-size: 40rpx;
+    line-height: 1;
+    margin: 40rpx auto 80rpx;
+    text-align: center
+}
+
+.desc {
+    color: #888;
+    font-size: 28rpx;
+    line-height: 1.5
+}
+
+.logo-bottom {
+    bottom: 30rpx;
+    height: 90rpx;
+    left: 241rpx;
+    position: absolute;
+    width: 268rpx
+}
+
+.Privacy {
+    color: #999;
+    font-size: 30rpx;
+    text-align: center;
+    text-decoration: underline
+}
+
+.Privacy wx-navigator {
+    display: inline;
+    font-size: 24rpx
+}

@@ -1,0 +1,19 @@
+<template name="couponandtipsPop">
+    <popup-base bind:close="closeCouponandtipsPop" visible="{{couponandtipsVisible}}">
+        <view class="commonInfo couponandtips">
+            <mpImage bindtap="closeCouponandtipsPop" myClass="close" src="https://img1.40017.cn/cn/s/2021/miniprogram/top/detail/btn_close.png"></mpImage>
+            <view class="title">购票小贴士</view>
+            <view scrollY class="scroll-content">
+                <view class="info-view">
+                    <view class="info" wx:for="{{couponandtipsData}}" wx:key="index">
+                        <text class="text" wx:if="{{item.type=='text'}}">{{item.content}}</text>
+                        <mpImage bind:tap="handlePreview" data-img-src="{{item.content}}" mode="widthFix" myClass="t-img" src="{{item.content}}" wx:else></mpImage>
+                    </view>
+                </view>
+            </view>
+            <view class="bottom-bar safe-padding-bottom">
+                <view bindtap="closeCouponandtipsPop" class="bottom-bar-btn">返回预订</view>
+            </view>
+        </view>
+    </popup-base>
+</template>

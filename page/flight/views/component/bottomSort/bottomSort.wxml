@@ -1,0 +1,3 @@
+<view class="sort-box">
+    <view bindtap="onBottomSort" class="icon-{{index}} {{item.sort.order==bottomSort.sort.order&&item.sort.type==bottomSort.sort.type?'on':''}}" data-name="{{item.name}}" data-sort="{{item.sort}}" wx:if="{{isOneWay&&!item.isback||!isOneWay&&!item.single}}" wx:for="{{bottomSort.list}}" wx:key="index">{{item.name}}</view>
+</view>

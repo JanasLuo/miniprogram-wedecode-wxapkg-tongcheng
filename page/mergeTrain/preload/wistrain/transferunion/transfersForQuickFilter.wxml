@@ -1,0 +1,15 @@
+<import src="./page/mergeTrain/preload/list/component/allNoResultPoint/allNoResultPoint.wxml"></import>
+<template name="transfersForQuickFilter">
+    <view class="morestyle1 {{listType==2?'nearMoreClass':''}} {{isCareMode?'caring-model':''}} {{isLbyGaibanV2?'lby-gaiban-v2':''}}">
+        <view bindtap="forwardTo" class="list-item list-item-new-ui {{currentItemId&&item.itemId==currentItemId?'list-item-new-ui-history':''}} list-item-new-ui-new {{type==10?'margin10':''}} {{ind==0?'no-margin-top':''}} hh-transfer-list-wrapper {{gaibanAB&&'list-item-gaiban'}} {{item.bookState=='1'||item.isYs=='1'?'':'list-none'}} {{position==='top'&&'list-item_position_top'}}" data-index="{{ind}}" data-info="{{item}}" data-newlist="{{true}}" data-type="{{listType}}" id="{{ind==0&&item.v_type!='1'||ind==1?'first-transferunion-train':''}}" wx:if="{{filter.isCanShowV2(item,tags)&&!filter.isDeduplication(item,hxListMixItemIds)&&item.v_type!='1'}}" wx:for="{{listArr}}" wx:for-index="ind" wx:key="ind">
+            <template is="transferItemForQuickFilter" data="{{item:item,iconImg:iconImg,tipFlag:tipFlag,type:type,abList:abList,tailValue:tailValue,isCareMode:isCareMode,currentItemId:currentItemId,currentFilterType:currentFilterType,freePromotion:freePromotion,position:position,gaibanAB:gaibanAB,hxListMixItemIds:hxListMixItemIds,hxDiscountTags:hxDiscountTags,isLbyGaibanV2:isLbyGaibanV2,ind:ind}}"></template>
+        </view>
+        <view class="quick-filter_split" wx:if="{{filter.hasQuickFilterSelection(tags)}}">以下是不符合条件的其他车次</view>
+        <view bindtap="forwardTo" class="list-item list-item-new-ui {{currentItemId&&item.itemId==currentItemId?'list-item-new-ui-history':''}} list-item-new-ui-new {{type==10?'margin10':''}} {{ind==0?'no-margin-top':''}} hh-transfer-list-wrapper {{gaibanAB&&'list-item-gaiban'}} {{item.bookState=='1'||item.isYs=='1'?'':'list-none'}} {{position==='top'&&'list-item_position_top'}}" data-index="{{ind}}" data-info="{{item}}" data-newlist="{{true}}" data-type="{{listType}}" id="{{ind==0&&item.v_type!='1'||ind==1?'first-transferunion-train':''}}" wx:if="{{!filter.isCanShowV2(item,tags)&&!filter.isDeduplication(item,hxListMixItemIds)&&item.v_type!='1'}}" wx:for="{{listArr}}" wx:for-index="ind" wx:key="ind">
+            <template is="transferItemForQuickFilter" data="{{item:item,iconImg:iconImg,tipFlag:tipFlag,type:type,abList:abList,tailValue:tailValue,isCareMode:isCareMode,currentItemId:currentItemId,currentFilterType:currentFilterType,freePromotion:freePromotion,position:position,gaibanAB:gaibanAB,hxListMixItemIds:hxListMixItemIds,hxDiscountTags:hxDiscountTags,isLbyGaibanV2:isLbyGaibanV2,ind:ind}}"></template>
+        </view>
+    </view>
+</template>
+
+<wxs module="newList" src="../../page/mergeTrain/preload/list/newList.wxs"/>
+<wxs module="filter" src="../../page/mergeTrain/preload/wistrain/transferunion/filter.wxs"/>

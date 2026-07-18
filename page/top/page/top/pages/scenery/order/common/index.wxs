@@ -1,0 +1,19 @@
+function includesSelectIdList(t, e) {
+  return (t && e && 0 !== e.length ? -1 !== e.indexOf(t) : !1)
+};
+
+function multiCrowdOrShoppingCart(t) {
+  return (t.length && t[(0)].customersList.length ? t.length > 1 || t[(0)].customersList.length > 1 : !1)
+};
+
+function isSelectTourists(t, e) {
+  if (!(e && e.length && t && t.length)) return (!1);;
+  var i = multiCrowdOrShoppingCart(e);
+  var r = i ? 0 : 3;
+  return (t.length > r)
+};
+module.exports = ({
+  includesSelectIdList: includesSelectIdList,
+  isSelectTourists: isSelectTourists,
+  multiCrowdOrShoppingCart: multiCrowdOrShoppingCart,
+});

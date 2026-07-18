@@ -1,0 +1,16 @@
+.child-buy-detail {
+    background: #fff;
+    box-sizing: border-box;
+    color: #333;
+    line-height: 30px;
+    min-height: 100%;
+    padding: 16rpx 32rpx 60rpx
+}
+
+.cbd-tips {
+    font-size: 28rpx;
+    line-height: 48rpx;
+    margin-bottom: 20rpx;
+    padding-left: 10px;
+    text-indent: -10px
+}

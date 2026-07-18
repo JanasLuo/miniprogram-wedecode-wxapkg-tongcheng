@@ -1,0 +1,59 @@
+<import src="../train_bus_tpl.wxml"></import>
+<view class="secondTab tc flex hotelSecondTab">
+    <view bindtap="setHotel" class="secondOpt second_h_0 {{0===hotelActive?'active':''}}" data-index="3" data-markinfo="{{tabMark['9']}}">
+        <view class="secTab">
+            <text class="{{0===hotelActive?'active':''}}">国内·港澳台</text>
+            <block wx:if="{{tabMark['9']}}">
+                <image class="second_tab_icon" mode="aspectFit" src="{{tabMark['9'].SubScriptUrl}}" wx:if="{{tabMark['9'].Subscript==4}}"></image>
+                <view class="second_topRed" wx:elif="{{tabMark['9'].Subscript==1}}"></view>
+            </block>
+        </view>
+    </view>
+    <view bindtap="setHotel" class="secondOpt second_h_1 {{1===hotelActive?'active':''}}" data-index="6" data-markinfo="{{tabMark['10']}}">
+        <view class="secTab">
+            <text class="{{1===hotelActive?'active':''}}">海外</text>
+            <block wx:if="{{tabMark['10']}}">
+                <image class="second_tab_icon" mode="aspectFit" src="{{tabMark['10'].SubScriptUrl}}" wx:if="{{tabMark['10'].Subscript==4}}"></image>
+                <view class="second_topRed" wx:elif="{{tabMark['10'].Subscript==1}}"></view>
+            </block>
+        </view>
+    </view>
+    <view bindtap="setHotel" class="secondOpt second_h_2 {{2===hotelActive?'active':''}}" data-index="7" data-markinfo="{{tabMark['11']}}">
+        <view class="secTab">
+            <text class="{{2===hotelActive?'active':''}}">钟点房</text>
+            <block wx:if="{{tabMark['11']}}">
+                <image class="second_tab_icon" mode="aspectFit" src="{{tabMark['11'].SubScriptUrl}}" wx:if="{{tabMark['11'].Subscript==4}}"></image>
+                <view class="second_topRed" wx:elif="{{tabMark['11'].Subscript==1}}"></view>
+            </block>
+        </view>
+    </view>
+    <view bindtap="clickMinsuTab" class="secondOpt second_h_3_0 second_duanzu_tab" data-index="{{0}}">
+        <view class="secTab">
+            <text class="{{0===minsuTabIndex?'active':''}}">短租</text>
+        </view>
+    </view>
+    <view bindtap="clickMinsuTab" class="secondOpt second_h_3_1 second_duanzu_tab" data-index="{{1}}">
+        <view class="secTab">
+            <text class="{{1===minsuTabIndex?'active':''}}">民宿</text>
+        </view>
+    </view>
+    <view bindtap="setHotel" class="secondOpt second_h_3 {{3===hotelActive?'active':''}}" data-index="26" data-markinfo="{{tabMark['26']}}">
+        <view class="secTab">
+            <text class="{{3===hotelActive?'active':''}} minsu_tab_txt_1">民宿公寓</text>
+            <text class="{{3===hotelActive?'active':''}} minsu_tab_txt_2">短租·民宿</text>
+            <block wx:if="{{tabMark['26']}}">
+                <image class="second_tab_icon" mode="aspectFit" src="{{tabMark['26'].SubScriptUrl}}" wx:if="{{tabMark['26'].Subscript==4}}"></image>
+                <view class="second_topRed" wx:elif="{{tabMark['26'].Subscript==1}}"></view>
+            </block>
+        </view>
+    </view>
+    <view class="second_tab_line_box">
+        <view class="bottom-line-2 hotel_b_line_{{hotelActive}} hotel_b_line2_{{hotelActive}}_{{minsuTabIndex}}"></view>
+    </view>
+</view>
+<template is="hotelsearchbody" data="{{skin:skin,is51:is51,hCityHandler:'toSelectHotelCity',city:hcity,hcalHandler:'hcalendarHandler',hdatecheck:hdatecheck,date:hTime,diff:hDiff,week:hDay,backdate:hBackTime,backdiff:hBackDiff,backweek:hBackDay,searchHandler:'submitHotel',hotelLocationType:hotelLocationType,localtion:'toHotelLocation',keywords:keywords[0],priceStar:priceStar[0],keywordsHandler:'keywordsHandler',clearLevel:'submitLevel',hotelActive:0,clearKeywords:'clearKeywords',allDays:allDays,a:'a',hotelSugList:hotelSugList,hRoomNumber:hRoomNumber,ihotelPeopleObj:ihotelPeopleObj,ihotelPeopleTip:ihotelPeopleTip,ihotelPeopleTip2:ihotelPeopleTip2,hasHotelGpsTips:hasHotelGpsTips,locationAuth:locationAuth,locationEnabled:locationEnabled,hotelLocResType:hotelLocResType,hotelBtnTag:hotelBtnTag,hotelAiSug:hotelAiSug}}" wx:if="{{hotelActive==0}}"></template>
+<template is="hotelsearchbody" data="{{skin:skin,is51:is51,hCityHandler:'toSelectHotelCity',city:ihcity,hcalHandler:'hcalendarHandler',myPlace:'我的位置',searchHandler:'submitHotel',hotelLocationType:hotelLocationType,localtion:'toHotelLocation',keywords:keywords[1],priceStar:priceStar[1],keywordsHandler:'keywordsHandler',clearLevel:'submitLevel',clearKeywords:'clearKeywords',hotelActive:1,ihotelDateObj:ihotelDateObj,ihotelPeopleObj:ihotelPeopleObj,iHotelSugList:iHotelSugList,ihotelPeopleTip:ihotelPeopleTip,ihotelPeopleTip2:ihotelPeopleTip2,hasHotelGpsTips:hasHotelGpsTips,locationAuth:locationAuth,locationEnabled:locationEnabled,hotelLocResType:hotelLocResType,hotelAiSug:hotelAiSug}}" wx:elif="{{hotelActive==1}}"></template>
+<template is="hotelsearchbody" data="{{skin:skin,is51:is51,hCityHandler:'toSelectHotelCity',city:zhcity,hcalHandler:'zhcalendarHandler',date:zhTime,diff:zhDiff,week:zhDay,searchHandler:'submitHotel',hotelLocationType:hotelLocationType,localtion:'toHotelLocation',keywords:keywords[2],priceStar:priceStar[2],keywordsHandler:'keywordsHandler',clearLevel:'submitLevel',hotelActive:2,clearKeywords:'clearKeywords',locationAuth:locationAuth,locationEnabled:locationEnabled,hotelLocResType:hotelLocResType}}" wx:elif="{{hotelActive==2}}"></template>
+<template is="hotelsearchbody" data="{{skin:skin,is51:is51,hCityHandler:'selectMinsuCity',hcalHandler:'hcalendarHandler',hdatecheck:minsuDateObj,searchHandler:'submitHotel',hotelLocationType:hotelLocationType,localtion:'toHotelLocation',keywords:minsuKeyword,hotelActive:3,clearKeywords:'clearKeywords',city:mhcity,minsuFilter:minsuFilter,showMinsuFilterTips:showMinsuFilterTips,ihotelPeopleObj:ihotelPeopleObj,ihotelPeopleTip:ihotelPeopleTip,locationAuth:locationAuth,locationEnabled:locationEnabled,hotelLocResType:hotelLocResType,minsuActive:minsuActive,minsuSugLists:minsuSugLists}}" wx:elif="{{hotelActive==3}}"></template>
+
+<wxs module="util" src="../index.wxs"/>

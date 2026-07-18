@@ -1,0 +1,148 @@
+.container {
+    display: flex;
+    flex-direction: column
+}
+
+.container .filter {
+    display: flex;
+    height: 500rpx
+}
+
+.container .filter .left-menu {
+    background-color: #f2f4f7;
+    height: 100%;
+    overflow-y: auto;
+    position: relative;
+    width: 170rpx
+}
+
+.container .filter .menu-item {
+    box-sizing: border-box;
+    color: #111;
+    font-size: 28rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    overflow: hidden;
+    padding-left: 30rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.container .filter .menu-item.active {
+    background-color: #fff;
+    color: #00b075
+}
+
+.left-item-base {
+    background: #f0f2f7;
+    height: 90rpx
+}
+
+.left-item-select {
+    background: #fff;
+    left: 0;
+    position: absolute;
+    top: -90rpx;
+    width: 100%
+}
+
+.radius-bottom-right {
+    border-radius: 0 0 30rpx 0
+}
+
+.left-item-select-center {
+    background: #fff
+}
+
+.radius-top-right {
+    border-radius: 0 30rpx 0 0
+}
+
+.container .filter .menu-item {
+    position: relative;
+    z-index: 1
+}
+
+.container .filter .right-list {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto
+}
+
+.container .footer {
+    align-items: center;
+    background: #fff;
+    border-top: 1rpx solid #e4e4e4;
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    justify-content: space-between;
+    padding: 20rpx 30rpx 0rpx
+}
+
+.container .footer .reset {
+    border: 1rpx solid #babfc8;
+    border-radius: 120rpx;
+    color: #666
+}
+
+.container .footer .reset,.container .footer .view {
+    align-items: center;
+    display: flex;
+    font-size: 30rpx;
+    height: 88rpx;
+    justify-content: center;
+    width: 336rpx
+}
+
+.container .footer .view {
+    background: linear-gradient(89deg,#ff8935 -1%,#fa5d10 96%);
+    border-radius: 120rpx;
+    color: #fff
+}
+
+.list-item {
+    align-items: center;
+    border-bottom: 1rpx solid #e4e4e4;
+    color: #111;
+    display: flex;
+    font-size: 28rpx;
+    justify-content: space-between;
+    margin: 0 30rpx;
+    padding: 30rpx 0
+}
+
+.list-item .desc {
+    color: #999;
+    font-size: 22rpx;
+    line-height: 24rpx;
+    margin-top: 10rpx
+}
+
+.list-item .green {
+    color: #00b075
+}
+
+.list-item:last-child {
+    border-bottom: none
+}
+
+.list-item>.content {
+    flex: 1;
+    margin-right: 6rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 0
+}
+
+.list-item .active {
+    color: #00b075;
+    font-weight: 500
+}
+
+.list-item>wx-image {
+    flex-shrink: 0;
+    height: 34rpx;
+    width: 34rpx
+}

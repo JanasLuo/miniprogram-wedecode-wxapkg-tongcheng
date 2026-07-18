@@ -1,0 +1,94 @@
+<template name="flight-package">
+    <view class="ff-wrap" hidden="{{!isInit}}">
+        <view class="ff-main-wrap">
+            <view class="ff-main-box">
+                <view class="ff-main-banner" style="{{shelfMain.configTextList.productSceneImg?'background-image: url('+shelfMain.configTextList.productSceneImg+');':''}}">
+                    <view>
+                        <view class="ff-main-banner-t">{{shelfMain.configTextList.recommendPoint.length&&shelfMain.configTextList.recommendPoint[0]||''}}</view>
+                        <view class="ff-main-banner-c" wx:if="{{shelfMain.configTextList.recommendPoint.length>1&&shelfMain.configTextList.recommendPoint[1]}}">{{shelfMain.configTextList.recommendPoint.length>1&&shelfMain.configTextList.recommendPoint[1]||''}}</view>
+                    </view>
+                </view>
+                <view class="ff-main-content-wrap">
+                    <view class="ff-main-content{{shelfMain.selected?' active':''}}{{shelfMain.saleInfo.length>1?' hasMutilIns':''}}">
+                        <view class="ff-main-content-c">
+                            <view class="ff-main-content-c1">
+                                <view class="c1-t" wx:if="{{shelfMain._categoryType=='9011'}}">{{shelfMain.productName}}<hxIcon catchtap="checkDesc" class="icon-tips" data-item="{{shelfMain}}" data-pos="1" name="information-line"></hxIcon>
+                                    <view class="ff-main-content-c4">{{shelfMain.configTextList.priceText}}</view>
+                                    <view class="ff-main-content-c4" wx:if="{{shelfMain.selected}}">共{{passengers.length}}份</view>
+                                </view>
+                                <view class="c1-t" wx:else>{{shelfMain.selected?'已选-':''}}{{shelfMain.categoryType!='9011'?shelfMain.categoryName:shelfMain.productName}}{{shelfMain.subPTitle?'('+shelfMain.subPTitle+')':''}}<hxIcon catchtap="checkDesc" class="icon-tips" data-item="{{shelfMain}}" data-pos="1" name="information-line" wx:if="{{shelfMain.categoryType=='9011'&&shelfMain.extendInfo&&shelfMain.extendInfo.insuranceIntroduce||shelfMain.categoryType!='9011'}}"></hxIcon>
+                                </view>
+                                <block wx:if="{{shelfMain.selected&&shelfMain._categoryType!='9011'}}">
+                                    <view class="c1-c1">¥{{shelfMain.salePrice}}</view>
+                                    <view class="c1-c1">共{{passengers.length}}{{shelfMain.unit||'份'}}</view>
+                                </block>
+                            </view>
+                            <block wx:if="{{shelfMain._categoryType!='9011'}}">
+                                <view class="ff-main-content-c2" hidden="{{shelfMain.selected}}">{{shelfMain.salePointSummary}}</view>
+                                <view class="ff-main-content-c3" hidden="{{shelfMain.selected}}">¥{{shelfMain.salePrice}}/{{shelfMain.unit||'人'}}</view>
+                            </block>
+                            <view class="bz-list" wx:if="{{shelfMain._categoryType=='9011'&&shelfMain.configTextList.frontText}}">
+                                <view class="bz-item" wx:for="{{shelfMain.configTextList.frontText}}" wx:key="key">{{item}}</view>
+                            </view>
+                            <view class="ff-selected-status" hidden="{{shelfMain._categoryType=='9011'||!shelfMain.selected}}">
+                                <view class="ff-selected-txt">{{shelfMain.checkedPoint||shelfMain.configTextList.selectPointSummary}}</view>
+                                <view bindtap="handleShelfMainClick" class="ff-selected-btn" data-item="{{shelfMain}}">取消</view>
+                            </view>
+                            <view class="insurance-subtime" hidden="{{!shelfMain.selected}}" wx:if="{{shelfMain.saleInfo.length>1}}">
+                                <scroll-view scrollX scrollAnchoring="{{true}}">
+                                    <view class="sub-item{{key==shelfMain.selectedInsTypeId?' current':''}}" wx:for="{{shelfMain.saleInfo}}" wx:for-index="key" wx:for-item="itemText" wx:key="key">
+                                        <view bindtap="selectInsType" class="sub-inner" data-index="{{shelfMain.spuCode}}" data-item="{{shelfMain}}" data-pos="1" id="{{key}}">
+                                            <view>{{itemText.minDay}}-{{itemText.maxDay}}天</view>
+                                            <view>¥{{itemText.salePrice}}</view>
+                                            <view class="{{key==shelfMain.selectedInsTypeId&&'check-item'}}"></view>
+                                        </view>
+                                    </view>
+                                </scroll-view>
+                            </view>
+                        </view>
+                        <view class="icon-hx-check" wx:if="{{shelfMain._categoryType=='9011'}}">
+                            <hxIcon bindtap="handleShelfMainClick" class="icon-check {{shelfMain.selected?'checked':''}}" data-item="{{shelfMain}}" name="{{shelfMain.selected?'checked':'uncheck'}}"></hxIcon>
+                            <view class="rec-tag">安心之选</view>
+                        </view>
+                        <view class="icon-hx-check" hidden="{{shelfMain.selected}}" wx:else>
+                            <hxIcon bindtap="handleShelfMainClick" class="icon-check" data-item="{{shelfMain}}" name="uncheck"></hxIcon>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="ff-sub-wrap{{item.selected?' active':''}}{{item.saleInfo.length>1?' hasMutilIns':''}}" wx:for="{{serviceList}}" wx:key="index">
+            <view class="ff-sub-img" hidden="{{item.selected}}" style="{{item.configTextList.productCoverImg?'background-image: url('+item.configTextList.productCoverImg+');':''}}"></view>
+            <view class="ff-sub-c">
+                <view class="ff-sub-content-c1">
+                    <view class="c1-t">{{item.selected?'已选-':''}}{{item.categoryType!='9011'&&item._categoryType!='9011'?item.categoryName:item.productName}}{{item.subPTitle?'('+item.subPTitle+')':''}}<hxIcon catchtap="checkDesc" class="icon-tips" data-item="{{item}}" data-pos="2" name="information-line" wx:if="{{item.categoryType=='9011'&&item.extendInfo&&item.extendInfo.insuranceIntroduce||item.categoryType!='9011'}}"></hxIcon>
+                    </view>
+                    <block wx:if="{{item.selected}}">
+                        <view class="c1-c1">¥{{item.salePrice}}</view>
+                        <view class="c1-c1">共{{passengers.length}}{{item.unit||'份'}}</view>
+                    </block>
+                </view>
+                <view class="ff-sub-content-c2" hidden="{{item.selected}}">{{item.salePointSummary}}</view>
+                <view class="ff-sub-content-c3" hidden="{{item.selected}}">¥{{item.salePrice}}/{{item.unit||'人'}}</view>
+                <view class="ff-selected-status" hidden="{{!item.selected}}">
+                    <view class="ff-selected-txt">{{item.checkedPoint||item.configTextList.selectPointSummary}}</view>
+                    <view bindtap="handleShelfSubClick" class="ff-selected-btn" data-index="{{index}}" data-item="{{item}}">取消</view>
+                </view>
+                <view class="insurance-subtime" hidden="{{!item.selected}}" wx:if="{{item.saleInfo.length>1}}">
+                    <scroll-view scrollX scrollAnchoring="{{true}}">
+                        <view class="sub-item{{key==item.selectedInsTypeId?' current':''}}" wx:for="{{item.saleInfo}}" wx:for-index="key" wx:for-item="itemText" wx:key="key">
+                            <view bindtap="selectInsType" class="sub-inner" data-index="{{item.spuCode}}" data-item="{{item}}" data-pos="2" id="{{key}}">
+                                <view>{{itemText.minDay}}-{{itemText.maxDay}}天</view>
+                                <view>¥{{itemText.salePrice}}</view>
+                                <view class="{{key==item.selectedInsTypeId&&'check-item'}}"></view>
+                            </view>
+                        </view>
+                    </scroll-view>
+                </view>
+            </view>
+            <view class="ff-sub-btn" hidden="{{item.selected}}">
+                <hxIcon bindtap="handleShelfSubClick" class="icon-check" data-index="{{index}}" data-item="{{item}}" name="uncheck"></hxIcon>
+            </view>
+        </view>
+    </view>
+</template>

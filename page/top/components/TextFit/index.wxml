@@ -1,0 +1,1 @@
+<view class="custom-class" style="font-size: {{fontSize}}">{{text}}</view>

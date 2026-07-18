@@ -1,0 +1,32 @@
+<import src="./cardBody.wxml"></import>
+<import src="./header.wxml"></import>
+<import src="./hotelItem"></import>
+<import src="./resourceLoading.wxml"></import>
+<template name="priceList">
+    <view class="resource-card" data-index="{{resourceIndex}}" id="sideBar_{{resourceItem.anchorPointId}}">
+        <block wx:if="{{resourceItem.shelfProductList&&resourceItem.shelfProductList.length}}">
+            <block wx:for="{{resourceItem.shelfProductList}}" wx:for-item="productItem" wx:key="index">
+                <eventTrack selector=".resource-card >>> .super-save-item" trackData="{{[ [100387,100389],{tabNum:resourceItem.shelfProductList.length} ]}}" wx:if="{{index===0&&resourceItem.navigationBarId==='219537'&&resourceItem.shelfProductList&&resourceItem.shelfProductList.length>1}}">
+                    <scroll-view enableFlex scrollX class="promotionTab">
+                        <view bind:tap="setActiveTabIndex" class="super-save-item {{activeTabIndex===tabIndex&&'super-save-item-active'}}" data-resource-index="{{index}}" data-tab-index="{{tabIndex}}" data-track="{{({navigationBarName:resourceItem.navigationBarName,navigationBarId:resourceItem.navigationBarId,classTypeName:item.classTypeName,length:shelfProductList.length,index:tabIndex,_key:tabIndex})}}" mark:trackId="100388" wx:for="{{resourceItem.shelfProductList}}" wx:for-index="tabIndex" wx:key="tabIndex">{{item.classTypeName}}</view>
+                    </scroll-view>
+                </eventTrack>
+                <view class="price-card" id="priceCard_{{index}}" wx:if="{{resourceItem.navigationBarId!=='219537'||index===activeTabIndex}}">
+                    <template is="priceListHeader" data="{{resourceItem:resourceItem,productItem:productItem,hasLine:!( resourceItem.navigationBarId=='29909'&&hotHotelData&&hotHotelData.filterInfo&&(hotHotelData.filterInfo.regions||hotHotelData.filterInfo.priceStars||hotHotelData.filterInfo.sortFilter) ),couponFacePopData:couponFacePopData,hotelCouponRightsInfo:hotelCouponRightsInfo,hotelCrossCouponType:hotelCrossCouponType,hotelCrossAbResult:hotelCrossAbResult,resourceIndex:resourceIndex}}"></template>
+                    <block wx:if="{{!resourceItem.isCollapse}}">
+                        <template is="hotelItem" data="{{hotHotelData:hotHotelData,resourceItem:resourceItem,resourceIndex:resourceIndex,productIndex:index,productItem:productItem,showHotelFilterTips:showHotelFilterTips,hotelFilterTips:hotelFilterTips}}" wx:if="{{resourceItem.navigationBarId=='29909'}}"></template>
+                        <template is="cardBody" data="{{resourceItem:resourceItem,resourceIndex:resourceIndex,productIndex:index,productItem:productItem,collapseBtnList:collapseBtnList,detailPriceStyle:detailPriceStyle,serverTimeMS:serverTimeMS,beginDay:beginDay,endDay:endDay,unionId:unionId,openId:openId,traceToken:traceToken,newSysDate:newSysDate,alleTaskObj:alleTaskObj,refid:refid,from:from,sceneryId:sceneryId,newSceneryInfo:newSceneryInfo,hasSideBar:hasSideBar,isSupportWebp:isSupportWebp,benefitsAbRes:benefitsAbRes,unpricedSubscribeList:unpricedSubscribeList,hotelCrossAbResult:hotelCrossAbResult,showInitDateScenePop:showInitDateScenePop,showDateSceneData:showDateSceneData,fromAgent:fromAgent}}" wx:else></template>
+                    </block>
+                </view>
+            </block>
+        </block>
+        <view class="price-card" wx:else>
+            <view class="price-list-header">
+                <view class="header-desc flex-center-start">
+                    <text>{{resourceItem.navigationBarName}}</text>
+                </view>
+            </view>
+            <template is="resourceLoading" data></template>
+        </view>
+    </view>
+</template>

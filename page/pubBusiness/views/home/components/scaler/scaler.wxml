@@ -1,0 +1,42 @@
+<root-portal>
+    <view animation="{{maskAnimation}}" bindtap="onClose" catchtouchmove="preventTouchMove" class="scaler-mask" wx:if="{{show||animating}}"></view>
+    <view animation="{{popAnimation}}" class="scaler-popup" wx:if="{{show||animating}}">
+        <view class="scaler-header">
+            <view class="scaler-title">选择人数</view>
+            <view bindtap="onClose" class="scaler-close">
+                <image class="scaler-close-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1L5747OEu08_50x_02.png"></image>
+            </view>
+        </view>
+        <view class="scaler-notice">搜索结果将展示以下条件查询的人均价</view>
+        <view class="scaler-section thin-border-b">
+            <view class="scaler-row">
+                <view class="flex-1 scaler-name">所需房间数</view>
+                <stepperNew bind:change="onChange" bind:minus="onMinusRoom" color="#FE5102" data-step-type="room" max="{{adult}}" min="{{1}}" value="{{room}}"></stepperNew>
+            </view>
+            <view class="scaler-desc">酒店产品默认2位成人共住1间房，请按实际需求增减房间数</view>
+        </view>
+        <view class="scaler-section">
+            <view class="scaler-row">
+                <view class="flex-1 scaler-name flex-vc">
+                    <text>成人</text>
+                    <text class="scaler-explain">12周岁及以上</text>
+                </view>
+                <stepperNew bind:change="onChange" bind:overlimit="onChange" color="#FE5102" data-step-type="adult" max="{{maxAdult}}" min="{{1}}" value="{{adult}}"></stepperNew>
+            </view>
+        </view>
+        <view class="scaler-section">
+            <view class="scaler-row">
+                <view class="flex-1 scaler-name flex-vc">
+                    <text>儿童</text>
+                    <text class="scaler-explain">2周岁-12周岁(不含)</text>
+                </view>
+                <stepperNew bind:change="onChange" bind:overlimit="onChange" color="#FE5102" data-step-type="child" max="{{maxChild}}" min="{{0}}" value="{{child}}"></stepperNew>
+            </view>
+            <view class="scaler-desc">航空公司对11周岁以上的儿童收取成人票价，请按实际情况设定</view>
+        </view>
+        <view class="scaler-footer">
+            <view bindtap="onConfirm" class="scaler-btn">确定人数</view>
+            <view class="scaler-safe-bottom"></view>
+        </view>
+    </view>
+</root-portal>

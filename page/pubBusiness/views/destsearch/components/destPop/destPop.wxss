@@ -1,0 +1,66 @@
+.dest-pop-wrap {
+    bottom: 0;
+    height: 100%;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 100001
+}
+
+.dest-pop-mask {
+    backdrop-filter: blur(8rpx);
+    -webkit-backdrop-filter: blur(8rpx);
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1001
+}
+
+.dest-pop-content,.dest-pop-mask {
+    -webkit-transition: all .3s cubic-bezier(0,0,.25,1);
+    -moz-transition: all .3s cubic-bezier(0,0,.25,1);
+    -o-transition: all .3s cubic-bezier(0,0,.25,1);
+    transition: all .3s cubic-bezier(0,0,.25,1)
+}
+
+.dest-pop-content {
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    bottom: 0;
+    box-sizing: border-box;
+    left: 0;
+    max-height: 85%;
+    min-height: 40%;
+    overflow: hidden;
+    padding-top: 8rpx;
+    position: absolute;
+    -webkit-transform: translate3d(0,100%,0);
+    transform: translate3d(0,100%,0);
+    width: 100%;
+    z-index: 1005
+}
+
+.dest-pop-content.show {
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0)
+}
+
+.close-icon-wrap {
+    align-items: center;
+    display: flex;
+    height: 64rpx;
+    justify-content: center;
+    position: absolute;
+    right: 16rpx;
+    top: 16rpx;
+    width: 64rpx;
+    z-index: 1
+}
+
+.close-icon {
+    height: 24rpx;
+    width: 24rpx
+}

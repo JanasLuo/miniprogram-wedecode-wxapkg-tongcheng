@@ -1,0 +1,7 @@
+<template name="noticeBox">
+    <view catchtap="showNoticeDetail" class="ff-notice-box {{!isIphoneX&&'ff-notice-box-phone'}}" wx:if="{{transferType==='FF'||transferType==='IT'||transferType==='TI'}}">
+        <hxIcon class="horn-line" name="horn-line"></hxIcon>出行提醒<hxIcon class="ff-notice-arrow" name="arrow-right"></hxIcon>
+    </view>
+</template>
+
+<wxs module="nwWxs" src="../../../page/mergeTrain/wisdomtravel/book1_5/template/noticeWarn/noticeWarn.wxs"/>

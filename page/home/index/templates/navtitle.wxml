@@ -1,0 +1,17 @@
+<view class="nav_b_init" style="{{renderer==='skyline'?'':'height:'+menuBtnObj.height+10+'px;'}}background: {{skinUtil.skinIndexColor(skin,'#45CC6D',tabFold)}}">
+    <view class="nav_b_inner">
+        <view class="top_logo flex" style="width: {{menuBtnObj.left}}px; height: {{menuBtnObj.height}}px">
+            <image bindtap="tapLogo" class="top_logo_img {{logoEquityInfo.OperLogo?'logoEquity':''}}" mode="heightFix" src="{{logoImg}}" wx:if="{{logoImg}}"></image>
+            <view wx:else></view>
+            <view style="display: flex" wx:if="{{!showCareSwitch&&hasTopShare}}">
+                <view catchtap="clickTopShare" class="top_share_td">
+                    <image class="top_share_td_img" src="https://pic5.40017.cn/i/ori/1IbxPL8ZYNW.png"></image>
+                    <text>分享</text>
+                    <button class="top_share_td_btn" hoverClass="none" openType="share"></button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="skinUtil" src="../../../components/tabbar/skin.wxs"/>

@@ -1,0 +1,15 @@
+<template name="Norice_Box">
+    <view catchtap="showNoticeDetail" class="notice-wrap align-center {{list.length==1?'single':'multi'}}" data-list="{{list}}" data-notice-layer-data="{{noticeLayerData}}" wx:if="{{list&&list.length}}">
+        <iconx class="i-1" extendStyle="font-size:26rpx;color:#FF6A39;" name="horn-line"></iconx>
+        <view class="c-1" wx:if="{{list.length==1}}">{{list[0].t}}: {{list[0].c}}</view>
+        <view class="c-1" wx:else>{{nwWxs.getTitles(list)}}</view>
+        <view class="r-block align-center">
+            <view class="notice-num" wx:if="{{list.length>1}}">{{list.length}}条</view>
+            <view class="point {{noticeConfig&&noticeConfig.showTips?'':'point1'}}"></view>
+            <iconx class="i-2" extendStyle="font-size:26rpx;color:#999;" name="arrow-right"></iconx>
+            <view class="i-3"></view>
+        </view>
+    </view>
+</template>
+
+<wxs module="nwWxs" src="../../../page/flight/views/book1/template/noticeWarn/noticeWarn.wxs"/>

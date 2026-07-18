@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"hotel":"/page/hotel/pages/common/async-components/gpt-ai-assistant/index","fullscreen":"/page/home/subPackages/finger/components/fullscreen/index"},"componentFramework":"glass-easel","renderer":"skyline","rendererOptions":{"skyline":{"defaultDisplayBlock":true}},"componentPlaceholder":{"hotel":"view","fullscreen":"view"}}

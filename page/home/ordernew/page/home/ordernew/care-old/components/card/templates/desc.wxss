@@ -1,0 +1,4 @@
+.desc-line {
+    line-height: 1.25em;
+    margin-top: 15rpx
+}

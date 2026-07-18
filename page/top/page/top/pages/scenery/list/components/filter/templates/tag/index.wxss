@@ -1,0 +1,68 @@
+.filter-tag {
+    background-color: #f7f8fb;
+    border-radius: 10rpx;
+    height: 60rpx;
+    padding: 0 20rpx;
+    position: relative;
+    width: fit-content
+}
+
+.filter-tag-active {
+    background-color: #f3fcf7;
+    color: #00b075;
+    font-weight: 500
+}
+
+.filter-tag-title {
+    font-size: 24rpx;
+    line-height: 28rpx;
+    white-space: nowrap
+}
+
+.filter-tag-count {
+    background-color: #47be96;
+    border-radius: 11rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 22rpx;
+    line-height: 22rpx;
+    margin: 0 3rpx;
+    width: 22rpx
+}
+
+.filter-tag-count-special {
+    padding: 0 6rpx;
+    width: auto
+}
+
+.filter-tag-arrow {
+    height: 10rpx;
+    margin-left: 6rpx;
+    width: 16rpx
+}
+
+.filter-tag-arrow-selecting {
+    transform: rotate(180deg)
+}
+
+.filter-tag-selected {
+    bottom: 0;
+    height: 16rpx;
+    position: absolute;
+    right: 0;
+    width: 18rpx
+}
+
+.filter-tag-remove {
+    height: 16rpx;
+    margin-left: 8rpx;
+    width: 16rpx
+}
+
+.filter-tag-icon {
+    flex-shrink: 0;
+    height: 24rpx;
+    margin-right: 6rpx;
+    width: 24rpx
+}

@@ -1,0 +1,109 @@
+.slider-wrap {
+    padding: 65rpx 16rpx 0
+}
+
+.slider-con {
+    background: linear-gradient(90deg,#ff6a39,#ff6a39 26%,#fac200 0,#fac200 70%,#06c584 0,#06c584);
+    border-radius: 6rpx;
+    height: 12rpx;
+    position: relative
+}
+
+.mood-vip .slider-con {
+    background: linear-gradient(90deg,#ff6a39,#ff6a39 26%,#fac200 0,#fac200 70%,#c08f57 0,#c08f57)
+}
+
+.slider-btn {
+    background: url("https://file.40017.cn/flightnew/xcx/reservation/slider_btn.png") no-repeat 50%/100%;
+    height: 50rpx;
+    left: 70%;
+    position: absolute;
+    top: 6rpx;
+    transform: translate(-50%,-50%);
+    width: 70rpx
+}
+
+.slider-tip {
+    left: 62%;
+    position: absolute;
+    top: -57rpx;
+    width: 104rpx
+}
+
+.slider-tip-rect {
+    border-radius: 4rpx;
+    border-style: solid;
+    border-width: 1rpx;
+    font-size: 22rpx;
+    font-weight: 500;
+    height: 32rpx;
+    line-height: 30rpx;
+    text-align: center;
+    width: 104rpx
+}
+
+.slider-tip-tria {
+    background: #fff;
+    border-bottom-style: solid;
+    border-bottom-width: 1rpx;
+    border-right-style: solid;
+    border-right-width: 1rpx;
+    bottom: -5rpx;
+    height: 9rpx;
+    left: 46rpx;
+    position: absolute;
+    transform: rotate(45deg);
+    width: 9rpx
+}
+
+.skyline .slider-tip-tria {
+    bottom: -4rpx
+}
+
+.slider-des {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    height: 26rpx;
+    justify-content: space-between;
+    line-height: 22rpx;
+    margin-top: 19rpx
+}
+
+.show-price {
+    color: #666
+}
+
+.rec {
+    color: #19c580;
+    font-weight: 700;
+    width: 18%
+}
+
+.mood-vip .rec {
+    color: #c08f57
+}
+
+.first {
+    width: 14%
+}
+
+.second {
+    width: 32%
+}
+
+.slider-divider {
+    background: #fff;
+    height: 12rpx;
+    position: absolute;
+    top: 0;
+    width: 1rpx
+}
+
+.slider-divider-1 {
+    left: 26%
+}
+
+.slider-divider-2 {
+    left: 70%
+}

@@ -1,0 +1,31 @@
+<view bindtap="onClick" class="customizer-card {{info.goldFlag&&'customizer-card-gold'}}">
+    <image class="portrait-img w-full h-full" mode="aspectFill" src="{{info.headportraiturl}}"></image>
+    <view class="customizer-name ellipsis1">{{info.name}}</view>
+    <view class="score-box flex-vc">
+        <view class="font-tc-num score">{{info.commentscore}}<text class="score-text">分</text>
+        </view>
+        <image class="star" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1Fqmbwg6OYw.png" wx:if="{{info.goldFlag}}"></image>
+    </view>
+    <view class="main-dest ellipsis1" wx:if="{{info.maindestination}}">主营{{info.maindestination}}</view>
+    <view class="trips">{{tools.parseNum(info.servicepersoncount)}}人出游</view>
+    <view class="blurb-box">
+        <view class="quote quote-left"></view>
+        <view class="quote quote-right"></view>
+        <view class="blurb flex-center flex-col">
+            <image class="blurb-icon" mode="aspectFit" src="{{info.labelpic}}" wx:if="{{info.labelpic}}"></image>
+            <view class="blurb-tag" wx:if="{{info.specializestags}}">{{info.specializestags}}</view>
+        </view>
+    </view>
+    <view class="tag-box">
+        <view class="tag-item thin-border-all" wx:for="{{info.personalityTags}}" wx:key="item">{{item}}</view>
+    </view>
+</view>
+
+<wxs module="tools">
+function parseNum(num) {
+  return (num >= 10000 ? parseFloat((num / 10000).toFixed(1)) + 'w+' : num)
+};
+module.exports = ({
+  parseNum: parseNum,
+});
+</wxs>

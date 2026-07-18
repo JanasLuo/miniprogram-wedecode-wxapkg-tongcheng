@@ -1,0 +1,35 @@
+<view class="list" wx:if="{{trainVouchers&&trainVouchers.length}}">
+    <view class="card-container">
+        <view class="card-content">
+            <view bindtap="checkNoUse" class="no-use flex v-flex-center">
+                <view class="flex1">暂不使用优惠</view>
+                <view class="train-radio {{noUse?'checked':''}}"></view>
+            </view>
+        </view>
+    </view>
+    <view bindtap="checkVoucherEv" class="card-container {{!item.canUse?'disabled':''}}" data-id="{{index}}" wx:for="{{trainVouchers}}" wx:key="index">
+        <view class="card-content item">
+            <view class="item-header flex v-flex-center">
+                <view class="money">¥<span class="cost">{{item.price}}</span>
+                </view>
+                <view class="item-detail thin-border-left flex1">
+                    <view class="item-title">{{item.useRuleSketch}}</view>
+                    <view class="item-explain" wx:if="{{!item.canUse}}">{{item.errMsg}}</view>
+                    <view class="item-explain" wx:elif="{{item.minTicketPrice}}">单张票价大于{{item.minTicketPrice}}元可用</view>
+                </view>
+                <view class="train-radio {{item.checked?'checked':''}}"></view>
+            </view>
+            <view class="cut-line">
+                <view class="thin-border-bottom dashed"></view>
+            </view>
+            <view class="item-limited">有效期至{{item.endTime}}</view>
+        </view>
+    </view>
+</view>
+<view class="voucher-none-content" wx:else>
+    <image class="voucher-none-img" src="https://file.40017.cn/trainwechat/miniapp/noResult/no-voucher.gif"></image>
+    <view class="voucher-none-tip">
+        <view>您当前没有代金券</view>
+        <view class="sub">关注“同程旅行”公众号，参与更多优惠活动</view>
+    </view>
+</view>

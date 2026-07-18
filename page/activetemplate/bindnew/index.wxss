@@ -1,0 +1,263 @@
+page {
+    background-color: #fff
+}
+
+.mainroot {
+    height: 100%;
+    position: relative;
+    width: 100%
+}
+
+.title {
+    color: #000;
+    font-size: 40rpx;
+    position: absolute;
+    text-align: center;
+    top: 360rpx;
+    width: 100%
+}
+
+.mblogo {
+    height: 218rpx;
+    top: 100rpx;
+    transform: translate(-50%,0);
+    width: 218rpx
+}
+
+.mblogo,.wxmb {
+    left: 50%;
+    position: absolute
+}
+
+.wxmb {
+    background: #09bb07;
+    color: #fff;
+    top: 500rpx
+}
+
+.othermb,.wxmb {
+    border-radius: 45rpx;
+    font-size: 36rpx;
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    transform: translate(-50%);
+    width: 400rpx
+}
+
+.othermb {
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    color: #666;
+    left: 50%;
+    position: absolute;
+    top: 640rpx
+}
+
+.logmobilem {
+    position: fixed;
+    z-index: 10
+}
+
+.logmobilem,.logmobilem .mask {
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 100%
+}
+
+.logmobilem .mask {
+    background-color: rgba(0,0,0,.7);
+    position: absolute;
+    z-index: 1
+}
+
+.logmobilemcontent {
+    background: #fff;
+    border-top-left-radius: 24rpx;
+    border-top-right-radius: 24rpx;
+    bottom: 0;
+    height: 600rpx;
+    position: absolute;
+    width: 100%;
+    z-index: 2
+}
+
+.logmobilemcontent .lmtitle {
+    color: #333;
+    font-size: 32rpx;
+    font-weight: 700;
+    left: 40rpx;
+    position: absolute;
+    top: 60rpx
+}
+
+.logmobilemcontent .validate {
+    height: 250rpx;
+    left: 50%;
+    position: absolute;
+    top: 130rpx;
+    transform: translate(-50%,0);
+    width: 680rpx
+}
+
+.logmobilemcontent .validate .mobile {
+    border-bottom: 1rpx solid #ddd;
+    height: 120rpx;
+    width: 100%
+}
+
+.logmobilemcontent .validate .mobile wx-input {
+    border: none;
+    box-sizing: border-box;
+    color: #333;
+    font-size: 32rpx;
+    height: 100%;
+    width: 100%
+}
+
+.logmobilemcontent .validate .mobilecode {
+    border-bottom: 1rpx solid #ddd;
+    height: 120rpx;
+    position: relative;
+    width: 100%
+}
+
+.logmobilemcontent .validate .mobilecode .codeinput {
+    box-sizing: border-box;
+    height: 80rpx;
+    left: 0;
+    position: absolute;
+    top: 50%;
+    transform: translate(0,-50%);
+    width: 380rpx
+}
+
+.logmobilemcontent .validate .mobilecode .getcode {
+    background-color: #ededed;
+    border-radius: 10rpx;
+    color: #00aa4d;
+    display: inline-block;
+    font-size: 30rpx;
+    height: 70rpx;
+    line-height: 70rpx;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 50%;
+    transform: translate(0,-50%);
+    width: 200rpx
+}
+
+.logmobilemcontent .validate .mobilecode .getcode.cannotgetcode {
+    color: #999
+}
+
+.logmobilemcontent .validate .mobilecode .getcode.iscounting {
+    color: #999;
+    font-size: 28rpx
+}
+
+.logmobilemcontent .submitbtn {
+    background-color: #07c160;
+    border-radius: 16rpx;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: 700;
+    height: 90rpx;
+    left: 50%;
+    line-height: 90rpx;
+    position: absolute;
+    text-align: center;
+    top: 430rpx;
+    transform: translate(-50%,0);
+    width: 500rpx
+}
+
+.logmobilemcontent .submitbtn.cannotsubmit {
+    background-color: #ccc
+}
+
+.slogen {
+    color: #999;
+    font-size: 24rpx;
+    left: 50%;
+    line-height: 22px;
+    padding-left: 30px;
+    position: absolute;
+    top: 800rpx;
+    transform: translate(-50%,0);
+    width: 70%
+}
+
+.greenclose {
+    height: 30rpx;
+    position: absolute;
+    right: 40rpx;
+    top: 60rpx;
+    width: 30rpx
+}
+
+.outbindSucc {
+    padding-top: 150rpx;
+    text-align: center
+}
+
+.outbind-title {
+    color: #333;
+    font-size: 44rpx;
+    font-weight: 700;
+    margin: 50rpx auto 80rpx
+}
+
+.outbind-sub {
+    color: #333;
+    font-size: 30rpx;
+    margin-bottom: 40rpx
+}
+
+.wxmb-out {
+    background: #06c584;
+    border-radius: 10rpx;
+    color: #fff;
+    font-size: 36rpx;
+    height: 88rpx;
+    line-height: 88rpx;
+    margin: auto;
+    width: 320rpx
+}
+
+.icon-box-img {
+    left: 0;
+    position: absolute;
+    top: 0
+}
+
+@keyframes shake {
+    0%,100% {
+        -webkit-transform: translateX(0);
+        -ms-transform: translateX(0);
+        transform: translateX(0)
+    }
+
+    10%,30%,50%,70%,90% {
+        -webkit-transform: translateX(-10px);
+        -ms-transform: translateX(-10px);
+        transform: translateX(-10px)
+    }
+
+    20%,40%,60%,80% {
+        -webkit-transform: translateX(10px);
+        -ms-transform: translateX(10px);
+        transform: translateX(10px)
+    }
+}
+
+.shake {
+    -webkit-animation-name: shake;
+    animation-name: shake
+}
+
+.blue {
+    color: #006cff
+}

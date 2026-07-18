@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"buy-more-card":"./buyMoreCard/index","nearby-direct-card":"./nearbyDirectCard/index","transfer-card":"./transferCard/index","same-seat-card":"./sameSeatCard/index"}}

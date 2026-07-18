@@ -1,0 +1,451 @@
+.tab_temp {
+    background: #edf0f5;
+    height: 100rpx
+}
+
+.big-event-gray {
+    filter: grayscale(100%)
+}
+
+.tab {
+    align-items: center;
+    background: linear-gradient(180deg,#fff,#edf0f5);
+    display: flex;
+    height: 162rpx;
+    justify-content: space-around;
+    left: 0;
+    padding: 10rpx 16rpx;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 144rpx;
+    transform: translate3d(0,0,0);
+    z-index: 12
+}
+
+.tab_1 {
+    top: 234rpx
+}
+
+.tab2 {
+    height: 100rpx;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 11
+}
+
+.tab2 .tab_2 {
+    top: 0
+}
+
+.opacity_0 {
+    height: 0;
+    left: 200%;
+    opacity: 0;
+    top: 82rpx
+}
+
+.opacity_1 {
+    left: 0;
+    opacity: 1
+}
+
+.ani.opacity_0 {
+    transition: opacity .5s,top .5s,left 0s .6s
+}
+
+.ani.opacity_1 {
+    transition: left 0s,opacity .5s 60ms,top .5s 60ms
+}
+
+.option {
+    color: #000;
+    flex: 1;
+    font-size: 24rpx;
+    line-height: 0
+}
+
+.tabText {
+    position: relative
+}
+
+.img {
+    display: block;
+    height: 0;
+    margin: 0 auto;
+    width: 0
+}
+
+.img_d {
+    height: 96rpx;
+    width: 96rpx
+}
+
+.img_s {
+    height: 114rpx;
+    width: 114rpx
+}
+
+.txt {
+    line-height: 1;
+    white-space: nowrap
+}
+
+.select {
+    font-size: 28rpx
+}
+
+.tab_2 {
+    height: 100rpx;
+    padding: 12rpx 24rpx 16rpx;
+    top: 82rpx
+}
+
+.tab_2 .option {
+    font-size: 28rpx;
+    height: 72rpx
+}
+
+.tab_2 .img {
+    height: 0;
+    width: 0
+}
+
+.tab_2 .txt {
+    height: 72rpx;
+    line-height: 72rpx
+}
+
+.tab_2 .select {
+    background: #7652e6;
+    border-radius: 36px;
+    color: #fff;
+    flex: none;
+    padding: 0 20rpx
+}
+
+.tab_2 .select .tabText {
+    align-items: center;
+    display: flex
+}
+
+.tab_2 .select .img_w {
+    height: 44rpx;
+    margin-right: 4rpx;
+    width: 48rpx
+}
+
+.tab_2 .select .txt {
+    overflow: hidden;
+    width: 2em
+}
+
+.index_tab {
+    height: 182rpx;
+    left: 0;
+    right: 0;
+    z-index: 1
+}
+
+.index_tab,.mark_icon {
+    position: absolute;
+    top: 0
+}
+
+.mark_icon {
+    height: 28rpx;
+    left: 50%;
+    margin-left: -5px;
+    width: 100rpx;
+    z-index: 10
+}
+
+.mark_red {
+    background: #ff3600;
+    border-radius: 50%;
+    height: 12rpx;
+    position: absolute;
+    right: 0rpx;
+    top: 20rpx;
+    width: 12rpx
+}
+
+.new_home_2025 .mark_red {
+    right: 6rpx
+}
+
+.new_home_2025 .mark_icon {
+    margin-left: -10px
+}
+
+.skyline-tab {
+    align-items: center;
+    background: linear-gradient(180deg,#fff,#edf0f5);
+    display: flex;
+    justify-content: space-around;
+    left: 0;
+    overflow: hidden;
+    padding: 10rpx 16rpx;
+    position: relative;
+    right: 0;
+    text-align: center;
+    top: 0;
+    transform: translate3d(0,0,0);
+    z-index: 12
+}
+
+.new_home_2025 .tab1_wrap {
+    background: linear-gradient(180deg,#45cc6d 78%,#fff);
+    box-shadow: 0 -3rpx #45cc6d
+}
+
+.new_home_2025 .skyline-tab.tab1 {
+    align-items: flex-start;
+    background: linear-gradient(270deg,#b9ffb8,#e2ffd6 50%,#b9ffb8);
+    border-radius: 36rpx 36rpx 0 0;
+    height: 154rpx;
+    overflow: hidden;
+    padding: 18rpx 10rpx 0rpx
+}
+
+.new_home_2025 .skyline-tab.tab1::after {
+    background: url(https://file.40017.cn/xcxpub/xcx/home/new_home/tab/2025/bg_tablight.png) 0 0 no-repeat;
+    background-size: 100%;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0
+}
+
+.new_home_2025 .tab1 .option {
+    position: relative;
+    z-index: 1
+}
+
+.new_home_2025 .tab1 .tabText {
+    align-items: center;
+    display: flex;
+    flex-direction: column
+}
+
+.new_home_2025 .tab1 .tabText .txt {
+    font-size: 22rpx;
+    margin-top: -10rpx
+}
+
+.new_home_2025 .tab_bg {
+    background: url("http://pic5.40017.cn/i/ori/1DVKz0KJcaI.png") no-repeat 50%;
+    background-size: 142rpx 154rpx;
+    height: 154rpx;
+    left: 0rpx;
+    position: absolute;
+    top: 0;
+    transition: .2s;
+    width: 19%;
+    z-index: -1
+}
+
+.new_home_2025 .tab_bg.noAnt {
+    transition: 0
+}
+
+.new_home_2025 .tab_bg1 {
+    left: 124rpx
+}
+
+.new_home_2025 .tab_bg3 {
+    left: 246rpx
+}
+
+.new_home_2025 .tab_bg2 {
+    left: 366rpx
+}
+
+.new_home_2025 .tab_bg33 {
+    left: 488rpx
+}
+
+.new_home_2025 .tab_bg24 {
+    left: 608rpx
+}
+
+.new_home_2025 .tab_bg3.hotelTabFirst {
+    left: 0
+}
+
+.new_home_2025 .tab_bg0.hotelTabFirst {
+    left: 122rpx
+}
+
+.new_home_2025 .tab_bg1.hotelTabFirst {
+    left: 244rpx
+}
+
+.new_home_2025 .tab1 .select .txt {
+    font-size: 26rpx;
+    font-weight: 700
+}
+
+.new_home_2025 .tab1 .select .txt.sm-ft {
+    font-size: 26rpx
+}
+
+.new_home_2025 .tab_line {
+    background: #10c06b;
+    border-radius: 6rpx;
+    bottom: 0;
+    height: 6rpx;
+    left: 50%;
+    margin-left: -20rpx;
+    position: absolute;
+    width: 40rpx
+}
+
+.new_home_2025 .tab2 {
+    background: linear-gradient(180deg,#b2fea1,#fff 98%);
+    box-shadow: 0 4px 10px 0 rgba(104,162,114,.2);
+    height: 100rpx
+}
+
+.new_home_2025 .tab2::after {
+    background: #fff;
+    content: "";
+    height: 1rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1
+}
+
+.new_home_2025 .tab2 .skyline-tab {
+    background: 0 0
+}
+
+.new_home_2025 .tab_2 .option {
+    color: #666;
+    font-size: 26rpx;
+    height: 70rpx
+}
+
+.new_home_2025 .tab_2 .select {
+    background: #fff;
+    border-radius: 16rpx;
+    color: #000
+}
+
+.new_home_2025 .tab_2 .select .img_l_end {
+    background: -200rpx 0 no-repeat;
+    background-size: auto 50rpx;
+    height: 50rpx;
+    width: 50rpx
+}
+
+.inner-box {
+    height: 100rpx;
+    overflow: hidden;
+    width: 100rpx
+}
+
+.img_new {
+    display: block;
+    height: 100rpx;
+    pointer-events: none;
+    transform: translate3d(0,0,0);
+    width: 500rpx
+}
+
+.end-pic {
+    transform: translate3d(-200rpx,0,0)
+}
+
+.img_new.player {
+    animation: aniRun .15s linear 1
+}
+
+.img_new.back {
+    animation: aniBack .15s linear 1
+}
+
+@keyframes aniRun {
+    0%,20% {
+        transform: translate3d(0,0,0)
+    }
+
+    20.1%,40% {
+        transform: translate3d(-100rpx,0,0)
+    }
+
+    40.1%,60% {
+        transform: translate3d(-200rpx,0,0)
+    }
+
+    60.1%,80% {
+        transform: translate3d(-300rpx,0,0)
+    }
+
+    100%,80.1% {
+        transform: translate3d(-400rpx,0,0)
+    }
+}
+
+@keyframes aniBack {
+    0%,20% {
+        transform: translate3d(-400rpx,0,0)
+    }
+
+    20.1%,40% {
+        transform: translate3d(-300rpx,0,0)
+    }
+
+    40.1%,60% {
+        transform: translate3d(-200rpx,0,0)
+    }
+
+    60.1%,80% {
+        transform: translate3d(-100rpx,0,0)
+    }
+
+    100%,80.1% {
+        transform: translate3d(0,0,0)
+    }
+}
+
+.new_home_2025 .hotel_mark {
+    align-items: center;
+    background: #ff3600;
+    border-radius: 15rpx;
+    color: #fff;
+    display: flex;
+    font-size: 16rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-left: 16rpx;
+    padding: 0 12rpx;
+    pointer-events: none;
+    top: -4rpx;
+    white-space: nowrap;
+    width: auto
+}
+
+.hotel_mark_jiao {
+    background: #ff3600;
+    border-radius: 2px;
+    bottom: -10rpx;
+    height: 20rpx;
+    left: 10rpx;
+    position: absolute;
+    transform: rotate(-15deg) skewY(-30deg);
+    transform-origin: 0 0;
+    width: 20rpx
+}
+
+.hotel_mark_text {
+    z-index: 5
+}

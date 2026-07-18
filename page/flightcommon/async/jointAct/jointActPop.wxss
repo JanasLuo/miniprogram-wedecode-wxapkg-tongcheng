@@ -1,0 +1,279 @@
+@font-face {
+    font-display: swap;
+    font-family: TongChengCurrency-Bold;
+    src: url("https://file.40017.cn/flightnew/common/font/TongChengCurrency-Bold.ttf")
+}
+
+.joint-act-process {
+    background: #ffe1d7;
+    border-radius: 32rpx;
+    height: 16rpx;
+    margin-top: 28rpx;
+    position: relative;
+    width: 100%
+}
+
+.joint-act-process .target {
+    background: #ffe1d7;
+    border-radius: 14rpx;
+    color: #ff7a7a;
+    font-family: TongChengCurrency-Bold;
+    font-size: 20rpx;
+    font-weight: 700;
+    line-height: 20rpx;
+    padding: 4rpx 10rpx;
+    position: absolute;
+    right: 0;
+    top: -6rpx
+}
+
+.joint-act-process-inner {
+    background: linear-gradient(90deg,#ff7f55,#ff3939);
+    border-radius: 32rpx 0 0 32rpx;
+    height: 16rpx;
+    left: 0;
+    min-width: 5px;
+    position: absolute;
+    top: 0
+}
+
+.joint-act-process-inner-text {
+    align-items: center;
+    background: #ff3939;
+    border-radius: 0 14rpx 14rpx 0;
+    color: #fff;
+    display: flex;
+    font-family: TongChengCurrency-Bold;
+    font-size: 20rpx;
+    font-weight: 700;
+    height: 28rpx;
+    line-height: 24rpx;
+    padding-right: 10rpx;
+    position: absolute;
+    top: -6rpx
+}
+
+.joint-act-process-inner-text::before {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/process-bg-left.png") no-repeat;
+    background-size: 100% 100%;
+    content: "";
+    height: 28rpx;
+    left: -6px;
+    position: absolute;
+    top: 0;
+    width: 6px
+}
+
+.joint-act-pop-title {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/pop-title2.png") no-repeat;
+    background-size: 100% 100%;
+    height: 190rpx;
+    width: 100%
+}
+
+.close {
+    color: #b2b2b2;
+    font-size: 28rpx;
+    position: absolute;
+    right: 32rpx;
+    top: 80rpx;
+    z-index: 1111
+}
+
+.joint-act-pop-content .main-content {
+    background: linear-gradient(180deg,#ff9ca0,#fff7ed 42%,#fff 98%);
+    border-radius: 24rpx;
+    padding: 8rpx 32rpx 32rpx;
+    position: relative
+}
+
+.joint-act-pop-content .main-content::after {
+    border: 2rpx solid hsla(0,0%,100%,.5);
+    border-radius: 24rpx;
+    box-sizing: border-box;
+    content: "";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.joint-act-pop-content .prize {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/pop-prize2.png") no-repeat;
+    background-size: 100% 100%;
+    height: 200rpx;
+    margin: 0 16rpx;
+    width: 606rpx
+}
+
+.joint-act-pop-content .process-wrap {
+    background: linear-gradient(180deg,#fff8ee,#fff);
+    border: 2rpx solid #fff4de;
+    border-radius: 16rpx;
+    box-shadow: 0rpx 4rpx 16rpx 0rpx rgba(229,21,21,.08);
+    margin-top: 32rpx;
+    padding: 28rpx 32rpx 34rpx;
+    position: relative
+}
+
+.joint-act-pop-content .process-wrap::before {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/border.png") no-repeat;
+    background-size: 100% 100%;
+    border-radius: 16rpx;
+    content: "";
+    height: 36rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.joint-act-pop-content .process-wrap .process-title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 28rpx;
+    position: relative;
+    text-align: center
+}
+
+.joint-act-pop-content .process-wrap .process-title .process-title-remain {
+    align-items: center;
+    display: inline-flex
+}
+
+.joint-act-pop-content .process-wrap .process-title .red {
+    color: #ff3939;
+    display: inline-block;
+    font-family: TongChengCurrency-Bold;
+    margin: 0 5rpx;
+    vertical-align: middle
+}
+
+.joint-act-pop-content .process-wrap .process-title .day-left {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    position: absolute;
+    right: 0;
+    top: 3rpx
+}
+
+.joint-act-pop-content .process-wrap .process-title .day-left .num {
+    background: #ff3939;
+    border-radius: 4px;
+    color: #fff;
+    font-family: TongChengCurrency-Bold;
+    font-size: 20rpx;
+    font-weight: 700;
+    line-height: 22rpx;
+    margin: 0 6rpx;
+    padding: 1rpx 9rpx
+}
+
+.joint-act-pop-content .desc {
+    align-items: center;
+    background: #fff;
+    border: 2rpx solid #fff1d4;
+    border-radius: 16rpx;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: center;
+    line-height: 22rpx;
+    margin-top: 18rpx;
+    padding: 22rpx 24rpx;
+    position: relative
+}
+
+.joint-act-pop-content .desc::after,.joint-act-pop-content .desc::before {
+    background: #fff5da;
+    border-radius: 16rpx;
+    box-shadow: inset -1rpx -1rpx 10rpx 0rpx rgba(255,152,104,.16);
+    content: "";
+    display: block;
+    height: 32rpx;
+    position: absolute;
+    top: -24rpx;
+    width: 12rpx
+}
+
+.joint-act-pop-content .desc::before {
+    left: 24rpx
+}
+
+.joint-act-pop-content .desc::after {
+    right: 24rpx
+}
+
+.joint-act-pop-content .desc .split-item {
+    color: #ff3939;
+    font-weight: 600;
+    margin-right: 8rpx;
+    position: relative
+}
+
+.joint-act-pop-content .desc .split-item::after {
+    background: rgba(255,57,57,.2);
+    content: " ";
+    height: 16rpx;
+    position: absolute;
+    right: -8rpx;
+    top: 5rpx;
+    transform: scaleX(.5);
+    width: 2rpx
+}
+
+.joint-act-pop-content .desc .split-item:last-child::after {
+    display: none
+}
+
+.joint-act-pop-content .rule {
+    background: #fafafa;
+    border-radius: 16rpx;
+    margin-top: 16rpx;
+    padding: 24rpx
+}
+
+.joint-act-pop-content .desc .icon {
+    height: 22rpx;
+    margin: 0 2rpx 0 8rpx;
+    width: 22rpx
+}
+
+.joint-act-pop-content .desc .icon.flight {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/icon-flight.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.joint-act-pop-content .desc .icon.hotel {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/icon-hotel.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.joint-act-pop-content .desc .icon.train {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/icon-train.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.joint-act-pop-content .desc .icon.car {
+    background: url("https://file.40017.cn/flightnew/flightcommon/jointAct/icon-car.png") no-repeat;
+    background-size: 100% 100%
+}
+
+.joint-act-pop-content .rule-title {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 36rpx
+}
+
+.joint-act-pop-content .rule-content {
+    color: #666;
+    font-size: 24rpx;
+    line-height: 38rpx;
+    margin-top: 12rpx
+}

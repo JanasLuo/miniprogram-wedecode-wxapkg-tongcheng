@@ -1,0 +1,51 @@
+.mask {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    background: rgba(0,0,0,.7);
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 1000
+}
+
+.screen_page {
+    left: 50%;
+    position: fixed;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 100%;
+    z-index: 1001
+}
+
+.screen_body_w {
+    transform: translate(-50%,-50%) scale(.8)
+}
+
+.screen_img {
+    display: block;
+    height: auto;
+    margin: auto;
+    width: 75%
+}
+
+.btn_close {
+    left: 50%;
+    margin-top: 420rpx;
+    transform: translate(-50%,-50%)
+}
+
+.btn_close,.gh_txt {
+    position: fixed;
+    top: 50%;
+    z-index: 1001
+}
+
+.gh_txt {
+    color: #ccc;
+    font-size: 24rpx;
+    margin-top: -420rpx;
+    right: 120rpx;
+    transform: translate(0,-50%)
+}

@@ -1,0 +1,35 @@
+<view class="top-wrap">
+    <view class="tailor-tip" wx:if="{{showTip}}">
+        <image class="tip-left-icon" src="https://pic5.40017.cn/i/ori/1AVJUL9T2es.png"></image>
+        <view class="tailor-tip-txt">想去多个地点？只需选择一个目的地，其他目的地在定制师联系时告知即可。</view>
+        <image bindtap="closeTip" class="tip-right-icon" src="https://pic5.40017.cn/i/ori/1AVJX5rdXBS.png"></image>
+    </view>
+    <view class="history-v" wx:if="{{history.length&&showAllResult}}">
+        <view class="history-t">
+            <view class="history-t-p1">搜索历史</view>
+            <image bindtap="clearHistory" class="img" src="https://file.40017.cn/vacation_feresource/vacationH5Pic/cyx_icon_navi_delete1.png"></image>
+        </view>
+        <scroll-view class="history-list" enhanced="true" scrollX="true" showScrollbar="{{false}}">
+            <view bindtap="clickHistory" class="history-item" data-item="{{item}}" wx:for="{{history}}" wx:key="index">{{item.keyword}}</view>
+        </scroll-view>
+    </view>
+    <block wx:if="{{showEntrance&&isAbCompleted}}">
+        <view bindtap="goTailor" class="tailor-wrap flex-vc" wx:if="{{isTailor}}">
+            <image class="avatar" src="https://pic5.40017.cn/i/ori/1K8G2T6IgO4.png"></image>
+            <view class="flex-1">线路太多不会选？ 找个定制师帮你吧</view>
+            <view class="flex-vc">立即定制<image class="arrow-icon" src="https://pic5.40017.cn/i/ori/1Fd9wCuMIlq.png"></image>
+            </view>
+        </view>
+        <private bind:getInfo="getInfo" position="destTop" privateStrategy="{{privateStrategy}}" wx:else>
+            <view class="private-top flex-vc-hb t12 fw5 c222222 {{joined&&'joined'}}}">
+                <view class="flex-vc ellipsis1">
+                    <image class="avatar" mode="aspectFill" src="{{joined?avatar:avatarPic}}"></image>
+                    <view class="flex-vc ellipsis1" wx:if="{{joined}}">您的专属旅行顾问<text class="nickname">{{nickname}}</text>竭诚为您服务</view>
+                    <view class="ellipsis1" wx:else>不知道去哪玩？您的专属旅行顾问1v1为您选品！</view>
+                </view>
+                <view class="go-btn flex-vc flex0">去咨询<image class="arrow-icon" mode="aspectFit" src="https://pic5.40017.cn/i/ori/1Fd9wCuMIlq.png"></image>
+                </view>
+            </view>
+        </private>
+    </block>
+</view>

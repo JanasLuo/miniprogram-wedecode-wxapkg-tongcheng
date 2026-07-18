@@ -1,0 +1,78 @@
+@import "../../../fw/styles/reset-skyline.wxss";
+
+page {
+    background: #fff
+}
+
+.tab_box {
+    font-family: PingFang SC;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 9000
+}
+
+.tab_title {
+    color: #000;
+    font-size: 34rpx;
+    font-weight: 700;
+    line-height: 1;
+    padding-left: 30rpx
+}
+
+.tab_title,.tab_ul {
+    align-items: center;
+    display: flex
+}
+
+.tab_ul {
+    background: rgba(0,0,0,.05);
+    border-radius: 42rpx;
+    height: 84rpx;
+    justify-content: space-between;
+    margin: 20rpx 30rpx 0;
+    padding: 0 6rpx
+}
+
+.tab_li {
+    align-items: center;
+    border-radius: 36rpx;
+    color: #353535;
+    display: flex;
+    font-size: 30rpx;
+    height: 72rpx;
+    justify-content: center;
+    width: 226rpx
+}
+
+.tab_li.select {
+    background: #fff;
+    color: #333;
+    font-weight: 700
+}
+
+.tab_box_2 {
+    background-color: #000
+}
+
+.tab_box_2 .tab_title {
+    color: #fff
+}
+
+.tab_box_2 .tab_ul {
+    background: hsla(0,0%,100%,.1)
+}
+
+.tab_box_2 .tab_li {
+    color: hsla(0,0%,100%,.7)
+}
+
+.tab_box_2 .tab_li.select {
+    color: #333
+}
+
+.msindex-cop wx-image {
+    border: none;
+    vertical-align: middle
+}

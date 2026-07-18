@@ -1,0 +1,20 @@
+.isDefault {
+    background: #e4e4e4 url("https://file.40017.cn/touchweixinqq/wxapp/img/common/load_img.png") no-repeat 50%;
+    background-size: 80% auto;
+    overflow: hidden
+}
+
+.isDown {
+    height: 100%;
+    width: 100%
+}
+
+@keyframes isDefault {
+    0% {
+        transform: translateX(-400rpx) rotate(35deg)
+    }
+
+    100%,50% {
+        transform: translateX(800rpx) rotate(35deg)
+    }
+}

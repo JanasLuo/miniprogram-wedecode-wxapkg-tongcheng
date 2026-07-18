@@ -1,0 +1,187 @@
+.icons_temp {
+    height: 82rpx
+}
+
+.icons_temp_0 {
+    height: 16rpx
+}
+
+.big-event-gray {
+    filter: grayscale(100%)
+}
+
+.icons {
+    height: 162rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}
+
+.webview.icons_1 {
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 90rpx
+}
+
+.ani {
+    transition: opacity .5s,height .5s
+}
+
+.icons.opacity_0 {
+    height: 0;
+    opacity: 0;
+    z-index: 1
+}
+
+.icons.opacity_1 {
+    opacity: 1;
+    z-index: 11
+}
+
+.ul {
+    display: flex;
+    padding-top: 36rpx
+}
+
+.new_home_2025 .ul {
+    padding-top: 26rpx
+}
+
+.ul_100 {
+    width: 100%
+}
+
+.ul::after,.ul::before {
+    content: "";
+    flex: none;
+    width: 2vw
+}
+
+.li {
+    flex: 1 0 auto;
+    position: relative;
+    width: 17.5vw
+}
+
+.img {
+    display: block;
+    height: 50rpx;
+    margin: 0 auto 6rpx;
+    width: 50rpx
+}
+
+.title {
+    color: #fff;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    text-align: center;
+    white-space: nowrap
+}
+
+.bottom {
+    background: #fff;
+    box-shadow: none;
+    font-size: 0;
+    height: 100%;
+    line-height: 0
+}
+
+.webview.bottom {
+    height: 36rpx;
+    left: 0;
+    overflow: hidden;
+    pointer-events: none;
+    right: 0
+}
+
+.arc,.webview.bottom {
+    bottom: 0;
+    position: absolute
+}
+
+.arc {
+    border-radius: 100%;
+    height: 600%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200%
+}
+
+.icons_2 {
+    height: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    z-index: 0
+}
+
+.icons_2 .ul {
+    padding: 13rpx 0
+}
+
+.icons_2 .ul::after,.icons_2 .ul::before {
+    width: 30rpx
+}
+
+.icons_2 .li {
+    margin-left: 16rpx;
+    min-width: 100rpx;
+    width: auto
+}
+
+.icons_2 .li:first-child {
+    margin-left: 0
+}
+
+.icons_2 .title {
+    background: rgba(0,0,0,.1);
+    border-radius: 28px;
+    height: 56rpx;
+    line-height: 56rpx;
+    padding: 0 20rpx
+}
+
+.icons_2 .bottom {
+    height: 0rpx
+}
+
+.border_temp_t {
+    background: #45cd6d;
+    height: 4px;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translateY(-2px);
+    z-index: 0
+}
+
+.mark_red {
+    background: #ff3600;
+    border-radius: 50%;
+    height: 12rpx;
+    left: 50%;
+    margin-left: 25rpx;
+    position: absolute;
+    top: -5rpx;
+    width: 12rpx
+}
+
+.mark_img {
+    height: 29rpx;
+    left: 62%;
+    position: absolute;
+    top: -10rpx;
+    width: 54rpx
+}
+
+.new_home_2025 .icons {
+    height: 140rpx
+}
+
+.new_home_2025 .border_temp_t {
+    background: #45cc6d
+}

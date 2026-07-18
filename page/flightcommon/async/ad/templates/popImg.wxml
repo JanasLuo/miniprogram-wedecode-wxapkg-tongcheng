@@ -1,0 +1,8 @@
+<template name="popImg">
+    <action-sheet bind:close="closePopup" bind:confirm="confirmPopup" buttonType="primary" compatiblePosition="fixed" confirmText="slot" show="{{showPopup}}" transitionStyle="background: url('{{adItems[0].IMG}}') 0 0 / 100% 584rpx no-repeat, #FFFFFF;" zIndex="{{popupzIndex}}">
+        <view style="height:479rpx"></view>
+        <view slot="confirm">
+            <rich-text nodes="{{adItems[0].BUTTON}}"></rich-text>
+        </view>
+    </action-sheet>
+</template>

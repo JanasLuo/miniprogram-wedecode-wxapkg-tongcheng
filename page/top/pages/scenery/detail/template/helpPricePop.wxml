@@ -1,0 +1,23 @@
+<template name="helpPricePop">
+    <popup-pageContainer bindClose="isShowHelpPricePopFn" visible="{{isShowHelpPricePop}}">
+        <view class="helpPricePop">
+            <view bindtap="isShowHelpPricePopFn" class="popMask"></view>
+            <view class="content">
+                <image class="title" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/cdzlj.png"></image>
+                <image bindtap="isShowHelpPricePopFn" class="closeBtn" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/icon_alert_close.png"></image>
+                <text class="desc">{{nowHelpPolicyItem.helpPersonNums>0?'需'+nowHelpPolicyItem.helpPersonNums+'位好友助力':'分享即可解锁'}}，建议选择解锁助力价更优惠。</text>
+                <view class="btnbox">
+                    <view bindtap="helpPopGoOrderPageFn" class="btn">
+                        <text class="btnText">直接预订</text>
+                    </view>
+                    <view bindtap="sendSubscribe" class="btnHelp">
+                        <text class="dateDesc">单张立减{{nowHelpPolicyItem.frontReducePrice}}元</text>
+                        <text class="btnText" wx:if="{{nowHelpPolicyItem.userStatus==1}}">继续助力解锁</text>
+                        <text class="btnText" wx:else>解锁好友助力价</text>
+                        <text class="btnDesc" wx:if="{{nowHelpPolicyItem.shortBeginEndDateText}}">{{nowHelpPolicyItem.shortBeginEndDateText}}出游可用</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </popup-pageContainer>
+</template>

@@ -1,0 +1,10 @@
+<view class="task-bar-cointainer" wx:if="{{fissionInfo.status!=2&&signInfo.todaySigned&&signInfo.canSign}}">
+    <view class="task-bar">
+        <view class="tb-left">
+            <image class="tb-icon" mode="" src="https://file.40017.cn/img140017cnproduct/touch/pushcode/newwxsign/coin.png"></image>
+            <view class="tb-text">邀请好友再赚<text>+{{signMileage||fissionInfo.todaySignMileageCount}}</text>里程</view>
+        </view>
+        <button bindtap="clickShareFission" class="tb-btn" openType="share">去分享</button>
+    </view>
+</view>
+<view style="height:181rpx" wx:if="{{fissionInfo.status!=2&&signInfo.todaySigned&&signInfo.canSign}}"></view>

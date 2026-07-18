@@ -1,0 +1,41 @@
+<popMask id="convenientpop">
+    <view class="m-convenient">
+        <view class="convenient-head">
+            <view class="fs-40 color-3 font-bold">包含火车行程,需<text class="c-FF6A39">登录12306</text>
+            </view>
+            <view class="fs-24 color-9">铁路局规定，需登录12306完成实名认证方可购票</view>
+        </view>
+        <view class="flex convenient-12306Login">
+            <view class="flex hx-T12306-new"></view>
+            <view class="flex-1">
+                <view class="fs-36 font-bold">12306购票</view>
+                <view class="color-9 fs-22">需登录12306账号后方可购票</view>
+            </view>
+            <view bind:tap="handleToLogin" class="u-login">
+                <text class="fs-28 font-bold">立即登录</text>
+            </view>
+        </view>
+        <view class="u-convenient" wx:if="{{loginShelf}}">
+            <view class="flex u-recommend">
+                <hxIcon class="fs-20 flex hx-fabulous" name="fabulous"></hxIcon>
+                <text class="fs-20 font-bold">推荐</text>
+            </view>
+            <view class="fs-30 convenient-tit font-bold">{{loginShelf.configTextList.recommendPoint}}</view>
+            <view class="convenient-ticket">
+                <view class="flex convenient-ticket-box">
+                    <image class="hx-icon" src="{{loginShelf.configTextList.packHeadImgUrl}}"></image>
+                    <view class="flex-1">
+                        <view class="fs-36">
+                            <text class="font-bold">{{loginShelf.productName}}</text>
+                            <text class="fs-24 convenient-price">+¥{{loginShelf.salePrice}}/{{loginShelf.unit}}</text>
+                        </view>
+                        <view class="color-9 fs-22">{{loginShelf.configTextList.salePointSummary}}</view>
+                    </view>
+                    <view class="u-book">
+                        <text bind:tap="handleToBook" class="fs-28 font-bold">立即预订</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</popMask>

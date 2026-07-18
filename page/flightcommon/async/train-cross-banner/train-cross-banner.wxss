@@ -1,0 +1,181 @@
+.tcb__inner {
+    background: #fff;
+    border-radius: 16rpx;
+    box-sizing: border-box;
+    height: 124rpx;
+    justify-content: space-between;
+    padding: 15rpx 0
+}
+
+.tcb__inner,.tcb__sub {
+    align-items: center;
+    display: flex
+}
+
+.tcb__sub {
+    color: #666;
+    flex: none;
+    flex-direction: column;
+    font-size: 22rpx;
+    justify-content: space-around;
+    line-height: 1;
+    padding: 0 31rpx
+}
+
+.tcb__sub-fr-txt {
+    margin-top: 9rpx
+}
+
+.tcb__sub-icon {
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    height: 60rpx;
+    margin-bottom: 4rpx;
+    width: 60rpx
+}
+
+.tcb__sub-icon__train {
+    background-image: url("https://file.40017.cn/flightnew/mihawk/train-cross-banner/train.png")
+}
+
+.tcb__sub-icon__zz {
+    background-image: url("https://file.40017.cn/flightnew/mihawk/train-cross-banner/zz.png")
+}
+
+.tcb__sub-icon__bd {
+    background-image: url("https://file.40017.cn/flightnew/mihawk/train-cross-banner/baodi.png")
+}
+
+.tcb__divider {
+    background: #f0f0f0;
+    flex: none;
+    height: 80rpx;
+    padding: 3rpx 0;
+    width: 1rpx
+}
+
+.tcb__main {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    padding: 0 28rpx 0 32rpx
+}
+
+.tcb__left {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center
+}
+
+.tcb__od {
+    align-items: center;
+    display: flex
+}
+
+.tcb__tip {
+    display: flex;
+    margin-top: 8rpx
+}
+
+.tcb__tip-item {
+    border: 1rpx solid #ffbbb1;
+    border-radius: 6rpx;
+    color: #ff6a39;
+    font-size: 20rpx;
+    line-height: 1;
+    margin-right: 8rpx;
+    padding: 4rpx 6rpx;
+    transform: rotateZ(0)
+}
+
+.tcb__od-name {
+    color: #333;
+    font-size: 28rpx;
+    font-weight: 700;
+    line-height: 1
+}
+
+.tcb__time {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 24rpx 4rpx
+}
+
+.tcb__time-show {
+    margin: 0 24rpx 18rpx
+}
+
+.tcb__time-txt {
+    color: #666;
+    font-size: 20rpx;
+    line-height: 1;
+    margin: 6rpx 0 4rpx
+}
+
+.tcb__arrow {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-cross-banner/od_arrow.png") no-repeat 50%/100%;
+    height: 6rpx;
+    width: 118rpx
+}
+
+.tcb__right {
+    align-items: flex-end;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: space-between
+}
+
+.tcb__price {
+    align-items: baseline;
+    color: #999;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: flex-end
+}
+
+.tcb__price-symbol {
+    font-size: 20rpx
+}
+
+.tcb__price-symbol,.tcb__price-value {
+    color: #ff6a39;
+    font-weight: 700;
+    line-height: 44rpx
+}
+
+.tcb__price-value {
+    font-size: 36rpx
+}
+
+.tcb__price-suffix {
+    line-height: 1
+}
+
+.tcb__btn {
+    align-items: center;
+    background: #06c584;
+    border-radius: 21rpx;
+    display: flex;
+    height: 36rpx;
+    justify-content: center;
+    width: 100rpx
+}
+
+.tcb__btn-txt {
+    color: #fff;
+    font-size: 22rpx;
+    font-weight: 700;
+    line-height: 1;
+    margin-right: 5rpx
+}
+
+.tcb__btn-arrow {
+    background: url("https://file.40017.cn/flightnew/mihawk/train-cross-banner/arrow-right.png") no-repeat 50%/100%;
+    height: 18rpx;
+    width: 9rpx
+}

@@ -1,0 +1,19 @@
+.care-mode .near-box .near-title {
+    font-size: 28rpx
+}
+
+.care-mode .near-box .near-city {
+    font-size: 42rpx
+}
+
+.care-mode .near-box .near-p {
+    font-size: 24rpx
+}
+
+.care-mode .near-box .near-p .lh-1 {
+    font-size: 42rpx
+}
+
+.care-mode .near-box .remark,.care-mode .near-more {
+    font-size: 28rpx
+}

@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"iconx":"../iconx/index","count-down":"../../../../asyncpkgs/pkgc/components/countDown/countDown","c-empty":"../empty/index"},"componentPlaceholder":{"count-down":"c-empty"}}

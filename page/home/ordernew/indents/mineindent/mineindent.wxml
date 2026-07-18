@@ -1,0 +1,49 @@
+<navbar customTitle="{{true}}" path="page/home/ordernew/indents/mineindent/mineindent" showHome="{{!viewSearch}}">
+    <view class="{{viewSearch?'nav-header1':'nav-header'}}" slot="navtitle" style="text-align:{{isIPhone?'center':'left'}}">
+        <text class="nav-title" wx:if="{{!viewSearch}}">我的订单</text>
+        <view bindtap="gosearch" class="nav-s" wx:if="{{viewSearch}}">
+            <view class="s-area">
+                <text class="s-icon"></text>
+                <text class="s-txt">搜索我的订单</text>
+            </view>
+        </view>
+    </view>
+</navbar>
+<view class="mine-indent" id="mine-indent">
+    <view catchtouchmove="stopPierce" class="indent-tab" style="height:{{tabHeight}}px;top:{{naviHig}}px">
+        <view class="tab-box">
+            <view class="tab-warp">
+                <view class="status-tab">
+                    <text bindtap="tabChose" class="tab-title {{tabIndex=='0'&&'tab-choose'}}" data-tabindex="0" id="all">全部订单</text>
+                    <text bindtap="tabChose" class="tab-title {{tabIndex=='1'&&'tab-choose'}}" data-tabindex="1" id="obligation">待付款</text>
+                    <text bindtap="tabChose" class="tab-title {{tabIndex=='2'&&'tab-choose'}}" data-tabindex="2" id="travel">待出行</text>
+                    <text bindtap="tabChose" class="tab-title {{tabIndex=='3'&&'tab-choose'}}" data-tabindex="3" id="review">待点评</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="sortBoxPostion" style="top:{{sortTopPx}}px" wx:if="{{tabIndex==='0'&&viewSort}}">
+        <item-sort bindsortOrderTime="sortOrderTime" bindsortTravelTime="sortTravelTime" initSortType="{{sortType}}" invoiceUrl="{{invoiceUrl}}" viewInVoice="{{viewInvoice}}"></item-sort>
+    </view>
+    <view class="undersort" wx:if="{{tabIndex==='0'&&viewSort}}"></view>
+    <notice-bar bind:noticeShow="handleNoticeShow" extendHeight="{{tabHeight}}" isOld="{{false}}" orderType="{{tabIndex}}" page="my"></notice-bar>
+    <view class="loading" wx:if="{{!pageSettingReady}}">
+        <image class="loading_icon" src="https://file.40017.cn/touchweixinqq/wxapp/img/myinfornew/cyc.png"></image>
+    </view>
+    <view class="list-warp" id="list-warp" style="{{listpaddingtop}}" wx:else>
+        <view class="{{tabIndex!=='0'&&'hide'}}">
+            <indent-list bindviewSort="setViewSort" caller="mineIndent" class="{{tabIndex==='0'&&'listnode'}}" headerBanner="{{headerBanner}}" historyUrl="{{historyUrl}}" id="allIndentList" noticeShow="{{noticeShow}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" productId="0" status="0" statusName="全部" tabStatus="{{tabIndex}}"></indent-list>
+        </view>
+        <view class="{{tabIndex!=='1'&&'hide'}}">
+            <indent-list bindAllOrder="goAllOrder" caller="mineIndent" class="{{tabIndex==='1'&&'listnode'}}" historyUrl="{{historyUrl}}" noticeShow="{{noticeShow}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" productId="0" status="1" statusName="待付款" tabStatus="{{tabIndex}}"></indent-list>
+        </view>
+        <view class="{{tabIndex!=='2'&&'hide'}}">
+            <indent-list bindAllOrder="goAllOrder" caller="mineIndent" class="{{tabIndex==='2'&&'listnode'}}" historyUrl="{{historyUrl}}" noticeShow="{{noticeShow}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" productId="0" status="2" statusName="待出行" tabStatus="{{tabIndex}}"></indent-list>
+        </view>
+        <view class="{{tabIndex!=='3'&&'hide'}}">
+            <indent-list bindAllOrder="goAllOrder" caller="mineIndent" class="{{tabIndex==='3'&&'listnode'}}" headerBanner="{{commentHeaderBanner}}" historyUrl="{{historyUrl}}" noticeShow="{{noticeShow}}" ordVer="{{ordVer}}" pageSetting="{{pageSetting}}" productId="0" status="3" statusName="待点评" tabStatus="{{tabIndex}}"></indent-list>
+        </view>
+    </view>
+    <marquee bindmarquee="marquee" caller="mineIndent" hasCustomHeader="{{true}}" hasSortHeader="{{tabIndex==='0'&&viewSort}}" id="orderMarquee" tipData="{{tipsInfo.tipData}}" topP="top:42px;" type="{{tipsInfo.tipsType}}" wx:if="{{tipsInfo.showTips}}"></marquee>
+    <funcArea bindsortOrderTime="sortOrderTime" bindsortTravelTime="sortTravelTime" bottomEnter="{{80}}" bottomMore="{{40}}" bottomSort="{{100}}" caller="mineIndent" wx:if="{{viewEntery&&(tabIndex=='0'||tabIndex=='-1')}}"></funcArea>
+</view>

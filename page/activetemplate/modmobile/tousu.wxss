@@ -1,0 +1,107 @@
+page {
+    background-color: #fff
+}
+
+.newphone,.sourcephone {
+    padding-left: 20px;
+    padding-top: 40px
+}
+
+.sourcephone .titles .title {
+    color: #333;
+    display: block;
+    font-size: 20px;
+    font-weight: 700
+}
+
+.sourcephone .titles .subtitle {
+    color: #999;
+    display: block;
+    font-size: 14px;
+    margin-top: 5px
+}
+
+.sourcephone .validatepage {
+    color: #333;
+    font-size: 16px;
+    margin-top: 35px
+}
+
+.validatebody .validate {
+    border-bottom: 1px solid #e4e4e4;
+    height: 45px;
+    margin-top: 15px;
+    position: relative;
+    width: calc(100% - 20px)
+}
+
+.validatebody .validate wx-input {
+    bottom: 12px;
+    left: 0;
+    position: absolute;
+    width: 100%
+}
+
+.validatebody .validate .getcodebtn {
+    border: 1px solid #e4e4e4;
+    border-radius: 4px;
+    bottom: 12px;
+    color: #666;
+    display: inline-block;
+    font-size: 14px;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 4px;
+    position: absolute;
+    right: 0;
+    z-index: 10
+}
+
+.submit {
+    background-color: rgba(34,186,102,.4);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 18px;
+    height: 45px;
+    line-height: 45px;
+    margin-top: 25px;
+    text-align: center;
+    width: calc(100% - 20px)
+}
+
+.submit.cannext {
+    background-color: #22ba66
+}
+
+.submittip {
+    color: #999;
+    font-size: 28rpx;
+    margin-top: 12px;
+    width: calc(100% - 20px)
+}
+
+.lianxikefu {
+    bottom: 30rpx;
+    color: #00a0ff;
+    font-size: 15px;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.getvalidatecode.ontimerting {
+    color: #999;
+    font-size: 12px;
+    width: 110px
+}
+
+.validatebody .idcard.validate wx-input {
+    bottom: 12px;
+    left: 0;
+    width: 100%
+}
+
+.torealname {
+    text-align: center;
+    text-decoration: underline
+}

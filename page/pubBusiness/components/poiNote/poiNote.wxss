@@ -1,0 +1,121 @@
+.flex {
+    display: flex
+}
+
+.flex-v {
+    flex-direction: column
+}
+
+.flex-pack-justify {
+    justify-content: space-between
+}
+
+.flex-align-center {
+    align-items: center
+}
+
+.flex-pack-center {
+    justify-content: center
+}
+
+@keyframes aniShow {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes aniHide {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+.show {
+    animation: aniShow .6s linear;
+    animation-fill-mode: forwards
+}
+
+.hidden {
+    animation: aniHide .6s linear;
+    animation-fill-mode: forwards
+}
+
+.poi-note-main {
+    bottom: 80rpx;
+    height: auto;
+    left: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 9999
+}
+
+.poi-note-main .content {
+    background: rgba(0,0,0,.85);
+    border-radius: 16rpx;
+    padding: 32rpx 0;
+    position: relative;
+    width: 95%
+}
+
+.poi-note-main .content .left {
+    margin-left: 24rpx
+}
+
+.poi-note-main .content .btn {
+    background: #ff5a18;
+    border-radius: 44rpx;
+    border-radius: 32rpx;
+    color: #fff;
+    font-family: PingFangSC-Medium;
+    font-size: 24rpx;
+    font-weight: 500;
+    height: 48rpx;
+    line-height: 48rpx;
+    margin-left: 16rpx;
+    margin-right: 48rpx;
+    min-width: 144rpx;
+    text-align: center;
+    width: 144rpx
+}
+
+.poi-note-main .content .pops_wrap_close {
+    background: url("https://file.40017.cn/img140017cnproduct/touch/pushcode/ctg/main-mini/dialog/close.png") no-repeat 50%;
+    background-size: 100% 100%;
+    color: hsla(0,0%,100%,.7);
+    height: 32rpx;
+    position: absolute;
+    right: 8rpx;
+    top: 8rpx;
+    width: 32rpx
+}
+
+.poi-note-main .content .left .title {
+    color: #fff;
+    font-family: PingFangSC-SNaNpxibold;
+    font-size: 32rpx;
+    font-weight: 600
+}
+
+.poi-note-main .content .left .tip {
+    color: rgba(235,235,245,.6);
+    font-family: PingFangSC-Regular;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-top: 4rpx
+}
+
+.poi-note-main .content .left .tip>wx-span {
+    color: #ebebf5
+}
+
+.tab_hight {
+    bottom: 170rpx!important
+}

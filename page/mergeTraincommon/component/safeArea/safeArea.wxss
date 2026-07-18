@@ -1,0 +1,14 @@
+.safe-area {
+    background: #fff;
+    bottom: 0;
+    height: 34px;
+    left: 0;
+    position: fixed;
+    right: 0;
+    z-index: 1000
+}
+
+.bottombar {
+    box-sizing: border-box;
+    height: 34px
+}

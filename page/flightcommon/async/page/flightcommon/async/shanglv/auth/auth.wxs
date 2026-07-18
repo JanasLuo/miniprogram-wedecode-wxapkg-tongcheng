@@ -1,0 +1,5 @@
+module.exports = ({
+  replaceCretNo: (function(e) {
+    return (e.slice(0, 3) + "***********" + e.slice(14, 18))
+  }),
+});

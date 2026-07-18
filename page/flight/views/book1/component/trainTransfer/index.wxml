@@ -1,0 +1,52 @@
+<view class="train-list">
+    <view catchtap="jumpTrainDetail" class="train-item border-bottom" data-index="{{index}}" data-item="{{item}}" wx:for="{{list}}" wx:key="index">
+        <view class="train-info">
+            <view class="flex1">
+                <view class="list-item-info-wrap">
+                    <view class="time color-3 letter-sapcing">{{item.transferDtos[0].fromTime}}</view>
+                    <view class="mTotalTime total-time-transfer">{{item.waitTimeStr}}</view>
+                    <view class="time color-3 text-right">
+                        <text class="letter-sapcing">{{item.transferType==='TTT'?item.transferDtos[2].toTime:item.transferDtos[1].toTime}}</text>
+                        <text class="cross-date letter-sapcing" wx:if="{{item._crossText}}">{{item._crossText}}</text>
+                    </view>
+                </view>
+                <view class="list-item-info-wrap transfer-line">
+                    <view class="circle"></view>
+                    <view class="transfer-icon transfer-icon-l flex-center">
+                        <image mode="cover" src="{{imgUrlBase}}train-icon2.png"></image>
+                    </view>
+                    <view class="transfer-station-list">
+                        <view class="transfer-station-item font-bold font20 color-3 overflow" wx:for="{{item.transferStationArr}}" wx:for-index="subIndex" wx:for-item="stationName" wx:key="subIndex">{{stationName}}转</view>
+                    </view>
+                    <view class="transfer-icon transfer-icon-r flex-center">
+                        <image mode="cover" src="{{imgUrlBase}}train-icon2.png"></image>
+                    </view>
+                    <view class="circle"></view>
+                </view>
+                <view class="list-item-info-wrap transfer-dtos">
+                    <view class="station font22 color-3 overflow">{{item.transferDtos[0].fromStation}}站</view>
+                    <view class="mTotalTime">{{item.totalTimeStr}}</view>
+                    <view class="station font22 color-3 text-right overflow">{{item.transferDtos[1].toStation}}站</view>
+                </view>
+            </view>
+            <view class="text-right price-wrap">
+                <view class="org-n letter-sapcing">
+                    <text class="rmb">¥</text>
+                    <text class="price">{{item.totalPrice}}</text>
+                    <text class="qi">起</text>
+                </view>
+                <view class="tp-price">全程总价</view>
+            </view>
+        </view>
+        <view class="transfer-seat align-center">
+            <view class="transfer-seat-item align-center font22 color-6" wx:for="{{item.transferDtos}}" wx:for-index="subIndex" wx:for-item="subItem" wx:key="subIndex">
+                <view class="trip-tag">{{subIndex+1}}程</view>
+                <view class="transfer-train-no">{{subItem.trainNo}}</view>
+                <view class="seat-name">{{subItem.ticketFilter[0].seatName}}</view>
+                <view wx:if="{{subItem.ticketFilter[0].seats>20}}">有</view>
+                <view wx:elif="{{subItem.ticketFilter[0].seats>0}}">{{subItem.ticketFilter[0].seats}}</view>
+                <view wx:else>无</view>
+            </view>
+        </view>
+    </view>
+</view>

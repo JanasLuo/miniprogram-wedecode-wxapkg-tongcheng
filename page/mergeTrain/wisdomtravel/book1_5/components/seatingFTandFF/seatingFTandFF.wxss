@@ -1,0 +1,2046 @@
+@import "../../../page/mergeTrain/wisdomtravel/common/style/base.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/common/style/common.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/common/style/font.wxss";
+
+@import "../../../page/mergeTrain/wisdomtravel/book1_5/template/cabin/index.wxss";
+
+.label-2 {
+    padding-right: 17rpx;
+    position: relative
+}
+
+.label-2::after {
+    background: #e6e6e6;
+    content: "";
+    height: 16rpx;
+    position: absolute;
+    right: 8rpx;
+    top: 8rpx;
+    width: 1rpx
+}
+
+.c2-1 .label-2 {
+    display: flex
+}
+
+.label-2 .in-b {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    padding-right: 0
+}
+
+.label-2.last::after {
+    display: none
+}
+
+.nofree-baggage {
+    background: pink;
+    height: 22rpx;
+    margin-right: 4rpx;
+    width: 22rpx
+}
+
+.c-box .c1.single-flight-wrap {
+    padding: 24rpx
+}
+
+.bag-tip {
+    margin-top: 16rpx
+}
+
+.bag-tip,.only-flight-sgm {
+    line-height: 1
+}
+
+.icon-arrow-grey {
+    color: #b4b1b4;
+    font-size: 22rpx
+}
+
+.icon-explain {
+    color: #ff6a39;
+    margin-right: 4rpx
+}
+
+.normal-right-arrow {
+    background: url("https://file.40017.cn/wisdomtravel/icon/wismini/flight-info-highlight-arrow-right.png") 50% no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 20rpx;
+    width: 20rpx
+}
+
+.font600 {
+    font-weight: 600
+}
+
+.youxiang-bag {
+    align-items: center;
+    display: flex;
+    font-size: 22rpx;
+    margin-bottom: 8rpx;
+    margin-right: 8rpx
+}
+
+.change-free-context {
+    background: url("https://file.40017.cn/trainwechat/hx/change_flight_icon.png") 50%/contain no-repeat;
+    height: 32rpx;
+    margin-left: 16rpx;
+    width: 149rpx
+}
+
+.youxiang-bag .color-6 {
+    font-weight: 600
+}
+
+.youxiang-bag .icon-arrow-yx {
+    color: #666
+}
+
+.youx-box {
+    background: linear-gradient(90deg,#fff7f4,#fff);
+    border-radius: 0 0 12rpx 12rpx;
+    height: 75rpx;
+    margin: 4rpx 24rpx 4rpx 4rpx;
+    width: auto
+}
+
+.yx-arrow-right {
+    background: url("https://file.40017.cn/trainwechat/icon/youx-arrow.png") 50% no-repeat;
+    background-size: contain;
+    display: inline-block;
+    height: 10rpx;
+    margin-left: 24rpx;
+    position: relative;
+    width: 8rpx
+}
+
+.yx-arrow-right::after {
+    background: url("https://file.40017.cn/wisdomtravel/hxmix/yx-arrow-right-gradient.png") 50% no-repeat;
+    background-size: contain;
+    content: "";
+    height: 74rpx;
+    left: -48rpx;
+    position: absolute;
+    top: -32rpx;
+    width: 24rpx;
+    z-index: 1
+}
+
+.youx-scroll .name {
+    color: #b0553f!important
+}
+
+.youx-scroll .name.last {
+    padding-right: 24rpx
+}
+
+.c2 .ff-hx-arrow {
+    color: #b2b2b2;
+    display: inline-block;
+    font-size: 22rpx;
+    line-height: 32rpx
+}
+
+.label-tag {
+    align-items: center;
+    display: inline-flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 28rpx;
+    justify-content: center;
+    line-height: 28rpx;
+    margin: 0 8rpx 8rpx 0;
+    max-width: 240px;
+    padding: 0 4rpx;
+    vertical-align: middle
+}
+
+.label-tag .tag-name {
+    line-height: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform: translateY(1rpx);
+    white-space: nowrap
+}
+
+.label-tag .hx-arrow-right {
+    height: 20rpx;
+    line-height: 1;
+    transform: translateY(1rpx)
+}
+
+.f-sale-tag .hx-arrow-right {
+    height: 20rpx;
+    line-height: 1;
+    transform: translateY(0rpx)
+}
+
+.label-lj-tags-new {
+    background: linear-gradient(270deg,rgba(255,239,234,0),#ffefea);
+    border-radius: 4rpx;
+    color: #ff6a39!important;
+    height: 36rpx;
+    padding: 0 8rpx
+}
+
+.label-lj-tags-new.label-tag .sales-tag {
+    font-size: 22rpx;
+    font-weight: 600;
+    line-height: 36rpx
+}
+
+.label-lj-tags-new.label-tag .hx-arrow-right {
+    height: 20rpx;
+    line-height: 1;
+    transform: translateY(0rpx)
+}
+
+.cash-show-list .in-b {
+    vertical-align: middle
+}
+
+.label-products {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(255,239,234,0),#ffefea);
+    border-radius: 4rpx;
+    display: inline-flex;
+    font-weight: 600;
+    justify-content: center;
+    margin: 0 0 0 12rpx;
+    padding: 0
+}
+
+.label-products,.label-products>.ft-seat-products-name {
+    box-sizing: border-box;
+    font-size: 22rpx;
+    height: 36rpx;
+    line-height: 36rpx
+}
+
+.label-products>.ft-seat-products-name {
+    color: #ff6a39;
+    padding: 0 8rpx
+}
+
+.cabin-wrap .c1-cb {
+    flex-wrap: wrap;
+    width: 100%
+}
+
+.cabin-wrap .p-padding {
+    margin-bottom: 7rpx;
+    padding-right: 12rpx
+}
+
+.ff-price-box {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: nowrap!important;
+    margin-right: 16rpx;
+    white-space: nowrap!important
+}
+
+.label-lj-tags {
+    color: #06c584!important
+}
+
+.label-lj-tags.border-all::before {
+    border: 1px solid #82e2c1;
+    border-radius: 4px!important
+}
+
+.label-zx-tags {
+    color: #009be2!important
+}
+
+.ff-label-tag.border-all::before,.label-zx-tags.border-all::before,.new-active-tag.border-all::before {
+    border: 1px solid #7fcdf0;
+    border-radius: 4px!important
+}
+
+.label-zx-tags .zx-arrow-color {
+    color: #009be2!important
+}
+
+.c2 .ff-split {
+    height: 16rpx!important;
+    vertical-align: 0
+}
+
+.ff-transfer-wrap .ff-split {
+    background: #bee6f7;
+    margin: 0!important
+}
+
+.label-transfer-wrap .ff-label-transfer-2 {
+    font-weight: 700;
+    padding: 0 12rpx
+}
+
+.c3 .c3-i {
+    font-size: 22rpx;
+    line-height: 32rpx
+}
+
+.cabin-wrap .ff-c-box {
+    padding-top: 16rpx!important
+}
+
+.c1-ff {
+    align-items: flex-start
+}
+
+.c2-ff.c2 {
+    line-height: 32rpx;
+    padding: 0!important
+}
+
+.c3-i-ff {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 32rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.c3-i-ff-icon {
+    background: url("https://file.40017.cn/trainwechat/product/img/explain-red.svg") 50%/contain no-repeat
+}
+
+.c3-i-ff-icon,.c3-i-ff-icon-new {
+    height: 22rpx;
+    margin-right: 10rpx;
+    width: 22rpx
+}
+
+.c3-i-ff-icon-new {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/newhh/zhu.png") 50%/contain no-repeat
+}
+
+.lineHB {
+    background: #e6e6e6;
+    height: 16rpx;
+    margin: 0 8rpx;
+    width: 1rpx
+}
+
+.label-tag.no-padding-right {
+    padding-right: 0
+}
+
+.c2-ff.c2 .c2-cb {
+    line-height: inherit
+}
+
+.xiang-tag {
+    background: #e5f5fc;
+    height: 28rpx;
+    left: 0;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 28rpx
+}
+
+.ff-c3 {
+    font-size: 22rpx;
+    padding-top: 14rpx!important
+}
+
+.ff-c3-box {
+    background: #fff;
+    margin: 0 24rpx
+}
+
+.ff-c3-bottom {
+    padding-bottom: 8rpx
+}
+
+.icon-tick {
+    color: #06c584;
+    margin-right: 9rpx
+}
+
+.c1-ff .p-sign {
+    letter-spacing: 4
+}
+
+.youx-scroll .icon {
+    background-color: #ff6a39!important;
+    border-radius: 50%;
+    height: 24rpx;
+    opacity: .7;
+    width: 24rpx
+}
+
+.c2-ff {
+    margin: 12rpx 0 0
+}
+
+.c2-ff .flex {
+    justify-content: flex-start
+}
+
+.ff-seat {
+    flex-wrap: wrap
+}
+
+.ff-seat,.ff-seat .c2-1-1 {
+    align-items: center;
+    display: flex
+}
+
+.ff-seat .c2-1-1 .text {
+    font-size: 22rpx;
+    line-height: 32rpx
+}
+
+.c2-ff .flex:nth-child(2) {
+    margin-top: 6rpx
+}
+
+.ff-seat-mid-new .c2-ff,.ff-seat-mid-new .c2-ff .flex:nth-child(2) {
+    margin-top: 0
+}
+
+.ff-seat-mid-new .ff-seat {
+    margin-bottom: 6rpx
+}
+
+.ft-seat {
+    padding: 32rpx 24rpx 28rpx
+}
+
+.ft-seat .c2 {
+    line-height: 32rpx;
+    padding: 4rpx 0 0
+}
+
+.ff-seat-left,.ft-seat-left {
+    flex: 0 0 80%;
+    min-width: 0
+}
+
+.ft-seat-price {
+    align-items: center;
+    color: #ff6a39;
+    min-height: 44rpx
+}
+
+.ft-seat-price .ft-seat-price-wrapper {
+    height: 44rpx
+}
+
+.ft-seat-price .label-tag {
+    margin: 0 0 0 8rpx
+}
+
+.ft-seat-price .label-tag:first-child {
+    margin: 0 0 0 12rpx
+}
+
+.ft-seat-price .p-sign {
+    font-size: 22rpx;
+    font-weight: 700;
+    letter-spacing: 4;
+    line-height: 22rpx;
+    margin-right: 4rpx
+}
+
+.ft-seat-price .p {
+    font-size: 44rpx;
+    font-weight: 700;
+    letter-spacing: 1rpx;
+    line-height: 44rpx
+}
+
+.ft-seat .c3 {
+    margin: 19rpx 0 0;
+    padding-bottom: 5rpx
+}
+
+.ft-seat .c3-i {
+    line-height: 22rpx
+}
+
+.ff-combin-seat {
+    padding: 32rpx 24rpx 0
+}
+
+.ff-seat-left .p-box {
+    height: 44rpx
+}
+
+.ff-seat-left .p-box .p {
+    height: 44rpx;
+    line-height: 44rpx
+}
+
+.c2-ff.c2.top-gap {
+    margin: 0 24rpx;
+    padding-top: 7rpx!important
+}
+
+.ff-seat-left .c3 {
+    margin: 0
+}
+
+.btn-xg-expand {
+    align-items: flex-start;
+    color: #06c584;
+    display: flex;
+    font-size: 22rpx;
+    height: 100%;
+    justify-content: center
+}
+
+.btn-xg-expand .v-icon-arrow {
+    border-color: #06c584;
+    border-style: solid;
+    border-width: 0 2rpx 2rpx 0;
+    display: inline-block;
+    height: 10rpx;
+    transform: rotate(-135deg);
+    transform-origin: center;
+    transition: all .3s ease;
+    width: 10rpx
+}
+
+.xg-expand-s {
+    margin-top: 20rpx
+}
+
+.xg-expand-s wx-text {
+    margin-right: 8rpx
+}
+
+.book-btn-wrap .arrow-right {
+    border-color: #fff;
+    border-style: solid;
+    border-width: 0 2rpx 2rpx 0;
+    bottom: 4rpx;
+    height: 8rpx;
+    position: absolute;
+    transform: matrix(.71,.71,-.71,.71,0,0);
+    transform: rotate(45deg);
+    transform-origin: center;
+    transition: all .3s ease;
+    width: 8rpx
+}
+
+.btn-xg-expand .arrow-right {
+    border-color: #19c580;
+    bottom: 2rpx;
+    transform: rotate(-135deg);
+    transition: all .3s ease
+}
+
+.xg-arrow {
+    bottom: 8rpx!important
+}
+
+.v15-pack-box {
+    margin: 20rpx 4rpx -32rpx
+}
+
+.pack-top {
+    align-items: center;
+    display: flex;
+    height: 47rpx;
+    padding-right: 20rpx;
+    position: relative;
+    top: 1rpx;
+    z-index: 1
+}
+
+.n-p-l {
+    background: url("https://file.40017.cn/trainwechat/hx/top-l.png") no-repeat;
+    background-size: 16rpx 47rpx;
+    width: 16rpx
+}
+
+.n-p-l,.n-p-m {
+    flex: 0 0 auto;
+    height: 47rpx
+}
+
+.n-p-m {
+    background: url("https://file.40017.cn/trainwechat/hx/top-m.png") repeat-x;
+    background-size: 2rpx 47rpx;
+    line-height: 1
+}
+
+.n-p-m-b {
+    align-items: center;
+    display: flex;
+    left: 6rpx;
+    padding-top: 15rpx;
+    position: relative
+}
+
+.n-p-change {
+    align-items: center;
+    color: #ffa385;
+    display: inline-flex;
+    font-size: 22rpx;
+    margin-left: 16rpx
+}
+
+.ff-zz-box {
+    width: 100%
+}
+
+.ff-zz-tag {
+    align-items: flex-start;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    justify-content: flex-start;
+    line-height: 22rpx;
+    margin-bottom: 10rpx
+}
+
+.ff-zz-icon {
+    background: url(https://file.40017.cn/wisdomtravel/wisdom/newhh/bao.png) 50%/contain no-repeat;
+    height: 22rpx;
+    margin-right: 8rpx;
+    width: 22rpx
+}
+
+.ff-zz-name {
+    align-items: center;
+    display: flex
+}
+
+.ff-zz-name .colr {
+    color: #d89353
+}
+
+.ff-zz-name .hx-i-icon {
+    font-size: 22rpx;
+    margin-left: 4rpx
+}
+
+.n-p-change .tri-r {
+    border-bottom: 6rpx solid transparent;
+    border-left: 8rpx solid #ffcdbd;
+    border-top: 6rpx solid transparent;
+    display: inline-block;
+    height: 0;
+    margin-left: 4rpx;
+    width: 0
+}
+
+.n-p-t {
+    align-items: center;
+    color: #ff6a39;
+    display: inline-flex;
+    font-size: 26rpx;
+    font-weight: 700
+}
+
+.n-p-t wx-span {
+    font-size: 22rpx;
+    margin-left: 4rpx;
+    position: relative;
+    top: 1rpx
+}
+
+.n-p-hj {
+    background: url("https://file.40017.cn/trainwechat/hx/top-w.png") no-repeat;
+    background-size: 43rpx 47rpx;
+    flex: 0 0 auto;
+    height: 47rpx;
+    width: 43rpx
+}
+
+.n-p-r {
+    background: url("https://file.40017.cn/trainwechat/hx/top-r.png") repeat-x;
+    background-size: 2rpx 47rpx;
+    flex: 1;
+    height: 47rpx
+}
+
+.pack-bottom {
+    background: url("https://file.40017.cn/trainwechat/hx/min-bg.png") no-repeat;
+    background-size: 100% 100%;
+    height: 75rpx;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.pack-bottom-m {
+    padding-right: 8rpx;
+    width: 100%
+}
+
+.pack-bottom.pack-bottom-mut {
+    background: url("https://file.40017.cn/trainwechat/hx/mul-bg.png") no-repeat;
+    background-size: 100% 100%;
+    height: 115rpx;
+    width: 100%
+}
+
+.pack-bottom-mut .pack-bottom-m {
+    margin-top: 4rpx
+}
+
+.p-f-layer {
+    background: linear-gradient(90deg,rgba(255,249,247,.16),#fffaf7);
+    border-radius: 0 16rpx 16rpx 0rpx;
+    height: 74rpx;
+    position: absolute;
+    right: 2rpx;
+    top: 2rpx;
+    width: 44rpx
+}
+
+.p-f-layer-l {
+    background: linear-gradient(90deg,#fffaf7,rgba(255,249,247,.16));
+    height: 52rpx;
+    left: 0rpx;
+    position: absolute;
+    top: 12rpx;
+    width: 19rpx
+}
+
+.pack-bottom .scroll-view {
+    height: 32rpx;
+    overflow: hidden;
+    white-space: nowrap
+}
+
+::-webkit-scrollbar {
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.pack-bottom .scroll {
+    align-items: center;
+    display: flex;
+    flex: 1;
+    height: 32rpx;
+    margin-left: 18rpx;
+    overflow: visible
+}
+
+.sub-n {
+    align-items: center;
+    color: #b0553f;
+    display: inline-flex;
+    font-size: 22rpx;
+    margin-right: 22rpx
+}
+
+.pack-bottom .sub-n .icon {
+    display: inline-block;
+    height: 26rpx;
+    margin-right: 4rpx;
+    width: 26rpx
+}
+
+.n-p-point {
+    align-items: center;
+    display: inline-flex;
+    margin-left: 20rpx;
+    margin-top: 12rpx
+}
+
+.point-l {
+    background: linear-gradient(315deg,#ff7c51,#ffb780);
+    border-radius: 4rpx;
+    color: #fff;
+    font-weight: 700;
+    padding: 0 6rpx;
+    z-index: 2
+}
+
+.point-desc,.point-l {
+    align-items: center;
+    display: inline-flex;
+    font-size: 22rpx;
+    height: 32rpx;
+    position: relative
+}
+
+.point-desc {
+    background: linear-gradient(270deg,rgba(255,240,235,0),#ffece6);
+    border-radius: 0 4px 4px 0;
+    box-sizing: border-box;
+    color: #b0553f;
+    left: -4rpx;
+    padding: 2rpx 2rpx 2rpx 20rpx;
+    z-index: 1
+}
+
+.student-tip {
+    color: #333;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 400;
+    line-height: 22rpx;
+    width: 100%
+}
+
+.student-tip wx-view {
+    margin: 8rpx 16rpx 8rpx 0
+}
+
+.act-cash-back {
+    border-radius: 14rpx 0rpx 8rpx 2rpx;
+    height: 28rpx;
+    left: 0;
+    min-width: 120rpx;
+    position: absolute;
+    top: 0
+}
+
+.act-cash-back-box {
+    align-items: center;
+    border-radius: 16rpx 0 0 0;
+    display: flex;
+    height: 100%;
+    width: 100%
+}
+
+.act-cash-back-left {
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon_cashback.png);
+    background-position: 0;
+    background-repeat: no-repeat;
+    background-size: contain;
+    border-radius: 16rpx 0 0 0;
+    height: 100%;
+    position: relative;
+    width: 92rpx;
+    z-index: 2
+}
+
+.act-cash-back-right {
+    background: linear-gradient(117deg,#ffc7b9,#fff2ce);
+    border-radius: 8rpx;
+    color: #ff3a39;
+    flex: 1;
+    font-size: 18rpx;
+    font-weight: 600;
+    height: 38rpx;
+    line-height: 46rpx;
+    margin-left: -18rpx;
+    padding-left: 22rpx;
+    padding-right: 4rpx;
+    position: relative;
+    top: -5rpx;
+    transform: skew(-15deg);
+    z-index: 1
+}
+
+.act-cash-back-right wx-view {
+    transform: skew(15deg)
+}
+
+.act-cash-back-right wx-text {
+    display: inline-block;
+    font-size: 20rpx;
+    padding: 0 4rpx 0 2rpx
+}
+
+.ft-seat-high {
+    padding-top: 48rpx
+}
+
+.cabin-wrap-cash-back {
+    overflow: hidden
+}
+
+.p-box-tf {
+    align-items: center;
+    display: flex
+}
+
+.ft-cash-back-tag {
+    background: linear-gradient(270deg,rgba(255,239,234,0),#ffefea);
+    border-radius: 4rpx;
+    color: #ff6a39;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 36rpx;
+    line-height: 36rpx;
+    margin-left: 12rpx;
+    padding: 0 8rpx
+}
+
+.cash-show-m {
+    margin-bottom: 7rpx!important
+}
+
+.ff-seat-content {
+    display: inline-block;
+    vertical-align: middle
+}
+
+.cash-show-list {
+    display: block;
+    flex: auto;
+    margin-top: 6rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: break-all;
+    z-index: 2
+}
+
+.cash-show-list-icon {
+    background: linear-gradient(90deg,hsla(0,0%,100%,0) 0,hsla(0,0%,100%,.5) 30%,#fff 50%);
+    bottom: 0;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    padding-left: 40rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2
+}
+
+.cash-show-list-line {
+    width: 554rpx
+}
+
+.ft-seat-left {
+    display: flex;
+    flex: auto;
+    flex-direction: column;
+    flex-shrink: 0;
+    width: 554rpx
+}
+
+.ft-seat-right {
+    padding-left: 18rpx
+}
+
+.ft-seat-wrap {
+    flex-wrap: nowrap!important;
+    overflow: hidden;
+    position: relative
+}
+
+.ft-seat-wrap-pirce {
+    display: flex
+}
+
+.cash-show-list-line-wrap {
+    flex-wrap: wrap!important
+}
+
+.ft-seat-wrap-pirce {
+    align-items: flex-end
+}
+
+.ft-seat-wrap-pirce>.p-sign {
+    line-height: 20rpx
+}
+
+.ft-seat .c2 {
+    padding-top: 12rpx
+}
+
+.ff-activities-list {
+    display: block;
+    overflow: hidden;
+    position: relative;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 554rpx
+}
+
+.ff-activities-list:after {
+    background: linear-gradient(90deg,hsla(0,0%,100%,0) 0,hsla(0,0%,100%,.5) 30%,#fff 50%);
+    bottom: 0;
+    content: "";
+    font-size: 22rpx;
+    line-height: 30rpx;
+    padding-left: 40rpx;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2
+}
+
+.p-child {
+    color: #333;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 22rpx;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 22rpx
+}
+
+.ff-o-price {
+    color: #999;
+    display: inline-block;
+    font-family: PingFangSC-Regular,PingFang SC;
+    font-size: 22rpx;
+    font-weight: 400;
+    margin-right: 16rpx;
+    padding-bottom: 7rpx;
+    text-decoration: line-through;
+    vertical-align: bottom
+}
+
+.ff-seat-left .ff-o-price {
+    margin-left: 8rpx;
+    margin-right: 0rpx;
+    padding-bottom: 0rpx
+}
+
+.ff-o-price-deep {
+    color: #333;
+    font-size: 20rpx;
+    text-decoration: none
+}
+
+.f-sale-tag {
+    color: #ff6a39;
+    font-family: PingFangSC-Semibold,PingFang SC;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 36rpx;
+    line-height: 22rpx;
+    margin-bottom: 0;
+    padding-left: 8rpx;
+    position: relative
+}
+
+.f-reduce-tag::after,.f-sale-tag::after {
+    background-color: #fff;
+    background-color: bule;
+    border: 1px solid #ffd2c3;
+    border-bottom: none;
+    border-right: none;
+    content: "";
+    height: 14rpx;
+    left: 20rpx;
+    position: absolute;
+    top: -8rpx;
+    transform: rotate(45deg) scale(.5);
+    width: 14rpx;
+    z-index: 1
+}
+
+.f-reduce-tag.border-all::before,.f-sale-tag.border-all::before {
+    border: 1px solid #ffd2c3;
+    border-radius: 4px!important
+}
+
+.no-wrap {
+    flex-wrap: nowrap!important;
+    white-space: nowrap!important
+}
+
+.new-ft-seat-box {
+    overflow: hidden;
+    position: relative
+}
+
+.new-ft-seat-box .p-box {
+    margin-right: 12rpx
+}
+
+.new-ft-seat-box .ff-o-price {
+    margin: 0 0 -4rpx 8rpx
+}
+
+.new-active-tag {
+    color: #009be2!important;
+    margin: 0 8rpx 0 0!important
+}
+
+.ft-gutter {
+    margin-top: 14rpx
+}
+
+.ff-price-tag-container {
+    overflow: hidden;
+    position: relative
+}
+
+.f-box .f-tag-box {
+    align-items: flex-end;
+    display: flex;
+    margin-top: 12rpx
+}
+
+.f-box .f-tag-box .label-zx-tags {
+    margin-bottom: 0
+}
+
+.ft-cash-box {
+    padding-right: 8rpx
+}
+
+.deductInfo-icon {
+    margin-left: 4rpx
+}
+
+.label-tfdeductInfo-tags.c-FF6A39.border-all::before {
+    border: 1px solid #ff6a39;
+    border-radius: 4px!important;
+    opacity: .6
+}
+
+.deductInfo-label {
+    font-weight: 400
+}
+
+.label-tag-tfdeductInfo {
+    align-items: center;
+    display: flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 28rpx;
+    line-height: 28rpx;
+    margin-left: 12rpx;
+    padding: 0 4rpx;
+    vertical-align: middle
+}
+
+.tfdeductInfo-tag-name {
+    line-height: 1;
+    transform: translateY(1rpx)
+}
+
+.flex-end {
+    align-items: flex-end
+}
+
+.ff-label-tag {
+    align-items: center;
+    color: #009be2!important;
+    display: inline-flex;
+    font-size: 20rpx;
+    font-weight: 400;
+    justify-content: center;
+    margin-right: 8rpx;
+    max-width: 240px;
+    padding-left: 4rpx
+}
+
+.ff-label-padding {
+    padding-right: 4rpx
+}
+
+.ff-label-tag-box {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: nowrap!important;
+    margin: 8rpx 0rpx;
+    white-space: nowrap!important
+}
+
+.ff-label-tag-box-new {
+    margin: 0
+}
+
+.ff-label-tag-box-new .f-reduce-tag,.ff-label-tag-box-new .f-sale-tag {
+    margin-top: 12rpx
+}
+
+.ff-label-tag-box .f-sale-tag {
+    padding-right: 22rpx
+}
+
+.ff-label-tag-box .f-sale-tag wx-view::after {
+    background-image: url("https://file.40017.cn/trainwechat/hx/caret-right.svg");
+    background-size: cover;
+    content: "";
+    height: 12rpx;
+    position: absolute;
+    right: 8rpx;
+    top: 11rpx;
+    width: 12rpx;
+    z-index: 1
+}
+
+.ff-seat .c2-1-1 {
+    position: relative
+}
+
+.ff-hx-arrow::after {
+    background-color: #fff;
+    border: 1px solid #bfbfbf;
+    border-bottom: none;
+    border-right: none;
+    content: "";
+    height: 12rpx;
+    position: absolute;
+    right: -16rpx;
+    top: 10rpx;
+    transform: rotate(135deg);
+    width: 12rpx;
+    z-index: 1
+}
+
+.ff-combin-padding {
+    padding-bottom: 28rpx!important
+}
+
+.icon-explain-box {
+    display: inline-block;
+    height: 24rpx;
+    width: 24rpx
+}
+
+.icon-explain-box .icon-explain {
+    position: relative
+}
+
+.icon-explain-box .icon-explain wx-i {
+    left: 0;
+    position: absolute;
+    top: -4rpx
+}
+
+.limit-tag {
+    color: #6bb39b;
+    position: relative;
+    width: 100%
+}
+
+.limit-tag .hx-arrow-right {
+    color: #bfbfbf;
+    font-size: 24rpx;
+    position: absolute;
+    right: 9rpx;
+    top: 14rpx;
+    transform: rotate(90deg)
+}
+
+.overflowing {
+    margin-right: 30rpx;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap
+}
+
+.limit-tag .hx-arrow-right::before {
+    background-image: linear-gradient(0deg,hsla(0,0%,100%,.4),#fff);
+    content: "";
+    height: 50rpx;
+    position: absolute;
+    right: -2rpx;
+    top: 32rpx;
+    width: 36rpx
+}
+
+.c2-1 {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap
+}
+
+.ff-seat-content-new {
+    margin-left: 0;
+    margin-top: 12rpx 0 0 0
+}
+
+.ff-seat-left-new {
+    flex: 0 0 202rpx
+}
+
+.ff-seat-mid-new {
+    flex: auto;
+    flex-shrink: 0;
+    margin-bottom: 4rpx;
+    padding-right: 32rpx;
+    width: calc(100% - 120rpx)
+}
+
+.book-btn:active,.c2-1-1_cabin:active,.c2-1-1_stage:active,.c2-1-1_td:active,.c2-1-1_text:active,.f-sale-tag:active,.ff-package-list-new-con:active,.ff-seat-content-new:active,.line-2:active {
+    opacity: .4
+}
+
+.ff-seat-mid-new .c2-1-1 {
+    align-items: flex-start
+}
+
+.ff-seat-col {
+    display: block
+}
+
+.ff-seat-col,.ff-seat-col .c2-1-1 {
+    margin-bottom: 6rpx
+}
+
+.ff-seat-col .c2-1-1:last-child {
+    margin-bottom: 0
+}
+
+.c2-1-1_none {
+    margin-bottom: 0!important
+}
+
+.ff-seat-mid-new .information-line {
+    color: #ff6a39;
+    font-size: 24rpx;
+    margin-right: 6rpx;
+    margin-top: -2rpx
+}
+
+.c2-1-1_stage {
+    margin-right: 4rpx
+}
+
+.c2-1-1_text {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 24rpx!important;
+    padding: 0 0 0 30rpx;
+    position: relative
+}
+
+.c2-1-1_text::after {
+    background: #b2b2b2;
+    border-radius: 50%;
+    content: "";
+    height: 6rpx;
+    left: 6rpx;
+    position: absolute;
+    top: 13rpx;
+    width: 6rpx
+}
+
+.c2-1-1_trans::after {
+    opacity: 0
+}
+
+.c2-1-1_td {
+    margin-right: 16rpx;
+    position: relative
+}
+
+.c2-1-1_td::before {
+    background: #e6e6e6;
+    bottom: 8rpx;
+    content: "";
+    position: absolute;
+    right: -8rpx;
+    top: 8rpx;
+    width: 1rpx
+}
+
+.ff-seat-right-new {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%
+}
+
+.ff-seat-right-new-wrap {
+    padding-left: 8rpx;
+    width: 100%
+}
+
+.ff-package-list-new {
+    align-items: center;
+    background: url(https://file.40017.cn/trainwechat/hx/icon_hx_ff_liwu.png) no-repeat 0;
+    background-size: 22rpx 22rpx;
+    display: flex;
+    flex-shrink: 0;
+    margin-bottom: 10rpx;
+    max-width: 450rpx;
+    padding-left: 30rpx;
+    width: 100%
+}
+
+.ff-package-list-new:first-child {
+    margin-top: 2rpx
+}
+
+.ff-package-list-new:last-child {
+    margin-bottom: 0
+}
+
+.ff-limit-list-new {
+    background: url(https://file.40017.cn/trainwechat/hx/icon_hx_ff_xian.png) no-repeat left 4rpx;
+    background-size: 22rpx 22rpx;
+    padding-left: 30rpx
+}
+
+.ff-package-list-new .ff-label-tag {
+    color: #666!important;
+    display: block;
+    font-size: 22rpx;
+    margin-right: 0;
+    padding: 0 16rpx 0 0;
+    position: relative
+}
+
+.ff-package-list-new .ff-label-tag-line::before {
+    background: #e6e6e6;
+    bottom: 6rpx;
+    content: "";
+    height: 18rpx;
+    position: absolute;
+    right: 8rpx;
+    width: 2rpx
+}
+
+.ff-package-list-new .hx-arrow-right {
+    color: #bfbfbf;
+    font-size: 20rpx;
+    margin-top: -2rpx;
+    position: relative
+}
+
+.student-tip-new {
+    flex-direction: column;
+    margin: 12rpx 0 0
+}
+
+.student-tip-new wx-view {
+    margin: 0 16rpx 12rpx 0
+}
+
+.ff-combin-seat-new {
+    align-items: flex-start;
+    position: relative
+}
+
+.ff-label-top-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8rpx;
+    left: 4rpx;
+    position: absolute;
+    top: 4rpx;
+    z-index: 10
+}
+
+.label-tag-top-left {
+    align-items: center;
+    background: linear-gradient(270deg,rgba(255,239,234,0),#ffefea);
+    border-radius: 14rpx 0 0 0;
+    color: #ff6a39;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8rpx 0 8rpx 20rpx;
+    width: 302rpx
+}
+
+.pt68 {
+    padding-top: 68rpx
+}
+
+.ff-package-list-new-con {
+    align-items: center;
+    display: flex;
+    height: 32rpx;
+    overflow: hidden;
+    white-space: nowrap
+}
+
+.line-2 {
+    line-height: 30rpx;
+    max-height: 60rpx;
+    width: 100%
+}
+
+.ff-label-limit-tag,.line-2 {
+    font-size: 22rpx;
+    overflow: hidden
+}
+
+.ff-label-limit-tag {
+    color: #666;
+    font-weight: 400;
+    height: 32rpx;
+    position: relative
+}
+
+.ff-limit-list-new-2 {
+    margin-top: 0;
+    position: relative
+}
+
+.ff-limit-list-new-2 .hx-arrow-right {
+    background-color: #fff;
+    bottom: 0;
+    color: #bfbfbf;
+    font-size: 20rpx;
+    margin-top: -2rpx;
+    position: absolute;
+    right: 0
+}
+
+.ff-package-list-new .hx-arrow-right::before {
+    background: linear-gradient(90deg,hsla(0,0%,100%,0) 0,#fff 40rpx);
+    bottom: 0;
+    content: "";
+    font-size: 22rpx;
+    left: -40rpx;
+    line-height: 30rpx;
+    position: absolute;
+    top: 0;
+    width: 40rpx;
+    z-index: 2
+}
+
+.split-icon {
+    background: #e6e6e6;
+    border-radius: 1rpx;
+    display: inline-block;
+    height: 16rpx;
+    margin: 0 10rpx;
+    width: 1rpx
+}
+
+.ff-seat-right-new .ff-c3 {
+    padding-top: 2rpx!important
+}
+
+.ff-seat-right-new .text {
+    font-size: 24rpx!important
+}
+
+.ff-seat-left-new .p-box .p {
+    height: 48rpx;
+    line-height: 48rpx
+}
+
+.ff-seat-left-new .f-sale-tag wx-view::after {
+    height: 11rpx;
+    top: 13rpx;
+    width: 11rpx
+}
+
+.qatips-wrap {
+    border-radius: 16rpx;
+    margin: 16rpx 16rpx 0;
+    position: relative
+}
+
+.qatips {
+    background: hsla(0,0%,100%,.7) url("https://file.40017.cn/wisdomtravel/smarttravel/icon/tipsBk.png") no-repeat right 0rpx top 0rpx;
+    background-size: 127rpx 113rpx;
+    border-radius: 16rpx;
+    padding: 28rpx
+}
+
+.qatipsTitle {
+    align-items: center;
+    color: #333;
+    display: flex;
+    font-size: 28rpx;
+    font-weight: 700;
+    margin-bottom: 8rpx
+}
+
+.qatipsTitle .titleIocn {
+    height: 32rpx;
+    margin-right: 8rpx;
+    width: 30rpx
+}
+
+.qatips-content {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    box-orient: vertical;
+    box-sizing: border-box;
+    color: #999;
+    display: -webkit-box;
+    font-size: 24rpx;
+    line-height: 33rpx;
+    margin: 0;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    text-overflow: ellipsis
+}
+
+.qatips-more {
+    align-items: center;
+    background-color: #fafbfc;
+    bottom: 0;
+    color: #5680e9;
+    display: flex;
+    font-size: 24rpx;
+    height: 33rpx;
+    padding-left: 12rpx;
+    position: absolute;
+    right: 0
+}
+
+.qatips-more::before {
+    background: linear-gradient(90deg,rgba(250,251,252,0),#fafbfc);
+    bottom: 0;
+    content: " ";
+    height: 100%;
+    left: 0;
+    position: absolute;
+    transform: translateX(-100%);
+    width: 40rpx
+}
+
+.qatips-time {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 1;
+    padding-left: 44rpx;
+    padding-top: 16rpx
+}
+
+.f-reduce-tag {
+    flex-direction: column;
+    font-size: 22rpx;
+    margin: 0 8rpx 0 0
+}
+
+.f-reduce-tag,.f-reduce-tag .subsidy {
+    color: #ff6a39;
+    display: flex;
+    font-weight: 600
+}
+
+.f-reduce-tag .subsidy {
+    background: #ffeee8;
+    font-size: 18rpx;
+    font-style: normal;
+    justify-content: space-between;
+    padding: 4rpx 8rpx;
+    text-align: justify
+}
+
+.f-reduce-tag::after {
+    background-color: #ffeee8;
+    content: ""
+}
+
+.f-reduce-price {
+    font-weight: 400;
+    padding: 2rpx 24rpx 4rpx 8rpx;
+    position: relative
+}
+
+.f-reduce-price::after {
+    border-bottom: 5px solid #ff6a39;
+    border-left: 6rpx solid transparent;
+    border-right: 6rpx solid transparent;
+    content: "";
+    position: absolute;
+    right: 10rpx;
+    top: 14rpx;
+    transform: rotate(90deg);
+    z-index: 1
+}
+
+.f-reduce-image {
+    background-color: #ffeee8;
+    height: 38rpx
+}
+
+.f-reduce-image wx-image {
+    height: 28rpx;
+    min-width: 120rpx;
+    padding-top: 6rpx;
+    width: 100%
+}
+
+.package-point-summary-wrap {
+    padding-top: 2rpx;
+    position: relative
+}
+
+.package-point-summary-wrap .detail-hot {
+    background: 0 0;
+    content: "";
+    height: 100%;
+    left: 0;
+    max-width: 298rpx;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.package-point-summary {
+    align-items: center;
+    color: #666;
+    display: flex;
+    font-size: 22rpx;
+    line-height: 22rpx;
+    margin-bottom: 16rpx;
+    white-space: nowrap
+}
+
+.package-point-summary wx-text {
+    display: block;
+    max-width: 420rpx;
+    overflow: hidden;
+    text-overflow: ellipsis
+}
+
+.package-point-summary:last-child wx-text {
+    display: block;
+    max-width: 180rpx;
+    overflow: hidden;
+    text-overflow: clip
+}
+
+.package-point-summary:last-child {
+    margin-bottom: 0
+}
+
+.package-point-summary .point-icon {
+    height: 22rpx;
+    margin-right: 8rpx;
+    width: 22rpx
+}
+
+.package-point-summary-action {
+    align-items: center;
+    display: flex;
+    margin-left: 8rpx
+}
+
+.package-point-summary-action .aciont-item {
+    margin-right: 8rpx
+}
+
+.package-point-summary-action .aciont-item wx-span {
+    color: #999
+}
+
+.package-point-summary-action .aciont-item-btn {
+    background-color: #fafafa;
+    background-image: url(https://file.40017.cn/trainwechat/hx/icon-triangle-r.svg);
+    background-position: center right 8rpx;
+    background-repeat: no-repeat;
+    background-size: 12rpx 12rpx;
+    border-radius: 38px;
+    color: #999;
+    font-size: 20rpx;
+    height: 30rpx;
+    line-height: 30rpx;
+    margin-right: 0rpx;
+    padding-left: 9.5rpx;
+    position: relative;
+    width: 73rpx
+}
+
+.package-point-summary-action .aciont-item-btn::before {
+    background-color: initial;
+    content: "";
+    height: 30rpx;
+    left: 0;
+    position: absolute;
+    top: -30rpx;
+    width: 100%
+}
+
+.package-point-summary-action .aciont-item-btn1::before {
+    height: 50rpx;
+    top: -50rpx
+}
+
+.package-point-summary-action .aciont-item-btn2::before {
+    height: 70rpx;
+    top: -70rpx
+}
+
+.package-point-summary-action .aciont-item-btn3::before {
+    height: 90rpx;
+    top: -90rpx
+}
+
+.ft-cash-box-text {
+    white-space: nowrap
+}
+
+.yh-icon-wrap {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/b15-yh-icon.png") 8rpx no-repeat;
+    background-size: 22rpx 22rpx;
+    margin-top: 12rpx;
+    padding-left: 34rpx
+}
+
+.yh-icon,.yh-icon-wrap {
+    align-items: center;
+    display: flex
+}
+
+.yh-icon {
+    background: linear-gradient(270deg,rgba(255,106,57,.12),rgba(255,106,57,0));
+    border-radius: 6rpx;
+    color: #ff6a39;
+    font-size: 22rpx;
+    font-weight: 600;
+    margin-left: -18rpx;
+    padding-left: 18rpx;
+    padding-right: 6rpx
+}
+
+.yh-icon-arrow {
+    color: #ff6a39;
+    font-size: 12rpx;
+    margin-top: 2rpx
+}
+
+.yh-icon-wrap-new {
+    align-items: center;
+    background: #fff7f5;
+    border: 1rpx solid #ffc3b0;
+    border-radius: 6rpx;
+    color: #ff6a39;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 600;
+    height: 38rpx;
+    line-height: 22rpx;
+    margin-top: 14rpx;
+    padding: 0 6rpx;
+    position: relative
+}
+
+.yh-icon-wrap-arrow {
+    background: url(https://file.40017.cn/wisdomtravel/javascript/arrow.png) 50% no-repeat;
+    background-size: 100% 100%;
+    height: 8rpx;
+    position: absolute;
+    top: -8rpx;
+    width: 32rpx
+}
+
+.yh-icon-wrap-arrow.left40 {
+    left: 40rpx
+}
+
+.yh-icon-wrap-arrow.right12 {
+    right: 12rpx
+}
+
+.yh-icon-wrap-arrow.right40 {
+    right: 40rpx
+}
+
+.yh-icon-left {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/b15-yh-icon.png") 50% no-repeat;
+    background-size: 100% 100%;
+    height: 22rpx;
+    margin-right: 4rpx;
+    width: 22rpx
+}
+
+.yh-icon-new {
+    align-items: center;
+    display: flex
+}
+
+.yh-icon-arrow-new {
+    color: #ff6a39;
+    font-size: 12rpx
+}
+
+.feedback-wrap {
+    padding: 0 16rpx
+}
+
+.vp3-box {
+    background: url("https://file.40017.cn/wisdomtravel/wisdom/minip/book15/package-bg.png") 50% no-repeat;
+    background-size: 710rpx 127rpx;
+    border-radius: 16rpx;
+    height: 127rpx;
+    margin: 28rpx 4rpx -24rpx;
+    overflow: hidden;
+    padding: 25rpx 20rpx 0;
+    position: relative
+}
+
+.vp3-tag {
+    color: #cb6851;
+    font-size: 20rpx;
+    left: 20rpx;
+    line-height: 1;
+    opacity: .6;
+    position: absolute;
+    top: 5rpx
+}
+
+.vp3-page {
+    align-items: stretch;
+    display: flex;
+    line-height: 1;
+    padding-top: 14rpx
+}
+
+.vp3-l {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 206rpx
+}
+
+.vp3-l-title {
+    height: 24rpx;
+    max-width: 206rpx;
+    width: auto
+}
+
+.vp3-l-change {
+    align-items: center;
+    color: #d67758;
+    display: inline-flex;
+    font-size: 22rpx;
+    font-weight: 500;
+    margin-top: 12rpx;
+    opacity: .6
+}
+
+.vp3-l-change-txt {
+    font-size: 22rpx;
+    font-weight: 400
+}
+
+.vp3-r {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 2rpx
+}
+
+.vp3-r,.vp3-r-row {
+    display: flex;
+    overflow: hidden;
+    position: relative
+}
+
+.vp3-r-row {
+    align-items: center;
+    color: #d67758;
+    font-size: 22rpx;
+    line-height: 1;
+    white-space: nowrap
+}
+
+.vp3-r-row+.vp3-r-row {
+    margin-top: 20rpx
+}
+
+.vp3-r-row-2 {
+    margin-right: 24rpx
+}
+
+.vp3-r-text {
+    display: inline-block;
+    white-space: nowrap
+}
+
+.vp3-r-scroll {
+    flex: 1;
+    height: 36rpx;
+    white-space: nowrap;
+    width: 100%
+}
+
+.vp3-r-scroll ::-webkit-scrollbar {
+    display: none;
+    height: 0;
+    width: 0
+}
+
+.vp3-r-label {
+    flex: 0 0 auto;
+    height: 22rpx;
+    margin-right: 8rpx;
+    vertical-align: middle;
+    width: auto
+}
+
+.vp3-split {
+    background: #d67758;
+    display: inline-block;
+    height: 18rpx;
+    margin: 0 10rpx;
+    opacity: .3;
+    transform: translateY(-2rpx);
+    vertical-align: middle;
+    width: 2rpx
+}
+
+.vp3-r-mask {
+    background: linear-gradient(270deg,#fefaf9 41%,hsla(12,71%,99%,0));
+    height: 100%;
+    opacity: .8;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 106rpx;
+    z-index: 1
+}
+
+.vp3-r-arrow {
+    color: #ff6a39;
+    font-size: 24rpx;
+    position: absolute;
+    right: -4rpx;
+    top: -2rpx;
+    z-index: 2
+}
+
+.vp3-l-arrow {
+    position: relative;
+    top: -2rpx
+}
+
+.label-tag-tfdeductInfo_new {
+    align-items: center;
+    background: url(https://file.40017.cn/trainwechat/hx/icon_hx_ft_cash_flightairpot.png) no-repeat 4rpx;
+    background-size: 22rpx 22rpx;
+    border-radius: 6rpx;
+    color: #ff6a39;
+    display: flex;
+    font-size: 22rpx;
+    font-weight: 600;
+    margin-left: 16rpx;
+    padding: 8rpx 8rpx 8rpx 34rpx;
+    position: relative;
+    z-index: 1
+}
+
+.label-tag-tfdeductInfo_new::before {
+    background: linear-gradient(270deg,rgba(255,106,57,.12),rgba(255,106,57,0));
+    border-radius: 6rpx;
+    bottom: 0;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 1rpx
+}
+
+.label-tag-tfdeductInfo_new .tfdeductInfo-tag-name {
+    align-items: center;
+    display: flex
+}
+
+.label-tag-tfdeductInfo_new .deductInfo-icon {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 12rpx!important;
+    height: 12rpx;
+    justify-content: center;
+    line-height: 1;
+    margin-left: 4rpx;
+    margin-top: -2rpx;
+    width: 12rpx
+}

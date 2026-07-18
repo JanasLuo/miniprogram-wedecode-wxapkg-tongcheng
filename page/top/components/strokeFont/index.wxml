@@ -1,0 +1,8 @@
+<cover-view class="stroke-font" wx:if="{{fromMap}}">
+    <cover-view class="tit1" style="{{fillStyle}}">{{text}}</cover-view>
+    <cover-view class="tit2" style="{{strokeStyle}}">{{text}}</cover-view>
+</cover-view>
+<view class="stroke-font" wx:else>
+    <text class="tit1" style="{{fillStyle}}">{{text}}</text>
+    <text class="tit2" style="{{strokeStyle}}">{{text}}</text>
+</view>

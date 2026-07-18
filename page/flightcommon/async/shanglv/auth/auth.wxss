@@ -1,0 +1,225 @@
+.shanglv {
+    background: #efeff4 url("https://file.40017.cn/flightnew/xcx/shanglv/top-bg.png") no-repeat top/100%;
+    width: 100%
+}
+
+.shanglv-title {
+    align-items: center;
+    display: flex;
+    height: 122rpx;
+    justify-content: center;
+    position: relative
+}
+
+.shanglv-title-img {
+    width: 407rpx
+}
+
+.shanglv-title-close {
+    background: url("https://file.40017.cn/flightnew/xcx/shanglv/close-btn.png") no-repeat 50%/31rpx 30rpx;
+    height: 30rpx;
+    position: absolute;
+    right: 27rpx;
+    top: 27rpx;
+    width: 31rpx
+}
+
+.shangv-content {
+    box-sizing: border-box;
+    overflow: auto;
+    padding: 0 20rpx calc(150rpx + env(safe-area-inset-bottom))
+}
+
+.shanglv-info-img {
+    display: block;
+    margin-bottom: 16rpx;
+    width: 710rpx
+}
+
+.ipt-wrap {
+    background: #fff;
+    border-radius: 16rpx;
+    margin-bottom: 16rpx;
+    padding: 0 26rpx;
+    position: relative
+}
+
+.fuzzy-wrap {
+    filter: drop-shadow(0 6rpx 12rpx rgba(153,153,153,.44));
+    position: absolute;
+    right: 20rpx;
+    top: 83rpx;
+    z-index: 10
+}
+
+.fuzzy-wrap .arrow {
+    border: 10rpx solid transparent;
+    border-bottom-color: #fff;
+    height: 0;
+    margin-left: 100rpx;
+    width: 0
+}
+
+.fuzzy-wrap .search-content {
+    background: #fff;
+    border-radius: 16rpx;
+    max-height: 200rpx;
+    overflow: auto;
+    padding: 0 32rpx;
+    width: 510rpx
+}
+
+.fuzzy-wrap .search-content .search-item {
+    border-bottom: 1rpx solid #e2e2e2;
+    padding: 24rpx 0
+}
+
+.fuzzy-wrap .search-content .search-item:last-of-type {
+    border-bottom: none
+}
+
+.fuzzy-wrap .search-content .search-item .name {
+    color: #313332;
+    font-size: 28rpx;
+    margin-bottom: 16rpx
+}
+
+.fuzzy-wrap .search-content .search-item .no {
+    color: #999;
+    font-size: 24rpx;
+    line-height: 28rpx
+}
+
+.ipt-item {
+    align-items: center;
+    border-bottom: 1rpx solid #f0f0f0;
+    display: flex;
+    height: 90rpx
+}
+
+.ipt-item-name {
+    color: #666;
+    font-size: 28rpx;
+    font-weight: 400;
+    width: 220rpx
+}
+
+.bordernone {
+    border: none
+}
+
+.ipt-item-edit {
+    color: #333;
+    flex: 1;
+    font-size: 28rpx;
+    height: 90rpx
+}
+
+.beneficiary {
+    color: #999;
+    display: flex;
+    font-size: 24rpx;
+    font-weight: 400;
+    justify-content: space-between;
+    margin-bottom: 16rpx
+}
+
+.beneficiary-not-me {
+    background: url("https://file.40017.cn/flightnew/xcx/shanglv/right-arrow.png") no-repeat 100%/24rpx;
+    padding-right: 32rpx
+}
+
+.rule {
+    color: #999;
+    font-size: 20rpx;
+    font-weight: 400;
+    text-align: center
+}
+
+.rule-item {
+    color: #2553ef
+}
+
+.btn-wrap {
+    align-items: center;
+    backdrop-filter: blur(3px);
+    background: #fff;
+    bottom: 0;
+    box-shadow: 0rpx -1rpx 0rpx 0rpx #dbdbdb;
+    box-sizing: initial;
+    display: flex;
+    height: 130rpx;
+    justify-content: center;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    width: 750rpx;
+    z-index: 10
+}
+
+.commit-btn {
+    background: #06c584;
+    border-radius: 50rpx;
+    color: #fff;
+    height: 90rpx;
+    width: 690rpx
+}
+
+.commit-btn,.rule-pop-tit {
+    align-items: center;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 500;
+    justify-content: center
+}
+
+.rule-pop-tit {
+    color: #333;
+    height: 122rpx
+}
+
+.rule-pop-content {
+    box-sizing: border-box;
+    color: #666;
+    font-size: 24rpx;
+    font-weight: 400;
+    line-height: 36rpx;
+    overflow: auto;
+    padding: 0 45rpx calc(150rpx + env(safe-area-inset-bottom))
+}
+
+.shanglv-auth-success {
+    align-items: center;
+    border-radius: 16rpx;
+    display: flex;
+    flex-direction: column;
+    padding: 80rpx 0 50rpx;
+    position: relative;
+    width: 586rpx
+}
+
+.shanglv-auth-success-bg {
+    background: url("https://file.40017.cn/flightnew/xcx/shanglv/success-pop-bg.png") no-repeat top/100%;
+    height: 229rpx;
+    left: 0;
+    position: absolute;
+    top: -150rpx;
+    width: 586rpx
+}
+
+.shanglv-auth-success-img {
+    width: 534rpx
+}
+
+.shanglv-auth-success-btn {
+    align-items: center;
+    background: #06c584;
+    border-radius: 44px;
+    color: #fff;
+    display: flex;
+    font-size: 36rpx;
+    font-weight: 500;
+    height: 88rpx;
+    justify-content: center;
+    width: 494rpx
+}

@@ -1,0 +1,20 @@
+<template name="helpLabelTip">
+    <popup-pageContainer bind:close="isShowHelpLabelTipFn" visible="{{isShowHelpDescPop}}">
+        <view class="helpLabelTip">
+            <view bindtap="isShowHelpLabelTipFn" class="popMask"></view>
+            <view class="content">
+                <image alt="" class="title" src="https://file.40017.cn/img140017cnproduct/cn/s/2021/miniprogram/top/detail/hyzl.png"></image>
+                <block wx:if="{{nowHelpCityPopInfo.helpPersonNums>0}}">
+                    <text class="desc">1.邀请{{nowHelpCityPopInfo.helpPersonNums}}位好友助力后，下单可享受好友助力价优惠</text>
+                    <text class="desc">2.仅限出游日期在<text class="redDate">{{nowHelpCityPopInfo.beginEndDateText}}</text>之间的门票可享受好友助力价优惠</text>
+                    <text class="desc">3.活动期间每人仅可为同一好友助力一次，每人每天最多可助力三次</text>
+                </block>
+                <block wx:else>
+                    <text class="desc">1.分享给好友后，下单可享受好友助力价优惠</text>
+                    <text class="desc">2.仅限出游日期在<text class="redDate">{{nowHelpCityPopInfo.beginEndDateText}}</text>之间的门票可享受好友助力价优惠</text>
+                </block>
+            </view>
+            <view bindtap="isShowHelpLabelTipFn" class="closeBtn"></view>
+        </view>
+    </popup-pageContainer>
+</template>

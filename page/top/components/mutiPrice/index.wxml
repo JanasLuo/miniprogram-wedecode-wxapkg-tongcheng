@@ -1,0 +1,8 @@
+<view class="mutiPrice">
+    <text class="txt-before" wx:if="{{!!txtBefore}}">{{txtBefore}}</text>
+    <text class="txt-before-custom" style="{{customTxtBeStyle}}" wx:if="{{!!customTxtBe}}">{{customTxtBe}}</text>
+    <text class="pre" style="{{preStyle}}">¥</text>
+    <text class="amt-be font-tc-currency" style="{{beAmtStyle}}">{{p0}}</text>
+    <text class="amt-af font-tc-currency" style="{{afAmtStyle}}" wx:if="{{p1}}">.{{p1}}</text>
+    <text class="tail" style="{{tailStyle}}" wx:if="{{showTxtAfter}}">{{priceUnit?priceUnit:'起'}}</text>
+</view>

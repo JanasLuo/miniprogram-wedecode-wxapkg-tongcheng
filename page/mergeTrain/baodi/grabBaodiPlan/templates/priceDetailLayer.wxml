@@ -1,0 +1,52 @@
+<template name="priceDetailLayer">
+    <view class="price-module {{newAgreement?'price-module-agreement':''}}">
+        <view class="price-ul" wx:if="{{detail}}">
+            <view class="price-li" wx:if="{{detail.maxSeatPrice&&detail.maxSeatPrice.price}}">
+                <view class="flex-box v-flex-center">
+                    <view class="train-radio disabled"></view>
+                    <view class="flex1">火车票</view>
+                    <view>¥{{detail.maxSeatPrice.price}}<span class="num">x{{detail.passengerLen}}张</span>
+                    </view>
+                </view>
+                <view class="tips">{{payMethodData.checkNoSecretPay?'抢票成功后将自动扣款':'暂收最高票价，出票后退还差价'}}</view>
+                <view class="flex-box v-flex-center advance" wx:if="{{detail.comboInfo&&detail.comboInfo.salePrice}}">
+                    <view class="train-radio checked"></view>
+                    <view class="flex1">{{detail.comboInfo.title}}抢票</view>
+                    <view>¥{{detail.comboInfo.salePrice}}<span class="num">x{{detail.passengerLen}}份</span>
+                    </view>
+                </view>
+            </view>
+            <view class="price-li thin-border-top" wx:if="{{guaranteeInfo._type=='bus'}}">
+                <view class="flex-box v-flex-center">
+                    <view class="train-radio disabled"></view>
+                    <view class="flex1">汽车票(保底票)</view>
+                    <view>¥{{guaranteeInfo.baseScheduleInfo.ticketPrice}}<span class="num">x{{detail.passengerLen}}张</span>
+                    </view>
+                </view>
+                <view class="tips">抢票成功将自动退票/退款</view>
+            </view>
+            <view class="price-li thin-border-top" wx:if="{{guaranteeInfo._type=='bus'&&guaranteeInfo.otherScheduleInfo.serviceFee}}">
+                <view class="flex-box v-flex-center">
+                    <view class="train-radio disabled"></view>
+                    <view class="flex1">汽车票服务费</view>
+                    <view>¥{{guaranteeInfo.otherScheduleInfo.serviceFee}}<span class="num">x{{detail.passengerLen}}人</span>
+                    </view>
+                </view>
+            </view>
+            <view class="price-li flex-box v-flex-center thin-border-top" wx:if="{{detail.voucherData&&detail.voucherData.couponPrice}}">
+                <view class="train-radio disabled"></view>
+                <view class="flex1">火车票优惠</view>
+                <view class="voucher-price">-¥{{detail.voucherData.couponPrice}}</view>
+            </view>
+            <view class="price-li flex-box v-flex-center thin-border-top" wx:if="{{detail.busVoucherData&&detail.busVoucherData.couponPrice}}">
+                <view class="train-radio disabled"></view>
+                <view class="flex1">汽车票优惠</view>
+                <view class="voucher-price">-¥{{detail.busVoucherData.couponPrice}}</view>
+            </view>
+        </view>
+        <view class="grab-price-tips" wx:if="{{isGrabing}}">
+            <text>*</text>需先付{{guaranteeInfo._name}}全款，若抢票成功则保底票自动退款</view>
+        <view class="grab-price-tips" wx:else>
+            <text>*</text>{{payMethodData.checkNoSecretPay?'需先支付':'需先付火车票+'}}{{guaranteeInfo._name}}全款，若抢票成功则保底票自动退款</view>
+    </view>
+</template>

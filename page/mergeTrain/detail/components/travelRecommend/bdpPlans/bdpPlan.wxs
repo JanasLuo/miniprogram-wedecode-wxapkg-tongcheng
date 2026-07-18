@@ -1,0 +1,5 @@
+module.exports = ({
+  runTime: (function(e) {
+    return (e % 60 > 0 ? (e - e % 60) / 60 == 0 ? e % 60 + "分" : (e - e % 60) / 60 + "小时" + e % 60 + "分" : e % 60 == 0 ? 60 > e ? e + "分" : e / 60 + "小时" : void(0))
+  }),
+});

@@ -1,0 +1,46 @@
+.newbie {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 3010
+}
+
+.ultra {
+    background: 0 0;
+    border-radius: 20rpx;
+    box-shadow: 0 0 0 2000rpx rgba(0,0,0,.7);
+    pointer-events: none;
+    position: absolute;
+    transition: all .5s ease
+}
+
+.ultra-t {
+    position: relative
+}
+
+.title,.ultra-t {
+    text-align: center
+}
+
+.title {
+    -webkit-text-fill-color: transparent;
+    background: linear-gradient(270deg,#eec27b 35%,#ffe9c5 71%,#dfa74e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 46rpx;
+    font-weight: 900
+}
+
+.sub {
+    color: #fff;
+    font-size: 26rpx;
+    text-align: center
+}
+
+.ultra-t wx-image {
+    height: 72rpx;
+    margin-top: 30rpx;
+    width: 188rpx
+}

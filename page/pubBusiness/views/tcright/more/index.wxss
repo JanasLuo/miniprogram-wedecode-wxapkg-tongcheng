@@ -1,0 +1,47 @@
+@import "../../../page/pubBusiness/views/tcright/public/index.wxss";
+
+.m {
+    margin-top: 24rpx;
+    width: 702rpx
+}
+
+.m-title {
+    color: #333;
+    display: block;
+    font-size: 36rpx;
+    font-weight: 600;
+    line-height: 36rpx;
+    padding: 32rpx 20rpx 20rpx
+}
+
+.m-list {
+    flex-wrap: wrap;
+    padding: 0 6rpx
+}
+
+.m-item {
+    margin-bottom: 40rpx;
+    margin-right: 55rpx;
+    margin-top: 20rpx;
+    width: 132rpx
+}
+
+.m-item:nth-child(4n) {
+    margin-right: 0
+}
+
+.m-pic {
+    height: 68rpx;
+    margin-bottom: 20rpx;
+    width: 100rpx
+}
+
+.m-name {
+    color: #333;
+    display: block;
+    font-size: 22rpx;
+    font-weight: 500;
+    line-height: 22rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}

@@ -1,0 +1,14 @@
+<template name="filter_tag">
+    <view class="filter-tag flex-center {{(selected||selecting)&&'filter-tag-active'}}">
+        <mpImage myClass="filter-tag-icon" src="{{icon}}" wx:if="{{icon}}"></mpImage>
+        <text class="filter-tag-title flex-center flex-1" maxLines="2" overflow="ellipsis">
+            <text>{{title}}</text>
+        </text>
+        <view class="filter-tag-count flex-center flex-none {{selectCount>9?'filter-tag-count-special':''}}" wx:if="{{selectCount}}">{{selectCount}}</view>
+        <mpImage myClass="filter-tag-remove" src="https://file.40017.cn/img140017cnproduct/mpwl/list/icon_remove.png" wx:if="{{showRemove}}"></mpImage>
+        <block wx:else>
+            <mpImage myClass="filter-tag-arrow {{selecting&&'filter-tag-arrow-selecting'}}" src="{{'https://file.40017.cn/img140017cnproduct/mpwl/list/icon_arrow_down'+(selected||selecting?'_active':'')+'.png'}}" wx:if="{{showArrow}}"></mpImage>
+            <mpImage myClass="filter-tag-selected" src="https://file.40017.cn/img140017cnproduct/mpwl/detail/icon_check.png" wx:if="{{selected&&isTag}}"></mpImage>
+        </block>
+    </view>
+</template>

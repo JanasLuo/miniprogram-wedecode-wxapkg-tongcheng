@@ -1,0 +1,10 @@
+module.exports = ({
+  removeSpaces: (function(e) {
+    if (e) {
+      var r = getRegExp(" ", "g");
+      var t = e.replace(r, "");
+      return (t)
+    };
+    return (e)
+  }),
+});

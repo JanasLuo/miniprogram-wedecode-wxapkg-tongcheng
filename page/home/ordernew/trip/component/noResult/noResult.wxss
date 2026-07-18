@@ -1,0 +1,523 @@
+@import "../../../page/home/ordernew/trip/style/common.wxss";
+
+@import "../../../page/home/ordernew/trip/card/template/general.wxss";
+
+.noResult-warp {
+    margin: 0;
+    padding: 0
+}
+
+.noresult-box {
+    align-content: center;
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.no-result-flex {
+    display: inline-block;
+    margin-top: 40rpx
+}
+
+.no-result-img {
+    background: url("https://file.40017.cn/travelassistant/static/miniProgram/kongtainew/kongtai.png") 0 0/100% auto no-repeat;
+    height: 300rpx;
+    width: 480rpx
+}
+
+.no-result-tips {
+    color: #666;
+    font-size: 28rpx;
+    line-height: 1;
+    text-align: center
+}
+
+.recomm-box {
+    background-color: #fff;
+    border-radius: 24rpx 24rpx 0 0;
+    margin-bottom: -50rpx;
+    margin-top: 74rpx;
+    min-height: calc(100vh - 648rpx);
+    width: 100%
+}
+
+.mg-top {
+    margin-top: 0!important
+}
+
+.bx-tp1 {
+    padding-top: 1rpx
+}
+
+.bx-tp2 {
+    padding-top: 36rpx
+}
+
+.recomm-title {
+    color: #333;
+    font-family: PingFang SC;
+    font-size: 36rpx;
+    font-weight: 800;
+    margin: 51rpx 0 30rpx 29rpx
+}
+
+.recomm-box .noresult-ticket {
+    margin: 20rpx 30rpx 0;
+    overflow: hidden;
+    position: relative
+}
+
+.noresult-ticket .ticket-title {
+    align-items: center;
+    display: flex;
+    font-family: PingFang SC;
+    justify-content: space-between;
+    margin-bottom: 30rpx
+}
+
+.noresult-ticket .ticket-title .left-title {
+    color: #333;
+    font-size: 36rpx;
+    font-weight: 800
+}
+
+.noresult-ticket .ticket-title .more-arrow {
+    align-items: center;
+    color: #999;
+    display: flex;
+    flex-shrink: 0;
+    font-size: 24rpx;
+    font-weight: 400
+}
+
+.noresult-ticket .ticket-title .more-arrow .more-text {
+    line-height: 1.2
+}
+
+.noresult-ticket .ticket-title .more-arrow .more-img {
+    background-image: url("https://pic5.40017.cn/04/001/9d/05/rBTJU10ZcGmAaoPbAAAAxiBXgzs048.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    flex-shrink: 0;
+    height: 44rpx;
+    width: 44rpx
+}
+
+.noresult-ticket .shades {
+    background: #fff;
+    position: relative
+}
+
+.noresult-ticket .shade {
+    background: 0 0;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 5
+}
+
+.noresult-ticket .order-swiper {
+    margin-bottom: 20rpx
+}
+
+.dots {
+    background: #fff;
+    bottom: 40rpx;
+    display: flex;
+    flex-direction: row;
+    height: 20rpx;
+    justify-content: center;
+    position: absolute;
+    width: 100%
+}
+
+.dot {
+    background-color: #e4e4e4;
+    border-radius: 5rpx;
+    height: 10rpx;
+    margin-right: 12rpx;
+    width: 10rpx
+}
+
+.dots .active {
+    background-color: #00da89;
+    height: 10rpx;
+    width: 24rpx
+}
+
+.ticket-flight {
+    align-content: flex-start;
+    display: flex;
+    flex-wrap: wrap
+}
+
+.ticket-flight .flight-info {
+    align-items: center;
+    border: 1rpx solid #e4e4e4;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: 124rpx;
+    justify-content: space-between;
+    margin-bottom: 24rpx;
+    padding: 0 21rpx;
+    width: 48%
+}
+
+.ticket-flight .flight-info:nth-child(odd) {
+    margin-right: 4%
+}
+
+.flit-inf-lft .city-name {
+    color: #333;
+    font-family: PingFang SC;
+    font-weight: 500;
+    width: 190rpx
+}
+
+.flit-inf-lft .city-name .name {
+    font-size: 28rpx
+}
+
+.flit-inf-lft .city-name-img {
+    background: url("https://file.40017.cn/travelassistant/static/miniProgram/kongtainew/flight.png") 0 0/100% auto no-repeat;
+    display: inline-block;
+    height: 30rpx;
+    margin: 0rpx 8rpx -4rpx;
+    width: 30rpx
+}
+
+.flit-inf-lft .flight-time {
+    color: #999;
+    font-family: PingFang SC;
+    font-size: 24rpx;
+    font-weight: 400;
+    margin-top: 10rpx
+}
+
+.flit-inf-lft .flight-time .week {
+    margin-left: 8rpx
+}
+
+.fliht-inf-ritpric {
+    margin-left: -6rpx
+}
+
+.flight-info-right {
+    align-items: center;
+    color: #ff5346;
+    display: inline-flex;
+    font-family: PingFang SC;
+    font-weight: 600;
+    justify-content: center;
+    margin-left: -20rpx
+}
+
+.flight-info-img {
+    background: url("https://file.40017.cn/travelassistant/static/miniProgram/kongtainew/slide_line.png") 0 0/100% auto no-repeat;
+    height: 121rpx;
+    margin-right: 20rpx;
+    width: 2rpx
+}
+
+.flight-info-right .right-price {
+    font-size: 22rpx;
+    font-weight: 700
+}
+
+.flight-info-right .right-price .price {
+    font-size: 32rpx;
+    margin-bottom: 10rpx
+}
+
+.flight-info-right .right-zhe {
+    font-size: 24rpx;
+    font-weight: 400;
+    text-align: center
+}
+
+.rec-wrap {
+    flex-wrap: nowrap;
+    overflow-x: scroll;
+    padding: 0 30rpx;
+    width: 100%
+}
+
+.htl-img {
+    background: url("https://pic5.40017.cn/i/ori/1tWiYlbsZk4.png") no-repeat 50%;
+    background-size: 92rpx 92rpx;
+    border-radius: 8rpx;
+    height: 92rpx;
+    width: 92rpx
+}
+
+.n-recomm-content {
+    border: 1rpx solid #e4e4e4;
+    border-radius: 16rpx;
+    box-shadow: 0 2rpx 10rpx 0 #a590781a;
+    height: 136rpx;
+    padding: 20rpx;
+    position: relative;
+    width: 692rpx
+}
+
+.n-recomm-content+.n-recomm-content {
+    margin-left: 20rpx
+}
+
+.n-content-mid {
+    flex: 1;
+    margin-left: 16rpx
+}
+
+.n-hotel-name {
+    font-size: 30rpx;
+    width: 384rpx
+}
+
+.n-hotel-time {
+    font-size: 24rpx;
+    margin-top: 10rpx;
+    text-align: center;
+    white-space: nowrap;
+    width: 384rpx
+}
+
+.htl-night {
+    background-color: rgba(51,51,51,.11);
+    border-radius: 4rpx;
+    font-size: 20rpx;
+    margin-top: 2rpx;
+    padding: 0 2rpx
+}
+
+.htl-btn,.n-hotel-btn {
+    background: linear-gradient(90deg,#00da8a,#00d665);
+    border-radius: 29rpx;
+    box-shadow: 0 4rpx 11rpx 0 rgba(0,216,120,.15);
+    color: #fff;
+    font-size: 24rpx;
+    font-weight: 600;
+    height: 50rpx;
+    margin-left: 26rpx;
+    width: 122rpx
+}
+
+.n-hotel-red {
+    background: rgba(255,103,62,.1);
+    border-radius: 0 16rpx 0 16rpx;
+    color: #ff673e;
+    font-size: 20rpx;
+    height: 32rpx;
+    line-height: 32rpx;
+    padding: 0 12rpx;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    top: 0
+}
+
+.mr-icon {
+    margin-top: 20rpx!important
+}
+
+.rd-wrap {
+    border-radius: 16rpx;
+    margin: 0 16rpx;
+    padding-bottom: 30rpx
+}
+
+.fw-wp {
+    padding: 26rpx 0 0 24rpx
+}
+
+.fw-img {
+    height: 28rpx;
+    width: 24rpx
+}
+
+.fw-txt {
+    font-size: 24rpx;
+    margin-left: 8rpx;
+    margin-right: 14rpx
+}
+
+.rec-wp {
+    padding: 26rpx 14rpx 0
+}
+
+.rec-wp-1 {
+    padding: 0 30rpx 20rpx
+}
+
+.rec-it {
+    background: #fff
+}
+
+.rc-ls {
+    margin-top: 20rpx;
+    padding: 0 14rpx
+}
+
+.rc-ls-item {
+    background: #fff;
+    border-radius: 10rpx;
+    padding: 20rpx 10rpx 20rpx 20rpx;
+    position: relative;
+    width: 33.33%
+}
+
+.rc-ls-item+.rc-ls-item {
+    margin-left: 20rpx
+}
+
+.rc-tit {
+    z-index: 1
+}
+
+.it-tit {
+    max-width: 160rpx
+}
+
+.rc-hcont {
+    max-width: 180rpx;
+    z-index: 1
+}
+
+.rl-arr {
+    flex-shrink: 0;
+    height: 16rpx;
+    margin-left: 8rpx;
+    width: 8rpx
+}
+
+.rc-mrt12 {
+    margin-top: 12rpx
+}
+
+.t-red {
+    color: #ff664b
+}
+
+.rc-img {
+    bottom: 0;
+    height: 96rpx;
+    right: 0;
+    width: 140rpx;
+    z-index: 0
+}
+
+.htl-txt,.rc-img {
+    position: absolute
+}
+
+.htl-txt {
+    background: #00000080;
+    border-radius: 0 0 8rpx 8rpx;
+    bottom: 20rpx;
+    color: #fff;
+    font-size: 18rpx;
+    height: 26rpx;
+    left: 20rpx;
+    text-align: center;
+    width: 92rpx
+}
+
+.ct-rec {
+    background: #fff;
+    border-radius: 10rpx;
+    padding: 12rpx 16rpx 12rpx 6rpx;
+    width: 100%
+}
+
+.ct-tit {
+    max-width: 410rpx
+}
+
+.dis-tag {
+    background: rgba(255,103,62,.1);
+    border-radius: 20rpx 20rpx 20rpx 0;
+    color: #ff673e;
+    font-size: 20rpx;
+    font-weight: 400;
+    margin-left: 12rpx;
+    padding: 0 10rpx
+}
+
+.htl-btn {
+    border-radius: 42rpx;
+    color: #fff;
+    font-size: 30rpx;
+    font-weight: 700;
+    height: 80rpx;
+    margin: 32rpx 0 0 48rpx;
+    width: 622rpx
+}
+
+.gh-wrap {
+    background: #fff;
+    border-radius: 12rpx;
+    height: 340rpx;
+    margin: 50rpx 30rpx 20rpx;
+    padding: 30rpx;
+    width: 690rpx
+}
+
+.gh-ht {
+    height: 398rpx
+}
+
+.gh-cont {
+    width: 100%
+}
+
+.gh-left {
+    max-width: 300rpx
+}
+
+.gh-l-desc {
+    margin-top: 30rpx
+}
+
+.gh-l-d-b {
+    color: #595959
+}
+
+.gh-right {
+    height: 100rpx;
+    position: relative;
+    width: 240rpx
+}
+
+.gh-r-ig {
+    border-radius: 40rpx 40rpx 0 0;
+    height: 240rpx;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 240rpx
+}
+
+.gh-r-border,.gh-r-gif {
+    top: -60rpx
+}
+
+.gh-btn {
+    background: linear-gradient(-90deg,#47d671,#35c360);
+    border-radius: 38rpx;
+    margin-top: 30rpx;
+    padding: 22rpx 118rpx
+}
+
+.gh-ls {
+    color: #22ba66;
+    margin-top: 28rpx
+}
+
+.rec-title {
+    padding: 0 0 32rpx 30rpx;
+    width: 100%
+}

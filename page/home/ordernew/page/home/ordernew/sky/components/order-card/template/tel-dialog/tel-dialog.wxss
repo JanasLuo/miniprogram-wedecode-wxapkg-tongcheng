@@ -1,0 +1,58 @@
+.modelPhoneBox {
+    bottom: 0;
+    left: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 9
+}
+
+.modelPhoneBox-mask {
+    background: rgba(0,0,0,.4);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.modelPhoneBox-main {
+    background: #fff;
+    border-radius: 8rpx;
+    box-sizing: border-box;
+    left: 50%;
+    padding: 40rpx 50rpx;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    width: 75%
+}
+
+.modelPhoneBox-title {
+    color: #666;
+    display: block;
+    font-size: 36rpx;
+    margin-bottom: 30rpx;
+    text-align: center;
+    width: 100%
+}
+
+.phoneli {
+    align-items: center;
+    display: flex;
+    margin-bottom: 15rpx
+}
+
+.phoneli:last-child {
+    margin-bottom: 0
+}
+
+.phonetext {
+    color: #333;
+    font-size: 32rpx
+}
+
+.phonenum {
+    color: #00a0ff;
+    font-size: 32rpx
+}

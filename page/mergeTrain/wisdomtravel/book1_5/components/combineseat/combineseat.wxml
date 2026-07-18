@@ -1,0 +1,242 @@
+<import src="template/index.wxml"></import>
+<view class="cabin-fixed cabin-tabs" style="{{transferFFfixed}}">
+    <view class="cabin-tabs-box cabin-tabs-pos">
+        <block wx:for="{{tabList}}" wx:key="index">
+            <template is="CABIN_TAB" data="{{item:item,activeType:activeType,position:'fixed'}}"></template>
+            <view class="tab-line" wx:if="{{index==0}}"></view>
+        </block>
+        <view class="active-slide{{activeType==2?' right':''}}"></view>
+    </view>
+</view>
+<view class="tab-wrap tab-wrap-{{transferType}} {{(transferType==='TT'||transferType==='TTT')&&noBianjieEntranceYejianAB&&!isWorkTime&&'tab-wrap-night'}}">
+    <view class="cabin-tabs {{tabList.length<=1&&'cabin-tabs-none'}}" wx:if="{{transferType=='FF'&&tabList.length>1}}">
+        <view class="cabin-tabs-box cabin-tabs-pos">
+            <block wx:for="{{tabList}}" wx:key="index">
+                <template is="CABIN_TAB" data="{{item:item,activeType:activeType,position:'normal'}}"></template>
+                <view class="tab-line" wx:if="{{index==0}}"></view>
+            </block>
+            <view class="active-slide{{activeType==2?' right':''}}"></view>
+        </view>
+    </view>
+    <view class="cabin-tabs-ft" wx:if="{{transferType=='FT'||transferType=='TF'||transferType=='IT'||transferType=='TI'}}">
+        <view class="cabin-tabs-box" wx:if="{{pst.length}}">
+            <view class="ft-tab flex">
+                <view class="ft-tab-l flex-1 color-3">为您推荐</view>
+                <view catchtap="showTrainTBSeatsPop" class="ft-tab-r flex-1">
+                    <text>更换火车座席</text>
+                    <hxIcon class="hx-arrow-right" name="arrow-right"></hxIcon>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="{{tabList.length>1&&'tab-wrap-box'}}" wx:if="{{transferType=='FF'}}">
+        <seatingFTandFF activeType="{{activeType}}" bind:bookFF="bookFF" bind:checkDetail="checkDetail" bind:showAirChangeTips="showAirChangeTips" bind:showFFPackageDetail="showFFPackageDetail" bind:showMorePcks="showMorePcks" bind:showYxDetailEntry="showYxDetailEntry" bind:showbtmPriceTips="showbtmPriceTips" book1MinPrice="{{book1MinPrice}}" childBabyCount="{{childBabyCount}}" combinationFFSeats="{{combinationFFSeats}}" feedbackParams="{{feedbackParams}}" flightProductSystem="{{flightProductSystem}}" fromPassengerType="{{fromPassengerType}}" giftpackAb="{{giftpackAb}}" gnmxyhjgc1AB="{{gnmxyhjgc1AB}}" hasFlightChangeFreeRefund="{{hasFlightChangeFreeRefund}}" huixingSceneChange="{{huixingSceneChange}}" id="seatingFFandFT" isFlightTimeChange="{{isFlightTimeChange}}" isFromFlight="{{isFromFlight||''}}" isLaosTrain="{{isLaosTrain}}" kongkongB15service="{{kongkongB15service}}" options="{{options}}" outRefid="{{outRefid}}" planCode="{{planCode}}" refId="{{refId}}" trafficInfos="{{trafficInfos}}" transferServiceConfig="{{transferServiceConfig}}" transferType="{{transferType}}" yhNewStyle="{{yhNewStyle}}"></seatingFTandFF>
+    </view>
+    <view class="ft-recommend-wrapper" wx:if="{{transferType=='FT'||transferType=='TF'}}">
+        <seatingFTandFF bind:refresh="refresh" bind:showbtmPriceTips="showbtmPriceTips" combinationSeats="{{recommendCombinationSeats}}" flightCabinRefreshTime="{{flightCabinRefreshTime}}" flightProducts="{{flightProducts}}" ftButieganzhiAB="{{ftButieganzhiAB}}" isFlightTimeChange="{{isFlightTimeChange}}" isFromFlight="{{isFromFlight||''}}" isLaosTrain="{{isLaosTrain}}" minPriceFlightProduct="{{minPriceFlightProduct}}" options="{{options}}" outRefid="{{outRefid}}" planCode="{{planCode}}" refId="{{refId}}" selfChooseCombinationSeats="{{selfChooseCombinationSeats}}" trafficInfos="{{trafficInfos}}" transferType="{{transferType}}" visitPageTimeStamp="{{visitPageTimeStamp}}"></seatingFTandFF>
+    </view>
+    <view class="ft-recommend-wrapper" wx:if="{{transferType=='TI'||transferType=='IT'}}">
+        <seatingTI TIData="{{TIData}}" bind:refresh="refresh" bind:showDisCountDetail="showDisCountDetail" combinationSeats="{{recommendCombinationSeats}}" enjoyList="{{enjoyListByTI}}" flightCabinRefreshTime="{{flightCabinRefreshTime}}" flightProducts="{{flightProducts}}" isFlightTimeChange="{{isFlightTimeChange}}" minPriceFlightProduct="{{minPriceFlightProduct}}" outRefid="{{outRefid}}" planCode="{{planCode}}" refId="{{refId}}" selfChooseCombinationSeats="{{selfChooseCombinationSeats}}" trafficInfos="{{trafficInfos}}" transferType="{{transferType}}" visitPageTimeStamp="{{visitPageTimeStamp}}"></seatingTI>
+    </view>
+    <view class="night-title" wx:if="{{(transferType=='TT'||transferType=='TTT')&&noBianjieEntranceYejianAB&&!isWorkTime}}">
+        <view class="night-title_tip">夜间购票提示</view>
+        <view class="night-title_label">当前为12306官方系统维护时间段，订单将在{{workTimeMsg.beginSellTime||'05:00'}}后出票。</view>
+    </view>
+    <seatingTTandTB BackLoginConfig="{{BackLoginConfig}}" HkTrain12306Switch="{{HkTrain12306Switch}}" bind:showDetail="showDetail" bind:showNoSeatGuide="showNoSeatGuide" boo15SameTrainDuomaiConfig="{{boo15SameTrainDuomaiConfig}}" book15NewStyle="{{book15NewStyle}}" combinationSeats="{{combinationSeats}}" directTrain="{{directTrain}}" discountTagsLoaded="{{discountTagsLoaded}}" fourthTrainAB="{{fourthTrainAB}}" hhpbtcAB="{{hhpbtcAB}}" hxB15TTGrab="{{hxB15TTGrab}}" hxGrabDeskAB="{{hxGrabDeskAB}}" hxMixDiscountTags="{{hxMixDiscountTags}}" hxccxqtestAB="{{hxccxqtestAB}}" id="seatingTTandTB" isLaosTrain="{{isLaosTrain}}" isTtTrafficLoaded="{{isTtTrafficLoaded}}" isWorkTime="{{isWorkTime}}" noBianjieEntranceAB="{{noBianjieEntranceAB}}" noBianjieEntranceYejianAB="{{noBianjieEntranceYejianAB}}" outRefid="{{outRefid}}" planCode="{{planCode}}" refId="{{refId}}" restTime="{{restTime}}" showGuidePopAfter="{{showGuidePopAfter}}" showTicktGuidePop="{{showTicktGuidePop}}" spanTime="{{spanTime}}" supportNearLine="{{supportNearLine}}" tcDuomaiInfo="{{tcDuomaiInfo}}" threeTrain12306="{{threeTrain12306}}" trafficInfos="{{trafficInfos}}" transferType="{{transferType}}" workTimeMsg="{{workTimeMsg}}" youhuiPriceComplianceAB="{{youhuiPriceComplianceAB}}" youhuiPriceLayerAB="{{youhuiPriceLayerAB}}" youhuiPriceUIAB="{{youhuiPriceUIAB}}" wx:if="{{transferType=='TT'||transferType=='TTT'}}"></seatingTTandTB>
+</view>
+<popMask config="{{giftBagTipsConfig}}" id="giftBagTips">
+    <view class="giftBag-head-new" slot="head">
+        <view class="gift-transform-pop" wx:if="{{packageInfo.from=='transformPop'}}">{{packageInfo.packageName}}</view>
+        <view class="giftBag-new-img" wx:else></view>
+        <hxIcon bindtap="closeGiftPop" class="giftBag-new-close" name="none"></hxIcon>
+    </view>
+    <view class="giftBag-content-new">
+        <view class="giftBag-content-new-title">礼包内容</view>
+        <view>
+            <scroll-view class="scroll-view-tab" scrollIntoView="{{scrollIntoView}}" scrollX="true">
+                <view bindtap="viewGiftDesc" class="gift-bag-tab {{activeIndex==index&&'active'||''}}" data-index="{{index}}" id="giftBagTab{{index}}" wx:for="{{packageInfo.packageList}}" wx:key="index">
+                    <view class="gift-bag-tab-item">
+                        <view class="gift-bag-tab-title" wx:if="{{item.cateCode=='9030'}}">
+                            <span>赠送</span>{{item.title}}<span>{{item.count}}</span>
+                        </view>
+                        <view class="gift-bag-tab-title" wx:else>{{item.title}}{{item.count}}</view>
+                        <view class="gift-bag-tab-content" wx:if="{{item.subTitle&&item.subTitle.length}}">
+                            <view wx:for="{{item.subTitle}}" wx:for-item="list" wx:key="list">{{list}}</view>
+                        </view>
+                    </view>
+                    <view class="gift-bag-tab-bg" style="background-image:url({{item.popImage}})"></view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="gift-bag-new-desc" data-info="{{packageInfo}}">
+            <block wx:if="{{packageInfo&&packageInfo.packageList&&packageInfo.packageList[activeIndex]&&packageInfo.packageList[activeIndex].copyList&&packageInfo.packageList[activeIndex].copyList.length}}">
+                <view class="content" wx:for="{{packageInfo.packageList[activeIndex].copyList}}" wx:for-item="copy" wx:key="index">
+                    <text>{{index+1}}、{{copy.title}}</text>
+                    <parseHtml html="{{copy.content}}"></parseHtml>
+                    <view class="url-content" wx:for="{{copy.urlList}}" wx:for-item="list">
+                        <text bindtap="jump" data-url="{{list.url}}">{{list.text}}</text>
+                    </view>
+                </view>
+            </block>
+            <parseHtml html="{{packageInfo.packageList[activeIndex].content}}" wx:if="{{packageInfo.packageList[activeIndex].content}}"></parseHtml>
+            <block wx:if="{{packageInfo.packageList[activeIndex].contentList}}" wx:for="{{packageInfo.packageList[activeIndex].contentList}}" wx:for-item="list" wx:key="list">
+                <view class="gift-bag-new-item" wx:if="{{packageInfo.packageList[activeIndex]}}">{{list.text||list}}<text bindtap="viewRule" class="link-text-btn" data-info="{{packageInfo}}" wx:if="{{list.linkText}}">{{list.linkText}}</text>
+                </view>
+            </block>
+        </view>
+    </view>
+    <view class="flex giftBag-btn" slot="foot">
+        <view class="u-giftBag-price">
+            <block wx:if="{{isFromFlight=='2'}}">
+                <view class="avg-tag" wx:if="{{packageInfo.avgTicketPriceAfterPreferential}}">人均</view>
+                <view class="avg-tag avg-color">¥</view>
+                <view class="giftBag-price c-FF6A39">{{packageInfo.avgTicketPriceAfterPreferential||packageInfo.ticketPriceAfterPreferential||packageInfo.totalTicketPrice}}</view>
+                <view class="yh-icon-wrap ml-11 {{gnmxyhjgc1AB?'yh-icon-wrap-new':''}}" wx:if="{{packageInfo.avgPreferentialPrice||packageInfo.totalPreferentialPrice}}">
+                    <view class="yh-icon">{{gnmxyhjgc1AB?'可优惠约':'已优惠'}}¥{{item.avgPreferentialPrice||packageInfo.totalPreferentialPrice}}</view>
+                </view>
+                <view class="fs-22 color-6">+¥{{packageInfo.packageSalePrice}} {{packageInfo.productName}}</view>
+            </block>
+            <block wx:else>
+                <text class="giftBag-price c-FF6A39">¥{{packageInfo.totalTicketPrice}}</text>
+                <text class="fs-24 c-FF6A39">+¥{{packageInfo.packageSalePrice}}</text>
+                <text class="fs-24 color-4" wx:if="{{packageInfo.from=='transformPop'}}">{{packageInfo.packageName}}</text>
+                <text class="fs-24 color-4" wx:else>优享礼包</text>
+            </block>
+        </view>
+        <view bindtap="bookFF" class="flex-1 text-align-r" data-_eventaction="礼包说明去预订拦截曝光" data-clicklocation="2" data-item="{{packageInfo}}">
+            <text class="giftBag-book">去预订</text>
+        </view>
+    </view>
+</popMask>
+<skuDescHxV2 bind:popOrderBook="popOrderBookV2" id="skuDescHxV2"></skuDescHxV2>
+<popMask config="{{giftBagChangeConfig}}" id="giftBagChangeV2">
+    <view class="gift-bag-change_v2-title" slot="head">
+        <image mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/minip/gift-bag-change-title-label-260320.png"></image>
+        <view class="labels">
+            <text>所购礼包起飞前未过期·未使用</text>
+            <text class="highlight">免费退</text>
+        </view>
+        <hxIcon bindtap="closeGiftChangePop" class="gift-bag-change_v2-close" name="none"></hxIcon>
+    </view>
+    <view class="gift-bag-change-list">
+        <changeFFServiceV2 bind:bookYxPackCabin="bookYxPackCabin" bind:checkYxPackDetail="checkYxPackDetail" changeProducts="{{changeProducts}}" id="changeFFServiceV2"></changeFFServiceV2>
+    </view>
+</popMask>
+<selectseat bind:selected="seatingSelected" combinationSeats="{{combinationSeats}}" id="selectTBseat" trafficInfos="{{trainSeatInfo}}" transferType="{{transferType}}"></selectseat>
+<popMask config="{{giftBagTipsConfig}}" id="shelfPop">
+    <view class="shelf-header thin-border-bottom flex" slot="head">
+        <view bindtap="selectShelfFunc" class="shelf-header-box {{index==tabIdx&&'tabActive'}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{productList}}" wx:key="index">
+            <view>{{item.productName}}</view>
+            <view class="tab-line" wx:if="{{index==tabIdx&&productList.length>1}}"></view>
+        </view>
+    </view>
+    <block wx:for="{{productList}}" wx:key="index">
+        <view class="shelf-content" wx:if="{{item.copyList&&item.copyList.length&&index==tabIdx}}">
+            <view class="desc">产品说明</view>
+            <view class="content" wx:for="{{item.copyList}}" wx:for-item="copy" wx:key="index">
+                <text>{{index+1}}、{{copy.title}}</text>
+                <parseHtml html="{{copy.content}}"></parseHtml>
+                <view class="url-content" wx:for="{{copy.urlList}}" wx:for-item="list">
+                    <text bindtap="jump" data-url="{{list.url}}">{{list.text}}</text>
+                </view>
+            </view>
+        </view>
+        <view class="warn-shelf" wx:elif="{{item.categoryType=='9008'&&index==tabIdx}}">
+            <image class="image1" src="{{item.productDetails[0].url}}"></image>
+            <view class="title">服务方式</view>
+            <view class="content">{{item.useIntroduction}}</view>
+            <view class="title">服务流程</view>
+            <image class="image2" src="{{item.serviceFlow}}"></image>
+            <view class="title">服务说明</view>
+            <rich-text nodes="{{item.serviceDescription}}"></rich-text>
+        </view>
+    </block>
+    <view class="flex giftBag-btn" slot="foot">
+        <view class="u-giftBag-price">
+            <text class="giftBag-price c-FF6A39">¥{{totalTicketPrice}}</text>
+            <text class="fs-24 c-FF6A39">+¥{{shelfSalePrice}}</text>
+            <text class="fs-24 color-4">{{shelfProductName}}</text>
+        </view>
+        <view bindtap="bookFF" class="flex-1 text-align-r" data-item="{{selectSeatInfo}}">
+            <text class="giftBag-book">去预订</text>
+        </view>
+    </view>
+</popMask>
+<popMask class="transferInfoPop" id="transferInfoPop">
+    <view class="transfer-body">
+        <view class="transfer-title">
+            <view class="text" wx:if="{{transferInfo.origin==='airWarn'}}">温馨提示</view>
+            <view class="image" wx:else></view>
+        </view>
+        <view class="transfer-content">{{transferInfo.text}}</view>
+    </view>
+</popMask>
+<popMask id="btmPriceTips">
+    <view class="btmPriceTips">
+        <rich-text nodes="{{flightBtmPriceDescribe.content}}"></rich-text>
+    </view>
+</popMask>
+<popMask id="disCountDetail">
+    <view class="dcd-header" slot="head" wx:if="{{disCountDetailInfo}}">
+        <view class="tr-icon"></view>
+    </view>
+    <view class="detail-wrap" wx:if="{{disCountDetailInfo}}">
+        <view class="detail-box">
+            <view class="detail-total-price">
+                <view class="dtp">
+                    <text class="rmb">¥</text>{{disCountDetailInfo.subsidy.price}}</view>
+                <view class="detail-total-price-tip">预估到手价</view>
+            </view>
+            <view class="detail-content">
+                <view class="detail-content-arrow"></view>
+                <view class="price-detail">
+                    <view class="pd-item">
+                        <view class="pd-i-price">¥{{disCountDetailInfo.totalTicketPrice}}</view>
+                        <view class="pd-i-tip">空铁票价</view>
+                    </view>
+                    <view class="pd-i-jian">-</view>
+                    <view class="pd-item">
+                        <view class="pd-i-price">¥{{disCountDetailInfo.subsidy.amount}}</view>
+                        <view class="pd-i-tip">同程优惠</view>
+                    </view>
+                </view>
+                <view bindtap="handleShowDesc" class="show-desc-btn" wx:if="{{!showDesc}}">优惠详情<hxIcon class="arrow-down" name="arrow-down"></hxIcon>
+                </view>
+                <view class="price-desc" wx:if="{{showDesc}}">
+                    <view class="price-desc-item all">
+                        <view class="price-desc-item-title">同程优惠</view>
+                        <view class="price-desc-item-content">-¥{{disCountDetailInfo.subsidy.amount}}</view>
+                    </view>
+                    <view class="price-desc-item" wx:for="{{disCountDetailInfo.subsidy.items}}" wx:key="index">
+                        <view class="price-desc-item-title">
+                            <block wx:if="{{item.type==1}}">{{disCountDetailInfo.subsidy.label.name}}</block>
+                            <block wx:elif="{{item.type==2}}">火车票代金券</block>
+                            <block wx:elif="{{item.type==3}}">国际机票代金券</block>
+                        </view>
+                        <view class="price-desc-item-content">¥{{item.amount}}</view>
+                    </view>
+                    <view class="price-desc-tip" wx:if="{{disCountDetailInfo.subsidy.flightPrice==1}}">机票票价低于已选优惠，<text class="price-desc-tip-highlight">最低须实付1元</text>，已为您修改价格</view>
+                </view>
+            </view>
+        </view>
+        <view class="detail-tips">以上价格为单成人票价享受全都优惠后的预估到手价 (含税费)，最终价格请以下单价格为准</view>
+    </view>
+</popMask>
+<template is="sameTrainDuomaiDetail" data="{{detailImages:detailImages}}"></template>
+<popMask id="noSeatGuide">
+    <view class="no-seat-guide-content">
+        <view class="no-seat-guide-inner">
+            <image class="w100p mb16" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/stop/f1.png"></image>
+            <image class="w100p mb64" mode="widthFix" src="https://file.40017.cn/wisdomtravel/wisdom/stop/f2.png"></image>
+        </view>
+    </view>
+</popMask>
+<routeTransformPop bind:bookFF="bookFF" bind:showYxDetailEntry="showYxDetailEntry" id="routeTransformPop"></routeTransformPop>
+<template name="CABIN_TAB">
+    <view catchtap="switchTabAtion" class="cabin-tab {{activeType==item.type?'active':''}}" data-position="{{position}}" data-type="{{item.type}}">
+        <view class="name-label">
+            <view class="name">{{item.name}}</view>
+            <text class="price">¥{{item.price}}起</text>
+        </view>
+    </view>
+</template>
